@@ -1,6 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.SecretOrigin;
+import cloud.hyperfluid.models.SecretType;
+
 import java.util.Objects;
 import java.util.Optional;
 
@@ -9,11 +12,15 @@ public final class SecretsCountOptions {
     private final String name;
     private final String tag;
     private final String prefix;
+    private final SecretType secretType;
+    private final SecretOrigin origin;
 
     private SecretsCountOptions(Builder builder) {
         this.name = builder.name;
         this.tag = builder.tag;
         this.prefix = builder.prefix;
+        this.secretType = builder.secretType;
+        this.origin = builder.origin;
     }
 
     /**
@@ -44,6 +51,8 @@ public final class SecretsCountOptions {
         builder.name = name;
         builder.tag = tag;
         builder.prefix = prefix;
+        builder.secretType = secretType;
+        builder.origin = origin;
         return builder;
     }
 
@@ -75,6 +84,26 @@ public final class SecretsCountOptions {
         return Optional.ofNullable(prefix);
     }
 
+    /**
+     * The {@code secret_type} parameter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SecretType> secretType() {
+        return Optional.ofNullable(secretType);
+    }
+
+    /**
+     * <code>user</code> counts the secrets people created; <code>platform</code> the credentials
+     * the operator provisions. Omitted = both. Same filters, same semantics as <code>list_secrets
+     * </code>'s <code>total</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SecretOrigin> origin() {
+        return Optional.ofNullable(origin);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -86,12 +115,14 @@ public final class SecretsCountOptions {
         SecretsCountOptions that = (SecretsCountOptions) o;
         return Objects.equals(name, that.name)
                 && Objects.equals(tag, that.tag)
-                && Objects.equals(prefix, that.prefix);
+                && Objects.equals(prefix, that.prefix)
+                && Objects.equals(secretType, that.secretType)
+                && Objects.equals(origin, that.origin);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, tag, prefix);
+        return Objects.hash(name, tag, prefix, secretType, origin);
     }
 
     @Override
@@ -103,6 +134,10 @@ public final class SecretsCountOptions {
                 + tag
                 + ", prefix="
                 + prefix
+                + ", secretType="
+                + secretType
+                + ", origin="
+                + origin
                 + "}";
     }
 
@@ -111,6 +146,8 @@ public final class SecretsCountOptions {
         private String name;
         private String tag;
         private String prefix;
+        private SecretType secretType;
+        private SecretOrigin origin;
 
         private Builder() {}
 
@@ -145,6 +182,30 @@ public final class SecretsCountOptions {
          */
         public Builder prefix(String prefix) {
             this.prefix = prefix;
+            return this;
+        }
+
+        /**
+         * The {@code secret_type} parameter.
+         *
+         * @param secretType the value, null to leave it out
+         * @return this builder
+         */
+        public Builder secretType(SecretType secretType) {
+            this.secretType = secretType;
+            return this;
+        }
+
+        /**
+         * <code>user</code> counts the secrets people created; <code>platform</code> the
+         * credentials the operator provisions. Omitted = both. Same filters, same semantics as
+         * <code>list_secrets</code>'s <code>total</code>.
+         *
+         * @param origin the value, null to leave it out
+         * @return this builder
+         */
+        public Builder origin(SecretOrigin origin) {
+            this.origin = origin;
             return this;
         }
 

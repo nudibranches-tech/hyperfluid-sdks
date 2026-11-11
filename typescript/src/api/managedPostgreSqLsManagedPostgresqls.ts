@@ -12,6 +12,7 @@ import {
   type PatchManagedPostgresqlCrdRequestBody,
   PatchManagedPostgresqlCrdRequestBodySerializer,
 } from "../models/patchManagedPostgresqlCrdRequestBody.js";
+import { ManagedPostgreSqLsManagedPostgresqlsExtensions } from "./managedPostgreSqLsManagedPostgresqlsExtensions.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -30,8 +31,17 @@ export interface ManagedPostgreSqLsManagedPostgresqlsListLogsOptions {
 
 /** The managed postgre sq ls managed postgresqls operations, reached through the client's `managedPostgreSqLs.managedPostgresqls`. */
 export class ManagedPostgreSqLsManagedPostgresqls {
+  private _extensions?: ManagedPostgreSqLsManagedPostgresqlsExtensions;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The extensions operations. */
+  public get extensions(): ManagedPostgreSqLsManagedPostgresqlsExtensions {
+    this._extensions ??= new ManagedPostgreSqLsManagedPostgresqlsExtensions(
+      this.requestCtx
+    );
+    return this._extensions;
+  }
 
   /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}`. */
   public retrieve(

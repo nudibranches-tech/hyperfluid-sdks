@@ -422,6 +422,7 @@ public sealed class SecretsApiWithRawResponse : ISecretsApiWithRawResponse
         request.AddQuery("tag", options?.Tag);
         request.AddQuery("prefix", options?.Prefix);
         request.AddQuery("secret_type", options?.SecretType);
+        request.AddQuery("origin", options?.Origin);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("offset", options?.Offset);
         return _transport.SendJsonAsync(
@@ -498,6 +499,8 @@ public sealed class SecretsApiWithRawResponse : ISecretsApiWithRawResponse
         request.AddQuery("name", options?.Name);
         request.AddQuery("tag", options?.Tag);
         request.AddQuery("prefix", options?.Prefix);
+        request.AddQuery("secret_type", options?.SecretType);
+        request.AddQuery("origin", options?.Origin);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.CountSecretsResponse,

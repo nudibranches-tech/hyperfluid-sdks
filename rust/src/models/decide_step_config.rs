@@ -1,5 +1,5 @@
 // this file is @generated
-use super::decision_question::DecisionQuestion;
+use super::system_one_question::SystemOneQuestion;
 
 /// A rows-mode decide step added after a document pipeline's text extraction.
 #[derive(Clone, Debug, PartialEq)]
@@ -7,8 +7,8 @@ pub struct DecideStepConfig {
     /// Cap on the row content sent as the decision state, in characters.
     pub max_content_chars: Option<i64>,
 
-    /// Each question needs an id `[a-z0-9_]{1,32}`.
-    pub questions: Vec<DecisionQuestion>,
+    /// System One questions keyed by question id `[a-z0-9_]{1,32}`.
+    pub questions: std::collections::HashMap<String, SystemOneQuestion>,
 
     /// Id of a `choice` question whose label becomes the row's category, so a
     /// category router downstream files the document by it.
@@ -25,7 +25,10 @@ pub struct DecideStepConfig {
 impl DecideStepConfig {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(questions: Vec<DecisionQuestion>, url: impl Into<String>) -> Self {
+    pub fn new(
+        questions: std::collections::HashMap<String, SystemOneQuestion>,
+        url: impl Into<String>,
+    ) -> Self {
         Self {
             max_content_chars: None,
             questions,

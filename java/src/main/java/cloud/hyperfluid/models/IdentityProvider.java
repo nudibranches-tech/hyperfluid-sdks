@@ -36,7 +36,8 @@ public final class IdentityProvider {
     private String alias;
 
     @JsonProperty("client_id")
-    private String clientId;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> clientId = JsonField.missing();
 
     @JsonProperty("display_name")
     private String displayName;
@@ -47,9 +48,19 @@ public final class IdentityProvider {
     @JsonProperty("kind")
     private IdentityProviderKind kind;
 
+    @JsonProperty("managed_by_platform")
+    private Boolean managedByPlatform;
+
     @JsonProperty("oidc_base_url")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> oidcBaseUrl = JsonField.missing();
+
+    @JsonProperty("saml")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<SamlSettings> saml = JsonField.missing();
+
+    @JsonProperty("suspended_by_platform")
+    private Boolean suspendedByPlatform;
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -61,7 +72,10 @@ public final class IdentityProvider {
         this.displayName = builder.displayName;
         this.enabled = builder.enabled;
         this.kind = builder.kind;
+        this.managedByPlatform = builder.managedByPlatform;
         this.oidcBaseUrl = builder.oidcBaseUrl;
+        this.saml = builder.saml;
+        this.suspendedByPlatform = builder.suspendedByPlatform;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -86,7 +100,10 @@ public final class IdentityProvider {
         builder.displayName = displayName;
         builder.enabled = enabled;
         builder.kind = kind;
+        builder.managedByPlatform = managedByPlatform;
         builder.oidcBaseUrl = oidcBaseUrl;
+        builder.saml = saml;
+        builder.suspendedByPlatform = suspendedByPlatform;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -101,12 +118,12 @@ public final class IdentityProvider {
     }
 
     /**
-     * The {@code client_id} property.
+     * OAuth client ID; absent for a SAML provider.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String clientId() {
-        return Utils.required(clientId, "client_id");
+    public Optional<String> clientId() {
+        return clientId.asOptional();
     }
 
     /**
@@ -137,12 +154,41 @@ public final class IdentityProvider {
     }
 
     /**
+     * Pushed into the organization by the platform administrator: shown, but it cannot be edited or
+     * deleted here.
+     *
+     * @return the value, never null
+     */
+    public Boolean managedByPlatform() {
+        return Utils.required(managedByPlatform, "managed_by_platform");
+    }
+
+    /**
      * Issuer/base URL, present only for a custom OIDC provider.
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> oidcBaseUrl() {
         return oidcBaseUrl.asOptional();
+    }
+
+    /**
+     * The {@code saml} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<SamlSettings> saml() {
+        return saml.asOptional();
+    }
+
+    /**
+     * Disabled by the platform while one of its providers owns this organization's sign-in;
+     * re-enabled by the platform when it lets go.
+     *
+     * @return the value, never null
+     */
+    public Boolean suspendedByPlatform() {
+        return Utils.required(suspendedByPlatform, "suspended_by_platform");
     }
 
     /**
@@ -178,14 +224,26 @@ public final class IdentityProvider {
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(kind, that.kind)
+                && Objects.equals(managedByPlatform, that.managedByPlatform)
                 && Objects.equals(oidcBaseUrl, that.oidcBaseUrl)
+                && Objects.equals(saml, that.saml)
+                && Objects.equals(suspendedByPlatform, that.suspendedByPlatform)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                alias, clientId, displayName, enabled, kind, oidcBaseUrl, additionalProperties);
+                alias,
+                clientId,
+                displayName,
+                enabled,
+                kind,
+                managedByPlatform,
+                oidcBaseUrl,
+                saml,
+                suspendedByPlatform,
+                additionalProperties);
     }
 
     @Override
@@ -201,8 +259,14 @@ public final class IdentityProvider {
                 + enabled
                 + ", kind="
                 + kind
+                + ", managedByPlatform="
+                + managedByPlatform
                 + ", oidcBaseUrl="
                 + oidcBaseUrl
+                + ", saml="
+                + saml
+                + ", suspendedByPlatform="
+                + suspendedByPlatform
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -211,11 +275,14 @@ public final class IdentityProvider {
     /** Builds {@link IdentityProvider}. */
     public static final class Builder {
         private String alias;
-        private String clientId;
+        private JsonField<String> clientId = JsonField.missing();
         private String displayName;
         private Boolean enabled;
         private IdentityProviderKind kind;
+        private Boolean managedByPlatform;
         private JsonField<String> oidcBaseUrl = JsonField.missing();
+        private JsonField<SamlSettings> saml = JsonField.missing();
+        private Boolean suspendedByPlatform;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -232,13 +299,13 @@ public final class IdentityProvider {
         }
 
         /**
-         * The {@code client_id} property.
+         * OAuth client ID; absent for a SAML provider.
          *
-         * @param clientId the value
+         * @param clientId the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder clientId(String clientId) {
-            this.clientId = clientId;
+            this.clientId = JsonField.ofNullable(clientId);
             return this;
         }
 
@@ -276,6 +343,18 @@ public final class IdentityProvider {
         }
 
         /**
+         * Pushed into the organization by the platform administrator: shown, but it cannot be
+         * edited or deleted here.
+         *
+         * @param managedByPlatform the value
+         * @return this builder
+         */
+        public Builder managedByPlatform(Boolean managedByPlatform) {
+            this.managedByPlatform = managedByPlatform;
+            return this;
+        }
+
+        /**
          * Issuer/base URL, present only for a custom OIDC provider.
          *
          * @param oidcBaseUrl the value, null to send an explicit {@code null}
@@ -283,6 +362,29 @@ public final class IdentityProvider {
          */
         public Builder oidcBaseUrl(String oidcBaseUrl) {
             this.oidcBaseUrl = JsonField.ofNullable(oidcBaseUrl);
+            return this;
+        }
+
+        /**
+         * The {@code saml} property.
+         *
+         * @param saml the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder saml(SamlSettings saml) {
+            this.saml = JsonField.ofNullable(saml);
+            return this;
+        }
+
+        /**
+         * Disabled by the platform while one of its providers owns this organization's sign-in;
+         * re-enabled by the platform when it lets go.
+         *
+         * @param suspendedByPlatform the value
+         * @return this builder
+         */
+        public Builder suspendedByPlatform(Boolean suspendedByPlatform) {
+            this.suspendedByPlatform = suspendedByPlatform;
             return this;
         }
 
@@ -328,10 +430,11 @@ public final class IdentityProvider {
          */
         public IdentityProvider build() {
             Utils.checkRequired(alias, "alias");
-            Utils.checkRequired(clientId, "client_id");
             Utils.checkRequired(displayName, "display_name");
             Utils.checkRequired(enabled, "enabled");
             Utils.checkRequired(kind, "kind");
+            Utils.checkRequired(managedByPlatform, "managed_by_platform");
+            Utils.checkRequired(suspendedByPlatform, "suspended_by_platform");
             return new IdentityProvider(this);
         }
     }

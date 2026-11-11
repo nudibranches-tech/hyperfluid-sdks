@@ -8,7 +8,15 @@ pub struct AccountIdentityProvider {
 
     pub display_name: String,
 
+    /// The organization's sign-in is enforced through this provider by the
+    /// platform administrator: the link cannot be removed.
+    pub enforced_by_platform: bool,
+
     pub linked: bool,
+
+    /// Disabled by the platform while another provider owns the organization's
+    /// sign-in: it cannot be linked or used meanwhile.
+    pub suspended_by_platform: bool,
 
     /// The account's username at that provider, when linked.
     pub username: Option<String>,
@@ -20,11 +28,19 @@ pub struct AccountIdentityProvider {
 impl AccountIdentityProvider {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(alias: impl Into<String>, display_name: impl Into<String>, linked: bool) -> Self {
+    pub fn new(
+        alias: impl Into<String>,
+        display_name: impl Into<String>,
+        enforced_by_platform: bool,
+        linked: bool,
+        suspended_by_platform: bool,
+    ) -> Self {
         Self {
             alias: alias.into(),
             display_name: display_name.into(),
+            enforced_by_platform,
             linked,
+            suspended_by_platform,
             username: None,
             extra: serde_json::Map::new(),
         }
@@ -36,14 +52,18 @@ impl crate::models::codec::Decode for AccountIdentityProvider {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("alias")?;
         let field_1 = fields.required("display_name")?;
-        let field_2 = fields.required("linked")?;
-        let field_3 = fields.optional("username")?;
+        let field_2 = fields.required("enforced_by_platform")?;
+        let field_3 = fields.required("linked")?;
+        let field_4 = fields.required("suspended_by_platform")?;
+        let field_5 = fields.optional("username")?;
         let rest = fields.rest()?;
         Ok(Self {
             alias: field_0,
             display_name: field_1,
-            linked: field_2,
-            username: field_3,
+            enforced_by_platform: field_2,
+            linked: field_3,
+            suspended_by_platform: field_4,
+            username: field_5,
             extra: rest,
         })
     }
@@ -56,7 +76,9 @@ impl crate::models::codec::Encode for AccountIdentityProvider {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("alias", &self.alias)?;
         out.put("display_name", &self.display_name)?;
+        out.put("enforced_by_platform", &self.enforced_by_platform)?;
         out.put("linked", &self.linked)?;
+        out.put("suspended_by_platform", &self.suspended_by_platform)?;
         crate::models::codec::put_some(out, "username", &self.username)?;
         crate::models::codec::flatten(out, &self.extra)
     }

@@ -6,7 +6,8 @@ import "encoding/json"
 
 // UpdateIdentityProviderRequest is the UpdateIdentityProviderRequest object of the Hyperfluid API.
 type UpdateIdentityProviderRequest struct {
-	ClientID string `json:"client_id"`
+	// Required for `github`, `google` and `oidc`; must be absent for `saml`.
+	ClientID *string `json:"client_id,omitempty"`
 
 	// Optional on update — when omitted or empty, the secret already stored in
 	// Keycloak is left untouched.
@@ -17,6 +18,8 @@ type UpdateIdentityProviderRequest struct {
 	Enabled *bool `json:"enabled,omitempty"`
 
 	OidcBaseURL *string `json:"oidc_base_url,omitempty"`
+
+	Saml *SamlSettings `json:"saml,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -29,11 +32,11 @@ func (v *UpdateIdentityProviderRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "UpdateIdentityProviderRequest", "client_id", "display_name")
+	fields, err := objectFields(data, "UpdateIdentityProviderRequest", "display_name")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "client_id", "client_secret", "display_name", "enabled", "oidc_base_url")
+	v.ExtraFields = extraFields(fields, "client_id", "client_secret", "display_name", "enabled", "oidc_base_url", "saml")
 	return nil
 }
 

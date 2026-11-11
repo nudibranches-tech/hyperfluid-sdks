@@ -14,7 +14,7 @@ public class IdentityProvidersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}]"
+            "{\"providers\":[{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}],\"sign_in_enforced_by_platform\":true}"
         );
         await mock.Client.IdentityProviders.ListAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         Assert.Equal(
@@ -29,16 +29,33 @@ public class IdentityProvidersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}"
+            "{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}"
         );
         await mock.Client.IdentityProviders.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateIdentityProviderRequest>(
-                "{\"alias\":\"sample\",\"client_id\":\"sample\",\"client_secret\":\"sample\",\"display_name\":\"sample\",\"kind\":\"github\"}"
+                "{\"alias\":\"sample\",\"display_name\":\"sample\",\"kind\":\"oidc\"}"
             )
         );
         Assert.Equal(
             new[] { "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task SamlMetadata()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"signing_certificates\":[\"sample\"]}");
+        await mock.Client.IdentityProviders.SamlMetadataAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.ImportSamlMetadataRequest>("{\"metadata_xml\":\"sample\"}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/saml-metadata",
+            },
             mock.Requests
         );
     }
@@ -49,7 +66,7 @@ public class IdentityProvidersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}"
+            "{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}"
         );
         await mock.Client.IdentityProviders.RetrieveAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "alias");
         Assert.Equal(
@@ -64,14 +81,12 @@ public class IdentityProvidersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}"
+            "{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}"
         );
         await mock.Client.IdentityProviders.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "alias",
-            PerseidMock.Decode<global::Hyperfluid.Models.UpdateIdentityProviderRequest>(
-                "{\"client_id\":\"sample\",\"display_name\":\"sample\"}"
-            )
+            PerseidMock.Decode<global::Hyperfluid.Models.UpdateIdentityProviderRequest>("{\"display_name\":\"sample\"}")
         );
         Assert.Equal(
             new[] { "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/alias" },

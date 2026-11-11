@@ -45,7 +45,7 @@ impl ResendInvitation {
         &self,
         organization_id: uuid::Uuid,
         invitation_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
+    ) -> crate::api::Call<crate::models::OrganizationInvitation> {
         crate::request::Request::new(
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend",
@@ -53,6 +53,6 @@ impl ResendInvitation {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("invitation_id", invitation_id, "simple", false)
         .with_options(&self.options)
-        .empty(&self.cfg)
+        .json(&self.cfg)
     }
 }

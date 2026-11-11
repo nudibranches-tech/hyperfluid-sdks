@@ -56,7 +56,7 @@ impl Account {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 503).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 503).
     pub fn unlink_my_identity_provider(&self, alias: &str) -> crate::api::Call<()> {
         crate::request::Request::new(
             http::Method::DELETE,

@@ -155,6 +155,7 @@ mod managed_postgre_sq_ls;
 mod managed_postgre_sq_ls_harbors;
 mod managed_postgre_sq_ls_harbors_managed_postgresqls;
 mod managed_postgre_sq_ls_managed_postgresqls;
+mod managed_postgre_sq_ls_managed_postgresqls_extensions;
 mod managed_postgre_sql_users;
 mod managed_postgresql_backups;
 mod managed_postgresql_imports;
@@ -431,6 +432,7 @@ pub use self::{
     managed_postgre_sq_ls_managed_postgresqls::{
         ManagedPostgreSqLsManagedPostgresqls, ManagedPostgreSqLsManagedPostgresqlsListLogsOptions,
     },
+    managed_postgre_sq_ls_managed_postgresqls_extensions::ManagedPostgreSqLsManagedPostgresqlsExtensions,
     managed_postgre_sql_users::ManagedPostgreSqlUsers,
     managed_postgresql_backups::{
         ManagedPostgresqlBackups,

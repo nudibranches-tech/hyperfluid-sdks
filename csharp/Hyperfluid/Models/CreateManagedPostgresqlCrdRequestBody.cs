@@ -58,6 +58,14 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     public bool? ExposeToInternet { get; init; }
 
     /// <summary>
+    /// Extensions to enable from the platform catalog, by name. Each must be
+    /// offered for the chosen <c>engine</c> (PostGIS extensions need the <c>postgis</c>
+    /// engine). Absent or empty enables none.
+    /// </summary>
+    [JsonPropertyName("extensions")]
+    public IReadOnlyList<string>? Extensions { get; init; }
+
+    /// <summary>
     /// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
     /// </summary>
     [JsonPropertyName("name")]
@@ -122,6 +130,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
+        && global::Hyperfluid.Equality.Equal(Extensions, other.Extensions)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(NodeTier, other.NodeTier)
         && global::Hyperfluid.Equality.Equal(Pitr, other.Pitr)
@@ -144,6 +153,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));
+        hash.Add(global::Hyperfluid.Equality.Hash(Extensions));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(NodeTier));
         hash.Add(global::Hyperfluid.Equality.Hash(Pitr));

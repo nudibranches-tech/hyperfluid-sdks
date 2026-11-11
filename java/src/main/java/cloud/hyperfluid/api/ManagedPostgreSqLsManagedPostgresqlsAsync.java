@@ -20,6 +20,8 @@ public final class ManagedPostgreSqLsManagedPostgresqlsAsync {
     private final ManagedPostgreSqLsManagedPostgresqls sync;
     private final WithRawResponse withRawResponse;
 
+    private final ManagedPostgreSqLsManagedPostgresqlsExtensionsAsync extensions;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -28,6 +30,9 @@ public final class ManagedPostgreSqLsManagedPostgresqlsAsync {
     public ManagedPostgreSqLsManagedPostgresqlsAsync(ManagedPostgreSqLsManagedPostgresqls sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.extensions =
+                new ManagedPostgreSqLsManagedPostgresqlsExtensionsAsync(sync.extensions());
     }
 
     /**
@@ -37,6 +42,15 @@ public final class ManagedPostgreSqLsManagedPostgresqlsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code extensions} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgreSqLsManagedPostgresqlsExtensionsAsync extensions() {
+        return extensions;
     }
 
     /**
@@ -223,6 +237,15 @@ public final class ManagedPostgreSqLsManagedPostgresqlsAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code extensions} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgreSqLsManagedPostgresqlsExtensionsAsync.WithRawResponse extensions() {
+            return ManagedPostgreSqLsManagedPostgresqlsAsync.this.extensions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}}.

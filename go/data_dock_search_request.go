@@ -34,6 +34,11 @@ type DataDockSearchRequest struct {
 	// Text to search for; used for both keyword (BM25) and semantic legs.
 	Query string `json:"query"`
 
+	// Columns each returned record carries; defaults to `columns`. List what a
+	// reader needs beside the searched text, such as a document name or an id.
+	// A row's `rls_labels` are never returned (#3788).
+	ReturnColumns []string `json:"return_columns,omitempty"`
+
 	// Schema containing the table.
 	Schema string `json:"schema"`
 
@@ -55,7 +60,7 @@ func (v *DataDockSearchRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "catalog", "columns", "limit", "max_bytes", "query", "schema", "table")
+	v.ExtraFields = extraFields(fields, "catalog", "columns", "limit", "max_bytes", "query", "return_columns", "schema", "table")
 	return nil
 }
 

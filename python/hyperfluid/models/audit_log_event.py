@@ -25,6 +25,9 @@ from .audit_log_event_managed_postgresql_import_created_variant import (
 from .audit_log_event_object_storage_owner_key_revealed_variant import (
     AuditLogEventObjectStorageOwnerKeyRevealedVariant,
 )
+from .audit_log_event_object_storage_replicated_variant import (
+    AuditLogEventObjectStorageReplicatedVariant,
+)
 from .audit_log_event_object_storage_usage_collected_variant import (
     AuditLogEventObjectStorageUsageCollectedVariant,
 )
@@ -33,6 +36,9 @@ from .audit_log_event_platform_admin_action_variant import (
 )
 from .audit_log_event_runtime_security_alert_variant import (
     AuditLogEventRuntimeSecurityAlertVariant,
+)
+from .audit_log_event_s3_gateway_access_summary_variant import (
+    AuditLogEventS3GatewayAccessSummaryVariant,
 )
 from .audit_log_event_s3_gateway_decision_variant import (
     AuditLogEventS3GatewayDecisionVariant,
@@ -69,6 +75,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventS3GatewayDecisionVariant
     | AuditLogEventS3GatewaySessionIssuedVariant
     | AuditLogEventS3GatewayGateDeniedVariant
+    | AuditLogEventS3GatewayAccessSummaryVariant
     | AuditLogEventAuthzOrganizationPolicyRevokedVariant
     | AuditLogEventAuthzBreakGlassUsedVariant
     | AuditLogEventPlatformAdminActionVariant
@@ -82,6 +89,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventContainerAppImageSyncedVariant
     | AuditLogEventObjectStorageOwnerKeyRevealedVariant
     | AuditLogEventObjectStorageUsageCollectedVariant
+    | AuditLogEventObjectStorageReplicatedVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -92,6 +100,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "s3_gateway_decision": AuditLogEventS3GatewayDecisionVariant,
             "s3_gateway_session_issued": AuditLogEventS3GatewaySessionIssuedVariant,
             "s3_gateway_gate_denied": AuditLogEventS3GatewayGateDeniedVariant,
+            "s3_gateway_access_summary": AuditLogEventS3GatewayAccessSummaryVariant,
             "authz_organization_policy_revoked": AuditLogEventAuthzOrganizationPolicyRevokedVariant,
             "authz_break_glass_used": AuditLogEventAuthzBreakGlassUsedVariant,
             "platform_admin_action": AuditLogEventPlatformAdminActionVariant,
@@ -105,6 +114,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "container_app_image_synced": AuditLogEventContainerAppImageSyncedVariant,
             "object_storage_owner_key_revealed": AuditLogEventObjectStorageOwnerKeyRevealedVariant,
             "object_storage_usage_collected": AuditLogEventObjectStorageUsageCollectedVariant,
+            "object_storage_replicated": AuditLogEventObjectStorageReplicatedVariant,
         },
     ),
 ]

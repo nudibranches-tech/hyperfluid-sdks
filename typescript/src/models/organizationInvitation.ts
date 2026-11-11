@@ -5,6 +5,10 @@ import {
   type InvitationDelivery,
   InvitationDeliverySerializer,
 } from "./invitationDelivery.js";
+import {
+  type InvitationEmailStatus,
+  InvitationEmailStatusSerializer,
+} from "./invitationEmailStatus.js";
 /**
  * An invitation row as returned to API callers.
  *
@@ -17,6 +21,11 @@ export interface OrganizationInvitation {
   createdAt: Date;
   delivery?: (InvitationDelivery | (string & {})) | undefined;
   email: string;
+  /** Why the latest attempt failed, set only when `email_status` is `failed`. */
+  emailError?: string | null | undefined;
+  /** When the invitation e-mail was last attempted, `None` before any attempt. */
+  emailLastAttemptAt?: Date | null | undefined;
+  emailStatus: InvitationEmailStatus | (string & {});
   expiresAt: Date;
   id: string;
   /**
@@ -46,6 +55,9 @@ export const OrganizationInvitationSerializer = {
         "created_at",
         "delivery",
         "email",
+        "email_error",
+        "email_last_attempt_at",
+        "email_status",
         "expires_at",
         "id",
         "invited_by",
@@ -65,6 +77,18 @@ export const OrganizationInvitationSerializer = {
             )
           : undefined,
       email: decodeString(json["email"], path, "email"),
+      emailError:
+        json["email_error"] != null
+          ? decodeString(json["email_error"], path, "email_error")
+          : json["email_error"],
+      emailLastAttemptAt:
+        json["email_last_attempt_at"] != null
+          ? decodeDateTime(json["email_last_attempt_at"], path, "email_last_attempt_at")
+          : json["email_last_attempt_at"],
+      emailStatus: InvitationEmailStatusSerializer.parse(
+        json["email_status"],
+        decodePath(path, "email_status")
+      ),
       expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
       id: decodeString(json["id"], path, "id"),
       invitedBy:
@@ -98,6 +122,9 @@ export const OrganizationInvitationSerializer = {
         "createdAt",
         "delivery",
         "email",
+        "emailError",
+        "emailLastAttemptAt",
+        "emailStatus",
         "expiresAt",
         "id",
         "invitedBy",
@@ -114,6 +141,9 @@ export const OrganizationInvitationSerializer = {
           ? InvitationDeliverySerializer.serialize(value.delivery)
           : undefined,
       email: value.email,
+      email_error: value.emailError,
+      email_last_attempt_at: value.emailLastAttemptAt,
+      email_status: InvitationEmailStatusSerializer.serialize(value.emailStatus),
       expires_at: value.expiresAt,
       id: value.id,
       invited_by: value.invitedBy,

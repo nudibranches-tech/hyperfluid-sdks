@@ -58,6 +58,9 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     @JsonProperty("expose_to_internet")
     private Boolean exposeToInternet;
 
+    @JsonProperty("extensions")
+    private List<String> extensions;
+
     @JsonProperty("name")
     private String name;
 
@@ -98,6 +101,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         this.description = builder.description;
         this.engine = builder.engine;
         this.exposeToInternet = builder.exposeToInternet;
+        this.extensions = Utils.copyList(builder.extensions);
         this.name = builder.name;
         this.nodeTier = builder.nodeTier;
         this.pitr = builder.pitr;
@@ -133,6 +137,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         builder.description = description;
         builder.engine = engine;
         builder.exposeToInternet = exposeToInternet;
+        builder.extensions = Utils.mutableList(extensions);
         builder.name = name;
         builder.nodeTier = nodeTier;
         builder.pitr = pitr;
@@ -220,6 +225,17 @@ public final class CreateManagedPostgresqlCrdRequestBody {
      */
     public Optional<Boolean> exposeToInternet() {
         return Optional.ofNullable(exposeToInternet);
+    }
+
+    /**
+     * Extensions to enable from the platform catalog, by name. Each must be offered for the chosen
+     * <code>engine</code> (PostGIS extensions need the <code>postgis</code> engine). Absent or
+     * empty enables none.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> extensions() {
+        return Optional.ofNullable(extensions);
     }
 
     /**
@@ -336,6 +352,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 && Objects.equals(description, that.description)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
+                && Objects.equals(extensions, that.extensions)
                 && Objects.equals(name, that.name)
                 && Objects.equals(nodeTier, that.nodeTier)
                 && Objects.equals(pitr, that.pitr)
@@ -358,6 +375,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 description,
                 engine,
                 exposeToInternet,
+                extensions,
                 name,
                 nodeTier,
                 pitr,
@@ -388,6 +406,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 + engine
                 + ", exposeToInternet="
                 + exposeToInternet
+                + ", extensions="
+                + extensions
                 + ", name="
                 + name
                 + ", nodeTier="
@@ -419,6 +439,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         private JsonField<String> description = JsonField.missing();
         private Engine engine;
         private Boolean exposeToInternet;
+        private List<String> extensions;
         private String name;
         private NodeTier nodeTier;
         private JsonField<PitrRequest> pitr = JsonField.missing();
@@ -521,6 +542,33 @@ public final class CreateManagedPostgresqlCrdRequestBody {
          */
         public Builder exposeToInternet(Boolean exposeToInternet) {
             this.exposeToInternet = exposeToInternet;
+            return this;
+        }
+
+        /**
+         * Extensions to enable from the platform catalog, by name. Each must be offered for the
+         * chosen <code>engine</code> (PostGIS extensions need the <code>postgis</code> engine).
+         * Absent or empty enables none.
+         *
+         * @param extensions the value
+         * @return this builder
+         */
+        public Builder extensions(List<String> extensions) {
+            this.extensions = Utils.mutableList(extensions);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code extensions}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addExtensionsItem(String item) {
+            if (this.extensions == null) {
+                this.extensions = new ArrayList<>();
+            }
+            this.extensions.add(item);
             return this;
         }
 

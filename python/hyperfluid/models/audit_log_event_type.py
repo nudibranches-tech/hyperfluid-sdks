@@ -15,6 +15,7 @@ class AuditLogEventType(StrEnum):
     AUTHZ_BREAK_GLASS_USED = "authz_break_glass_used"
     S3_GATEWAY_SESSION_ISSUED = "s3_gateway_session_issued"
     S3_GATEWAY_GATE_DENIED = "s3_gateway_gate_denied"
+    S3_GATEWAY_ACCESS_SUMMARY = "s3_gateway_access_summary"
     PLATFORM_ADMIN_ACTION = "platform_admin_action"
     RUNTIME_SECURITY_ALERT = "runtime_security_alert"
     TRINO_QUERY_COMPLETED = "trino_query_completed"
@@ -26,6 +27,7 @@ class AuditLogEventType(StrEnum):
     CONTAINER_APP_IMAGE_SYNCED = "container_app_image_synced"
     OBJECT_STORAGE_OWNER_KEY_REVEALED = "object_storage_owner_key_revealed"
     OBJECT_STORAGE_USAGE_COLLECTED = "object_storage_usage_collected"
+    OBJECT_STORAGE_REPLICATED = "object_storage_replicated"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -37,6 +39,7 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "authz_break_glass_used",
     "s3_gateway_session_issued",
     "s3_gateway_gate_denied",
+    "s3_gateway_access_summary",
     "platform_admin_action",
     "runtime_security_alert",
     "trino_query_completed",
@@ -48,5 +51,6 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "container_app_image_synced",
     "object_storage_owner_key_revealed",
     "object_storage_usage_collected",
+    "object_storage_replicated",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

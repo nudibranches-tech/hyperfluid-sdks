@@ -14,6 +14,7 @@ pub enum AuditLogEventType {
     AuthzBreakGlassUsed,
     S3GatewaySessionIssued,
     S3GatewayGateDenied,
+    S3GatewayAccessSummary,
     PlatformAdminAction,
     RuntimeSecurityAlert,
     TrinoQueryCompleted,
@@ -25,6 +26,7 @@ pub enum AuditLogEventType {
     ContainerAppImageSynced,
     ObjectStorageOwnerKeyRevealed,
     ObjectStorageUsageCollected,
+    ObjectStorageReplicated,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -42,6 +44,7 @@ impl AuditLogEventType {
             Self::AuthzBreakGlassUsed => "authz_break_glass_used",
             Self::S3GatewaySessionIssued => "s3_gateway_session_issued",
             Self::S3GatewayGateDenied => "s3_gateway_gate_denied",
+            Self::S3GatewayAccessSummary => "s3_gateway_access_summary",
             Self::PlatformAdminAction => "platform_admin_action",
             Self::RuntimeSecurityAlert => "runtime_security_alert",
             Self::TrinoQueryCompleted => "trino_query_completed",
@@ -53,6 +56,7 @@ impl AuditLogEventType {
             Self::ContainerAppImageSynced => "container_app_image_synced",
             Self::ObjectStorageOwnerKeyRevealed => "object_storage_owner_key_revealed",
             Self::ObjectStorageUsageCollected => "object_storage_usage_collected",
+            Self::ObjectStorageReplicated => "object_storage_replicated",
             Self::Unknown(value) => value,
         }
     }
@@ -69,6 +73,7 @@ impl From<&str> for AuditLogEventType {
             "authz_break_glass_used" => Self::AuthzBreakGlassUsed,
             "s3_gateway_session_issued" => Self::S3GatewaySessionIssued,
             "s3_gateway_gate_denied" => Self::S3GatewayGateDenied,
+            "s3_gateway_access_summary" => Self::S3GatewayAccessSummary,
             "platform_admin_action" => Self::PlatformAdminAction,
             "runtime_security_alert" => Self::RuntimeSecurityAlert,
             "trino_query_completed" => Self::TrinoQueryCompleted,
@@ -80,6 +85,7 @@ impl From<&str> for AuditLogEventType {
             "container_app_image_synced" => Self::ContainerAppImageSynced,
             "object_storage_owner_key_revealed" => Self::ObjectStorageOwnerKeyRevealed,
             "object_storage_usage_collected" => Self::ObjectStorageUsageCollected,
+            "object_storage_replicated" => Self::ObjectStorageReplicated,
             other => Self::Unknown(other.to_owned()),
         }
     }

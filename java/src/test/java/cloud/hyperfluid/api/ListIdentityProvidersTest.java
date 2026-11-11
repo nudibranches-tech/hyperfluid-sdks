@@ -15,7 +15,7 @@ class ListIdentityProvidersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"alias\":\"sample\",\"display_name\":\"sample\"}]");
+                        "[{\"alias\":\"sample\",\"display_name\":\"sample\",\"enforced\":false}]");
         mock.client.listIdentityProviders().listInvitationIdentityProviders("token");
         assertEquals(List.of("GET /api/v1/invitations/token/identity-providers"), mock.requests);
     }

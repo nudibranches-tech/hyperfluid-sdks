@@ -2,7 +2,7 @@
 import { extraProperties } from "../json.js";
 import {
   decodeInteger,
-  decodeList,
+  decodeMap,
   decodeObject,
   decodePath,
   decodeString,
@@ -11,20 +11,23 @@ import {
   type DecideSensitivity,
   DecideSensitivitySerializer,
 } from "./decideSensitivity.js";
-import { type DecisionQuestion, DecisionQuestionSerializer } from "./decisionQuestion.js";
 import {
   type MetadataStorageConfig,
   MetadataStorageConfigSerializer,
 } from "./metadataStorageConfig.js";
 import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMetadata.js";
+import {
+  type SystemOneQuestion,
+  SystemOneQuestionSerializer,
+} from "./systemOneQuestion.js";
 /**
  * A `DecisionScan` pipeline: one self-contained columns-mode decide step over
  * an Iceberg table, writing column labels and raising the table's sensitivity.
  */
 export interface CreateDecisionScanPipelineRequest {
   pipeline: PipelineMetadata;
-  /** Each question needs an id `[a-z0-9_]{1,32}`. */
-  questions: DecisionQuestion[];
+  /** System One questions keyed by question id `[a-z0-9_]{1,32}`. */
+  questions: { [key: string]: SystemOneQuestion };
   /** Sampled values per column (absent means 20, at most 200). */
   sampleRows?: number | null | undefined;
   sensitivity?: DecideSensitivity | null | undefined;
@@ -50,12 +53,12 @@ export const CreateDecisionScanPipelineRequestSerializer = {
         json["pipeline"],
         decodePath(path, "pipeline")
       ),
-      questions: decodeList(
+      questions: decodeMap(
         json["questions"],
         path,
         "questions",
-        (item: any, p: string, i: number) =>
-          DecisionQuestionSerializer.parse(item, decodePath(p, i))
+        (entry: any, p: string, key: string) =>
+          SystemOneQuestionSerializer.parse(entry, decodePath(p, key))
       ),
       sampleRows:
         json["sample_rows"] != null
@@ -87,8 +90,11 @@ export const CreateDecisionScanPipelineRequestSerializer = {
         "url",
       ]),
       pipeline: PipelineMetadataSerializer.serialize(value.pipeline),
-      questions: value.questions.map((item: any) =>
-        DecisionQuestionSerializer.serialize(item)
+      questions: Object.fromEntries(
+        Object.entries(value.questions).map(([key, entry]) => [
+          key,
+          SystemOneQuestionSerializer.serialize(entry),
+        ])
       ),
       sample_rows: value.sampleRows,
       sensitivity:

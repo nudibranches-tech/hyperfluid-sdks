@@ -15,18 +15,18 @@ type IdentityProviders struct {
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/identity-providers.
-func (a *IdentityProviders) List(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]IdentityProvider, error) {
+func (a *IdentityProviders) List(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*IdentityProviderList, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/identity-providers", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
-	var out []IdentityProvider
+	var out IdentityProviderList
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
-	return out, nil
+	return &out, nil
 }
 
 // Create sends POST /api/v1/organizations/{organization_id}/identity-providers.
@@ -41,6 +41,23 @@ func (a *IdentityProviders) Create(ctx context.Context, organizationID uuid.UUID
 	}
 	req.SetJSONBody(createIdentityProviderRequest)
 	var out IdentityProvider
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SamlMetadata sends POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata.
+func (a *IdentityProviders) SamlMetadata(ctx context.Context, organizationID uuid.UUID, importSamlMetadataRequest ImportSamlMetadataRequest, opts ...RequestOption) (*SamlMetadata, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/identity-providers/saml-metadata", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(importSamlMetadataRequest)
+	var out SamlMetadata
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
@@ -73,6 +90,7 @@ func (a *IdentityProviders) Update(ctx context.Context, organizationID uuid.UUID
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(updateIdentityProviderRequest)
@@ -90,6 +108,7 @@ func (a *IdentityProviders) Delete(ctx context.Context, organizationID uuid.UUID
 	req.SetPathParam("alias", alias)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)

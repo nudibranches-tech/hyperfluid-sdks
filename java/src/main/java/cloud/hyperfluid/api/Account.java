@@ -102,7 +102,13 @@ public final class Account {
                         .addPathSegment(Utils.pathSegment("alias", alias))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "503")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "503")
                 .options(requestOptions)
                 .returningNothing();
     }

@@ -31,10 +31,12 @@ public final class CreateIdentityProviderRequest {
     private String alias;
 
     @JsonProperty("client_id")
-    private String clientId;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> clientId = JsonField.missing();
 
     @JsonProperty("client_secret")
-    private String clientSecret;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> clientSecret = JsonField.missing();
 
     @JsonProperty("display_name")
     private String displayName;
@@ -49,6 +51,10 @@ public final class CreateIdentityProviderRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> oidcBaseUrl = JsonField.missing();
 
+    @JsonProperty("saml")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<SamlSettings> saml = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateIdentityProviderRequest() {}
@@ -61,6 +67,7 @@ public final class CreateIdentityProviderRequest {
         this.enabled = builder.enabled;
         this.kind = builder.kind;
         this.oidcBaseUrl = builder.oidcBaseUrl;
+        this.saml = builder.saml;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -87,6 +94,7 @@ public final class CreateIdentityProviderRequest {
         builder.enabled = enabled;
         builder.kind = kind;
         builder.oidcBaseUrl = oidcBaseUrl;
+        builder.saml = saml;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -101,21 +109,23 @@ public final class CreateIdentityProviderRequest {
     }
 
     /**
-     * The {@code client_id} property.
+     * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; must be absent
+     * for <code>saml</code>.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String clientId() {
-        return Utils.required(clientId, "client_id");
+    public Optional<String> clientId() {
+        return clientId.asOptional();
     }
 
     /**
-     * Required on create; pushed to Keycloak and never stored console-side.
+     * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; pushed to
+     * Keycloak and never stored console-side. Must be absent for <code>saml</code>.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String clientSecret() {
-        return Utils.required(clientSecret, "client_secret");
+    public Optional<String> clientSecret() {
+        return clientSecret.asOptional();
     }
 
     /**
@@ -155,6 +165,15 @@ public final class CreateIdentityProviderRequest {
     }
 
     /**
+     * The {@code saml} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<SamlSettings> saml() {
+        return saml.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -189,6 +208,7 @@ public final class CreateIdentityProviderRequest {
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(oidcBaseUrl, that.oidcBaseUrl)
+                && Objects.equals(saml, that.saml)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -202,6 +222,7 @@ public final class CreateIdentityProviderRequest {
                 enabled,
                 kind,
                 oidcBaseUrl,
+                saml,
                 additionalProperties);
     }
 
@@ -222,6 +243,8 @@ public final class CreateIdentityProviderRequest {
                 + kind
                 + ", oidcBaseUrl="
                 + oidcBaseUrl
+                + ", saml="
+                + saml
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -230,12 +253,13 @@ public final class CreateIdentityProviderRequest {
     /** Builds {@link CreateIdentityProviderRequest}. */
     public static final class Builder {
         private String alias;
-        private String clientId;
-        private String clientSecret;
+        private JsonField<String> clientId = JsonField.missing();
+        private JsonField<String> clientSecret = JsonField.missing();
         private String displayName;
         private Boolean enabled;
         private IdentityProviderKind kind;
         private JsonField<String> oidcBaseUrl = JsonField.missing();
+        private JsonField<SamlSettings> saml = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -252,24 +276,26 @@ public final class CreateIdentityProviderRequest {
         }
 
         /**
-         * The {@code client_id} property.
+         * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; must be
+         * absent for <code>saml</code>.
          *
-         * @param clientId the value
+         * @param clientId the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder clientId(String clientId) {
-            this.clientId = clientId;
+            this.clientId = JsonField.ofNullable(clientId);
             return this;
         }
 
         /**
-         * Required on create; pushed to Keycloak and never stored console-side.
+         * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; pushed to
+         * Keycloak and never stored console-side. Must be absent for <code>saml</code>.
          *
-         * @param clientSecret the value
+         * @param clientSecret the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder clientSecret(String clientSecret) {
-            this.clientSecret = clientSecret;
+            this.clientSecret = JsonField.ofNullable(clientSecret);
             return this;
         }
 
@@ -318,6 +344,17 @@ public final class CreateIdentityProviderRequest {
         }
 
         /**
+         * The {@code saml} property.
+         *
+         * @param saml the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder saml(SamlSettings saml) {
+            this.saml = JsonField.ofNullable(saml);
+            return this;
+        }
+
+        /**
          * A property the SDK does not know, sent along.
          *
          * @param name the property name
@@ -359,8 +396,6 @@ public final class CreateIdentityProviderRequest {
          */
         public CreateIdentityProviderRequest build() {
             Utils.checkRequired(alias, "alias");
-            Utils.checkRequired(clientId, "client_id");
-            Utils.checkRequired(clientSecret, "client_secret");
             Utils.checkRequired(displayName, "display_name");
             Utils.checkRequired(kind, "kind");
             return new CreateIdentityProviderRequest(this);

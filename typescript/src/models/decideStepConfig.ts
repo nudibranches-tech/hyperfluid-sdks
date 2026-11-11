@@ -2,18 +2,21 @@
 import { extraProperties } from "../json.js";
 import {
   decodeInteger,
-  decodeList,
+  decodeMap,
   decodeObject,
   decodePath,
   decodeString,
 } from "../decode.js";
-import { type DecisionQuestion, DecisionQuestionSerializer } from "./decisionQuestion.js";
+import {
+  type SystemOneQuestion,
+  SystemOneQuestionSerializer,
+} from "./systemOneQuestion.js";
 /** A rows-mode decide step added after a document pipeline's text extraction. */
 export interface DecideStepConfig {
   /** Cap on the row content sent as the decision state, in characters. */
   maxContentChars?: number | null | undefined;
-  /** Each question needs an id `[a-z0-9_]{1,32}`. */
-  questions: DecisionQuestion[];
+  /** System One questions keyed by question id `[a-z0-9_]{1,32}`. */
+  questions: { [key: string]: SystemOneQuestion };
   /**
    * Id of a `choice` question whose label becomes the row's category, so a
    * category router downstream files the document by it.
@@ -36,12 +39,12 @@ export const DecideStepConfigSerializer = {
         json["max_content_chars"] != null
           ? decodeInteger(json["max_content_chars"], path, "max_content_chars")
           : json["max_content_chars"],
-      questions: decodeList(
+      questions: decodeMap(
         json["questions"],
         path,
         "questions",
-        (item: any, p: string, i: number) =>
-          DecisionQuestionSerializer.parse(item, decodePath(p, i))
+        (entry: any, p: string, key: string) =>
+          SystemOneQuestionSerializer.parse(entry, decodePath(p, key))
       ),
       routeBy:
         json["route_by"] != null
@@ -55,8 +58,11 @@ export const DecideStepConfigSerializer = {
     return {
       ...extraProperties(value, ["maxContentChars", "questions", "routeBy", "url"]),
       max_content_chars: value.maxContentChars,
-      questions: value.questions.map((item: any) =>
-        DecisionQuestionSerializer.serialize(item)
+      questions: Object.fromEntries(
+        Object.entries(value.questions).map(([key, entry]) => [
+          key,
+          SystemOneQuestionSerializer.serialize(entry),
+        ])
       ),
       route_by: value.routeBy,
       url: value.url,

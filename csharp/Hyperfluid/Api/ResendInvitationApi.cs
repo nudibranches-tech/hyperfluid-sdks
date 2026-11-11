@@ -26,7 +26,7 @@ public interface IResendInvitationApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task ResendOrganizationInvitationAsync(
+    Task<OrganizationInvitation> ResendOrganizationInvitationAsync(
         Guid organizationId,
         Guid invitationId,
         RequestOptions? requestOptions = null,
@@ -42,7 +42,7 @@ public interface IResendInvitationApiWithRawResponse
     /// <param name="invitationId">The <c>invitation_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> ResendOrganizationInvitationAsync(
+    Task<ApiResponse<OrganizationInvitation>> ResendOrganizationInvitationAsync(
         Guid organizationId,
         Guid invitationId,
         RequestOptions? requestOptions = null,
@@ -64,18 +64,18 @@ public sealed partial class ResendInvitationApi : IResendInvitationApi
     IResendInvitationApiWithRawResponse IResendInvitationApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public Task ResendOrganizationInvitationAsync(
+    public async Task<OrganizationInvitation> ResendOrganizationInvitationAsync(
         Guid organizationId,
         Guid invitationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) =>
-        WithRawResponse.ResendOrganizationInvitationAsync(
-            organizationId,
-            invitationId,
-            requestOptions,
-            cancellationToken
-        );
+    )
+    {
+        var response = await WithRawResponse
+            .ResendOrganizationInvitationAsync(organizationId, invitationId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>resend_invitation</c> operations, returning the status and headers of the response with its body.</summary>
@@ -89,7 +89,7 @@ public sealed class ResendInvitationApiWithRawResponse : IResendInvitationApiWit
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse> ResendOrganizationInvitationAsync(
+    public Task<ApiResponse<OrganizationInvitation>> ResendOrganizationInvitationAsync(
         Guid organizationId,
         Guid invitationId,
         RequestOptions? requestOptions = null,
@@ -121,6 +121,11 @@ public sealed class ResendInvitationApiWithRawResponse : IResendInvitationApiWit
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.OrganizationInvitation,
+            requestOptions,
+            cancellationToken
+        );
     }
 }

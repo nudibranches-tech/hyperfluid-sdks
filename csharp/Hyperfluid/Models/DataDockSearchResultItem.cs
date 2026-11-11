@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record DataDockSearchResultItem
 {
     /// <summary>
-    /// The matching record (columns as indexed).
+    /// The matching record, narrowed to <c>return_columns</c> (<c>columns</c> by default).
     /// </summary>
     [JsonPropertyName("record")]
     public required JsonNode Record { get; init; }

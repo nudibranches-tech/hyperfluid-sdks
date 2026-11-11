@@ -71,7 +71,8 @@ public final class DataDockSearchResultItem {
     }
 
     /**
-     * The matching record (columns as indexed).
+     * The matching record, narrowed to <code>return_columns</code> (<code>columns</code> by
+     * default).
      *
      * @return the value, never null
      */
@@ -160,7 +161,8 @@ public final class DataDockSearchResultItem {
         private Builder() {}
 
         /**
-         * The matching record (columns as indexed).
+         * The matching record, narrowed to <code>return_columns</code> (<code>columns</code> by
+         * default).
          *
          * @param record_ the value
          * @return this builder

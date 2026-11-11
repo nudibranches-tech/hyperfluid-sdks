@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{
-    decide_sensitivity::DecideSensitivity, decision_question::DecisionQuestion,
-    metadata_storage_config::MetadataStorageConfig, pipeline_metadata::PipelineMetadata,
+    decide_sensitivity::DecideSensitivity, metadata_storage_config::MetadataStorageConfig,
+    pipeline_metadata::PipelineMetadata, system_one_question::SystemOneQuestion,
 };
 
 /// A `DecisionScan` pipeline: one self-contained columns-mode decide step over
@@ -11,8 +11,8 @@ use super::{
 pub struct CreateDecisionScanPipelineRequest {
     pub pipeline: PipelineMetadata,
 
-    /// Each question needs an id `[a-z0-9_]{1,32}`.
-    pub questions: Vec<DecisionQuestion>,
+    /// System One questions keyed by question id `[a-z0-9_]{1,32}`.
+    pub questions: std::collections::HashMap<String, SystemOneQuestion>,
 
     /// Sampled values per column (absent means 20, at most 200).
     pub sample_rows: Option<i32>,
@@ -33,7 +33,7 @@ impl CreateDecisionScanPipelineRequest {
     #[must_use]
     pub fn new(
         pipeline: PipelineMetadata,
-        questions: Vec<DecisionQuestion>,
+        questions: std::collections::HashMap<String, SystemOneQuestion>,
         source: MetadataStorageConfig,
         url: impl Into<String>,
     ) -> Self {

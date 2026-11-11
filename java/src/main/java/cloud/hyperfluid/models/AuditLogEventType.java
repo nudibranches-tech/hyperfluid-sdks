@@ -47,6 +47,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType S3_GATEWAY_GATE_DENIED =
             new AuditLogEventType("s3_gateway_gate_denied", Value.S3_GATEWAY_GATE_DENIED);
 
+    /** The value {@code "s3_gateway_access_summary"}. */
+    public static final AuditLogEventType S3_GATEWAY_ACCESS_SUMMARY =
+            new AuditLogEventType("s3_gateway_access_summary", Value.S3_GATEWAY_ACCESS_SUMMARY);
+
     /** The value {@code "platform_admin_action"}. */
     public static final AuditLogEventType PLATFORM_ADMIN_ACTION =
             new AuditLogEventType("platform_admin_action", Value.PLATFORM_ADMIN_ACTION);
@@ -96,6 +100,10 @@ public final class AuditLogEventType implements ToQueryParam {
             new AuditLogEventType(
                     "object_storage_usage_collected", Value.OBJECT_STORAGE_USAGE_COLLECTED);
 
+    /** The value {@code "object_storage_replicated"}. */
+    public static final AuditLogEventType OBJECT_STORAGE_REPLICATED =
+            new AuditLogEventType("object_storage_replicated", Value.OBJECT_STORAGE_REPLICATED);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -107,6 +115,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("authz_break_glass_used", AUTHZ_BREAK_GLASS_USED),
                     Map.entry("s3_gateway_session_issued", S3_GATEWAY_SESSION_ISSUED),
                     Map.entry("s3_gateway_gate_denied", S3_GATEWAY_GATE_DENIED),
+                    Map.entry("s3_gateway_access_summary", S3_GATEWAY_ACCESS_SUMMARY),
                     Map.entry("platform_admin_action", PLATFORM_ADMIN_ACTION),
                     Map.entry("runtime_security_alert", RUNTIME_SECURITY_ALERT),
                     Map.entry("trino_query_completed", TRINO_QUERY_COMPLETED),
@@ -119,7 +128,8 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("container_app_image_synced", CONTAINER_APP_IMAGE_SYNCED),
                     Map.entry(
                             "object_storage_owner_key_revealed", OBJECT_STORAGE_OWNER_KEY_REVEALED),
-                    Map.entry("object_storage_usage_collected", OBJECT_STORAGE_USAGE_COLLECTED));
+                    Map.entry("object_storage_usage_collected", OBJECT_STORAGE_USAGE_COLLECTED),
+                    Map.entry("object_storage_replicated", OBJECT_STORAGE_REPLICATED));
 
     private final String value;
     private final Value variant;
@@ -223,48 +233,8 @@ public final class AuditLogEventType implements ToQueryParam {
         S3_GATEWAY_SESSION_ISSUED,
         /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
         S3_GATEWAY_GATE_DENIED,
-        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
-        PLATFORM_ADMIN_ACTION,
-        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
-        RUNTIME_SECURITY_ALERT,
-        /** The {@code TRINO_QUERY_COMPLETED} constant. */
-        TRINO_QUERY_COMPLETED,
-        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
-        WORKSTATION_AGENT_REQUEST,
-        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
-        WORKSTATION_TERMINAL_COMMAND,
-        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
-        WORKSTATION_PREVIEW_SESSION,
-        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
-        MANAGED_POSTGRESQL_IMPORT_CREATED,
-        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
-        VIRTUAL_MACHINE_CONSOLE_SESSION,
-        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
-        CONTAINER_APP_IMAGE_SYNCED,
-        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
-        OBJECT_STORAGE_OWNER_KEY_REVEALED,
-        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
-        OBJECT_STORAGE_USAGE_COLLECTED
-    }
-
-    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
-    public enum Value {
-        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
-        DATA_DOCK_OPA_EVALUATION,
-        /** The {@code SECURITY_DECISION} constant. */
-        SECURITY_DECISION,
-        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
-        CONSOLE_AUTHZ_DECISION,
-        /** The {@code S3_GATEWAY_DECISION} constant. */
-        S3_GATEWAY_DECISION,
-        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
-        AUTHZ_ORGANIZATION_POLICY_REVOKED,
-        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
-        AUTHZ_BREAK_GLASS_USED,
-        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
-        S3_GATEWAY_SESSION_ISSUED,
-        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
-        S3_GATEWAY_GATE_DENIED,
+        /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
+        S3_GATEWAY_ACCESS_SUMMARY,
         /** The {@code PLATFORM_ADMIN_ACTION} constant. */
         PLATFORM_ADMIN_ACTION,
         /** The {@code RUNTIME_SECURITY_ALERT} constant. */
@@ -287,6 +257,54 @@ public final class AuditLogEventType implements ToQueryParam {
         OBJECT_STORAGE_OWNER_KEY_REVEALED,
         /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
         OBJECT_STORAGE_USAGE_COLLECTED,
+        /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
+        OBJECT_STORAGE_REPLICATED
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
+        DATA_DOCK_OPA_EVALUATION,
+        /** The {@code SECURITY_DECISION} constant. */
+        SECURITY_DECISION,
+        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
+        CONSOLE_AUTHZ_DECISION,
+        /** The {@code S3_GATEWAY_DECISION} constant. */
+        S3_GATEWAY_DECISION,
+        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
+        AUTHZ_ORGANIZATION_POLICY_REVOKED,
+        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
+        AUTHZ_BREAK_GLASS_USED,
+        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
+        S3_GATEWAY_SESSION_ISSUED,
+        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
+        S3_GATEWAY_GATE_DENIED,
+        /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
+        S3_GATEWAY_ACCESS_SUMMARY,
+        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
+        PLATFORM_ADMIN_ACTION,
+        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
+        RUNTIME_SECURITY_ALERT,
+        /** The {@code TRINO_QUERY_COMPLETED} constant. */
+        TRINO_QUERY_COMPLETED,
+        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
+        WORKSTATION_AGENT_REQUEST,
+        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
+        WORKSTATION_TERMINAL_COMMAND,
+        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
+        WORKSTATION_PREVIEW_SESSION,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
+        MANAGED_POSTGRESQL_IMPORT_CREATED,
+        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
+        VIRTUAL_MACHINE_CONSOLE_SESSION,
+        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
+        CONTAINER_APP_IMAGE_SYNCED,
+        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
+        OBJECT_STORAGE_OWNER_KEY_REVEALED,
+        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
+        OBJECT_STORAGE_USAGE_COLLECTED,
+        /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
+        OBJECT_STORAGE_REPLICATED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

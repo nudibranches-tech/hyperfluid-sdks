@@ -85,6 +85,13 @@ impl ManagedPostgreSqLsManagedPostgresqls {
         self
     }
 
+    /// The extensions API, with the options of this one.
+    #[must_use]
+    pub fn extensions(&self) -> super::ManagedPostgreSqLsManagedPostgresqlsExtensions {
+        super::ManagedPostgreSqLsManagedPostgresqlsExtensions::new(self.cfg.clone())
+            .with_options(self.options.clone())
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}`.
     ///
     /// # Errors

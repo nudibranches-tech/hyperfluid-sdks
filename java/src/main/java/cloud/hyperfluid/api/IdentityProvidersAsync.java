@@ -5,9 +5,11 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateIdentityProviderRequest;
 import cloud.hyperfluid.models.IdentityProvider;
+import cloud.hyperfluid.models.IdentityProviderList;
+import cloud.hyperfluid.models.ImportSamlMetadataRequest;
+import cloud.hyperfluid.models.SamlMetadata;
 import cloud.hyperfluid.models.UpdateIdentityProviderRequest;
 
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -44,7 +46,7 @@ public final class IdentityProvidersAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body, once received
      */
-    public CompletableFuture<List<IdentityProvider>> list(final UUID organizationId) {
+    public CompletableFuture<IdentityProviderList> list(final UUID organizationId) {
         return list(organizationId, RequestOptions.none());
     }
 
@@ -55,7 +57,7 @@ public final class IdentityProvidersAsync {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<List<IdentityProvider>> list(
+    public CompletableFuture<IdentityProviderList> list(
             final UUID organizationId, final RequestOptions requestOptions) {
         return sync.exchangeList(organizationId, requestOptions).sendAsync();
     }
@@ -86,6 +88,34 @@ public final class IdentityProvidersAsync {
             final CreateIdentityProviderRequest createIdentityProviderRequest,
             final RequestOptions requestOptions) {
         return sync.exchangeCreate(organizationId, createIdentityProviderRequest, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importSamlMetadataRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<SamlMetadata> samlMetadata(
+            final UUID organizationId, final ImportSamlMetadataRequest importSamlMetadataRequest) {
+        return samlMetadata(organizationId, importSamlMetadataRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importSamlMetadataRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<SamlMetadata> samlMetadata(
+            final UUID organizationId,
+            final ImportSamlMetadataRequest importSamlMetadataRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeSamlMetadata(organizationId, importSamlMetadataRequest, requestOptions)
                 .sendAsync();
     }
 
@@ -182,7 +212,7 @@ public final class IdentityProvidersAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<List<IdentityProvider>>> list(
+        public CompletableFuture<ApiResponse<IdentityProviderList>> list(
                 final UUID organizationId) {
             return list(organizationId, RequestOptions.none());
         }
@@ -194,7 +224,7 @@ public final class IdentityProvidersAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<List<IdentityProvider>>> list(
+        public CompletableFuture<ApiResponse<IdentityProviderList>> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return sync.exchangeList(organizationId, requestOptions).sendRawAsync();
         }
@@ -226,6 +256,36 @@ public final class IdentityProvidersAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeCreate(
                             organizationId, createIdentityProviderRequest, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importSamlMetadataRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<SamlMetadata>> samlMetadata(
+                final UUID organizationId,
+                final ImportSamlMetadataRequest importSamlMetadataRequest) {
+            return samlMetadata(organizationId, importSamlMetadataRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importSamlMetadataRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<SamlMetadata>> samlMetadata(
+                final UUID organizationId,
+                final ImportSamlMetadataRequest importSamlMetadataRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeSamlMetadata(
+                            organizationId, importSamlMetadataRequest, requestOptions)
                     .sendRawAsync();
         }
 

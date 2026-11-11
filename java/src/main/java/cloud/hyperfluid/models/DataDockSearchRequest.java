@@ -52,6 +52,10 @@ public final class DataDockSearchRequest {
     @JsonProperty("query")
     private String query;
 
+    @JsonProperty("return_columns")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> returnColumns = JsonField.missing();
+
     @JsonProperty("schema")
     private String schema;
 
@@ -68,6 +72,7 @@ public final class DataDockSearchRequest {
         this.limit = builder.limit;
         this.maxBytes = builder.maxBytes;
         this.query = builder.query;
+        this.returnColumns = builder.returnColumns.map(Utils::copyList);
         this.schema = builder.schema;
         this.table = builder.table;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -94,6 +99,7 @@ public final class DataDockSearchRequest {
         builder.limit = limit;
         builder.maxBytes = maxBytes;
         builder.query = query;
+        builder.returnColumns = returnColumns.map(Utils::mutableList);
         builder.schema = schema;
         builder.table = table;
         builder.additionalProperties.putAll(additionalProperties);
@@ -155,6 +161,17 @@ public final class DataDockSearchRequest {
     }
 
     /**
+     * Columns each returned record carries; defaults to <code>columns</code>. List what a reader
+     * needs beside the searched text, such as a document name or an id. A row's <code>rls_labels
+     * </code> are never returned (#3788).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> returnColumns() {
+        return returnColumns.asOptional();
+    }
+
+    /**
      * Schema containing the table.
      *
      * @return the value, never null
@@ -205,6 +222,7 @@ public final class DataDockSearchRequest {
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(maxBytes, that.maxBytes)
                 && Objects.equals(query, that.query)
+                && Objects.equals(returnColumns, that.returnColumns)
                 && Objects.equals(schema, that.schema)
                 && Objects.equals(table, that.table)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -213,7 +231,15 @@ public final class DataDockSearchRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
-                catalog, columns, limit, maxBytes, query, schema, table, additionalProperties);
+                catalog,
+                columns,
+                limit,
+                maxBytes,
+                query,
+                returnColumns,
+                schema,
+                table,
+                additionalProperties);
     }
 
     @Override
@@ -229,6 +255,8 @@ public final class DataDockSearchRequest {
                 + maxBytes
                 + ", query="
                 + query
+                + ", returnColumns="
+                + returnColumns
                 + ", schema="
                 + schema
                 + ", table="
@@ -245,6 +273,7 @@ public final class DataDockSearchRequest {
         private JsonField<Integer> limit = JsonField.missing();
         private JsonField<Long> maxBytes = JsonField.missing();
         private String query;
+        private JsonField<List<String>> returnColumns = JsonField.missing();
         private String schema;
         private String table;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -326,6 +355,35 @@ public final class DataDockSearchRequest {
          */
         public Builder query(String query) {
             this.query = query;
+            return this;
+        }
+
+        /**
+         * Columns each returned record carries; defaults to <code>columns</code>. List what a
+         * reader needs beside the searched text, such as a document name or an id. A row's <code>
+         * rls_labels</code> are never returned (#3788).
+         *
+         * @param returnColumns the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder returnColumns(List<String> returnColumns) {
+            this.returnColumns = JsonField.ofNullable(Utils.mutableList(returnColumns));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code return_columns}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addReturnColumnsItem(String item) {
+            List<String> items = this.returnColumns.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.returnColumns = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 

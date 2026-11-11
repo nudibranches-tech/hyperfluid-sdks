@@ -8,7 +8,7 @@ test("account.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"identity_providers":[{"alias":"sample","display_name":"sample","linked":true}],"mfa_required":true,"otp_authenticators":[{"id":"sample"}],"username":"sample"}',
+    body: '{"identity_providers":[{"alias":"sample","display_name":"sample","enforced_by_platform":true,"linked":true,"suspended_by_platform":false}],"mfa_required":true,"otp_authenticators":[{"id":"sample"}],"username":"sample"}',
   });
   await client.account.retrieve();
   assert.deepEqual(requests, ["GET /api/v1/users/me/account"]);

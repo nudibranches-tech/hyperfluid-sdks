@@ -20,8 +20,11 @@ public readonly partial record struct IdentityProviderKind(string Value) : IStri
     /// <summary><c>oidc</c></summary>
     public static IdentityProviderKind Oidc { get; } = new("oidc");
 
+    /// <summary><c>saml</c></summary>
+    public static IdentityProviderKind Saml { get; } = new("saml");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "github" or "google" or "oidc";
+    public bool IsKnown => Value is "github" or "google" or "oidc" or "saml";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -34,6 +37,9 @@ public readonly partial record struct IdentityProviderKind(string Value) : IStri
 
         /// <summary><c>oidc</c></summary>
         public const string Oidc = "oidc";
+
+        /// <summary><c>saml</c></summary>
+        public const string Saml = "saml";
     }
 
     static IdentityProviderKind IStringEnum<IdentityProviderKind>.FromValue(string value) => new(value);

@@ -29,6 +29,8 @@ type AuditLogEvent struct {
 	S3GatewaySessionIssued *AuditLogEventS3GatewaySessionIssuedVariant `json:"-"`
 	// S3GatewayGateDenied is set when Type is AuditLogEventS3GatewayGateDenied.
 	S3GatewayGateDenied *AuditLogEventS3GatewayGateDeniedVariant `json:"-"`
+	// S3GatewayAccessSummary is set when Type is AuditLogEventS3GatewayAccessSummary.
+	S3GatewayAccessSummary *AuditLogEventS3GatewayAccessSummaryVariant `json:"-"`
 	// AuthzOrganizationPolicyRevoked is set when Type is AuditLogEventAuthzOrganizationPolicyRevoked.
 	AuthzOrganizationPolicyRevoked *AuditLogEventAuthzOrganizationPolicyRevokedVariant `json:"-"`
 	// AuthzBreakGlassUsed is set when Type is AuditLogEventAuthzBreakGlassUsed.
@@ -55,6 +57,8 @@ type AuditLogEvent struct {
 	ObjectStorageOwnerKeyRevealed *AuditLogEventObjectStorageOwnerKeyRevealedVariant `json:"-"`
 	// ObjectStorageUsageCollected is set when Type is AuditLogEventObjectStorageUsageCollected.
 	ObjectStorageUsageCollected *AuditLogEventObjectStorageUsageCollectedVariant `json:"-"`
+	// ObjectStorageReplicated is set when Type is AuditLogEventObjectStorageReplicated.
+	ObjectStorageReplicated *AuditLogEventObjectStorageReplicatedVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -75,6 +79,7 @@ const (
 	AuditLogEventS3GatewayDecision              AuditLogEventDiscriminator = "s3_gateway_decision"
 	AuditLogEventS3GatewaySessionIssued         AuditLogEventDiscriminator = "s3_gateway_session_issued"
 	AuditLogEventS3GatewayGateDenied            AuditLogEventDiscriminator = "s3_gateway_gate_denied"
+	AuditLogEventS3GatewayAccessSummary         AuditLogEventDiscriminator = "s3_gateway_access_summary"
 	AuditLogEventAuthzOrganizationPolicyRevoked AuditLogEventDiscriminator = "authz_organization_policy_revoked"
 	AuditLogEventAuthzBreakGlassUsed            AuditLogEventDiscriminator = "authz_break_glass_used"
 	AuditLogEventPlatformAdminAction            AuditLogEventDiscriminator = "platform_admin_action"
@@ -88,6 +93,7 @@ const (
 	AuditLogEventContainerAppImageSynced        AuditLogEventDiscriminator = "container_app_image_synced"
 	AuditLogEventObjectStorageOwnerKeyRevealed  AuditLogEventDiscriminator = "object_storage_owner_key_revealed"
 	AuditLogEventObjectStorageUsageCollected    AuditLogEventDiscriminator = "object_storage_usage_collected"
+	AuditLogEventObjectStorageReplicated        AuditLogEventDiscriminator = "object_storage_replicated"
 )
 
 // NewAuditLogEventDataDockOpaEvaluation builds a AuditLogEvent holding the data_dock_opa_evaluation variant.
@@ -118,6 +124,11 @@ func NewAuditLogEventS3GatewaySessionIssued(value AuditLogEventS3GatewaySessionI
 // NewAuditLogEventS3GatewayGateDenied builds a AuditLogEvent holding the s3_gateway_gate_denied variant.
 func NewAuditLogEventS3GatewayGateDenied(value AuditLogEventS3GatewayGateDeniedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventS3GatewayGateDenied, S3GatewayGateDenied: &value}
+}
+
+// NewAuditLogEventS3GatewayAccessSummary builds a AuditLogEvent holding the s3_gateway_access_summary variant.
+func NewAuditLogEventS3GatewayAccessSummary(value AuditLogEventS3GatewayAccessSummaryVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventS3GatewayAccessSummary, S3GatewayAccessSummary: &value}
 }
 
 // NewAuditLogEventAuthzOrganizationPolicyRevoked builds a AuditLogEvent holding the authz_organization_policy_revoked variant.
@@ -185,13 +196,18 @@ func NewAuditLogEventObjectStorageUsageCollected(value AuditLogEventObjectStorag
 	return AuditLogEvent{Type: AuditLogEventObjectStorageUsageCollected, ObjectStorageUsageCollected: &value}
 }
 
+// NewAuditLogEventObjectStorageReplicated builds a AuditLogEvent holding the object_storage_replicated variant.
+func NewAuditLogEventObjectStorageReplicated(value AuditLogEventObjectStorageReplicatedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventObjectStorageReplicated, ObjectStorageReplicated: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the AuditLogEvent* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated:
 		return true
 	}
 	return false
@@ -240,6 +256,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "s3_gateway_gate_denied", u.S3GatewayGateDenied)
+	case AuditLogEventS3GatewayAccessSummary:
+		if u.S3GatewayAccessSummary == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "s3_gateway_access_summary", u.S3GatewayAccessSummary)
 	case AuditLogEventAuthzOrganizationPolicyRevoked:
 		if u.AuthzOrganizationPolicyRevoked == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -305,6 +326,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "object_storage_usage_collected", u.ObjectStorageUsageCollected)
+	case AuditLogEventObjectStorageReplicated:
+		if u.ObjectStorageReplicated == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "object_storage_replicated", u.ObjectStorageReplicated)
 	}
 
 	if len(u.raw) > 0 {
@@ -350,6 +376,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventS3GatewayGateDenied:
 		u.S3GatewayGateDenied = new(AuditLogEventS3GatewayGateDeniedVariant)
 		return json.Unmarshal(data, u.S3GatewayGateDenied)
+	case AuditLogEventS3GatewayAccessSummary:
+		u.S3GatewayAccessSummary = new(AuditLogEventS3GatewayAccessSummaryVariant)
+		return json.Unmarshal(data, u.S3GatewayAccessSummary)
 	case AuditLogEventAuthzOrganizationPolicyRevoked:
 		u.AuthzOrganizationPolicyRevoked = new(AuditLogEventAuthzOrganizationPolicyRevokedVariant)
 		return json.Unmarshal(data, u.AuthzOrganizationPolicyRevoked)
@@ -389,6 +418,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventObjectStorageUsageCollected:
 		u.ObjectStorageUsageCollected = new(AuditLogEventObjectStorageUsageCollectedVariant)
 		return json.Unmarshal(data, u.ObjectStorageUsageCollected)
+	case AuditLogEventObjectStorageReplicated:
+		u.ObjectStorageReplicated = new(AuditLogEventObjectStorageReplicatedVariant)
+		return json.Unmarshal(data, u.ObjectStorageReplicated)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

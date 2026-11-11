@@ -32,6 +32,11 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     /// unless explicitly opted in.
     pub expose_to_internet: Option<bool>,
 
+    /// Extensions to enable from the platform catalog, by name. Each must be
+    /// offered for the chosen `engine` (PostGIS extensions need the `postgis`
+    /// engine). Absent or empty enables none.
+    pub extensions: Option<Vec<String>>,
+
     /// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
     pub name: String,
 
@@ -76,6 +81,7 @@ impl CreateManagedPostgresqlCrdRequestBody {
             description: None,
             engine: None,
             expose_to_internet: None,
+            extensions: None,
             name: name.into(),
             node_tier: None,
             pitr: None,
@@ -165,6 +171,13 @@ impl CreateManagedPostgresqlCrdRequestBody {
         self
     }
 
+    /// Sets `extensions`.
+    #[must_use]
+    pub fn extensions(mut self, extensions: impl Into<Vec<String>>) -> Self {
+        self.extensions = Some(extensions.into());
+        self
+    }
+
     /// Sets `node_tier`.
     #[must_use]
     pub fn node_tier(mut self, node_tier: impl Into<NodeTier>) -> Self {
@@ -247,14 +260,15 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
         let field_5 = fields.nullable("description")?;
         let field_6 = fields.optional("engine")?;
         let field_7 = fields.optional("expose_to_internet")?;
-        let field_8 = fields.required("name")?;
-        let field_9 = fields.optional("node_tier")?;
-        let field_10 = fields.nullable("pitr")?;
-        let field_11 = fields.nullable("restore")?;
-        let field_12 = fields.optional("storage_capacity")?;
-        let field_13 = fields.optional("tags")?;
-        let field_14 = fields.optional("version")?;
-        let field_15 = fields.nullable("volume_backend")?;
+        let field_8 = fields.optional("extensions")?;
+        let field_9 = fields.required("name")?;
+        let field_10 = fields.optional("node_tier")?;
+        let field_11 = fields.nullable("pitr")?;
+        let field_12 = fields.nullable("restore")?;
+        let field_13 = fields.optional("storage_capacity")?;
+        let field_14 = fields.optional("tags")?;
+        let field_15 = fields.optional("version")?;
+        let field_16 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_placement: field_0,
@@ -265,14 +279,15 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
             description: field_5,
             engine: field_6,
             expose_to_internet: field_7,
-            name: field_8,
-            node_tier: field_9,
-            pitr: field_10,
-            restore: field_11,
-            storage_capacity: field_12,
-            tags: field_13,
-            version: field_14,
-            volume_backend: field_15,
+            extensions: field_8,
+            name: field_9,
+            node_tier: field_10,
+            pitr: field_11,
+            restore: field_12,
+            storage_capacity: field_13,
+            tags: field_14,
+            version: field_15,
+            volume_backend: field_16,
             extra: rest,
         })
     }
@@ -291,6 +306,7 @@ impl crate::models::codec::Encode for CreateManagedPostgresqlCrdRequestBody {
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "engine", &self.engine)?;
         crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
+        crate::models::codec::put_some(out, "extensions", &self.extensions)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
         crate::models::codec::put_some(out, "pitr", &self.pitr)?;

@@ -10,6 +10,7 @@ import cloud.hyperfluid.models.CreateSecretRequestBody;
 import cloud.hyperfluid.models.DeleteDirectoryResponse;
 import cloud.hyperfluid.models.ListSecretsResponse;
 import cloud.hyperfluid.models.SecretMetadataResponse;
+import cloud.hyperfluid.models.SecretOrigin;
 import cloud.hyperfluid.models.SecretType;
 import cloud.hyperfluid.models.SecretValueResponse;
 import cloud.hyperfluid.models.UpdateSecretRequestBody;
@@ -132,13 +133,17 @@ public final class Secrets {
         if (value4 != null) {
             url.addQueryParameter("secret_type", Utils.serializeQueryParam(value4));
         }
-        Long value5 = options.limit().orElse(null);
+        SecretOrigin value5 = options.origin().orElse(null);
         if (value5 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value5));
+            url.addQueryParameter("origin", Utils.serializeQueryParam(value5));
         }
-        Long value6 = options.offset().orElse(null);
+        Long value6 = options.limit().orElse(null);
         if (value6 != null) {
-            url.addQueryParameter("offset", Utils.serializeQueryParam(value6));
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value6));
+        }
+        Long value7 = options.offset().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("offset", Utils.serializeQueryParam(value7));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
@@ -314,6 +319,14 @@ public final class Secrets {
         String value3 = options.prefix().orElse(null);
         if (value3 != null) {
             url.addQueryParameter("prefix", value3);
+        }
+        SecretType value4 = options.secretType().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("secret_type", Utils.serializeQueryParam(value4));
+        }
+        SecretOrigin value5 = options.origin().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("origin", Utils.serializeQueryParam(value5));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")

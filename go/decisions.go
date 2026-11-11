@@ -18,7 +18,7 @@ type Decisions struct {
 //
 // Ask an organization's own decision `ModelServing` one or more closed
 // questions about a state.
-func (a *Decisions) DecideModelServing(ctx context.Context, organizationID uuid.UUID, name string, decisionRequest DecisionRequest, opts ...RequestOption) (*DecisionResponse, error) {
+func (a *Decisions) DecideModelServing(ctx context.Context, organizationID uuid.UUID, name string, systemOneRequest SystemOneRequest, opts ...RequestOption) (*SystemOneResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/model-servings/{name}/decisions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetPathParam("name", name)
@@ -32,8 +32,8 @@ func (a *Decisions) DecideModelServing(ctx context.Context, organizationID uuid.
 		"503": errorSchema[APIErrorBody],
 		"504": errorSchema[APIErrorBody],
 	}
-	req.SetJSONBody(decisionRequest)
-	var out DecisionResponse
+	req.SetJSONBody(systemOneRequest)
+	var out SystemOneResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
@@ -45,7 +45,7 @@ func (a *Decisions) DecideModelServing(ctx context.Context, organizationID uuid.
 // Ask a platform shared decision model (e.g. `decide-s`) one or more closed
 // questions about a state. Metered and, when priced, debited per decision
 // to the calling organization by the gateway (§7).
-func (a *Decisions) DecideSharedModel(ctx context.Context, organizationID uuid.UUID, name string, decisionRequest DecisionRequest, opts ...RequestOption) (*DecisionResponse, error) {
+func (a *Decisions) DecideSharedModel(ctx context.Context, organizationID uuid.UUID, name string, systemOneRequest SystemOneRequest, opts ...RequestOption) (*SystemOneResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/shared-models/{name}/decisions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetPathParam("name", name)
@@ -59,8 +59,8 @@ func (a *Decisions) DecideSharedModel(ctx context.Context, organizationID uuid.U
 		"503": errorSchema[APIErrorBody],
 		"504": errorSchema[APIErrorBody],
 	}
-	req.SetJSONBody(decisionRequest)
-	var out DecisionResponse
+	req.SetJSONBody(systemOneRequest)
+	var out SystemOneResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

@@ -12,7 +12,7 @@ class DataDockSearchResultItem(BaseModel):
     """The `DataDockSearchResultItem` object."""
 
     record: t.Any
-    """The matching record (columns as indexed)."""
+    """The matching record, narrowed to `return_columns` (`columns` by default)."""
 
     score: float
     """Fused relevance score (higher = more relevant)."""

@@ -24,6 +24,8 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final ManagedPostgreSqLsManagedPostgresqlsExtensions extensions;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -32,6 +34,8 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
     public ManagedPostgreSqLsManagedPostgresqls(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.extensions = new ManagedPostgreSqLsManagedPostgresqlsExtensions(client);
     }
 
     /**
@@ -41,6 +45,15 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code extensions} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgreSqLsManagedPostgresqlsExtensions extensions() {
+        return extensions;
     }
 
     /**
@@ -387,6 +400,15 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code extensions} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgreSqLsManagedPostgresqlsExtensions.WithRawResponse extensions() {
+            return ManagedPostgreSqLsManagedPostgresqls.this.extensions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}}.

@@ -7,15 +7,15 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .decision_question import DecisionQuestion, DecisionQuestionParam
+    from .system_one_question import SystemOneQuestion, SystemOneQuestionParam
 
 
 @dataclasses.dataclass(kw_only=True)
 class DecideStepConfig(BaseModel):
     """A rows-mode decide step added after a document pipeline's text extraction."""
 
-    questions: list[DecisionQuestion]
-    """Each question needs an id `[a-z0-9_]{1,32}`."""
+    questions: dict[str, SystemOneQuestion]
+    """System One questions keyed by question id `[a-z0-9_]{1,32}`."""
 
     url: str
     """Per-model gateway URL `<gw>/v1/organizations/<org>/(models|shared-models)/<model>`.
@@ -30,8 +30,8 @@ class DecideStepConfig(BaseModel):
 
 
 class _DecideStepConfigParamRequired(t.TypedDict):
-    questions: t.Sequence[DecisionQuestion | DecisionQuestionParam]
-    """Each question needs an id `[a-z0-9_]{1,32}`."""
+    questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam]
+    """System One questions keyed by question id `[a-z0-9_]{1,32}`."""
 
     url: str
     """Per-model gateway URL `<gw>/v1/organizations/<org>/(models|shared-models)/<model>`.

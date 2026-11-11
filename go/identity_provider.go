@@ -12,7 +12,8 @@ type IdentityProvider struct {
 	// Stable identifier and Keycloak alias (e.g. `github`).
 	Alias string `json:"alias"`
 
-	ClientID string `json:"client_id"`
+	// OAuth client ID; absent for a SAML provider.
+	ClientID *string `json:"client_id,omitempty"`
 
 	DisplayName string `json:"display_name"`
 
@@ -20,8 +21,18 @@ type IdentityProvider struct {
 
 	Kind IdentityProviderKind `json:"kind"`
 
+	// Pushed into the organization by the platform administrator: shown, but
+	// it cannot be edited or deleted here.
+	ManagedByPlatform bool `json:"managed_by_platform"`
+
 	// Issuer/base URL, present only for a custom OIDC provider.
 	OidcBaseURL *string `json:"oidc_base_url,omitempty"`
+
+	Saml *SamlSettings `json:"saml,omitempty"`
+
+	// Disabled by the platform while one of its providers owns this
+	// organization's sign-in; re-enabled by the platform when it lets go.
+	SuspendedByPlatform bool `json:"suspended_by_platform"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -34,11 +45,11 @@ func (v *IdentityProvider) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "IdentityProvider", "alias", "client_id", "display_name", "enabled", "kind")
+	fields, err := objectFields(data, "IdentityProvider", "alias", "display_name", "enabled", "kind", "managed_by_platform", "suspended_by_platform")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alias", "client_id", "display_name", "enabled", "kind", "oidc_base_url")
+	v.ExtraFields = extraFields(fields, "alias", "client_id", "display_name", "enabled", "kind", "managed_by_platform", "oidc_base_url", "saml", "suspended_by_platform")
 	return nil
 }
 

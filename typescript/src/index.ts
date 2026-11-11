@@ -377,6 +377,7 @@ export { ManagedPostgreSqLsHarbors } from "./api/managedPostgreSqLsHarbors.js";
 export { ManagedPostgreSqLsHarborsManagedPostgresqls } from "./api/managedPostgreSqLsHarborsManagedPostgresqls.js";
 export { ManagedPostgreSqLsManagedPostgresqls } from "./api/managedPostgreSqLsManagedPostgresqls.js";
 export type { ManagedPostgreSqLsManagedPostgresqlsListLogsOptions } from "./api/managedPostgreSqLsManagedPostgresqls.js";
+export { ManagedPostgreSqLsManagedPostgresqlsExtensions } from "./api/managedPostgreSqLsManagedPostgresqlsExtensions.js";
 export { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 export { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
 export type { ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions } from "./api/managedPostgresqlBackups.js";

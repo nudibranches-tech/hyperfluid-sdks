@@ -29,6 +29,11 @@ pub struct DataDockSearchRequest {
     /// Text to search for; used for both keyword (BM25) and semantic legs.
     pub query: String,
 
+    /// Columns each returned record carries; defaults to `columns`. List what a
+    /// reader needs beside the searched text, such as a document name or an id.
+    /// A row's `rls_labels` are never returned (#3788).
+    pub return_columns: Option<Option<Vec<String>>>,
+
     /// Schema containing the table.
     pub schema: String,
 
@@ -55,6 +60,7 @@ impl DataDockSearchRequest {
             limit: None,
             max_bytes: None,
             query: query.into(),
+            return_columns: None,
             schema: schema.into(),
             table: table.into(),
             extra: serde_json::Map::new(),
@@ -88,6 +94,20 @@ impl DataDockSearchRequest {
         self.max_bytes = Some(None);
         self
     }
+
+    /// Sets `return_columns`.
+    #[must_use]
+    pub fn return_columns(mut self, return_columns: impl Into<Vec<String>>) -> Self {
+        self.return_columns = Some(Some(return_columns.into()));
+        self
+    }
+
+    /// Sends `return_columns` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_return_columns(mut self) -> Self {
+        self.return_columns = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for DataDockSearchRequest {
@@ -98,8 +118,9 @@ impl crate::models::codec::Decode for DataDockSearchRequest {
         let field_2 = fields.nullable("limit")?;
         let field_3 = fields.nullable("max_bytes")?;
         let field_4 = fields.required("query")?;
-        let field_5 = fields.required("schema")?;
-        let field_6 = fields.required("table")?;
+        let field_5 = fields.nullable("return_columns")?;
+        let field_6 = fields.required("schema")?;
+        let field_7 = fields.required("table")?;
         let rest = fields.rest()?;
         Ok(Self {
             catalog: field_0,
@@ -107,8 +128,9 @@ impl crate::models::codec::Decode for DataDockSearchRequest {
             limit: field_2,
             max_bytes: field_3,
             query: field_4,
-            schema: field_5,
-            table: field_6,
+            return_columns: field_5,
+            schema: field_6,
+            table: field_7,
             extra: rest,
         })
     }
@@ -124,6 +146,7 @@ impl crate::models::codec::Encode for DataDockSearchRequest {
         crate::models::codec::put_some(out, "limit", &self.limit)?;
         crate::models::codec::put_some(out, "max_bytes", &self.max_bytes)?;
         out.put("query", &self.query)?;
+        crate::models::codec::put_some(out, "return_columns", &self.return_columns)?;
         out.put("schema", &self.schema)?;
         out.put("table", &self.table)?;
         crate::models::codec::flatten(out, &self.extra)

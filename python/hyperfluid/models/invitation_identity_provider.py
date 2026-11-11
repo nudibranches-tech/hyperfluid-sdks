@@ -15,3 +15,7 @@ class InvitationIdentityProvider(BaseModel):
     alias: str
 
     display_name: str
+
+    enforced: bool
+    """The organization signs in only through this provider (a platform
+    provider in exclusive mode): the invite page offers no password form."""

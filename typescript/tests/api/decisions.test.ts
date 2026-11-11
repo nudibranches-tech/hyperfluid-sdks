@@ -1,20 +1,22 @@
 // this file is @generated
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseJson, DecisionRequestSerializer } from "../../src/index.js";
+import { parseJson, SystemOneRequestSerializer } from "../../src/index.js";
 import { mock } from "./mock.js";
 
 test("decisions.decide_model_serving", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"answers":[{"index":-2147483648,"options":[{"label":"sample","probability":12345.6789012345}],"type":"score"}],"id":"sample","model":"sample","object":"sample","usage":{"decisions":2147483647,"prompt_tokens":-9007199254740993}}',
+    body: '{"answers":{"alpha":{"type":"choice","choice":"sample","confidence":0.1,"probabilities":{"alpha":0.1}}},"model":"sample","usage":{"input_tokens":-9007199254740993,"output_tokens":-9007199254740993}}',
   });
   await client.decisions.decideModelServing(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "name",
-    DecisionRequestSerializer.parse(
-      parseJson('{"questions":[{"question":"sample","type":"noul"}],"state":"sample"}')
+    SystemOneRequestSerializer.parse(
+      parseJson(
+        '{"questions":{"alpha":{"type":"choice"}},"state":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}}}'
+      )
     )
   );
   assert.deepEqual(requests, [
@@ -26,13 +28,15 @@ test("decisions.decide_shared_model", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"answers":[{"index":-2147483648,"options":[{"label":"sample","probability":12345.6789012345}],"type":"score"}],"id":"sample","model":"sample","object":"sample","usage":{"decisions":2147483647,"prompt_tokens":-9007199254740993}}',
+    body: '{"answers":{"alpha":{"type":"choice","choice":"sample","confidence":0.1,"probabilities":{"alpha":0.1}}},"model":"sample","usage":{"input_tokens":-9007199254740993,"output_tokens":-9007199254740993}}',
   });
   await client.decisions.decideSharedModel(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "name",
-    DecisionRequestSerializer.parse(
-      parseJson('{"questions":[{"question":"sample","type":"noul"}],"state":"sample"}')
+    SystemOneRequestSerializer.parse(
+      parseJson(
+        '{"questions":{"alpha":{"type":"choice"}},"state":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}}}'
+      )
     )
   );
   assert.deepEqual(requests, [

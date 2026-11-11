@@ -22,6 +22,7 @@ func (a *IcebergCreateSchema) CreateDataContainerIcebergSchema(ctx context.Conte
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createMedallionSchemaRequest)

@@ -40,7 +40,7 @@ impl IcebergDeleteSchema {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
     pub fn delete_data_container_iceberg_schema(
         &self,
         data_container_id: uuid::Uuid,

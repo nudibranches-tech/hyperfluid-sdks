@@ -8,10 +8,12 @@ import "encoding/json"
 type CreateIdentityProviderRequest struct {
 	Alias string `json:"alias"`
 
-	ClientID string `json:"client_id"`
+	// Required for `github`, `google` and `oidc`; must be absent for `saml`.
+	ClientID *string `json:"client_id,omitempty"`
 
-	// Required on create; pushed to Keycloak and never stored console-side.
-	ClientSecret string `json:"client_secret"`
+	// Required for `github`, `google` and `oidc`; pushed to Keycloak and never
+	// stored console-side. Must be absent for `saml`.
+	ClientSecret *string `json:"client_secret,omitempty"`
 
 	DisplayName string `json:"display_name"`
 
@@ -21,6 +23,8 @@ type CreateIdentityProviderRequest struct {
 
 	// Required when `kind` is `oidc`.
 	OidcBaseURL *string `json:"oidc_base_url,omitempty"`
+
+	Saml *SamlSettings `json:"saml,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -33,11 +37,11 @@ func (v *CreateIdentityProviderRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CreateIdentityProviderRequest", "alias", "client_id", "client_secret", "display_name", "kind")
+	fields, err := objectFields(data, "CreateIdentityProviderRequest", "alias", "display_name", "kind")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alias", "client_id", "client_secret", "display_name", "enabled", "kind", "oidc_base_url")
+	v.ExtraFields = extraFields(fields, "alias", "client_id", "client_secret", "display_name", "enabled", "kind", "oidc_base_url", "saml")
 	return nil
 }
 

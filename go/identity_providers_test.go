@@ -10,26 +10,32 @@ import (
 import "github.com/google/uuid"
 
 func TestIdentityProviders_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}]`)
+	client, requests := mock(200, "application/json", `{"providers":[{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}],"sign_in_enforced_by_platform":true}`)
 	call(t, client.IdentityProviders().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers")
 }
 
 func TestIdentityProviders_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}`)
-	call(t, client.IdentityProviders().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateIdentityProviderRequest](t, `{"alias":"sample","client_id":"sample","client_secret":"sample","display_name":"sample","kind":"github"}`))
+	client, requests := mock(200, "application/json", `{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}`)
+	call(t, client.IdentityProviders().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateIdentityProviderRequest](t, `{"alias":"sample","display_name":"sample","kind":"oidc"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers")
 }
 
+func TestIdentityProviders_SamlMetadata(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"signing_certificates":["sample"]}`)
+	call(t, client.IdentityProviders().SamlMetadata, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.ImportSamlMetadataRequest](t, `{"metadata_xml":"sample"}`))
+	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/saml-metadata")
+}
+
 func TestIdentityProviders_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}`)
+	client, requests := mock(200, "application/json", `{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}`)
 	call(t, client.IdentityProviders().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "alias")
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/alias")
 }
 
 func TestIdentityProviders_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}`)
-	call(t, client.IdentityProviders().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "alias", decode[hyperfluid.UpdateIdentityProviderRequest](t, `{"client_id":"sample","display_name":"sample"}`))
+	client, requests := mock(200, "application/json", `{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}`)
+	call(t, client.IdentityProviders().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "alias", decode[hyperfluid.UpdateIdentityProviderRequest](t, `{"display_name":"sample"}`))
 	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/alias")
 }
 

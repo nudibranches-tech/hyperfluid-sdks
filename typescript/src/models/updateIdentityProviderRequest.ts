@@ -1,9 +1,11 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
+import { type SamlSettings, SamlSettingsSerializer } from "./samlSettings.js";
 
 export interface UpdateIdentityProviderRequest {
-  clientId: string;
+  /** Required for `github`, `google` and `oidc`; must be absent for `saml`. */
+  clientId?: string | null | undefined;
   /**
    * Optional on update — when omitted or empty, the secret already stored in
    * Keycloak is left untouched.
@@ -12,6 +14,7 @@ export interface UpdateIdentityProviderRequest {
   displayName: string;
   enabled?: boolean | undefined;
   oidcBaseUrl?: string | null | undefined;
+  saml?: SamlSettings | null | undefined;
 }
 
 /** Converts `UpdateIdentityProviderRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -25,8 +28,12 @@ export const UpdateIdentityProviderRequestSerializer = {
         "display_name",
         "enabled",
         "oidc_base_url",
+        "saml",
       ]),
-      clientId: decodeString(json["client_id"], path, "client_id"),
+      clientId:
+        json["client_id"] != null
+          ? decodeString(json["client_id"], path, "client_id")
+          : json["client_id"],
       clientSecret:
         json["client_secret"] != null
           ? decodeString(json["client_secret"], path, "client_secret")
@@ -40,6 +47,10 @@ export const UpdateIdentityProviderRequestSerializer = {
         json["oidc_base_url"] != null
           ? decodeString(json["oidc_base_url"], path, "oidc_base_url")
           : json["oidc_base_url"],
+      saml:
+        json["saml"] != null
+          ? SamlSettingsSerializer.parse(json["saml"], decodePath(path, "saml"))
+          : json["saml"],
     };
   },
 
@@ -51,12 +62,15 @@ export const UpdateIdentityProviderRequestSerializer = {
         "displayName",
         "enabled",
         "oidcBaseUrl",
+        "saml",
       ]),
       client_id: value.clientId,
       client_secret: value.clientSecret,
       display_name: value.displayName,
       enabled: value.enabled,
       oidc_base_url: value.oidcBaseUrl,
+      saml:
+        value.saml != null ? SamlSettingsSerializer.serialize(value.saml) : value.saml,
     };
   },
 };

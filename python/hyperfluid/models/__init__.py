@@ -207,6 +207,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_object_storage_owner_key_revealed_variant import (
         AuditLogEventObjectStorageOwnerKeyRevealedVariant,
     )
+    from .audit_log_event_object_storage_replicated_variant import (
+        AuditLogEventObjectStorageReplicatedVariant,
+    )
     from .audit_log_event_object_storage_usage_collected_variant import (
         AuditLogEventObjectStorageUsageCollectedVariant,
     )
@@ -215,6 +218,9 @@ if _t.TYPE_CHECKING:
     )
     from .audit_log_event_runtime_security_alert_variant import (
         AuditLogEventRuntimeSecurityAlertVariant,
+    )
+    from .audit_log_event_s3_gateway_access_summary_variant import (
+        AuditLogEventS3GatewayAccessSummaryVariant,
     )
     from .audit_log_event_s3_gateway_decision_variant import (
         AuditLogEventS3GatewayDecisionVariant,
@@ -810,17 +816,13 @@ if _t.TYPE_CHECKING:
     from .data_verb_decision import DataVerbDecision
     from .decide_sensitivity import DecideSensitivity, DecideSensitivityParam
     from .decide_step_config import DecideStepConfig, DecideStepConfigParam
-    from .decision_answer import DecisionAnswer
-    from .decision_question import DecisionQuestion, DecisionQuestionParam
-    from .decision_request import DecisionRequest, DecisionRequestParam
-    from .decision_response import DecisionResponse
     from .decision_runner import DecisionRunner, DecisionRunnerLiteral
     from .decision_serving_config import (
         DecisionServingConfig,
         DecisionServingConfigParam,
     )
     from .decision_surface import DecisionSurface, DecisionSurfaceLiteral
-    from .decision_usage import DecisionUsage
+    from .declared_extension import DeclaredExtension
     from .declared_link import DeclaredLink
     from .declared_network import DeclaredNetwork
     from .deduping_strategy import DedupingStrategy, DedupingStrategyParam
@@ -888,6 +890,11 @@ if _t.TYPE_CHECKING:
     from .execute_request import ExecuteRequest, ExecuteRequestParam
     from .exposed_table_ref import ExposedTableRef, ExposedTableRefParam
     from .exposure_mode import ExposureMode, ExposureModeLiteral
+    from .extension_catalog_item import ExtensionCatalogItem
+    from .extension_ensure import ExtensionEnsure, ExtensionEnsureLiteral
+    from .extension_phase import ExtensionPhase, ExtensionPhaseLiteral
+    from .extension_request_item import ExtensionRequestItem, ExtensionRequestItemParam
+    from .extension_status import ExtensionStatus
     from .faker_field_type import FakerFieldType
     from .faker_schema_overview import FakerSchemaOverview
     from .faker_table_field_options import (
@@ -1060,6 +1067,7 @@ if _t.TYPE_CHECKING:
         IdentityProviderKind,
         IdentityProviderKindLiteral,
     )
+    from .identity_provider_list import IdentityProviderList
     from .image_posture import ImagePosture
     from .image_ref import ImageRef
     from .image_scan import ImageScan
@@ -1072,6 +1080,10 @@ if _t.TYPE_CHECKING:
     from .import_api_extra_filter import ImportApiExtraFilter, ImportApiExtraFilterParam
     from .import_column_type import ImportColumnType, ImportColumnTypeLiteral
     from .import_file_format import ImportFileFormat, ImportFileFormatLiteral
+    from .import_saml_metadata_request import (
+        ImportSamlMetadataRequest,
+        ImportSamlMetadataRequestParam,
+    )
     from .imported_column import ImportedColumn
     from .inbound_email_destination_config import (
         InboundEmailDestinationConfig,
@@ -1112,6 +1124,10 @@ if _t.TYPE_CHECKING:
         InternetExposureStateLiteral,
     )
     from .invitation_delivery import InvitationDelivery, InvitationDeliveryLiteral
+    from .invitation_email_status import (
+        InvitationEmailStatus,
+        InvitationEmailStatusLiteral,
+    )
     from .invitation_identity_provider import InvitationIdentityProvider
     from .invitation_link import InvitationLink
     from .invitation_preview import InvitationPreview
@@ -1176,6 +1192,9 @@ if _t.TYPE_CHECKING:
     from .managed_postgresql_backup_response import ManagedPostgresqlBackupResponse
     from .managed_postgresql_backups_page import ManagedPostgresqlBackupsPage
     from .managed_postgresql_crd_spec_response import ManagedPostgresqlCrdSpecResponse
+    from .managed_postgresql_extensions_response import (
+        ManagedPostgresqlExtensionsResponse,
+    )
     from .managed_postgresql_import_compression import (
         ManagedPostgresqlImportCompression,
         ManagedPostgresqlImportCompressionLiteral,
@@ -1272,9 +1291,11 @@ if _t.TYPE_CHECKING:
     from .node_tier import NodeTier, NodeTierLiteral
     from .normalized_message import NormalizedMessage
     from .notification_channel_dto import NotificationChannelDto
+    from .noul_criteria import NoulCriteria, NoulCriteriaParam
     from .object_delete_failure import ObjectDeleteFailure
     from .object_instance import ObjectInstance
     from .object_storage_owner_key_revealed_log import ObjectStorageOwnerKeyRevealedLog
+    from .object_storage_replicated_log import ObjectStorageReplicatedLog
     from .object_storage_usage_collected_log import ObjectStorageUsageCollectedLog
     from .object_type import ObjectType
     from .object_type_with_properties import ObjectTypeWithProperties
@@ -1297,7 +1318,6 @@ if _t.TYPE_CHECKING:
     from .open_data_column_response import OpenDataColumnResponse
     from .open_data_dataset_response import OpenDataDatasetResponse
     from .open_data_source_config import OpenDataSourceConfig, OpenDataSourceConfigParam
-    from .option_probability import OptionProbability
     from .org import Org
     from .org_cve_policy_view import OrgCvePolicyView
     from .org_feature import OrgFeature, OrgFeatureLiteral
@@ -1482,7 +1502,6 @@ if _t.TYPE_CHECKING:
     from .query_run_error import QueryRunError
     from .query_run_status import QueryRunStatus, QueryRunStatusLiteral
     from .question_info import QuestionInfo
-    from .question_kind import QuestionKind, QuestionKindLiteral
     from .question_option import QuestionOption
     from .question_reply_request import QuestionReplyRequest, QuestionReplyRequestParam
     from .quota_capacity_dimension import (
@@ -1598,11 +1617,15 @@ if _t.TYPE_CHECKING:
         RuntimeAlertPriorityLiteral,
     )
     from .runtime_security_alert_log import RuntimeSecurityAlertLog
+    from .s3_gateway_access_summary_log import S3GatewayAccessSummaryLog
     from .s3_gateway_decision_log import S3GatewayDecisionLog
     from .s3_gateway_gate_denied_log import S3GatewayGateDeniedLog
     from .s3_gateway_session_issued_log import S3GatewaySessionIssuedLog
     from .s3_key_list_entry import S3KeyListEntry
     from .s3_session_credentials import S3SessionCredentials
+    from .saml_metadata import SamlMetadata
+    from .saml_name_id_format import SamlNameIdFormat, SamlNameIdFormatLiteral
+    from .saml_settings import SamlSettings, SamlSettingsParam
     from .saved_queries_page import SavedQueriesPage
     from .saved_query import SavedQuery
     from .saved_query_sort import SavedQuerySort, SavedQuerySortLiteral
@@ -1620,6 +1643,7 @@ if _t.TYPE_CHECKING:
     from .secret_manager_ref import SecretManagerRef, SecretManagerRefParam
     from .secret_manager_type import SecretManagerType, SecretManagerTypeLiteral
     from .secret_metadata_response import SecretMetadataResponse
+    from .secret_origin import SecretOrigin, SecretOriginLiteral
     from .secret_ref import SecretRef, SecretRefParam
     from .secret_ref_input import SecretRefInput, SecretRefInputParam
     from .secret_ref_spec_response import SecretRefSpecResponse
@@ -1668,6 +1692,10 @@ if _t.TYPE_CHECKING:
     )
     from .set_bindings_body import SetBindingsBody, SetBindingsBodyParam
     from .set_key_budget_body import SetKeyBudgetBody, SetKeyBudgetBodyParam
+    from .set_managed_postgresql_extensions_request_body import (
+        SetManagedPostgresqlExtensionsRequestBody,
+        SetManagedPostgresqlExtensionsRequestBodyParam,
+    )
     from .set_org_settings_body import SetOrgSettingsBody, SetOrgSettingsBodyParam
     from .set_organization_logs_retention_request_body import (
         SetOrganizationLogsRetentionRequestBody,
@@ -1740,6 +1768,26 @@ if _t.TYPE_CHECKING:
     )
     from .sync_image_source_response import SyncImageSourceResponse
     from .sync_policy import SyncPolicy, SyncPolicyLiteral
+    from .system_one_answer import SystemOneAnswer
+    from .system_one_answer_choice_variant import SystemOneAnswerChoiceVariant
+    from .system_one_answer_noul_variant import SystemOneAnswerNoulVariant
+    from .system_one_answer_score_variant import SystemOneAnswerScoreVariant
+    from .system_one_question import SystemOneQuestion, SystemOneQuestionParam
+    from .system_one_question_choice_variant import (
+        SystemOneQuestionChoiceVariant,
+        SystemOneQuestionChoiceVariantParam,
+    )
+    from .system_one_question_noul_variant import (
+        SystemOneQuestionNoulVariant,
+        SystemOneQuestionNoulVariantParam,
+    )
+    from .system_one_question_score_variant import (
+        SystemOneQuestionScoreVariant,
+        SystemOneQuestionScoreVariantParam,
+    )
+    from .system_one_request import SystemOneRequest, SystemOneRequestParam
+    from .system_one_response import SystemOneResponse
+    from .system_one_usage import SystemOneUsage
     from .table_classification_response import TableClassificationResponse
     from .table_column_response import TableColumnResponse
     from .table_data_product_response import TableDataProductResponse
@@ -2233,9 +2281,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
     "AuditLogEventObjectStorageOwnerKeyRevealedVariant": "audit_log_event_object_storage_owner_key_revealed_variant",
+    "AuditLogEventObjectStorageReplicatedVariant": "audit_log_event_object_storage_replicated_variant",
     "AuditLogEventObjectStorageUsageCollectedVariant": "audit_log_event_object_storage_usage_collected_variant",
     "AuditLogEventPlatformAdminActionVariant": "audit_log_event_platform_admin_action_variant",
     "AuditLogEventRuntimeSecurityAlertVariant": "audit_log_event_runtime_security_alert_variant",
+    "AuditLogEventS3GatewayAccessSummaryVariant": "audit_log_event_s3_gateway_access_summary_variant",
     "AuditLogEventS3GatewayDecisionVariant": "audit_log_event_s3_gateway_decision_variant",
     "AuditLogEventS3GatewayGateDeniedVariant": "audit_log_event_s3_gateway_gate_denied_variant",
     "AuditLogEventS3GatewaySessionIssuedVariant": "audit_log_event_s3_gateway_session_issued_variant",
@@ -2671,19 +2721,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DecideSensitivityParam": "decide_sensitivity",
     "DecideStepConfig": "decide_step_config",
     "DecideStepConfigParam": "decide_step_config",
-    "DecisionAnswer": "decision_answer",
-    "DecisionQuestion": "decision_question",
-    "DecisionQuestionParam": "decision_question",
-    "DecisionRequest": "decision_request",
-    "DecisionRequestParam": "decision_request",
-    "DecisionResponse": "decision_response",
     "DecisionRunner": "decision_runner",
     "DecisionRunnerLiteral": "decision_runner",
     "DecisionServingConfig": "decision_serving_config",
     "DecisionServingConfigParam": "decision_serving_config",
     "DecisionSurface": "decision_surface",
     "DecisionSurfaceLiteral": "decision_surface",
-    "DecisionUsage": "decision_usage",
+    "DeclaredExtension": "declared_extension",
     "DeclaredLink": "declared_link",
     "DeclaredNetwork": "declared_network",
     "DedupingStrategy": "deduping_strategy",
@@ -2752,6 +2796,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ExposedTableRefParam": "exposed_table_ref",
     "ExposureMode": "exposure_mode",
     "ExposureModeLiteral": "exposure_mode",
+    "ExtensionCatalogItem": "extension_catalog_item",
+    "ExtensionEnsure": "extension_ensure",
+    "ExtensionEnsureLiteral": "extension_ensure",
+    "ExtensionPhase": "extension_phase",
+    "ExtensionPhaseLiteral": "extension_phase",
+    "ExtensionRequestItem": "extension_request_item",
+    "ExtensionRequestItemParam": "extension_request_item",
+    "ExtensionStatus": "extension_status",
     "FakerFieldType": "faker_field_type",
     "FakerSchemaOverview": "faker_schema_overview",
     "FakerTableFieldOptions": "faker_table_field_options",
@@ -2893,6 +2945,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "IdentityProvider": "identity_provider",
     "IdentityProviderKind": "identity_provider_kind",
     "IdentityProviderKindLiteral": "identity_provider_kind",
+    "IdentityProviderList": "identity_provider_list",
     "ImagePosture": "image_posture",
     "ImageRef": "image_ref",
     "ImageScan": "image_scan",
@@ -2909,6 +2962,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ImportColumnTypeLiteral": "import_column_type",
     "ImportFileFormat": "import_file_format",
     "ImportFileFormatLiteral": "import_file_format",
+    "ImportSamlMetadataRequest": "import_saml_metadata_request",
+    "ImportSamlMetadataRequestParam": "import_saml_metadata_request",
     "ImportedColumn": "imported_column",
     "InboundEmailDestinationConfig": "inbound_email_destination_config",
     "InboundEmailDestinationConfigParam": "inbound_email_destination_config",
@@ -2937,6 +2992,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InternetExposureStateLiteral": "internet_exposure_state",
     "InvitationDelivery": "invitation_delivery",
     "InvitationDeliveryLiteral": "invitation_delivery",
+    "InvitationEmailStatus": "invitation_email_status",
+    "InvitationEmailStatusLiteral": "invitation_email_status",
     "InvitationIdentityProvider": "invitation_identity_provider",
     "InvitationLink": "invitation_link",
     "InvitationPreview": "invitation_preview",
@@ -2992,6 +3049,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgresqlBackupResponse": "managed_postgresql_backup_response",
     "ManagedPostgresqlBackupsPage": "managed_postgresql_backups_page",
     "ManagedPostgresqlCrdSpecResponse": "managed_postgresql_crd_spec_response",
+    "ManagedPostgresqlExtensionsResponse": "managed_postgresql_extensions_response",
     "ManagedPostgresqlImportCompression": "managed_postgresql_import_compression",
     "ManagedPostgresqlImportCompressionLiteral": "managed_postgresql_import_compression",
     "ManagedPostgresqlImportCondition": "managed_postgresql_import_condition",
@@ -3079,10 +3137,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "NodeTierLiteral": "node_tier",
     "NormalizedMessage": "normalized_message",
     "NotificationChannelDto": "notification_channel_dto",
+    "NoulCriteria": "noul_criteria",
+    "NoulCriteriaParam": "noul_criteria",
     "OpaDecisionLog": "opa_decision_log",
     "ObjectDeleteFailure": "object_delete_failure",
     "ObjectInstance": "object_instance",
     "ObjectStorageOwnerKeyRevealedLog": "object_storage_owner_key_revealed_log",
+    "ObjectStorageReplicatedLog": "object_storage_replicated_log",
     "ObjectStorageUsageCollectedLog": "object_storage_usage_collected_log",
     "ObjectType": "object_type",
     "ObjectTypeWithProperties": "object_type_with_properties",
@@ -3103,7 +3164,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpenDataDatasetResponse": "open_data_dataset_response",
     "OpenDataSourceConfig": "open_data_source_config",
     "OpenDataSourceConfigParam": "open_data_source_config",
-    "OptionProbability": "option_probability",
     "Org": "org",
     "OrgCvePolicyView": "org_cve_policy_view",
     "OrgFeature": "org_feature",
@@ -3258,8 +3318,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "QueryRunStatus": "query_run_status",
     "QueryRunStatusLiteral": "query_run_status",
     "QuestionInfo": "question_info",
-    "QuestionKind": "question_kind",
-    "QuestionKindLiteral": "question_kind",
     "QuestionOption": "question_option",
     "QuestionReplyRequest": "question_reply_request",
     "QuestionReplyRequestParam": "question_reply_request",
@@ -3367,11 +3425,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RuntimeAlertPriority": "runtime_alert_priority",
     "RuntimeAlertPriorityLiteral": "runtime_alert_priority",
     "RuntimeSecurityAlertLog": "runtime_security_alert_log",
+    "S3GatewayAccessSummaryLog": "s3_gateway_access_summary_log",
     "S3GatewayDecisionLog": "s3_gateway_decision_log",
     "S3GatewayGateDeniedLog": "s3_gateway_gate_denied_log",
     "S3GatewaySessionIssuedLog": "s3_gateway_session_issued_log",
     "S3KeyListEntry": "s3_key_list_entry",
     "S3SessionCredentials": "s3_session_credentials",
+    "SamlMetadata": "saml_metadata",
+    "SamlNameIdFormat": "saml_name_id_format",
+    "SamlNameIdFormatLiteral": "saml_name_id_format",
+    "SamlSettings": "saml_settings",
+    "SamlSettingsParam": "saml_settings",
     "SavedQueriesPage": "saved_queries_page",
     "SavedQuery": "saved_query",
     "SavedQuerySort": "saved_query_sort",
@@ -3398,6 +3462,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecretManagerType": "secret_manager_type",
     "SecretManagerTypeLiteral": "secret_manager_type",
     "SecretMetadataResponse": "secret_metadata_response",
+    "SecretOrigin": "secret_origin",
+    "SecretOriginLiteral": "secret_origin",
     "SecretRef": "secret_ref",
     "SecretRefParam": "secret_ref",
     "SecretRefInput": "secret_ref_input",
@@ -3449,6 +3515,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetBindingsBodyParam": "set_bindings_body",
     "SetKeyBudgetBody": "set_key_budget_body",
     "SetKeyBudgetBodyParam": "set_key_budget_body",
+    "SetManagedPostgresqlExtensionsRequestBody": "set_managed_postgresql_extensions_request_body",
+    "SetManagedPostgresqlExtensionsRequestBodyParam": "set_managed_postgresql_extensions_request_body",
     "SetOrgSettingsBody": "set_org_settings_body",
     "SetOrgSettingsBodyParam": "set_org_settings_body",
     "SetOrganizationLogsRetentionRequestBody": "set_organization_logs_retention_request_body",
@@ -3512,6 +3580,22 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SyncImageSourceResponse": "sync_image_source_response",
     "SyncPolicy": "sync_policy",
     "SyncPolicyLiteral": "sync_policy",
+    "SystemOneAnswer": "system_one_answer",
+    "SystemOneAnswerChoiceVariant": "system_one_answer_choice_variant",
+    "SystemOneAnswerNoulVariant": "system_one_answer_noul_variant",
+    "SystemOneAnswerScoreVariant": "system_one_answer_score_variant",
+    "SystemOneQuestion": "system_one_question",
+    "SystemOneQuestionParam": "system_one_question",
+    "SystemOneQuestionChoiceVariant": "system_one_question_choice_variant",
+    "SystemOneQuestionChoiceVariantParam": "system_one_question_choice_variant",
+    "SystemOneQuestionNoulVariant": "system_one_question_noul_variant",
+    "SystemOneQuestionNoulVariantParam": "system_one_question_noul_variant",
+    "SystemOneQuestionScoreVariant": "system_one_question_score_variant",
+    "SystemOneQuestionScoreVariantParam": "system_one_question_score_variant",
+    "SystemOneRequest": "system_one_request",
+    "SystemOneRequestParam": "system_one_request",
+    "SystemOneResponse": "system_one_response",
+    "SystemOneUsage": "system_one_usage",
     "TableClassificationResponse": "table_classification_response",
     "TableColumnResponse": "table_column_response",
     "TableDataProductResponse": "table_data_product_response",
@@ -3940,9 +4024,11 @@ __all__ = [
     "AuditLogEventDataDockOpaEvaluationVariant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant",
     "AuditLogEventObjectStorageOwnerKeyRevealedVariant",
+    "AuditLogEventObjectStorageReplicatedVariant",
     "AuditLogEventObjectStorageUsageCollectedVariant",
     "AuditLogEventPlatformAdminActionVariant",
     "AuditLogEventRuntimeSecurityAlertVariant",
+    "AuditLogEventS3GatewayAccessSummaryVariant",
     "AuditLogEventS3GatewayDecisionVariant",
     "AuditLogEventS3GatewayGateDeniedVariant",
     "AuditLogEventS3GatewaySessionIssuedVariant",
@@ -4378,19 +4464,13 @@ __all__ = [
     "DecideSensitivityParam",
     "DecideStepConfig",
     "DecideStepConfigParam",
-    "DecisionAnswer",
-    "DecisionQuestion",
-    "DecisionQuestionParam",
-    "DecisionRequest",
-    "DecisionRequestParam",
-    "DecisionResponse",
     "DecisionRunner",
     "DecisionRunnerLiteral",
     "DecisionServingConfig",
     "DecisionServingConfigParam",
     "DecisionSurface",
     "DecisionSurfaceLiteral",
-    "DecisionUsage",
+    "DeclaredExtension",
     "DeclaredLink",
     "DeclaredNetwork",
     "DedupingStrategy",
@@ -4459,6 +4539,14 @@ __all__ = [
     "ExposedTableRefParam",
     "ExposureMode",
     "ExposureModeLiteral",
+    "ExtensionCatalogItem",
+    "ExtensionEnsure",
+    "ExtensionEnsureLiteral",
+    "ExtensionPhase",
+    "ExtensionPhaseLiteral",
+    "ExtensionRequestItem",
+    "ExtensionRequestItemParam",
+    "ExtensionStatus",
     "FakerFieldType",
     "FakerSchemaOverview",
     "FakerTableFieldOptions",
@@ -4600,6 +4688,7 @@ __all__ = [
     "IdentityProvider",
     "IdentityProviderKind",
     "IdentityProviderKindLiteral",
+    "IdentityProviderList",
     "ImagePosture",
     "ImageRef",
     "ImageScan",
@@ -4616,6 +4705,8 @@ __all__ = [
     "ImportColumnTypeLiteral",
     "ImportFileFormat",
     "ImportFileFormatLiteral",
+    "ImportSamlMetadataRequest",
+    "ImportSamlMetadataRequestParam",
     "ImportedColumn",
     "InboundEmailDestinationConfig",
     "InboundEmailDestinationConfigParam",
@@ -4644,6 +4735,8 @@ __all__ = [
     "InternetExposureStateLiteral",
     "InvitationDelivery",
     "InvitationDeliveryLiteral",
+    "InvitationEmailStatus",
+    "InvitationEmailStatusLiteral",
     "InvitationIdentityProvider",
     "InvitationLink",
     "InvitationPreview",
@@ -4699,6 +4792,7 @@ __all__ = [
     "ManagedPostgresqlBackupResponse",
     "ManagedPostgresqlBackupsPage",
     "ManagedPostgresqlCrdSpecResponse",
+    "ManagedPostgresqlExtensionsResponse",
     "ManagedPostgresqlImportCompression",
     "ManagedPostgresqlImportCompressionLiteral",
     "ManagedPostgresqlImportCondition",
@@ -4786,10 +4880,13 @@ __all__ = [
     "NodeTierLiteral",
     "NormalizedMessage",
     "NotificationChannelDto",
+    "NoulCriteria",
+    "NoulCriteriaParam",
     "OpaDecisionLog",
     "ObjectDeleteFailure",
     "ObjectInstance",
     "ObjectStorageOwnerKeyRevealedLog",
+    "ObjectStorageReplicatedLog",
     "ObjectStorageUsageCollectedLog",
     "ObjectType",
     "ObjectTypeWithProperties",
@@ -4810,7 +4907,6 @@ __all__ = [
     "OpenDataDatasetResponse",
     "OpenDataSourceConfig",
     "OpenDataSourceConfigParam",
-    "OptionProbability",
     "Org",
     "OrgCvePolicyView",
     "OrgFeature",
@@ -4965,8 +5061,6 @@ __all__ = [
     "QueryRunStatus",
     "QueryRunStatusLiteral",
     "QuestionInfo",
-    "QuestionKind",
-    "QuestionKindLiteral",
     "QuestionOption",
     "QuestionReplyRequest",
     "QuestionReplyRequestParam",
@@ -5074,11 +5168,17 @@ __all__ = [
     "RuntimeAlertPriority",
     "RuntimeAlertPriorityLiteral",
     "RuntimeSecurityAlertLog",
+    "S3GatewayAccessSummaryLog",
     "S3GatewayDecisionLog",
     "S3GatewayGateDeniedLog",
     "S3GatewaySessionIssuedLog",
     "S3KeyListEntry",
     "S3SessionCredentials",
+    "SamlMetadata",
+    "SamlNameIdFormat",
+    "SamlNameIdFormatLiteral",
+    "SamlSettings",
+    "SamlSettingsParam",
     "SavedQueriesPage",
     "SavedQuery",
     "SavedQuerySort",
@@ -5105,6 +5205,8 @@ __all__ = [
     "SecretManagerType",
     "SecretManagerTypeLiteral",
     "SecretMetadataResponse",
+    "SecretOrigin",
+    "SecretOriginLiteral",
     "SecretRef",
     "SecretRefParam",
     "SecretRefInput",
@@ -5156,6 +5258,8 @@ __all__ = [
     "SetBindingsBodyParam",
     "SetKeyBudgetBody",
     "SetKeyBudgetBodyParam",
+    "SetManagedPostgresqlExtensionsRequestBody",
+    "SetManagedPostgresqlExtensionsRequestBodyParam",
     "SetOrgSettingsBody",
     "SetOrgSettingsBodyParam",
     "SetOrganizationLogsRetentionRequestBody",
@@ -5219,6 +5323,22 @@ __all__ = [
     "SyncImageSourceResponse",
     "SyncPolicy",
     "SyncPolicyLiteral",
+    "SystemOneAnswer",
+    "SystemOneAnswerChoiceVariant",
+    "SystemOneAnswerNoulVariant",
+    "SystemOneAnswerScoreVariant",
+    "SystemOneQuestion",
+    "SystemOneQuestionParam",
+    "SystemOneQuestionChoiceVariant",
+    "SystemOneQuestionChoiceVariantParam",
+    "SystemOneQuestionNoulVariant",
+    "SystemOneQuestionNoulVariantParam",
+    "SystemOneQuestionScoreVariant",
+    "SystemOneQuestionScoreVariantParam",
+    "SystemOneRequest",
+    "SystemOneRequestParam",
+    "SystemOneResponse",
+    "SystemOneUsage",
     "TableClassificationResponse",
     "TableColumnResponse",
     "TableDataProductResponse",

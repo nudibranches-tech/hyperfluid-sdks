@@ -47,6 +47,17 @@ public final class OrganizationInvitation {
     @JsonProperty("email")
     private String email;
 
+    @JsonProperty("email_error")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> emailError = JsonField.missing();
+
+    @JsonProperty("email_last_attempt_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> emailLastAttemptAt = JsonField.missing();
+
+    @JsonProperty("email_status")
+    private InvitationEmailStatus emailStatus;
+
     @JsonProperty("expires_at")
     private OffsetDateTime expiresAt;
 
@@ -87,6 +98,9 @@ public final class OrganizationInvitation {
         this.createdAt = builder.createdAt;
         this.delivery = builder.delivery;
         this.email = builder.email;
+        this.emailError = builder.emailError;
+        this.emailLastAttemptAt = builder.emailLastAttemptAt;
+        this.emailStatus = builder.emailStatus;
         this.expiresAt = builder.expiresAt;
         this.id = builder.id;
         this.invitedBy = builder.invitedBy;
@@ -118,6 +132,9 @@ public final class OrganizationInvitation {
         builder.createdAt = createdAt;
         builder.delivery = delivery;
         builder.email = email;
+        builder.emailError = emailError;
+        builder.emailLastAttemptAt = emailLastAttemptAt;
+        builder.emailStatus = emailStatus;
         builder.expiresAt = expiresAt;
         builder.id = id;
         builder.invitedBy = invitedBy;
@@ -156,6 +173,34 @@ public final class OrganizationInvitation {
      */
     public String email() {
         return Utils.required(email, "email");
+    }
+
+    /**
+     * Why the latest attempt failed, set only when <code>email_status</code> is <code>failed</code>
+     * .
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> emailError() {
+        return emailError.asOptional();
+    }
+
+    /**
+     * When the invitation e-mail was last attempted, <code>None</code> before any attempt.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> emailLastAttemptAt() {
+        return emailLastAttemptAt.asOptional();
+    }
+
+    /**
+     * The {@code email_status} property.
+     *
+     * @return the value, never null
+     */
+    public InvitationEmailStatus emailStatus() {
+        return Utils.required(emailStatus, "email_status");
     }
 
     /**
@@ -272,6 +317,9 @@ public final class OrganizationInvitation {
         return Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(delivery, that.delivery)
                 && Objects.equals(email, that.email)
+                && Objects.equals(emailError, that.emailError)
+                && Objects.equals(emailLastAttemptAt, that.emailLastAttemptAt)
+                && Objects.equals(emailStatus, that.emailStatus)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(id, that.id)
                 && Objects.equals(invitedBy, that.invitedBy)
@@ -290,6 +338,9 @@ public final class OrganizationInvitation {
                 createdAt,
                 delivery,
                 email,
+                emailError,
+                emailLastAttemptAt,
+                emailStatus,
                 expiresAt,
                 id,
                 invitedBy,
@@ -311,6 +362,12 @@ public final class OrganizationInvitation {
                 + delivery
                 + ", email="
                 + email
+                + ", emailError="
+                + emailError
+                + ", emailLastAttemptAt="
+                + emailLastAttemptAt
+                + ", emailStatus="
+                + emailStatus
                 + ", expiresAt="
                 + expiresAt
                 + ", id="
@@ -339,6 +396,9 @@ public final class OrganizationInvitation {
         private OffsetDateTime createdAt;
         private InvitationDelivery delivery;
         private String email;
+        private JsonField<String> emailError = JsonField.missing();
+        private JsonField<OffsetDateTime> emailLastAttemptAt = JsonField.missing();
+        private InvitationEmailStatus emailStatus;
         private OffsetDateTime expiresAt;
         private UUID id;
         private JsonField<UUID> invitedBy = JsonField.missing();
@@ -382,6 +442,40 @@ public final class OrganizationInvitation {
          */
         public Builder email(String email) {
             this.email = email;
+            return this;
+        }
+
+        /**
+         * Why the latest attempt failed, set only when <code>email_status</code> is <code>failed
+         * </code>.
+         *
+         * @param emailError the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder emailError(String emailError) {
+            this.emailError = JsonField.ofNullable(emailError);
+            return this;
+        }
+
+        /**
+         * When the invitation e-mail was last attempted, <code>None</code> before any attempt.
+         *
+         * @param emailLastAttemptAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder emailLastAttemptAt(OffsetDateTime emailLastAttemptAt) {
+            this.emailLastAttemptAt = JsonField.ofNullable(emailLastAttemptAt);
+            return this;
+        }
+
+        /**
+         * The {@code email_status} property.
+         *
+         * @param emailStatus the value
+         * @return this builder
+         */
+        public Builder emailStatus(InvitationEmailStatus emailStatus) {
+            this.emailStatus = emailStatus;
             return this;
         }
 
@@ -529,6 +623,7 @@ public final class OrganizationInvitation {
         public OrganizationInvitation build() {
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(email, "email");
+            Utils.checkRequired(emailStatus, "email_status");
             Utils.checkRequired(expiresAt, "expires_at");
             Utils.checkRequired(id, "id");
             Utils.checkRequired(organizationId, "organization_id");

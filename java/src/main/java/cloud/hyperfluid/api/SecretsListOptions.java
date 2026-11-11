@@ -1,6 +1,7 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.SecretOrigin;
 import cloud.hyperfluid.models.SecretType;
 
 import java.util.Objects;
@@ -12,6 +13,7 @@ public final class SecretsListOptions {
     private final String tag;
     private final String prefix;
     private final SecretType secretType;
+    private final SecretOrigin origin;
     private final Long limit;
     private final Long offset;
 
@@ -20,6 +22,7 @@ public final class SecretsListOptions {
         this.tag = builder.tag;
         this.prefix = builder.prefix;
         this.secretType = builder.secretType;
+        this.origin = builder.origin;
         this.limit = builder.limit;
         this.offset = builder.offset;
     }
@@ -53,6 +56,7 @@ public final class SecretsListOptions {
         builder.tag = tag;
         builder.prefix = prefix;
         builder.secretType = secretType;
+        builder.origin = origin;
         builder.limit = limit;
         builder.offset = offset;
         return builder;
@@ -96,6 +100,17 @@ public final class SecretsListOptions {
     }
 
     /**
+     * <code>user</code> keeps the secrets people created; <code>platform</code> keeps the
+     * credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail).
+     * Omitted = both.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SecretOrigin> origin() {
+        return Optional.ofNullable(origin);
+    }
+
+    /**
      * The {@code limit} parameter.
      *
      * @return the value, empty when unset
@@ -126,13 +141,14 @@ public final class SecretsListOptions {
                 && Objects.equals(tag, that.tag)
                 && Objects.equals(prefix, that.prefix)
                 && Objects.equals(secretType, that.secretType)
+                && Objects.equals(origin, that.origin)
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(offset, that.offset);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, tag, prefix, secretType, limit, offset);
+        return Objects.hash(name, tag, prefix, secretType, origin, limit, offset);
     }
 
     @Override
@@ -146,6 +162,8 @@ public final class SecretsListOptions {
                 + prefix
                 + ", secretType="
                 + secretType
+                + ", origin="
+                + origin
                 + ", limit="
                 + limit
                 + ", offset="
@@ -159,6 +177,7 @@ public final class SecretsListOptions {
         private String tag;
         private String prefix;
         private SecretType secretType;
+        private SecretOrigin origin;
         private Long limit;
         private Long offset;
 
@@ -206,6 +225,19 @@ public final class SecretsListOptions {
          */
         public Builder secretType(SecretType secretType) {
             this.secretType = secretType;
+            return this;
+        }
+
+        /**
+         * <code>user</code> keeps the secrets people created; <code>platform</code> keeps the
+         * credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail).
+         * Omitted = both.
+         *
+         * @param origin the value, null to leave it out
+         * @return this builder
+         */
+        public Builder origin(SecretOrigin origin) {
+            this.origin = origin;
             return this;
         }
 

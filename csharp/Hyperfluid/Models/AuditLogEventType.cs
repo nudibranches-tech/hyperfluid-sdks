@@ -35,6 +35,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>s3_gateway_gate_denied</c></summary>
     public static AuditLogEventType S3GatewayGateDenied { get; } = new("s3_gateway_gate_denied");
 
+    /// <summary><c>s3_gateway_access_summary</c></summary>
+    public static AuditLogEventType S3GatewayAccessSummary { get; } = new("s3_gateway_access_summary");
+
     /// <summary><c>platform_admin_action</c></summary>
     public static AuditLogEventType PlatformAdminAction { get; } = new("platform_admin_action");
 
@@ -68,6 +71,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>object_storage_usage_collected</c></summary>
     public static AuditLogEventType ObjectStorageUsageCollected { get; } = new("object_storage_usage_collected");
 
+    /// <summary><c>object_storage_replicated</c></summary>
+    public static AuditLogEventType ObjectStorageReplicated { get; } = new("object_storage_replicated");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -79,6 +85,7 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "authz_break_glass_used"
                 or "s3_gateway_session_issued"
                 or "s3_gateway_gate_denied"
+                or "s3_gateway_access_summary"
                 or "platform_admin_action"
                 or "runtime_security_alert"
                 or "trino_query_completed"
@@ -89,7 +96,8 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "virtual_machine_console_session"
                 or "container_app_image_synced"
                 or "object_storage_owner_key_revealed"
-                or "object_storage_usage_collected";
+                or "object_storage_usage_collected"
+                or "object_storage_replicated";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -117,6 +125,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>s3_gateway_gate_denied</c></summary>
         public const string S3GatewayGateDenied = "s3_gateway_gate_denied";
+
+        /// <summary><c>s3_gateway_access_summary</c></summary>
+        public const string S3GatewayAccessSummary = "s3_gateway_access_summary";
 
         /// <summary><c>platform_admin_action</c></summary>
         public const string PlatformAdminAction = "platform_admin_action";
@@ -150,6 +161,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>object_storage_usage_collected</c></summary>
         public const string ObjectStorageUsageCollected = "object_storage_usage_collected";
+
+        /// <summary><c>object_storage_replicated</c></summary>
+        public const string ObjectStorageReplicated = "object_storage_replicated";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

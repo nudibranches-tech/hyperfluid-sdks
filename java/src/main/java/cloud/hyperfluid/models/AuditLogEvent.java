@@ -47,6 +47,9 @@ import java.util.Objects;
             value = AuditLogEvent.S3GatewayGateDenied.class,
             name = "s3_gateway_gate_denied"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.S3GatewayAccessSummary.class,
+            name = "s3_gateway_access_summary"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.AuthzOrganizationPolicyRevoked.class,
             name = "authz_organization_policy_revoked"),
     @JsonSubTypes.Type(
@@ -84,7 +87,10 @@ import java.util.Objects;
             name = "object_storage_owner_key_revealed"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.ObjectStorageUsageCollected.class,
-            name = "object_storage_usage_collected")
+            name = "object_storage_usage_collected"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ObjectStorageReplicated.class,
+            name = "object_storage_replicated")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -234,6 +240,28 @@ public abstract class AuditLogEvent {
             return (S3GatewayGateDenied) this;
         }
         throw new IllegalStateException("not the s3_gateway_gate_denied variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code s3_gateway_access_summary} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isS3GatewayAccessSummary() {
+        return this instanceof S3GatewayAccessSummary;
+    }
+
+    /**
+     * This value as the {@code s3_gateway_access_summary} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final S3GatewayAccessSummary asS3GatewayAccessSummary() {
+        if (this instanceof S3GatewayAccessSummary) {
+            return (S3GatewayAccessSummary) this;
+        }
+        throw new IllegalStateException("not the s3_gateway_access_summary variant: " + type());
     }
 
     /**
@@ -528,6 +556,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code object_storage_replicated} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isObjectStorageReplicated() {
+        return this instanceof ObjectStorageReplicated;
+    }
+
+    /**
+     * This value as the {@code object_storage_replicated} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ObjectStorageReplicated asObjectStorageReplicated() {
+        if (this instanceof ObjectStorageReplicated) {
+            return (ObjectStorageReplicated) this;
+        }
+        throw new IllegalStateException("not the object_storage_replicated variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -611,6 +661,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitS3GatewayGateDenied(AuditLogEventS3GatewayGateDeniedVariant value);
+
+        /**
+         * Visits the {@code s3_gateway_access_summary} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitS3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant value);
 
         /**
          * Visits the {@code authz_organization_policy_revoked} variant.
@@ -718,6 +776,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant value);
+
+        /**
+         * Visits the {@code object_storage_replicated} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -1176,6 +1242,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitS3GatewayGateDenied(data);
+        }
+    }
+
+    /** The {@code s3_gateway_access_summary} variant. */
+    @JsonTypeName("s3_gateway_access_summary")
+    public static final class S3GatewayAccessSummary extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventS3GatewayAccessSummaryVariant data;
+
+        private S3GatewayAccessSummary() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public S3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static S3GatewayAccessSummary of(AuditLogEventS3GatewayAccessSummaryVariant data) {
+            return new S3GatewayAccessSummary(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "s3_gateway_access_summary";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventS3GatewayAccessSummaryVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            S3GatewayAccessSummary that = (S3GatewayAccessSummary) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "S3GatewayAccessSummary{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitS3GatewayAccessSummary(data);
         }
     }
 
@@ -2109,6 +2246,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitObjectStorageUsageCollected(data);
+        }
+    }
+
+    /** The {@code object_storage_replicated} variant. */
+    @JsonTypeName("object_storage_replicated")
+    public static final class ObjectStorageReplicated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventObjectStorageReplicatedVariant data;
+
+        private ObjectStorageReplicated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ObjectStorageReplicated of(AuditLogEventObjectStorageReplicatedVariant data) {
+            return new ObjectStorageReplicated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "object_storage_replicated";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventObjectStorageReplicatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ObjectStorageReplicated that = (ObjectStorageReplicated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ObjectStorageReplicated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitObjectStorageReplicated(data);
         }
     }
 

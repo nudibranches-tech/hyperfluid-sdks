@@ -22,9 +22,23 @@ public sealed partial record AccountIdentityProvider
     [JsonPropertyName("display_name")]
     public required string DisplayName { get; init; }
 
+    /// <summary>
+    /// The organization's sign-in is enforced through this provider by the
+    /// platform administrator: the link cannot be removed.
+    /// </summary>
+    [JsonPropertyName("enforced_by_platform")]
+    public required bool EnforcedByPlatform { get; init; }
+
     /// <summary>The <c>linked</c> property.</summary>
     [JsonPropertyName("linked")]
     public required bool Linked { get; init; }
+
+    /// <summary>
+    /// Disabled by the platform while another provider owns the organization's
+    /// sign-in: it cannot be linked or used meanwhile.
+    /// </summary>
+    [JsonPropertyName("suspended_by_platform")]
+    public required bool SuspendedByPlatform { get; init; }
 
     /// <summary>
     /// The account's username at that provider, when linked.
@@ -43,7 +57,9 @@ public sealed partial record AccountIdentityProvider
         other is not null
         && global::Hyperfluid.Equality.Equal(Alias, other.Alias)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
+        && global::Hyperfluid.Equality.Equal(EnforcedByPlatform, other.EnforcedByPlatform)
         && global::Hyperfluid.Equality.Equal(Linked, other.Linked)
+        && global::Hyperfluid.Equality.Equal(SuspendedByPlatform, other.SuspendedByPlatform)
         && global::Hyperfluid.Equality.Equal(Username, other.Username)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -53,7 +69,9 @@ public sealed partial record AccountIdentityProvider
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Alias));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
+        hash.Add(global::Hyperfluid.Equality.Hash(EnforcedByPlatform));
         hash.Add(global::Hyperfluid.Equality.Hash(Linked));
+        hash.Add(global::Hyperfluid.Equality.Hash(SuspendedByPlatform));
         hash.Add(global::Hyperfluid.Equality.Hash(Username));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

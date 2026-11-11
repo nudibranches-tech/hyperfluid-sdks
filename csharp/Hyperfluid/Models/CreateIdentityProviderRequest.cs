@@ -16,15 +16,18 @@ public sealed partial record CreateIdentityProviderRequest
     [JsonPropertyName("alias")]
     public required string Alias { get; init; }
 
-    /// <summary>The <c>client_id</c> property.</summary>
+    /// <summary>
+    /// Required for <c>github</c>, <c>google</c> and <c>oidc</c>; must be absent for <c>saml</c>.
+    /// </summary>
     [JsonPropertyName("client_id")]
-    public required string ClientId { get; init; }
+    public string? ClientId { get; init; }
 
     /// <summary>
-    /// Required on create; pushed to Keycloak and never stored console-side.
+    /// Required for <c>github</c>, <c>google</c> and <c>oidc</c>; pushed to Keycloak and never
+    /// stored console-side. Must be absent for <c>saml</c>.
     /// </summary>
     [JsonPropertyName("client_secret")]
-    public required string ClientSecret { get; init; }
+    public string? ClientSecret { get; init; }
 
     /// <summary>The <c>display_name</c> property.</summary>
     [JsonPropertyName("display_name")]
@@ -44,6 +47,10 @@ public sealed partial record CreateIdentityProviderRequest
     [JsonPropertyName("oidc_base_url")]
     public string? OidcBaseUrl { get; init; }
 
+    /// <summary>The <c>saml</c> property.</summary>
+    [JsonPropertyName("saml")]
+    public SamlSettings? Saml { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -60,6 +67,7 @@ public sealed partial record CreateIdentityProviderRequest
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(OidcBaseUrl, other.OidcBaseUrl)
+        && global::Hyperfluid.Equality.Equal(Saml, other.Saml)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -73,6 +81,7 @@ public sealed partial record CreateIdentityProviderRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(OidcBaseUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(Saml));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

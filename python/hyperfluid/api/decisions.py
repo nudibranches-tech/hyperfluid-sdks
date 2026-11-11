@@ -8,9 +8,9 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
-    DecisionQuestion,
-    DecisionRequest,
-    DecisionResponse,
+    SystemOneQuestion,
+    SystemOneRequest,
+    SystemOneResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -25,7 +25,7 @@ from .common import (
 
 if t.TYPE_CHECKING:
     from ..models import (
-        DecisionQuestionParam,
+        SystemOneQuestionParam,
     )
 
 
@@ -42,19 +42,23 @@ class AsyncDecisions(ApiBaseAsync):
         organization_id: UUID,
         name: str,
         *,
-        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
-        state: str,
+        questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam],
+        state: t.Any,
+        assets: t.Any = None,
         model: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> DecisionResponse:
+    ) -> SystemOneResponse:
         """Ask an organization's own decision `ModelServing` one or more closed
         questions about a state.
 
-        :param model: Org-scoped surface only; ignored on per-model routes."""
+        :param assets: Not supported: a request carrying assets is refused.
+        :param model: Required on the org-scoped surface; ignored on per-model routes.
+        :param questions: Question name → question, asked and answered in this order.
+        :param state: A string, or an object or array sent to the model as its JSON text."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -66,12 +70,13 @@ class AsyncDecisions(ApiBaseAsync):
                     "name": name,
                 },
                 json_body=to_json_value(
-                    DecisionRequest(
+                    SystemOneRequest(
+                        assets=assets,
                         model=model,
                         questions=questions,
                         state=state,
                     ),
-                    DecisionRequest,
+                    SystemOneRequest,
                 ),
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -83,27 +88,31 @@ class AsyncDecisions(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, DecisionResponse)
+        return decode_response(response, SystemOneResponse)
 
     async def decide_shared_model(
         self,
         organization_id: UUID,
         name: str,
         *,
-        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
-        state: str,
+        questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam],
+        state: t.Any,
+        assets: t.Any = None,
         model: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> DecisionResponse:
+    ) -> SystemOneResponse:
         """Ask a platform shared decision model (e.g. `decide-s`) one or more closed
         questions about a state. Metered and, when priced, debited per decision
         to the calling organization by the gateway (§7).
 
-        :param model: Org-scoped surface only; ignored on per-model routes."""
+        :param assets: Not supported: a request carrying assets is refused.
+        :param model: Required on the org-scoped surface; ignored on per-model routes.
+        :param questions: Question name → question, asked and answered in this order.
+        :param state: A string, or an object or array sent to the model as its JSON text."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -115,12 +124,13 @@ class AsyncDecisions(ApiBaseAsync):
                     "name": name,
                 },
                 json_body=to_json_value(
-                    DecisionRequest(
+                    SystemOneRequest(
+                        assets=assets,
                         model=model,
                         questions=questions,
                         state=state,
                     ),
-                    DecisionRequest,
+                    SystemOneRequest,
                 ),
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -132,7 +142,7 @@ class AsyncDecisions(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, DecisionResponse)
+        return decode_response(response, SystemOneResponse)
 
 
 class AsyncDecisionsWithRawResponse:
@@ -160,19 +170,23 @@ class Decisions(ApiBaseSync):
         organization_id: UUID,
         name: str,
         *,
-        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
-        state: str,
+        questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam],
+        state: t.Any,
+        assets: t.Any = None,
         model: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> DecisionResponse:
+    ) -> SystemOneResponse:
         """Ask an organization's own decision `ModelServing` one or more closed
         questions about a state.
 
-        :param model: Org-scoped surface only; ignored on per-model routes."""
+        :param assets: Not supported: a request carrying assets is refused.
+        :param model: Required on the org-scoped surface; ignored on per-model routes.
+        :param questions: Question name → question, asked and answered in this order.
+        :param state: A string, or an object or array sent to the model as its JSON text."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -184,12 +198,13 @@ class Decisions(ApiBaseSync):
                     "name": name,
                 },
                 json_body=to_json_value(
-                    DecisionRequest(
+                    SystemOneRequest(
+                        assets=assets,
                         model=model,
                         questions=questions,
                         state=state,
                     ),
-                    DecisionRequest,
+                    SystemOneRequest,
                 ),
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -201,27 +216,31 @@ class Decisions(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, DecisionResponse)
+        return decode_response(response, SystemOneResponse)
 
     def decide_shared_model(
         self,
         organization_id: UUID,
         name: str,
         *,
-        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
-        state: str,
+        questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam],
+        state: t.Any,
+        assets: t.Any = None,
         model: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> DecisionResponse:
+    ) -> SystemOneResponse:
         """Ask a platform shared decision model (e.g. `decide-s`) one or more closed
         questions about a state. Metered and, when priced, debited per decision
         to the calling organization by the gateway (§7).
 
-        :param model: Org-scoped surface only; ignored on per-model routes."""
+        :param assets: Not supported: a request carrying assets is refused.
+        :param model: Required on the org-scoped surface; ignored on per-model routes.
+        :param questions: Question name → question, asked and answered in this order.
+        :param state: A string, or an object or array sent to the model as its JSON text."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -233,12 +252,13 @@ class Decisions(ApiBaseSync):
                     "name": name,
                 },
                 json_body=to_json_value(
-                    DecisionRequest(
+                    SystemOneRequest(
+                        assets=assets,
                         model=model,
                         questions=questions,
                         state=state,
                     ),
-                    DecisionRequest,
+                    SystemOneRequest,
                 ),
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -250,7 +270,7 @@ class Decisions(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, DecisionResponse)
+        return decode_response(response, SystemOneResponse)
 
 
 class DecisionsWithRawResponse:

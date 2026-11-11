@@ -24,7 +24,7 @@ public interface IDecisionsApi
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="decisionRequest">The request body.</param>
+    /// <param name="systemOneRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -35,10 +35,10 @@ public interface IDecisionsApi
     /// <exception cref="ServerErrorException">502, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">502, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">502, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<DecisionResponse> DecideModelServingAsync(
+    Task<SystemOneResponse> DecideModelServingAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -50,7 +50,7 @@ public interface IDecisionsApi
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="decisionRequest">The request body.</param>
+    /// <param name="systemOneRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -61,10 +61,10 @@ public interface IDecisionsApi
     /// <exception cref="ServerErrorException">502, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">502, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">502, 503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<DecisionResponse> DecideSharedModelAsync(
+    Task<SystemOneResponse> DecideSharedModelAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -76,13 +76,13 @@ public interface IDecisionsApiWithRawResponse
     /// <summary><see cref="IDecisionsApi.DecideModelServingAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="decisionRequest">The request body.</param>
+    /// <param name="systemOneRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<DecisionResponse>> DecideModelServingAsync(
+    Task<ApiResponse<SystemOneResponse>> DecideModelServingAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -90,13 +90,13 @@ public interface IDecisionsApiWithRawResponse
     /// <summary><see cref="IDecisionsApi.DecideSharedModelAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="decisionRequest">The request body.</param>
+    /// <param name="systemOneRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<DecisionResponse>> DecideSharedModelAsync(
+    Task<ApiResponse<SystemOneResponse>> DecideSharedModelAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -116,31 +116,31 @@ public sealed partial class DecisionsApi : IDecisionsApi
     IDecisionsApiWithRawResponse IDecisionsApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public async Task<DecisionResponse> DecideModelServingAsync(
+    public async Task<SystemOneResponse> DecideModelServingAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .DecideModelServingAsync(organizationId, name, decisionRequest, requestOptions, cancellationToken)
+            .DecideModelServingAsync(organizationId, name, systemOneRequest, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
 
     /// <inheritdoc/>
-    public async Task<DecisionResponse> DecideSharedModelAsync(
+    public async Task<SystemOneResponse> DecideSharedModelAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .DecideSharedModelAsync(organizationId, name, decisionRequest, requestOptions, cancellationToken)
+            .DecideSharedModelAsync(organizationId, name, systemOneRequest, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -157,16 +157,16 @@ public sealed class DecisionsApiWithRawResponse : IDecisionsApiWithRawResponse
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<DecisionResponse>> DecideModelServingAsync(
+    public Task<ApiResponse<SystemOneResponse>> DecideModelServingAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
-        ArgumentNullException.ThrowIfNull(decisionRequest);
+        ArgumentNullException.ThrowIfNull(systemOneRequest);
 
         var organizationIdSegment = ApiRequest.EncodePathParam(
             "organization_id",
@@ -191,26 +191,26 @@ public sealed class DecisionsApiWithRawResponse : IDecisionsApiWithRawResponse
             new("503", HyperfluidJsonContext.Default.ApiErrorBody),
             new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        request.SetJsonBody(decisionRequest, HyperfluidJsonContext.Default.DecisionRequest);
+        request.SetJsonBody(systemOneRequest, HyperfluidJsonContext.Default.SystemOneRequest);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.DecisionResponse,
+            HyperfluidJsonContext.Default.SystemOneResponse,
             requestOptions,
             cancellationToken
         );
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<DecisionResponse>> DecideSharedModelAsync(
+    public Task<ApiResponse<SystemOneResponse>> DecideSharedModelAsync(
         Guid organizationId,
         string name,
-        DecisionRequest decisionRequest,
+        SystemOneRequest systemOneRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
-        ArgumentNullException.ThrowIfNull(decisionRequest);
+        ArgumentNullException.ThrowIfNull(systemOneRequest);
 
         var organizationIdSegment = ApiRequest.EncodePathParam(
             "organization_id",
@@ -235,10 +235,10 @@ public sealed class DecisionsApiWithRawResponse : IDecisionsApiWithRawResponse
             new("503", HyperfluidJsonContext.Default.ApiErrorBody),
             new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        request.SetJsonBody(decisionRequest, HyperfluidJsonContext.Default.DecisionRequest);
+        request.SetJsonBody(systemOneRequest, HyperfluidJsonContext.Default.SystemOneRequest);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.DecisionResponse,
+            HyperfluidJsonContext.Default.SystemOneResponse,
             requestOptions,
             cancellationToken
         );

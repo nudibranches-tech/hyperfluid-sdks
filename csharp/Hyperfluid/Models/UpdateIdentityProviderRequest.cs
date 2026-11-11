@@ -12,9 +12,11 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>UpdateIdentityProviderRequest</c> object.</summary>
 public sealed partial record UpdateIdentityProviderRequest
 {
-    /// <summary>The <c>client_id</c> property.</summary>
+    /// <summary>
+    /// Required for <c>github</c>, <c>google</c> and <c>oidc</c>; must be absent for <c>saml</c>.
+    /// </summary>
     [JsonPropertyName("client_id")]
-    public required string ClientId { get; init; }
+    public string? ClientId { get; init; }
 
     /// <summary>
     /// Optional on update — when omitted or empty, the secret already stored in
@@ -35,6 +37,10 @@ public sealed partial record UpdateIdentityProviderRequest
     [JsonPropertyName("oidc_base_url")]
     public string? OidcBaseUrl { get; init; }
 
+    /// <summary>The <c>saml</c> property.</summary>
+    [JsonPropertyName("saml")]
+    public SamlSettings? Saml { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -49,6 +55,7 @@ public sealed partial record UpdateIdentityProviderRequest
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(OidcBaseUrl, other.OidcBaseUrl)
+        && global::Hyperfluid.Equality.Equal(Saml, other.Saml)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -60,6 +67,7 @@ public sealed partial record UpdateIdentityProviderRequest
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(OidcBaseUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(Saml));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

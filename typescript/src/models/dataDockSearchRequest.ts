@@ -28,6 +28,12 @@ export interface DataDockSearchRequest {
   maxBytes?: number | null | undefined;
   /** Text to search for; used for both keyword (BM25) and semantic legs. */
   query: string;
+  /**
+   * Columns each returned record carries; defaults to `columns`. List what a
+   * reader needs beside the searched text, such as a document name or an id.
+   * A row's `rls_labels` are never returned (#3788).
+   */
+  returnColumns?: string[] | null | undefined;
   /** Schema containing the table. */
   schema: string;
   /** Table to search. */
@@ -45,6 +51,7 @@ export const DataDockSearchRequestSerializer = {
         "limit",
         "max_bytes",
         "query",
+        "return_columns",
         "schema",
         "table",
       ]),
@@ -64,6 +71,15 @@ export const DataDockSearchRequestSerializer = {
           ? decodeInteger(json["max_bytes"], path, "max_bytes")
           : json["max_bytes"],
       query: decodeString(json["query"], path, "query"),
+      returnColumns:
+        json["return_columns"] != null
+          ? decodeList(
+              json["return_columns"],
+              path,
+              "return_columns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["return_columns"],
       schema: decodeString(json["schema"], path, "schema"),
       table: decodeString(json["table"], path, "table"),
     };
@@ -77,6 +93,7 @@ export const DataDockSearchRequestSerializer = {
         "limit",
         "maxBytes",
         "query",
+        "returnColumns",
         "schema",
         "table",
       ]),
@@ -85,6 +102,7 @@ export const DataDockSearchRequestSerializer = {
       limit: value.limit,
       max_bytes: value.maxBytes,
       query: value.query,
+      return_columns: value.returnColumns,
       schema: value.schema,
       table: value.table,
     };

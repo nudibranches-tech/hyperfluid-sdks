@@ -1,13 +1,13 @@
 // this file is @generated
 
 import {
-  type DecisionRequest,
-  DecisionRequestSerializer,
-} from "../models/decisionRequest.js";
+  type SystemOneRequest,
+  SystemOneRequestSerializer,
+} from "../models/systemOneRequest.js";
 import {
-  type DecisionResponse,
-  DecisionResponseSerializer,
-} from "../models/decisionResponse.js";
+  type SystemOneResponse,
+  SystemOneResponseSerializer,
+} from "../models/systemOneResponse.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -27,9 +27,9 @@ export class Decisions {
   public decideModelServing(
     organizationId: string,
     name: string,
-    decisionRequest: DecisionRequest,
+    systemOneRequest: SystemOneRequest,
     requestOptions?: RequestOptions
-  ): APIPromise<DecisionResponse> {
+  ): APIPromise<SystemOneResponse> {
     const request = new HyperfluidRequest(
       "POST",
       "/api/v1/organizations/{organization_id}/model-servings/{name}/decisions"
@@ -37,10 +37,10 @@ export class Decisions {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setPathParam("name", name);
-    request.setBody(DecisionRequestSerializer.serialize(decisionRequest));
+    request.setBody(SystemOneRequestSerializer.serialize(systemOneRequest));
     return request.send(
       this.requestCtx,
-      DecisionResponseSerializer.parse,
+      SystemOneResponseSerializer.parse,
       requestOptions
     );
   }
@@ -53,9 +53,9 @@ export class Decisions {
   public decideSharedModel(
     organizationId: string,
     name: string,
-    decisionRequest: DecisionRequest,
+    systemOneRequest: SystemOneRequest,
     requestOptions?: RequestOptions
-  ): APIPromise<DecisionResponse> {
+  ): APIPromise<SystemOneResponse> {
     const request = new HyperfluidRequest(
       "POST",
       "/api/v1/organizations/{organization_id}/shared-models/{name}/decisions"
@@ -63,10 +63,10 @@ export class Decisions {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setPathParam("name", name);
-    request.setBody(DecisionRequestSerializer.serialize(decisionRequest));
+    request.setBody(SystemOneRequestSerializer.serialize(systemOneRequest));
     return request.send(
       this.requestCtx,
-      DecisionResponseSerializer.parse,
+      SystemOneResponseSerializer.parse,
       requestOptions
     );
   }

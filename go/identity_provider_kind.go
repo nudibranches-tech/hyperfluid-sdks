@@ -15,6 +15,7 @@ const (
 	IdentityProviderKindGithub IdentityProviderKind = "github"
 	IdentityProviderKindGoogle IdentityProviderKind = "google"
 	IdentityProviderKindOidc   IdentityProviderKind = "oidc"
+	IdentityProviderKindSaml   IdentityProviderKind = "saml"
 )
 
 // AllIdentityProviderKindValues lists every IdentityProviderKind value known to this SDK version.
@@ -22,6 +23,7 @@ var AllIdentityProviderKindValues = []IdentityProviderKind{
 	IdentityProviderKindGithub,
 	IdentityProviderKindGoogle,
 	IdentityProviderKindOidc,
+	IdentityProviderKindSaml,
 }
 
 // String returns the wire representation of the value.
