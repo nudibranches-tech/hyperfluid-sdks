@@ -11,8 +11,8 @@ import "encoding/json"
 type CreateDecisionScanPipelineRequest struct {
 	Pipeline PipelineMetadata `json:"pipeline"`
 
-	// Each question needs an id `[a-z0-9_]{1,32}`.
-	Questions RequiredSlice[DecisionQuestion] `json:"questions"`
+	// System One questions keyed by question id `[a-z0-9_]{1,32}`.
+	Questions RequiredMap[SystemOneQuestion] `json:"questions"`
 
 	// Sampled values per column (absent means 20, at most 200).
 	SampleRows *int32 `json:"sample_rows,omitempty"`

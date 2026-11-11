@@ -16,6 +16,11 @@ export interface PitrRequest {
    * recommended interval, resolved when the cluster is reconciled rather
    * than frozen into the resource now.
    *
+   * On a PATCH the three states differ: absent keeps whatever interval the
+   * database already pins, `null` clears that pin back to the platform's
+   * recommended interval (the resource then carries no interval at all),
+   * and a number pins it. On create, `null` and absent are the same thing.
+   *
    * Five minutes is the recommended floor, not the enforced one: a shorter
    * interval is a legitimate choice for a database whose writes are worth
    * more than the segments. One minute is the hard floor, because below it

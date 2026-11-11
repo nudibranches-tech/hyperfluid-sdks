@@ -1,5 +1,9 @@
 // this file is @generated
 
+import {
+  type OrganizationInvitation,
+  OrganizationInvitationSerializer,
+} from "../models/organizationInvitation.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -17,7 +21,7 @@ export class ResendInvitation {
     organizationId: string,
     invitationId: string,
     requestOptions?: RequestOptions
-  ): APIPromise<void> {
+  ): APIPromise<OrganizationInvitation> {
     const request = new HyperfluidRequest(
       "POST",
       "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend"
@@ -25,6 +29,10 @@ export class ResendInvitation {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("invitation_id", invitationId, "simple", false);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+    return request.send(
+      this.requestCtx,
+      OrganizationInvitationSerializer.parse,
+      requestOptions
+    );
   }
 }

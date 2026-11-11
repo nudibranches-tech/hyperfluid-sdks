@@ -21,9 +21,11 @@ public sealed partial record IdentityProvider
     [JsonPropertyName("alias")]
     public required string Alias { get; init; }
 
-    /// <summary>The <c>client_id</c> property.</summary>
+    /// <summary>
+    /// OAuth client ID; absent for a SAML provider.
+    /// </summary>
     [JsonPropertyName("client_id")]
-    public required string ClientId { get; init; }
+    public string? ClientId { get; init; }
 
     /// <summary>The <c>display_name</c> property.</summary>
     [JsonPropertyName("display_name")]
@@ -38,10 +40,28 @@ public sealed partial record IdentityProvider
     public required IdentityProviderKind Kind { get; init; }
 
     /// <summary>
+    /// Pushed into the organization by the platform administrator: shown, but
+    /// it cannot be edited or deleted here.
+    /// </summary>
+    [JsonPropertyName("managed_by_platform")]
+    public required bool ManagedByPlatform { get; init; }
+
+    /// <summary>
     /// Issuer/base URL, present only for a custom OIDC provider.
     /// </summary>
     [JsonPropertyName("oidc_base_url")]
     public string? OidcBaseUrl { get; init; }
+
+    /// <summary>The <c>saml</c> property.</summary>
+    [JsonPropertyName("saml")]
+    public SamlSettings? Saml { get; init; }
+
+    /// <summary>
+    /// Disabled by the platform while one of its providers owns this
+    /// organization's sign-in; re-enabled by the platform when it lets go.
+    /// </summary>
+    [JsonPropertyName("suspended_by_platform")]
+    public required bool SuspendedByPlatform { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -57,7 +77,10 @@ public sealed partial record IdentityProvider
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
+        && global::Hyperfluid.Equality.Equal(ManagedByPlatform, other.ManagedByPlatform)
         && global::Hyperfluid.Equality.Equal(OidcBaseUrl, other.OidcBaseUrl)
+        && global::Hyperfluid.Equality.Equal(Saml, other.Saml)
+        && global::Hyperfluid.Equality.Equal(SuspendedByPlatform, other.SuspendedByPlatform)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -69,7 +92,10 @@ public sealed partial record IdentityProvider
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
+        hash.Add(global::Hyperfluid.Equality.Hash(ManagedByPlatform));
         hash.Add(global::Hyperfluid.Equality.Hash(OidcBaseUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(Saml));
+        hash.Add(global::Hyperfluid.Equality.Hash(SuspendedByPlatform));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

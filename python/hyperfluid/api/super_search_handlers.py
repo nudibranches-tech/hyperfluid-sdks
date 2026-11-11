@@ -45,6 +45,7 @@ class AsyncSuperSearchHandlers(ApiBaseAsync):
         table: str,
         limit: int | None | Unset = UNSET,
         max_bytes: int | None | Unset = UNSET,
+        return_columns: list[str] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -58,6 +59,7 @@ class AsyncSuperSearchHandlers(ApiBaseAsync):
         :param limit: Final number of results (default 20, max 100).
         :param max_bytes: Optional byte budget for the returned records. Whole records are dropped from the tail of the ranking until the set fits, while `total` keeps reporting how many matched — so a caller can tell a bounded set from an exhausted one.  Why a byte budget as well as `limit`: rows have no fixed size, so a count cannot express "fit in what I can read". A dozen hits are a few kilobytes on a corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the consumer — how much context it has — rather than to the data (#3234).  Omit it for the previous behaviour: unbounded, however large the documents are.
         :param query: Text to search for; used for both keyword (BM25) and semantic legs.
+        :param return_columns: Columns each returned record carries; defaults to `columns`. List what a reader needs beside the searched text, such as a document name or an id. A row's `rls_labels` are never returned (#3788).
         :param schema: Schema containing the table.
         :param table: Table to search."""
         response = await self._request(
@@ -76,6 +78,7 @@ class AsyncSuperSearchHandlers(ApiBaseAsync):
                         limit=limit,
                         max_bytes=max_bytes,
                         query=query,
+                        return_columns=return_columns,
                         schema=schema,
                         table=table,
                     ),
@@ -120,6 +123,7 @@ class SuperSearchHandlers(ApiBaseSync):
         table: str,
         limit: int | None | Unset = UNSET,
         max_bytes: int | None | Unset = UNSET,
+        return_columns: list[str] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -133,6 +137,7 @@ class SuperSearchHandlers(ApiBaseSync):
         :param limit: Final number of results (default 20, max 100).
         :param max_bytes: Optional byte budget for the returned records. Whole records are dropped from the tail of the ranking until the set fits, while `total` keeps reporting how many matched — so a caller can tell a bounded set from an exhausted one.  Why a byte budget as well as `limit`: rows have no fixed size, so a count cannot express "fit in what I can read". A dozen hits are a few kilobytes on a corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the consumer — how much context it has — rather than to the data (#3234).  Omit it for the previous behaviour: unbounded, however large the documents are.
         :param query: Text to search for; used for both keyword (BM25) and semantic legs.
+        :param return_columns: Columns each returned record carries; defaults to `columns`. List what a reader needs beside the searched text, such as a document name or an id. A row's `rls_labels` are never returned (#3788).
         :param schema: Schema containing the table.
         :param table: Table to search."""
         response = self._request(
@@ -151,6 +156,7 @@ class SuperSearchHandlers(ApiBaseSync):
                         limit=limit,
                         max_bytes=max_bytes,
                         query=query,
+                        return_columns=return_columns,
                         schema=schema,
                         table=table,
                     ),

@@ -6,7 +6,7 @@ import "encoding/json"
 
 // DataDockSearchResultItem is the DataDockSearchResultItem object of the Hyperfluid API.
 type DataDockSearchResultItem struct {
-	// The matching record (columns as indexed).
+	// The matching record, narrowed to `return_columns` (`columns` by default).
 	Record json.RawMessage `json:"record"`
 
 	// Fused relevance score (higher = more relevant).

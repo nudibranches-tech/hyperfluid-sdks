@@ -35,6 +35,11 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// unless explicitly opted in.
 	ExposeToInternet *bool `json:"expose_to_internet,omitempty"`
 
+	// Extensions to enable from the platform catalog, by name. Each must be
+	// offered for the chosen `engine` (PostGIS extensions need the `postgis`
+	// engine). Absent or empty enables none.
+	Extensions []string `json:"extensions,omitempty"`
+
 	// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
 	Name string `json:"name"`
 
@@ -77,7 +82,7 @@ func (v *CreateManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version", "volume_backend")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "extensions", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version", "volume_backend")
 	return nil
 }
 

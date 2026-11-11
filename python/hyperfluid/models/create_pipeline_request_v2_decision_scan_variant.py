@@ -8,12 +8,12 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .decide_sensitivity import DecideSensitivity, DecideSensitivityParam
-    from .decision_question import DecisionQuestion, DecisionQuestionParam
     from .metadata_storage_config import (
         MetadataStorageConfig,
         MetadataStorageConfigParam,
     )
     from .pipeline_metadata import PipelineMetadata, PipelineMetadataParam
+    from .system_one_question import SystemOneQuestion, SystemOneQuestionParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -23,8 +23,8 @@ class CreatePipelineRequestV2DecisionScanVariant(BaseModel):
 
     pipeline: PipelineMetadata | PipelineMetadataParam
 
-    questions: t.Sequence[DecisionQuestion | DecisionQuestionParam]
-    """Each question needs an id `[a-z0-9_]{1,32}`."""
+    questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam]
+    """System One questions keyed by question id `[a-z0-9_]{1,32}`."""
 
     source: MetadataStorageConfig | MetadataStorageConfigParam
 
@@ -42,8 +42,8 @@ class CreatePipelineRequestV2DecisionScanVariant(BaseModel):
 class _CreatePipelineRequestV2DecisionScanVariantParamRequired(t.TypedDict):
     pipeline: PipelineMetadata | PipelineMetadataParam
 
-    questions: t.Sequence[DecisionQuestion | DecisionQuestionParam]
-    """Each question needs an id `[a-z0-9_]{1,32}`."""
+    questions: t.Mapping[str, SystemOneQuestion | SystemOneQuestionParam]
+    """System One questions keyed by question id `[a-z0-9_]{1,32}`."""
 
     source: MetadataStorageConfig | MetadataStorageConfigParam
 

@@ -49,6 +49,11 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     the endpoint. Defaults to false — clusters are private (in-cluster only)
     unless explicitly opted in."""
 
+    extensions: list[str] | None = None
+    """Extensions to enable from the platform catalog, by name. Each must be
+    offered for the chosen `engine` (PostGIS extensions need the `postgis`
+    engine). Absent or empty enables none."""
+
     node_tier: NodeTier | NodeTierLiteral | None = None
 
     pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET
@@ -108,6 +113,11 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     """When true, the operator creates an external NodePort Service and publishes
     the endpoint. Defaults to false — clusters are private (in-cluster only)
     unless explicitly opted in."""
+
+    extensions: list[str]
+    """Extensions to enable from the platform catalog, by name. Each must be
+    offered for the chosen `engine` (PostGIS extensions need the `postgis`
+    engine). Absent or empty enables none."""
 
     node_tier: NodeTier | NodeTierLiteral
 

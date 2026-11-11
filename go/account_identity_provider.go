@@ -11,7 +11,15 @@ type AccountIdentityProvider struct {
 
 	DisplayName string `json:"display_name"`
 
+	// The organization's sign-in is enforced through this provider by the
+	// platform administrator: the link cannot be removed.
+	EnforcedByPlatform bool `json:"enforced_by_platform"`
+
 	Linked bool `json:"linked"`
+
+	// Disabled by the platform while another provider owns the organization's
+	// sign-in: it cannot be linked or used meanwhile.
+	SuspendedByPlatform bool `json:"suspended_by_platform"`
 
 	// The account's username at that provider, when linked.
 	Username *string `json:"username,omitempty"`
@@ -27,11 +35,11 @@ func (v *AccountIdentityProvider) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "AccountIdentityProvider", "alias", "display_name", "linked")
+	fields, err := objectFields(data, "AccountIdentityProvider", "alias", "display_name", "enforced_by_platform", "linked", "suspended_by_platform")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alias", "display_name", "linked", "username")
+	v.ExtraFields = extraFields(fields, "alias", "display_name", "enforced_by_platform", "linked", "suspended_by_platform", "username")
 	return nil
 }
 

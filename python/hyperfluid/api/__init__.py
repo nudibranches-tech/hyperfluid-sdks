@@ -323,6 +323,10 @@ if _t.TYPE_CHECKING:
         AsyncManagedPostgreSqLsManagedPostgresqls,
         ManagedPostgreSqLsManagedPostgresqls,
     )
+    from .managed_postgre_sq_ls_managed_postgresqls_extensions import (
+        AsyncManagedPostgreSqLsManagedPostgresqlsExtensions,
+        ManagedPostgreSqLsManagedPostgresqlsExtensions,
+    )
     from .managed_postgre_sql_users import (
         AsyncManagedPostgreSqlUsers,
         ManagedPostgreSqlUsers,
@@ -756,6 +760,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgreSqLsHarborsManagedPostgresqls": "managed_postgre_sq_ls_harbors_managed_postgresqls",
     "AsyncManagedPostgreSqLsManagedPostgresqls": "managed_postgre_sq_ls_managed_postgresqls",
     "ManagedPostgreSqLsManagedPostgresqls": "managed_postgre_sq_ls_managed_postgresqls",
+    "AsyncManagedPostgreSqLsManagedPostgresqlsExtensions": "managed_postgre_sq_ls_managed_postgresqls_extensions",
+    "ManagedPostgreSqLsManagedPostgresqlsExtensions": "managed_postgre_sq_ls_managed_postgresqls_extensions",
     "AsyncManagedPostgreSqlUsers": "managed_postgre_sql_users",
     "ManagedPostgreSqlUsers": "managed_postgre_sql_users",
     "AsyncManagedPostgresqlBackups": "managed_postgresql_backups",
@@ -1268,6 +1274,8 @@ __all__ = [
     "ManagedPostgreSqLsHarborsManagedPostgresqls",
     "AsyncManagedPostgreSqLsManagedPostgresqls",
     "ManagedPostgreSqLsManagedPostgresqls",
+    "AsyncManagedPostgreSqLsManagedPostgresqlsExtensions",
+    "ManagedPostgreSqLsManagedPostgresqlsExtensions",
     "AsyncManagedPostgreSqlUsers",
     "ManagedPostgreSqlUsers",
     "AsyncManagedPostgresqlBackups",

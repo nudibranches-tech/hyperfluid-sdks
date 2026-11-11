@@ -8,9 +8,9 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .decide_sensitivity import DecideSensitivity
-    from .decision_question import DecisionQuestion
     from .metadata_storage_config import MetadataStorageConfig
     from .pipeline_metadata import PipelineMetadata
+    from .system_one_question import SystemOneQuestion
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -20,8 +20,8 @@ class CreateDecisionScanPipelineRequest(BaseModel):
 
     pipeline: PipelineMetadata
 
-    questions: list[DecisionQuestion]
-    """Each question needs an id `[a-z0-9_]{1,32}`."""
+    questions: dict[str, SystemOneQuestion]
+    """System One questions keyed by question id `[a-z0-9_]{1,32}`."""
 
     source: MetadataStorageConfig
 

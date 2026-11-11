@@ -27,6 +27,22 @@ public sealed partial record IssuedInvitation
     [JsonPropertyName("email")]
     public required string Email { get; init; }
 
+    /// <summary>
+    /// Why the latest attempt failed, set only when <c>email_status</c> is <c>failed</c>.
+    /// </summary>
+    [JsonPropertyName("email_error")]
+    public string? EmailError { get; init; }
+
+    /// <summary>
+    /// When the invitation e-mail was last attempted, <c>None</c> before any attempt.
+    /// </summary>
+    [JsonPropertyName("email_last_attempt_at")]
+    public DateTimeOffset? EmailLastAttemptAt { get; init; }
+
+    /// <summary>The <c>email_status</c> property.</summary>
+    [JsonPropertyName("email_status")]
+    public required InvitationEmailStatus EmailStatus { get; init; }
+
     /// <summary>The <c>expires_at</c> property.</summary>
     [JsonPropertyName("expires_at")]
     public required DateTimeOffset ExpiresAt { get; init; }
@@ -87,6 +103,9 @@ public sealed partial record IssuedInvitation
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Delivery, other.Delivery)
         && global::Hyperfluid.Equality.Equal(Email, other.Email)
+        && global::Hyperfluid.Equality.Equal(EmailError, other.EmailError)
+        && global::Hyperfluid.Equality.Equal(EmailLastAttemptAt, other.EmailLastAttemptAt)
+        && global::Hyperfluid.Equality.Equal(EmailStatus, other.EmailStatus)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(InvitedBy, other.InvitedBy)
@@ -106,6 +125,9 @@ public sealed partial record IssuedInvitation
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Delivery));
         hash.Add(global::Hyperfluid.Equality.Hash(Email));
+        hash.Add(global::Hyperfluid.Equality.Hash(EmailError));
+        hash.Add(global::Hyperfluid.Equality.Hash(EmailLastAttemptAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(EmailStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(InvitedBy));

@@ -14,6 +14,8 @@ from ..models import (
     DeleteDirectoryResponse,
     ListSecretsResponse,
     SecretMetadataResponse,
+    SecretOrigin,
+    SecretOriginLiteral,
     SecretScope,
     SecretScopeLiteral,
     SecretType,
@@ -61,6 +63,7 @@ class AsyncSecrets(ApiBaseAsync):
         tag: str | None = None,
         prefix: str | None = None,
         secret_type: SecretType | SecretTypeLiteral | None = None,
+        origin: SecretOrigin | SecretOriginLiteral | None = None,
         limit: int | None = None,
         offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -71,7 +74,8 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> AsyncPaginator[SecretMetadataResponse, AsyncSecretsListPage]:
         """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
-        :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`."""
+        :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`.
+        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both."""
 
         async def fetch(page_param: int | None) -> ListSecretsResponse:
             response = await self._request(
@@ -89,6 +93,7 @@ class AsyncSecrets(ApiBaseAsync):
                             "tag": tag,
                             "prefix": prefix,
                             "secret_type": secret_type,
+                            "origin": origin,
                             "limit": limit,
                             "offset": page_param,
                         },
@@ -171,6 +176,8 @@ class AsyncSecrets(ApiBaseAsync):
         name: str | None = None,
         tag: str | None = None,
         prefix: str | None = None,
+        secret_type: SecretType | SecretTypeLiteral | None = None,
+        origin: SecretOrigin | SecretOriginLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -179,7 +186,8 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> CountSecretsResponse:
         """`GET /api/v1/organizations/{organization_id}/secrets/count`.
 
-        :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders."""
+        :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders.
+        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -194,6 +202,8 @@ class AsyncSecrets(ApiBaseAsync):
                         "name": name,
                         "tag": tag,
                         "prefix": prefix,
+                        "secret_type": secret_type,
+                        "origin": origin,
                     },
                 ),
                 error_types={
@@ -435,6 +445,7 @@ class Secrets(ApiBaseSync):
         tag: str | None = None,
         prefix: str | None = None,
         secret_type: SecretType | SecretTypeLiteral | None = None,
+        origin: SecretOrigin | SecretOriginLiteral | None = None,
         limit: int | None = None,
         offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -445,7 +456,8 @@ class Secrets(ApiBaseSync):
     ) -> SecretsListPage:
         """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
-        :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`."""
+        :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`.
+        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both."""
 
         def fetch(page_param: int | None) -> ListSecretsResponse:
             response = self._request(
@@ -463,6 +475,7 @@ class Secrets(ApiBaseSync):
                             "tag": tag,
                             "prefix": prefix,
                             "secret_type": secret_type,
+                            "origin": origin,
                             "limit": limit,
                             "offset": page_param,
                         },
@@ -543,6 +556,8 @@ class Secrets(ApiBaseSync):
         name: str | None = None,
         tag: str | None = None,
         prefix: str | None = None,
+        secret_type: SecretType | SecretTypeLiteral | None = None,
+        origin: SecretOrigin | SecretOriginLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -551,7 +566,8 @@ class Secrets(ApiBaseSync):
     ) -> CountSecretsResponse:
         """`GET /api/v1/organizations/{organization_id}/secrets/count`.
 
-        :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders."""
+        :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders.
+        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -566,6 +582,8 @@ class Secrets(ApiBaseSync):
                         "name": name,
                         "tag": tag,
                         "prefix": prefix,
+                        "secret_type": secret_type,
+                        "origin": origin,
                     },
                 ),
                 error_types={

@@ -24,7 +24,7 @@ public interface IIdentityProvidersApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<IdentityProvider>> ListAsync(
+    Task<IdentityProviderList> ListAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -42,6 +42,21 @@ public interface IIdentityProvidersApi
     Task<IdentityProvider> CreateAsync(
         Guid organizationId,
         CreateIdentityProviderRequest createIdentityProviderRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="importSamlMetadataRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<SamlMetadata> SamlMetadataAsync(
+        Guid organizationId,
+        ImportSamlMetadataRequest importSamlMetadataRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -70,6 +85,7 @@ public interface IIdentityProvidersApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<IdentityProvider> UpdateAsync(
         Guid organizationId,
@@ -85,6 +101,7 @@ public interface IIdentityProvidersApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteAsync(
         Guid organizationId,
@@ -101,7 +118,7 @@ public interface IIdentityProvidersApiWithRawResponse
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<IdentityProvider>>> ListAsync(
+    Task<ApiResponse<IdentityProviderList>> ListAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -115,6 +132,18 @@ public interface IIdentityProvidersApiWithRawResponse
     Task<ApiResponse<IdentityProvider>> CreateAsync(
         Guid organizationId,
         CreateIdentityProviderRequest createIdentityProviderRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IIdentityProvidersApi.SamlMetadataAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="importSamlMetadataRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<SamlMetadata>> SamlMetadataAsync(
+        Guid organizationId,
+        ImportSamlMetadataRequest importSamlMetadataRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -172,7 +201,7 @@ public sealed partial class IdentityProvidersApi : IIdentityProvidersApi
     IIdentityProvidersApiWithRawResponse IIdentityProvidersApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public async Task<List<IdentityProvider>> ListAsync(
+    public async Task<IdentityProviderList> ListAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -194,6 +223,20 @@ public sealed partial class IdentityProvidersApi : IIdentityProvidersApi
     {
         var response = await WithRawResponse
             .CreateAsync(organizationId, createIdentityProviderRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<SamlMetadata> SamlMetadataAsync(
+        Guid organizationId,
+        ImportSamlMetadataRequest importSamlMetadataRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .SamlMetadataAsync(organizationId, importSamlMetadataRequest, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -247,7 +290,7 @@ public sealed class IdentityProvidersApiWithRawResponse : IIdentityProvidersApiW
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<List<IdentityProvider>>> ListAsync(
+    public Task<ApiResponse<IdentityProviderList>> ListAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -272,7 +315,7 @@ public sealed class IdentityProvidersApiWithRawResponse : IIdentityProvidersApiW
         };
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.JsonListIdentityProvider,
+            HyperfluidJsonContext.Default.IdentityProviderList,
             requestOptions,
             cancellationToken
         );
@@ -311,6 +354,43 @@ public sealed class IdentityProvidersApiWithRawResponse : IIdentityProvidersApiW
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.IdentityProvider,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<SamlMetadata>> SamlMetadataAsync(
+        Guid organizationId,
+        ImportSamlMetadataRequest importSamlMetadataRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(importSamlMetadataRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/identity-providers/saml-metadata",
+            "identity_providers.saml_metadata"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(importSamlMetadataRequest, HyperfluidJsonContext.Default.ImportSamlMetadataRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.SamlMetadata,
             requestOptions,
             cancellationToken
         );
@@ -381,6 +461,7 @@ public sealed class IdentityProvidersApiWithRawResponse : IIdentityProvidersApiW
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(updateIdentityProviderRequest, HyperfluidJsonContext.Default.UpdateIdentityProviderRequest);
@@ -417,6 +498,7 @@ public sealed class IdentityProvidersApiWithRawResponse : IIdentityProvidersApiW
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);

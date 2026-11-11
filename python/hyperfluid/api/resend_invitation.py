@@ -7,6 +7,9 @@ import typing as t
 from uuid import UUID
 
 from .. import models as _models
+from ..models import (
+    OrganizationInvitation,
+)
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
@@ -14,6 +17,7 @@ from .common import (
     ApiBaseSync,
     ApiRequest,
     Timeout,
+    decode_response,
     encode_path_param,
 )
 
@@ -36,9 +40,9 @@ class AsyncResendInvitation(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> None:
+    ) -> OrganizationInvitation:
         """`POST /api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend`."""
-        await self._request(
+        response = await self._request(
             ApiRequest(
                 method="post",
                 path="/api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend",
@@ -60,6 +64,7 @@ class AsyncResendInvitation(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
+        return decode_response(response, OrganizationInvitation)
 
 
 class AsyncResendInvitationWithRawResponse:
@@ -89,9 +94,9 @@ class ResendInvitation(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> None:
+    ) -> OrganizationInvitation:
         """`POST /api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend`."""
-        self._request(
+        response = self._request(
             ApiRequest(
                 method="post",
                 path="/api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend",
@@ -113,6 +118,7 @@ class ResendInvitation(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
+        return decode_response(response, OrganizationInvitation)
 
 
 class ResendInvitationWithRawResponse:

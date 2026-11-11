@@ -7,13 +7,13 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateIdentityProviderRequest;
 import cloud.hyperfluid.models.IdentityProvider;
+import cloud.hyperfluid.models.IdentityProviderList;
+import cloud.hyperfluid.models.ImportSamlMetadataRequest;
+import cloud.hyperfluid.models.SamlMetadata;
 import cloud.hyperfluid.models.UpdateIdentityProviderRequest;
-
-import com.fasterxml.jackson.core.type.TypeReference;
 
 import okhttp3.HttpUrl;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -50,7 +50,7 @@ public final class IdentityProviders {
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body
      */
-    public List<IdentityProvider> list(final UUID organizationId) {
+    public IdentityProviderList list(final UUID organizationId) {
         return list(organizationId, RequestOptions.none());
     }
 
@@ -61,12 +61,12 @@ public final class IdentityProviders {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
      */
-    public List<IdentityProvider> list(
+    public IdentityProviderList list(
             final UUID organizationId, final RequestOptions requestOptions) {
         return exchangeList(organizationId, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<List<IdentityProvider>> exchangeList(
+    HyperfluidHttpClient.Exchange<IdentityProviderList> exchangeList(
             final UUID organizationId, final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         HttpUrl url =
@@ -85,7 +85,7 @@ public final class IdentityProviders {
         return client.call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
-                .returning(new TypeReference<List<IdentityProvider>>() {});
+                .returning(IdentityProviderList.class);
     }
 
     /**
@@ -140,6 +140,60 @@ public final class IdentityProviders {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "409", "500")
                 .options(requestOptions)
                 .returning(IdentityProvider.class);
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importSamlMetadataRequest the request body
+     * @return the response body
+     */
+    public SamlMetadata samlMetadata(
+            final UUID organizationId, final ImportSamlMetadataRequest importSamlMetadataRequest) {
+        return samlMetadata(organizationId, importSamlMetadataRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importSamlMetadataRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SamlMetadata samlMetadata(
+            final UUID organizationId,
+            final ImportSamlMetadataRequest importSamlMetadataRequest,
+            final RequestOptions requestOptions) {
+        return exchangeSamlMetadata(organizationId, importSamlMetadataRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<SamlMetadata> exchangeSamlMetadata(
+            final UUID organizationId,
+            final ImportSamlMetadataRequest importSamlMetadataRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(importSamlMetadataRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("identity-providers/saml-metadata")
+                        .build();
+        return client.call("POST", url)
+                .json(importSamlMetadataRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .options(requestOptions)
+                .returning(SamlMetadata.class);
     }
 
     /**
@@ -247,7 +301,13 @@ public final class IdentityProviders {
                         .build();
         return client.call("PUT", url)
                 .json(updateIdentityProviderRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "500")
                 .options(requestOptions)
                 .returning(IdentityProvider.class);
     }
@@ -293,7 +353,7 @@ public final class IdentityProviders {
                         .addPathSegment(Utils.pathSegment("alias", alias))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -308,7 +368,7 @@ public final class IdentityProviders {
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<List<IdentityProvider>> list(final UUID organizationId) {
+        public ApiResponse<IdentityProviderList> list(final UUID organizationId) {
             return list(organizationId, RequestOptions.none());
         }
 
@@ -319,7 +379,7 @@ public final class IdentityProviders {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<List<IdentityProvider>> list(
+        public ApiResponse<IdentityProviderList> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return IdentityProviders.this.exchangeList(organizationId, requestOptions).sendRaw();
         }
@@ -351,6 +411,36 @@ public final class IdentityProviders {
                 final RequestOptions requestOptions) {
             return IdentityProviders.this
                     .exchangeCreate(organizationId, createIdentityProviderRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importSamlMetadataRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<SamlMetadata> samlMetadata(
+                final UUID organizationId,
+                final ImportSamlMetadataRequest importSamlMetadataRequest) {
+            return samlMetadata(organizationId, importSamlMetadataRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importSamlMetadataRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SamlMetadata> samlMetadata(
+                final UUID organizationId,
+                final ImportSamlMetadataRequest importSamlMetadataRequest,
+                final RequestOptions requestOptions) {
+            return IdentityProviders.this
+                    .exchangeSamlMetadata(organizationId, importSamlMetadataRequest, requestOptions)
                     .sendRaw();
         }
 

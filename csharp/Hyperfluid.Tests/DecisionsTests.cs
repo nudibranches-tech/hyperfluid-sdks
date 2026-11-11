@@ -14,13 +14,13 @@ public class DecisionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"answers\":[{\"index\":-2147483648,\"options\":[{\"label\":\"sample\",\"probability\":12345.6789012345}],\"type\":\"score\"}],\"id\":\"sample\",\"model\":\"sample\",\"object\":\"sample\",\"usage\":{\"decisions\":2147483647,\"prompt_tokens\":-9007199254740993}}"
+            "{\"answers\":{\"alpha\":{\"type\":\"choice\",\"choice\":\"sample\",\"confidence\":0.1,\"probabilities\":{\"alpha\":0.1}}},\"model\":\"sample\",\"usage\":{\"input_tokens\":-9007199254740993,\"output_tokens\":-9007199254740993}}"
         );
         await mock.Client.Decisions.DecideModelServingAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "name",
-            PerseidMock.Decode<global::Hyperfluid.Models.DecisionRequest>(
-                "{\"questions\":[{\"question\":\"sample\",\"type\":\"noul\"}],\"state\":\"sample\"}"
+            PerseidMock.Decode<global::Hyperfluid.Models.SystemOneRequest>(
+                "{\"questions\":{\"alpha\":{\"type\":\"choice\"}},\"state\":{\"key\":\"value\",\"count\":3,\"ratio\":0.5,\"flags\":[true,false],\"nested\":{\"ok\":true}}}"
             )
         );
         Assert.Equal(
@@ -35,13 +35,13 @@ public class DecisionsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"answers\":[{\"index\":-2147483648,\"options\":[{\"label\":\"sample\",\"probability\":12345.6789012345}],\"type\":\"score\"}],\"id\":\"sample\",\"model\":\"sample\",\"object\":\"sample\",\"usage\":{\"decisions\":2147483647,\"prompt_tokens\":-9007199254740993}}"
+            "{\"answers\":{\"alpha\":{\"type\":\"choice\",\"choice\":\"sample\",\"confidence\":0.1,\"probabilities\":{\"alpha\":0.1}}},\"model\":\"sample\",\"usage\":{\"input_tokens\":-9007199254740993,\"output_tokens\":-9007199254740993}}"
         );
         await mock.Client.Decisions.DecideSharedModelAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "name",
-            PerseidMock.Decode<global::Hyperfluid.Models.DecisionRequest>(
-                "{\"questions\":[{\"question\":\"sample\",\"type\":\"noul\"}],\"state\":\"sample\"}"
+            PerseidMock.Decode<global::Hyperfluid.Models.SystemOneRequest>(
+                "{\"questions\":{\"alpha\":{\"type\":\"choice\"}},\"state\":{\"key\":\"value\",\"count\":3,\"ratio\":0.5,\"flags\":[true,false],\"nested\":{\"ok\":true}}}"
             )
         );
         Assert.Equal(

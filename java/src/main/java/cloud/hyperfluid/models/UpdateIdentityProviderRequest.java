@@ -28,7 +28,8 @@ import java.util.Optional;
         setterVisibility = Visibility.NONE)
 public final class UpdateIdentityProviderRequest {
     @JsonProperty("client_id")
-    private String clientId;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> clientId = JsonField.missing();
 
     @JsonProperty("client_secret")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -44,6 +45,10 @@ public final class UpdateIdentityProviderRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> oidcBaseUrl = JsonField.missing();
 
+    @JsonProperty("saml")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<SamlSettings> saml = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UpdateIdentityProviderRequest() {}
@@ -54,6 +59,7 @@ public final class UpdateIdentityProviderRequest {
         this.displayName = builder.displayName;
         this.enabled = builder.enabled;
         this.oidcBaseUrl = builder.oidcBaseUrl;
+        this.saml = builder.saml;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -78,17 +84,19 @@ public final class UpdateIdentityProviderRequest {
         builder.displayName = displayName;
         builder.enabled = enabled;
         builder.oidcBaseUrl = oidcBaseUrl;
+        builder.saml = saml;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The {@code client_id} property.
+     * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; must be absent
+     * for <code>saml</code>.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String clientId() {
-        return Utils.required(clientId, "client_id");
+    public Optional<String> clientId() {
+        return clientId.asOptional();
     }
 
     /**
@@ -129,6 +137,15 @@ public final class UpdateIdentityProviderRequest {
     }
 
     /**
+     * The {@code saml} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<SamlSettings> saml() {
+        return saml.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -161,13 +178,20 @@ public final class UpdateIdentityProviderRequest {
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(oidcBaseUrl, that.oidcBaseUrl)
+                && Objects.equals(saml, that.saml)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                clientId, clientSecret, displayName, enabled, oidcBaseUrl, additionalProperties);
+                clientId,
+                clientSecret,
+                displayName,
+                enabled,
+                oidcBaseUrl,
+                saml,
+                additionalProperties);
     }
 
     @Override
@@ -183,6 +207,8 @@ public final class UpdateIdentityProviderRequest {
                 + enabled
                 + ", oidcBaseUrl="
                 + oidcBaseUrl
+                + ", saml="
+                + saml
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -190,23 +216,25 @@ public final class UpdateIdentityProviderRequest {
 
     /** Builds {@link UpdateIdentityProviderRequest}. */
     public static final class Builder {
-        private String clientId;
+        private JsonField<String> clientId = JsonField.missing();
         private JsonField<String> clientSecret = JsonField.missing();
         private String displayName;
         private Boolean enabled;
         private JsonField<String> oidcBaseUrl = JsonField.missing();
+        private JsonField<SamlSettings> saml = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The {@code client_id} property.
+         * Required for <code>github</code>, <code>google</code> and <code>oidc</code>; must be
+         * absent for <code>saml</code>.
          *
-         * @param clientId the value
+         * @param clientId the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder clientId(String clientId) {
-            this.clientId = clientId;
+            this.clientId = JsonField.ofNullable(clientId);
             return this;
         }
 
@@ -256,6 +284,17 @@ public final class UpdateIdentityProviderRequest {
         }
 
         /**
+         * The {@code saml} property.
+         *
+         * @param saml the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder saml(SamlSettings saml) {
+            this.saml = JsonField.ofNullable(saml);
+            return this;
+        }
+
+        /**
          * A property the SDK does not know, sent along.
          *
          * @param name the property name
@@ -296,7 +335,6 @@ public final class UpdateIdentityProviderRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public UpdateIdentityProviderRequest build() {
-            Utils.checkRequired(clientId, "client_id");
             Utils.checkRequired(displayName, "display_name");
             return new UpdateIdentityProviderRequest(this);
         }

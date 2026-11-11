@@ -105,6 +105,7 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         description: str | None | Unset = UNSET,
         engine: Engine | EngineLiteral | None = None,
         expose_to_internet: bool | None = None,
+        extensions: builtins.list[str] | None = None,
         node_tier: NodeTier | NodeTierLiteral | None = None,
         pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
         restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET,
@@ -124,6 +125,7 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         :param database_name: Name of the application database to create inside the PostgreSQL cluster. Must be a valid PostgreSQL identifier: lowercase letters, digits, and underscores only; must start with a letter or underscore.
         :param description: Optional description for this database instance
         :param expose_to_internet: When true, the operator creates an external NodePort Service and publishes the endpoint. Defaults to false — clusters are private (in-cluster only) unless explicitly opted in.
+        :param extensions: Extensions to enable from the platform catalog, by name. Each must be offered for the chosen `engine` (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
@@ -151,6 +153,7 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
                         description=description,
                         engine=engine,
                         expose_to_internet=expose_to_internet,
+                        extensions=extensions,
                         name=name,
                         node_tier=node_tier,
                         pitr=pitr,
@@ -248,6 +251,7 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         description: str | None | Unset = UNSET,
         engine: Engine | EngineLiteral | None = None,
         expose_to_internet: bool | None = None,
+        extensions: builtins.list[str] | None = None,
         node_tier: NodeTier | NodeTierLiteral | None = None,
         pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
         restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET,
@@ -267,6 +271,7 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         :param database_name: Name of the application database to create inside the PostgreSQL cluster. Must be a valid PostgreSQL identifier: lowercase letters, digits, and underscores only; must start with a letter or underscore.
         :param description: Optional description for this database instance
         :param expose_to_internet: When true, the operator creates an external NodePort Service and publishes the endpoint. Defaults to false — clusters are private (in-cluster only) unless explicitly opted in.
+        :param extensions: Extensions to enable from the platform catalog, by name. Each must be offered for the chosen `engine` (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
@@ -294,6 +299,7 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
                         description=description,
                         engine=engine,
                         expose_to_internet=expose_to_internet,
+                        extensions=extensions,
                         name=name,
                         node_tier=node_tier,
                         pitr=pitr,

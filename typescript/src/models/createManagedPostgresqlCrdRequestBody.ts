@@ -43,6 +43,12 @@ export interface CreateManagedPostgresqlCrdRequestBody {
    * unless explicitly opted in.
    */
   exposeToInternet?: boolean | undefined;
+  /**
+   * Extensions to enable from the platform catalog, by name. Each must be
+   * offered for the chosen `engine` (PostGIS extensions need the `postgis`
+   * engine). Absent or empty enables none.
+   */
+  extensions?: string[] | undefined;
   /** Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. */
   name: string;
   nodeTier?: NodeTier | undefined;
@@ -80,6 +86,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "description",
         "engine",
         "expose_to_internet",
+        "extensions",
         "name",
         "node_tier",
         "pitr",
@@ -126,6 +133,15 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
       exposeToInternet:
         json["expose_to_internet"] != null
           ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : undefined,
+      extensions:
+        json["extensions"] != null
+          ? decodeList(
+              json["extensions"],
+              path,
+              "extensions",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
           : undefined,
       name: decodeString(json["name"], path, "name"),
       nodeTier:
@@ -175,6 +191,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "description",
         "engine",
         "exposeToInternet",
+        "extensions",
         "name",
         "nodeTier",
         "pitr",
@@ -201,6 +218,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
       description: value.description,
       engine: value.engine != null ? EngineSerializer.serialize(value.engine) : undefined,
       expose_to_internet: value.exposeToInternet,
+      extensions: value.extensions,
       name: value.name,
       node_tier:
         value.nodeTier != null ? NodeTierSerializer.serialize(value.nodeTier) : undefined,

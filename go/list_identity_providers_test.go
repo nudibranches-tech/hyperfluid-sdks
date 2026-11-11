@@ -7,7 +7,7 @@ import (
 )
 
 func TestListIdentityProviders_ListInvitationIdentityProviders(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"alias":"sample","display_name":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"alias":"sample","display_name":"sample","enforced":false}]`)
 	call(t, client.ListIdentityProviders().ListInvitationIdentityProviders, "token")
 	expect(t, requests, "GET /api/v1/invitations/token/identity-providers")
 }

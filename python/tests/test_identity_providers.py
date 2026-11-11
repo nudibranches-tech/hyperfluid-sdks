@@ -5,6 +5,7 @@ from uuid import UUID
 
 from hyperfluid.models import (
     CreateIdentityProviderRequest,
+    ImportSamlMetadataRequest,
     UpdateIdentityProviderRequest,
 )
 
@@ -16,7 +17,7 @@ class IdentityProvidersTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}]',
+            '{"providers":[{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}],"sign_in_enforced_by_platform":true}',
         )
         call(
             client.identity_providers.list, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6")
@@ -32,14 +33,14 @@ class IdentityProvidersTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}',
+            '{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}',
         )
         call(
             client.identity_providers.create,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 CreateIdentityProviderRequest,
-                '{"alias":"sample","client_id":"sample","client_secret":"sample","display_name":"sample","kind":"github"}',
+                '{"alias":"sample","display_name":"sample","kind":"oidc"}',
             ),
         )
         self.assertEqual(
@@ -49,11 +50,27 @@ class IdentityProvidersTest(unittest.TestCase):
             ],
         )
 
+    def test_saml_metadata(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"signing_certificates":["sample"]}'
+        )
+        call(
+            client.identity_providers.saml_metadata,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            body=decode(ImportSamlMetadataRequest, '{"metadata_xml":"sample"}'),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/saml-metadata"
+            ],
+        )
+
     def test_retrieve(self) -> None:
         client, requests = mock(
             200,
             "application/json",
-            '{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}',
+            '{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}',
         )
         call(
             client.identity_providers.retrieve,
@@ -71,16 +88,13 @@ class IdentityProvidersTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"alias":"sample","client_id":"sample","display_name":"sample","enabled":true,"kind":"google"}',
+            '{"alias":"sample","display_name":"sample","enabled":true,"kind":"saml","managed_by_platform":true,"suspended_by_platform":false}',
         )
         call(
             client.identity_providers.update,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "alias",
-            body=decode(
-                UpdateIdentityProviderRequest,
-                '{"client_id":"sample","display_name":"sample"}',
-            ),
+            body=decode(UpdateIdentityProviderRequest, '{"display_name":"sample"}'),
         )
         self.assertEqual(
             requests,

@@ -24,6 +24,11 @@ type ManagedPostgreSqLsManagedPostgresqls struct {
 	client *Client
 }
 
+// Extensions returns the extensions API.
+func (a *ManagedPostgreSqLsManagedPostgresqls) Extensions() *ManagedPostgreSqLsManagedPostgresqlsExtensions {
+	return &ManagedPostgreSqLsManagedPostgresqlsExtensions{client: a.client}
+}
+
 // Retrieve sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}.
 func (a *ManagedPostgreSqLsManagedPostgresqls) Retrieve(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) (*ManagedPostgresqlResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}", opts)

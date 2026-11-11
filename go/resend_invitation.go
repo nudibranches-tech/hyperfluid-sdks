@@ -15,7 +15,7 @@ type ResendInvitation struct {
 }
 
 // ResendOrganizationInvitation sends POST /api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend.
-func (a *ResendInvitation) ResendOrganizationInvitation(ctx context.Context, organizationID uuid.UUID, invitationID uuid.UUID, opts ...RequestOption) error {
+func (a *ResendInvitation) ResendOrganizationInvitation(ctx context.Context, organizationID uuid.UUID, invitationID uuid.UUID, opts ...RequestOption) (*OrganizationInvitation, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("invitation_id", invitationID, "simple", false)
@@ -24,5 +24,9 @@ func (a *ResendInvitation) ResendOrganizationInvitation(ctx context.Context, org
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
-	return a.client.execute(ctx, req, nil)
+	var out OrganizationInvitation
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }

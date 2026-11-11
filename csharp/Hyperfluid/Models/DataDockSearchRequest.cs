@@ -60,6 +60,14 @@ public sealed partial record DataDockSearchRequest
     public required string Query { get; init; }
 
     /// <summary>
+    /// Columns each returned record carries; defaults to <c>columns</c>. List what a
+    /// reader needs beside the searched text, such as a document name or an id.
+    /// A row's <c>rls_labels</c> are never returned (#3788).
+    /// </summary>
+    [JsonPropertyName("return_columns")]
+    public IReadOnlyList<string>? ReturnColumns { get; init; }
+
+    /// <summary>
     /// Schema containing the table.
     /// </summary>
     [JsonPropertyName("schema")]
@@ -85,6 +93,7 @@ public sealed partial record DataDockSearchRequest
         && global::Hyperfluid.Equality.Equal(Limit, other.Limit)
         && global::Hyperfluid.Equality.Equal(MaxBytes, other.MaxBytes)
         && global::Hyperfluid.Equality.Equal(Query, other.Query)
+        && global::Hyperfluid.Equality.Equal(ReturnColumns, other.ReturnColumns)
         && global::Hyperfluid.Equality.Equal(Schema, other.Schema)
         && global::Hyperfluid.Equality.Equal(Table, other.Table)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -98,6 +107,7 @@ public sealed partial record DataDockSearchRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Limit));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(Query));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReturnColumns));
         hash.Add(global::Hyperfluid.Equality.Hash(Schema));
         hash.Add(global::Hyperfluid.Equality.Hash(Table));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

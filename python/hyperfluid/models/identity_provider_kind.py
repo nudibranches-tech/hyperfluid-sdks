@@ -10,7 +10,8 @@ class IdentityProviderKind(StrEnum):
     GITHUB = "github"
     GOOGLE = "google"
     OIDC = "oidc"
+    SAML = "saml"
 
 
-IdentityProviderKindLiteral: t.TypeAlias = t.Literal["github", "google", "oidc"]
+IdentityProviderKindLiteral: t.TypeAlias = t.Literal["github", "google", "oidc", "saml"]
 """The values of :class:`IdentityProviderKind`, which arguments take as plain strings too."""

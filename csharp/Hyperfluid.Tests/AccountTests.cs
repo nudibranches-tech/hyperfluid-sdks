@@ -13,7 +13,7 @@ public class AccountTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"identity_providers\":[{\"alias\":\"sample\",\"display_name\":\"sample\",\"linked\":true}],\"mfa_required\":true,\"otp_authenticators\":[{\"id\":\"sample\"}],\"username\":\"sample\"}"
+            "{\"identity_providers\":[{\"alias\":\"sample\",\"display_name\":\"sample\",\"enforced_by_platform\":true,\"linked\":true,\"suspended_by_platform\":false}],\"mfa_required\":true,\"otp_authenticators\":[{\"id\":\"sample\"}],\"username\":\"sample\"}"
         );
         await mock.Client.Account.RetrieveAsync();
         Assert.Equal(new[] { "GET /api/v1/users/me/account" }, mock.Requests);

@@ -9,9 +9,11 @@ use super::{
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
     audit_log_event_object_storage_owner_key_revealed_variant::AuditLogEventObjectStorageOwnerKeyRevealedVariant,
+    audit_log_event_object_storage_replicated_variant::AuditLogEventObjectStorageReplicatedVariant,
     audit_log_event_object_storage_usage_collected_variant::AuditLogEventObjectStorageUsageCollectedVariant,
     audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
     audit_log_event_runtime_security_alert_variant::AuditLogEventRuntimeSecurityAlertVariant,
+    audit_log_event_s3_gateway_access_summary_variant::AuditLogEventS3GatewayAccessSummaryVariant,
     audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
     audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
@@ -34,6 +36,7 @@ pub enum AuditLogEvent {
     S3GatewayDecision(AuditLogEventS3GatewayDecisionVariant),
     S3GatewaySessionIssued(AuditLogEventS3GatewaySessionIssuedVariant),
     S3GatewayGateDenied(AuditLogEventS3GatewayGateDeniedVariant),
+    S3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant),
     AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant),
     AuthzBreakGlassUsed(AuditLogEventAuthzBreakGlassUsedVariant),
     PlatformAdminAction(AuditLogEventPlatformAdminActionVariant),
@@ -47,6 +50,7 @@ pub enum AuditLogEvent {
     ContainerAppImageSynced(AuditLogEventContainerAppImageSyncedVariant),
     ObjectStorageOwnerKeyRevealed(AuditLogEventObjectStorageOwnerKeyRevealedVariant),
     ObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant),
+    ObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -62,6 +66,7 @@ impl AuditLogEvent {
             Self::S3GatewayDecision(_) => Some("s3_gateway_decision"),
             Self::S3GatewaySessionIssued(_) => Some("s3_gateway_session_issued"),
             Self::S3GatewayGateDenied(_) => Some("s3_gateway_gate_denied"),
+            Self::S3GatewayAccessSummary(_) => Some("s3_gateway_access_summary"),
             Self::AuthzOrganizationPolicyRevoked(_) => Some("authz_organization_policy_revoked"),
             Self::AuthzBreakGlassUsed(_) => Some("authz_break_glass_used"),
             Self::PlatformAdminAction(_) => Some("platform_admin_action"),
@@ -75,6 +80,7 @@ impl AuditLogEvent {
             Self::ContainerAppImageSynced(_) => Some("container_app_image_synced"),
             Self::ObjectStorageOwnerKeyRevealed(_) => Some("object_storage_owner_key_revealed"),
             Self::ObjectStorageUsageCollected(_) => Some("object_storage_usage_collected"),
+            Self::ObjectStorageReplicated(_) => Some("object_storage_replicated"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -113,6 +119,12 @@ impl From<AuditLogEventS3GatewaySessionIssuedVariant> for AuditLogEvent {
 impl From<AuditLogEventS3GatewayGateDeniedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventS3GatewayGateDeniedVariant) -> Self {
         Self::S3GatewayGateDenied(value)
+    }
+}
+
+impl From<AuditLogEventS3GatewayAccessSummaryVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventS3GatewayAccessSummaryVariant) -> Self {
+        Self::S3GatewayAccessSummary(value)
     }
 }
 
@@ -194,6 +206,12 @@ impl From<AuditLogEventObjectStorageUsageCollectedVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventObjectStorageReplicatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventObjectStorageReplicatedVariant) -> Self {
+        Self::ObjectStorageReplicated(value)
+    }
+}
+
 impl Serialize for AuditLogEvent {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -214,6 +232,9 @@ impl Serialize for AuditLogEvent {
             }
             Self::S3GatewayGateDenied(value) => {
                 codec::internally_tagged(serializer, "type", "s3_gateway_gate_denied", value)
+            }
+            Self::S3GatewayAccessSummary(value) => {
+                codec::internally_tagged(serializer, "type", "s3_gateway_access_summary", value)
             }
             Self::AuthzOrganizationPolicyRevoked(value) => codec::internally_tagged(
                 serializer,
@@ -269,6 +290,9 @@ impl Serialize for AuditLogEvent {
                 "object_storage_usage_collected",
                 value,
             ),
+            Self::ObjectStorageReplicated(value) => {
+                codec::internally_tagged(serializer, "type", "object_storage_replicated", value)
+            }
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -284,6 +308,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "s3_gateway_decision" => Self::S3GatewayDecision(codec::from_value(value)?),
             "s3_gateway_session_issued" => Self::S3GatewaySessionIssued(codec::from_value(value)?),
             "s3_gateway_gate_denied" => Self::S3GatewayGateDenied(codec::from_value(value)?),
+            "s3_gateway_access_summary" => Self::S3GatewayAccessSummary(codec::from_value(value)?),
             "authz_organization_policy_revoked" => {
                 Self::AuthzOrganizationPolicyRevoked(codec::from_value(value)?)
             }
@@ -313,6 +338,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "object_storage_usage_collected" => {
                 Self::ObjectStorageUsageCollected(codec::from_value(value)?)
             }
+            "object_storage_replicated" => Self::ObjectStorageReplicated(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

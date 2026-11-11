@@ -20,10 +20,10 @@ public sealed partial record CreateDecisionScanPipelineRequest
     public required PipelineMetadata Pipeline { get; init; }
 
     /// <summary>
-    /// Each question needs an id <c>[a-z0-9_]{1,32}</c>.
+    /// System One questions keyed by question id <c>[a-z0-9_]{1,32}</c>.
     /// </summary>
     [JsonPropertyName("questions")]
-    public required IReadOnlyList<DecisionQuestion> Questions { get; init; }
+    public required IReadOnlyDictionary<string, SystemOneQuestion> Questions { get; init; }
 
     /// <summary>
     /// Sampled values per column (absent means 20, at most 200).

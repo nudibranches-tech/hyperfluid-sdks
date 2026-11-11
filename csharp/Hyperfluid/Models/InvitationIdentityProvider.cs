@@ -24,6 +24,13 @@ public sealed partial record InvitationIdentityProvider
     [JsonPropertyName("display_name")]
     public required string DisplayName { get; init; }
 
+    /// <summary>
+    /// The organization signs in only through this provider (a platform
+    /// provider in exclusive mode): the invite page offers no password form.
+    /// </summary>
+    [JsonPropertyName("enforced")]
+    public required bool Enforced { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -35,6 +42,7 @@ public sealed partial record InvitationIdentityProvider
         other is not null
         && global::Hyperfluid.Equality.Equal(Alias, other.Alias)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
+        && global::Hyperfluid.Equality.Equal(Enforced, other.Enforced)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -43,6 +51,7 @@ public sealed partial record InvitationIdentityProvider
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Alias));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
+        hash.Add(global::Hyperfluid.Equality.Hash(Enforced));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

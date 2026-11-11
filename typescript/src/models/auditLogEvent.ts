@@ -29,6 +29,10 @@ import {
   AuditLogEventObjectStorageOwnerKeyRevealedVariantSerializer,
 } from "./auditLogEventObjectStorageOwnerKeyRevealedVariant.js";
 import {
+  type AuditLogEventObjectStorageReplicatedVariant,
+  AuditLogEventObjectStorageReplicatedVariantSerializer,
+} from "./auditLogEventObjectStorageReplicatedVariant.js";
+import {
   type AuditLogEventObjectStorageUsageCollectedVariant,
   AuditLogEventObjectStorageUsageCollectedVariantSerializer,
 } from "./auditLogEventObjectStorageUsageCollectedVariant.js";
@@ -40,6 +44,10 @@ import {
   type AuditLogEventRuntimeSecurityAlertVariant,
   AuditLogEventRuntimeSecurityAlertVariantSerializer,
 } from "./auditLogEventRuntimeSecurityAlertVariant.js";
+import {
+  type AuditLogEventS3GatewayAccessSummaryVariant,
+  AuditLogEventS3GatewayAccessSummaryVariantSerializer,
+} from "./auditLogEventS3GatewayAccessSummaryVariant.js";
 import {
   type AuditLogEventS3GatewayDecisionVariant,
   AuditLogEventS3GatewayDecisionVariantSerializer,
@@ -101,6 +109,10 @@ export interface AuditLogEventS3GatewayGateDenied
   extends AuditLogEventS3GatewayGateDeniedVariant {
   type: "s3_gateway_gate_denied";
 }
+export interface AuditLogEventS3GatewayAccessSummary
+  extends AuditLogEventS3GatewayAccessSummaryVariant {
+  type: "s3_gateway_access_summary";
+}
 export interface AuditLogEventAuthzOrganizationPolicyRevoked
   extends AuditLogEventAuthzOrganizationPolicyRevokedVariant {
   type: "authz_organization_policy_revoked";
@@ -153,6 +165,10 @@ export interface AuditLogEventObjectStorageUsageCollected
   extends AuditLogEventObjectStorageUsageCollectedVariant {
   type: "object_storage_usage_collected";
 }
+export interface AuditLogEventObjectStorageReplicated
+  extends AuditLogEventObjectStorageReplicatedVariant {
+  type: "object_storage_replicated";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -161,6 +177,7 @@ export type AuditLogEvent =
   | AuditLogEventS3GatewayDecision
   | AuditLogEventS3GatewaySessionIssued
   | AuditLogEventS3GatewayGateDenied
+  | AuditLogEventS3GatewayAccessSummary
   | AuditLogEventAuthzOrganizationPolicyRevoked
   | AuditLogEventAuthzBreakGlassUsed
   | AuditLogEventPlatformAdminAction
@@ -173,7 +190,8 @@ export type AuditLogEvent =
   | AuditLogEventVirtualMachineConsoleSession
   | AuditLogEventContainerAppImageSynced
   | AuditLogEventObjectStorageOwnerKeyRevealed
-  | AuditLogEventObjectStorageUsageCollected;
+  | AuditLogEventObjectStorageUsageCollected
+  | AuditLogEventObjectStorageReplicated;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -209,6 +227,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventS3GatewayGateDeniedVariantSerializer.parse(json, path),
           type: "s3_gateway_gate_denied",
+        };
+      case "s3_gateway_access_summary":
+        return {
+          ...AuditLogEventS3GatewayAccessSummaryVariantSerializer.parse(json, path),
+          type: "s3_gateway_access_summary",
         };
       case "authz_organization_policy_revoked":
         return {
@@ -284,6 +307,11 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventObjectStorageUsageCollectedVariantSerializer.parse(json, path),
           type: "object_storage_usage_collected",
         };
+      case "object_storage_replicated":
+        return {
+          ...AuditLogEventObjectStorageReplicatedVariantSerializer.parse(json, path),
+          type: "object_storage_replicated",
+        };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
         return json;
@@ -321,6 +349,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventS3GatewayGateDeniedVariantSerializer.serialize(value),
           type: "s3_gateway_gate_denied",
+        };
+      case "s3_gateway_access_summary":
+        return {
+          ...AuditLogEventS3GatewayAccessSummaryVariantSerializer.serialize(value),
+          type: "s3_gateway_access_summary",
         };
       case "authz_organization_policy_revoked":
         return {
@@ -390,6 +423,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventObjectStorageUsageCollectedVariantSerializer.serialize(value),
           type: "object_storage_usage_collected",
+        };
+      case "object_storage_replicated":
+        return {
+          ...AuditLogEventObjectStorageReplicatedVariantSerializer.serialize(value),
+          type: "object_storage_replicated",
         };
       default:
         return value;

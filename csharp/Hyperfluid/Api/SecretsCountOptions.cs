@@ -22,4 +22,14 @@ public sealed record SecretsCountOptions
     /// secrets directly in it, not those of its sub-folders.
     /// </summary>
     public string? Prefix { get; init; }
+
+    /// <summary>The <c>secret_type</c> query parameter.</summary>
+    public SecretType? SecretType { get; init; }
+
+    /// <summary>
+    /// <c>user</c> counts the secrets people created; <c>platform</c> the credentials
+    /// the operator provisions. Omitted = both. Same filters, same semantics
+    /// as <c>list_secrets</c>'s <c>total</c>.
+    /// </summary>
+    public SecretOrigin? Origin { get; init; }
 }

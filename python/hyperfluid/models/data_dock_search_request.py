@@ -43,6 +43,11 @@ class DataDockSearchRequest(BaseModel):
 
     Omit it for the previous behaviour: unbounded, however large the documents are."""
 
+    return_columns: list[str] | None | Unset = UNSET
+    """Columns each returned record carries; defaults to `columns`. List what a
+    reader needs beside the searched text, such as a document name or an id.
+    A row's `rls_labels` are never returned (#3788)."""
+
 
 class _DataDockSearchRequestParamRequired(t.TypedDict):
     catalog: str
@@ -78,3 +83,8 @@ class DataDockSearchRequestParam(_DataDockSearchRequestParamRequired, total=Fals
     consumer — how much context it has — rather than to the data (#3234).
 
     Omit it for the previous behaviour: unbounded, however large the documents are."""
+
+    return_columns: list[str] | None
+    """Columns each returned record carries; defaults to `columns`. List what a
+    reader needs beside the searched text, such as a document name or an id.
+    A row's `rls_labels` are never returned (#3788)."""

@@ -48,15 +48,15 @@ impl Decisions {
         &self,
         organization_id: uuid::Uuid,
         name: &str,
-        decision_request: crate::models::DecisionRequest,
-    ) -> crate::api::Call<crate::models::DecisionResponse> {
+        system_one_request: crate::models::SystemOneRequest,
+    ) -> crate::api::Call<crate::models::SystemOneResponse> {
         crate::request::Request::new(
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/model-servings/{name}/decisions",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
-        .with_body_param(decision_request)
+        .with_body_param(system_one_request)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -74,15 +74,15 @@ impl Decisions {
         &self,
         organization_id: uuid::Uuid,
         name: &str,
-        decision_request: crate::models::DecisionRequest,
-    ) -> crate::api::Call<crate::models::DecisionResponse> {
+        system_one_request: crate::models::SystemOneRequest,
+    ) -> crate::api::Call<crate::models::SystemOneResponse> {
         crate::request::Request::new(
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/shared-models/{name}/decisions",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
-        .with_body_param(decision_request)
+        .with_body_param(system_one_request)
         .with_options(&self.options)
         .json(&self.cfg)
     }

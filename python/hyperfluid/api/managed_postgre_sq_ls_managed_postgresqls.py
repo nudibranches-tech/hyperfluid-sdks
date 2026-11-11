@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -36,6 +37,12 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .managed_postgre_sq_ls_managed_postgresqls_extensions import (
+    AsyncManagedPostgreSqLsManagedPostgresqlsExtensions,
+    AsyncManagedPostgreSqLsManagedPostgresqlsExtensionsWithRawResponse,
+    ManagedPostgreSqLsManagedPostgresqlsExtensions,
+    ManagedPostgreSqLsManagedPostgresqlsExtensionsWithRawResponse,
+)
 
 if t.TYPE_CHECKING:
     from ..models import (
@@ -52,6 +59,13 @@ class AsyncManagedPostgreSqLsManagedPostgresqls(ApiBaseAsync):
     ) -> AsyncManagedPostgreSqLsManagedPostgresqlsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncManagedPostgreSqLsManagedPostgresqlsWithRawResponse(self)
+
+    @functools.cached_property
+    def extensions(self) -> AsyncManagedPostgreSqLsManagedPostgresqlsExtensions:
+        """The extensions API."""
+        return AsyncManagedPostgreSqLsManagedPostgresqlsExtensions(
+            self._cfg, self._httpx_client
+        )
 
     async def retrieve(
         self,
@@ -285,11 +299,21 @@ class AsyncManagedPostgreSqLsManagedPostgresqlsWithRawResponse:
     """The methods of :class:`AsyncManagedPostgreSqLsManagedPostgresqls`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncManagedPostgreSqLsManagedPostgresqls) -> None:
+        self._resource = resource
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = async_to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
         self.list_logs = async_to_raw_response_wrapper(resource.list_logs)
+
+    @property
+    def extensions(
+        self,
+    ) -> AsyncManagedPostgreSqLsManagedPostgresqlsExtensionsWithRawResponse:
+        """The extensions API."""
+        return AsyncManagedPostgreSqLsManagedPostgresqlsExtensionsWithRawResponse(
+            self._resource.extensions
+        )
 
 
 class ManagedPostgreSqLsManagedPostgresqls(ApiBaseSync):
@@ -299,6 +323,13 @@ class ManagedPostgreSqLsManagedPostgresqls(ApiBaseSync):
     def with_raw_response(self) -> ManagedPostgreSqLsManagedPostgresqlsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return ManagedPostgreSqLsManagedPostgresqlsWithRawResponse(self)
+
+    @functools.cached_property
+    def extensions(self) -> ManagedPostgreSqLsManagedPostgresqlsExtensions:
+        """The extensions API."""
+        return ManagedPostgreSqLsManagedPostgresqlsExtensions(
+            self._cfg, self._httpx_client
+        )
 
     def retrieve(
         self,
@@ -532,8 +563,18 @@ class ManagedPostgreSqLsManagedPostgresqlsWithRawResponse:
     """The methods of :class:`ManagedPostgreSqLsManagedPostgresqls`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: ManagedPostgreSqLsManagedPostgresqls) -> None:
+        self._resource = resource
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)
         self.list_logs = to_raw_response_wrapper(resource.list_logs)
+
+    @property
+    def extensions(
+        self,
+    ) -> ManagedPostgreSqLsManagedPostgresqlsExtensionsWithRawResponse:
+        """The extensions API."""
+        return ManagedPostgreSqLsManagedPostgresqlsExtensionsWithRawResponse(
+            self._resource.extensions
+        )

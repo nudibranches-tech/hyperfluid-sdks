@@ -27,11 +27,19 @@ public sealed partial record PitrRequest
     /// than frozen into the resource now.
     /// </summary>
     /// <remarks>
+    /// <para>
+    /// On a PATCH the three states differ: absent keeps whatever interval the
+    /// database already pins, <c>null</c> clears that pin back to the platform's
+    /// recommended interval (the resource then carries no interval at all),
+    /// and a number pins it. On create, <c>null</c> and absent are the same thing.
+    /// </para>
+    /// <para>
     /// Five minutes is the recommended floor, not the enforced one: a shorter
     /// interval is a legitimate choice for a database whose writes are worth
     /// more than the segments. One minute is the hard floor, because below it
     /// the cost of near-empty segments lands on the shared object store rather
     /// than on the database that chose it.
+    /// </para>
     /// </remarks>
     [JsonPropertyName("archive_interval_seconds")]
     public int? ArchiveIntervalSeconds { get; init; }

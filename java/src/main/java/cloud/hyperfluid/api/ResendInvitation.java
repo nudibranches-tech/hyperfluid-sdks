@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.OrganizationInvitation;
 
 import okhttp3.HttpUrl;
 
@@ -43,9 +44,11 @@ public final class ResendInvitation {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param invitationId the {@code invitation_id} path parameter
+     * @return the response body
      */
-    public void resendOrganizationInvitation(final UUID organizationId, final UUID invitationId) {
-        resendOrganizationInvitation(organizationId, invitationId, RequestOptions.none());
+    public OrganizationInvitation resendOrganizationInvitation(
+            final UUID organizationId, final UUID invitationId) {
+        return resendOrganizationInvitation(organizationId, invitationId, RequestOptions.none());
     }
 
     /**
@@ -54,15 +57,17 @@ public final class ResendInvitation {
      * @param organizationId the {@code organization_id} path parameter
      * @param invitationId the {@code invitation_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
      */
-    public void resendOrganizationInvitation(
+    public OrganizationInvitation resendOrganizationInvitation(
             final UUID organizationId,
             final UUID invitationId,
             final RequestOptions requestOptions) {
-        exchangeResendOrganizationInvitation(organizationId, invitationId, requestOptions).send();
+        return exchangeResendOrganizationInvitation(organizationId, invitationId, requestOptions)
+                .send();
     }
 
-    HyperfluidHttpClient.Exchange<Void> exchangeResendOrganizationInvitation(
+    HyperfluidHttpClient.Exchange<OrganizationInvitation> exchangeResendOrganizationInvitation(
             final UUID organizationId,
             final UUID invitationId,
             final RequestOptions requestOptions) {
@@ -90,7 +95,7 @@ public final class ResendInvitation {
         return client.call("POST", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
-                .returningNothing();
+                .returning(OrganizationInvitation.class);
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -104,7 +109,7 @@ public final class ResendInvitation {
          * @param invitationId the {@code invitation_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<Void> resendOrganizationInvitation(
+        public ApiResponse<OrganizationInvitation> resendOrganizationInvitation(
                 final UUID organizationId, final UUID invitationId) {
             return resendOrganizationInvitation(
                     organizationId, invitationId, RequestOptions.none());
@@ -118,7 +123,7 @@ public final class ResendInvitation {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<Void> resendOrganizationInvitation(
+        public ApiResponse<OrganizationInvitation> resendOrganizationInvitation(
                 final UUID organizationId,
                 final UUID invitationId,
                 final RequestOptions requestOptions) {

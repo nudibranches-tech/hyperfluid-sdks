@@ -99,6 +99,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventS3GatewayGateDeniedVariant value) =>
         new S3GatewayGateDenied(value);
 
+    /// <summary>The <c>s3_gateway_access_summary</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record S3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "s3_gateway_access_summary";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S3GatewayAccessSummary"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventS3GatewayAccessSummaryVariant value) =>
+        new S3GatewayAccessSummary(value);
+
     /// <summary>The <c>authz_organization_policy_revoked</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant Value)
@@ -274,6 +287,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventObjectStorageUsageCollectedVariant value) =>
         new ObjectStorageUsageCollected(value);
 
+    /// <summary>The <c>object_storage_replicated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "object_storage_replicated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ObjectStorageReplicated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventObjectStorageReplicatedVariant value) =>
+        new ObjectStorageReplicated(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -320,6 +346,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "s3_gateway_gate_denied" => new AuditLogEvent.S3GatewayGateDenied(
                 Json.Deserialize<AuditLogEventS3GatewayGateDeniedVariant>(root, options)
             ),
+            "s3_gateway_access_summary" => new AuditLogEvent.S3GatewayAccessSummary(
+                Json.Deserialize<AuditLogEventS3GatewayAccessSummaryVariant>(root, options)
+            ),
             "authz_organization_policy_revoked" => new AuditLogEvent.AuthzOrganizationPolicyRevoked(
                 Json.Deserialize<AuditLogEventAuthzOrganizationPolicyRevokedVariant>(root, options)
             ),
@@ -359,6 +388,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "object_storage_usage_collected" => new AuditLogEvent.ObjectStorageUsageCollected(
                 Json.Deserialize<AuditLogEventObjectStorageUsageCollectedVariant>(root, options)
             ),
+            "object_storage_replicated" => new AuditLogEvent.ObjectStorageReplicated(
+                Json.Deserialize<AuditLogEventObjectStorageReplicatedVariant>(root, options)
+            ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -389,6 +421,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.S3GatewayGateDenied variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.S3GatewayAccessSummary variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AuthzOrganizationPolicyRevoked variant:
@@ -428,6 +463,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.ObjectStorageUsageCollected variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ObjectStorageReplicated variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

@@ -3,7 +3,7 @@ import { extraProperties } from "../json.js";
 import { decodeList, decodeNumber, decodeObject, decodeString } from "../decode.js";
 
 export interface DataDockSearchResultItem {
-  /** The matching record (columns as indexed). */
+  /** The matching record, narrowed to `return_columns` (`columns` by default). */
   record: unknown;
   /** Fused relevance score (higher = more relevant). */
   score: number;

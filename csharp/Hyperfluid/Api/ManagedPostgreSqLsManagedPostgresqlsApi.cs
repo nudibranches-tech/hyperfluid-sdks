@@ -18,6 +18,9 @@ public interface IManagedPostgreSqLsManagedPostgresqlsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>extensions</c> operations.</summary>
+    IManagedPostgreSqLsManagedPostgresqlsExtensionsApi Extensions { get; }
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -106,6 +109,9 @@ public interface IManagedPostgreSqLsManagedPostgresqlsApi
 /// <summary>The <c>managed_postgre_sq_ls.managed_postgresqls</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse
 {
+    /// <summary>The <c>extensions</c> operations, returning the status and headers of the response with its body.</summary>
+    IManagedPostgreSqLsManagedPostgresqlsExtensionsApiWithRawResponse Extensions { get; }
+
     /// <summary><see cref="IManagedPostgreSqLsManagedPostgresqlsApi.RetrieveAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -177,6 +183,7 @@ public sealed partial class ManagedPostgreSqLsManagedPostgresqlsApi : IManagedPo
     internal ManagedPostgreSqLsManagedPostgresqlsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Extensions = new(transport);
     }
 
     /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApi.WithRawResponse"/>
@@ -184,6 +191,12 @@ public sealed partial class ManagedPostgreSqLsManagedPostgresqlsApi : IManagedPo
 
     IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse IManagedPostgreSqLsManagedPostgresqlsApi.WithRawResponse =>
         WithRawResponse;
+
+    /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApi.Extensions"/>
+    public ManagedPostgreSqLsManagedPostgresqlsExtensionsApi Extensions { get; }
+
+    IManagedPostgreSqLsManagedPostgresqlsExtensionsApi IManagedPostgreSqLsManagedPostgresqlsApi.Extensions =>
+        Extensions;
 
     /// <inheritdoc/>
     public async Task<ManagedPostgresqlResponse> RetrieveAsync(
@@ -262,7 +275,14 @@ public sealed class ManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse
     internal ManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Extensions = new(transport);
     }
+
+    /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse.Extensions"/>
+    public ManagedPostgreSqLsManagedPostgresqlsExtensionsApiWithRawResponse Extensions { get; }
+
+    IManagedPostgreSqLsManagedPostgresqlsExtensionsApiWithRawResponse IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse.Extensions =>
+        Extensions;
 
     /// <inheritdoc/>
     public Task<ApiResponse<ManagedPostgresqlResponse>> RetrieveAsync(

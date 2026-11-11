@@ -3,6 +3,7 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.OrganizationInvitation;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -41,7 +42,7 @@ public final class ResendInvitationAsync {
      * @param invitationId the {@code invitation_id} path parameter
      * @return the response body, once received
      */
-    public CompletableFuture<Void> resendOrganizationInvitation(
+    public CompletableFuture<OrganizationInvitation> resendOrganizationInvitation(
             final UUID organizationId, final UUID invitationId) {
         return resendOrganizationInvitation(organizationId, invitationId, RequestOptions.none());
     }
@@ -54,7 +55,7 @@ public final class ResendInvitationAsync {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<Void> resendOrganizationInvitation(
+    public CompletableFuture<OrganizationInvitation> resendOrganizationInvitation(
             final UUID organizationId,
             final UUID invitationId,
             final RequestOptions requestOptions) {
@@ -74,7 +75,7 @@ public final class ResendInvitationAsync {
          * @param invitationId the {@code invitation_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<Void>> resendOrganizationInvitation(
+        public CompletableFuture<ApiResponse<OrganizationInvitation>> resendOrganizationInvitation(
                 final UUID organizationId, final UUID invitationId) {
             return resendOrganizationInvitation(
                     organizationId, invitationId, RequestOptions.none());
@@ -88,7 +89,7 @@ public final class ResendInvitationAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<Void>> resendOrganizationInvitation(
+        public CompletableFuture<ApiResponse<OrganizationInvitation>> resendOrganizationInvitation(
                 final UUID organizationId,
                 final UUID invitationId,
                 final RequestOptions requestOptions) {

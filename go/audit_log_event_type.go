@@ -18,6 +18,7 @@ const (
 	AuditLogEventTypeAuthzBreakGlassUsed            AuditLogEventType = "authz_break_glass_used"
 	AuditLogEventTypeS3GatewaySessionIssued         AuditLogEventType = "s3_gateway_session_issued"
 	AuditLogEventTypeS3GatewayGateDenied            AuditLogEventType = "s3_gateway_gate_denied"
+	AuditLogEventTypeS3GatewayAccessSummary         AuditLogEventType = "s3_gateway_access_summary"
 	AuditLogEventTypePlatformAdminAction            AuditLogEventType = "platform_admin_action"
 	AuditLogEventTypeRuntimeSecurityAlert           AuditLogEventType = "runtime_security_alert"
 	AuditLogEventTypeTrinoQueryCompleted            AuditLogEventType = "trino_query_completed"
@@ -29,6 +30,7 @@ const (
 	AuditLogEventTypeContainerAppImageSynced        AuditLogEventType = "container_app_image_synced"
 	AuditLogEventTypeObjectStorageOwnerKeyRevealed  AuditLogEventType = "object_storage_owner_key_revealed"
 	AuditLogEventTypeObjectStorageUsageCollected    AuditLogEventType = "object_storage_usage_collected"
+	AuditLogEventTypeObjectStorageReplicated        AuditLogEventType = "object_storage_replicated"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -41,6 +43,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeAuthzBreakGlassUsed,
 	AuditLogEventTypeS3GatewaySessionIssued,
 	AuditLogEventTypeS3GatewayGateDenied,
+	AuditLogEventTypeS3GatewayAccessSummary,
 	AuditLogEventTypePlatformAdminAction,
 	AuditLogEventTypeRuntimeSecurityAlert,
 	AuditLogEventTypeTrinoQueryCompleted,
@@ -52,6 +55,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeContainerAppImageSynced,
 	AuditLogEventTypeObjectStorageOwnerKeyRevealed,
 	AuditLogEventTypeObjectStorageUsageCollected,
+	AuditLogEventTypeObjectStorageReplicated,
 }
 
 // String returns the wire representation of the value.

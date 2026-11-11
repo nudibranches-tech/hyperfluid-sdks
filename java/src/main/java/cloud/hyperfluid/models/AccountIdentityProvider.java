@@ -33,8 +33,14 @@ public final class AccountIdentityProvider {
     @JsonProperty("display_name")
     private String displayName;
 
+    @JsonProperty("enforced_by_platform")
+    private Boolean enforcedByPlatform;
+
     @JsonProperty("linked")
     private Boolean linked;
+
+    @JsonProperty("suspended_by_platform")
+    private Boolean suspendedByPlatform;
 
     @JsonProperty("username")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -47,7 +53,9 @@ public final class AccountIdentityProvider {
     private AccountIdentityProvider(Builder builder) {
         this.alias = builder.alias;
         this.displayName = builder.displayName;
+        this.enforcedByPlatform = builder.enforcedByPlatform;
         this.linked = builder.linked;
+        this.suspendedByPlatform = builder.suspendedByPlatform;
         this.username = builder.username;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -70,7 +78,9 @@ public final class AccountIdentityProvider {
         Builder builder = new Builder();
         builder.alias = alias;
         builder.displayName = displayName;
+        builder.enforcedByPlatform = enforcedByPlatform;
         builder.linked = linked;
+        builder.suspendedByPlatform = suspendedByPlatform;
         builder.username = username;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -95,12 +105,32 @@ public final class AccountIdentityProvider {
     }
 
     /**
+     * The organization's sign-in is enforced through this provider by the platform administrator:
+     * the link cannot be removed.
+     *
+     * @return the value, never null
+     */
+    public Boolean enforcedByPlatform() {
+        return Utils.required(enforcedByPlatform, "enforced_by_platform");
+    }
+
+    /**
      * The {@code linked} property.
      *
      * @return the value, never null
      */
     public Boolean linked() {
         return Utils.required(linked, "linked");
+    }
+
+    /**
+     * Disabled by the platform while another provider owns the organization's sign-in: it cannot be
+     * linked or used meanwhile.
+     *
+     * @return the value, never null
+     */
+    public Boolean suspendedByPlatform() {
+        return Utils.required(suspendedByPlatform, "suspended_by_platform");
     }
 
     /**
@@ -142,14 +172,23 @@ public final class AccountIdentityProvider {
         AccountIdentityProvider that = (AccountIdentityProvider) o;
         return Objects.equals(alias, that.alias)
                 && Objects.equals(displayName, that.displayName)
+                && Objects.equals(enforcedByPlatform, that.enforcedByPlatform)
                 && Objects.equals(linked, that.linked)
+                && Objects.equals(suspendedByPlatform, that.suspendedByPlatform)
                 && Objects.equals(username, that.username)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(alias, displayName, linked, username, additionalProperties);
+        return Objects.hash(
+                alias,
+                displayName,
+                enforcedByPlatform,
+                linked,
+                suspendedByPlatform,
+                username,
+                additionalProperties);
     }
 
     @Override
@@ -159,8 +198,12 @@ public final class AccountIdentityProvider {
                 + alias
                 + ", displayName="
                 + displayName
+                + ", enforcedByPlatform="
+                + enforcedByPlatform
                 + ", linked="
                 + linked
+                + ", suspendedByPlatform="
+                + suspendedByPlatform
                 + ", username="
                 + username
                 + ", additionalProperties="
@@ -172,7 +215,9 @@ public final class AccountIdentityProvider {
     public static final class Builder {
         private String alias;
         private String displayName;
+        private Boolean enforcedByPlatform;
         private Boolean linked;
+        private Boolean suspendedByPlatform;
         private JsonField<String> username = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -202,6 +247,18 @@ public final class AccountIdentityProvider {
         }
 
         /**
+         * The organization's sign-in is enforced through this provider by the platform
+         * administrator: the link cannot be removed.
+         *
+         * @param enforcedByPlatform the value
+         * @return this builder
+         */
+        public Builder enforcedByPlatform(Boolean enforcedByPlatform) {
+            this.enforcedByPlatform = enforcedByPlatform;
+            return this;
+        }
+
+        /**
          * The {@code linked} property.
          *
          * @param linked the value
@@ -209,6 +266,18 @@ public final class AccountIdentityProvider {
          */
         public Builder linked(Boolean linked) {
             this.linked = linked;
+            return this;
+        }
+
+        /**
+         * Disabled by the platform while another provider owns the organization's sign-in: it
+         * cannot be linked or used meanwhile.
+         *
+         * @param suspendedByPlatform the value
+         * @return this builder
+         */
+        public Builder suspendedByPlatform(Boolean suspendedByPlatform) {
+            this.suspendedByPlatform = suspendedByPlatform;
             return this;
         }
 
@@ -266,7 +335,9 @@ public final class AccountIdentityProvider {
         public AccountIdentityProvider build() {
             Utils.checkRequired(alias, "alias");
             Utils.checkRequired(displayName, "display_name");
+            Utils.checkRequired(enforcedByPlatform, "enforced_by_platform");
             Utils.checkRequired(linked, "linked");
+            Utils.checkRequired(suspendedByPlatform, "suspended_by_platform");
             return new AccountIdentityProvider(this);
         }
     }

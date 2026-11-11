@@ -44,7 +44,7 @@ impl IdentityProviders {
     pub fn list(
         &self,
         organization_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::IdentityProvider>> {
+    ) -> crate::api::Call<crate::models::IdentityProviderList> {
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/identity-providers",
@@ -74,6 +74,26 @@ impl IdentityProviders {
         .json(&self.cfg)
     }
 
+    /// `POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 500).
+    pub fn saml_metadata(
+        &self,
+        organization_id: uuid::Uuid,
+        import_saml_metadata_request: crate::models::ImportSamlMetadataRequest,
+    ) -> crate::api::Call<crate::models::SamlMetadata> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/organizations/{organization_id}/identity-providers/saml-metadata",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_body_param(import_saml_metadata_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/identity-providers/{alias}`.
     ///
     /// # Errors
@@ -98,7 +118,7 @@ impl IdentityProviders {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
     pub fn update(
         &self,
         organization_id: uuid::Uuid,
@@ -120,7 +140,7 @@ impl IdentityProviders {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409, 500).
     pub fn delete(&self, organization_id: uuid::Uuid, alias: &str) -> crate::api::Call<()> {
         crate::request::Request::new(
             http::Method::DELETE,

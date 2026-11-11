@@ -15,7 +15,7 @@ class AccountTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"identity_providers\":[{\"alias\":\"sample\",\"display_name\":\"sample\",\"linked\":true}],\"mfa_required\":true,\"otp_authenticators\":[{\"id\":\"sample\"}],\"username\":\"sample\"}");
+                        "{\"identity_providers\":[{\"alias\":\"sample\",\"display_name\":\"sample\",\"enforced_by_platform\":true,\"linked\":true,\"suspended_by_platform\":false}],\"mfa_required\":true,\"otp_authenticators\":[{\"id\":\"sample\"}],\"username\":\"sample\"}");
         mock.client.account().retrieve();
         assertEquals(List.of("GET /api/v1/users/me/account"), mock.requests);
     }

@@ -3,8 +3,8 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
-import cloud.hyperfluid.models.DecisionRequest;
-import cloud.hyperfluid.models.DecisionResponse;
+import cloud.hyperfluid.models.SystemOneRequest;
+import cloud.hyperfluid.models.SystemOneResponse;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -42,12 +42,12 @@ public final class DecisionsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @return the response body, once received
      */
-    public CompletableFuture<DecisionResponse> decideModelServing(
-            final UUID organizationId, final String name, final DecisionRequest decisionRequest) {
-        return decideModelServing(organizationId, name, decisionRequest, RequestOptions.none());
+    public CompletableFuture<SystemOneResponse> decideModelServing(
+            final UUID organizationId, final String name, final SystemOneRequest systemOneRequest) {
+        return decideModelServing(organizationId, name, systemOneRequest, RequestOptions.none());
     }
 
     /**
@@ -56,17 +56,17 @@ public final class DecisionsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<DecisionResponse> decideModelServing(
+    public CompletableFuture<SystemOneResponse> decideModelServing(
             final UUID organizationId,
             final String name,
-            final DecisionRequest decisionRequest,
+            final SystemOneRequest systemOneRequest,
             final RequestOptions requestOptions) {
         return sync.exchangeDecideModelServing(
-                        organizationId, name, decisionRequest, requestOptions)
+                        organizationId, name, systemOneRequest, requestOptions)
                 .sendAsync();
     }
 
@@ -77,12 +77,12 @@ public final class DecisionsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @return the response body, once received
      */
-    public CompletableFuture<DecisionResponse> decideSharedModel(
-            final UUID organizationId, final String name, final DecisionRequest decisionRequest) {
-        return decideSharedModel(organizationId, name, decisionRequest, RequestOptions.none());
+    public CompletableFuture<SystemOneResponse> decideSharedModel(
+            final UUID organizationId, final String name, final SystemOneRequest systemOneRequest) {
+        return decideSharedModel(organizationId, name, systemOneRequest, RequestOptions.none());
     }
 
     /**
@@ -92,16 +92,17 @@ public final class DecisionsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<DecisionResponse> decideSharedModel(
+    public CompletableFuture<SystemOneResponse> decideSharedModel(
             final UUID organizationId,
             final String name,
-            final DecisionRequest decisionRequest,
+            final SystemOneRequest systemOneRequest,
             final RequestOptions requestOptions) {
-        return sync.exchangeDecideSharedModel(organizationId, name, decisionRequest, requestOptions)
+        return sync.exchangeDecideSharedModel(
+                        organizationId, name, systemOneRequest, requestOptions)
                 .sendAsync();
     }
 
@@ -115,14 +116,15 @@ public final class DecisionsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<DecisionResponse>> decideModelServing(
+        public CompletableFuture<ApiResponse<SystemOneResponse>> decideModelServing(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest) {
-            return decideModelServing(organizationId, name, decisionRequest, RequestOptions.none());
+                final SystemOneRequest systemOneRequest) {
+            return decideModelServing(
+                    organizationId, name, systemOneRequest, RequestOptions.none());
         }
 
         /**
@@ -131,17 +133,17 @@ public final class DecisionsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<DecisionResponse>> decideModelServing(
+        public CompletableFuture<ApiResponse<SystemOneResponse>> decideModelServing(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest,
+                final SystemOneRequest systemOneRequest,
                 final RequestOptions requestOptions) {
             return sync.exchangeDecideModelServing(
-                            organizationId, name, decisionRequest, requestOptions)
+                            organizationId, name, systemOneRequest, requestOptions)
                     .sendRawAsync();
         }
 
@@ -152,14 +154,14 @@ public final class DecisionsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<DecisionResponse>> decideSharedModel(
+        public CompletableFuture<ApiResponse<SystemOneResponse>> decideSharedModel(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest) {
-            return decideSharedModel(organizationId, name, decisionRequest, RequestOptions.none());
+                final SystemOneRequest systemOneRequest) {
+            return decideSharedModel(organizationId, name, systemOneRequest, RequestOptions.none());
         }
 
         /**
@@ -169,17 +171,17 @@ public final class DecisionsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<DecisionResponse>> decideSharedModel(
+        public CompletableFuture<ApiResponse<SystemOneResponse>> decideSharedModel(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest,
+                final SystemOneRequest systemOneRequest,
                 final RequestOptions requestOptions) {
             return sync.exchangeDecideSharedModel(
-                            organizationId, name, decisionRequest, requestOptions)
+                            organizationId, name, systemOneRequest, requestOptions)
                     .sendRawAsync();
         }
     }

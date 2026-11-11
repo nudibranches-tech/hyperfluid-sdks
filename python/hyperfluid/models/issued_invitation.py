@@ -10,6 +10,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .invitation_delivery import InvitationDelivery
+    from .invitation_email_status import InvitationEmailStatus
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -21,6 +22,8 @@ class IssuedInvitation(BaseModel):
 
     email: str
 
+    email_status: InvitationEmailStatus
+
     expires_at: datetime
 
     id: UUID
@@ -30,6 +33,12 @@ class IssuedInvitation(BaseModel):
     status: str
 
     delivery: InvitationDelivery | None = None
+
+    email_error: str | None = None
+    """Why the latest attempt failed, set only when `email_status` is `failed`."""
+
+    email_last_attempt_at: datetime | None = None
+    """When the invitation e-mail was last attempted, `None` before any attempt."""
 
     invited_by: UUID | None = None
     """`None` for owner-bootstrap invitations sent by the platform cockpit,

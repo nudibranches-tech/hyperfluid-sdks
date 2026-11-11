@@ -25,6 +25,15 @@ type OrganizationInvitation struct {
 
 	Email string `json:"email"`
 
+	// Why the latest attempt failed, set only when `email_status` is `failed`.
+	EmailError *string `json:"email_error,omitempty"`
+
+	// When the invitation e-mail was last attempted, `None` before any attempt.
+	// RFC 3339 timestamp.
+	EmailLastAttemptAt *time.Time `json:"email_last_attempt_at,omitempty"`
+
+	EmailStatus InvitationEmailStatus `json:"email_status"`
+
 	// RFC 3339 timestamp.
 	ExpiresAt time.Time `json:"expires_at"`
 
@@ -62,11 +71,11 @@ func (v *OrganizationInvitation) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "OrganizationInvitation", "created_at", "email", "expires_at", "id", "organization_id", "status")
+	fields, err := objectFields(data, "OrganizationInvitation", "created_at", "email", "email_status", "expires_at", "id", "organization_id", "status")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "delivery", "email", "expires_at", "id", "invited_by", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status")
+	v.ExtraFields = extraFields(fields, "created_at", "delivery", "email", "email_error", "email_last_attempt_at", "email_status", "expires_at", "id", "invited_by", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status")
 	return nil
 }
 

@@ -6,7 +6,7 @@ async fn list_invitation_identity_providers() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"alias":"sample","display_name":"sample"}]"#,
+        r#"[{"alias":"sample","display_name":"sample","enforced":false}]"#,
     );
     client
         .list_identity_providers()

@@ -26,6 +26,13 @@ public sealed record SecretsListOptions
     /// <summary>The <c>secret_type</c> query parameter.</summary>
     public SecretType? SecretType { get; init; }
 
+    /// <summary>
+    /// <c>user</c> keeps the secrets people created; <c>platform</c> keeps the
+    /// credentials the operator provisions for platform services (DBaaS, Ceph,
+    /// KV cache, mail). Omitted = both.
+    /// </summary>
+    public SecretOrigin? Origin { get; init; }
+
     /// <summary>The <c>limit</c> query parameter.</summary>
     public long? Limit { get; init; }
 

@@ -5,6 +5,7 @@ export const IdentityProviderKind = {
   Github: "github",
   Google: "google",
   Oidc: "oidc",
+  Saml: "saml",
 } as const;
 export type IdentityProviderKind =
   (typeof IdentityProviderKind)[keyof typeof IdentityProviderKind];

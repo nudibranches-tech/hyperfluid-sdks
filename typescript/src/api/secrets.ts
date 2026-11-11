@@ -20,6 +20,7 @@ import {
   type SecretMetadataResponse,
   SecretMetadataResponseSerializer,
 } from "../models/secretMetadataResponse.js";
+import type { SecretOrigin } from "../models/secretOrigin.js";
 import type { SecretType } from "../models/secretType.js";
 import {
   type SecretValueResponse,
@@ -47,6 +48,12 @@ export interface SecretsListOptions {
    */
   prefix?: string | undefined;
   secretType?: SecretType | undefined;
+  /**
+   * `user` keeps the secrets people created; `platform` keeps the
+   * credentials the operator provisions for platform services (DBaaS, Ceph,
+   * KV cache, mail). Omitted = both.
+   */
+  origin?: SecretOrigin | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
 }
@@ -60,6 +67,13 @@ export interface SecretsCountOptions {
    * secrets directly in it, not those of its sub-folders.
    */
   prefix?: string | undefined;
+  secretType?: SecretType | undefined;
+  /**
+   * `user` counts the secrets people created; `platform` the credentials
+   * the operator provisions. Omitted = both. Same filters, same semantics
+   * as `list_secrets`'s `total`.
+   */
+  origin?: SecretOrigin | undefined;
 }
 
 /** The query and header parameters of `deleteDirectory`. */
@@ -116,6 +130,7 @@ export class Secrets {
     request.setQueryParam("tag", options?.tag);
     request.setQueryParam("prefix", options?.prefix);
     request.setQueryParam("secret_type", options?.secretType);
+    request.setQueryParam("origin", options?.origin);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
     return request.send(
@@ -160,6 +175,8 @@ export class Secrets {
     request.setQueryParam("name", options?.name);
     request.setQueryParam("tag", options?.tag);
     request.setQueryParam("prefix", options?.prefix);
+    request.setQueryParam("secret_type", options?.secretType);
+    request.setQueryParam("origin", options?.origin);
     return request.send(
       this.requestCtx,
       CountSecretsResponseSerializer.parse,

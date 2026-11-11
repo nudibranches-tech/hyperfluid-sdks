@@ -79,6 +79,11 @@ public final class PitrRequest {
      * Seconds between forced WAL segment switches. Absent takes the platform's recommended
      * interval, resolved when the cluster is reconciled rather than frozen into the resource now.
      *
+     * <p>On a PATCH the three states differ: absent keeps whatever interval the database already
+     * pins, <code>null</code> clears that pin back to the platform's recommended interval (the
+     * resource then carries no interval at all), and a number pins it. On create, <code>null</code>
+     * and absent are the same thing.
+     *
      * <p>Five minutes is the recommended floor, not the enforced one: a shorter interval is a
      * legitimate choice for a database whose writes are worth more than the segments. One minute is
      * the hard floor, because below it the cost of near-empty segments lands on the shared object
@@ -166,6 +171,11 @@ public final class PitrRequest {
          * Seconds between forced WAL segment switches. Absent takes the platform's recommended
          * interval, resolved when the cluster is reconciled rather than frozen into the resource
          * now.
+         *
+         * <p>On a PATCH the three states differ: absent keeps whatever interval the database
+         * already pins, <code>null</code> clears that pin back to the platform's recommended
+         * interval (the resource then carries no interval at all), and a number pins it. On create,
+         * <code>null</code> and absent are the same thing.
          *
          * <p>Five minutes is the recommended floor, not the enforced one: a shorter interval is a
          * legitimate choice for a database whose writes are worth more than the segments. One

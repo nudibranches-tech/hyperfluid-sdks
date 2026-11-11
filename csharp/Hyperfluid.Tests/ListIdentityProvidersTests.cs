@@ -13,7 +13,7 @@ public class ListIdentityProvidersTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"alias\":\"sample\",\"display_name\":\"sample\"}]"
+            "[{\"alias\":\"sample\",\"display_name\":\"sample\",\"enforced\":false}]"
         );
         await mock.Client.ListIdentityProviders.ListInvitationIdentityProvidersAsync("token");
         Assert.Equal(new[] { "GET /api/v1/invitations/token/identity-providers" }, mock.Requests);

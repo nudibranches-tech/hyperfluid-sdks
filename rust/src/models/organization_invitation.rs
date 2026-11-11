@@ -1,5 +1,7 @@
 // this file is @generated
-use super::invitation_delivery::InvitationDelivery;
+use super::{
+    invitation_delivery::InvitationDelivery, invitation_email_status::InvitationEmailStatus,
+};
 
 /// An invitation row as returned to API callers.
 ///
@@ -15,6 +17,14 @@ pub struct OrganizationInvitation {
     pub delivery: Option<InvitationDelivery>,
 
     pub email: String,
+
+    /// Why the latest attempt failed, set only when `email_status` is `failed`.
+    pub email_error: Option<String>,
+
+    /// When the invitation e-mail was last attempted, `None` before any attempt.
+    pub email_last_attempt_at: Option<chrono::DateTime<chrono::Utc>>,
+
+    pub email_status: InvitationEmailStatus,
 
     pub expires_at: chrono::DateTime<chrono::Utc>,
 
@@ -49,6 +59,7 @@ impl OrganizationInvitation {
     pub fn new(
         created_at: chrono::DateTime<chrono::Utc>,
         email: impl Into<String>,
+        email_status: impl Into<InvitationEmailStatus>,
         expires_at: chrono::DateTime<chrono::Utc>,
         id: uuid::Uuid,
         organization_id: uuid::Uuid,
@@ -58,6 +69,9 @@ impl OrganizationInvitation {
             created_at,
             delivery: None,
             email: email.into(),
+            email_error: None,
+            email_last_attempt_at: None,
+            email_status: email_status.into(),
             expires_at,
             id,
             invited_by: None,
@@ -78,29 +92,35 @@ impl crate::models::codec::Decode for OrganizationInvitation {
         let field_0 = fields.required("created_at")?;
         let field_1 = fields.optional("delivery")?;
         let field_2 = fields.required("email")?;
-        let field_3 = fields.required("expires_at")?;
-        let field_4 = fields.required("id")?;
-        let field_5 = fields.optional("invited_by")?;
-        let field_6 = fields.optional("link_generated_at")?;
-        let field_7 = fields.optional("link_generated_by")?;
-        let field_8 = fields.required("organization_id")?;
-        let field_9 = fields.optional("responded_at")?;
-        let field_10 = fields.optional("role_id")?;
-        let field_11 = fields.required("status")?;
+        let field_3 = fields.optional("email_error")?;
+        let field_4 = fields.optional("email_last_attempt_at")?;
+        let field_5 = fields.required("email_status")?;
+        let field_6 = fields.required("expires_at")?;
+        let field_7 = fields.required("id")?;
+        let field_8 = fields.optional("invited_by")?;
+        let field_9 = fields.optional("link_generated_at")?;
+        let field_10 = fields.optional("link_generated_by")?;
+        let field_11 = fields.required("organization_id")?;
+        let field_12 = fields.optional("responded_at")?;
+        let field_13 = fields.optional("role_id")?;
+        let field_14 = fields.required("status")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
             delivery: field_1,
             email: field_2,
-            expires_at: field_3,
-            id: field_4,
-            invited_by: field_5,
-            link_generated_at: field_6,
-            link_generated_by: field_7,
-            organization_id: field_8,
-            responded_at: field_9,
-            role_id: field_10,
-            status: field_11,
+            email_error: field_3,
+            email_last_attempt_at: field_4,
+            email_status: field_5,
+            expires_at: field_6,
+            id: field_7,
+            invited_by: field_8,
+            link_generated_at: field_9,
+            link_generated_by: field_10,
+            organization_id: field_11,
+            responded_at: field_12,
+            role_id: field_13,
+            status: field_14,
             extra: rest,
         })
     }
@@ -114,6 +134,9 @@ impl crate::models::codec::Encode for OrganizationInvitation {
         out.put("created_at", &self.created_at)?;
         crate::models::codec::put_some(out, "delivery", &self.delivery)?;
         out.put("email", &self.email)?;
+        crate::models::codec::put_some(out, "email_error", &self.email_error)?;
+        crate::models::codec::put_some(out, "email_last_attempt_at", &self.email_last_attempt_at)?;
+        out.put("email_status", &self.email_status)?;
         out.put("expires_at", &self.expires_at)?;
         out.put("id", &self.id)?;
         crate::models::codec::put_some(out, "invited_by", &self.invited_by)?;

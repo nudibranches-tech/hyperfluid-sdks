@@ -21,10 +21,10 @@ public sealed partial record DecideStepConfig
     public long? MaxContentChars { get; init; }
 
     /// <summary>
-    /// Each question needs an id <c>[a-z0-9_]{1,32}</c>.
+    /// System One questions keyed by question id <c>[a-z0-9_]{1,32}</c>.
     /// </summary>
     [JsonPropertyName("questions")]
-    public required IReadOnlyList<DecisionQuestion> Questions { get; init; }
+    public required IReadOnlyDictionary<string, SystemOneQuestion> Questions { get; init; }
 
     /// <summary>
     /// Id of a <c>choice</c> question whose label becomes the row's category, so a

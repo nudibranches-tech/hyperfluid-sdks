@@ -5,8 +5,8 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
-import cloud.hyperfluid.models.DecisionRequest;
-import cloud.hyperfluid.models.DecisionResponse;
+import cloud.hyperfluid.models.SystemOneRequest;
+import cloud.hyperfluid.models.SystemOneResponse;
 
 import okhttp3.HttpUrl;
 
@@ -46,12 +46,12 @@ public final class Decisions {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @return the response body
      */
-    public DecisionResponse decideModelServing(
-            final UUID organizationId, final String name, final DecisionRequest decisionRequest) {
-        return decideModelServing(organizationId, name, decisionRequest, RequestOptions.none());
+    public SystemOneResponse decideModelServing(
+            final UUID organizationId, final String name, final SystemOneRequest systemOneRequest) {
+        return decideModelServing(organizationId, name, systemOneRequest, RequestOptions.none());
     }
 
     /**
@@ -60,27 +60,27 @@ public final class Decisions {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
      */
-    public DecisionResponse decideModelServing(
+    public SystemOneResponse decideModelServing(
             final UUID organizationId,
             final String name,
-            final DecisionRequest decisionRequest,
+            final SystemOneRequest systemOneRequest,
             final RequestOptions requestOptions) {
-        return exchangeDecideModelServing(organizationId, name, decisionRequest, requestOptions)
+        return exchangeDecideModelServing(organizationId, name, systemOneRequest, requestOptions)
                 .send();
     }
 
-    HyperfluidHttpClient.Exchange<DecisionResponse> exchangeDecideModelServing(
+    HyperfluidHttpClient.Exchange<SystemOneResponse> exchangeDecideModelServing(
             final UUID organizationId,
             final String name,
-            final DecisionRequest decisionRequest,
+            final SystemOneRequest systemOneRequest,
             final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(name, "name");
-        Objects.requireNonNull(decisionRequest, "body");
+        Objects.requireNonNull(systemOneRequest, "body");
         HttpUrl url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
@@ -97,7 +97,7 @@ public final class Decisions {
                         .addPathSegments("decisions")
                         .build();
         return client.call("POST", url)
-                .json(decisionRequest)
+                .json(systemOneRequest)
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
                         "400",
@@ -109,7 +109,7 @@ public final class Decisions {
                         "503",
                         "504")
                 .options(requestOptions)
-                .returning(DecisionResponse.class);
+                .returning(SystemOneResponse.class);
     }
 
     /**
@@ -119,12 +119,12 @@ public final class Decisions {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @return the response body
      */
-    public DecisionResponse decideSharedModel(
-            final UUID organizationId, final String name, final DecisionRequest decisionRequest) {
-        return decideSharedModel(organizationId, name, decisionRequest, RequestOptions.none());
+    public SystemOneResponse decideSharedModel(
+            final UUID organizationId, final String name, final SystemOneRequest systemOneRequest) {
+        return decideSharedModel(organizationId, name, systemOneRequest, RequestOptions.none());
     }
 
     /**
@@ -134,27 +134,27 @@ public final class Decisions {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param name the {@code name} path parameter
-     * @param decisionRequest the request body
+     * @param systemOneRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
      */
-    public DecisionResponse decideSharedModel(
+    public SystemOneResponse decideSharedModel(
             final UUID organizationId,
             final String name,
-            final DecisionRequest decisionRequest,
+            final SystemOneRequest systemOneRequest,
             final RequestOptions requestOptions) {
-        return exchangeDecideSharedModel(organizationId, name, decisionRequest, requestOptions)
+        return exchangeDecideSharedModel(organizationId, name, systemOneRequest, requestOptions)
                 .send();
     }
 
-    HyperfluidHttpClient.Exchange<DecisionResponse> exchangeDecideSharedModel(
+    HyperfluidHttpClient.Exchange<SystemOneResponse> exchangeDecideSharedModel(
             final UUID organizationId,
             final String name,
-            final DecisionRequest decisionRequest,
+            final SystemOneRequest systemOneRequest,
             final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(name, "name");
-        Objects.requireNonNull(decisionRequest, "body");
+        Objects.requireNonNull(systemOneRequest, "body");
         HttpUrl url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
@@ -171,7 +171,7 @@ public final class Decisions {
                         .addPathSegments("decisions")
                         .build();
         return client.call("POST", url)
-                .json(decisionRequest)
+                .json(systemOneRequest)
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
                         "400",
@@ -183,7 +183,7 @@ public final class Decisions {
                         "503",
                         "504")
                 .options(requestOptions)
-                .returning(DecisionResponse.class);
+                .returning(SystemOneResponse.class);
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -196,14 +196,15 @@ public final class Decisions {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @return the status, headers and body
          */
-        public ApiResponse<DecisionResponse> decideModelServing(
+        public ApiResponse<SystemOneResponse> decideModelServing(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest) {
-            return decideModelServing(organizationId, name, decisionRequest, RequestOptions.none());
+                final SystemOneRequest systemOneRequest) {
+            return decideModelServing(
+                    organizationId, name, systemOneRequest, RequestOptions.none());
         }
 
         /**
@@ -212,18 +213,18 @@ public final class Decisions {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<DecisionResponse> decideModelServing(
+        public ApiResponse<SystemOneResponse> decideModelServing(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest,
+                final SystemOneRequest systemOneRequest,
                 final RequestOptions requestOptions) {
             return Decisions.this
                     .exchangeDecideModelServing(
-                            organizationId, name, decisionRequest, requestOptions)
+                            organizationId, name, systemOneRequest, requestOptions)
                     .sendRaw();
         }
 
@@ -234,14 +235,14 @@ public final class Decisions {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @return the status, headers and body
          */
-        public ApiResponse<DecisionResponse> decideSharedModel(
+        public ApiResponse<SystemOneResponse> decideSharedModel(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest) {
-            return decideSharedModel(organizationId, name, decisionRequest, RequestOptions.none());
+                final SystemOneRequest systemOneRequest) {
+            return decideSharedModel(organizationId, name, systemOneRequest, RequestOptions.none());
         }
 
         /**
@@ -251,18 +252,18 @@ public final class Decisions {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param name the {@code name} path parameter
-         * @param decisionRequest the request body
+         * @param systemOneRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<DecisionResponse> decideSharedModel(
+        public ApiResponse<SystemOneResponse> decideSharedModel(
                 final UUID organizationId,
                 final String name,
-                final DecisionRequest decisionRequest,
+                final SystemOneRequest systemOneRequest,
                 final RequestOptions requestOptions) {
             return Decisions.this
                     .exchangeDecideSharedModel(
-                            organizationId, name, decisionRequest, requestOptions)
+                            organizationId, name, systemOneRequest, requestOptions)
                     .sendRaw();
         }
     }

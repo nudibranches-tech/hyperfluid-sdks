@@ -13,10 +13,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -38,7 +36,7 @@ public final class DecideStepConfig {
     private JsonField<Long> maxContentChars = JsonField.missing();
 
     @JsonProperty("questions")
-    private List<DecisionQuestion> questions;
+    private Map<String, SystemOneQuestion> questions;
 
     @JsonProperty("route_by")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -53,7 +51,7 @@ public final class DecideStepConfig {
 
     private DecideStepConfig(Builder builder) {
         this.maxContentChars = builder.maxContentChars;
-        this.questions = Utils.copyList(builder.questions);
+        this.questions = Utils.copyMap(builder.questions);
         this.routeBy = builder.routeBy;
         this.url = builder.url;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -76,7 +74,7 @@ public final class DecideStepConfig {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.maxContentChars = maxContentChars;
-        builder.questions = Utils.mutableList(questions);
+        builder.questions = Utils.mutableMap(questions);
         builder.routeBy = routeBy;
         builder.url = url;
         builder.additionalProperties.putAll(additionalProperties);
@@ -93,11 +91,11 @@ public final class DecideStepConfig {
     }
 
     /**
-     * Each question needs an id <code>[a-z0-9_]{1,32}</code>.
+     * System One questions keyed by question id <code>[a-z0-9_]{1,32}</code>.
      *
      * @return the value, never null
      */
-    public List<DecisionQuestion> questions() {
+    public Map<String, SystemOneQuestion> questions() {
         return Utils.required(questions, "questions");
     }
 
@@ -181,7 +179,7 @@ public final class DecideStepConfig {
     /** Builds {@link DecideStepConfig}. */
     public static final class Builder {
         private JsonField<Long> maxContentChars = JsonField.missing();
-        private List<DecisionQuestion> questions;
+        private Map<String, SystemOneQuestion> questions;
         private JsonField<String> routeBy = JsonField.missing();
         private String url;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -200,27 +198,28 @@ public final class DecideStepConfig {
         }
 
         /**
-         * Each question needs an id <code>[a-z0-9_]{1,32}</code>.
+         * System One questions keyed by question id <code>[a-z0-9_]{1,32}</code>.
          *
          * @param questions the value
          * @return this builder
          */
-        public Builder questions(List<DecisionQuestion> questions) {
-            this.questions = Utils.mutableList(questions);
+        public Builder questions(Map<String, SystemOneQuestion> questions) {
+            this.questions = Utils.mutableMap(questions);
             return this;
         }
 
         /**
-         * Adds an item to {@code questions}.
+         * Puts an entry in {@code questions}.
          *
+         * @param key the key
          * @param item the item
          * @return this builder
          */
-        public Builder addQuestionsItem(DecisionQuestion item) {
+        public Builder putQuestionsItem(String key, SystemOneQuestion item) {
             if (this.questions == null) {
-                this.questions = new ArrayList<>();
+                this.questions = new LinkedHashMap<>();
             }
-            this.questions.add(item);
+            this.questions.put(key, item);
             return this;
         }
 

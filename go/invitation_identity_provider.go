@@ -14,6 +14,10 @@ type InvitationIdentityProvider struct {
 
 	DisplayName string `json:"display_name"`
 
+	// The organization signs in only through this provider (a platform
+	// provider in exclusive mode): the invite page offers no password form.
+	Enforced bool `json:"enforced"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -25,11 +29,11 @@ func (v *InvitationIdentityProvider) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "InvitationIdentityProvider", "alias", "display_name")
+	fields, err := objectFields(data, "InvitationIdentityProvider", "alias", "display_name", "enforced")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alias", "display_name")
+	v.ExtraFields = extraFields(fields, "alias", "display_name", "enforced")
 	return nil
 }
 

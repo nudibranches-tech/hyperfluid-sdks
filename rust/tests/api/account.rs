@@ -6,7 +6,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"identity_providers":[{"alias":"sample","display_name":"sample","linked":true}],"mfa_required":true,"otp_authenticators":[{"id":"sample"}],"username":"sample"}"#,
+        r#"{"identity_providers":[{"alias":"sample","display_name":"sample","enforced_by_platform":true,"linked":true,"suspended_by_platform":false}],"mfa_required":true,"otp_authenticators":[{"id":"sample"}],"username":"sample"}"#,
     );
     client.account().retrieve().await.unwrap();
     assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/users/me/account"]);

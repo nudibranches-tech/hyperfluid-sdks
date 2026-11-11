@@ -28,11 +28,15 @@ public final class IdentityProviderKind implements ToQueryParam {
     /** The value {@code "oidc"}. */
     public static final IdentityProviderKind OIDC = new IdentityProviderKind("oidc", Value.OIDC);
 
+    /** The value {@code "saml"}. */
+    public static final IdentityProviderKind SAML = new IdentityProviderKind("saml", Value.SAML);
+
     private static final Map<String, IdentityProviderKind> constants =
             Map.ofEntries(
                     Map.entry("github", GITHUB),
                     Map.entry("google", GOOGLE),
-                    Map.entry("oidc", OIDC));
+                    Map.entry("oidc", OIDC),
+                    Map.entry("saml", SAML));
 
     private final String value;
     private final Value variant;
@@ -125,7 +129,9 @@ public final class IdentityProviderKind implements ToQueryParam {
         /** The {@code GOOGLE} constant. */
         GOOGLE,
         /** The {@code OIDC} constant. */
-        OIDC
+        OIDC,
+        /** The {@code SAML} constant. */
+        SAML
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -136,6 +142,8 @@ public final class IdentityProviderKind implements ToQueryParam {
         GOOGLE,
         /** The {@code OIDC} constant. */
         OIDC,
+        /** The {@code SAML} constant. */
+        SAML,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

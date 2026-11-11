@@ -11,8 +11,8 @@ type DecideStepConfig struct {
 	// Cap on the row content sent as the decision state, in characters.
 	MaxContentChars *int64 `json:"max_content_chars,omitempty"`
 
-	// Each question needs an id `[a-z0-9_]{1,32}`.
-	Questions RequiredSlice[DecisionQuestion] `json:"questions"`
+	// System One questions keyed by question id `[a-z0-9_]{1,32}`.
+	Questions RequiredMap[SystemOneQuestion] `json:"questions"`
 
 	// Id of a `choice` question whose label becomes the row's category, so a
 	// category router downstream files the document by it.

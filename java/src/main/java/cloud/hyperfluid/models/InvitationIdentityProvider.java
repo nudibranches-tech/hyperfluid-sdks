@@ -36,6 +36,9 @@ public final class InvitationIdentityProvider {
     @JsonProperty("display_name")
     private String displayName;
 
+    @JsonProperty("enforced")
+    private Boolean enforced;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private InvitationIdentityProvider() {}
@@ -43,6 +46,7 @@ public final class InvitationIdentityProvider {
     private InvitationIdentityProvider(Builder builder) {
         this.alias = builder.alias;
         this.displayName = builder.displayName;
+        this.enforced = builder.enforced;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -64,6 +68,7 @@ public final class InvitationIdentityProvider {
         Builder builder = new Builder();
         builder.alias = alias;
         builder.displayName = displayName;
+        builder.enforced = enforced;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -84,6 +89,16 @@ public final class InvitationIdentityProvider {
      */
     public String displayName() {
         return Utils.required(displayName, "display_name");
+    }
+
+    /**
+     * The organization signs in only through this provider (a platform provider in exclusive mode):
+     * the invite page offers no password form.
+     *
+     * @return the value, never null
+     */
+    public Boolean enforced() {
+        return Utils.required(enforced, "enforced");
     }
 
     /**
@@ -116,12 +131,13 @@ public final class InvitationIdentityProvider {
         InvitationIdentityProvider that = (InvitationIdentityProvider) o;
         return Objects.equals(alias, that.alias)
                 && Objects.equals(displayName, that.displayName)
+                && Objects.equals(enforced, that.enforced)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(alias, displayName, additionalProperties);
+        return Objects.hash(alias, displayName, enforced, additionalProperties);
     }
 
     @Override
@@ -131,6 +147,8 @@ public final class InvitationIdentityProvider {
                 + alias
                 + ", displayName="
                 + displayName
+                + ", enforced="
+                + enforced
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -140,6 +158,7 @@ public final class InvitationIdentityProvider {
     public static final class Builder {
         private String alias;
         private String displayName;
+        private Boolean enforced;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -163,6 +182,18 @@ public final class InvitationIdentityProvider {
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * The organization signs in only through this provider (a platform provider in exclusive
+         * mode): the invite page offers no password form.
+         *
+         * @param enforced the value
+         * @return this builder
+         */
+        public Builder enforced(Boolean enforced) {
+            this.enforced = enforced;
             return this;
         }
 
@@ -209,6 +240,7 @@ public final class InvitationIdentityProvider {
         public InvitationIdentityProvider build() {
             Utils.checkRequired(alias, "alias");
             Utils.checkRequired(displayName, "display_name");
+            Utils.checkRequired(enforced, "enforced");
             return new InvitationIdentityProvider(this);
         }
     }

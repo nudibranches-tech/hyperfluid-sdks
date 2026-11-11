@@ -15,7 +15,7 @@ class IdentityProvidersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}]");
+                        "{\"providers\":[{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}],\"sign_in_enforced_by_platform\":true}");
         mock.client
                 .identityProviders()
                 .list(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
@@ -31,17 +31,34 @@ class IdentityProvidersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}");
+                        "{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}");
         mock.client
                 .identityProviders()
                 .create(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateIdentityProviderRequest.class,
-                                "{\"alias\":\"sample\",\"client_id\":\"sample\",\"client_secret\":\"sample\",\"display_name\":\"sample\",\"kind\":\"github\"}"));
+                                "{\"alias\":\"sample\",\"display_name\":\"sample\",\"kind\":\"oidc\"}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers"),
+                mock.requests);
+    }
+
+    @Test
+    void samlMetadata() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"signing_certificates\":[\"sample\"]}");
+        mock.client
+                .identityProviders()
+                .samlMetadata(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.ImportSamlMetadataRequest.class,
+                                "{\"metadata_xml\":\"sample\"}"));
+        assertEquals(
+                List.of(
+                        "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/saml-metadata"),
                 mock.requests);
     }
 
@@ -51,7 +68,7 @@ class IdentityProvidersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}");
+                        "{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}");
         mock.client
                 .identityProviders()
                 .retrieve(
@@ -68,7 +85,7 @@ class IdentityProvidersTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"alias\":\"sample\",\"client_id\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"google\"}");
+                        "{\"alias\":\"sample\",\"display_name\":\"sample\",\"enabled\":true,\"kind\":\"saml\",\"managed_by_platform\":true,\"suspended_by_platform\":false}");
         mock.client
                 .identityProviders()
                 .update(
@@ -76,7 +93,7 @@ class IdentityProvidersTest {
                         "alias",
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.UpdateIdentityProviderRequest.class,
-                                "{\"client_id\":\"sample\",\"display_name\":\"sample\"}"));
+                                "{\"display_name\":\"sample\"}"));
         assertEquals(
                 List.of(
                         "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/identity-providers/alias"),

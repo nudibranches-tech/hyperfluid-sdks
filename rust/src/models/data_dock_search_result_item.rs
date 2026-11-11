@@ -3,7 +3,7 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DataDockSearchResultItem {
-    /// The matching record (columns as indexed).
+    /// The matching record, narrowed to `return_columns` (`columns` by default).
     pub record: serde_json::Value,
 
     /// Fused relevance score (higher = more relevant).

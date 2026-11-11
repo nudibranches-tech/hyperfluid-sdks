@@ -17,6 +17,10 @@ pub struct SecretsListOptions {
     pub prefix: Option<String>,
     /// The `secret_type` query parameter.
     pub secret_type: Option<SecretType>,
+    /// `user` keeps the secrets people created; `platform` keeps the
+    /// credentials the operator provisions for platform services (DBaaS, Ceph,
+    /// KV cache, mail). Omitted = both.
+    pub origin: Option<SecretOrigin>,
     /// The `limit` query parameter.
     pub limit: Option<i64>,
     /// The `offset` query parameter.
@@ -32,6 +36,7 @@ impl SecretsListOptions {
             tag: None,
             prefix: None,
             secret_type: None,
+            origin: None,
             limit: None,
             offset: None,
         }
@@ -93,6 +98,20 @@ impl SecretsListOptions {
         self
     }
 
+    /// Sets the `origin` query parameter.
+    #[must_use]
+    pub fn origin(mut self, origin: impl Into<SecretOrigin>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+
+    /// Sets the `origin` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_origin(mut self, origin: Option<SecretOrigin>) -> Self {
+        self.origin = origin;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
@@ -133,6 +152,12 @@ pub struct SecretsCountOptions {
     /// Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
     /// secrets directly in it, not those of its sub-folders.
     pub prefix: Option<String>,
+    /// The `secret_type` query parameter.
+    pub secret_type: Option<SecretType>,
+    /// `user` counts the secrets people created; `platform` the credentials
+    /// the operator provisions. Omitted = both. Same filters, same semantics
+    /// as `list_secrets`'s `total`.
+    pub origin: Option<SecretOrigin>,
 }
 
 impl SecretsCountOptions {
@@ -143,6 +168,8 @@ impl SecretsCountOptions {
             name: None,
             tag: None,
             prefix: None,
+            secret_type: None,
+            origin: None,
         }
     }
 
@@ -185,6 +212,34 @@ impl SecretsCountOptions {
     #[must_use]
     pub fn maybe_prefix(mut self, prefix: Option<String>) -> Self {
         self.prefix = prefix;
+        self
+    }
+
+    /// Sets the `secret_type` query parameter.
+    #[must_use]
+    pub fn secret_type(mut self, secret_type: impl Into<SecretType>) -> Self {
+        self.secret_type = Some(secret_type.into());
+        self
+    }
+
+    /// Sets the `secret_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_secret_type(mut self, secret_type: Option<SecretType>) -> Self {
+        self.secret_type = secret_type;
+        self
+    }
+
+    /// Sets the `origin` query parameter.
+    #[must_use]
+    pub fn origin(mut self, origin: impl Into<SecretOrigin>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+
+    /// Sets the `origin` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_origin(mut self, origin: Option<SecretOrigin>) -> Self {
+        self.origin = origin;
         self
     }
 }
@@ -252,6 +307,7 @@ impl Secrets {
             tag,
             prefix,
             secret_type,
+            origin,
             limit,
             offset,
         } = options.into().unwrap_or_default();
@@ -265,6 +321,7 @@ impl Secrets {
         .with_optional_query_param("tag", tag)
         .with_optional_query_param("prefix", prefix)
         .with_optional_query_param("secret_type", secret_type)
+        .with_optional_query_param("origin", origin)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
@@ -333,7 +390,13 @@ impl Secrets {
         organization_id: uuid::Uuid,
         options: impl Into<Option<SecretsCountOptions>>,
     ) -> crate::api::Call<crate::models::CountSecretsResponse> {
-        let SecretsCountOptions { name, tag, prefix } = options.into().unwrap_or_default();
+        let SecretsCountOptions {
+            name,
+            tag,
+            prefix,
+            secret_type,
+            origin,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -343,6 +406,8 @@ impl Secrets {
         .with_optional_query_param("name", name)
         .with_optional_query_param("tag", tag)
         .with_optional_query_param("prefix", prefix)
+        .with_optional_query_param("secret_type", secret_type)
+        .with_optional_query_param("origin", origin)
         .with_options(&self.options)
         .json(&self.cfg)
     }

@@ -23,6 +23,11 @@ type SecretsListOptions struct {
 
 	SecretType *SecretType
 
+	// `user` keeps the secrets people created; `platform` keeps the
+	// credentials the operator provisions for platform services (DBaaS, Ceph,
+	// KV cache, mail). Omitted = both.
+	Origin *SecretOrigin
+
 	Limit *int64
 
 	Offset *int64
@@ -38,6 +43,13 @@ type SecretsCountOptions struct {
 	// Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
 	// secrets directly in it, not those of its sub-folders.
 	Prefix *string
+
+	SecretType *SecretType
+
+	// `user` counts the secrets people created; `platform` the credentials
+	// the operator provisions. Omitted = both. Same filters, same semantics
+	// as `list_secrets`'s `total`.
+	Origin *SecretOrigin
 }
 
 // Secrets groups the secrets operations of the Hyperfluid API.
@@ -64,6 +76,9 @@ func (a *Secrets) fetchList(ctx context.Context, organizationID uuid.UUID, optio
 	}
 	if options != nil && options.SecretType != nil {
 		req.SetQueryParam("secret_type", formatValue(*options.SecretType))
+	}
+	if options != nil && options.Origin != nil {
+		req.SetQueryParam("origin", formatValue(*options.Origin))
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
@@ -184,6 +199,12 @@ func (a *Secrets) Count(ctx context.Context, organizationID uuid.UUID, options *
 	}
 	if options != nil && options.Prefix != nil {
 		req.SetQueryParam("prefix", *options.Prefix)
+	}
+	if options != nil && options.SecretType != nil {
+		req.SetQueryParam("secret_type", formatValue(*options.SecretType))
+	}
+	if options != nil && options.Origin != nil {
+		req.SetQueryParam("origin", formatValue(*options.Origin))
 	}
 	var out CountSecretsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

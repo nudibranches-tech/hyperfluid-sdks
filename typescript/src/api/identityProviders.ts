@@ -9,10 +9,18 @@ import {
   IdentityProviderSerializer,
 } from "../models/identityProvider.js";
 import {
+  type IdentityProviderList,
+  IdentityProviderListSerializer,
+} from "../models/identityProviderList.js";
+import {
+  type ImportSamlMetadataRequest,
+  ImportSamlMetadataRequestSerializer,
+} from "../models/importSamlMetadataRequest.js";
+import { type SamlMetadata, SamlMetadataSerializer } from "../models/samlMetadata.js";
+import {
   type UpdateIdentityProviderRequest,
   UpdateIdentityProviderRequestSerializer,
 } from "../models/updateIdentityProviderRequest.js";
-import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -29,7 +37,7 @@ export class IdentityProviders {
   public list(
     organizationId: string,
     requestOptions?: RequestOptions
-  ): APIPromise<IdentityProvider[]> {
+  ): APIPromise<IdentityProviderList> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/organizations/{organization_id}/identity-providers"
@@ -38,10 +46,7 @@ export class IdentityProviders {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any) =>
-        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
-          IdentityProviderSerializer.parse(item, decodePath(p, i))
-        ),
+      IdentityProviderListSerializer.parse,
       requestOptions
     );
   }
@@ -66,6 +71,24 @@ export class IdentityProviders {
       IdentityProviderSerializer.parse,
       requestOptions
     );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/identity-providers/saml-metadata`. */
+  public samlMetadata(
+    organizationId: string,
+    importSamlMetadataRequest: ImportSamlMetadataRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<SamlMetadata> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/identity-providers/saml-metadata"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(
+      ImportSamlMetadataRequestSerializer.serialize(importSamlMetadataRequest)
+    );
+    return request.send(this.requestCtx, SamlMetadataSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/identity-providers/{alias}`. */

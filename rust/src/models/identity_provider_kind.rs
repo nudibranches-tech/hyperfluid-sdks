@@ -10,6 +10,7 @@ pub enum IdentityProviderKind {
     Github,
     Google,
     Oidc,
+    Saml,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -22,6 +23,7 @@ impl IdentityProviderKind {
             Self::Github => "github",
             Self::Google => "google",
             Self::Oidc => "oidc",
+            Self::Saml => "saml",
             Self::Unknown(value) => value,
         }
     }
@@ -33,6 +35,7 @@ impl From<&str> for IdentityProviderKind {
             "github" => Self::Github,
             "google" => Self::Google,
             "oidc" => Self::Oidc,
+            "saml" => Self::Saml,
             other => Self::Unknown(other.to_owned()),
         }
     }
