@@ -7220,6 +7220,16 @@
               }
             }
           },
+          "409": {
+            "description": "A schema of that name is still being deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -7269,6 +7279,9 @@
           }
         ],
         "responses": {
+          "202": {
+            "description": "Iceberg schema's tables deleted; the platform finishes dropping the schema shortly, which frees its name, and removes it for good once the deletion grace has run"
+          },
           "204": {
             "description": "Iceberg schema deleted (idempotent — also returned if it didn't exist)"
           },
@@ -7284,6 +7297,16 @@
           },
           "404": {
             "description": "Data container not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A table was created in the schema while it was being deleted, or its catalog cannot finish the drop",
             "content": {
               "application/json": {
                 "schema": {
@@ -13521,6 +13544,16 @@
               }
             }
           },
+          "403": {
+            "description": "The organization signs in only through its identity provider: accept the invitation by signing in with it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Invitation not found",
             "content": {
@@ -13543,16 +13576,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28993,10 +29016,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/IdentityProvider"
-                  }
+                  "$ref": "#/components/schemas/IdentityProviderList"
                 }
               }
             }
@@ -29082,7 +29102,79 @@
             }
           },
           "409": {
-            "description": "Identity provider alias already exists",
+            "description": "Alias taken or reserved by the platform, or sign-in enforced by the platform",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/identity-providers/saml-metadata": {
+      "post": {
+        "tags": [
+          "Identity Providers"
+        ],
+        "operationId": "import_saml_metadata",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportSamlMetadataRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Fields read from the provider's SAML metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SamlMetadata"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Metadata too large, carrying a DTD, or unreadable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted",
             "content": {
               "application/json": {
                 "schema": {
@@ -29241,6 +29333,16 @@
               }
             }
           },
+          "409": {
+            "description": "Provider managed by the platform, or sign-in enforced by the platform",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -29295,6 +29397,16 @@
           },
           "403": {
             "description": "Not permitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity provider is managed by the platform administrator",
             "content": {
               "application/json": {
                 "schema": {
@@ -29399,7 +29511,7 @@
         },
         "responses": {
           "201": {
-            "description": "Invitation created. With `delivery: email` the invitation is emailed; with `delivery: link` nothing is sent and `invite_url` is returned this once",
+            "description": "Invitation created. With `delivery: email` the invitation is emailed and `email_status` carries the outcome of that attempt; with `delivery: link` nothing is sent and `invite_url` is returned this once",
             "content": {
               "application/json": {
                 "schema": {
@@ -29628,8 +29740,15 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "Invitation resent"
+          "200": {
+            "description": "Invitation resent with a fresh token; `email_status` carries the outcome of the e-mail attempt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationInvitation"
+                }
+              }
+            }
           },
           "403": {
             "description": "Only owners can resend invitations",
@@ -30942,6 +31061,157 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/extensions": {
+      "get": {
+        "tags": [
+          "ManagedPostgreSQLs"
+        ],
+        "operationId": "get_managed_postgresql_extensions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The extension catalog as it applies to this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedPostgresqlExtensionsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Managed PostgreSQL not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "ManagedPostgreSQLs"
+        ],
+        "operationId": "set_managed_postgresql_extensions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetManagedPostgresqlExtensionsRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "The declared extension list was replaced; the operator reconciles it"
+          },
+          "400": {
+            "description": "An extension is not offered, not available on this engine, or breaks a dependency",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Managed PostgreSQL not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs": {
       "get": {
         "tags": [
@@ -32219,10 +32489,11 @@
           }
         ],
         "requestBody": {
+          "description": "A System One request: questions keyed by name",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DecisionRequest"
+                "$ref": "#/components/schemas/SystemOneRequest"
               }
             }
           },
@@ -32230,11 +32501,11 @@
         },
         "responses": {
           "200": {
-            "description": "One answer per question, in request order",
+            "description": "One answer per question, keyed by question name",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DecisionResponse"
+                  "$ref": "#/components/schemas/SystemOneResponse"
                 }
               }
             }
@@ -40141,6 +40412,16 @@
             }
           },
           {
+            "name": "origin",
+            "in": "query",
+            "description": "`user` keeps the secrets people created; `platform` keeps the\ncredentials the operator provisions for platform services (DBaaS, Ceph,\nKV cache, mail). Omitted = both.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SecretOrigin",
+              "nullable": true
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -40314,6 +40595,25 @@
             "required": false,
             "schema": {
               "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "secret_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SecretType",
+              "nullable": true
+            }
+          },
+          {
+            "name": "origin",
+            "in": "query",
+            "description": "`user` counts the secrets people created; `platform` the credentials\nthe operator provisions. Omitted = both. Same filters, same semantics\nas `list_secrets`'s `total`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SecretOrigin",
               "nullable": true
             }
           }
@@ -41731,10 +42031,11 @@
           }
         ],
         "requestBody": {
+          "description": "A System One request: questions keyed by name",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DecisionRequest"
+                "$ref": "#/components/schemas/SystemOneRequest"
               }
             }
           },
@@ -41742,11 +42043,11 @@
         },
         "responses": {
           "200": {
-            "description": "One answer per question, in request order",
+            "description": "One answer per question, keyed by question name",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DecisionResponse"
+                  "$ref": "#/components/schemas/SystemOneResponse"
                 }
               }
             }
@@ -51105,6 +51406,16 @@
               }
             }
           },
+          "409": {
+            "description": "The organization's sign-in is enforced through this provider",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "503": {
             "description": "The console cannot reach the identity provider's admin API",
             "content": {
@@ -51984,7 +52295,9 @@
         "required": [
           "alias",
           "display_name",
-          "linked"
+          "linked",
+          "enforced_by_platform",
+          "suspended_by_platform"
         ],
         "properties": {
           "alias": {
@@ -51994,8 +52307,16 @@
           "display_name": {
             "type": "string"
           },
+          "enforced_by_platform": {
+            "type": "boolean",
+            "description": "The organization's sign-in is enforced through this provider by the\nplatform administrator: the link cannot be removed."
+          },
           "linked": {
             "type": "boolean"
+          },
+          "suspended_by_platform": {
+            "type": "boolean",
+            "description": "Disabled by the platform while another provider owns the organization's\nsign-in: it cannot be linked or used meanwhile."
           },
           "username": {
             "type": "string",
@@ -55427,6 +55748,25 @@
           },
           {
             "type": "object",
+            "description": "Allowed reads or lists of a platform service account the S3 gateway\nfolded into one record per operation, session, bucket and window.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/S3GatewayAccessSummaryLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "s3_gateway_access_summary"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A guardrail (`organization_policy`) was removed by cascade-GC when its\nresource subtree was deleted. Audited because dropping a deny-unless\nguardrail *widens* access.",
             "required": [
               "data",
@@ -55671,6 +56011,25 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "The Replication Manager read one bucket and copied it to the platform\nbackup target (ADR-0047 D6). Its identity reads every tenant's data, so\neach run is recorded per bucket, reported by the operator once the run\nends; s0 records the reads themselves.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ObjectStorageReplicatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "object_storage_replicated"
+                ]
+              }
+            }
           }
         ]
       },
@@ -55685,6 +56044,7 @@
           "authz_break_glass_used",
           "s3_gateway_session_issued",
           "s3_gateway_gate_denied",
+          "s3_gateway_access_summary",
           "platform_admin_action",
           "runtime_security_alert",
           "trino_query_completed",
@@ -55695,7 +56055,8 @@
           "virtual_machine_console_session",
           "container_app_image_synced",
           "object_storage_owner_key_revealed",
-          "object_storage_usage_collected"
+          "object_storage_usage_collected",
+          "object_storage_replicated"
         ]
       },
       "AuditLogFreshness": {
@@ -60535,11 +60896,11 @@
             "$ref": "#/components/schemas/PipelineMetadata"
           },
           "questions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DecisionQuestion"
-            },
-            "description": "Each question needs an id `[a-z0-9_]{1,32}`."
+            "type": "object",
+            "description": "System One questions keyed by question id `[a-z0-9_]{1,32}`.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SystemOneQuestion"
+            }
           },
           "sample_rows": {
             "type": "integer",
@@ -61266,20 +61627,21 @@
         "required": [
           "alias",
           "display_name",
-          "kind",
-          "client_id",
-          "client_secret"
+          "kind"
         ],
         "properties": {
           "alias": {
             "type": "string"
           },
           "client_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Required for `github`, `google` and `oidc`; must be absent for `saml`.",
+            "nullable": true
           },
           "client_secret": {
             "type": "string",
-            "description": "Required on create; pushed to Keycloak and never stored console-side."
+            "description": "Required for `github`, `google` and `oidc`; pushed to Keycloak and never\nstored console-side. Must be absent for `saml`.",
+            "nullable": true
           },
           "display_name": {
             "type": "string"
@@ -61293,6 +61655,10 @@
           "oidc_base_url": {
             "type": "string",
             "description": "Required when `kind` is `oidc`.",
+            "nullable": true
+          },
+          "saml": {
+            "$ref": "#/components/schemas/SamlSettings",
             "nullable": true
           }
         }
@@ -61523,6 +61889,13 @@
           "expose_to_internet": {
             "type": "boolean",
             "description": "When true, the operator creates an external NodePort Service and publishes\nthe endpoint. Defaults to false — clusters are private (in-cluster only)\nunless explicitly opted in."
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Extensions to enable from the platform catalog, by name. Each must be\noffered for the chosen `engine` (PostGIS extensions need the `postgis`\nengine). Absent or empty enables none."
           },
           "name": {
             "type": "string",
@@ -64421,6 +64794,14 @@
             "type": "string",
             "description": "Text to search for; used for both keyword (BM25) and semantic legs."
           },
+          "return_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns each returned record carries; defaults to `columns`. List what a\nreader needs beside the searched text, such as a document name or an id.\nA row's `rls_labels` are never returned (#3788).",
+            "nullable": true
+          },
           "schema": {
             "type": "string",
             "description": "Schema containing the table."
@@ -64465,7 +64846,7 @@
         ],
         "properties": {
           "record": {
-            "description": "The matching record (columns as indexed)."
+            "description": "The matching record, narrowed to `return_columns` (`columns` by default)."
           },
           "score": {
             "type": "number",
@@ -64653,11 +65034,11 @@
             "nullable": true
           },
           "questions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DecisionQuestion"
-            },
-            "description": "Each question needs an id `[a-z0-9_]{1,32}`."
+            "type": "object",
+            "description": "System One questions keyed by question id `[a-z0-9_]{1,32}`.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SystemOneQuestion"
+            }
           },
           "route_by": {
             "type": "string",
@@ -64667,130 +65048,6 @@
           "url": {
             "type": "string",
             "description": "Per-model gateway URL `<gw>/v1/organizations/<org>/(models|shared-models)/<model>`.\nThe operator mints the pipeline's gateway key for it."
-          }
-        }
-      },
-      "DecisionAnswer": {
-        "type": "object",
-        "required": [
-          "index",
-          "type",
-          "options"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "nullable": true
-          },
-          "index": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
-          },
-          "label": {
-            "type": "string",
-            "description": "Top option for `choice`/`noul`; absent for `score`.",
-            "nullable": true
-          },
-          "options": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OptionProbability"
-            },
-            "description": "Sums to 1 (±1e-9). `choice`: request order. `noul`/`score`: [yes, no]."
-          },
-          "score": {
-            "type": "number",
-            "format": "double",
-            "description": "`score` only: P(yes) in [0,1].",
-            "nullable": true
-          },
-          "type": {
-            "$ref": "#/components/schemas/QuestionKind"
-          }
-        }
-      },
-      "DecisionQuestion": {
-        "type": "object",
-        "required": [
-          "type",
-          "question"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Optional caller id, echoed back. Unique within a request, 1..=64 chars.",
-            "nullable": true
-          },
-          "options": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "`choice` only (2..=26, unique, 1..=128 chars each). Must be empty for `noul`/`score`."
-          },
-          "question": {
-            "type": "string"
-          },
-          "type": {
-            "$ref": "#/components/schemas/QuestionKind"
-          }
-        }
-      },
-      "DecisionRequest": {
-        "type": "object",
-        "required": [
-          "state",
-          "questions"
-        ],
-        "properties": {
-          "model": {
-            "type": "string",
-            "description": "Org-scoped surface only; ignored on per-model routes.",
-            "nullable": true
-          },
-          "questions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DecisionQuestion"
-            }
-          },
-          "state": {
-            "type": "string"
-          }
-        }
-      },
-      "DecisionResponse": {
-        "type": "object",
-        "required": [
-          "id",
-          "object",
-          "model",
-          "answers",
-          "usage"
-        ],
-        "properties": {
-          "answers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DecisionAnswer"
-            },
-            "description": "One per question, in request order."
-          },
-          "id": {
-            "type": "string",
-            "description": "`dec-<uuid v4>` (the gateway request id)."
-          },
-          "model": {
-            "type": "string",
-            "description": "The name the caller addressed (flavor or model)."
-          },
-          "object": {
-            "type": "string",
-            "description": "Always `decision`."
-          },
-          "usage": {
-            "$ref": "#/components/schemas/DecisionUsage"
           }
         }
       },
@@ -64829,22 +65086,20 @@
           "chat-logprobs"
         ]
       },
-      "DecisionUsage": {
+      "DeclaredExtension": {
         "type": "object",
+        "description": "What the tenant declared for one extension.",
         "required": [
-          "decisions",
-          "prompt_tokens"
+          "ensure"
         ],
         "properties": {
-          "decisions": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
+          "ensure": {
+            "$ref": "#/components/schemas/ExtensionEnsure"
           },
-          "prompt_tokens": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0
+          "version": {
+            "type": "string",
+            "description": "Pinned version; absent when the tenant takes the image's.",
+            "nullable": true
           }
         }
       },
@@ -66150,6 +66405,134 @@
           "all",
           "selected"
         ]
+      },
+      "ExtensionCatalogItem": {
+        "type": "object",
+        "description": "One catalog extension, as it applies to this instance.",
+        "required": [
+          "name",
+          "category",
+          "description",
+          "requires_restart",
+          "network_egress",
+          "depends_on",
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether this instance's engine offers it. `false` explains itself\nthrough `requires_engine`."
+          },
+          "category": {
+            "type": "string",
+            "description": "`geospatial`, `federation`, `ai`, `search`, `indexing`, `types`,\n`utilities`, `observability` or `security`."
+          },
+          "declared": {
+            "$ref": "#/components/schemas/DeclaredExtension",
+            "nullable": true
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "network_egress": {
+            "type": "boolean",
+            "description": "The extension opens outbound connections to hosts the tenant picks."
+          },
+          "requires_engine": {
+            "type": "string",
+            "description": "Engine (image flavour) the extension ships in, when it is not the\ndefault one.",
+            "nullable": true
+          },
+          "requires_restart": {
+            "type": "boolean",
+            "description": "Enabling it restarts the instances."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ExtensionStatus",
+            "nullable": true
+          }
+        }
+      },
+      "ExtensionEnsure": {
+        "type": "string",
+        "description": "Whether a managed extension should exist in the database.",
+        "enum": [
+          "present",
+          "absent"
+        ]
+      },
+      "ExtensionPhase": {
+        "type": "string",
+        "description": "Where an extension is, as the operator last observed it.",
+        "enum": [
+          "installing",
+          "installed",
+          "failed",
+          "absent",
+          "unmanaged"
+        ]
+      },
+      "ExtensionRequestItem": {
+        "type": "object",
+        "description": "One entry of the declared list.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "ensure": {
+            "$ref": "#/components/schemas/ExtensionEnsure",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "An extension of the platform catalog."
+          },
+          "version": {
+            "type": "string",
+            "description": "Version to install or update to; omitted means the image's.",
+            "nullable": true
+          }
+        }
+      },
+      "ExtensionStatus": {
+        "type": "object",
+        "description": "The observed state of one extension.",
+        "required": [
+          "name",
+          "phase"
+        ],
+        "properties": {
+          "availableVersion": {
+            "type": "string",
+            "description": "Default version the running image ships.",
+            "nullable": true
+          },
+          "installedVersion": {
+            "type": "string",
+            "description": "Version installed in the database right now.",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "Reason, for `failed`.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/ExtensionPhase"
+          }
+        }
       },
       "FakerFieldType": {
         "type": "object",
@@ -69967,8 +70350,9 @@
           "alias",
           "display_name",
           "kind",
-          "client_id",
-          "enabled"
+          "enabled",
+          "managed_by_platform",
+          "suspended_by_platform"
         ],
         "properties": {
           "alias": {
@@ -69976,7 +70360,9 @@
             "description": "Stable identifier and Keycloak alias (e.g. `github`)."
           },
           "client_id": {
-            "type": "string"
+            "type": "string",
+            "description": "OAuth client ID; absent for a SAML provider.",
+            "nullable": true
           },
           "display_name": {
             "type": "string"
@@ -69987,10 +70373,22 @@
           "kind": {
             "$ref": "#/components/schemas/IdentityProviderKind"
           },
+          "managed_by_platform": {
+            "type": "boolean",
+            "description": "Pushed into the organization by the platform administrator: shown, but\nit cannot be edited or deleted here."
+          },
           "oidc_base_url": {
             "type": "string",
             "description": "Issuer/base URL, present only for a custom OIDC provider.",
             "nullable": true
+          },
+          "saml": {
+            "$ref": "#/components/schemas/SamlSettings",
+            "nullable": true
+          },
+          "suspended_by_platform": {
+            "type": "boolean",
+            "description": "Disabled by the platform while one of its providers owns this\norganization's sign-in; re-enabled by the platform when it lets go."
           }
         }
       },
@@ -70000,8 +70398,29 @@
         "enum": [
           "github",
           "google",
-          "oidc"
+          "oidc",
+          "saml"
         ]
+      },
+      "IdentityProviderList": {
+        "type": "object",
+        "description": "The organization's brokers, and whether it may change them.",
+        "required": [
+          "providers",
+          "sign_in_enforced_by_platform"
+        ],
+        "properties": {
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentityProvider"
+            }
+          },
+          "sign_in_enforced_by_platform": {
+            "type": "boolean",
+            "description": "A platform provider owns this organization's sign-in exclusively: its\nown brokers cannot be created, edited or enabled until it lets go."
+          }
+        }
       },
       "ImagePosture": {
         "type": "object",
@@ -70449,6 +70868,18 @@
           "ods"
         ]
       },
+      "ImportSamlMetadataRequest": {
+        "type": "object",
+        "required": [
+          "metadata_xml"
+        ],
+        "properties": {
+          "metadata_xml": {
+            "type": "string",
+            "description": "The provider's SAML metadata document (an `EntityDescriptor`), e.g. the\n\"Federation Metadata XML\" of a Microsoft Entra ID application. At most 256 KiB."
+          }
+        }
+      },
       "ImportedColumn": {
         "type": "object",
         "required": [
@@ -70807,12 +71238,23 @@
           "link"
         ]
       },
+      "InvitationEmailStatus": {
+        "type": "string",
+        "description": "Outcome of the latest attempt to e-mail an invitation.\n\nRecords *our* attempt only: `sent` means the SMTP relay accepted the\nmessage, not that it reached the mailbox (bounces are not tracked).",
+        "enum": [
+          "pending",
+          "sent",
+          "failed",
+          "not_configured"
+        ]
+      },
       "InvitationIdentityProvider": {
         "type": "object",
         "description": "An identity provider offered on the invitation page, so the invitee can\nsign in through it instead of setting a password. Only the fields the public\ninvite page needs — never any secret.",
         "required": [
           "alias",
-          "display_name"
+          "display_name",
+          "enforced"
         ],
         "properties": {
           "alias": {
@@ -70820,6 +71262,10 @@
           },
           "display_name": {
             "type": "string"
+          },
+          "enforced": {
+            "type": "boolean",
+            "description": "The organization signs in only through this provider (a platform\nprovider in exclusive mode): the invite page offers no password form."
           }
         }
       },
@@ -72182,6 +72628,34 @@
           },
           "version": {
             "type": "string"
+          }
+        }
+      },
+      "ManagedPostgresqlExtensionsResponse": {
+        "type": "object",
+        "required": [
+          "engine",
+          "extensions",
+          "uncatalogued"
+        ],
+        "properties": {
+          "engine": {
+            "type": "string",
+            "description": "The instance's engine: `postgresql`, `postgis` or `timescaledb`."
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtensionCatalogItem"
+            },
+            "description": "The whole catalog, in a stable order, each entry joined with this\ninstance's declaration and observed state."
+          },
+          "uncatalogued": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtensionStatus"
+            },
+            "description": "Observed entries that are not in the catalog (a manifest applied to the\ncluster named something the platform does not offer). Always `failed`."
           }
         }
       },
@@ -74358,6 +74832,17 @@
           }
         }
       },
+      "NoulCriteria": {
+        "type": "object",
+        "properties": {
+          "false": {
+            "description": "What counts as no."
+          },
+          "true": {
+            "description": "What counts as yes."
+          }
+        }
+      },
       "OPADecisionLog": {
         "type": "object",
         "required": [
@@ -74504,6 +74989,83 @@
             "type": "string",
             "format": "uuid",
             "description": "Secret-Manager id of the revealed entry."
+          }
+        }
+      },
+      "ObjectStorageReplicatedLog": {
+        "type": "object",
+        "description": "Audit payload for one bucket of one replication run: who read (the\nReplication Manager's principal), which bucket, what reached the backup\ntarget and when; never an object key, its content or a credential.",
+        "required": [
+          "principal",
+          "run",
+          "bucket",
+          "complete",
+          "objects_copied",
+          "bytes_copied",
+          "delete_markers",
+          "failures",
+          "denied",
+          "started_at",
+          "finished_at"
+        ],
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "`<namespace>/<HFBucket name>`, or the audit lakehouse bucket's name."
+          },
+          "bytes_copied": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "Every step ran without a failure before the run's deadline."
+          },
+          "consistent_as_of": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The copy holds every object written before this, when `complete`.",
+            "nullable": true
+          },
+          "delete_markers": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "denied": {
+            "type": "boolean",
+            "description": "A failure was a 403: something denies the principal this bucket."
+          },
+          "failures": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "objects_copied": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "principal": {
+            "type": "string",
+            "description": "Always [`OBJECT_REPLICATION_PRINCIPAL`]."
+          },
+          "run": {
+            "type": "string",
+            "description": "The run's Job name."
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "zone": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -75077,22 +75639,6 @@
           }
         }
       },
-      "OptionProbability": {
-        "type": "object",
-        "required": [
-          "label",
-          "probability"
-        ],
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "probability": {
-            "type": "number",
-            "format": "double"
-          }
-        }
-      },
       "Org": {
         "type": "object",
         "description": "An organization is a collection of [Users](super::user::User) and [DataDocks](super::datadock::DataDock)",
@@ -75530,7 +76076,8 @@
           "email",
           "expires_at",
           "status",
-          "created_at"
+          "created_at",
+          "email_status"
         ],
         "properties": {
           "created_at": {
@@ -75542,6 +76089,20 @@
           },
           "email": {
             "type": "string"
+          },
+          "email_error": {
+            "type": "string",
+            "description": "Why the latest attempt failed, set only when `email_status` is `failed`.",
+            "nullable": true
+          },
+          "email_last_attempt_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the invitation e-mail was last attempted, `None` before any attempt.",
+            "nullable": true
+          },
+          "email_status": {
+            "$ref": "#/components/schemas/InvitationEmailStatus"
           },
           "expires_at": {
             "type": "string",
@@ -77580,7 +78141,7 @@
           "archive_interval_seconds": {
             "type": "integer",
             "format": "int32",
-            "description": "Seconds between forced WAL segment switches. Absent takes the platform's\nrecommended interval, resolved when the cluster is reconciled rather\nthan frozen into the resource now.\n\nFive minutes is the recommended floor, not the enforced one: a shorter\ninterval is a legitimate choice for a database whose writes are worth\nmore than the segments. One minute is the hard floor, because below it\nthe cost of near-empty segments lands on the shared object store rather\nthan on the database that chose it.",
+            "description": "Seconds between forced WAL segment switches. Absent takes the platform's\nrecommended interval, resolved when the cluster is reconciled rather\nthan frozen into the resource now.\n\nOn a PATCH the three states differ: absent keeps whatever interval the\ndatabase already pins, `null` clears that pin back to the platform's\nrecommended interval (the resource then carries no interval at all),\nand a number pins it. On create, `null` and absent are the same thing.\n\nFive minutes is the recommended floor, not the enforced one: a shorter\ninterval is a legitimate choice for a database whose writes are worth\nmore than the segments. One minute is the hard floor, because below it\nthe cost of near-empty segments lands on the shared object store rather\nthan on the database that chose it.",
             "maximum": 86400,
             "minimum": 60,
             "nullable": true
@@ -78684,14 +79245,6 @@
             "description": "The complete question to ask the user."
           }
         }
-      },
-      "QuestionKind": {
-        "type": "string",
-        "enum": [
-          "choice",
-          "noul",
-          "score"
-        ]
       },
       "QuestionOption": {
         "type": "object",
@@ -80418,6 +80971,92 @@
           }
         }
       },
+      "S3GatewayAccessSummaryLog": {
+        "type": "object",
+        "description": "Allowed reads or lists of one platform service account, one session and one\noperation on one bucket, that the S3 gateway folded into one record\n(s0 ADR-011, hyperfluid ADR-0047 D6). It names the volume, not the objects.",
+        "required": [
+          "decision_id",
+          "subject",
+          "action",
+          "operation",
+          "method",
+          "tenant",
+          "bucket",
+          "requests",
+          "first_at",
+          "last_at",
+          "presigned",
+          "backend_id",
+          "organization_id"
+        ],
+        "properties": {
+          "access_key_id": {
+            "type": "string",
+            "description": "The access-key id the requests were signed with (never the secret).",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "description": "`read_objects` | `list_objects` | `read`."
+          },
+          "backend_id": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "decision_id": {
+            "type": "string",
+            "description": "The first folded request's decision id."
+          },
+          "first_at": {
+            "type": "string",
+            "description": "RFC 3339: the earliest and latest decision times folded in."
+          },
+          "last_at": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "object_name": {
+            "type": "string",
+            "description": "The control plane's name for the bucket, when the bundle placed it.",
+            "nullable": true
+          },
+          "operation": {
+            "type": "string",
+            "description": "The s3s operation, e.g. `GetObject`."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "presigned": {
+            "type": "boolean"
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "span_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "description": "The service account's client id."
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "trace_id": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "S3GatewayDecisionLog": {
         "type": "object",
         "required": [
@@ -80725,6 +81364,103 @@
           },
           "tenant": {
             "type": "string"
+          }
+        }
+      },
+      "SamlMetadata": {
+        "type": "object",
+        "description": "What a SAML metadata document says about the provider, to prefill a form.",
+        "required": [
+          "signing_certificates"
+        ],
+        "properties": {
+          "idp_entity_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name_id_format": {
+            "$ref": "#/components/schemas/SamlNameIdFormat",
+            "nullable": true
+          },
+          "signing_certificates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Base64 DER bodies."
+          },
+          "single_logout_service_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "single_sign_on_service_url": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "SamlNameIdFormat": {
+        "type": "string",
+        "enum": [
+          "persistent",
+          "transient",
+          "emailAddress",
+          "unspecified"
+        ]
+      },
+      "SamlSettings": {
+        "type": "object",
+        "description": "A SAML 2.0 upstream provider (Microsoft Entra ID, ADFS, Okta…).",
+        "required": [
+          "idp_entity_id",
+          "single_sign_on_service_url",
+          "signing_certificates"
+        ],
+        "properties": {
+          "email_attribute": {
+            "type": "string",
+            "description": "Assertion attribute imported as the user's email.",
+            "nullable": true
+          },
+          "first_name_attribute": {
+            "type": "string",
+            "nullable": true
+          },
+          "idp_entity_id": {
+            "type": "string",
+            "description": "The upstream provider's entity ID (Entra: `https://sts.windows.net/<tenant>/`)."
+          },
+          "last_name_attribute": {
+            "type": "string",
+            "nullable": true
+          },
+          "name_id_format": {
+            "$ref": "#/components/schemas/SamlNameIdFormat",
+            "nullable": true
+          },
+          "principal_attribute": {
+            "type": "string",
+            "description": "Assertion attribute identifying the user. Absent means the Subject NameID.",
+            "nullable": true
+          },
+          "signing_certificates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "X.509 certificates the assertions are signed with, as PEM or base64 DER.\nAt least one: unsigned assertions are refused. Read back as base64 DER."
+          },
+          "single_logout_service_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "single_sign_on_service_url": {
+            "type": "string"
+          },
+          "sp_entity_id": {
+            "type": "string",
+            "description": "Entity ID presented to the provider. Absent means the organization realm's\nissuer URL (`<keycloak>/realms/<organization>`).",
+            "nullable": true
           }
         }
       },
@@ -81195,6 +81931,14 @@
             "format": "date-time"
           }
         }
+      },
+      "SecretOrigin": {
+        "type": "string",
+        "description": "Who created a secret, as a list filter. Separates the credentials the\noperator provisions for platform services (DBaaS users, Ceph keys, KV cache,\nmail accounts) from the ones people add, which `secret_type` cannot: both\nare `plaintext`.",
+        "enum": [
+          "user",
+          "platform"
+        ]
       },
       "SecretRef": {
         "type": "object",
@@ -81992,6 +82736,21 @@
           },
           "window": {
             "$ref": "#/components/schemas/SpendWindow"
+          }
+        }
+      },
+      "SetManagedPostgresqlExtensionsRequestBody": {
+        "type": "object",
+        "required": [
+          "extensions"
+        ],
+        "properties": {
+          "extensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtensionRequestItem"
+            },
+            "description": "The complete declared list. An installed extension left out of it stays\ninstalled and is reported `unmanaged`; dropping is `ensure: absent`."
           }
         }
       },
@@ -83303,6 +84062,255 @@
           "auto",
           "manual"
         ]
+      },
+      "SystemOneAnswer": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "choice",
+              "confidence",
+              "probabilities",
+              "type"
+            ],
+            "properties": {
+              "choice": {
+                "type": "string",
+                "description": "The most probable choice name (the first one on a tie)."
+              },
+              "confidence": {
+                "type": "number",
+                "format": "double"
+              },
+              "probabilities": {
+                "type": "object",
+                "description": "Every choice of the question, keyed by name, summing to 1.",
+                "additionalProperties": {
+                  "type": "number",
+                  "format": "double"
+                }
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "choice"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "noul",
+              "type"
+            ],
+            "properties": {
+              "noul": {
+                "type": "number",
+                "format": "double",
+                "description": "P(yes)."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "noul"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "score",
+              "confidence",
+              "legend",
+              "probabilities",
+              "type"
+            ],
+            "properties": {
+              "confidence": {
+                "type": "number",
+                "format": "double"
+              },
+              "legend": {
+                "type": "object",
+                "description": "Level index (`\"0\"`, `\"1\"`, …) → the requested level.",
+                "additionalProperties": {}
+              },
+              "probabilities": {
+                "type": "object",
+                "description": "Level index → probability, summing to 1.",
+                "additionalProperties": {
+                  "type": "number",
+                  "format": "double"
+                }
+              },
+              "score": {
+                "type": "number",
+                "format": "double",
+                "description": "Expected level: the probability-weighted average of the level indexes."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "score"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "SystemOneQuestion": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "criteria": {
+                "type": "object",
+                "description": "Choice name → description of when it applies (`null`: the name alone).",
+                "additionalProperties": {}
+              },
+              "instructions": {},
+              "type": {
+                "type": "string",
+                "enum": [
+                  "choice"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "criteria": {
+                "$ref": "#/components/schemas/NoulCriteria",
+                "nullable": true
+              },
+              "instructions": {},
+              "type": {
+                "type": "string",
+                "enum": [
+                  "noul"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "criteria": {
+                "type": "array",
+                "items": {},
+                "description": "Rubric levels, lowest first: a level's position is its score."
+              },
+              "instructions": {},
+              "type": {
+                "type": "string",
+                "enum": [
+                  "score"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "`instructions` and every description accept a string, an object or an\narray; a non-string is read as its JSON text."
+      },
+      "SystemOneRequest": {
+        "type": "object",
+        "description": "TypeSafe's `SystemOneRequest`: named questions about one state.",
+        "required": [
+          "state",
+          "questions"
+        ],
+        "properties": {
+          "assets": {
+            "description": "Not supported: a request carrying assets is refused."
+          },
+          "model": {
+            "type": "string",
+            "description": "Required on the org-scoped surface; ignored on per-model routes.",
+            "nullable": true
+          },
+          "questions": {
+            "type": "object",
+            "description": "Question name → question, asked and answered in this order.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SystemOneQuestion"
+            }
+          },
+          "state": {
+            "description": "A string, or an object or array sent to the model as its JSON text."
+          }
+        }
+      },
+      "SystemOneResponse": {
+        "type": "object",
+        "description": "TypeSafe's `SystemOneResponse`, plus Hyperfluid's `id`, `object` and\n`usage.decisions`.",
+        "required": [
+          "model",
+          "answers",
+          "usage"
+        ],
+        "properties": {
+          "answers": {
+            "type": "object",
+            "description": "Keyed by question name, in request order.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SystemOneAnswer"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Hyperfluid: `dec-<uuid v4>`, the gateway request id.",
+            "nullable": true
+          },
+          "model": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "description": "Hyperfluid: always `decision`.",
+            "nullable": true
+          },
+          "usage": {
+            "$ref": "#/components/schemas/SystemOneUsage"
+          }
+        }
+      },
+      "SystemOneUsage": {
+        "type": "object",
+        "required": [
+          "input_tokens",
+          "output_tokens"
+        ],
+        "properties": {
+          "decisions": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Hyperfluid: the number of answered questions, the billed unit.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "input_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "output_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
       },
       "TableClassificationResponse": {
         "type": "object",
@@ -85160,12 +86168,13 @@
       "UpdateIdentityProviderRequest": {
         "type": "object",
         "required": [
-          "display_name",
-          "client_id"
+          "display_name"
         ],
         "properties": {
           "client_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Required for `github`, `google` and `oidc`; must be absent for `saml`.",
+            "nullable": true
           },
           "client_secret": {
             "type": "string",
@@ -85180,6 +86189,10 @@
           },
           "oidc_base_url": {
             "type": "string",
+            "nullable": true
+          },
+          "saml": {
+            "$ref": "#/components/schemas/SamlSettings",
             "nullable": true
           }
         }
