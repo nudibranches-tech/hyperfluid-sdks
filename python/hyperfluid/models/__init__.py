@@ -66,6 +66,16 @@ if _t.TYPE_CHECKING:
     from .ai_agent_budgets_dto import AiAgentBudgetsDto, AiAgentBudgetsDtoParam
     from .ai_agent_capabilities_response import AiAgentCapabilitiesResponse
     from .ai_agent_capability_response import AiAgentCapabilityResponse
+    from .ai_agent_channel_limits_dto import (
+        AiAgentChannelLimitsDto,
+        AiAgentChannelLimitsDtoParam,
+    )
+    from .ai_agent_channel_phase_dto import (
+        AiAgentChannelPhaseDto,
+        AiAgentChannelPhaseDtoLiteral,
+    )
+    from .ai_agent_channel_state_dto import AiAgentChannelStateDto
+    from .ai_agent_channels_response import AiAgentChannelsResponse
     from .ai_agent_data_source_dto import (
         AiAgentDataSourceDto,
         AiAgentDataSourceDtoParam,
@@ -75,6 +85,11 @@ if _t.TYPE_CHECKING:
         AiAgentDesiredStateDto,
         AiAgentDesiredStateDtoLiteral,
     )
+    from .ai_agent_discord_channel_config import (
+        AiAgentDiscordChannelConfig,
+        AiAgentDiscordChannelConfigParam,
+    )
+    from .ai_agent_discord_channel_view import AiAgentDiscordChannelView
     from .ai_agent_inference_dto import AiAgentInferenceDto, AiAgentInferenceDtoParam
     from .ai_agent_mail_dto import AiAgentMailDto, AiAgentMailDtoParam
     from .ai_agent_mail_mode_dto import AiAgentMailModeDto, AiAgentMailModeDtoLiteral
@@ -84,13 +99,32 @@ if _t.TYPE_CHECKING:
         AiAgentMailboxPhaseDto,
         AiAgentMailboxPhaseDtoLiteral,
     )
+    from .ai_agent_matrix_channel_config import (
+        AiAgentMatrixChannelConfig,
+        AiAgentMatrixChannelConfigParam,
+    )
+    from .ai_agent_matrix_channel_view import AiAgentMatrixChannelView
+    from .ai_agent_matrix_relogin_requested_log import AiAgentMatrixReloginRequestedLog
     from .ai_agent_memory_response import AiAgentMemoryResponse
     from .ai_agent_response import AiAgentResponse
     from .ai_agent_session_summary import AiAgentSessionSummary
     from .ai_agent_session_turn import AiAgentSessionTurn
     from .ai_agent_session_turns_response import AiAgentSessionTurnsResponse
     from .ai_agent_sessions_response import AiAgentSessionsResponse
+    from .ai_agent_slack_channel_config import (
+        AiAgentSlackChannelConfig,
+        AiAgentSlackChannelConfigParam,
+    )
+    from .ai_agent_slack_channel_view import AiAgentSlackChannelView
+    from .ai_agent_slack_manifest_response import AiAgentSlackManifestResponse
     from .ai_agent_status_response import AiAgentStatusResponse
+    from .ai_agent_widget_config import AiAgentWidgetConfig, AiAgentWidgetConfigParam
+    from .ai_agent_widget_phase_dto import (
+        AiAgentWidgetPhaseDto,
+        AiAgentWidgetPhaseDtoLiteral,
+    )
+    from .ai_agent_widget_response import AiAgentWidgetResponse
+    from .ai_agent_widget_script import AiAgentWidgetScript
     from .ai_classification_result_response import AiClassificationResultResponse
     from .ai_classify_request_body import (
         AiClassifyRequestBody,
@@ -186,6 +220,9 @@ if _t.TYPE_CHECKING:
     from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
     from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
     from .audit_log_event import AuditLogEvent
+    from .audit_log_event_ai_agent_matrix_relogin_requested_variant import (
+        AuditLogEventAiAgentMatrixReloginRequestedVariant,
+    )
     from .audit_log_event_authz_break_glass_used_variant import (
         AuditLogEventAuthzBreakGlassUsedVariant,
     )
@@ -231,6 +268,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_s3_gateway_session_issued_variant import (
         AuditLogEventS3GatewaySessionIssuedVariant,
     )
+    from .audit_log_event_scm_credential_changed_variant import (
+        AuditLogEventScmCredentialChangedVariant,
+    )
     from .audit_log_event_security_decision_variant import (
         AuditLogEventSecurityDecisionVariant,
     )
@@ -243,6 +283,9 @@ if _t.TYPE_CHECKING:
     )
     from .audit_log_event_workstation_agent_request_variant import (
         AuditLogEventWorkstationAgentRequestVariant,
+    )
+    from .audit_log_event_workstation_file_access_variant import (
+        AuditLogEventWorkstationFileAccessVariant,
     )
     from .audit_log_event_workstation_preview_session_variant import (
         AuditLogEventWorkstationPreviewSessionVariant,
@@ -1229,6 +1272,12 @@ if _t.TYPE_CHECKING:
     from .map_badge import MapBadge
     from .matched_finding import MatchedFinding
     from .matching_tag import MatchingTag
+    from .matrix_auto_join_dto import MatrixAutoJoinDto, MatrixAutoJoinDtoLiteral
+    from .matrix_preset_dto import MatrixPresetDto, MatrixPresetDtoLiteral
+    from .matrix_unencrypted_rooms_dto import (
+        MatrixUnencryptedRoomsDto,
+        MatrixUnencryptedRoomsDtoLiteral,
+    )
     from .medallion_tier import MedallionTier, MedallionTierLiteral
     from .message_attachment import MessageAttachment, MessageAttachmentParam
     from .message_author_kind import MessageAuthorKind, MessageAuthorKindLiteral
@@ -1258,6 +1307,10 @@ if _t.TYPE_CHECKING:
     from .model_type import ModelType, ModelTypeLiteral
     from .model_usage import ModelUsage
     from .model_usage_time_point import ModelUsageTimePoint
+    from .move_workstation_path_request import (
+        MoveWorkstationPathRequest,
+        MoveWorkstationPathRequestParam,
+    )
     from .multipart_part_url import MultipartPartUrl
     from .network_condition import NetworkCondition, NetworkConditionLiteral
     from .network_isolation_view import (
@@ -1517,6 +1570,10 @@ if _t.TYPE_CHECKING:
     from .ref_status import RefStatus, RefStatusLiteral
     from .refresh_credentials_summary import RefreshCredentialsSummary
     from .refresh_data_docks_response import RefreshDataDocksResponse
+    from .refresh_workstation_scm_credential_request import (
+        RefreshWorkstationScmCredentialRequest,
+        RefreshWorkstationScmCredentialRequestParam,
+    )
     from .refusal_reason import RefusalReason, RefusalReasonLiteral
     from .register_invitation_request import (
         RegisterInvitationRequest,
@@ -1529,6 +1586,10 @@ if _t.TYPE_CHECKING:
     from .rename_terminal_request import (
         RenameTerminalRequest,
         RenameTerminalRequestParam,
+    )
+    from .replace_workstation_scm_credential_request import (
+        ReplaceWorkstationScmCredentialRequest,
+        ReplaceWorkstationScmCredentialRequestParam,
     )
     from .requested_size import RequestedSize, RequestedSizeLiteral
     from .requester_kind import RequesterKind, RequesterKindLiteral
@@ -1637,7 +1698,22 @@ if _t.TYPE_CHECKING:
     from .schedule_state import ScheduleState
     from .scheduled_run_status import ScheduledRunStatus, ScheduledRunStatusLiteral
     from .scm_branch import ScmBranch
+    from .scm_credential_change_action import (
+        ScmCredentialChangeAction,
+        ScmCredentialChangeActionLiteral,
+    )
+    from .scm_credential_changed_log import ScmCredentialChangedLog
+    from .scm_credential_check import ScmCredentialCheck
+    from .scm_credential_source import ScmCredentialSource, ScmCredentialSourceLiteral
+    from .scm_credential_state import ScmCredentialState, ScmCredentialStateLiteral
+    from .scm_pod_check import ScmPodCheck
+    from .scm_pod_repo_check import ScmPodRepoCheck
+    from .scm_pod_state import ScmPodState, ScmPodStateLiteral
+    from .scm_repo_access import ScmRepoAccess, ScmRepoAccessLiteral
     from .scm_repository import ScmRepository
+    from .scm_repository_access import ScmRepositoryAccess
+    from .scm_secret_scope import ScmSecretScope, ScmSecretScopeLiteral
+    from .scm_token_verification import ScmTokenVerification
     from .scoped_bucket_request import ScopedBucketRequest, ScopedBucketRequestParam
     from .search_mode import SearchMode, SearchModeLiteral
     from .secret_manager_ref import SecretManagerRef, SecretManagerRefParam
@@ -2052,6 +2128,10 @@ if _t.TYPE_CHECKING:
         VerdictEvidenceLoopingAgentVariant,
     )
     from .verdict_rule import VerdictRule, VerdictRuleLiteral
+    from .verify_scm_token_request import (
+        VerifyScmTokenRequest,
+        VerifyScmTokenRequestParam,
+    )
     from .verify_signup_request_body import (
         VerifySignupRequestBody,
         VerifySignupRequestBodyParam,
@@ -2090,12 +2170,21 @@ if _t.TYPE_CHECKING:
     from .workspace_mode import WorkspaceMode, WorkspaceModeLiteral
     from .workstation_agent_request_log import WorkstationAgentRequestLog
     from .workstation_file import WorkstationFile
+    from .workstation_file_access_log import WorkstationFileAccessLog
+    from .workstation_file_find_response import WorkstationFileFindResponse
+    from .workstation_file_op import WorkstationFileOp, WorkstationFileOpLiteral
     from .workstation_preview_session_log import WorkstationPreviewSessionLog
     from .workstation_repository_input import (
         WorkstationRepositoryInput,
         WorkstationRepositoryInputParam,
     )
     from .workstation_repository_response import WorkstationRepositoryResponse
+    from .workstation_scm_credential_health import WorkstationScmCredentialHealth
+    from .workstation_scm_credential_refresh_response import (
+        WorkstationScmCredentialRefreshResponse,
+    )
+    from .workstation_search_match import WorkstationSearchMatch
+    from .workstation_search_response import WorkstationSearchResponse
     from .workstation_skill_registries_response import (
         WorkstationSkillRegistriesResponse,
     )
@@ -2154,12 +2243,21 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AiAgentBudgetsDtoParam": "ai_agent_budgets_dto",
     "AiAgentCapabilitiesResponse": "ai_agent_capabilities_response",
     "AiAgentCapabilityResponse": "ai_agent_capability_response",
+    "AiAgentChannelLimitsDto": "ai_agent_channel_limits_dto",
+    "AiAgentChannelLimitsDtoParam": "ai_agent_channel_limits_dto",
+    "AiAgentChannelPhaseDto": "ai_agent_channel_phase_dto",
+    "AiAgentChannelPhaseDtoLiteral": "ai_agent_channel_phase_dto",
+    "AiAgentChannelStateDto": "ai_agent_channel_state_dto",
+    "AiAgentChannelsResponse": "ai_agent_channels_response",
     "AiAgentDataSourceDto": "ai_agent_data_source_dto",
     "AiAgentDataSourceDtoParam": "ai_agent_data_source_dto",
     "AiAgentDecisionsDto": "ai_agent_decisions_dto",
     "AiAgentDecisionsDtoParam": "ai_agent_decisions_dto",
     "AiAgentDesiredStateDto": "ai_agent_desired_state_dto",
     "AiAgentDesiredStateDtoLiteral": "ai_agent_desired_state_dto",
+    "AiAgentDiscordChannelConfig": "ai_agent_discord_channel_config",
+    "AiAgentDiscordChannelConfigParam": "ai_agent_discord_channel_config",
+    "AiAgentDiscordChannelView": "ai_agent_discord_channel_view",
     "AiAgentInferenceDto": "ai_agent_inference_dto",
     "AiAgentInferenceDtoParam": "ai_agent_inference_dto",
     "AiAgentMailDto": "ai_agent_mail_dto",
@@ -2170,13 +2268,27 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AiAgentMailStatusDto": "ai_agent_mail_status_dto",
     "AiAgentMailboxPhaseDto": "ai_agent_mailbox_phase_dto",
     "AiAgentMailboxPhaseDtoLiteral": "ai_agent_mailbox_phase_dto",
+    "AiAgentMatrixChannelConfig": "ai_agent_matrix_channel_config",
+    "AiAgentMatrixChannelConfigParam": "ai_agent_matrix_channel_config",
+    "AiAgentMatrixChannelView": "ai_agent_matrix_channel_view",
+    "AiAgentMatrixReloginRequestedLog": "ai_agent_matrix_relogin_requested_log",
     "AiAgentMemoryResponse": "ai_agent_memory_response",
     "AiAgentResponse": "ai_agent_response",
     "AiAgentSessionSummary": "ai_agent_session_summary",
     "AiAgentSessionTurn": "ai_agent_session_turn",
     "AiAgentSessionTurnsResponse": "ai_agent_session_turns_response",
     "AiAgentSessionsResponse": "ai_agent_sessions_response",
+    "AiAgentSlackChannelConfig": "ai_agent_slack_channel_config",
+    "AiAgentSlackChannelConfigParam": "ai_agent_slack_channel_config",
+    "AiAgentSlackChannelView": "ai_agent_slack_channel_view",
+    "AiAgentSlackManifestResponse": "ai_agent_slack_manifest_response",
     "AiAgentStatusResponse": "ai_agent_status_response",
+    "AiAgentWidgetConfig": "ai_agent_widget_config",
+    "AiAgentWidgetConfigParam": "ai_agent_widget_config",
+    "AiAgentWidgetPhaseDto": "ai_agent_widget_phase_dto",
+    "AiAgentWidgetPhaseDtoLiteral": "ai_agent_widget_phase_dto",
+    "AiAgentWidgetResponse": "ai_agent_widget_response",
+    "AiAgentWidgetScript": "ai_agent_widget_script",
     "AiClassificationResultResponse": "ai_classification_result_response",
     "AiClassifyRequestBody": "ai_classify_request_body",
     "AiClassifyRequestBodyParam": "ai_classify_request_body",
@@ -2274,6 +2386,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditEntryKind": "audit_entry_kind",
     "AuditEntryKindLiteral": "audit_entry_kind",
     "AuditLogEvent": "audit_log_event",
+    "AuditLogEventAiAgentMatrixReloginRequestedVariant": "audit_log_event_ai_agent_matrix_relogin_requested_variant",
     "AuditLogEventAuthzBreakGlassUsedVariant": "audit_log_event_authz_break_glass_used_variant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant": "audit_log_event_authz_organization_policy_revoked_variant",
     "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
@@ -2289,12 +2402,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventS3GatewayDecisionVariant": "audit_log_event_s3_gateway_decision_variant",
     "AuditLogEventS3GatewayGateDeniedVariant": "audit_log_event_s3_gateway_gate_denied_variant",
     "AuditLogEventS3GatewaySessionIssuedVariant": "audit_log_event_s3_gateway_session_issued_variant",
+    "AuditLogEventScmCredentialChangedVariant": "audit_log_event_scm_credential_changed_variant",
     "AuditLogEventSecurityDecisionVariant": "audit_log_event_security_decision_variant",
     "AuditLogEventTrinoQueryCompletedVariant": "audit_log_event_trino_query_completed_variant",
     "AuditLogEventType": "audit_log_event_type",
     "AuditLogEventTypeLiteral": "audit_log_event_type",
     "AuditLogEventVirtualMachineConsoleSessionVariant": "audit_log_event_virtual_machine_console_session_variant",
     "AuditLogEventWorkstationAgentRequestVariant": "audit_log_event_workstation_agent_request_variant",
+    "AuditLogEventWorkstationFileAccessVariant": "audit_log_event_workstation_file_access_variant",
     "AuditLogEventWorkstationPreviewSessionVariant": "audit_log_event_workstation_preview_session_variant",
     "AuditLogEventWorkstationTerminalCommandVariant": "audit_log_event_workstation_terminal_command_variant",
     "AuditLogFreshness": "audit_log_freshness",
@@ -3070,6 +3185,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MapBadge": "map_badge",
     "MatchedFinding": "matched_finding",
     "MatchingTag": "matching_tag",
+    "MatrixAutoJoinDto": "matrix_auto_join_dto",
+    "MatrixAutoJoinDtoLiteral": "matrix_auto_join_dto",
+    "MatrixPresetDto": "matrix_preset_dto",
+    "MatrixPresetDtoLiteral": "matrix_preset_dto",
+    "MatrixUnencryptedRoomsDto": "matrix_unencrypted_rooms_dto",
+    "MatrixUnencryptedRoomsDtoLiteral": "matrix_unencrypted_rooms_dto",
     "MedallionTier": "medallion_tier",
     "MedallionTierLiteral": "medallion_tier",
     "MessageAttachment": "message_attachment",
@@ -3106,6 +3227,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ModelTypeLiteral": "model_type",
     "ModelUsage": "model_usage",
     "ModelUsageTimePoint": "model_usage_time_point",
+    "MoveWorkstationPathRequest": "move_workstation_path_request",
+    "MoveWorkstationPathRequestParam": "move_workstation_path_request",
     "MultipartPartUrl": "multipart_part_url",
     "NetworkCondition": "network_condition",
     "NetworkConditionLiteral": "network_condition",
@@ -3336,6 +3459,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RefStatusLiteral": "ref_status",
     "RefreshCredentialsSummary": "refresh_credentials_summary",
     "RefreshDataDocksResponse": "refresh_data_docks_response",
+    "RefreshWorkstationScmCredentialRequest": "refresh_workstation_scm_credential_request",
+    "RefreshWorkstationScmCredentialRequestParam": "refresh_workstation_scm_credential_request",
     "RefusalReason": "refusal_reason",
     "RefusalReasonLiteral": "refusal_reason",
     "RegisterInvitationRequest": "register_invitation_request",
@@ -3346,6 +3471,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegistryUsageResponse": "registry_usage_response",
     "RenameTerminalRequest": "rename_terminal_request",
     "RenameTerminalRequestParam": "rename_terminal_request",
+    "ReplaceWorkstationScmCredentialRequest": "replace_workstation_scm_credential_request",
+    "ReplaceWorkstationScmCredentialRequestParam": "replace_workstation_scm_credential_request",
     "RequestedSize": "requested_size",
     "RequestedSizeLiteral": "requested_size",
     "RequesterKind": "requester_kind",
@@ -3452,7 +3579,25 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ScheduledRunStatus": "scheduled_run_status",
     "ScheduledRunStatusLiteral": "scheduled_run_status",
     "ScmBranch": "scm_branch",
+    "ScmCredentialChangeAction": "scm_credential_change_action",
+    "ScmCredentialChangeActionLiteral": "scm_credential_change_action",
+    "ScmCredentialChangedLog": "scm_credential_changed_log",
+    "ScmCredentialCheck": "scm_credential_check",
+    "ScmCredentialSource": "scm_credential_source",
+    "ScmCredentialSourceLiteral": "scm_credential_source",
+    "ScmCredentialState": "scm_credential_state",
+    "ScmCredentialStateLiteral": "scm_credential_state",
+    "ScmPodCheck": "scm_pod_check",
+    "ScmPodRepoCheck": "scm_pod_repo_check",
+    "ScmPodState": "scm_pod_state",
+    "ScmPodStateLiteral": "scm_pod_state",
+    "ScmRepoAccess": "scm_repo_access",
+    "ScmRepoAccessLiteral": "scm_repo_access",
     "ScmRepository": "scm_repository",
+    "ScmRepositoryAccess": "scm_repository_access",
+    "ScmSecretScope": "scm_secret_scope",
+    "ScmSecretScopeLiteral": "scm_secret_scope",
+    "ScmTokenVerification": "scm_token_verification",
     "ScopedBucketRequest": "scoped_bucket_request",
     "ScopedBucketRequestParam": "scoped_bucket_request",
     "SearchMode": "search_mode",
@@ -3771,6 +3916,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VerdictEvidenceLoopingAgentVariant": "verdict_evidence_looping_agent_variant",
     "VerdictRule": "verdict_rule",
     "VerdictRuleLiteral": "verdict_rule",
+    "VerifyScmTokenRequest": "verify_scm_token_request",
+    "VerifyScmTokenRequestParam": "verify_scm_token_request",
     "VerifySignupRequestBody": "verify_signup_request_body",
     "VerifySignupRequestBodyParam": "verify_signup_request_body",
     "VersionEntry": "version_entry",
@@ -3819,10 +3966,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WorkspaceModeLiteral": "workspace_mode",
     "WorkstationAgentRequestLog": "workstation_agent_request_log",
     "WorkstationFile": "workstation_file",
+    "WorkstationFileAccessLog": "workstation_file_access_log",
+    "WorkstationFileFindResponse": "workstation_file_find_response",
+    "WorkstationFileOp": "workstation_file_op",
+    "WorkstationFileOpLiteral": "workstation_file_op",
     "WorkstationPreviewSessionLog": "workstation_preview_session_log",
     "WorkstationRepositoryInput": "workstation_repository_input",
     "WorkstationRepositoryInputParam": "workstation_repository_input",
     "WorkstationRepositoryResponse": "workstation_repository_response",
+    "WorkstationScmCredentialHealth": "workstation_scm_credential_health",
+    "WorkstationScmCredentialRefreshResponse": "workstation_scm_credential_refresh_response",
+    "WorkstationSearchMatch": "workstation_search_match",
+    "WorkstationSearchResponse": "workstation_search_response",
     "WorkstationSkillRegistriesResponse": "workstation_skill_registries_response",
     "WorkstationTemplateResponse": "workstation_template_response",
     "WorkstationTemplateScopeDto": "workstation_template_scope_dto",
@@ -3897,12 +4052,21 @@ __all__ = [
     "AiAgentBudgetsDtoParam",
     "AiAgentCapabilitiesResponse",
     "AiAgentCapabilityResponse",
+    "AiAgentChannelLimitsDto",
+    "AiAgentChannelLimitsDtoParam",
+    "AiAgentChannelPhaseDto",
+    "AiAgentChannelPhaseDtoLiteral",
+    "AiAgentChannelStateDto",
+    "AiAgentChannelsResponse",
     "AiAgentDataSourceDto",
     "AiAgentDataSourceDtoParam",
     "AiAgentDecisionsDto",
     "AiAgentDecisionsDtoParam",
     "AiAgentDesiredStateDto",
     "AiAgentDesiredStateDtoLiteral",
+    "AiAgentDiscordChannelConfig",
+    "AiAgentDiscordChannelConfigParam",
+    "AiAgentDiscordChannelView",
     "AiAgentInferenceDto",
     "AiAgentInferenceDtoParam",
     "AiAgentMailDto",
@@ -3913,13 +4077,27 @@ __all__ = [
     "AiAgentMailStatusDto",
     "AiAgentMailboxPhaseDto",
     "AiAgentMailboxPhaseDtoLiteral",
+    "AiAgentMatrixChannelConfig",
+    "AiAgentMatrixChannelConfigParam",
+    "AiAgentMatrixChannelView",
+    "AiAgentMatrixReloginRequestedLog",
     "AiAgentMemoryResponse",
     "AiAgentResponse",
     "AiAgentSessionSummary",
     "AiAgentSessionTurn",
     "AiAgentSessionTurnsResponse",
     "AiAgentSessionsResponse",
+    "AiAgentSlackChannelConfig",
+    "AiAgentSlackChannelConfigParam",
+    "AiAgentSlackChannelView",
+    "AiAgentSlackManifestResponse",
     "AiAgentStatusResponse",
+    "AiAgentWidgetConfig",
+    "AiAgentWidgetConfigParam",
+    "AiAgentWidgetPhaseDto",
+    "AiAgentWidgetPhaseDtoLiteral",
+    "AiAgentWidgetResponse",
+    "AiAgentWidgetScript",
     "AiClassificationResultResponse",
     "AiClassifyRequestBody",
     "AiClassifyRequestBodyParam",
@@ -4017,6 +4195,7 @@ __all__ = [
     "AuditEntryKind",
     "AuditEntryKindLiteral",
     "AuditLogEvent",
+    "AuditLogEventAiAgentMatrixReloginRequestedVariant",
     "AuditLogEventAuthzBreakGlassUsedVariant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant",
     "AuditLogEventConsoleAuthzDecisionVariant",
@@ -4032,12 +4211,14 @@ __all__ = [
     "AuditLogEventS3GatewayDecisionVariant",
     "AuditLogEventS3GatewayGateDeniedVariant",
     "AuditLogEventS3GatewaySessionIssuedVariant",
+    "AuditLogEventScmCredentialChangedVariant",
     "AuditLogEventSecurityDecisionVariant",
     "AuditLogEventTrinoQueryCompletedVariant",
     "AuditLogEventType",
     "AuditLogEventTypeLiteral",
     "AuditLogEventVirtualMachineConsoleSessionVariant",
     "AuditLogEventWorkstationAgentRequestVariant",
+    "AuditLogEventWorkstationFileAccessVariant",
     "AuditLogEventWorkstationPreviewSessionVariant",
     "AuditLogEventWorkstationTerminalCommandVariant",
     "AuditLogFreshness",
@@ -4813,6 +4994,12 @@ __all__ = [
     "MapBadge",
     "MatchedFinding",
     "MatchingTag",
+    "MatrixAutoJoinDto",
+    "MatrixAutoJoinDtoLiteral",
+    "MatrixPresetDto",
+    "MatrixPresetDtoLiteral",
+    "MatrixUnencryptedRoomsDto",
+    "MatrixUnencryptedRoomsDtoLiteral",
     "MedallionTier",
     "MedallionTierLiteral",
     "MessageAttachment",
@@ -4849,6 +5036,8 @@ __all__ = [
     "ModelTypeLiteral",
     "ModelUsage",
     "ModelUsageTimePoint",
+    "MoveWorkstationPathRequest",
+    "MoveWorkstationPathRequestParam",
     "MultipartPartUrl",
     "NetworkCondition",
     "NetworkConditionLiteral",
@@ -5079,6 +5268,8 @@ __all__ = [
     "RefStatusLiteral",
     "RefreshCredentialsSummary",
     "RefreshDataDocksResponse",
+    "RefreshWorkstationScmCredentialRequest",
+    "RefreshWorkstationScmCredentialRequestParam",
     "RefusalReason",
     "RefusalReasonLiteral",
     "RegisterInvitationRequest",
@@ -5089,6 +5280,8 @@ __all__ = [
     "RegistryUsageResponse",
     "RenameTerminalRequest",
     "RenameTerminalRequestParam",
+    "ReplaceWorkstationScmCredentialRequest",
+    "ReplaceWorkstationScmCredentialRequestParam",
     "RequestedSize",
     "RequestedSizeLiteral",
     "RequesterKind",
@@ -5195,7 +5388,25 @@ __all__ = [
     "ScheduledRunStatus",
     "ScheduledRunStatusLiteral",
     "ScmBranch",
+    "ScmCredentialChangeAction",
+    "ScmCredentialChangeActionLiteral",
+    "ScmCredentialChangedLog",
+    "ScmCredentialCheck",
+    "ScmCredentialSource",
+    "ScmCredentialSourceLiteral",
+    "ScmCredentialState",
+    "ScmCredentialStateLiteral",
+    "ScmPodCheck",
+    "ScmPodRepoCheck",
+    "ScmPodState",
+    "ScmPodStateLiteral",
+    "ScmRepoAccess",
+    "ScmRepoAccessLiteral",
     "ScmRepository",
+    "ScmRepositoryAccess",
+    "ScmSecretScope",
+    "ScmSecretScopeLiteral",
+    "ScmTokenVerification",
     "ScopedBucketRequest",
     "ScopedBucketRequestParam",
     "SearchMode",
@@ -5514,6 +5725,8 @@ __all__ = [
     "VerdictEvidenceLoopingAgentVariant",
     "VerdictRule",
     "VerdictRuleLiteral",
+    "VerifyScmTokenRequest",
+    "VerifyScmTokenRequestParam",
     "VerifySignupRequestBody",
     "VerifySignupRequestBodyParam",
     "VersionEntry",
@@ -5562,10 +5775,18 @@ __all__ = [
     "WorkspaceModeLiteral",
     "WorkstationAgentRequestLog",
     "WorkstationFile",
+    "WorkstationFileAccessLog",
+    "WorkstationFileFindResponse",
+    "WorkstationFileOp",
+    "WorkstationFileOpLiteral",
     "WorkstationPreviewSessionLog",
     "WorkstationRepositoryInput",
     "WorkstationRepositoryInputParam",
     "WorkstationRepositoryResponse",
+    "WorkstationScmCredentialHealth",
+    "WorkstationScmCredentialRefreshResponse",
+    "WorkstationSearchMatch",
+    "WorkstationSearchResponse",
     "WorkstationSkillRegistriesResponse",
     "WorkstationTemplateResponse",
     "WorkstationTemplateScopeDto",

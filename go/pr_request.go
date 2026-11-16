@@ -6,6 +6,13 @@ import "encoding/json"
 
 // PrRequest is the PrRequest object of the Hyperfluid API.
 type PrRequest struct {
+	// Push even though the clone's `origin` is not the repository registered
+	// for this directory (a reused folder, or a deliberate repoint such as a
+	// fork). Without it such a push answers 409 `origin_mismatch`, with the real
+	// origin in `fields[1]`; resend with `true` only after the user confirmed
+	// that origin. Local commits never need it.
+	AllowOriginMismatch *bool `json:"allow_origin_mismatch,omitempty"`
+
 	Body *string `json:"body,omitempty"`
 
 	Title string `json:"title"`
@@ -25,7 +32,7 @@ func (v *PrRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "body", "title")
+	v.ExtraFields = extraFields(fields, "allow_origin_mismatch", "body", "title")
 	return nil
 }
 

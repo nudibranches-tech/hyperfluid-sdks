@@ -10,6 +10,9 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AiAgentResponse {
+    /// The chat channels may drive general `hfctl` (ADR-0058 §3).
+    pub allow_platform_tools: Option<bool>,
+
     pub budgets: AiAgentBudgetsDto,
 
     pub context: Option<String>,
@@ -98,6 +101,7 @@ impl AiAgentResponse {
         updated_at: chrono::DateTime<chrono::Utc>,
     ) -> Self {
         Self {
+            allow_platform_tools: None,
             budgets,
             context: None,
             created_at,
@@ -131,58 +135,60 @@ impl AiAgentResponse {
 impl crate::models::codec::Decode for AiAgentResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("budgets")?;
-        let field_1 = fields.optional("context")?;
-        let field_2 = fields.required("created_at")?;
-        let field_3 = fields.required("data_sources")?;
-        let field_4 = fields.optional("decisions")?;
-        let field_5 = fields.optional("description")?;
-        let field_6 = fields.required("desired_state")?;
-        let field_7 = fields.required("harbor_id")?;
-        let field_8 = fields.required("id")?;
-        let field_9 = fields.required("inference")?;
-        let field_10 = fields.required("interfaces")?;
-        let field_11 = fields.optional("mail")?;
-        let field_12 = fields.optional("mission")?;
-        let field_13 = fields.required("name")?;
-        let field_14 = fields.required("organization_id")?;
-        let field_15 = fields.required("owner_user_id")?;
-        let field_16 = fields.required("question_set")?;
-        let field_17 = fields.optional("service_account_id")?;
-        let field_18 = fields.required("slug")?;
-        let field_19 = fields.optional("speciality")?;
-        let field_20 = fields.required("status")?;
-        let field_21 = fields.optional("subagent_of")?;
-        let field_22 = fields.required("system_prompt")?;
-        let field_23 = fields.required("tools")?;
-        let field_24 = fields.required("updated_at")?;
+        let field_0 = fields.optional("allow_platform_tools")?;
+        let field_1 = fields.required("budgets")?;
+        let field_2 = fields.optional("context")?;
+        let field_3 = fields.required("created_at")?;
+        let field_4 = fields.required("data_sources")?;
+        let field_5 = fields.optional("decisions")?;
+        let field_6 = fields.optional("description")?;
+        let field_7 = fields.required("desired_state")?;
+        let field_8 = fields.required("harbor_id")?;
+        let field_9 = fields.required("id")?;
+        let field_10 = fields.required("inference")?;
+        let field_11 = fields.required("interfaces")?;
+        let field_12 = fields.optional("mail")?;
+        let field_13 = fields.optional("mission")?;
+        let field_14 = fields.required("name")?;
+        let field_15 = fields.required("organization_id")?;
+        let field_16 = fields.required("owner_user_id")?;
+        let field_17 = fields.required("question_set")?;
+        let field_18 = fields.optional("service_account_id")?;
+        let field_19 = fields.required("slug")?;
+        let field_20 = fields.optional("speciality")?;
+        let field_21 = fields.required("status")?;
+        let field_22 = fields.optional("subagent_of")?;
+        let field_23 = fields.required("system_prompt")?;
+        let field_24 = fields.required("tools")?;
+        let field_25 = fields.required("updated_at")?;
         let rest = fields.rest()?;
         Ok(Self {
-            budgets: field_0,
-            context: field_1,
-            created_at: field_2,
-            data_sources: field_3,
-            decisions: field_4,
-            description: field_5,
-            desired_state: field_6,
-            harbor_id: field_7,
-            id: field_8,
-            inference: field_9,
-            interfaces: field_10,
-            mail: field_11,
-            mission: field_12,
-            name: field_13,
-            organization_id: field_14,
-            owner_user_id: field_15,
-            question_set: field_16,
-            service_account_id: field_17,
-            slug: field_18,
-            speciality: field_19,
-            status: field_20,
-            subagent_of: field_21,
-            system_prompt: field_22,
-            tools: field_23,
-            updated_at: field_24,
+            allow_platform_tools: field_0,
+            budgets: field_1,
+            context: field_2,
+            created_at: field_3,
+            data_sources: field_4,
+            decisions: field_5,
+            description: field_6,
+            desired_state: field_7,
+            harbor_id: field_8,
+            id: field_9,
+            inference: field_10,
+            interfaces: field_11,
+            mail: field_12,
+            mission: field_13,
+            name: field_14,
+            organization_id: field_15,
+            owner_user_id: field_16,
+            question_set: field_17,
+            service_account_id: field_18,
+            slug: field_19,
+            speciality: field_20,
+            status: field_21,
+            subagent_of: field_22,
+            system_prompt: field_23,
+            tools: field_24,
+            updated_at: field_25,
             extra: rest,
         })
     }
@@ -193,6 +199,7 @@ impl crate::models::codec::Encode for AiAgentResponse {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "allow_platform_tools", &self.allow_platform_tools)?;
         out.put("budgets", &self.budgets)?;
         crate::models::codec::put_some(out, "context", &self.context)?;
         out.put("created_at", &self.created_at)?;

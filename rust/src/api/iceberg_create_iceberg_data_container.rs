@@ -40,7 +40,7 @@ impl IcebergCreateIcebergDataContainer {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 422, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 422, 500).
     pub fn create_iceberg_data_container(
         &self,
         create_iceberg_data_container_request_body: crate::models::CreateIcebergDataContainerRequestBody,

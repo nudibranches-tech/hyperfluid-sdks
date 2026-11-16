@@ -14,8 +14,9 @@ import "encoding/json"
 // synchronous wait from the console.
 type EnableSQLEngineRequest struct {
 	// Name of the HFBucket to create/reuse for the Iceberg warehouse
-	// (only used when `seed_demo_catalog = true`). Defaults to
-	// `"demo-iceberg"`.
+	// (only used when `seed_demo_catalog = true`). Defaults to the
+	// environment's own `"<environment slug>-demo-iceberg"`, under the
+	// organization prefix on an `s3` zone.
 	BucketName *string `json:"bucket_name,omitempty"`
 
 	// Name of the Iceberg catalog to create (only used when

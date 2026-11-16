@@ -17,7 +17,9 @@ pub struct FileContent {
     pub path: String,
 
     /// Why the file is view-only / unavailable when `editable` is false:
-    /// `missing` | `directory` | `binary` | `too_large`. `None` when editable.
+    /// `missing` | `directory` | `binary` | `too_large` | `outside_repository`
+    /// (the path resolves outside the clone through a symlink). `None` when
+    /// editable.
     pub reason: Option<String>,
 
     /// File size in bytes (0 when missing).

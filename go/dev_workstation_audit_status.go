@@ -12,6 +12,11 @@ type DevWorkstationAuditStatus struct {
 	// Requests sent to the agent are recorded.
 	AgentRequestsRecorded bool `json:"agent_requests_recorded"`
 
+	// The IDE's file operations (read, write, upload, download, move, delete,
+	// search) are recorded as metadata: who touched which path, how many
+	// bytes, never the content.
+	FileAccessRecorded bool `json:"file_access_recorded"`
+
 	PreviewPosture PreviewPosture `json:"preview_posture"`
 
 	// Is anything at all being recorded on this workstation?
@@ -34,11 +39,11 @@ func (v *DevWorkstationAuditStatus) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "DevWorkstationAuditStatus", "agent_requests_recorded", "preview_posture", "recording", "terminal_commands_recorded")
+	fields, err := objectFields(data, "DevWorkstationAuditStatus", "agent_requests_recorded", "file_access_recorded", "preview_posture", "recording", "terminal_commands_recorded")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "agent_requests_recorded", "preview_posture", "recording", "retention_days", "terminal_commands_recorded")
+	v.ExtraFields = extraFields(fields, "agent_requests_recorded", "file_access_recorded", "preview_posture", "recording", "retention_days", "terminal_commands_recorded")
 	return nil
 }
 

@@ -14,6 +14,14 @@ class UpdateSecretRequestBody(BaseModel):
     description: str | None | Unset = UNSET
     """`null` clears the description; absent keeps the current value."""
 
+    scm_token: str | None | Unset = UNSET
+    """Rotate the token of an `scm_credential` secret and keep everything else
+    it holds (provider, username, instance URL, environment). Write-only:
+    the browser never reads the stored credential back, so a rotation does
+    not need to rebuild the object it replaces. Mutually exclusive with
+    `value`, accepted alone, and only for `scm_credential` secrets. 1 to
+    4096 bytes with no whitespace or control characters."""
+
     tags: list[str] | None | Unset = UNSET
 
     value: t.Any = None
@@ -24,6 +32,14 @@ class UpdateSecretRequestBodyParam(t.TypedDict, total=False):
 
     description: str | None
     """`null` clears the description; absent keeps the current value."""
+
+    scm_token: str | None
+    """Rotate the token of an `scm_credential` secret and keep everything else
+    it holds (provider, username, instance URL, environment). Write-only:
+    the browser never reads the stored credential back, so a rotation does
+    not need to rebuild the object it replaces. Mutually exclusive with
+    `value`, accepted alone, and only for `scm_credential` secrets. 1 to
+    4096 bytes with no whitespace or control characters."""
 
     tags: list[str] | None
 

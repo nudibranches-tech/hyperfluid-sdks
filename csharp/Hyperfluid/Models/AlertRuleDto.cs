@@ -15,6 +15,13 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record AlertRuleDto
 {
+    /// <summary>
+    /// Notification channels this rule delivers to. Empty: the rule follows
+    /// its signal's routing (the bindings, else every enabled channel).
+    /// </summary>
+    [JsonPropertyName("channel_ids")]
+    public required IReadOnlyList<Guid> ChannelIds { get; init; }
+
     /// <summary>The <c>comparator</c> property.</summary>
     [JsonPropertyName("comparator")]
     public required Comparator Comparator { get; init; }
@@ -91,6 +98,7 @@ public sealed partial record AlertRuleDto
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AlertRuleDto? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(ChannelIds, other.ChannelIds)
         && global::Hyperfluid.Equality.Equal(Comparator, other.Comparator)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(CriticalValue, other.CriticalValue)
@@ -113,6 +121,7 @@ public sealed partial record AlertRuleDto
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(ChannelIds));
         hash.Add(global::Hyperfluid.Equality.Hash(Comparator));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(CriticalValue));

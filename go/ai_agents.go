@@ -14,9 +14,24 @@ type AiAgents struct {
 	client *Client
 }
 
+// ChannelLimits returns the channel limits API.
+func (a *AiAgents) ChannelLimits() *AiAgentsChannelLimits {
+	return &AiAgentsChannelLimits{client: a.client}
+}
+
+// Channels returns the channels API.
+func (a *AiAgents) Channels() *AiAgentsChannels {
+	return &AiAgentsChannels{client: a.client}
+}
+
 // Sessions returns the sessions API.
 func (a *AiAgents) Sessions() *AiAgentsSessions {
 	return &AiAgentsSessions{client: a.client}
+}
+
+// Widget returns the widget API.
+func (a *AiAgents) Widget() *AiAgentsWidget {
+	return &AiAgentsWidget{client: a.client}
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/ai-agents.
@@ -133,6 +148,7 @@ func (a *AiAgents) Ask(ctx context.Context, organizationID uuid.UUID, id uuid.UU
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"502": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(askAiAgentRequest)
 	var out AskAiAgentResponse
@@ -152,6 +168,7 @@ func (a *AiAgents) ListMailStats(ctx context.Context, organizationID uuid.UUID, 
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	var out AiAgentMailStatsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -170,6 +187,7 @@ func (a *AiAgents) RetrieveMemory(ctx context.Context, organizationID uuid.UUID,
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	var out AiAgentMemoryResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

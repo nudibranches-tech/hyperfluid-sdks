@@ -25,12 +25,15 @@ const (
 	AuditLogEventTypeWorkstationAgentRequest        AuditLogEventType = "workstation_agent_request"
 	AuditLogEventTypeWorkstationTerminalCommand     AuditLogEventType = "workstation_terminal_command"
 	AuditLogEventTypeWorkstationPreviewSession      AuditLogEventType = "workstation_preview_session"
+	AuditLogEventTypeWorkstationFileAccess          AuditLogEventType = "workstation_file_access"
 	AuditLogEventTypeManagedPostgresqlImportCreated AuditLogEventType = "managed_postgresql_import_created"
 	AuditLogEventTypeVirtualMachineConsoleSession   AuditLogEventType = "virtual_machine_console_session"
 	AuditLogEventTypeContainerAppImageSynced        AuditLogEventType = "container_app_image_synced"
 	AuditLogEventTypeObjectStorageOwnerKeyRevealed  AuditLogEventType = "object_storage_owner_key_revealed"
 	AuditLogEventTypeObjectStorageUsageCollected    AuditLogEventType = "object_storage_usage_collected"
 	AuditLogEventTypeObjectStorageReplicated        AuditLogEventType = "object_storage_replicated"
+	AuditLogEventTypeScmCredentialChanged           AuditLogEventType = "scm_credential_changed"
+	AuditLogEventTypeAiAgentMatrixReloginRequested  AuditLogEventType = "ai_agent_matrix_relogin_requested"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -50,12 +53,15 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeWorkstationAgentRequest,
 	AuditLogEventTypeWorkstationTerminalCommand,
 	AuditLogEventTypeWorkstationPreviewSession,
+	AuditLogEventTypeWorkstationFileAccess,
 	AuditLogEventTypeManagedPostgresqlImportCreated,
 	AuditLogEventTypeVirtualMachineConsoleSession,
 	AuditLogEventTypeContainerAppImageSynced,
 	AuditLogEventTypeObjectStorageOwnerKeyRevealed,
 	AuditLogEventTypeObjectStorageUsageCollected,
 	AuditLogEventTypeObjectStorageReplicated,
+	AuditLogEventTypeScmCredentialChanged,
+	AuditLogEventTypeAiAgentMatrixReloginRequested,
 }
 
 // String returns the wire representation of the value.

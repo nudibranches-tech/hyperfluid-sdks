@@ -25,7 +25,7 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     /// Optional description for this database instance
     pub description: Option<Option<String>>,
 
-    pub engine: Option<Engine>,
+    pub engine: Option<Option<Engine>>,
 
     /// When true, the operator creates an external NodePort Service and publishes
     /// the endpoint. Defaults to false — clusters are private (in-cluster only)
@@ -33,8 +33,8 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     pub expose_to_internet: Option<bool>,
 
     /// Extensions to enable from the platform catalog, by name. Each must be
-    /// offered for the chosen `engine` (PostGIS extensions need the `postgis`
-    /// engine). Absent or empty enables none.
+    /// offered for the database's `engine`, which follows them when absent
+    /// (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
     pub extensions: Option<Vec<String>>,
 
     /// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
@@ -160,7 +160,14 @@ impl CreateManagedPostgresqlCrdRequestBody {
     /// Sets `engine`.
     #[must_use]
     pub fn engine(mut self, engine: impl Into<Engine>) -> Self {
-        self.engine = Some(engine.into());
+        self.engine = Some(Some(engine.into()));
+        self
+    }
+
+    /// Sends `engine` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_engine(mut self) -> Self {
+        self.engine = Some(None);
         self
     }
 
@@ -258,7 +265,7 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
         let field_3 = fields.optional("configuration")?;
         let field_4 = fields.required("database_name")?;
         let field_5 = fields.nullable("description")?;
-        let field_6 = fields.optional("engine")?;
+        let field_6 = fields.nullable("engine")?;
         let field_7 = fields.optional("expose_to_internet")?;
         let field_8 = fields.optional("extensions")?;
         let field_9 = fields.required("name")?;

@@ -14,6 +14,9 @@ type QuotaProfileResponse struct {
 
 	ID uuid.UUID `json:"id"`
 
+	// The plan organizations created without one are placed on.
+	IsDefault bool `json:"is_default"`
+
 	MaxAPICallsDaily int64 `json:"max_api_calls_daily"`
 
 	MaxAPIKeys int32 `json:"max_api_keys"`
@@ -55,6 +58,8 @@ type QuotaProfileResponse struct {
 
 	MaxVcpu int32 `json:"max_vcpu"`
 
+	MaxVirtualMachines int32 `json:"max_virtual_machines"`
+
 	Name string `json:"name"`
 
 	Slug string `json:"slug"`
@@ -72,11 +77,11 @@ func (v *QuotaProfileResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "QuotaProfileResponse", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug")
+	fields, err := objectFields(data, "QuotaProfileResponse", "id", "is_default", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug", "storage_limits")
+	v.ExtraFields = extraFields(fields, "description", "id", "is_default", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug", "storage_limits")
 	return nil
 }
 

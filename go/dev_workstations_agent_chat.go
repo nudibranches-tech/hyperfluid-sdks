@@ -9,21 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
-// DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions carries the optional query and header parameters of
-// [DevWorkstationsAgentChat.ListDevWorkstationAgentFiles]. Leave a field nil to omit it.
-type DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions struct {
-	Query *string
-
-	// Clone directory of the repository to browse/search, as returned by
-	// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-	// repository. Returned paths are always relative to THIS repository, so they
-	// can be handed straight to the file and git endpoints with the same `repo`.
-	Repo *string
-}
-
 // DevWorkstationsAgentChat groups the dev workstations agent chat operations of the Hyperfluid API.
 type DevWorkstationsAgentChat struct {
 	client *Client
+}
+
+// Files returns the files API.
+func (a *DevWorkstationsAgentChat) Files() *DevWorkstationsAgentChatFiles {
+	return &DevWorkstationsAgentChatFiles{client: a.client}
 }
 
 // PermissionPolicy returns the permission policy API.
@@ -54,28 +47,6 @@ func (a *DevWorkstationsAgentChat) ListDevWorkstationAgentCatalog(ctx context.Co
 		"403": errorSchema[APIErrorBody],
 	}
 	var out []CatalogItem
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ListDevWorkstationAgentFiles sends GET /api/dev/workstations/{id}/agent/files.
-func (a *DevWorkstationsAgentChat) ListDevWorkstationAgentFiles(ctx context.Context, id uuid.UUID, options *DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions, opts ...RequestOption) ([]WorkstationFile, error) {
-	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/agent/files", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"502": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Query != nil {
-		req.SetQueryParam("query", *options.Query)
-	}
-	if options != nil && options.Repo != nil {
-		req.SetQueryParam("repo", *options.Repo)
-	}
-	var out []WorkstationFile
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

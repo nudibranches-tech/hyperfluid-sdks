@@ -9,9 +9,10 @@
 #[derive(Clone, Debug, PartialEq)]
 pub struct EnableSqlEngineRequest {
     /// Name of the HFBucket to create/reuse for the Iceberg warehouse
-    /// (only used when `seed_demo_catalog = true`). Defaults to
-    /// `"demo-iceberg"`.
-    pub bucket_name: Option<String>,
+    /// (only used when `seed_demo_catalog = true`). Defaults to the
+    /// environment's own `"<environment slug>-demo-iceberg"`, under the
+    /// organization prefix on an `s3` zone.
+    pub bucket_name: Option<Option<String>>,
 
     /// Name of the Iceberg catalog to create (only used when
     /// `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`.
@@ -77,7 +78,14 @@ impl EnableSqlEngineRequest {
     /// Sets `bucket_name`.
     #[must_use]
     pub fn bucket_name(mut self, bucket_name: impl Into<String>) -> Self {
-        self.bucket_name = Some(bucket_name.into());
+        self.bucket_name = Some(Some(bucket_name.into()));
+        self
+    }
+
+    /// Sends `bucket_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_bucket_name(mut self) -> Self {
+        self.bucket_name = Some(None);
         self
     }
 
@@ -134,7 +142,7 @@ impl EnableSqlEngineRequest {
 impl crate::models::codec::Decode for EnableSqlEngineRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("bucket_name")?;
+        let field_0 = fields.nullable("bucket_name")?;
         let field_1 = fields.optional("catalog_name")?;
         let field_2 = fields.nullable("expose_to_internet")?;
         let field_3 = fields.required("name")?;

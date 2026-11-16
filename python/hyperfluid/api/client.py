@@ -311,6 +311,12 @@ if t.TYPE_CHECKING:
         DevWorkstationsScm,
         DevWorkstationsScmWithRawResponse,
     )
+    from .dev_workstations_scm_credential import (
+        AsyncDevWorkstationsScmCredential,
+        AsyncDevWorkstationsScmCredentialWithRawResponse,
+        DevWorkstationsScmCredential,
+        DevWorkstationsScmCredentialWithRawResponse,
+    )
     from .dev_workstations_skill_registries import (
         AsyncDevWorkstationsSkillRegistries,
         AsyncDevWorkstationsSkillRegistriesWithRawResponse,
@@ -1384,6 +1390,13 @@ class Hyperfluid:
         from .dev_workstations_scm import DevWorkstationsScm
 
         return DevWorkstationsScm(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def dev_workstations_scm_credential(self) -> DevWorkstationsScmCredential:
+        """The dev workstations scm credential API."""
+        from .dev_workstations_scm_credential import DevWorkstationsScmCredential
+
+        return DevWorkstationsScmCredential(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def dev_workstations_skill_registries(self) -> DevWorkstationsSkillRegistries:
@@ -2469,6 +2482,19 @@ class HyperfluidWithRawResponse:
         from .dev_workstations_scm import DevWorkstationsScmWithRawResponse
 
         return DevWorkstationsScmWithRawResponse(self._client.dev_workstations_scm)
+
+    @property
+    def dev_workstations_scm_credential(
+        self,
+    ) -> DevWorkstationsScmCredentialWithRawResponse:
+        """The dev workstations scm credential API."""
+        from .dev_workstations_scm_credential import (
+            DevWorkstationsScmCredentialWithRawResponse,
+        )
+
+        return DevWorkstationsScmCredentialWithRawResponse(
+            self._client.dev_workstations_scm_credential
+        )
 
     @property
     def dev_workstations_skill_registries(
@@ -3678,6 +3704,13 @@ class AsyncHyperfluid:
         return AsyncDevWorkstationsScm(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def dev_workstations_scm_credential(self) -> AsyncDevWorkstationsScmCredential:
+        """The dev workstations scm credential API."""
+        from .dev_workstations_scm_credential import AsyncDevWorkstationsScmCredential
+
+        return AsyncDevWorkstationsScmCredential(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def dev_workstations_skill_registries(self) -> AsyncDevWorkstationsSkillRegistries:
         """The dev workstations skill registries API."""
         from .dev_workstations_skill_registries import (
@@ -4777,6 +4810,19 @@ class AsyncHyperfluidWithRawResponse:
         from .dev_workstations_scm import AsyncDevWorkstationsScmWithRawResponse
 
         return AsyncDevWorkstationsScmWithRawResponse(self._client.dev_workstations_scm)
+
+    @property
+    def dev_workstations_scm_credential(
+        self,
+    ) -> AsyncDevWorkstationsScmCredentialWithRawResponse:
+        """The dev workstations scm credential API."""
+        from .dev_workstations_scm_credential import (
+            AsyncDevWorkstationsScmCredentialWithRawResponse,
+        )
+
+        return AsyncDevWorkstationsScmCredentialWithRawResponse(
+            self._client.dev_workstations_scm_credential
+        )
 
     @property
     def dev_workstations_skill_registries(

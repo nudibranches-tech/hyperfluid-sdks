@@ -4,8 +4,8 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GcStatusResponse {
-    /// Result of the most-recent GC job: `"Running"`, `"Succeeded"`, or
-    /// `"Failed"`. `null` until the first GC run is recorded.
+    /// Result of the most-recent GC job: `"WaitingForBackup"`, `"Running"`,
+    /// `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
     pub last_gc_result: Option<String>,
 
     /// RFC3339 timestamp of the most-recent GC job's completion (or creation

@@ -1,11 +1,19 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type StorageLimits, StorageLimitsSerializer } from "./storageLimits.js";
 
 export interface QuotaProfileResponse {
   description?: string | null | undefined;
   id: string;
+  /** The plan organizations created without one are placed on. */
+  isDefault: boolean;
   maxApiCallsDaily: number;
   maxApiKeys: number;
   maxDataDocks: number;
@@ -31,6 +39,7 @@ export interface QuotaProfileResponse {
   maxStorageGb: number;
   maxUsers: number;
   maxVcpu: number;
+  maxVirtualMachines: number;
   name: string;
   slug: string;
   storageLimits?: StorageLimits | undefined;
@@ -44,6 +53,7 @@ export const QuotaProfileResponseSerializer = {
       ...extraProperties(json, [
         "description",
         "id",
+        "is_default",
         "max_api_calls_daily",
         "max_api_keys",
         "max_data_docks",
@@ -62,6 +72,7 @@ export const QuotaProfileResponseSerializer = {
         "max_storage_gb",
         "max_users",
         "max_vcpu",
+        "max_virtual_machines",
         "name",
         "slug",
         "storage_limits",
@@ -71,6 +82,7 @@ export const QuotaProfileResponseSerializer = {
           ? decodeString(json["description"], path, "description")
           : json["description"],
       id: decodeString(json["id"], path, "id"),
+      isDefault: decodeBoolean(json["is_default"], path, "is_default"),
       maxApiCallsDaily: decodeInteger(
         json["max_api_calls_daily"],
         path,
@@ -117,6 +129,11 @@ export const QuotaProfileResponseSerializer = {
       maxStorageGb: decodeInteger(json["max_storage_gb"], path, "max_storage_gb"),
       maxUsers: decodeInteger(json["max_users"], path, "max_users"),
       maxVcpu: decodeInteger(json["max_vcpu"], path, "max_vcpu"),
+      maxVirtualMachines: decodeInteger(
+        json["max_virtual_machines"],
+        path,
+        "max_virtual_machines"
+      ),
       name: decodeString(json["name"], path, "name"),
       slug: decodeString(json["slug"], path, "slug"),
       storageLimits:
@@ -134,6 +151,7 @@ export const QuotaProfileResponseSerializer = {
       ...extraProperties(value, [
         "description",
         "id",
+        "isDefault",
         "maxApiCallsDaily",
         "maxApiKeys",
         "maxDataDocks",
@@ -152,12 +170,14 @@ export const QuotaProfileResponseSerializer = {
         "maxStorageGb",
         "maxUsers",
         "maxVcpu",
+        "maxVirtualMachines",
         "name",
         "slug",
         "storageLimits",
       ]),
       description: value.description,
       id: value.id,
+      is_default: value.isDefault,
       max_api_calls_daily: value.maxApiCallsDaily,
       max_api_keys: value.maxApiKeys,
       max_data_docks: value.maxDataDocks,
@@ -176,6 +196,7 @@ export const QuotaProfileResponseSerializer = {
       max_storage_gb: value.maxStorageGb,
       max_users: value.maxUsers,
       max_vcpu: value.maxVcpu,
+      max_virtual_machines: value.maxVirtualMachines,
       name: value.name,
       slug: value.slug,
       storage_limits:

@@ -16,7 +16,9 @@ type IcebergCreateIcebergDataContainer struct {
 func (a *IcebergCreateIcebergDataContainer) CreateIcebergDataContainer(ctx context.Context, createIcebergDataContainerRequestBody CreateIcebergDataContainerRequestBody, opts ...RequestOption) (*DataContainerOverview, error) {
 	req := newRequest(http.MethodPost, "/api/v1/data-containers/iceberg", opts)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}

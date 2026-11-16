@@ -28,11 +28,29 @@ from ..models import (
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .ai_agents_channel_limits import (
+    AiAgentsChannelLimits,
+    AiAgentsChannelLimitsWithRawResponse,
+    AsyncAiAgentsChannelLimits,
+    AsyncAiAgentsChannelLimitsWithRawResponse,
+)
+from .ai_agents_channels import (
+    AiAgentsChannels,
+    AiAgentsChannelsWithRawResponse,
+    AsyncAiAgentsChannels,
+    AsyncAiAgentsChannelsWithRawResponse,
+)
 from .ai_agents_sessions import (
     AiAgentsSessions,
     AiAgentsSessionsWithRawResponse,
     AsyncAiAgentsSessions,
     AsyncAiAgentsSessionsWithRawResponse,
+)
+from .ai_agents_widget import (
+    AiAgentsWidget,
+    AiAgentsWidgetWithRawResponse,
+    AsyncAiAgentsWidget,
+    AsyncAiAgentsWidgetWithRawResponse,
 )
 from .common import (
     ApiBaseAsync,
@@ -62,9 +80,24 @@ class AsyncAiAgents(ApiBaseAsync):
         return AsyncAiAgentsWithRawResponse(self)
 
     @functools.cached_property
+    def channel_limits(self) -> AsyncAiAgentsChannelLimits:
+        """The channel limits API."""
+        return AsyncAiAgentsChannelLimits(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def channels(self) -> AsyncAiAgentsChannels:
+        """The channels API."""
+        return AsyncAiAgentsChannels(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def sessions(self) -> AsyncAiAgentsSessions:
         """The sessions API."""
         return AsyncAiAgentsSessions(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def widget(self) -> AsyncAiAgentsWidget:
+        """The widget API."""
+        return AsyncAiAgentsWidget(self._cfg, self._httpx_client)
 
     async def list(
         self,
@@ -301,6 +334,7 @@ class AsyncAiAgents(ApiBaseAsync):
         organization_id: UUID,
         id: UUID,
         *,
+        allow_platform_tools: bool | None | Unset = UNSET,
         budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET,
         context: str | None | Unset = UNSET,
         data_sources: t.Sequence[AiAgentDataSourceDto | AiAgentDataSourceDtoParam]
@@ -337,6 +371,7 @@ class AsyncAiAgents(ApiBaseAsync):
     ) -> AiAgentResponse:
         """`PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}`.
 
+        :param allow_platform_tools: Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include general `hfctl` (or every tool), i.e. the organization's service account (ADR-0058 §3). `false` removes the override; a channel that needs it is then refused.
         :param detach_service_account: True detaches the current service account.
         :param mission: Replaces this capability's own instructions. An empty string clears them.
         :param service_account_id: Attach this service account. Ignored when `detach_service_account`.
@@ -355,6 +390,7 @@ class AsyncAiAgents(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     UpdateAiAgentRequest(
+                        allow_platform_tools=allow_platform_tools,
                         budgets=budgets,
                         context=context,
                         data_sources=data_sources,
@@ -520,9 +556,24 @@ class AsyncAiAgentsWithRawResponse:
         self.retrieve_memory = async_to_raw_response_wrapper(resource.retrieve_memory)
 
     @property
+    def channel_limits(self) -> AsyncAiAgentsChannelLimitsWithRawResponse:
+        """The channel limits API."""
+        return AsyncAiAgentsChannelLimitsWithRawResponse(self._resource.channel_limits)
+
+    @property
+    def channels(self) -> AsyncAiAgentsChannelsWithRawResponse:
+        """The channels API."""
+        return AsyncAiAgentsChannelsWithRawResponse(self._resource.channels)
+
+    @property
     def sessions(self) -> AsyncAiAgentsSessionsWithRawResponse:
         """The sessions API."""
         return AsyncAiAgentsSessionsWithRawResponse(self._resource.sessions)
+
+    @property
+    def widget(self) -> AsyncAiAgentsWidgetWithRawResponse:
+        """The widget API."""
+        return AsyncAiAgentsWidgetWithRawResponse(self._resource.widget)
 
 
 class AiAgents(ApiBaseSync):
@@ -534,9 +585,24 @@ class AiAgents(ApiBaseSync):
         return AiAgentsWithRawResponse(self)
 
     @functools.cached_property
+    def channel_limits(self) -> AiAgentsChannelLimits:
+        """The channel limits API."""
+        return AiAgentsChannelLimits(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def channels(self) -> AiAgentsChannels:
+        """The channels API."""
+        return AiAgentsChannels(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def sessions(self) -> AiAgentsSessions:
         """The sessions API."""
         return AiAgentsSessions(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def widget(self) -> AiAgentsWidget:
+        """The widget API."""
+        return AiAgentsWidget(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -773,6 +839,7 @@ class AiAgents(ApiBaseSync):
         organization_id: UUID,
         id: UUID,
         *,
+        allow_platform_tools: bool | None | Unset = UNSET,
         budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET,
         context: str | None | Unset = UNSET,
         data_sources: t.Sequence[AiAgentDataSourceDto | AiAgentDataSourceDtoParam]
@@ -809,6 +876,7 @@ class AiAgents(ApiBaseSync):
     ) -> AiAgentResponse:
         """`PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}`.
 
+        :param allow_platform_tools: Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include general `hfctl` (or every tool), i.e. the organization's service account (ADR-0058 §3). `false` removes the override; a channel that needs it is then refused.
         :param detach_service_account: True detaches the current service account.
         :param mission: Replaces this capability's own instructions. An empty string clears them.
         :param service_account_id: Attach this service account. Ignored when `detach_service_account`.
@@ -827,6 +895,7 @@ class AiAgents(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     UpdateAiAgentRequest(
+                        allow_platform_tools=allow_platform_tools,
                         budgets=budgets,
                         context=context,
                         data_sources=data_sources,
@@ -990,6 +1059,21 @@ class AiAgentsWithRawResponse:
         self.retrieve_memory = to_raw_response_wrapper(resource.retrieve_memory)
 
     @property
+    def channel_limits(self) -> AiAgentsChannelLimitsWithRawResponse:
+        """The channel limits API."""
+        return AiAgentsChannelLimitsWithRawResponse(self._resource.channel_limits)
+
+    @property
+    def channels(self) -> AiAgentsChannelsWithRawResponse:
+        """The channels API."""
+        return AiAgentsChannelsWithRawResponse(self._resource.channels)
+
+    @property
     def sessions(self) -> AiAgentsSessionsWithRawResponse:
         """The sessions API."""
         return AiAgentsSessionsWithRawResponse(self._resource.sessions)
+
+    @property
+    def widget(self) -> AiAgentsWidgetWithRawResponse:
+        """The widget API."""
+        return AiAgentsWidgetWithRawResponse(self._resource.widget)

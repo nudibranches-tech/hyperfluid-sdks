@@ -247,7 +247,7 @@ public final class AlertingSettingsChannels {
                                                 "channel_id", channelId, "simple", false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
                 .options(requestOptions)
                 .returningNothing();
     }

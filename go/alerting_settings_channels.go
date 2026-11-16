@@ -69,6 +69,7 @@ func (a *AlertingSettingsChannels) Delete(ctx context.Context, organizationID uu
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }

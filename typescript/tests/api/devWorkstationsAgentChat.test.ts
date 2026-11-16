@@ -17,20 +17,6 @@ test("dev_workstations_agent_chat.list_dev_workstation_agent_catalog", async () 
   ]);
 });
 
-test("dev_workstations_agent_chat.list_dev_workstation_agent_files", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '[{"name":"sample","path":"sample"}]',
-  });
-  await client.devWorkstationsAgentChat.listDevWorkstationAgentFiles(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-  );
-  assert.deepEqual(requests, [
-    "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/files",
-  ]);
-});
-
 test("dev_workstations_agent_chat.list_dev_workstation_agent_models", async () => {
   const { client, requests } = mock({
     status: 200,

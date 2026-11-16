@@ -76,6 +76,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType WORKSTATION_PREVIEW_SESSION =
             new AuditLogEventType("workstation_preview_session", Value.WORKSTATION_PREVIEW_SESSION);
 
+    /** The value {@code "workstation_file_access"}. */
+    public static final AuditLogEventType WORKSTATION_FILE_ACCESS =
+            new AuditLogEventType("workstation_file_access", Value.WORKSTATION_FILE_ACCESS);
+
     /** The value {@code "managed_postgresql_import_created"}. */
     public static final AuditLogEventType MANAGED_POSTGRESQL_IMPORT_CREATED =
             new AuditLogEventType(
@@ -104,6 +108,15 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType OBJECT_STORAGE_REPLICATED =
             new AuditLogEventType("object_storage_replicated", Value.OBJECT_STORAGE_REPLICATED);
 
+    /** The value {@code "scm_credential_changed"}. */
+    public static final AuditLogEventType SCM_CREDENTIAL_CHANGED =
+            new AuditLogEventType("scm_credential_changed", Value.SCM_CREDENTIAL_CHANGED);
+
+    /** The value {@code "ai_agent_matrix_relogin_requested"}. */
+    public static final AuditLogEventType AI_AGENT_MATRIX_RELOGIN_REQUESTED =
+            new AuditLogEventType(
+                    "ai_agent_matrix_relogin_requested", Value.AI_AGENT_MATRIX_RELOGIN_REQUESTED);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -122,6 +135,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("workstation_agent_request", WORKSTATION_AGENT_REQUEST),
                     Map.entry("workstation_terminal_command", WORKSTATION_TERMINAL_COMMAND),
                     Map.entry("workstation_preview_session", WORKSTATION_PREVIEW_SESSION),
+                    Map.entry("workstation_file_access", WORKSTATION_FILE_ACCESS),
                     Map.entry(
                             "managed_postgresql_import_created", MANAGED_POSTGRESQL_IMPORT_CREATED),
                     Map.entry("virtual_machine_console_session", VIRTUAL_MACHINE_CONSOLE_SESSION),
@@ -129,7 +143,11 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry(
                             "object_storage_owner_key_revealed", OBJECT_STORAGE_OWNER_KEY_REVEALED),
                     Map.entry("object_storage_usage_collected", OBJECT_STORAGE_USAGE_COLLECTED),
-                    Map.entry("object_storage_replicated", OBJECT_STORAGE_REPLICATED));
+                    Map.entry("object_storage_replicated", OBJECT_STORAGE_REPLICATED),
+                    Map.entry("scm_credential_changed", SCM_CREDENTIAL_CHANGED),
+                    Map.entry(
+                            "ai_agent_matrix_relogin_requested",
+                            AI_AGENT_MATRIX_RELOGIN_REQUESTED));
 
     private final String value;
     private final Value variant;
@@ -247,6 +265,8 @@ public final class AuditLogEventType implements ToQueryParam {
         WORKSTATION_TERMINAL_COMMAND,
         /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
         WORKSTATION_PREVIEW_SESSION,
+        /** The {@code WORKSTATION_FILE_ACCESS} constant. */
+        WORKSTATION_FILE_ACCESS,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
         MANAGED_POSTGRESQL_IMPORT_CREATED,
         /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
@@ -258,7 +278,11 @@ public final class AuditLogEventType implements ToQueryParam {
         /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
         OBJECT_STORAGE_USAGE_COLLECTED,
         /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
-        OBJECT_STORAGE_REPLICATED
+        OBJECT_STORAGE_REPLICATED,
+        /** The {@code SCM_CREDENTIAL_CHANGED} constant. */
+        SCM_CREDENTIAL_CHANGED,
+        /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
+        AI_AGENT_MATRIX_RELOGIN_REQUESTED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -293,6 +317,8 @@ public final class AuditLogEventType implements ToQueryParam {
         WORKSTATION_TERMINAL_COMMAND,
         /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
         WORKSTATION_PREVIEW_SESSION,
+        /** The {@code WORKSTATION_FILE_ACCESS} constant. */
+        WORKSTATION_FILE_ACCESS,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
         MANAGED_POSTGRESQL_IMPORT_CREATED,
         /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
@@ -305,6 +331,10 @@ public final class AuditLogEventType implements ToQueryParam {
         OBJECT_STORAGE_USAGE_COLLECTED,
         /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
         OBJECT_STORAGE_REPLICATED,
+        /** The {@code SCM_CREDENTIAL_CHANGED} constant. */
+        SCM_CREDENTIAL_CHANGED,
+        /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
+        AI_AGENT_MATRIX_RELOGIN_REQUESTED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

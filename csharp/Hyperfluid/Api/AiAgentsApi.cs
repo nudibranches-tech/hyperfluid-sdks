@@ -18,8 +18,17 @@ public interface IAiAgentsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IAiAgentsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>channel_limits</c> operations.</summary>
+    IAiAgentsChannelLimitsApi ChannelLimits { get; }
+
+    /// <summary>The <c>channels</c> operations.</summary>
+    IAiAgentsChannelsApi Channels { get; }
+
     /// <summary>The <c>sessions</c> operations.</summary>
     IAiAgentsSessionsApi Sessions { get; }
+
+    /// <summary>The <c>widget</c> operations.</summary>
+    IAiAgentsWidgetApi Widget { get; }
 
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/ai-agents</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -128,7 +137,8 @@ public interface IAiAgentsApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">502, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">502, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AskAiAgentResponse> AskAsync(
         Guid organizationId,
         Guid id,
@@ -145,7 +155,8 @@ public interface IAiAgentsApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AiAgentMailStatsResponse> ListMailStatsAsync(
         Guid organizationId,
         Guid id,
@@ -161,7 +172,8 @@ public interface IAiAgentsApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AiAgentMemoryResponse> RetrieveMemoryAsync(
         Guid organizationId,
         Guid id,
@@ -173,8 +185,17 @@ public interface IAiAgentsApi
 /// <summary>The <c>ai_agents</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IAiAgentsApiWithRawResponse
 {
+    /// <summary>The <c>channel_limits</c> operations, returning the status and headers of the response with its body.</summary>
+    IAiAgentsChannelLimitsApiWithRawResponse ChannelLimits { get; }
+
+    /// <summary>The <c>channels</c> operations, returning the status and headers of the response with its body.</summary>
+    IAiAgentsChannelsApiWithRawResponse Channels { get; }
+
     /// <summary>The <c>sessions</c> operations, returning the status and headers of the response with its body.</summary>
     IAiAgentsSessionsApiWithRawResponse Sessions { get; }
+
+    /// <summary>The <c>widget</c> operations, returning the status and headers of the response with its body.</summary>
+    IAiAgentsWidgetApiWithRawResponse Widget { get; }
 
     /// <summary><see cref="IAiAgentsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -291,7 +312,10 @@ public sealed partial class AiAgentsApi : IAiAgentsApi
     internal AiAgentsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        ChannelLimits = new(transport);
+        Channels = new(transport);
         Sessions = new(transport);
+        Widget = new(transport);
     }
 
     /// <inheritdoc cref="IAiAgentsApi.WithRawResponse"/>
@@ -299,10 +323,25 @@ public sealed partial class AiAgentsApi : IAiAgentsApi
 
     IAiAgentsApiWithRawResponse IAiAgentsApi.WithRawResponse => WithRawResponse;
 
+    /// <inheritdoc cref="IAiAgentsApi.ChannelLimits"/>
+    public AiAgentsChannelLimitsApi ChannelLimits { get; }
+
+    IAiAgentsChannelLimitsApi IAiAgentsApi.ChannelLimits => ChannelLimits;
+
+    /// <inheritdoc cref="IAiAgentsApi.Channels"/>
+    public AiAgentsChannelsApi Channels { get; }
+
+    IAiAgentsChannelsApi IAiAgentsApi.Channels => Channels;
+
     /// <inheritdoc cref="IAiAgentsApi.Sessions"/>
     public AiAgentsSessionsApi Sessions { get; }
 
     IAiAgentsSessionsApi IAiAgentsApi.Sessions => Sessions;
+
+    /// <inheritdoc cref="IAiAgentsApi.Widget"/>
+    public AiAgentsWidgetApi Widget { get; }
+
+    IAiAgentsWidgetApi IAiAgentsApi.Widget => Widget;
 
     /// <inheritdoc/>
     public async Task<List<AiAgentResponse>> ListAsync(
@@ -433,13 +472,31 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
     internal AiAgentsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        ChannelLimits = new(transport);
+        Channels = new(transport);
         Sessions = new(transport);
+        Widget = new(transport);
     }
+
+    /// <inheritdoc cref="IAiAgentsApiWithRawResponse.ChannelLimits"/>
+    public AiAgentsChannelLimitsApiWithRawResponse ChannelLimits { get; }
+
+    IAiAgentsChannelLimitsApiWithRawResponse IAiAgentsApiWithRawResponse.ChannelLimits => ChannelLimits;
+
+    /// <inheritdoc cref="IAiAgentsApiWithRawResponse.Channels"/>
+    public AiAgentsChannelsApiWithRawResponse Channels { get; }
+
+    IAiAgentsChannelsApiWithRawResponse IAiAgentsApiWithRawResponse.Channels => Channels;
 
     /// <inheritdoc cref="IAiAgentsApiWithRawResponse.Sessions"/>
     public AiAgentsSessionsApiWithRawResponse Sessions { get; }
 
     IAiAgentsSessionsApiWithRawResponse IAiAgentsApiWithRawResponse.Sessions => Sessions;
+
+    /// <inheritdoc cref="IAiAgentsApiWithRawResponse.Widget"/>
+    public AiAgentsWidgetApiWithRawResponse Widget { get; }
+
+    IAiAgentsWidgetApiWithRawResponse IAiAgentsApiWithRawResponse.Widget => Widget;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<AiAgentResponse>>> ListAsync(
@@ -679,6 +736,7 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("502", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(askAiAgentRequest, HyperfluidJsonContext.Default.AskAiAgentRequest);
         return _transport.SendJsonAsync(
@@ -716,6 +774,7 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendJsonAsync(
             request,
@@ -752,6 +811,7 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendJsonAsync(
             request,

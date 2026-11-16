@@ -74,6 +74,9 @@ import java.util.Objects;
             value = AuditLogEvent.WorkstationPreviewSession.class,
             name = "workstation_preview_session"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.WorkstationFileAccess.class,
+            name = "workstation_file_access"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.ManagedPostgresqlImportCreated.class,
             name = "managed_postgresql_import_created"),
     @JsonSubTypes.Type(
@@ -90,7 +93,13 @@ import java.util.Objects;
             name = "object_storage_usage_collected"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.ObjectStorageReplicated.class,
-            name = "object_storage_replicated")
+            name = "object_storage_replicated"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ScmCredentialChanged.class,
+            name = "scm_credential_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.AiAgentMatrixReloginRequested.class,
+            name = "ai_agent_matrix_relogin_requested")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -442,6 +451,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code workstation_file_access} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isWorkstationFileAccess() {
+        return this instanceof WorkstationFileAccess;
+    }
+
+    /**
+     * This value as the {@code workstation_file_access} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final WorkstationFileAccess asWorkstationFileAccess() {
+        if (this instanceof WorkstationFileAccess) {
+            return (WorkstationFileAccess) this;
+        }
+        throw new IllegalStateException("not the workstation_file_access variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code managed_postgresql_import_created} variant.
      *
      * @return whether it is
@@ -575,6 +606,51 @@ public abstract class AuditLogEvent {
             return (ObjectStorageReplicated) this;
         }
         throw new IllegalStateException("not the object_storage_replicated variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code scm_credential_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isScmCredentialChanged() {
+        return this instanceof ScmCredentialChanged;
+    }
+
+    /**
+     * This value as the {@code scm_credential_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ScmCredentialChanged asScmCredentialChanged() {
+        if (this instanceof ScmCredentialChanged) {
+            return (ScmCredentialChanged) this;
+        }
+        throw new IllegalStateException("not the scm_credential_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code ai_agent_matrix_relogin_requested} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isAiAgentMatrixReloginRequested() {
+        return this instanceof AiAgentMatrixReloginRequested;
+    }
+
+    /**
+     * This value as the {@code ai_agent_matrix_relogin_requested} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final AiAgentMatrixReloginRequested asAiAgentMatrixReloginRequested() {
+        if (this instanceof AiAgentMatrixReloginRequested) {
+            return (AiAgentMatrixReloginRequested) this;
+        }
+        throw new IllegalStateException(
+                "not the ai_agent_matrix_relogin_requested variant: " + type());
     }
 
     /**
@@ -736,6 +812,14 @@ public abstract class AuditLogEvent {
         R visitWorkstationPreviewSession(AuditLogEventWorkstationPreviewSessionVariant value);
 
         /**
+         * Visits the {@code workstation_file_access} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitWorkstationFileAccess(AuditLogEventWorkstationFileAccessVariant value);
+
+        /**
          * Visits the {@code managed_postgresql_import_created} variant.
          *
          * @param value the variant
@@ -784,6 +868,23 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant value);
+
+        /**
+         * Visits the {@code scm_credential_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitScmCredentialChanged(AuditLogEventScmCredentialChangedVariant value);
+
+        /**
+         * Visits the {@code ai_agent_matrix_relogin_requested} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitAiAgentMatrixReloginRequested(
+                AuditLogEventAiAgentMatrixReloginRequestedVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -1888,6 +1989,77 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code workstation_file_access} variant. */
+    @JsonTypeName("workstation_file_access")
+    public static final class WorkstationFileAccess extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventWorkstationFileAccessVariant data;
+
+        private WorkstationFileAccess() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public WorkstationFileAccess(AuditLogEventWorkstationFileAccessVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static WorkstationFileAccess of(AuditLogEventWorkstationFileAccessVariant data) {
+            return new WorkstationFileAccess(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "workstation_file_access";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventWorkstationFileAccessVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            WorkstationFileAccess that = (WorkstationFileAccess) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "WorkstationFileAccess{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitWorkstationFileAccess(data);
+        }
+    }
+
     /** The {@code managed_postgresql_import_created} variant. */
     @JsonTypeName("managed_postgresql_import_created")
     public static final class ManagedPostgresqlImportCreated extends AuditLogEvent {
@@ -2317,6 +2489,150 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitObjectStorageReplicated(data);
+        }
+    }
+
+    /** The {@code scm_credential_changed} variant. */
+    @JsonTypeName("scm_credential_changed")
+    public static final class ScmCredentialChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventScmCredentialChangedVariant data;
+
+        private ScmCredentialChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ScmCredentialChanged(AuditLogEventScmCredentialChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ScmCredentialChanged of(AuditLogEventScmCredentialChangedVariant data) {
+            return new ScmCredentialChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "scm_credential_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventScmCredentialChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ScmCredentialChanged that = (ScmCredentialChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ScmCredentialChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitScmCredentialChanged(data);
+        }
+    }
+
+    /** The {@code ai_agent_matrix_relogin_requested} variant. */
+    @JsonTypeName("ai_agent_matrix_relogin_requested")
+    public static final class AiAgentMatrixReloginRequested extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventAiAgentMatrixReloginRequestedVariant data;
+
+        private AiAgentMatrixReloginRequested() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public AiAgentMatrixReloginRequested(
+                AuditLogEventAiAgentMatrixReloginRequestedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static AiAgentMatrixReloginRequested of(
+                AuditLogEventAiAgentMatrixReloginRequestedVariant data) {
+            return new AiAgentMatrixReloginRequested(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "ai_agent_matrix_relogin_requested";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventAiAgentMatrixReloginRequestedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            AiAgentMatrixReloginRequested that = (AiAgentMatrixReloginRequested) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "AiAgentMatrixReloginRequested{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitAiAgentMatrixReloginRequested(data);
         }
     }
 

@@ -3,6 +3,7 @@ import { extraProperties } from "../json.js";
 import {
   decodeBoolean,
   decodeInteger,
+  decodeList,
   decodeNumber,
   decodeObject,
   decodePath,
@@ -12,6 +13,12 @@ import { type Comparator, ComparatorSerializer } from "./comparator.js";
 import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
 /** Write payload; maps 1:1 to [`AlertRuleInput`]. */
 export interface AlertRuleBody {
+  /**
+   * Notification channels of the organization this rule delivers to.
+   * Omitted: unchanged on update, none on create. `[]`: the rule follows
+   * its signal's routing again.
+   */
+  channelIds?: string[] | null | undefined;
   comparator: Comparator;
   criticalValue?: number | null | undefined;
   enabled?: boolean | undefined;
@@ -41,6 +48,7 @@ export const AlertRuleBodySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "channel_ids",
         "comparator",
         "critical_value",
         "enabled",
@@ -51,6 +59,15 @@ export const AlertRuleBodySerializer = {
         "resource_ref",
         "warning_value",
       ]),
+      channelIds:
+        json["channel_ids"] != null
+          ? decodeList(
+              json["channel_ids"],
+              path,
+              "channel_ids",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["channel_ids"],
       comparator: ComparatorSerializer.parse(
         json["comparator"],
         decodePath(path, "comparator")
@@ -84,6 +101,7 @@ export const AlertRuleBodySerializer = {
   serialize(value: AlertRuleBody): any {
     return {
       ...extraProperties(value, [
+        "channelIds",
         "comparator",
         "criticalValue",
         "enabled",
@@ -94,6 +112,7 @@ export const AlertRuleBodySerializer = {
         "resourceRef",
         "warningValue",
       ]),
+      channel_ids: value.channelIds,
       comparator: ComparatorSerializer.serialize(value.comparator),
       critical_value: value.criticalValue,
       enabled: value.enabled,

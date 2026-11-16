@@ -7,11 +7,8 @@ import {
   type PendingPermission,
   PendingPermissionSerializer,
 } from "../models/pendingPermission.js";
-import {
-  type WorkstationFile,
-  WorkstationFileSerializer,
-} from "../models/workstationFile.js";
 import { decodeList, decodePath } from "../decode.js";
+import { DevWorkstationsAgentChatFiles } from "./devWorkstationsAgentChatFiles.js";
 import { DevWorkstationsAgentChatPermissionPolicy } from "./devWorkstationsAgentChatPermissionPolicy.js";
 import { DevWorkstationsAgentChatQuestions } from "./devWorkstationsAgentChatQuestions.js";
 import { DevWorkstationsAgentChatSessions } from "./devWorkstationsAgentChatSessions.js";
@@ -23,26 +20,21 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The query and header parameters of `listDevWorkstationAgentFiles`. */
-export interface DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions {
-  query?: string | undefined;
-  /**
-   * Clone directory of the repository to browse/search, as returned by
-   * `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-   * repository. Returned paths are always relative to THIS repository, so they
-   * can be handed straight to the file and git endpoints with the same `repo`.
-   */
-  repo?: string | undefined;
-}
-
 /** The dev workstations agent chat operations, reached through the client's `devWorkstationsAgentChat`. */
 export class DevWorkstationsAgentChat {
+  private _files?: DevWorkstationsAgentChatFiles;
   private _permissionPolicy?: DevWorkstationsAgentChatPermissionPolicy;
   private _questions?: DevWorkstationsAgentChatQuestions;
   private _sessions?: DevWorkstationsAgentChatSessions;
   private _workspaces?: DevWorkstationsAgentChatWorkspaces;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The files operations. */
+  public get files(): DevWorkstationsAgentChatFiles {
+    this._files ??= new DevWorkstationsAgentChatFiles(this.requestCtx);
+    return this._files;
+  }
 
   /** The permission policy operations. */
   public get permissionPolicy(): DevWorkstationsAgentChatPermissionPolicy {
@@ -86,30 +78,6 @@ export class DevWorkstationsAgentChat {
       (json: any) =>
         decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
           CatalogItemSerializer.parse(item, decodePath(p, i))
-        ),
-      requestOptions
-    );
-  }
-
-  /** `GET /api/dev/workstations/{id}/agent/files`. */
-  public listDevWorkstationAgentFiles(
-    id: string,
-    options?: DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<WorkstationFile[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/dev/workstations/{id}/agent/files"
-    );
-
-    request.setStyledPathParam("id", id, "simple", false);
-    request.setQueryParam("query", options?.query);
-    request.setQueryParam("repo", options?.repo);
-    return request.send(
-      this.requestCtx,
-      (json: any) =>
-        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
-          WorkstationFileSerializer.parse(item, decodePath(p, i))
         ),
       requestOptions
     );

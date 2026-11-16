@@ -14,7 +14,7 @@ public class DevWorkstationsAuditTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"agent_requests_recorded\":false,\"preview_posture\":\"allow\",\"recording\":false,\"terminal_commands_recorded\":false}"
+            "{\"agent_requests_recorded\":false,\"file_access_recorded\":true,\"preview_posture\":\"record\",\"recording\":true,\"terminal_commands_recorded\":true}"
         );
         await mock.Client.DevWorkstationsAudit.RetrieveDevWorkstationAuditAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")

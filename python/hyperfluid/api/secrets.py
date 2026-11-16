@@ -300,6 +300,7 @@ class AsyncSecrets(ApiBaseAsync):
         secret_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        scm_token: str | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         value: t.Any = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -310,7 +311,8 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> SecretMetadataResponse:
         """`PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`.
 
-        :param description: `null` clears the description; absent keeps the current value."""
+        :param description: `null` clears the description; absent keeps the current value.
+        :param scm_token: Rotate the token of an `scm_credential` secret and keep everything else it holds (provider, username, instance URL, environment). Write-only: the browser never reads the stored credential back, so a rotation does not need to rebuild the object it replaces. Mutually exclusive with `value`, accepted alone, and only for `scm_credential` secrets. 1 to 4096 bytes with no whitespace or control characters."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -326,6 +328,7 @@ class AsyncSecrets(ApiBaseAsync):
                 json_body=to_json_value(
                     UpdateSecretRequestBody(
                         description=description,
+                        scm_token=scm_token,
                         tags=tags,
                         value=value,
                     ),
@@ -680,6 +683,7 @@ class Secrets(ApiBaseSync):
         secret_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        scm_token: str | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         value: t.Any = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -690,7 +694,8 @@ class Secrets(ApiBaseSync):
     ) -> SecretMetadataResponse:
         """`PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`.
 
-        :param description: `null` clears the description; absent keeps the current value."""
+        :param description: `null` clears the description; absent keeps the current value.
+        :param scm_token: Rotate the token of an `scm_credential` secret and keep everything else it holds (provider, username, instance URL, environment). Write-only: the browser never reads the stored credential back, so a rotation does not need to rebuild the object it replaces. Mutually exclusive with `value`, accepted alone, and only for `scm_credential` secrets. 1 to 4096 bytes with no whitespace or control characters."""
         response = self._request(
             ApiRequest(
                 method="put",
@@ -706,6 +711,7 @@ class Secrets(ApiBaseSync):
                 json_body=to_json_value(
                     UpdateSecretRequestBody(
                         description=description,
+                        scm_token=scm_token,
                         tags=tags,
                         value=value,
                     ),

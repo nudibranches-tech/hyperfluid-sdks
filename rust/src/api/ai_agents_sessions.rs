@@ -60,7 +60,7 @@ impl AiAgentsSessions {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
     pub fn retrieve(
         &self,
         organization_id: uuid::Uuid,
@@ -82,7 +82,7 @@ impl AiAgentsSessions {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
     pub fn delete(
         &self,
         organization_id: uuid::Uuid,

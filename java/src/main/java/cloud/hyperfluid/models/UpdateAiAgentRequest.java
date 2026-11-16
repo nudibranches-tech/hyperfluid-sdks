@@ -35,6 +35,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UpdateAiAgentRequest {
+    @JsonProperty("allow_platform_tools")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> allowPlatformTools = JsonField.missing();
+
     @JsonProperty("budgets")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AiAgentBudgetsDto> budgets = JsonField.missing();
@@ -108,6 +112,7 @@ public final class UpdateAiAgentRequest {
     private UpdateAiAgentRequest() {}
 
     private UpdateAiAgentRequest(Builder builder) {
+        this.allowPlatformTools = builder.allowPlatformTools;
         this.budgets = builder.budgets;
         this.context = builder.context;
         this.dataSources = builder.dataSources.map(Utils::copyList);
@@ -144,6 +149,7 @@ public final class UpdateAiAgentRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.allowPlatformTools = allowPlatformTools;
         builder.budgets = budgets;
         builder.context = context;
         builder.dataSources = dataSources.map(Utils::mutableList);
@@ -163,6 +169,17 @@ public final class UpdateAiAgentRequest {
         builder.tools = tools.map(Utils::mutableList);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools include
+     * general <code>hfctl</code> (or every tool), i.e. the organization's service account (ADR-0058
+     * §3). <code>false</code> removes the override; a channel that needs it is then refused.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> allowPlatformTools() {
+        return allowPlatformTools.asOptional();
     }
 
     /**
@@ -346,7 +363,8 @@ public final class UpdateAiAgentRequest {
             return false;
         }
         UpdateAiAgentRequest that = (UpdateAiAgentRequest) o;
-        return Objects.equals(budgets, that.budgets)
+        return Objects.equals(allowPlatformTools, that.allowPlatformTools)
+                && Objects.equals(budgets, that.budgets)
                 && Objects.equals(context, that.context)
                 && Objects.equals(dataSources, that.dataSources)
                 && Objects.equals(decisions, that.decisions)
@@ -369,6 +387,7 @@ public final class UpdateAiAgentRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
+                allowPlatformTools,
                 budgets,
                 context,
                 dataSources,
@@ -392,7 +411,9 @@ public final class UpdateAiAgentRequest {
     @Override
     public String toString() {
         return "UpdateAiAgentRequest{"
-                + "budgets="
+                + "allowPlatformTools="
+                + allowPlatformTools
+                + ", budgets="
                 + budgets
                 + ", context="
                 + context
@@ -433,6 +454,7 @@ public final class UpdateAiAgentRequest {
 
     /** Builds {@link UpdateAiAgentRequest}. */
     public static final class Builder {
+        private JsonField<Boolean> allowPlatformTools = JsonField.missing();
         private JsonField<AiAgentBudgetsDto> budgets = JsonField.missing();
         private JsonField<String> context = JsonField.missing();
         private JsonField<List<AiAgentDataSourceDto>> dataSources = JsonField.missing();
@@ -453,6 +475,20 @@ public final class UpdateAiAgentRequest {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Let the chat channels (Matrix, Slack, Discord) drive this agent although its tools
+         * include general <code>hfctl</code> (or every tool), i.e. the organization's service
+         * account (ADR-0058 §3). <code>false</code> removes the override; a channel that needs it
+         * is then refused.
+         *
+         * @param allowPlatformTools the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder allowPlatformTools(Boolean allowPlatformTools) {
+            this.allowPlatformTools = JsonField.ofNullable(allowPlatformTools);
+            return this;
+        }
 
         /**
          * The {@code budgets} property.

@@ -9,22 +9,33 @@ import (
 	"github.com/google/uuid"
 )
 
-// DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions carries the optional query and header parameters of
-// [DevWorkstationsFiles.RetrieveDevWorkstationAgentFile]. Leave a field nil to omit it.
-type DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions struct {
-	// Clone directory of the repository the path is relative to, as returned by
-	// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-	// repository, which is what a single-repo workstation always resolves to.
+// DevWorkstationsFilesSearchWorkstationOptions carries the optional query and header parameters of
+// [DevWorkstationsFiles.SearchWorkstation]. Leave a field nil to omit it.
+type DevWorkstationsFilesSearchWorkstationOptions struct {
+	// Clone directory of the repository to search, as returned by
+	// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.
 	Repo *string
-}
 
-// DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions carries the optional query and header parameters of
-// [DevWorkstationsFiles.DeleteDevWorkstationAgentFile]. Leave a field nil to omit it.
-type DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions struct {
-	// Clone directory of the repository the path is relative to, as returned by
-	// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-	// repository, which is what a single-repo workstation always resolves to.
-	Repo *string
+	// Read `q` as an extended regular expression (POSIX ERE). Back-references
+	// (`\1`-`\9`) are refused.
+	Regex *bool
+
+	// Match the case exactly. Off by default.
+	CaseSensitive *bool
+
+	// Match whole words only.
+	WholeWord *bool
+
+	// Comma-separated globs a file must match to be searched (at most 8, 128
+	// characters each). A glob without `/` matches at any depth, one ending in
+	// `/` the whole folder: `*.ts`, `src/`, `src//*.rs`.
+	Include *string
+
+	// Comma-separated globs of files to leave out, same rules as `include`.
+	Exclude *string
+
+	// Most matches to return: 500 by default, 2000 at most.
+	Limit *int32
 }
 
 // DevWorkstationsFiles groups the dev workstations files operations of the Hyperfluid API.
@@ -32,55 +43,9 @@ type DevWorkstationsFiles struct {
 	client *Client
 }
 
-// RetrieveDevWorkstationAgentFile sends GET /api/dev/workstations/{id}/agent/file.
-func (a *DevWorkstationsFiles) RetrieveDevWorkstationAgentFile(ctx context.Context, id uuid.UUID, path string, options *DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions, opts ...RequestOption) (*FileContent, error) {
-	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/agent/file", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("path", path)
-	if options != nil && options.Repo != nil {
-		req.SetQueryParam("repo", *options.Repo)
-	}
-	var out FileContent
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateDevWorkstationAgentFile sends PUT /api/dev/workstations/{id}/agent/file.
-func (a *DevWorkstationsFiles) UpdateDevWorkstationAgentFile(ctx context.Context, id uuid.UUID, writeFileRequest WriteFileRequest, opts ...RequestOption) (*WriteFileResponse, error) {
-	req := newRequest(http.MethodPut, "/api/dev/workstations/{id}/agent/file", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(writeFileRequest)
-	var out WriteFileResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteDevWorkstationAgentFile sends DELETE /api/dev/workstations/{id}/agent/file.
-func (a *DevWorkstationsFiles) DeleteDevWorkstationAgentFile(ctx context.Context, id uuid.UUID, path string, options *DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/dev/workstations/{id}/agent/file", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("path", path)
-	if options != nil && options.Repo != nil {
-		req.SetQueryParam("repo", *options.Repo)
-	}
-	return a.client.execute(ctx, req, nil)
+// File returns the file API.
+func (a *DevWorkstationsFiles) File() *DevWorkstationsFilesFile {
+	return &DevWorkstationsFilesFile{client: a.client}
 }
 
 // CreateFolder sends POST /api/dev/workstations/{id}/agent/folder.
@@ -94,4 +59,53 @@ func (a *DevWorkstationsFiles) CreateFolder(ctx context.Context, id uuid.UUID, c
 	}
 	req.SetJSONBody(createFolderRequest)
 	return a.client.execute(ctx, req, nil)
+}
+
+// SearchWorkstation sends GET /api/dev/workstations/{id}/agent/search.
+//
+// Search the text of the files of one clone.
+//
+// One read-exec permit per workstation is held for the whole search; a
+// request waits up to 5 s for it before it is answered 429, so a fan-out over
+// several clones queues instead of failing. The clone must still be the
+// registered repository.
+func (a *DevWorkstationsFiles) SearchWorkstation(ctx context.Context, id uuid.UUID, q string, options *DevWorkstationsFilesSearchWorkstationOptions, opts ...RequestOption) (*WorkstationSearchResponse, error) {
+	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/agent/search", opts)
+	req.SetStyledPathParam("id", id, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+		"502": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("q", q)
+	if options != nil && options.Repo != nil {
+		req.SetQueryParam("repo", *options.Repo)
+	}
+	if options != nil && options.Regex != nil {
+		req.SetQueryParam("regex", formatBool(*options.Regex))
+	}
+	if options != nil && options.CaseSensitive != nil {
+		req.SetQueryParam("case_sensitive", formatBool(*options.CaseSensitive))
+	}
+	if options != nil && options.WholeWord != nil {
+		req.SetQueryParam("whole_word", formatBool(*options.WholeWord))
+	}
+	if options != nil && options.Include != nil {
+		req.SetQueryParam("include", *options.Include)
+	}
+	if options != nil && options.Exclude != nil {
+		req.SetQueryParam("exclude", *options.Exclude)
+	}
+	if options != nil && options.Limit != nil {
+		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	var out WorkstationSearchResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }

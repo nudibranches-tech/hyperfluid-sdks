@@ -36,10 +36,28 @@ impl AiAgents {
         self
     }
 
+    /// The channel limits API, with the options of this one.
+    #[must_use]
+    pub fn channel_limits(&self) -> super::AiAgentsChannelLimits {
+        super::AiAgentsChannelLimits::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The channels API, with the options of this one.
+    #[must_use]
+    pub fn channels(&self) -> super::AiAgentsChannels {
+        super::AiAgentsChannels::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The sessions API, with the options of this one.
     #[must_use]
     pub fn sessions(&self) -> super::AiAgentsSessions {
         super::AiAgentsSessions::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The widget API, with the options of this one.
+    #[must_use]
+    pub fn widget(&self) -> super::AiAgentsWidget {
+        super::AiAgentsWidget::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/organizations/{organization_id}/ai-agents`.
@@ -168,7 +186,7 @@ impl AiAgents {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 502).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 502, 503).
     pub fn ask(
         &self,
         organization_id: uuid::Uuid,
@@ -190,7 +208,7 @@ impl AiAgents {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500, 503).
     pub fn list_mail_stats(
         &self,
         organization_id: uuid::Uuid,
@@ -210,7 +228,7 @@ impl AiAgents {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500, 503).
     pub fn retrieve_memory(
         &self,
         organization_id: uuid::Uuid,

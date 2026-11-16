@@ -50,6 +50,7 @@ import cloud.hyperfluid.api.DevWorkstationsPreviewPortsAsync;
 import cloud.hyperfluid.api.DevWorkstationsPreviewProxyAsync;
 import cloud.hyperfluid.api.DevWorkstationsRepositoriesAsync;
 import cloud.hyperfluid.api.DevWorkstationsScmAsync;
+import cloud.hyperfluid.api.DevWorkstationsScmCredentialAsync;
 import cloud.hyperfluid.api.DevWorkstationsSkillRegistriesAsync;
 import cloud.hyperfluid.api.DomainVerificationsAsync;
 import cloud.hyperfluid.api.FakerCreateSchemaAsync;
@@ -205,6 +206,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final DevWorkstationsPreviewProxyAsync devWorkstationsPreviewProxy;
     private final DevWorkstationsRepositoriesAsync devWorkstationsRepositories;
     private final DevWorkstationsScmAsync devWorkstationsScm;
+    private final DevWorkstationsScmCredentialAsync devWorkstationsScmCredential;
     private final DevWorkstationsSkillRegistriesAsync devWorkstationsSkillRegistries;
     private final DomainVerificationsAsync domainVerifications;
     private final FakerCreateSchemaAsync fakerCreateSchema;
@@ -366,6 +368,8 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.devWorkstationsRepositories =
                 new DevWorkstationsRepositoriesAsync(sync.devWorkstationsRepositories());
         this.devWorkstationsScm = new DevWorkstationsScmAsync(sync.devWorkstationsScm());
+        this.devWorkstationsScmCredential =
+                new DevWorkstationsScmCredentialAsync(sync.devWorkstationsScmCredential());
         this.devWorkstationsSkillRegistries =
                 new DevWorkstationsSkillRegistriesAsync(sync.devWorkstationsSkillRegistries());
         this.domainVerifications = new DomainVerificationsAsync(sync.domainVerifications());
@@ -945,6 +949,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public DevWorkstationsScmAsync devWorkstationsScm() {
         return devWorkstationsScm;
+    }
+
+    /**
+     * The {@code dev_workstations_scm_credential} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsScmCredentialAsync devWorkstationsScmCredential() {
+        return devWorkstationsScmCredential;
     }
 
     /**
@@ -2258,6 +2271,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public DevWorkstationsScmAsync.WithRawResponse devWorkstationsScm() {
             return devWorkstationsScm.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_scm_credential} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsScmCredentialAsync.WithRawResponse devWorkstationsScmCredential() {
+            return devWorkstationsScmCredential.withRawResponse();
         }
 
         /**

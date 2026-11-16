@@ -31,6 +31,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AiAgentResponse {
+    @JsonProperty("allow_platform_tools")
+    private Boolean allowPlatformTools;
+
     @JsonProperty("budgets")
     private AiAgentBudgetsDto budgets;
 
@@ -119,6 +122,7 @@ public final class AiAgentResponse {
     private AiAgentResponse() {}
 
     private AiAgentResponse(Builder builder) {
+        this.allowPlatformTools = builder.allowPlatformTools;
         this.budgets = builder.budgets;
         this.context = builder.context;
         this.createdAt = builder.createdAt;
@@ -163,6 +167,7 @@ public final class AiAgentResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.allowPlatformTools = allowPlatformTools;
         builder.budgets = budgets;
         builder.context = context;
         builder.createdAt = createdAt;
@@ -190,6 +195,15 @@ public final class AiAgentResponse {
         builder.updatedAt = updatedAt;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The chat channels may drive general <code>hfctl</code> (ADR-0058 §3).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> allowPlatformTools() {
+        return Optional.ofNullable(allowPlatformTools);
     }
 
     /**
@@ -455,7 +469,8 @@ public final class AiAgentResponse {
             return false;
         }
         AiAgentResponse that = (AiAgentResponse) o;
-        return Objects.equals(budgets, that.budgets)
+        return Objects.equals(allowPlatformTools, that.allowPlatformTools)
+                && Objects.equals(budgets, that.budgets)
                 && Objects.equals(context, that.context)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(dataSources, that.dataSources)
@@ -486,6 +501,7 @@ public final class AiAgentResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                allowPlatformTools,
                 budgets,
                 context,
                 createdAt,
@@ -517,7 +533,9 @@ public final class AiAgentResponse {
     @Override
     public String toString() {
         return "AiAgentResponse{"
-                + "budgets="
+                + "allowPlatformTools="
+                + allowPlatformTools
+                + ", budgets="
                 + budgets
                 + ", context="
                 + context
@@ -574,6 +592,7 @@ public final class AiAgentResponse {
 
     /** Builds {@link AiAgentResponse}. */
     public static final class Builder {
+        private Boolean allowPlatformTools;
         private AiAgentBudgetsDto budgets;
         private JsonField<String> context = JsonField.missing();
         private OffsetDateTime createdAt;
@@ -602,6 +621,17 @@ public final class AiAgentResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The chat channels may drive general <code>hfctl</code> (ADR-0058 §3).
+         *
+         * @param allowPlatformTools the value
+         * @return this builder
+         */
+        public Builder allowPlatformTools(Boolean allowPlatformTools) {
+            this.allowPlatformTools = allowPlatformTools;
+            return this;
+        }
 
         /**
          * The {@code budgets} property.

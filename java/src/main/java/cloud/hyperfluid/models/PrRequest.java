@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -26,6 +27,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PrRequest {
+    @JsonProperty("allow_origin_mismatch")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> allowOriginMismatch = JsonField.missing();
+
     @JsonProperty("body")
     private String body;
 
@@ -37,6 +42,7 @@ public final class PrRequest {
     private PrRequest() {}
 
     private PrRequest(Builder builder) {
+        this.allowOriginMismatch = builder.allowOriginMismatch;
         this.body = builder.body;
         this.title = builder.title;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -58,10 +64,24 @@ public final class PrRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.allowOriginMismatch = allowOriginMismatch;
         builder.body = body;
         builder.title = title;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Push even though the clone's <code>origin</code> is not the repository registered for this
+     * directory (a reused folder, or a deliberate repoint such as a fork). Without it such a push
+     * answers 409 <code>origin_mismatch</code>, with the real origin in <code>fields[1]</code>;
+     * resend with <code>true</code> only after the user confirmed that origin. Local commits never
+     * need it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> allowOriginMismatch() {
+        return allowOriginMismatch.asOptional();
     }
 
     /**
@@ -110,20 +130,23 @@ public final class PrRequest {
             return false;
         }
         PrRequest that = (PrRequest) o;
-        return Objects.equals(body, that.body)
+        return Objects.equals(allowOriginMismatch, that.allowOriginMismatch)
+                && Objects.equals(body, that.body)
                 && Objects.equals(title, that.title)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(body, title, additionalProperties);
+        return Objects.hash(allowOriginMismatch, body, title, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "PrRequest{"
-                + "body="
+                + "allowOriginMismatch="
+                + allowOriginMismatch
+                + ", body="
                 + body
                 + ", title="
                 + title
@@ -134,11 +157,27 @@ public final class PrRequest {
 
     /** Builds {@link PrRequest}. */
     public static final class Builder {
+        private JsonField<Boolean> allowOriginMismatch = JsonField.missing();
         private String body;
         private String title;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Push even though the clone's <code>origin</code> is not the repository registered for
+         * this directory (a reused folder, or a deliberate repoint such as a fork). Without it such
+         * a push answers 409 <code>origin_mismatch</code>, with the real origin in <code>fields[1]
+         * </code>; resend with <code>true</code> only after the user confirmed that origin. Local
+         * commits never need it.
+         *
+         * @param allowOriginMismatch the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder allowOriginMismatch(Boolean allowOriginMismatch) {
+            this.allowOriginMismatch = JsonField.ofNullable(allowOriginMismatch);
+            return this;
+        }
 
         /**
          * The {@code body} property.

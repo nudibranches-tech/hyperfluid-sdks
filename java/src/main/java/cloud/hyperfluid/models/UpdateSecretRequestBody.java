@@ -33,6 +33,10 @@ public final class UpdateSecretRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("scm_token")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> scmToken = JsonField.missing();
+
     @JsonProperty("tags")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<String>> tags = JsonField.missing();
@@ -46,6 +50,7 @@ public final class UpdateSecretRequestBody {
 
     private UpdateSecretRequestBody(Builder builder) {
         this.description = builder.description;
+        this.scmToken = builder.scmToken;
         this.tags = builder.tags.map(Utils::copyList);
         this.value = builder.value;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -68,6 +73,7 @@ public final class UpdateSecretRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.scmToken = scmToken;
         builder.tags = tags.map(Utils::mutableList);
         builder.value = value;
         builder.additionalProperties.putAll(additionalProperties);
@@ -81,6 +87,19 @@ public final class UpdateSecretRequestBody {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * Rotate the token of an <code>scm_credential</code> secret and keep everything else it holds
+     * (provider, username, instance URL, environment). Write-only: the browser never reads the
+     * stored credential back, so a rotation does not need to rebuild the object it replaces.
+     * Mutually exclusive with <code>value</code>, accepted alone, and only for <code>scm_credential
+     * </code> secrets. 1 to 4096 bytes with no whitespace or control characters.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> scmToken() {
+        return scmToken.asOptional();
     }
 
     /**
@@ -130,6 +149,7 @@ public final class UpdateSecretRequestBody {
         }
         UpdateSecretRequestBody that = (UpdateSecretRequestBody) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(scmToken, that.scmToken)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(value, that.value)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -137,7 +157,7 @@ public final class UpdateSecretRequestBody {
 
     @Override
     public int hashCode() {
-        return Objects.hash(description, tags, value, additionalProperties);
+        return Objects.hash(description, scmToken, tags, value, additionalProperties);
     }
 
     @Override
@@ -145,6 +165,8 @@ public final class UpdateSecretRequestBody {
         return "UpdateSecretRequestBody{"
                 + "description="
                 + description
+                + ", scmToken="
+                + scmToken
                 + ", tags="
                 + tags
                 + ", value="
@@ -157,6 +179,7 @@ public final class UpdateSecretRequestBody {
     /** Builds {@link UpdateSecretRequestBody}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private JsonField<String> scmToken = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
         private Object value;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -171,6 +194,21 @@ public final class UpdateSecretRequestBody {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * Rotate the token of an <code>scm_credential</code> secret and keep everything else it
+         * holds (provider, username, instance URL, environment). Write-only: the browser never
+         * reads the stored credential back, so a rotation does not need to rebuild the object it
+         * replaces. Mutually exclusive with <code>value</code>, accepted alone, and only for <code>
+         * scm_credential</code> secrets. 1 to 4096 bytes with no whitespace or control characters.
+         *
+         * @param scmToken the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder scmToken(String scmToken) {
+            this.scmToken = JsonField.ofNullable(scmToken);
             return this;
         }
 

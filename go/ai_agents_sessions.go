@@ -42,6 +42,7 @@ func (a *AiAgentsSessions) Retrieve(ctx context.Context, organizationID uuid.UUI
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	var out AiAgentSessionTurnsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -60,6 +61,7 @@ func (a *AiAgentsSessions) Delete(ctx context.Context, organizationID uuid.UUID,
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }

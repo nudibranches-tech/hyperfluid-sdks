@@ -15,6 +15,17 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record UpdateAiAgentRequest
 {
+    /// <summary>
+    /// Let the chat channels (Matrix, Slack, Discord) drive this agent although its
+    /// tools include general <c>hfctl</c> (or every tool), i.e. the organization's
+    /// service account (ADR-0058 §3). <c>false</c> removes the override; a channel that
+    /// needs it is then refused.
+    /// </summary>
+    [JsonPropertyName("allow_platform_tools")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> AllowPlatformTools { get; init; }
+
     /// <summary>The <c>budgets</c> property.</summary>
     [JsonPropertyName("budgets")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -138,6 +149,7 @@ public sealed partial record UpdateAiAgentRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(UpdateAiAgentRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AllowPlatformTools, other.AllowPlatformTools)
         && global::Hyperfluid.Equality.Equal(Budgets, other.Budgets)
         && global::Hyperfluid.Equality.Equal(Context, other.Context)
         && global::Hyperfluid.Equality.Equal(DataSources, other.DataSources)
@@ -161,6 +173,7 @@ public sealed partial record UpdateAiAgentRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AllowPlatformTools));
         hash.Add(global::Hyperfluid.Equality.Hash(Budgets));
         hash.Add(global::Hyperfluid.Equality.Hash(Context));
         hash.Add(global::Hyperfluid.Equality.Hash(DataSources));

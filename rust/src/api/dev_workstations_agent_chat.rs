@@ -4,58 +4,6 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
-/// Query and header parameters of [`DevWorkstationsAgentChat::list_dev_workstation_agent_files`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions {
-    /// The `query` query parameter.
-    pub query: Option<String>,
-    /// Clone directory of the repository to browse/search, as returned by
-    /// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-    /// repository. Returned paths are always relative to THIS repository, so they
-    /// can be handed straight to the file and git endpoints with the same `repo`.
-    pub repo: Option<String>,
-}
-
-impl DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self {
-            query: None,
-            repo: None,
-        }
-    }
-
-    /// Sets the `query` query parameter.
-    #[must_use]
-    pub fn query(mut self, query: impl Into<String>) -> Self {
-        self.query = Some(query.into());
-        self
-    }
-
-    /// Sets the `query` query parameter, or unsets it with `None`.
-    #[must_use]
-    pub fn maybe_query(mut self, query: Option<String>) -> Self {
-        self.query = query;
-        self
-    }
-
-    /// Sets the `repo` query parameter.
-    #[must_use]
-    pub fn repo(mut self, repo: impl Into<String>) -> Self {
-        self.repo = Some(repo.into());
-        self
-    }
-
-    /// Sets the `repo` query parameter, or unsets it with `None`.
-    #[must_use]
-    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
-        self.repo = repo;
-        self
-    }
-}
-
 /// The dev workstations agent chat API, from the client's
 /// [`dev_workstations_agent_chat`](crate::api::Hyperfluid::dev_workstations_agent_chat).
 #[derive(Clone)]
@@ -86,6 +34,13 @@ impl DevWorkstationsAgentChat {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The files API, with the options of this one.
+    #[must_use]
+    pub fn files(&self) -> super::DevWorkstationsAgentChatFiles {
+        super::DevWorkstationsAgentChatFiles::new(self.cfg.clone())
+            .with_options(self.options.clone())
     }
 
     /// The permission policy API, with the options of this one.
@@ -132,27 +87,6 @@ impl DevWorkstationsAgentChat {
         .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
-    }
-
-    /// `GET /api/dev/workstations/{id}/agent/files`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 502).
-    pub fn list_dev_workstation_agent_files(
-        &self,
-        id: uuid::Uuid,
-        options: impl Into<Option<DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::WorkstationFile>> {
-        let DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions { query, repo } =
-            options.into().unwrap_or_default();
-
-        crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/agent/files")
-            .with_styled_path_param("id", id, "simple", false)
-            .with_optional_query_param("query", query)
-            .with_optional_query_param("repo", repo)
-            .with_options(&self.options)
-            .json(&self.cfg)
     }
 
     /// `GET /api/dev/workstations/{id}/agent/models`.

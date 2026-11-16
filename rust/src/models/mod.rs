@@ -42,22 +42,38 @@ pub mod agent_worktree;
 pub mod ai_agent_budgets_dto;
 pub mod ai_agent_capabilities_response;
 pub mod ai_agent_capability_response;
+pub mod ai_agent_channel_limits_dto;
+pub mod ai_agent_channel_phase_dto;
+pub mod ai_agent_channel_state_dto;
+pub mod ai_agent_channels_response;
 pub mod ai_agent_data_source_dto;
 pub mod ai_agent_decisions_dto;
 pub mod ai_agent_desired_state_dto;
+pub mod ai_agent_discord_channel_config;
+pub mod ai_agent_discord_channel_view;
 pub mod ai_agent_inference_dto;
 pub mod ai_agent_mail_dto;
 pub mod ai_agent_mail_mode_dto;
 pub mod ai_agent_mail_stats_response;
 pub mod ai_agent_mail_status_dto;
 pub mod ai_agent_mailbox_phase_dto;
+pub mod ai_agent_matrix_channel_config;
+pub mod ai_agent_matrix_channel_view;
+pub mod ai_agent_matrix_relogin_requested_log;
 pub mod ai_agent_memory_response;
 pub mod ai_agent_response;
 pub mod ai_agent_session_summary;
 pub mod ai_agent_session_turn;
 pub mod ai_agent_session_turns_response;
 pub mod ai_agent_sessions_response;
+pub mod ai_agent_slack_channel_config;
+pub mod ai_agent_slack_channel_view;
+pub mod ai_agent_slack_manifest_response;
 pub mod ai_agent_status_response;
+pub mod ai_agent_widget_config;
+pub mod ai_agent_widget_phase_dto;
+pub mod ai_agent_widget_response;
+pub mod ai_agent_widget_script;
 pub mod ai_classification_result_response;
 pub mod ai_classify_request_body;
 pub mod ai_classify_response_body;
@@ -127,6 +143,7 @@ pub mod audit_actor;
 pub mod audit_actor_kind;
 pub mod audit_entry_kind;
 pub mod audit_log_event;
+pub mod audit_log_event_ai_agent_matrix_relogin_requested_variant;
 pub mod audit_log_event_authz_break_glass_used_variant;
 pub mod audit_log_event_authz_organization_policy_revoked_variant;
 pub mod audit_log_event_console_authz_decision_variant;
@@ -142,11 +159,13 @@ pub mod audit_log_event_s3_gateway_access_summary_variant;
 pub mod audit_log_event_s3_gateway_decision_variant;
 pub mod audit_log_event_s3_gateway_gate_denied_variant;
 pub mod audit_log_event_s3_gateway_session_issued_variant;
+pub mod audit_log_event_scm_credential_changed_variant;
 pub mod audit_log_event_security_decision_variant;
 pub mod audit_log_event_trino_query_completed_variant;
 pub mod audit_log_event_type;
 pub mod audit_log_event_virtual_machine_console_session_variant;
 pub mod audit_log_event_workstation_agent_request_variant;
+pub mod audit_log_event_workstation_file_access_variant;
 pub mod audit_log_event_workstation_preview_session_variant;
 pub mod audit_log_event_workstation_terminal_command_variant;
 pub mod audit_log_freshness;
@@ -680,6 +699,9 @@ pub mod managed_postgresql_user_response;
 pub mod map_badge;
 pub mod matched_finding;
 pub mod matching_tag;
+pub mod matrix_auto_join_dto;
+pub mod matrix_preset_dto;
+pub mod matrix_unencrypted_rooms_dto;
 pub mod medallion_tier;
 pub mod message_attachment;
 pub mod message_author_kind;
@@ -706,6 +728,7 @@ pub mod model_serving_response;
 pub mod model_type;
 pub mod model_usage;
 pub mod model_usage_time_point;
+pub mod move_workstation_path_request;
 pub mod multipart_part_url;
 pub mod network_condition;
 pub mod network_isolation_view;
@@ -867,6 +890,7 @@ pub mod r#ref;
 pub mod ref_status;
 pub mod refresh_credentials_summary;
 pub mod refresh_data_docks_response;
+pub mod refresh_workstation_scm_credential_request;
 pub mod refusal_reason;
 pub mod register_invitation_request;
 pub mod registry_project_response;
@@ -874,6 +898,7 @@ pub mod registry_project_usage_response;
 pub mod registry_response;
 pub mod registry_usage_response;
 pub mod rename_terminal_request;
+pub mod replace_workstation_scm_credential_request;
 pub mod requested_size;
 pub mod requester_kind;
 pub mod rescan_response;
@@ -945,7 +970,19 @@ pub mod scan_trigger;
 pub mod schedule_state;
 pub mod scheduled_run_status;
 pub mod scm_branch;
+pub mod scm_credential_change_action;
+pub mod scm_credential_changed_log;
+pub mod scm_credential_check;
+pub mod scm_credential_source;
+pub mod scm_credential_state;
+pub mod scm_pod_check;
+pub mod scm_pod_repo_check;
+pub mod scm_pod_state;
+pub mod scm_repo_access;
 pub mod scm_repository;
+pub mod scm_repository_access;
+pub mod scm_secret_scope;
+pub mod scm_token_verification;
 pub mod scoped_bucket_request;
 pub mod search_mode;
 pub mod secret_manager_ref;
@@ -1146,6 +1183,7 @@ pub mod verdict_evidence;
 pub mod verdict_evidence_catalogue_sweep_variant;
 pub mod verdict_evidence_looping_agent_variant;
 pub mod verdict_rule;
+pub mod verify_scm_token_request;
 pub mod verify_signup_request_body;
 pub mod version_entry;
 pub mod versions_response;
@@ -1181,9 +1219,16 @@ pub mod workload_scan_trigger;
 pub mod workspace_mode;
 pub mod workstation_agent_request_log;
 pub mod workstation_file;
+pub mod workstation_file_access_log;
+pub mod workstation_file_find_response;
+pub mod workstation_file_op;
 pub mod workstation_preview_session_log;
 pub mod workstation_repository_input;
 pub mod workstation_repository_response;
+pub mod workstation_scm_credential_health;
+pub mod workstation_scm_credential_refresh_response;
+pub mod workstation_search_match;
+pub mod workstation_search_response;
 pub mod workstation_skill_registries_response;
 pub mod workstation_template_response;
 pub mod workstation_template_scope_dto;
@@ -1211,18 +1256,32 @@ pub use self::{
     ai_agent_budgets_dto::AiAgentBudgetsDto,
     ai_agent_capabilities_response::AiAgentCapabilitiesResponse,
     ai_agent_capability_response::AiAgentCapabilityResponse,
+    ai_agent_channel_limits_dto::AiAgentChannelLimitsDto,
+    ai_agent_channel_phase_dto::AiAgentChannelPhaseDto,
+    ai_agent_channel_state_dto::AiAgentChannelStateDto,
+    ai_agent_channels_response::AiAgentChannelsResponse,
     ai_agent_data_source_dto::AiAgentDataSourceDto, ai_agent_decisions_dto::AiAgentDecisionsDto,
     ai_agent_desired_state_dto::AiAgentDesiredStateDto,
+    ai_agent_discord_channel_config::AiAgentDiscordChannelConfig,
+    ai_agent_discord_channel_view::AiAgentDiscordChannelView,
     ai_agent_inference_dto::AiAgentInferenceDto, ai_agent_mail_dto::AiAgentMailDto,
     ai_agent_mail_mode_dto::AiAgentMailModeDto,
     ai_agent_mail_stats_response::AiAgentMailStatsResponse,
     ai_agent_mail_status_dto::AiAgentMailStatusDto,
     ai_agent_mailbox_phase_dto::AiAgentMailboxPhaseDto,
+    ai_agent_matrix_channel_config::AiAgentMatrixChannelConfig,
+    ai_agent_matrix_channel_view::AiAgentMatrixChannelView,
+    ai_agent_matrix_relogin_requested_log::AiAgentMatrixReloginRequestedLog,
     ai_agent_memory_response::AiAgentMemoryResponse, ai_agent_response::AiAgentResponse,
     ai_agent_session_summary::AiAgentSessionSummary, ai_agent_session_turn::AiAgentSessionTurn,
     ai_agent_session_turns_response::AiAgentSessionTurnsResponse,
     ai_agent_sessions_response::AiAgentSessionsResponse,
-    ai_agent_status_response::AiAgentStatusResponse,
+    ai_agent_slack_channel_config::AiAgentSlackChannelConfig,
+    ai_agent_slack_channel_view::AiAgentSlackChannelView,
+    ai_agent_slack_manifest_response::AiAgentSlackManifestResponse,
+    ai_agent_status_response::AiAgentStatusResponse, ai_agent_widget_config::AiAgentWidgetConfig,
+    ai_agent_widget_phase_dto::AiAgentWidgetPhaseDto,
+    ai_agent_widget_response::AiAgentWidgetResponse, ai_agent_widget_script::AiAgentWidgetScript,
     ai_classification_result_response::AiClassificationResultResponse,
     ai_classify_request_body::AiClassifyRequestBody,
     ai_classify_response_body::AiClassifyResponseBody, ai_edit_request::AiEditRequest,
@@ -1263,6 +1322,7 @@ pub use self::{
     atlas_verification::AtlasVerification, atlas_visibility::AtlasVisibility,
     atlas_workspace::AtlasWorkspace, audit_actor::AuditActor, audit_actor_kind::AuditActorKind,
     audit_entry_kind::AuditEntryKind, audit_log_event::AuditLogEvent,
+    audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
@@ -1278,11 +1338,13 @@ pub use self::{
     audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
     audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
+    audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_type::AuditLogEventType,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
+    audit_log_event_workstation_file_access_variant::AuditLogEventWorkstationFileAccessVariant,
     audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
     audit_log_event_workstation_terminal_command_variant::AuditLogEventWorkstationTerminalCommandVariant,
     audit_log_freshness::AuditLogFreshness, audit_log_page_audit_entry::AuditLogPageAuditEntry,
@@ -1666,7 +1728,9 @@ pub use self::{
     managed_postgresql_response::ManagedPostgresqlResponse,
     managed_postgresql_user_crd_spec_response::ManagedPostgresqlUserCrdSpecResponse,
     managed_postgresql_user_response::ManagedPostgresqlUserResponse, map_badge::MapBadge,
-    matched_finding::MatchedFinding, matching_tag::MatchingTag, medallion_tier::MedallionTier,
+    matched_finding::MatchedFinding, matching_tag::MatchingTag,
+    matrix_auto_join_dto::MatrixAutoJoinDto, matrix_preset_dto::MatrixPresetDto,
+    matrix_unencrypted_rooms_dto::MatrixUnencryptedRoomsDto, medallion_tier::MedallionTier,
     message_attachment::MessageAttachment, message_author_kind::MessageAuthorKind,
     message_part::MessagePart, message_part_file_variant::MessagePartFileVariant,
     message_part_patch_variant::MessagePartPatchVariant,
@@ -1680,6 +1744,7 @@ pub use self::{
     model_resources::ModelResources, model_runtime::ModelRuntime,
     model_serving_phase::ModelServingPhase, model_serving_response::ModelServingResponse,
     model_type::ModelType, model_usage::ModelUsage, model_usage_time_point::ModelUsageTimePoint,
+    move_workstation_path_request::MoveWorkstationPathRequest,
     multipart_part_url::MultipartPartUrl, network_condition::NetworkCondition,
     network_isolation_view::NetworkIsolationView, nextflow_crd_response::NextflowCrdResponse,
     nextflow_crd_status_response::NextflowCrdStatusResponse,
@@ -1785,17 +1850,20 @@ pub use self::{
     quota_status::QuotaStatus, quota_usage_item_response::QuotaUsageItemResponse, r#ref::Ref,
     rabbit_mq_plugin::RabbitMqPlugin, ref_status::RefStatus,
     refresh_credentials_summary::RefreshCredentialsSummary,
-    refresh_data_docks_response::RefreshDataDocksResponse, refusal_reason::RefusalReason,
-    register_invitation_request::RegisterInvitationRequest,
+    refresh_data_docks_response::RefreshDataDocksResponse,
+    refresh_workstation_scm_credential_request::RefreshWorkstationScmCredentialRequest,
+    refusal_reason::RefusalReason, register_invitation_request::RegisterInvitationRequest,
     registry_project_response::RegistryProjectResponse,
     registry_project_usage_response::RegistryProjectUsageResponse,
     registry_response::RegistryResponse, registry_usage_response::RegistryUsageResponse,
-    rename_terminal_request::RenameTerminalRequest, requested_size::RequestedSize,
-    requester_kind::RequesterKind, rescan_response::RescanResponse, rescan_scope::RescanScope,
-    resolution_source::ResolutionSource, resolve_failure_reason::ResolveFailureReason,
-    resolved_grant::ResolvedGrant, resolved_image::ResolvedImage,
-    resource_denial_count::ResourceDenialCount, resource_family::ResourceFamily,
-    resource_kind::ResourceKind, resource_logs_response::ResourceLogsResponse,
+    rename_terminal_request::RenameTerminalRequest,
+    replace_workstation_scm_credential_request::ReplaceWorkstationScmCredentialRequest,
+    requested_size::RequestedSize, requester_kind::RequesterKind, rescan_response::RescanResponse,
+    rescan_scope::RescanScope, resolution_source::ResolutionSource,
+    resolve_failure_reason::ResolveFailureReason, resolved_grant::ResolvedGrant,
+    resolved_image::ResolvedImage, resource_denial_count::ResourceDenialCount,
+    resource_family::ResourceFamily, resource_kind::ResourceKind,
+    resource_logs_response::ResourceLogsResponse,
     resource_metrics_response::ResourceMetricsResponse, resource_mode::ResourceMode,
     resource_origin::ResourceOrigin, resource_overview_response::ResourceOverviewResponse,
     resource_requirements_spec::ResourceRequirementsSpec, resource_source::ResourceSource,
@@ -1831,11 +1899,17 @@ pub use self::{
     saved_query_sort::SavedQuerySort, scan_pipeline_health::ScanPipelineHealth,
     scan_state::ScanState, scan_status::ScanStatus, scan_summary::ScanSummary,
     scan_trigger::ScanTrigger, schedule_state::ScheduleState,
-    scheduled_run_status::ScheduledRunStatus, scm_branch::ScmBranch, scm_repository::ScmRepository,
-    scoped_bucket_request::ScopedBucketRequest, search_mode::SearchMode,
-    secret_manager_ref::SecretManagerRef, secret_manager_type::SecretManagerType,
-    secret_metadata_response::SecretMetadataResponse, secret_origin::SecretOrigin,
-    secret_ref::SecretRef, secret_ref_input::SecretRefInput,
+    scheduled_run_status::ScheduledRunStatus, scm_branch::ScmBranch,
+    scm_credential_change_action::ScmCredentialChangeAction,
+    scm_credential_changed_log::ScmCredentialChangedLog, scm_credential_check::ScmCredentialCheck,
+    scm_credential_source::ScmCredentialSource, scm_credential_state::ScmCredentialState,
+    scm_pod_check::ScmPodCheck, scm_pod_repo_check::ScmPodRepoCheck, scm_pod_state::ScmPodState,
+    scm_repo_access::ScmRepoAccess, scm_repository::ScmRepository,
+    scm_repository_access::ScmRepositoryAccess, scm_secret_scope::ScmSecretScope,
+    scm_token_verification::ScmTokenVerification, scoped_bucket_request::ScopedBucketRequest,
+    search_mode::SearchMode, secret_manager_ref::SecretManagerRef,
+    secret_manager_type::SecretManagerType, secret_metadata_response::SecretMetadataResponse,
+    secret_origin::SecretOrigin, secret_ref::SecretRef, secret_ref_input::SecretRefInput,
     secret_ref_spec_response::SecretRefSpecResponse, secret_scope::SecretScope,
     secret_type::SecretType, secret_value::SecretValue,
     secret_value_json_variant::SecretValueJsonVariant,
@@ -1977,9 +2051,9 @@ pub use self::{
     verdict_evidence::VerdictEvidence,
     verdict_evidence_catalogue_sweep_variant::VerdictEvidenceCatalogueSweepVariant,
     verdict_evidence_looping_agent_variant::VerdictEvidenceLoopingAgentVariant,
-    verdict_rule::VerdictRule, verify_signup_request_body::VerifySignupRequestBody,
-    version_entry::VersionEntry, versions_response::VersionsResponse,
-    vetted_base_response::VettedBaseResponse,
+    verdict_rule::VerdictRule, verify_scm_token_request::VerifyScmTokenRequest,
+    verify_signup_request_body::VerifySignupRequestBody, version_entry::VersionEntry,
+    versions_response::VersionsResponse, vetted_base_response::VettedBaseResponse,
     virtual_machine_console_session_log::VirtualMachineConsoleSessionLog,
     virtual_machine_image_catalog::VirtualMachineImageCatalog,
     virtual_machine_image_catalog_image::VirtualMachineImageCatalogImage,
@@ -1998,9 +2072,16 @@ pub use self::{
     workload_kind::WorkloadKind, workload_ref::WorkloadRef, workload_row::WorkloadRow,
     workload_scan_trigger::WorkloadScanTrigger, workspace_mode::WorkspaceMode,
     workstation_agent_request_log::WorkstationAgentRequestLog, workstation_file::WorkstationFile,
+    workstation_file_access_log::WorkstationFileAccessLog,
+    workstation_file_find_response::WorkstationFileFindResponse,
+    workstation_file_op::WorkstationFileOp,
     workstation_preview_session_log::WorkstationPreviewSessionLog,
     workstation_repository_input::WorkstationRepositoryInput,
     workstation_repository_response::WorkstationRepositoryResponse,
+    workstation_scm_credential_health::WorkstationScmCredentialHealth,
+    workstation_scm_credential_refresh_response::WorkstationScmCredentialRefreshResponse,
+    workstation_search_match::WorkstationSearchMatch,
+    workstation_search_response::WorkstationSearchResponse,
     workstation_skill_registries_response::WorkstationSkillRegistriesResponse,
     workstation_template_response::WorkstationTemplateResponse,
     workstation_template_scope_dto::WorkstationTemplateScopeDto,

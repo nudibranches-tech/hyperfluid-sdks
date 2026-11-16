@@ -21,6 +21,14 @@ public sealed partial record DevWorkstationAuditStatus
     [JsonPropertyName("agent_requests_recorded")]
     public required bool AgentRequestsRecorded { get; init; }
 
+    /// <summary>
+    /// The IDE's file operations (read, write, upload, download, move, delete,
+    /// search) are recorded as metadata: who touched which path, how many
+    /// bytes, never the content.
+    /// </summary>
+    [JsonPropertyName("file_access_recorded")]
+    public required bool FileAccessRecorded { get; init; }
+
     /// <summary>The <c>preview_posture</c> property.</summary>
     [JsonPropertyName("preview_posture")]
     public required PreviewPosture PreviewPosture { get; init; }
@@ -53,6 +61,7 @@ public sealed partial record DevWorkstationAuditStatus
     public bool Equals(DevWorkstationAuditStatus? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(AgentRequestsRecorded, other.AgentRequestsRecorded)
+        && global::Hyperfluid.Equality.Equal(FileAccessRecorded, other.FileAccessRecorded)
         && global::Hyperfluid.Equality.Equal(PreviewPosture, other.PreviewPosture)
         && global::Hyperfluid.Equality.Equal(Recording, other.Recording)
         && global::Hyperfluid.Equality.Equal(RetentionDays, other.RetentionDays)
@@ -64,6 +73,7 @@ public sealed partial record DevWorkstationAuditStatus
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(AgentRequestsRecorded));
+        hash.Add(global::Hyperfluid.Equality.Hash(FileAccessRecorded));
         hash.Add(global::Hyperfluid.Equality.Hash(PreviewPosture));
         hash.Add(global::Hyperfluid.Equality.Hash(Recording));
         hash.Add(global::Hyperfluid.Equality.Hash(RetentionDays));

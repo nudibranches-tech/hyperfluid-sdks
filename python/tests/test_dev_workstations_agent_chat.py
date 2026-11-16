@@ -24,21 +24,6 @@ class DevWorkstationsAgentChatTest(unittest.TestCase):
             ],
         )
 
-    def test_list_dev_workstation_agent_files(self) -> None:
-        client, requests = mock(
-            200, "application/json", '[{"name":"sample","path":"sample"}]'
-        )
-        call(
-            client.dev_workstations_agent_chat.list_dev_workstation_agent_files,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/files"
-            ],
-        )
-
     def test_list_dev_workstation_agent_models(self) -> None:
         client, requests = mock(
             200,

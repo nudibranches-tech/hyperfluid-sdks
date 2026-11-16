@@ -18,6 +18,17 @@ public sealed partial record UpdateSecretRequestBody
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>
+    /// Rotate the token of an <c>scm_credential</c> secret and keep everything else
+    /// it holds (provider, username, instance URL, environment). Write-only:
+    /// the browser never reads the stored credential back, so a rotation does
+    /// not need to rebuild the object it replaces. Mutually exclusive with
+    /// <c>value</c>, accepted alone, and only for <c>scm_credential</c> secrets. 1 to
+    /// 4096 bytes with no whitespace or control characters.
+    /// </summary>
+    [JsonPropertyName("scm_token")]
+    public string? ScmToken { get; init; }
+
     /// <summary>The <c>tags</c> property.</summary>
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
@@ -36,6 +47,7 @@ public sealed partial record UpdateSecretRequestBody
     public bool Equals(UpdateSecretRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(ScmToken, other.ScmToken)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(Value, other.Value)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -45,6 +57,7 @@ public sealed partial record UpdateSecretRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(ScmToken));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(Value));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

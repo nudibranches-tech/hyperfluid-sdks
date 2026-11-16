@@ -13,7 +13,8 @@ namespace Hyperfluid.Models;
 public sealed partial record SetBindingsBody
 {
     /// <summary>
-    /// Channels that receive this signal. Empty = every enabled channel.
+    /// Channels that receive this signal. Empty = every enabled channel. An
+    /// alert rule that names its own channels ignores these.
     /// </summary>
     [JsonPropertyName("channel_ids")]
     public required IReadOnlyList<Guid> ChannelIds { get; init; }

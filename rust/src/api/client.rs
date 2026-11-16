@@ -389,6 +389,12 @@ impl Hyperfluid {
         super::DevWorkstationsScm::new(self.cfg.clone())
     }
 
+    /// The dev workstations scm credential API.
+    #[must_use]
+    pub fn dev_workstations_scm_credential(&self) -> super::DevWorkstationsScmCredential {
+        super::DevWorkstationsScmCredential::new(self.cfg.clone())
+    }
+
     /// The dev workstations skill registries API.
     #[must_use]
     pub fn dev_workstations_skill_registries(&self) -> super::DevWorkstationsSkillRegistries {

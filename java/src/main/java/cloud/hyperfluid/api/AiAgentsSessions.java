@@ -152,7 +152,7 @@ public final class AiAgentsSessions {
                                                 "session_id", sessionId, "simple", false)))
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
                 .options(requestOptions)
                 .returning(AiAgentSessionTurnsResponse.class);
     }
@@ -215,7 +215,7 @@ public final class AiAgentsSessions {
                                                 "session_id", sessionId, "simple", false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
                 .options(requestOptions)
                 .returningNothing();
     }

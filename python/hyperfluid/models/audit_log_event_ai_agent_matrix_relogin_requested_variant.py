@@ -1,0 +1,24 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+import typing as t
+
+from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .ai_agent_matrix_relogin_requested_log import AiAgentMatrixReloginRequestedLog
+
+
+@dataclasses.dataclass(kw_only=True)
+class AuditLogEventAiAgentMatrixReloginRequestedVariant(BaseModel):
+    """A user asked for an agent's Matrix bot to log in again (ADR-0058 §6): the
+    operator then mounts the bot's password and recovery key in its channel
+    gateway for a bounded time. Always recorded: it hands long-term credentials
+    to a workload again. Names the agent and the secrets, never a value."""
+
+    data: AiAgentMatrixReloginRequestedLog
+
+    type: t.Literal["ai_agent_matrix_relogin_requested"] = (
+        "ai_agent_matrix_relogin_requested"
+    )

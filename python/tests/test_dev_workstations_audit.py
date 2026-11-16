@@ -11,7 +11,7 @@ class DevWorkstationsAuditTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"agent_requests_recorded":false,"preview_posture":"allow","recording":false,"terminal_commands_recorded":false}',
+            '{"agent_requests_recorded":false,"file_access_recorded":true,"preview_posture":"record","recording":true,"terminal_commands_recorded":true}',
         )
         call(
             client.dev_workstations_audit.retrieve_dev_workstation_audit,

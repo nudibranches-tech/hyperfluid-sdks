@@ -53,7 +53,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     private JsonField<String> description = JsonField.missing();
 
     @JsonProperty("engine")
-    private Engine engine;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Engine> engine = JsonField.missing();
 
     @JsonProperty("expose_to_internet")
     private Boolean exposeToInternet;
@@ -211,10 +212,10 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     /**
      * The {@code engine} property.
      *
-     * @return the value, empty when unset
+     * @return the value, empty when unset or null
      */
     public Optional<Engine> engine() {
-        return Optional.ofNullable(engine);
+        return engine.asOptional();
     }
 
     /**
@@ -228,9 +229,9 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * Extensions to enable from the platform catalog, by name. Each must be offered for the chosen
-     * <code>engine</code> (PostGIS extensions need the <code>postgis</code> engine). Absent or
-     * empty enables none.
+     * Extensions to enable from the platform catalog, by name. Each must be offered for the
+     * database's <code>engine</code>, which follows them when absent (PostGIS extensions need the
+     * <code>postgis</code> engine). Absent or empty enables none.
      *
      * @return the value, empty when unset
      */
@@ -437,7 +438,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         private Configuration configuration;
         private String databaseName;
         private JsonField<String> description = JsonField.missing();
-        private Engine engine;
+        private JsonField<Engine> engine = JsonField.missing();
         private Boolean exposeToInternet;
         private List<String> extensions;
         private String name;
@@ -525,11 +526,11 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         /**
          * The {@code engine} property.
          *
-         * @param engine the value
+         * @param engine the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder engine(Engine engine) {
-            this.engine = engine;
+            this.engine = JsonField.ofNullable(engine);
             return this;
         }
 
@@ -547,8 +548,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
 
         /**
          * Extensions to enable from the platform catalog, by name. Each must be offered for the
-         * chosen <code>engine</code> (PostGIS extensions need the <code>postgis</code> engine).
-         * Absent or empty enables none.
+         * database's <code>engine</code>, which follows them when absent (PostGIS extensions need
+         * the <code>postgis</code> engine). Absent or empty enables none.
          *
          * @param extensions the value
          * @return this builder

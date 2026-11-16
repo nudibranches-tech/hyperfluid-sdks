@@ -20,7 +20,9 @@ type FileContent struct {
 	Path string `json:"path"`
 
 	// Why the file is view-only / unavailable when `editable` is false:
-	// `missing` | `directory` | `binary` | `too_large`. `None` when editable.
+	// `missing` | `directory` | `binary` | `too_large` | `outside_repository`
+	// (the path resolves outside the clone through a symlink). `None` when
+	// editable.
 	Reason *string `json:"reason,omitempty"`
 
 	// File size in bytes (0 when missing).

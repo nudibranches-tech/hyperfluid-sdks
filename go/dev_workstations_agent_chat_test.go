@@ -13,12 +13,6 @@ func TestDevWorkstationsAgentChat_ListDevWorkstationAgentCatalog(t *testing.T) {
 	expect(t, requests, "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/catalog")
 }
 
-func TestDevWorkstationsAgentChat_ListDevWorkstationAgentFiles(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"name":"sample","path":"sample"}]`)
-	call(t, client.DevWorkstationsAgentChat().ListDevWorkstationAgentFiles, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
-	expect(t, requests, "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/files")
-}
-
 func TestDevWorkstationsAgentChat_ListDevWorkstationAgentModels(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"id":"sample","label":"sample","provider":"sample"}]`)
 	call(t, client.DevWorkstationsAgentChat().ListDevWorkstationAgentModels, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

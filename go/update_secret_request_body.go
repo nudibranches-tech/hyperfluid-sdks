@@ -9,6 +9,14 @@ type UpdateSecretRequestBody struct {
 	// `null` clears the description; absent keeps the current value.
 	Description *string `json:"description,omitempty"`
 
+	// Rotate the token of an `scm_credential` secret and keep everything else
+	// it holds (provider, username, instance URL, environment). Write-only:
+	// the browser never reads the stored credential back, so a rotation does
+	// not need to rebuild the object it replaces. Mutually exclusive with
+	// `value`, accepted alone, and only for `scm_credential` secrets. 1 to
+	// 4096 bytes with no whitespace or control characters.
+	ScmToken *string `json:"scm_token,omitempty"`
+
 	Tags []string `json:"tags,omitempty"`
 
 	Value json.RawMessage `json:"value,omitempty"`
@@ -28,7 +36,7 @@ func (v *UpdateSecretRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "tags", "value")
+	v.ExtraFields = extraFields(fields, "description", "scm_token", "tags", "value")
 	return nil
 }
 

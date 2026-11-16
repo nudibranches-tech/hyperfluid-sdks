@@ -21,12 +21,15 @@ pub enum AuditLogEventType {
     WorkstationAgentRequest,
     WorkstationTerminalCommand,
     WorkstationPreviewSession,
+    WorkstationFileAccess,
     ManagedPostgresqlImportCreated,
     VirtualMachineConsoleSession,
     ContainerAppImageSynced,
     ObjectStorageOwnerKeyRevealed,
     ObjectStorageUsageCollected,
     ObjectStorageReplicated,
+    ScmCredentialChanged,
+    AiAgentMatrixReloginRequested,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -51,12 +54,15 @@ impl AuditLogEventType {
             Self::WorkstationAgentRequest => "workstation_agent_request",
             Self::WorkstationTerminalCommand => "workstation_terminal_command",
             Self::WorkstationPreviewSession => "workstation_preview_session",
+            Self::WorkstationFileAccess => "workstation_file_access",
             Self::ManagedPostgresqlImportCreated => "managed_postgresql_import_created",
             Self::VirtualMachineConsoleSession => "virtual_machine_console_session",
             Self::ContainerAppImageSynced => "container_app_image_synced",
             Self::ObjectStorageOwnerKeyRevealed => "object_storage_owner_key_revealed",
             Self::ObjectStorageUsageCollected => "object_storage_usage_collected",
             Self::ObjectStorageReplicated => "object_storage_replicated",
+            Self::ScmCredentialChanged => "scm_credential_changed",
+            Self::AiAgentMatrixReloginRequested => "ai_agent_matrix_relogin_requested",
             Self::Unknown(value) => value,
         }
     }
@@ -80,12 +86,15 @@ impl From<&str> for AuditLogEventType {
             "workstation_agent_request" => Self::WorkstationAgentRequest,
             "workstation_terminal_command" => Self::WorkstationTerminalCommand,
             "workstation_preview_session" => Self::WorkstationPreviewSession,
+            "workstation_file_access" => Self::WorkstationFileAccess,
             "managed_postgresql_import_created" => Self::ManagedPostgresqlImportCreated,
             "virtual_machine_console_session" => Self::VirtualMachineConsoleSession,
             "container_app_image_synced" => Self::ContainerAppImageSynced,
             "object_storage_owner_key_revealed" => Self::ObjectStorageOwnerKeyRevealed,
             "object_storage_usage_collected" => Self::ObjectStorageUsageCollected,
             "object_storage_replicated" => Self::ObjectStorageReplicated,
+            "scm_credential_changed" => Self::ScmCredentialChanged,
+            "ai_agent_matrix_relogin_requested" => Self::AiAgentMatrixReloginRequested,
             other => Self::Unknown(other.to_owned()),
         }
     }

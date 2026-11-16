@@ -2,6 +2,7 @@
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::{
+    audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
@@ -17,10 +18,12 @@ use super::{
     audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
     audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
+    audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
+    audit_log_event_workstation_file_access_variant::AuditLogEventWorkstationFileAccessVariant,
     audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
     audit_log_event_workstation_terminal_command_variant::AuditLogEventWorkstationTerminalCommandVariant,
 };
@@ -45,12 +48,15 @@ pub enum AuditLogEvent {
     WorkstationAgentRequest(AuditLogEventWorkstationAgentRequestVariant),
     WorkstationTerminalCommand(AuditLogEventWorkstationTerminalCommandVariant),
     WorkstationPreviewSession(AuditLogEventWorkstationPreviewSessionVariant),
+    WorkstationFileAccess(AuditLogEventWorkstationFileAccessVariant),
     ManagedPostgresqlImportCreated(AuditLogEventManagedPostgresqlImportCreatedVariant),
     VirtualMachineConsoleSession(AuditLogEventVirtualMachineConsoleSessionVariant),
     ContainerAppImageSynced(AuditLogEventContainerAppImageSyncedVariant),
     ObjectStorageOwnerKeyRevealed(AuditLogEventObjectStorageOwnerKeyRevealedVariant),
     ObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant),
     ObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant),
+    ScmCredentialChanged(AuditLogEventScmCredentialChangedVariant),
+    AiAgentMatrixReloginRequested(AuditLogEventAiAgentMatrixReloginRequestedVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -75,12 +81,15 @@ impl AuditLogEvent {
             Self::WorkstationAgentRequest(_) => Some("workstation_agent_request"),
             Self::WorkstationTerminalCommand(_) => Some("workstation_terminal_command"),
             Self::WorkstationPreviewSession(_) => Some("workstation_preview_session"),
+            Self::WorkstationFileAccess(_) => Some("workstation_file_access"),
             Self::ManagedPostgresqlImportCreated(_) => Some("managed_postgresql_import_created"),
             Self::VirtualMachineConsoleSession(_) => Some("virtual_machine_console_session"),
             Self::ContainerAppImageSynced(_) => Some("container_app_image_synced"),
             Self::ObjectStorageOwnerKeyRevealed(_) => Some("object_storage_owner_key_revealed"),
             Self::ObjectStorageUsageCollected(_) => Some("object_storage_usage_collected"),
             Self::ObjectStorageReplicated(_) => Some("object_storage_replicated"),
+            Self::ScmCredentialChanged(_) => Some("scm_credential_changed"),
+            Self::AiAgentMatrixReloginRequested(_) => Some("ai_agent_matrix_relogin_requested"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -176,6 +185,12 @@ impl From<AuditLogEventWorkstationPreviewSessionVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventWorkstationFileAccessVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventWorkstationFileAccessVariant) -> Self {
+        Self::WorkstationFileAccess(value)
+    }
+}
+
 impl From<AuditLogEventManagedPostgresqlImportCreatedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventManagedPostgresqlImportCreatedVariant) -> Self {
         Self::ManagedPostgresqlImportCreated(value)
@@ -209,6 +224,18 @@ impl From<AuditLogEventObjectStorageUsageCollectedVariant> for AuditLogEvent {
 impl From<AuditLogEventObjectStorageReplicatedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventObjectStorageReplicatedVariant) -> Self {
         Self::ObjectStorageReplicated(value)
+    }
+}
+
+impl From<AuditLogEventScmCredentialChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventScmCredentialChangedVariant) -> Self {
+        Self::ScmCredentialChanged(value)
+    }
+}
+
+impl From<AuditLogEventAiAgentMatrixReloginRequestedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAiAgentMatrixReloginRequestedVariant) -> Self {
+        Self::AiAgentMatrixReloginRequested(value)
     }
 }
 
@@ -263,6 +290,9 @@ impl Serialize for AuditLogEvent {
             Self::WorkstationPreviewSession(value) => {
                 codec::internally_tagged(serializer, "type", "workstation_preview_session", value)
             }
+            Self::WorkstationFileAccess(value) => {
+                codec::internally_tagged(serializer, "type", "workstation_file_access", value)
+            }
             Self::ManagedPostgresqlImportCreated(value) => codec::internally_tagged(
                 serializer,
                 "type",
@@ -293,6 +323,15 @@ impl Serialize for AuditLogEvent {
             Self::ObjectStorageReplicated(value) => {
                 codec::internally_tagged(serializer, "type", "object_storage_replicated", value)
             }
+            Self::ScmCredentialChanged(value) => {
+                codec::internally_tagged(serializer, "type", "scm_credential_changed", value)
+            }
+            Self::AiAgentMatrixReloginRequested(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "ai_agent_matrix_relogin_requested",
+                value,
+            ),
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -323,6 +362,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "workstation_preview_session" => {
                 Self::WorkstationPreviewSession(codec::from_value(value)?)
             }
+            "workstation_file_access" => Self::WorkstationFileAccess(codec::from_value(value)?),
             "managed_postgresql_import_created" => {
                 Self::ManagedPostgresqlImportCreated(codec::from_value(value)?)
             }
@@ -339,6 +379,10 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
                 Self::ObjectStorageUsageCollected(codec::from_value(value)?)
             }
             "object_storage_replicated" => Self::ObjectStorageReplicated(codec::from_value(value)?),
+            "scm_credential_changed" => Self::ScmCredentialChanged(codec::from_value(value)?),
+            "ai_agent_matrix_relogin_requested" => {
+                Self::AiAgentMatrixReloginRequested(codec::from_value(value)?)
+            }
             _ => Self::Unknown(value),
         })
     }

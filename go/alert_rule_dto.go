@@ -14,6 +14,10 @@ import (
 // A rule plus its live evaluation, so the UI never has to reconstruct
 // pending/firing from raw timestamps itself.
 type AlertRuleDto struct {
+	// Notification channels this rule delivers to. Empty: the rule follows
+	// its signal's routing (the bindings, else every enabled channel).
+	ChannelIDs RequiredSlice[uuid.UUID] `json:"channel_ids"`
+
 	Comparator Comparator `json:"comparator"`
 
 	// RFC 3339 timestamp.
@@ -61,11 +65,11 @@ func (v *AlertRuleDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "AlertRuleDto", "comparator", "created_at", "enabled", "for_seconds", "id", "organization_id", "panel_id", "resource_kind", "resource_name", "resource_ref", "state", "updated_at")
+	fields, err := objectFields(data, "AlertRuleDto", "channel_ids", "comparator", "created_at", "enabled", "for_seconds", "id", "organization_id", "panel_id", "resource_kind", "resource_name", "resource_ref", "state", "updated_at")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "comparator", "created_at", "critical_value", "enabled", "for_seconds", "id", "last_error", "last_value", "organization_id", "panel_id", "resource_kind", "resource_name", "resource_ref", "state", "updated_at", "warning_value")
+	v.ExtraFields = extraFields(fields, "channel_ids", "comparator", "created_at", "critical_value", "enabled", "for_seconds", "id", "last_error", "last_value", "organization_id", "panel_id", "resource_kind", "resource_name", "resource_ref", "state", "updated_at", "warning_value")
 	return nil
 }
 

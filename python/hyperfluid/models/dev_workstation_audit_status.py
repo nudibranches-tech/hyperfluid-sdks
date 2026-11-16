@@ -18,6 +18,11 @@ class DevWorkstationAuditStatus(BaseModel):
     agent_requests_recorded: bool
     """Requests sent to the agent are recorded."""
 
+    file_access_recorded: bool
+    """The IDE's file operations (read, write, upload, download, move, delete,
+    search) are recorded as metadata: who touched which path, how many
+    bytes, never the content."""
+
     preview_posture: PreviewPosture
 
     recording: bool

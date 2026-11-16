@@ -48,6 +48,7 @@ import { DevWorkstationsPreviewPorts } from "./api/devWorkstationsPreviewPorts.j
 import { DevWorkstationsPreviewProxy } from "./api/devWorkstationsPreviewProxy.js";
 import { DevWorkstationsRepositories } from "./api/devWorkstationsRepositories.js";
 import { DevWorkstationsScm } from "./api/devWorkstationsScm.js";
+import { DevWorkstationsScmCredential } from "./api/devWorkstationsScmCredential.js";
 import { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
 import { DomainVerifications } from "./api/domainVerifications.js";
 import { FakerCreateSchema } from "./api/fakerCreateSchema.js";
@@ -197,7 +198,12 @@ export { AcceptInvitation } from "./api/acceptInvitation.js";
 export { Account } from "./api/account.js";
 export { AgentVerdicts } from "./api/agentVerdicts.js";
 export { AiAgents } from "./api/aiAgents.js";
+export { AiAgentsChannelLimits } from "./api/aiAgentsChannelLimits.js";
+export { AiAgentsChannels } from "./api/aiAgentsChannels.js";
+export { AiAgentsChannelsMatrix } from "./api/aiAgentsChannelsMatrix.js";
+export { AiAgentsChannelsSlack } from "./api/aiAgentsChannelsSlack.js";
 export { AiAgentsSessions } from "./api/aiAgentsSessions.js";
+export { AiAgentsWidget } from "./api/aiAgentsWidget.js";
 export { AirflowConnections } from "./api/airflowConnections.js";
 export { Airflows } from "./api/airflows.js";
 export type { AirflowsListLogsOptions } from "./api/airflows.js";
@@ -285,7 +291,9 @@ export { DeclineInvitation } from "./api/declineInvitation.js";
 export { DevWorkstations } from "./api/devWorkstations.js";
 export { DevWorkstationsTerminals } from "./api/devWorkstationsTerminals.js";
 export { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
-export type { DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions } from "./api/devWorkstationsAgentChat.js";
+export { DevWorkstationsAgentChatFiles } from "./api/devWorkstationsAgentChatFiles.js";
+export type { DevWorkstationsAgentChatFilesListOptions } from "./api/devWorkstationsAgentChatFiles.js";
+export type { DevWorkstationsAgentChatFilesFindOptions } from "./api/devWorkstationsAgentChatFiles.js";
 export { DevWorkstationsAgentChatPermissionPolicy } from "./api/devWorkstationsAgentChatPermissionPolicy.js";
 export { DevWorkstationsAgentChatQuestions } from "./api/devWorkstationsAgentChatQuestions.js";
 export { DevWorkstationsAgentChatSessions } from "./api/devWorkstationsAgentChatSessions.js";
@@ -299,8 +307,12 @@ export { DevWorkstationsEgressAllowlists } from "./api/devWorkstationsEgressAllo
 export { DevWorkstationsEgressFlows } from "./api/devWorkstationsEgressFlows.js";
 export type { DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions } from "./api/devWorkstationsEgressFlows.js";
 export { DevWorkstationsFiles } from "./api/devWorkstationsFiles.js";
-export type { DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions } from "./api/devWorkstationsFiles.js";
-export type { DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions } from "./api/devWorkstationsFiles.js";
+export type { DevWorkstationsFilesSearchWorkstationOptions } from "./api/devWorkstationsFiles.js";
+export { DevWorkstationsFilesFile } from "./api/devWorkstationsFilesFile.js";
+export type { DevWorkstationsFilesFileRetrieveOptions } from "./api/devWorkstationsFilesFile.js";
+export type { DevWorkstationsFilesFileDeleteOptions } from "./api/devWorkstationsFilesFile.js";
+export type { DevWorkstationsFilesFileDownloadOptions } from "./api/devWorkstationsFilesFile.js";
+export type { DevWorkstationsFilesFileUploadOptions } from "./api/devWorkstationsFilesFile.js";
 export { DevWorkstationsForgejo } from "./api/devWorkstationsForgejo.js";
 export type { DevWorkstationsForgejoListDevForgejoRepositoriesOptions } from "./api/devWorkstationsForgejo.js";
 export { DevWorkstationsGitOps } from "./api/devWorkstationsGitOps.js";
@@ -320,6 +332,8 @@ export type { DevWorkstationsScmListDevScmBranchesOptions } from "./api/devWorks
 export type { DevWorkstationsScmListDevScmRepositoriesOptions } from "./api/devWorkstationsScm.js";
 export type { DevWorkstationsScmListScmBranchesOptions } from "./api/devWorkstationsScm.js";
 export type { DevWorkstationsScmListScmRepositoriesOptions } from "./api/devWorkstationsScm.js";
+export { DevWorkstationsScmCredential } from "./api/devWorkstationsScmCredential.js";
+export type { DevWorkstationsScmCredentialCheckHealthOptions } from "./api/devWorkstationsScmCredential.js";
 export { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
 export { DevWorkstationsSkillRegistriesSkills } from "./api/devWorkstationsSkillRegistriesSkills.js";
 export { DomainVerifications } from "./api/domainVerifications.js";
@@ -676,6 +690,7 @@ export class Hyperfluid {
   private _devWorkstationsPreviewProxy?: DevWorkstationsPreviewProxy;
   private _devWorkstationsRepositories?: DevWorkstationsRepositories;
   private _devWorkstationsScm?: DevWorkstationsScm;
+  private _devWorkstationsScmCredential?: DevWorkstationsScmCredential;
   private _devWorkstationsSkillRegistries?: DevWorkstationsSkillRegistries;
   private _domainVerifications?: DomainVerifications;
   private _fakerCreateSchema?: FakerCreateSchema;
@@ -1114,6 +1129,14 @@ export class Hyperfluid {
   public get devWorkstationsScm(): DevWorkstationsScm {
     this._devWorkstationsScm ??= new DevWorkstationsScm(this.requestCtx);
     return this._devWorkstationsScm;
+  }
+
+  /** The dev workstations scm credential API. */
+  public get devWorkstationsScmCredential(): DevWorkstationsScmCredential {
+    this._devWorkstationsScmCredential ??= new DevWorkstationsScmCredential(
+      this.requestCtx
+    );
+    return this._devWorkstationsScmCredential;
   }
 
   /** The dev workstations skill registries API. */

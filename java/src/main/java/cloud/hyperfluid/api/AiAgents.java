@@ -30,7 +30,13 @@ public final class AiAgents {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final AiAgentsChannelLimits channelLimits;
+
+    private final AiAgentsChannels channels;
+
     private final AiAgentsSessions sessions;
+
+    private final AiAgentsWidget widget;
 
     /**
      * The operations, sending through {@code client}.
@@ -41,7 +47,13 @@ public final class AiAgents {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
 
+        this.channelLimits = new AiAgentsChannelLimits(client);
+
+        this.channels = new AiAgentsChannels(client);
+
         this.sessions = new AiAgentsSessions(client);
+
+        this.widget = new AiAgentsWidget(client);
     }
 
     /**
@@ -54,12 +66,39 @@ public final class AiAgents {
     }
 
     /**
+     * The {@code channel_limits} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsChannelLimits channelLimits() {
+        return channelLimits;
+    }
+
+    /**
+     * The {@code channels} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsChannels channels() {
+        return channels;
+    }
+
+    /**
      * The {@code sessions} operations.
      *
      * @return the operations
      */
     public AiAgentsSessions sessions() {
         return sessions;
+    }
+
+    /**
+     * The {@code widget} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsWidget widget() {
+        return widget;
     }
 
     /**
@@ -445,7 +484,8 @@ public final class AiAgents {
                         "403",
                         "404",
                         "409",
-                        "502")
+                        "502",
+                        "503")
                 .options(requestOptions)
                 .returning(AskAiAgentResponse.class);
     }
@@ -496,7 +536,13 @@ public final class AiAgents {
                         .addPathSegments("mail-stats")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returning(AiAgentMailStatsResponse.class);
     }
@@ -547,7 +593,13 @@ public final class AiAgents {
                         .addPathSegments("memory")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returning(AiAgentMemoryResponse.class);
     }
@@ -557,12 +609,39 @@ public final class AiAgents {
         private WithRawResponse() {}
 
         /**
+         * The {@code channel_limits} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsChannelLimits.WithRawResponse channelLimits() {
+            return AiAgents.this.channelLimits.withRawResponse();
+        }
+
+        /**
+         * The {@code channels} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsChannels.WithRawResponse channels() {
+            return AiAgents.this.channels.withRawResponse();
+        }
+
+        /**
          * The {@code sessions} operations.
          *
          * @return the operations
          */
         public AiAgentsSessions.WithRawResponse sessions() {
             return AiAgents.this.sessions.withRawResponse();
+        }
+
+        /**
+         * The {@code widget} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsWidget.WithRawResponse widget() {
+            return AiAgents.this.widget.withRawResponse();
         }
 
         /**

@@ -11,6 +11,9 @@ import (
 
 // AiAgentResponse is the AiAgentResponse object of the Hyperfluid API.
 type AiAgentResponse struct {
+	// The chat channels may drive general `hfctl` (ADR-0058 §3).
+	AllowPlatformTools *bool `json:"allow_platform_tools,omitempty"`
+
 	Budgets AiAgentBudgetsDto `json:"budgets"`
 
 	Context *string `json:"context,omitempty"`
@@ -89,7 +92,7 @@ func (v *AiAgentResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budgets", "context", "created_at", "data_sources", "decisions", "description", "desired_state", "harbor_id", "id", "inference", "interfaces", "mail", "mission", "name", "organization_id", "owner_user_id", "question_set", "service_account_id", "slug", "speciality", "status", "subagent_of", "system_prompt", "tools", "updated_at")
+	v.ExtraFields = extraFields(fields, "allow_platform_tools", "budgets", "context", "created_at", "data_sources", "decisions", "description", "desired_state", "harbor_id", "id", "inference", "interfaces", "mail", "mission", "name", "organization_id", "owner_user_id", "question_set", "service_account_id", "slug", "speciality", "status", "subagent_of", "system_prompt", "tools", "updated_at")
 	return nil
 }
 

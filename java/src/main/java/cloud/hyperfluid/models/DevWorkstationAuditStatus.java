@@ -35,6 +35,9 @@ public final class DevWorkstationAuditStatus {
     @JsonProperty("agent_requests_recorded")
     private Boolean agentRequestsRecorded;
 
+    @JsonProperty("file_access_recorded")
+    private Boolean fileAccessRecorded;
+
     @JsonProperty("preview_posture")
     private PreviewPosture previewPosture;
 
@@ -54,6 +57,7 @@ public final class DevWorkstationAuditStatus {
 
     private DevWorkstationAuditStatus(Builder builder) {
         this.agentRequestsRecorded = builder.agentRequestsRecorded;
+        this.fileAccessRecorded = builder.fileAccessRecorded;
         this.previewPosture = builder.previewPosture;
         this.recording = builder.recording;
         this.retentionDays = builder.retentionDays;
@@ -78,6 +82,7 @@ public final class DevWorkstationAuditStatus {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.agentRequestsRecorded = agentRequestsRecorded;
+        builder.fileAccessRecorded = fileAccessRecorded;
         builder.previewPosture = previewPosture;
         builder.recording = recording;
         builder.retentionDays = retentionDays;
@@ -93,6 +98,16 @@ public final class DevWorkstationAuditStatus {
      */
     public Boolean agentRequestsRecorded() {
         return Utils.required(agentRequestsRecorded, "agent_requests_recorded");
+    }
+
+    /**
+     * The IDE's file operations (read, write, upload, download, move, delete, search) are recorded
+     * as metadata: who touched which path, how many bytes, never the content.
+     *
+     * @return the value, never null
+     */
+    public Boolean fileAccessRecorded() {
+        return Utils.required(fileAccessRecorded, "file_access_recorded");
     }
 
     /**
@@ -160,6 +175,7 @@ public final class DevWorkstationAuditStatus {
         }
         DevWorkstationAuditStatus that = (DevWorkstationAuditStatus) o;
         return Objects.equals(agentRequestsRecorded, that.agentRequestsRecorded)
+                && Objects.equals(fileAccessRecorded, that.fileAccessRecorded)
                 && Objects.equals(previewPosture, that.previewPosture)
                 && Objects.equals(recording, that.recording)
                 && Objects.equals(retentionDays, that.retentionDays)
@@ -171,6 +187,7 @@ public final class DevWorkstationAuditStatus {
     public int hashCode() {
         return Objects.hash(
                 agentRequestsRecorded,
+                fileAccessRecorded,
                 previewPosture,
                 recording,
                 retentionDays,
@@ -183,6 +200,8 @@ public final class DevWorkstationAuditStatus {
         return "DevWorkstationAuditStatus{"
                 + "agentRequestsRecorded="
                 + agentRequestsRecorded
+                + ", fileAccessRecorded="
+                + fileAccessRecorded
                 + ", previewPosture="
                 + previewPosture
                 + ", recording="
@@ -199,6 +218,7 @@ public final class DevWorkstationAuditStatus {
     /** Builds {@link DevWorkstationAuditStatus}. */
     public static final class Builder {
         private Boolean agentRequestsRecorded;
+        private Boolean fileAccessRecorded;
         private PreviewPosture previewPosture;
         private Boolean recording;
         private JsonField<Integer> retentionDays = JsonField.missing();
@@ -215,6 +235,18 @@ public final class DevWorkstationAuditStatus {
          */
         public Builder agentRequestsRecorded(Boolean agentRequestsRecorded) {
             this.agentRequestsRecorded = agentRequestsRecorded;
+            return this;
+        }
+
+        /**
+         * The IDE's file operations (read, write, upload, download, move, delete, search) are
+         * recorded as metadata: who touched which path, how many bytes, never the content.
+         *
+         * @param fileAccessRecorded the value
+         * @return this builder
+         */
+        public Builder fileAccessRecorded(Boolean fileAccessRecorded) {
+            this.fileAccessRecorded = fileAccessRecorded;
             return this;
         }
 
@@ -304,6 +336,7 @@ public final class DevWorkstationAuditStatus {
          */
         public DevWorkstationAuditStatus build() {
             Utils.checkRequired(agentRequestsRecorded, "agent_requests_recorded");
+            Utils.checkRequired(fileAccessRecorded, "file_access_recorded");
             Utils.checkRequired(previewPosture, "preview_posture");
             Utils.checkRequired(recording, "recording");
             Utils.checkRequired(terminalCommandsRecorded, "terminal_commands_recorded");

@@ -2,6 +2,13 @@
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PrRequest {
+    /// Push even though the clone's `origin` is not the repository registered
+    /// for this directory (a reused folder, or a deliberate repoint such as a
+    /// fork). Without it such a push answers 409 `origin_mismatch`, with the real
+    /// origin in `fields[1]`; resend with `true` only after the user confirmed
+    /// that origin. Local commits never need it.
+    pub allow_origin_mismatch: Option<Option<bool>>,
+
     pub body: Option<String>,
 
     pub title: String,
@@ -15,10 +22,25 @@ impl PrRequest {
     #[must_use]
     pub fn new(title: impl Into<String>) -> Self {
         Self {
+            allow_origin_mismatch: None,
             body: None,
             title: title.into(),
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `allow_origin_mismatch`.
+    #[must_use]
+    pub fn allow_origin_mismatch(mut self, allow_origin_mismatch: impl Into<bool>) -> Self {
+        self.allow_origin_mismatch = Some(Some(allow_origin_mismatch.into()));
+        self
+    }
+
+    /// Sends `allow_origin_mismatch` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_allow_origin_mismatch(mut self) -> Self {
+        self.allow_origin_mismatch = Some(None);
+        self
     }
 
     /// Sets `body`.
@@ -32,12 +54,14 @@ impl PrRequest {
 impl crate::models::codec::Decode for PrRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("body")?;
-        let field_1 = fields.required("title")?;
+        let field_0 = fields.nullable("allow_origin_mismatch")?;
+        let field_1 = fields.optional("body")?;
+        let field_2 = fields.required("title")?;
         let rest = fields.rest()?;
         Ok(Self {
-            body: field_0,
-            title: field_1,
+            allow_origin_mismatch: field_0,
+            body: field_1,
+            title: field_2,
             extra: rest,
         })
     }
@@ -48,6 +72,7 @@ impl crate::models::codec::Encode for PrRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "allow_origin_mismatch", &self.allow_origin_mismatch)?;
         crate::models::codec::put_some(out, "body", &self.body)?;
         out.put("title", &self.title)?;
         crate::models::codec::flatten(out, &self.extra)

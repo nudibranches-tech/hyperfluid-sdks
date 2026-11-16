@@ -4,26 +4,47 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
-/// Query and header parameters of [`DevWorkstationsFiles::retrieve_dev_workstation_agent_file`], built
+/// Query and header parameters of [`DevWorkstationsFiles::search_workstation`], built
 /// with the required ones by [`new`](Self::new).
 #[derive(Clone, Debug)]
 #[non_exhaustive]
-pub struct DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions {
-    /// Repo-relative path.
-    pub path: String,
-    /// Clone directory of the repository the path is relative to, as returned by
-    /// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-    /// repository, which is what a single-repo workstation always resolves to.
+pub struct DevWorkstationsFilesSearchWorkstationOptions {
+    /// The text to find: 1 to 256 characters, no line break. A plain string
+    /// unless `regex` is set.
+    pub q: String,
+    /// Clone directory of the repository to search, as returned by
+    /// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.
     pub repo: Option<String>,
+    /// Read `q` as an extended regular expression (POSIX ERE). Back-references
+    /// (`\1`-`\9`) are refused.
+    pub regex: Option<bool>,
+    /// Match the case exactly. Off by default.
+    pub case_sensitive: Option<bool>,
+    /// Match whole words only.
+    pub whole_word: Option<bool>,
+    /// Comma-separated globs a file must match to be searched (at most 8, 128
+    /// characters each). A glob without `/` matches at any depth, one ending in
+    /// `/` the whole folder: `*.ts`, `src/`, `src/**/*.rs`.
+    pub include: Option<String>,
+    /// Comma-separated globs of files to leave out, same rules as `include`.
+    pub exclude: Option<String>,
+    /// Most matches to return: 500 by default, 2000 at most.
+    pub limit: Option<i32>,
 }
 
-impl DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions {
+impl DevWorkstationsFilesSearchWorkstationOptions {
     /// Options with the required parameters set.
     #[must_use]
-    pub fn new(path: impl Into<String>) -> Self {
+    pub fn new(q: impl Into<String>) -> Self {
         Self {
-            path: path.into(),
+            q: q.into(),
             repo: None,
+            regex: None,
+            case_sensitive: None,
+            whole_word: None,
+            include: None,
+            exclude: None,
+            limit: None,
         }
     }
 
@@ -40,42 +61,88 @@ impl DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions {
         self.repo = repo;
         self
     }
-}
 
-/// Query and header parameters of [`DevWorkstationsFiles::delete_dev_workstation_agent_file`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions {
-    /// Repo-relative path.
-    pub path: String,
-    /// Clone directory of the repository the path is relative to, as returned by
-    /// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
-    /// repository, which is what a single-repo workstation always resolves to.
-    pub repo: Option<String>,
-}
-
-impl DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions {
-    /// Options with the required parameters set.
+    /// Sets the `regex` query parameter.
     #[must_use]
-    pub fn new(path: impl Into<String>) -> Self {
-        Self {
-            path: path.into(),
-            repo: None,
-        }
-    }
-
-    /// Sets the `repo` query parameter.
-    #[must_use]
-    pub fn repo(mut self, repo: impl Into<String>) -> Self {
-        self.repo = Some(repo.into());
+    pub fn regex(mut self, regex: impl Into<bool>) -> Self {
+        self.regex = Some(regex.into());
         self
     }
 
-    /// Sets the `repo` query parameter, or unsets it with `None`.
+    /// Sets the `regex` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
-        self.repo = repo;
+    pub fn maybe_regex(mut self, regex: Option<bool>) -> Self {
+        self.regex = regex;
+        self
+    }
+
+    /// Sets the `case_sensitive` query parameter.
+    #[must_use]
+    pub fn case_sensitive(mut self, case_sensitive: impl Into<bool>) -> Self {
+        self.case_sensitive = Some(case_sensitive.into());
+        self
+    }
+
+    /// Sets the `case_sensitive` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_case_sensitive(mut self, case_sensitive: Option<bool>) -> Self {
+        self.case_sensitive = case_sensitive;
+        self
+    }
+
+    /// Sets the `whole_word` query parameter.
+    #[must_use]
+    pub fn whole_word(mut self, whole_word: impl Into<bool>) -> Self {
+        self.whole_word = Some(whole_word.into());
+        self
+    }
+
+    /// Sets the `whole_word` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_whole_word(mut self, whole_word: Option<bool>) -> Self {
+        self.whole_word = whole_word;
+        self
+    }
+
+    /// Sets the `include` query parameter.
+    #[must_use]
+    pub fn include(mut self, include: impl Into<String>) -> Self {
+        self.include = Some(include.into());
+        self
+    }
+
+    /// Sets the `include` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_include(mut self, include: Option<String>) -> Self {
+        self.include = include;
+        self
+    }
+
+    /// Sets the `exclude` query parameter.
+    #[must_use]
+    pub fn exclude(mut self, exclude: impl Into<String>) -> Self {
+        self.exclude = Some(exclude.into());
+        self
+    }
+
+    /// Sets the `exclude` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_exclude(mut self, exclude: Option<String>) -> Self {
+        self.exclude = exclude;
+        self
+    }
+
+    /// Sets the `limit` query parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: impl Into<i32>) -> Self {
+        self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i32>) -> Self {
+        self.limit = limit;
         self
     }
 }
@@ -112,64 +179,10 @@ impl DevWorkstationsFiles {
         self
     }
 
-    /// `GET /api/dev/workstations/{id}/agent/file`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn retrieve_dev_workstation_agent_file(
-        &self,
-        id: uuid::Uuid,
-        options: DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions,
-    ) -> crate::api::Call<crate::models::FileContent> {
-        let DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions { path, repo } = options;
-
-        crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/agent/file")
-            .with_styled_path_param("id", id, "simple", false)
-            .with_query_param("path", &path)
-            .with_optional_query_param("repo", repo)
-            .with_options(&self.options)
-            .json(&self.cfg)
-    }
-
-    /// `PUT /api/dev/workstations/{id}/agent/file`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409).
-    pub fn update_dev_workstation_agent_file(
-        &self,
-        id: uuid::Uuid,
-        write_file_request: crate::models::WriteFileRequest,
-    ) -> crate::api::Call<crate::models::WriteFileResponse> {
-        crate::request::Request::new(http::Method::PUT, "/api/dev/workstations/{id}/agent/file")
-            .with_styled_path_param("id", id, "simple", false)
-            .with_body_param(write_file_request)
-            .with_options(&self.options)
-            .json(&self.cfg)
-    }
-
-    /// `DELETE /api/dev/workstations/{id}/agent/file`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
-    pub fn delete_dev_workstation_agent_file(
-        &self,
-        id: uuid::Uuid,
-        options: DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions,
-    ) -> crate::api::Call<()> {
-        let DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions { path, repo } = options;
-
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/dev/workstations/{id}/agent/file",
-        )
-        .with_styled_path_param("id", id, "simple", false)
-        .with_query_param("path", &path)
-        .with_optional_query_param("repo", repo)
-        .with_options(&self.options)
-        .empty(&self.cfg)
+    /// The file API, with the options of this one.
+    #[must_use]
+    pub fn file(&self) -> super::DevWorkstationsFilesFile {
+        super::DevWorkstationsFilesFile::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `POST /api/dev/workstations/{id}/agent/folder`.
@@ -190,5 +203,47 @@ impl DevWorkstationsFiles {
         .with_body_param(create_folder_request)
         .with_options(&self.options)
         .empty(&self.cfg)
+    }
+
+    /// Search the text of the files of one clone.
+    ///
+    /// One read-exec permit per workstation is held for the whole search; a
+    /// request waits up to 5 s for it before it is answered 429, so a fan-out over
+    /// several clones queues instead of failing. The clone must still be the
+    /// registered repository.
+    ///
+    /// `GET /api/dev/workstations/{id}/agent/search`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 429, 502, 504).
+    pub fn search_workstation(
+        &self,
+        id: uuid::Uuid,
+        options: DevWorkstationsFilesSearchWorkstationOptions,
+    ) -> crate::api::Call<crate::models::WorkstationSearchResponse> {
+        let DevWorkstationsFilesSearchWorkstationOptions {
+            q,
+            repo,
+            regex,
+            case_sensitive,
+            whole_word,
+            include,
+            exclude,
+            limit,
+        } = options;
+
+        crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/agent/search")
+            .with_styled_path_param("id", id, "simple", false)
+            .with_query_param("q", &q)
+            .with_optional_query_param("repo", repo)
+            .with_optional_query_param("regex", regex)
+            .with_optional_query_param("case_sensitive", case_sensitive)
+            .with_optional_query_param("whole_word", whole_word)
+            .with_optional_query_param("include", include)
+            .with_optional_query_param("exclude", exclude)
+            .with_optional_query_param("limit", limit)
+            .with_options(&self.options)
+            .json(&self.cfg)
     }
 }

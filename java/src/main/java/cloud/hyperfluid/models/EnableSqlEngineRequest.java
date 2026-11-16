@@ -36,7 +36,8 @@ import java.util.Optional;
         setterVisibility = Visibility.NONE)
 public final class EnableSqlEngineRequest {
     @JsonProperty("bucket_name")
-    private String bucketName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucketName = JsonField.missing();
 
     @JsonProperty("catalog_name")
     private String catalogName;
@@ -107,12 +108,14 @@ public final class EnableSqlEngineRequest {
 
     /**
      * Name of the HFBucket to create/reuse for the Iceberg warehouse (only used when <code>
-     * seed_demo_catalog = true</code>). Defaults to <code>"demo-iceberg"</code>.
+     * seed_demo_catalog = true</code>). Defaults to the environment's own <code>
+     * "&lt;environment slug&gt;-demo-iceberg"</code>, under the organization prefix on an <code>s3
+     * </code> zone.
      *
-     * @return the value, empty when unset
+     * @return the value, empty when unset or null
      */
     public Optional<String> bucketName() {
-        return Optional.ofNullable(bucketName);
+        return bucketName.asOptional();
     }
 
     /**
@@ -274,7 +277,7 @@ public final class EnableSqlEngineRequest {
 
     /** Builds {@link EnableSqlEngineRequest}. */
     public static final class Builder {
-        private String bucketName;
+        private JsonField<String> bucketName = JsonField.missing();
         private String catalogName;
         private JsonField<Boolean> exposeToInternet = JsonField.missing();
         private String name;
@@ -288,13 +291,15 @@ public final class EnableSqlEngineRequest {
 
         /**
          * Name of the HFBucket to create/reuse for the Iceberg warehouse (only used when <code>
-         * seed_demo_catalog = true</code>). Defaults to <code>"demo-iceberg"</code>.
+         * seed_demo_catalog = true</code>). Defaults to the environment's own <code>
+         * "&lt;environment slug&gt;-demo-iceberg"</code>, under the organization prefix on an
+         * <code>s3</code> zone.
          *
-         * @param bucketName the value
+         * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder bucketName(String bucketName) {
-            this.bucketName = bucketName;
+            this.bucketName = JsonField.ofNullable(bucketName);
             return this;
         }
 

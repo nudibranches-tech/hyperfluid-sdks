@@ -8,8 +8,8 @@ import "encoding/json"
 //
 // GC schedule and last-run status for a harbor's registry.
 type GcStatusResponse struct {
-	// Result of the most-recent GC job: `"Running"`, `"Succeeded"`, or
-	// `"Failed"`. `null` until the first GC run is recorded.
+	// Result of the most-recent GC job: `"WaitingForBackup"`, `"Running"`,
+	// `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
 	LastGcResult *string `json:"last_gc_result,omitempty"`
 
 	// RFC3339 timestamp of the most-recent GC job's completion (or creation

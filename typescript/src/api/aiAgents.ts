@@ -33,7 +33,10 @@ import {
   UpdateAiAgentRequestSerializer,
 } from "../models/updateAiAgentRequest.js";
 import { decodeList, decodePath } from "../decode.js";
+import { AiAgentsChannelLimits } from "./aiAgentsChannelLimits.js";
+import { AiAgentsChannels } from "./aiAgentsChannels.js";
 import { AiAgentsSessions } from "./aiAgentsSessions.js";
+import { AiAgentsWidget } from "./aiAgentsWidget.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -43,14 +46,35 @@ import {
 
 /** The ai agents operations, reached through the client's `aiAgents`. */
 export class AiAgents {
+  private _channelLimits?: AiAgentsChannelLimits;
+  private _channels?: AiAgentsChannels;
   private _sessions?: AiAgentsSessions;
+  private _widget?: AiAgentsWidget;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The channel limits operations. */
+  public get channelLimits(): AiAgentsChannelLimits {
+    this._channelLimits ??= new AiAgentsChannelLimits(this.requestCtx);
+    return this._channelLimits;
+  }
+
+  /** The channels operations. */
+  public get channels(): AiAgentsChannels {
+    this._channels ??= new AiAgentsChannels(this.requestCtx);
+    return this._channels;
+  }
 
   /** The sessions operations. */
   public get sessions(): AiAgentsSessions {
     this._sessions ??= new AiAgentsSessions(this.requestCtx);
     return this._sessions;
+  }
+
+  /** The widget operations. */
+  public get widget(): AiAgentsWidget {
+    this._widget ??= new AiAgentsWidget(this.requestCtx);
+    return this._widget;
   }
 
   /** `GET /api/v1/organizations/{organization_id}/ai-agents`. */

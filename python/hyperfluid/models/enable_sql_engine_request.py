@@ -23,10 +23,11 @@ class EnableSqlEngineRequest(BaseModel):
     """K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock
     CRD name and as the `data_dock_ref` in the TrinoCatalog."""
 
-    bucket_name: str | None = None
+    bucket_name: str | None | Unset = UNSET
     """Name of the HFBucket to create/reuse for the Iceberg warehouse
-    (only used when `seed_demo_catalog = true`). Defaults to
-    `"demo-iceberg"`."""
+    (only used when `seed_demo_catalog = true`). Defaults to the
+    environment's own `"<environment slug>-demo-iceberg"`, under the
+    organization prefix on an `s3` zone."""
 
     catalog_name: str | None = None
     """Name of the Iceberg catalog to create (only used when
@@ -74,10 +75,11 @@ class _EnableSqlEngineRequestParamRequired(t.TypedDict):
 class EnableSqlEngineRequestParam(_EnableSqlEngineRequestParamRequired, total=False):
     """The JSON of :class:`EnableSqlEngineRequest` as a dict, keyed by its JSON names: methods take either."""
 
-    bucket_name: str
+    bucket_name: str | None
     """Name of the HFBucket to create/reuse for the Iceberg warehouse
-    (only used when `seed_demo_catalog = true`). Defaults to
-    `"demo-iceberg"`."""
+    (only used when `seed_demo_catalog = true`). Defaults to the
+    environment's own `"<environment slug>-demo-iceberg"`, under the
+    organization prefix on an `s3` zone."""
 
     catalog_name: str
     """Name of the Iceberg catalog to create (only used when
