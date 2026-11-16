@@ -189,8 +189,9 @@ public final class AiAgentMatrixChannelConfig {
     }
 
     /**
-     * Client-server API base URL, <code>https://</code>. Required with <code>generic</code>; with
-     * <code>tchap</code> it overrides <code>https://matrix.&lt;server name&gt;</code>.
+     * Client-server API base URL, <code>https://</code>. Required with <code>generic</code>;
+     * refused with <code>tchap</code>, whose homeserver is <code>https://matrix.&lt;server name&gt;
+     * </code> of the MXID, a server under <code>tchap.gouv.fr</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -467,7 +468,9 @@ public final class AiAgentMatrixChannelConfig {
 
         /**
          * Client-server API base URL, <code>https://</code>. Required with <code>generic</code>;
-         * with <code>tchap</code> it overrides <code>https://matrix.&lt;server name&gt;</code>.
+         * refused with <code>tchap</code>, whose homeserver is <code>
+         * https://matrix.&lt;server name&gt;</code> of the MXID, a server under <code>tchap.gouv.fr
+         * </code>.
          *
          * @param homeserverUrl the value, null to send an explicit {@code null}
          * @return this builder

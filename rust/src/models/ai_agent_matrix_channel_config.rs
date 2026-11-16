@@ -27,8 +27,9 @@ pub struct AiAgentMatrixChannelConfig {
     /// Extra MAS hosts, for the gateway's `.well-known` check.
     pub extra_auth_hosts: Option<Vec<String>>,
 
-    /// Client-server API base URL, `https://`. Required with `generic`; with `tchap`
-    /// it overrides `https://matrix.<server name>`.
+    /// Client-server API base URL, `https://`. Required with `generic`; refused with
+    /// `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a
+    /// server under `tchap.gouv.fr`.
     pub homeserver_url: Option<String>,
 
     /// Id of a `plaintext` Passe Partout secret of this organization holding the

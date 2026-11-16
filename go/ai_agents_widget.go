@@ -39,6 +39,7 @@ func (a *AiAgentsWidget) Enable(ctx context.Context, organizationID uuid.UUID, i
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(aiAgentWidgetConfig)
 	var out AiAgentWidgetResponse
@@ -58,6 +59,7 @@ func (a *AiAgentsWidget) Update(ctx context.Context, organizationID uuid.UUID, i
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(aiAgentWidgetConfig)
 	var out AiAgentWidgetResponse

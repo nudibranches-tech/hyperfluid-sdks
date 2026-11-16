@@ -32,8 +32,9 @@ type AiAgentMatrixChannelConfig struct {
 	// Extra MAS hosts, for the gateway's `.well-known` check.
 	ExtraAuthHosts []string `json:"extra_auth_hosts,omitempty"`
 
-	// Client-server API base URL, `https://`. Required with `generic`; with `tchap`
-	// it overrides `https://matrix.<server name>`.
+	// Client-server API base URL, `https://`. Required with `generic`; refused with
+	// `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a
+	// server under `tchap.gouv.fr`.
 	HomeserverURL *string `json:"homeserver_url,omitempty"`
 
 	// Id of a `plaintext` Passe Partout secret of this organization holding the

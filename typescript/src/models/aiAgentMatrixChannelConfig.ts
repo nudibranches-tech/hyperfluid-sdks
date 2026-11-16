@@ -37,8 +37,9 @@ export interface AiAgentMatrixChannelConfig {
   /** Extra MAS hosts, for the gateway's `.well-known` check. */
   extraAuthHosts?: string[] | undefined;
   /**
-   * Client-server API base URL, `https://`. Required with `generic`; with `tchap`
-   * it overrides `https://matrix.<server name>`.
+   * Client-server API base URL, `https://`. Required with `generic`; refused with
+   * `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a
+   * server under `tchap.gouv.fr`.
    */
   homeserverUrl?: string | null | undefined;
   /**

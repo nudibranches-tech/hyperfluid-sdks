@@ -73,7 +73,7 @@ class AsyncAiAgentsChannelsMatrix(ApiBaseAsync):
         :param allowed_users: MXID globs (`*`, `?`) of the people the bot answers.
         :param direct_messages: Answer direct messages; needs a non-empty `allowed_users`. Absent: `true` with an `allowed_users`, else off.
         :param extra_auth_hosts: Extra MAS hosts, for the gateway's `.well-known` check.
-        :param homeserver_url: Client-server API base URL, `https://`. Required with `generic`; with `tchap` it overrides `https://matrix.<server name>`.
+        :param homeserver_url: Client-server API base URL, `https://`. Required with `generic`; refused with `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a server under `tchap.gouv.fr`.
         :param password_secret_id: Id of a `plaintext` Passe Partout secret of this organization holding the bot's password. Required. Used only while the bot has no device.
         :param recovery_key_secret_id: Id of a `plaintext` secret holding the recovery key Tchap web showed at account setup. Required. Used only while the bot has no device.
         :param user_id: The bot's MXID (`@localpart:server.name`). Required."""
@@ -267,7 +267,7 @@ class AiAgentsChannelsMatrix(ApiBaseSync):
         :param allowed_users: MXID globs (`*`, `?`) of the people the bot answers.
         :param direct_messages: Answer direct messages; needs a non-empty `allowed_users`. Absent: `true` with an `allowed_users`, else off.
         :param extra_auth_hosts: Extra MAS hosts, for the gateway's `.well-known` check.
-        :param homeserver_url: Client-server API base URL, `https://`. Required with `generic`; with `tchap` it overrides `https://matrix.<server name>`.
+        :param homeserver_url: Client-server API base URL, `https://`. Required with `generic`; refused with `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a server under `tchap.gouv.fr`.
         :param password_secret_id: Id of a `plaintext` Passe Partout secret of this organization holding the bot's password. Required. Used only while the bot has no device.
         :param recovery_key_secret_id: Id of a `plaintext` secret holding the recovery key Tchap web showed at account setup. Required. Used only while the bot has no device.
         :param user_id: The bot's MXID (`@localpart:server.name`). Required."""

@@ -52,8 +52,9 @@ public sealed partial record AiAgentMatrixChannelConfig
     public IReadOnlyList<string>? ExtraAuthHosts { get; init; }
 
     /// <summary>
-    /// Client-server API base URL, <c>https://</c>. Required with <c>generic</c>; with <c>tchap</c>
-    /// it overrides <c>https://matrix.&lt;server name&gt;</c>.
+    /// Client-server API base URL, <c>https://</c>. Required with <c>generic</c>; refused with
+    /// <c>tchap</c>, whose homeserver is <c>https://matrix.&lt;server name&gt;</c> of the MXID, a
+    /// server under <c>tchap.gouv.fr</c>.
     /// </summary>
     [JsonPropertyName("homeserver_url")]
     public string? HomeserverUrl { get; init; }
