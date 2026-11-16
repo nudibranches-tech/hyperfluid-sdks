@@ -17283,7 +17283,7 @@
             }
           },
           "409": {
-            "description": "No Matrix channel, or the bot has not completed its first login yet",
+            "description": "No Matrix channel, a Matrix channel without both its password and recovery key secrets, or the bot has not completed its first login yet",
             "content": {
               "application/json": {
                 "schema": {
@@ -18038,7 +18038,7 @@
             }
           },
           "400": {
-            "description": "Invalid configuration (origins, privacy_url, colour, bounds), or the agent may not have a public widget (a capability, an empty tool list, general hfctl)",
+            "description": "Invalid configuration (origins, privacy_url, colour, bounds), or the agent may not have a public widget (a capability, an empty tool list, general hfctl, a service account that can write)",
             "content": {
               "application/json": {
                 "schema": {
@@ -18049,6 +18049,16 @@
           },
           "404": {
             "description": "Agent not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The roles of the service accounts the widget would run as could not be read; try again",
             "content": {
               "application/json": {
                 "schema": {
@@ -18116,7 +18126,7 @@
             }
           },
           "400": {
-            "description": "Invalid configuration (origins, privacy_url, colour, bounds)",
+            "description": "Invalid configuration (origins, privacy_url, colour, bounds), or the agent may no longer have a public widget (a capability, an empty tool list, general hfctl, a service account that can write)",
             "content": {
               "application/json": {
                 "schema": {
@@ -18137,6 +18147,16 @@
           },
           "409": {
             "description": "The widget is off: enabling it is PUT, which this route never does",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The roles of the service accounts the widget runs as could not be read; try again",
             "content": {
               "application/json": {
                 "schema": {
@@ -55572,7 +55592,7 @@
           },
           "homeserver_url": {
             "type": "string",
-            "description": "Client-server API base URL, `https://`. Required with `generic`; with `tchap`\nit overrides `https://matrix.<server name>`.",
+            "description": "Client-server API base URL, `https://`. Required with `generic`; refused with\n`tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a\nserver under `tchap.gouv.fr`.",
             "nullable": true
           },
           "password_secret_id": {
@@ -58866,7 +58886,7 @@
           },
           {
             "type": "object",
-            "description": "A user asked for an agent's Matrix bot to log in again (ADR-0058 §6): the\noperator then mounts the bot's password and recovery key in its channel\ngateway for a bounded time. Always recorded: it hands long-term credentials\nto a workload again. Names the agent and the secrets, never a value.",
+            "description": "A user asked for an agent's Matrix bot to log in again (ADR-0058 §6): the\noperator then mounts the bot's password and recovery key in its channel\ngateway for a bounded time. Written after every accepted request, best-effort\nlike the audit rows that follow a write already made (a failed write is\nlogged, the request is not undone). Names the agent and the secrets, never a\nvalue.",
             "required": [
               "data",
               "type"
