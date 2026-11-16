@@ -60,7 +60,7 @@ impl AiAgentsWidget {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 503).
     pub fn enable(
         &self,
         organization_id: uuid::Uuid,
@@ -82,7 +82,7 @@ impl AiAgentsWidget {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 503).
     pub fn update(
         &self,
         organization_id: uuid::Uuid,

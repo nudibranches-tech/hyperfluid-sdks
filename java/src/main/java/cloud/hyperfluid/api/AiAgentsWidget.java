@@ -150,7 +150,7 @@ public final class AiAgentsWidget {
                         .build();
         return client.call("PUT", url)
                 .json(aiAgentWidgetConfig)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "503")
                 .options(requestOptions)
                 .returning(AiAgentWidgetResponse.class);
     }
@@ -214,7 +214,13 @@ public final class AiAgentsWidget {
                         .build();
         return client.call("PATCH", url)
                 .json(aiAgentWidgetConfig)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "503")
                 .options(requestOptions)
                 .returning(AiAgentWidgetResponse.class);
     }

@@ -41,8 +41,9 @@ class AiAgentMatrixChannelConfig(BaseModel):
     """Extra MAS hosts, for the gateway's `.well-known` check."""
 
     homeserver_url: str | None = None
-    """Client-server API base URL, `https://`. Required with `generic`; with `tchap`
-    it overrides `https://matrix.<server name>`."""
+    """Client-server API base URL, `https://`. Required with `generic`; refused with
+    `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a
+    server under `tchap.gouv.fr`."""
 
     password_secret_id: UUID | None = None
     """Id of a `plaintext` Passe Partout secret of this organization holding the
@@ -82,8 +83,9 @@ class AiAgentMatrixChannelConfigParam(t.TypedDict, total=False):
     """Extra MAS hosts, for the gateway's `.well-known` check."""
 
     homeserver_url: str | None
-    """Client-server API base URL, `https://`. Required with `generic`; with `tchap`
-    it overrides `https://matrix.<server name>`."""
+    """Client-server API base URL, `https://`. Required with `generic`; refused with
+    `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a
+    server under `tchap.gouv.fr`."""
 
     password_secret_id: UUID | None
     """Id of a `plaintext` Passe Partout secret of this organization holding the

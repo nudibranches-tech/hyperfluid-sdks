@@ -3,8 +3,10 @@ use super::ai_agent_matrix_relogin_requested_log::AiAgentMatrixReloginRequestedL
 
 /// A user asked for an agent's Matrix bot to log in again (ADR-0058 §6): the
 /// operator then mounts the bot's password and recovery key in its channel
-/// gateway for a bounded time. Always recorded: it hands long-term credentials
-/// to a workload again. Names the agent and the secrets, never a value.
+/// gateway for a bounded time. Written after every accepted request, best-effort
+/// like the audit rows that follow a write already made (a failed write is
+/// logged, the request is not undone). Names the agent and the secrets, never a
+/// value.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventAiAgentMatrixReloginRequestedVariant {

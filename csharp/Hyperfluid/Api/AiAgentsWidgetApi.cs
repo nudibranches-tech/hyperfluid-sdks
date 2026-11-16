@@ -41,6 +41,7 @@ public interface IAiAgentsWidgetApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AiAgentWidgetResponse> EnableAsync(
         Guid organizationId,
         Guid id,
@@ -59,6 +60,7 @@ public interface IAiAgentsWidgetApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AiAgentWidgetResponse> UpdateAsync(
         Guid organizationId,
         Guid id,
@@ -323,6 +325,7 @@ public sealed class AiAgentsWidgetApiWithRawResponse : IAiAgentsWidgetApiWithRaw
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(aiAgentWidgetConfig, HyperfluidJsonContext.Default.AiAgentWidgetConfig);
         return _transport.SendJsonAsync(
@@ -363,6 +366,7 @@ public sealed class AiAgentsWidgetApiWithRawResponse : IAiAgentsWidgetApiWithRaw
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(aiAgentWidgetConfig, HyperfluidJsonContext.Default.AiAgentWidgetConfig);
         return _transport.SendJsonAsync(
