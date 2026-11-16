@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.9.0...go/v0.9.1) (2026-11-16)
+
+
+### Features
+
+* **api:** update `PATCH /api/v1/organizations/{organization_id}/ai-agents/{id}/widget`, `PUT /api/v1/organizations/{organization_id}/ai-agents/{id}/widget` ([2398af8](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2398af8aeed37b1a44023cdc33334592301e01c9))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#33](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/33)) ([2398af8](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2398af8aeed37b1a44023cdc33334592301e01c9))
+
 ## [0.9.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.8.0...go/v0.9.0) (2026-11-16)
 
 

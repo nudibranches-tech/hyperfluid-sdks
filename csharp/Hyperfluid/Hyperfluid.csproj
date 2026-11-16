@@ -10,7 +10,7 @@
 
   <PropertyGroup>
     <PackageId>Hyperfluid</PackageId>
-    <Version>0.8.0</Version><!-- x-release-please-version -->
+    <Version>0.8.1</Version><!-- x-release-please-version -->
     <Authors>Nudibranches</Authors>
     <Description>Hyperfluid API client</Description>
     <PackageTags>hyperfluid;api;sdk</PackageTags>
