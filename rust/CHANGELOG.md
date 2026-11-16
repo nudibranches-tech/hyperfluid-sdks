@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.4.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.3.0...rust/v0.4.0) (2026-11-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#31](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/31))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #16, subschema #23, subschema #24` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #16, subschema #23, subschema #24` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #16, subschema #23, subschema #24` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#16](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/16), subschema [#23](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/23), subschema [#24](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/24)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3f1caee](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3f1caeee4b74efd02f2b08376bf3ba0cf9706b6e))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#16](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/16), subschema [#23](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/23), subschema [#24](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/24)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3f1caee](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3f1caeee4b74efd02f2b08376bf3ba0cf9706b6e))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#16](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/16), subschema [#23](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/23), subschema [#24](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/24)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3f1caee](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3f1caeee4b74efd02f2b08376bf3ba0cf9706b6e))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/channel-limits`, `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/channels/discord`, `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/channels/matrix`, `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/channels/slack`, `GET /api/dev/workstations/{id}/agent/file/download` and 21 more ([3f1caee](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3f1caeee4b74efd02f2b08376bf3ba0cf9706b6e))
+* **api:** update `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`, `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}`, `GET /api/dev/workstations/{id}/agent/files`, `GET /api/dev/workstations/{id}/audit`, `GET /api/v1/audit-logs` and 18 more ([3f1caee](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3f1caeee4b74efd02f2b08376bf3ba0cf9706b6e))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#31](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/31)) ([3f1caee](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3f1caeee4b74efd02f2b08376bf3ba0cf9706b6e))
+
 ## [0.3.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.2.0...rust/v0.3.0) (2026-11-12)
 
 
