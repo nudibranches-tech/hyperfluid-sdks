@@ -10,7 +10,8 @@ import (
 
 // SetBindingsBody is the SetBindingsBody object of the Hyperfluid API.
 type SetBindingsBody struct {
-	// Channels that receive this signal. Empty = every enabled channel.
+	// Channels that receive this signal. Empty = every enabled channel. An
+	// alert rule that names its own channels ignores these.
 	ChannelIDs RequiredSlice[uuid.UUID] `json:"channel_ids"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

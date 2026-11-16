@@ -4,8 +4,8 @@ import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** GC schedule and last-run status for a harbor's registry. */
 export interface GcStatusResponse {
   /**
-   * Result of the most-recent GC job: `"Running"`, `"Succeeded"`, or
-   * `"Failed"`. `null` until the first GC run is recorded.
+   * Result of the most-recent GC job: `"WaitingForBackup"`, `"Running"`,
+   * `"Succeeded"`, or `"Failed"`. `null` until the first GC run is recorded.
    */
   lastGcResult?: string | null | undefined;
   /**

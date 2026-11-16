@@ -18,6 +18,10 @@ class AlertRuleDto(BaseModel):
     """A rule plus its live evaluation, so the UI never has to reconstruct
     pending/firing from raw timestamps itself."""
 
+    channel_ids: list[UUID]
+    """Notification channels this rule delivers to. Empty: the rule follows
+    its signal's routing (the bindings, else every enabled channel)."""
+
     comparator: Comparator
 
     created_at: datetime

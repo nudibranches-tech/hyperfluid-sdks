@@ -263,6 +263,7 @@ class AsyncDevWorkstationsGitOps(ApiBaseAsync):
         id: UUID,
         *,
         title: str,
+        allow_origin_mismatch: bool | None | Unset = UNSET,
         body: str | None = None,
         repo: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -273,6 +274,7 @@ class AsyncDevWorkstationsGitOps(ApiBaseAsync):
     ) -> PrResponse:
         """`POST /api/dev/workstations/{id}/agent/git/pr`.
 
+        :param allow_origin_mismatch: Push even though the clone's `origin` is not the repository registered for this directory (a reused folder, or a deliberate repoint such as a fork). Without it such a push answers 409 `origin_mismatch`, with the real origin in `fields[1]`; resend with `true` only after the user confirmed that origin. Local commits never need it.
         :param repo: Clone directory under `/workspace`, as returned by `GET /api/dev/workstations/{id}/repositories`."""
         response = await self._request(
             ApiRequest(
@@ -288,6 +290,7 @@ class AsyncDevWorkstationsGitOps(ApiBaseAsync):
                 ),
                 json_body=to_json_value(
                     PrRequest(
+                        allow_origin_mismatch=allow_origin_mismatch,
                         body=body,
                         title=title,
                     ),
@@ -632,6 +635,7 @@ class DevWorkstationsGitOps(ApiBaseSync):
         id: UUID,
         *,
         title: str,
+        allow_origin_mismatch: bool | None | Unset = UNSET,
         body: str | None = None,
         repo: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -642,6 +646,7 @@ class DevWorkstationsGitOps(ApiBaseSync):
     ) -> PrResponse:
         """`POST /api/dev/workstations/{id}/agent/git/pr`.
 
+        :param allow_origin_mismatch: Push even though the clone's `origin` is not the repository registered for this directory (a reused folder, or a deliberate repoint such as a fork). Without it such a push answers 409 `origin_mismatch`, with the real origin in `fields[1]`; resend with `true` only after the user confirmed that origin. Local commits never need it.
         :param repo: Clone directory under `/workspace`, as returned by `GET /api/dev/workstations/{id}/repositories`."""
         response = self._request(
             ApiRequest(
@@ -657,6 +662,7 @@ class DevWorkstationsGitOps(ApiBaseSync):
                 ),
                 json_body=to_json_value(
                     PrRequest(
+                        allow_origin_mismatch=allow_origin_mismatch,
                         body=body,
                         title=title,
                     ),

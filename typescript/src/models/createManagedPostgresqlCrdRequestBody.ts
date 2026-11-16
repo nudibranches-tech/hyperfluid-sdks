@@ -36,7 +36,7 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   databaseName: string;
   /** Optional description for this database instance */
   description?: string | null | undefined;
-  engine?: Engine | undefined;
+  engine?: Engine | null | undefined;
   /**
    * When true, the operator creates an external NodePort Service and publishes
    * the endpoint. Defaults to false — clusters are private (in-cluster only)
@@ -45,8 +45,8 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   exposeToInternet?: boolean | undefined;
   /**
    * Extensions to enable from the platform catalog, by name. Each must be
-   * offered for the chosen `engine` (PostGIS extensions need the `postgis`
-   * engine). Absent or empty enables none.
+   * offered for the database's `engine`, which follows them when absent
+   * (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
    */
   extensions?: string[] | undefined;
   /** Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. */
@@ -129,7 +129,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
       engine:
         json["engine"] != null
           ? EngineSerializer.parse(json["engine"], decodePath(path, "engine"))
-          : undefined,
+          : json["engine"],
       exposeToInternet:
         json["expose_to_internet"] != null
           ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
@@ -216,7 +216,8 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
           : undefined,
       database_name: value.databaseName,
       description: value.description,
-      engine: value.engine != null ? EngineSerializer.serialize(value.engine) : undefined,
+      engine:
+        value.engine != null ? EngineSerializer.serialize(value.engine) : value.engine,
       expose_to_internet: value.exposeToInternet,
       extensions: value.extensions,
       name: value.name,

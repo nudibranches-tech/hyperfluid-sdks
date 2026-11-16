@@ -13,6 +13,12 @@ import (
 // Partial update. Only present fields are applied. Empty strings clear
 // `description` / `context` / `inference.model`.
 type UpdateAiAgentRequest struct {
+	// Let the chat channels (Matrix, Slack, Discord) drive this agent although its
+	// tools include general `hfctl` (or every tool), i.e. the organization's
+	// service account (ADR-0058 §3). `false` removes the override; a channel that
+	// needs it is then refused.
+	AllowPlatformTools *Nullable[bool] `json:"allow_platform_tools,omitempty"`
+
 	Budgets *Nullable[AiAgentBudgetsDto] `json:"budgets,omitempty"`
 
 	Context *Nullable[string] `json:"context,omitempty"`
@@ -68,7 +74,7 @@ func (v *UpdateAiAgentRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "decisions", "description", "desired_state", "detach_service_account", "inference", "interfaces", "mail", "mission", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
+	v.ExtraFields = extraFields(fields, "allow_platform_tools", "budgets", "context", "data_sources", "decisions", "description", "desired_state", "detach_service_account", "inference", "interfaces", "mail", "mission", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
 	return nil
 }
 

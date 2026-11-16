@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestDevWorkstationsAudit_RetrieveDevWorkstationAudit(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"agent_requests_recorded":false,"preview_posture":"allow","recording":false,"terminal_commands_recorded":false}`)
+	client, requests := mock(200, "application/json", `{"agent_requests_recorded":false,"file_access_recorded":true,"preview_posture":"record","recording":true,"terminal_commands_recorded":true}`)
 	call(t, client.DevWorkstationsAudit().RetrieveDevWorkstationAudit, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/audit")
 }

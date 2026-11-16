@@ -3,7 +3,10 @@ import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface SetBindingsBody {
-  /** Channels that receive this signal. Empty = every enabled channel. */
+  /**
+   * Channels that receive this signal. Empty = every enabled channel. An
+   * alert rule that names its own channels ignores these.
+   */
   channelIds: string[];
 }
 

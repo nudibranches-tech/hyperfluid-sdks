@@ -50,6 +50,7 @@ import cloud.hyperfluid.api.DevWorkstationsPreviewPorts;
 import cloud.hyperfluid.api.DevWorkstationsPreviewProxy;
 import cloud.hyperfluid.api.DevWorkstationsRepositories;
 import cloud.hyperfluid.api.DevWorkstationsScm;
+import cloud.hyperfluid.api.DevWorkstationsScmCredential;
 import cloud.hyperfluid.api.DevWorkstationsSkillRegistries;
 import cloud.hyperfluid.api.DomainVerifications;
 import cloud.hyperfluid.api.FakerCreateSchema;
@@ -228,6 +229,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final DevWorkstationsPreviewProxy devWorkstationsPreviewProxy;
     private final DevWorkstationsRepositories devWorkstationsRepositories;
     private final DevWorkstationsScm devWorkstationsScm;
+    private final DevWorkstationsScmCredential devWorkstationsScmCredential;
     private final DevWorkstationsSkillRegistries devWorkstationsSkillRegistries;
     private final DomainVerifications domainVerifications;
     private final FakerCreateSchema fakerCreateSchema;
@@ -431,6 +433,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.devWorkstationsPreviewProxy = new DevWorkstationsPreviewProxy(httpClient);
         this.devWorkstationsRepositories = new DevWorkstationsRepositories(httpClient);
         this.devWorkstationsScm = new DevWorkstationsScm(httpClient);
+        this.devWorkstationsScmCredential = new DevWorkstationsScmCredential(httpClient);
         this.devWorkstationsSkillRegistries = new DevWorkstationsSkillRegistries(httpClient);
         this.domainVerifications = new DomainVerifications(httpClient);
         this.fakerCreateSchema = new FakerCreateSchema(httpClient);
@@ -1016,6 +1019,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public DevWorkstationsScm devWorkstationsScm() {
         return devWorkstationsScm;
+    }
+
+    /**
+     * The {@code dev_workstations_scm_credential} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsScmCredential devWorkstationsScmCredential() {
+        return devWorkstationsScmCredential;
     }
 
     /**
@@ -2322,6 +2334,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public DevWorkstationsScm.WithRawResponse devWorkstationsScm() {
             return devWorkstationsScm.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_scm_credential} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsScmCredential.WithRawResponse devWorkstationsScmCredential() {
+            return devWorkstationsScmCredential.withRawResponse();
         }
 
         /**

@@ -22,12 +22,15 @@ class AuditLogEventType(StrEnum):
     WORKSTATION_AGENT_REQUEST = "workstation_agent_request"
     WORKSTATION_TERMINAL_COMMAND = "workstation_terminal_command"
     WORKSTATION_PREVIEW_SESSION = "workstation_preview_session"
+    WORKSTATION_FILE_ACCESS = "workstation_file_access"
     MANAGED_POSTGRESQL_IMPORT_CREATED = "managed_postgresql_import_created"
     VIRTUAL_MACHINE_CONSOLE_SESSION = "virtual_machine_console_session"
     CONTAINER_APP_IMAGE_SYNCED = "container_app_image_synced"
     OBJECT_STORAGE_OWNER_KEY_REVEALED = "object_storage_owner_key_revealed"
     OBJECT_STORAGE_USAGE_COLLECTED = "object_storage_usage_collected"
     OBJECT_STORAGE_REPLICATED = "object_storage_replicated"
+    SCM_CREDENTIAL_CHANGED = "scm_credential_changed"
+    AI_AGENT_MATRIX_RELOGIN_REQUESTED = "ai_agent_matrix_relogin_requested"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -46,11 +49,14 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "workstation_agent_request",
     "workstation_terminal_command",
     "workstation_preview_session",
+    "workstation_file_access",
     "managed_postgresql_import_created",
     "virtual_machine_console_session",
     "container_app_image_synced",
     "object_storage_owner_key_revealed",
     "object_storage_usage_collected",
     "object_storage_replicated",
+    "scm_credential_changed",
+    "ai_agent_matrix_relogin_requested",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

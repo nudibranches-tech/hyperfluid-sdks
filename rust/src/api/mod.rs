@@ -37,7 +37,12 @@ mod accept_invitation;
 mod account;
 mod agent_verdicts;
 mod ai_agents;
+mod ai_agents_channel_limits;
+mod ai_agents_channels;
+mod ai_agents_channels_matrix;
+mod ai_agents_channels_slack;
 mod ai_agents_sessions;
+mod ai_agents_widget;
 mod airflow_connections;
 mod airflows;
 mod airflows_pods;
@@ -88,6 +93,7 @@ mod decisions;
 mod decline_invitation;
 mod dev_workstations;
 mod dev_workstations_agent_chat;
+mod dev_workstations_agent_chat_files;
 mod dev_workstations_agent_chat_permission_policy;
 mod dev_workstations_agent_chat_questions;
 mod dev_workstations_agent_chat_sessions;
@@ -98,6 +104,7 @@ mod dev_workstations_audit;
 mod dev_workstations_egress_allowlists;
 mod dev_workstations_egress_flows;
 mod dev_workstations_files;
+mod dev_workstations_files_file;
 mod dev_workstations_forgejo;
 mod dev_workstations_git_ops;
 mod dev_workstations_metrics;
@@ -105,6 +112,7 @@ mod dev_workstations_preview_ports;
 mod dev_workstations_preview_proxy;
 mod dev_workstations_repositories;
 mod dev_workstations_scm;
+mod dev_workstations_scm_credential;
 mod dev_workstations_skill_registries;
 mod dev_workstations_skill_registries_skills;
 mod dev_workstations_terminals;
@@ -255,7 +263,12 @@ pub use self::{
     account::Account,
     agent_verdicts::AgentVerdicts,
     ai_agents::AiAgents,
+    ai_agents_channel_limits::AiAgentsChannelLimits,
+    ai_agents_channels::AiAgentsChannels,
+    ai_agents_channels_matrix::AiAgentsChannelsMatrix,
+    ai_agents_channels_slack::AiAgentsChannelsSlack,
     ai_agents_sessions::AiAgentsSessions,
+    ai_agents_widget::AiAgentsWidget,
     airflow_connections::AirflowConnections,
     airflows::{Airflows, AirflowsListLogsOptions},
     airflows_pods::{AirflowsPods, AirflowsPodsListLogsOptions},
@@ -337,8 +350,10 @@ pub use self::{
     decisions::Decisions,
     decline_invitation::DeclineInvitation,
     dev_workstations::DevWorkstations,
-    dev_workstations_agent_chat::{
-        DevWorkstationsAgentChat, DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions,
+    dev_workstations_agent_chat::DevWorkstationsAgentChat,
+    dev_workstations_agent_chat_files::{
+        DevWorkstationsAgentChatFiles, DevWorkstationsAgentChatFilesFindOptions,
+        DevWorkstationsAgentChatFilesListOptions,
     },
     dev_workstations_agent_chat_permission_policy::DevWorkstationsAgentChatPermissionPolicy,
     dev_workstations_agent_chat_questions::DevWorkstationsAgentChatQuestions,
@@ -355,9 +370,11 @@ pub use self::{
     dev_workstations_egress_flows::{
         DevWorkstationsEgressFlows, DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions,
     },
-    dev_workstations_files::{
-        DevWorkstationsFiles, DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions,
-        DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions,
+    dev_workstations_files::{DevWorkstationsFiles, DevWorkstationsFilesSearchWorkstationOptions},
+    dev_workstations_files_file::{
+        DevWorkstationsFilesFile, DevWorkstationsFilesFileDeleteOptions,
+        DevWorkstationsFilesFileDownloadOptions, DevWorkstationsFilesFileRetrieveOptions,
+        DevWorkstationsFilesFileUploadOptions,
     },
     dev_workstations_forgejo::{
         DevWorkstationsForgejo, DevWorkstationsForgejoListDevForgejoRepositoriesOptions,
@@ -379,6 +396,9 @@ pub use self::{
         DevWorkstationsScm, DevWorkstationsScmListDevScmBranchesOptions,
         DevWorkstationsScmListDevScmRepositoriesOptions, DevWorkstationsScmListScmBranchesOptions,
         DevWorkstationsScmListScmRepositoriesOptions,
+    },
+    dev_workstations_scm_credential::{
+        DevWorkstationsScmCredential, DevWorkstationsScmCredentialCheckHealthOptions,
     },
     dev_workstations_skill_registries::DevWorkstationsSkillRegistries,
     dev_workstations_skill_registries_skills::DevWorkstationsSkillRegistriesSkills,

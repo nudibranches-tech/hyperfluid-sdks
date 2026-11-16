@@ -7,7 +7,7 @@ test("dev_workstations_audit.retrieve_dev_workstation_audit", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"agent_requests_recorded":false,"preview_posture":"allow","recording":false,"terminal_commands_recorded":false}',
+    body: '{"agent_requests_recorded":false,"file_access_recorded":true,"preview_posture":"record","recording":true,"terminal_commands_recorded":true}',
   });
   await client.devWorkstationsAudit.retrieveDevWorkstationAudit(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6"

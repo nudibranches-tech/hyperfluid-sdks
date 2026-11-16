@@ -42,7 +42,7 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     description: str | None | Unset = UNSET
     """Optional description for this database instance"""
 
-    engine: Engine | EngineLiteral | None = None
+    engine: Engine | EngineLiteral | None | Unset = UNSET
 
     expose_to_internet: bool | None = None
     """When true, the operator creates an external NodePort Service and publishes
@@ -51,8 +51,8 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
 
     extensions: list[str] | None = None
     """Extensions to enable from the platform catalog, by name. Each must be
-    offered for the chosen `engine` (PostGIS extensions need the `postgis`
-    engine). Absent or empty enables none."""
+    offered for the database's `engine`, which follows them when absent
+    (PostGIS extensions need the `postgis` engine). Absent or empty enables none."""
 
     node_tier: NodeTier | NodeTierLiteral | None = None
 
@@ -107,7 +107,7 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     description: str | None
     """Optional description for this database instance"""
 
-    engine: Engine | EngineLiteral
+    engine: Engine | EngineLiteral | None
 
     expose_to_internet: bool
     """When true, the operator creates an external NodePort Service and publishes
@@ -116,8 +116,8 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
 
     extensions: list[str]
     """Extensions to enable from the platform catalog, by name. Each must be
-    offered for the chosen `engine` (PostGIS extensions need the `postgis`
-    engine). Absent or empty enables none."""
+    offered for the database's `engine`, which follows them when absent
+    (PostGIS extensions need the `postgis` engine). Absent or empty enables none."""
 
     node_tier: NodeTier | NodeTierLiteral
 

@@ -59,8 +59,8 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
 
     /// <summary>
     /// Extensions to enable from the platform catalog, by name. Each must be
-    /// offered for the chosen <c>engine</c> (PostGIS extensions need the <c>postgis</c>
-    /// engine). Absent or empty enables none.
+    /// offered for the database's <c>engine</c>, which follows them when absent
+    /// (PostGIS extensions need the <c>postgis</c> engine). Absent or empty enables none.
     /// </summary>
     [JsonPropertyName("extensions")]
     public IReadOnlyList<string>? Extensions { get; init; }

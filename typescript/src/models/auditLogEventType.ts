@@ -17,12 +17,15 @@ export const AuditLogEventType = {
   WorkstationAgentRequest: "workstation_agent_request",
   WorkstationTerminalCommand: "workstation_terminal_command",
   WorkstationPreviewSession: "workstation_preview_session",
+  WorkstationFileAccess: "workstation_file_access",
   ManagedPostgresqlImportCreated: "managed_postgresql_import_created",
   VirtualMachineConsoleSession: "virtual_machine_console_session",
   ContainerAppImageSynced: "container_app_image_synced",
   ObjectStorageOwnerKeyRevealed: "object_storage_owner_key_revealed",
   ObjectStorageUsageCollected: "object_storage_usage_collected",
   ObjectStorageReplicated: "object_storage_replicated",
+  ScmCredentialChanged: "scm_credential_changed",
+  AiAgentMatrixReloginRequested: "ai_agent_matrix_relogin_requested",
 } as const;
 export type AuditLogEventType =
   (typeof AuditLogEventType)[keyof typeof AuditLogEventType];

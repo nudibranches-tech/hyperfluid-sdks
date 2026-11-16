@@ -18,48 +18,8 @@ public interface IDevWorkstationsFilesApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IDevWorkstationsFilesApiWithRawResponse WithRawResponse { get; }
 
-    /// <summary>Calls <c>GET /api/dev/workstations/{id}/agent/file</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<FileContent> RetrieveDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>PUT /api/dev/workstations/{id}/agent/file</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="writeFileRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<WriteFileResponse> UpdateDevWorkstationAgentFileAsync(
-        Guid id,
-        WriteFileRequest writeFileRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/dev/workstations/{id}/agent/file</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
+    /// <summary>The <c>file</c> operations.</summary>
+    IDevWorkstationsFilesFileApi File { get; }
 
     /// <summary>Calls <c>POST /api/dev/workstations/{id}/agent/folder</c>.</summary>
     /// <param name="id">The <c>id</c> path parameter.</param>
@@ -75,46 +35,40 @@ public interface IDevWorkstationsFilesApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Search the text of the files of one clone.
+    /// </summary>
+    /// <remarks>
+    /// One read-exec permit per workstation is held for the whole search; a
+    /// request waits up to 5 s for it before it is answered 429, so a fan-out over
+    /// several clones queues instead of failing. The clone must still be the
+    /// registered repository.
+    /// </remarks>
+    /// <param name="id">The <c>id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">502, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">502, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<WorkstationSearchResponse> SearchWorkstationAsync(
+        Guid id,
+        DevWorkstationsFilesSearchWorkstationOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>dev_workstations_files</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IDevWorkstationsFilesApiWithRawResponse
 {
-    /// <summary><see cref="IDevWorkstationsFilesApi.RetrieveDevWorkstationAgentFileAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<FileContent>> RetrieveDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsFilesApi.UpdateDevWorkstationAgentFileAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="writeFileRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<WriteFileResponse>> UpdateDevWorkstationAgentFileAsync(
-        Guid id,
-        WriteFileRequest writeFileRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsFilesApi.DeleteDevWorkstationAgentFileAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
+    /// <summary>The <c>file</c> operations, returning the status and headers of the response with its body.</summary>
+    IDevWorkstationsFilesFileApiWithRawResponse File { get; }
 
     /// <summary><see cref="IDevWorkstationsFilesApi.CreateFolderAsync"/>, with the status and headers of the response.</summary>
     /// <param name="id">The <c>id</c> path parameter.</param>
@@ -127,6 +81,18 @@ public interface IDevWorkstationsFilesApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary><see cref="IDevWorkstationsFilesApi.SearchWorkstationAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="id">The <c>id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<WorkstationSearchResponse>> SearchWorkstationAsync(
+        Guid id,
+        DevWorkstationsFilesSearchWorkstationOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>dev_workstations_files</c> operations. Get it from <see cref="HyperfluidClient.DevWorkstationsFiles"/>.</summary>
@@ -135,6 +101,7 @@ public sealed partial class DevWorkstationsFilesApi : IDevWorkstationsFilesApi
     internal DevWorkstationsFilesApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        File = new(transport);
     }
 
     /// <inheritdoc cref="IDevWorkstationsFilesApi.WithRawResponse"/>
@@ -142,41 +109,10 @@ public sealed partial class DevWorkstationsFilesApi : IDevWorkstationsFilesApi
 
     IDevWorkstationsFilesApiWithRawResponse IDevWorkstationsFilesApi.WithRawResponse => WithRawResponse;
 
-    /// <inheritdoc/>
-    public async Task<FileContent> RetrieveDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveDevWorkstationAgentFileAsync(id, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
+    /// <inheritdoc cref="IDevWorkstationsFilesApi.File"/>
+    public DevWorkstationsFilesFileApi File { get; }
 
-    /// <inheritdoc/>
-    public async Task<WriteFileResponse> UpdateDevWorkstationAgentFileAsync(
-        Guid id,
-        WriteFileRequest writeFileRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateDevWorkstationAgentFileAsync(id, writeFileRequest, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteDevWorkstationAgentFileAsync(id, options, requestOptions, cancellationToken);
+    IDevWorkstationsFilesFileApi IDevWorkstationsFilesApi.File => File;
 
     /// <inheritdoc/>
     public Task CreateFolderAsync(
@@ -185,6 +121,20 @@ public sealed partial class DevWorkstationsFilesApi : IDevWorkstationsFilesApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     ) => WithRawResponse.CreateFolderAsync(id, createFolderRequest, requestOptions, cancellationToken);
+
+    /// <inheritdoc/>
+    public async Task<WorkstationSearchResponse> SearchWorkstationAsync(
+        Guid id,
+        DevWorkstationsFilesSearchWorkstationOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .SearchWorkstationAsync(id, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>dev_workstations_files</c> operations, returning the status and headers of the response with its body.</summary>
@@ -195,95 +145,13 @@ public sealed class DevWorkstationsFilesApiWithRawResponse : IDevWorkstationsFil
     internal DevWorkstationsFilesApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        File = new(transport);
     }
 
-    /// <inheritdoc/>
-    public Task<ApiResponse<FileContent>> RetrieveDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(options);
+    /// <inheritdoc cref="IDevWorkstationsFilesApiWithRawResponse.File"/>
+    public DevWorkstationsFilesFileApiWithRawResponse File { get; }
 
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/dev/workstations/{idSegment}/agent/file",
-            "dev_workstations_files.retrieve_dev_workstation_agent_file"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("path", options.Path);
-        request.AddQuery("repo", options.Repo);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.FileContent,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<WriteFileResponse>> UpdateDevWorkstationAgentFileAsync(
-        Guid id,
-        WriteFileRequest writeFileRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(writeFileRequest);
-
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/dev/workstations/{idSegment}/agent/file",
-            "dev_workstations_files.update_dev_workstation_agent_file"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(writeFileRequest, HyperfluidJsonContext.Default.WriteFileRequest);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.WriteFileResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteDevWorkstationAgentFileAsync(
-        Guid id,
-        DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(options);
-
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/dev/workstations/{idSegment}/agent/file",
-            "dev_workstations_files.delete_dev_workstation_agent_file"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("path", options.Path);
-        request.AddQuery("repo", options.Repo);
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
-    }
+    IDevWorkstationsFilesFileApiWithRawResponse IDevWorkstationsFilesApiWithRawResponse.File => File;
 
     /// <inheritdoc/>
     public Task<ApiResponse> CreateFolderAsync(
@@ -309,5 +177,47 @@ public sealed class DevWorkstationsFilesApiWithRawResponse : IDevWorkstationsFil
         };
         request.SetJsonBody(createFolderRequest, HyperfluidJsonContext.Default.CreateFolderRequest);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<WorkstationSearchResponse>> SearchWorkstationAsync(
+        Guid id,
+        DevWorkstationsFilesSearchWorkstationOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/dev/workstations/{idSegment}/agent/search",
+            "dev_workstations_files.search_workstation"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("502", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("q", options.Q);
+        request.AddQuery("repo", options.Repo);
+        request.AddQuery("regex", options.Regex);
+        request.AddQuery("case_sensitive", options.CaseSensitive);
+        request.AddQuery("whole_word", options.WholeWord);
+        request.AddQuery("include", options.Include);
+        request.AddQuery("exclude", options.Exclude);
+        request.AddQuery("limit", options.Limit);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.WorkstationSearchResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 }

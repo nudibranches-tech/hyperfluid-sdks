@@ -56,6 +56,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>workstation_preview_session</c></summary>
     public static AuditLogEventType WorkstationPreviewSession { get; } = new("workstation_preview_session");
 
+    /// <summary><c>workstation_file_access</c></summary>
+    public static AuditLogEventType WorkstationFileAccess { get; } = new("workstation_file_access");
+
     /// <summary><c>managed_postgresql_import_created</c></summary>
     public static AuditLogEventType ManagedPostgresqlImportCreated { get; } = new("managed_postgresql_import_created");
 
@@ -73,6 +76,12 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
     /// <summary><c>object_storage_replicated</c></summary>
     public static AuditLogEventType ObjectStorageReplicated { get; } = new("object_storage_replicated");
+
+    /// <summary><c>scm_credential_changed</c></summary>
+    public static AuditLogEventType ScmCredentialChanged { get; } = new("scm_credential_changed");
+
+    /// <summary><c>ai_agent_matrix_relogin_requested</c></summary>
+    public static AuditLogEventType AiAgentMatrixReloginRequested { get; } = new("ai_agent_matrix_relogin_requested");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -92,12 +101,15 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "workstation_agent_request"
                 or "workstation_terminal_command"
                 or "workstation_preview_session"
+                or "workstation_file_access"
                 or "managed_postgresql_import_created"
                 or "virtual_machine_console_session"
                 or "container_app_image_synced"
                 or "object_storage_owner_key_revealed"
                 or "object_storage_usage_collected"
-                or "object_storage_replicated";
+                or "object_storage_replicated"
+                or "scm_credential_changed"
+                or "ai_agent_matrix_relogin_requested";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -147,6 +159,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>workstation_preview_session</c></summary>
         public const string WorkstationPreviewSession = "workstation_preview_session";
 
+        /// <summary><c>workstation_file_access</c></summary>
+        public const string WorkstationFileAccess = "workstation_file_access";
+
         /// <summary><c>managed_postgresql_import_created</c></summary>
         public const string ManagedPostgresqlImportCreated = "managed_postgresql_import_created";
 
@@ -164,6 +179,12 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>object_storage_replicated</c></summary>
         public const string ObjectStorageReplicated = "object_storage_replicated";
+
+        /// <summary><c>scm_credential_changed</c></summary>
+        public const string ScmCredentialChanged = "scm_credential_changed";
+
+        /// <summary><c>ai_agent_matrix_relogin_requested</c></summary>
+        public const string AiAgentMatrixReloginRequested = "ai_agent_matrix_relogin_requested";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

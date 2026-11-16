@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
   decodeDateTime,
   decodeList,
   decodeObject,
@@ -34,6 +35,8 @@ import {
 } from "./aiAgentStatusResponse.js";
 
 export interface AiAgentResponse {
+  /** The chat channels may drive general `hfctl` (ADR-0058 §3). */
+  allowPlatformTools?: boolean | undefined;
   budgets: AiAgentBudgetsDto;
   context?: string | null | undefined;
   createdAt: Date;
@@ -80,6 +83,7 @@ export const AiAgentResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "allow_platform_tools",
         "budgets",
         "context",
         "created_at",
@@ -106,6 +110,10 @@ export const AiAgentResponseSerializer = {
         "tools",
         "updated_at",
       ]),
+      allowPlatformTools:
+        json["allow_platform_tools"] != null
+          ? decodeBoolean(json["allow_platform_tools"], path, "allow_platform_tools")
+          : undefined,
       budgets: AiAgentBudgetsDtoSerializer.parse(
         json["budgets"],
         decodePath(path, "budgets")
@@ -194,6 +202,7 @@ export const AiAgentResponseSerializer = {
   serialize(value: AiAgentResponse): any {
     return {
       ...extraProperties(value, [
+        "allowPlatformTools",
         "budgets",
         "context",
         "createdAt",
@@ -220,6 +229,7 @@ export const AiAgentResponseSerializer = {
         "tools",
         "updatedAt",
       ]),
+      allow_platform_tools: value.allowPlatformTools,
       budgets: AiAgentBudgetsDtoSerializer.serialize(value.budgets),
       context: value.context,
       created_at: value.createdAt,

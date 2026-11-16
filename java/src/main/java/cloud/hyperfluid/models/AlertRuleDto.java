@@ -14,8 +14,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -34,6 +36,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AlertRuleDto {
+    @JsonProperty("channel_ids")
+    private List<UUID> channelIds;
+
     @JsonProperty("comparator")
     private Comparator comparator;
 
@@ -91,6 +96,7 @@ public final class AlertRuleDto {
     private AlertRuleDto() {}
 
     private AlertRuleDto(Builder builder) {
+        this.channelIds = Utils.copyList(builder.channelIds);
         this.comparator = builder.comparator;
         this.createdAt = builder.createdAt;
         this.criticalValue = builder.criticalValue;
@@ -126,6 +132,7 @@ public final class AlertRuleDto {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.channelIds = Utils.mutableList(channelIds);
         builder.comparator = comparator;
         builder.createdAt = createdAt;
         builder.criticalValue = criticalValue;
@@ -144,6 +151,16 @@ public final class AlertRuleDto {
         builder.warningValue = warningValue;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Notification channels this rule delivers to. Empty: the rule follows its signal's routing
+     * (the bindings, else every enabled channel).
+     *
+     * @return the value, never null
+     */
+    public List<UUID> channelIds() {
+        return Utils.required(channelIds, "channel_ids");
     }
 
     /**
@@ -319,7 +336,8 @@ public final class AlertRuleDto {
             return false;
         }
         AlertRuleDto that = (AlertRuleDto) o;
-        return Objects.equals(comparator, that.comparator)
+        return Objects.equals(channelIds, that.channelIds)
+                && Objects.equals(comparator, that.comparator)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(criticalValue, that.criticalValue)
                 && Objects.equals(enabled, that.enabled)
@@ -341,6 +359,7 @@ public final class AlertRuleDto {
     @Override
     public int hashCode() {
         return Objects.hash(
+                channelIds,
                 comparator,
                 createdAt,
                 criticalValue,
@@ -363,7 +382,9 @@ public final class AlertRuleDto {
     @Override
     public String toString() {
         return "AlertRuleDto{"
-                + "comparator="
+                + "channelIds="
+                + channelIds
+                + ", comparator="
                 + comparator
                 + ", createdAt="
                 + createdAt
@@ -402,6 +423,7 @@ public final class AlertRuleDto {
 
     /** Builds {@link AlertRuleDto}. */
     public static final class Builder {
+        private List<UUID> channelIds;
         private Comparator comparator;
         private OffsetDateTime createdAt;
         private JsonField<Double> criticalValue = JsonField.missing();
@@ -421,6 +443,32 @@ public final class AlertRuleDto {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Notification channels this rule delivers to. Empty: the rule follows its signal's routing
+         * (the bindings, else every enabled channel).
+         *
+         * @param channelIds the value
+         * @return this builder
+         */
+        public Builder channelIds(List<UUID> channelIds) {
+            this.channelIds = Utils.mutableList(channelIds);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code channel_ids}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addChannelIdsItem(UUID item) {
+            if (this.channelIds == null) {
+                this.channelIds = new ArrayList<>();
+            }
+            this.channelIds.add(item);
+            return this;
+        }
 
         /**
          * The {@code comparator} property.
@@ -640,6 +688,7 @@ public final class AlertRuleDto {
          * @throws IllegalStateException when a required property is not set
          */
         public AlertRuleDto build() {
+            Utils.checkRequired(channelIds, "channel_ids");
             Utils.checkRequired(comparator, "comparator");
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(enabled, "enabled");

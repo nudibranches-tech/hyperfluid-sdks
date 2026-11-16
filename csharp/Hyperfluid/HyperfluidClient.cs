@@ -159,6 +159,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>dev_workstations_scm</c> operations.</summary>
     IDevWorkstationsScmApi DevWorkstationsScm { get; }
 
+    /// <summary>The <c>dev_workstations_scm_credential</c> operations.</summary>
+    IDevWorkstationsScmCredentialApi DevWorkstationsScmCredential { get; }
+
     /// <summary>The <c>dev_workstations_skill_registries</c> operations.</summary>
     IDevWorkstationsSkillRegistriesApi DevWorkstationsSkillRegistries { get; }
 
@@ -520,6 +523,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DevWorkstationsPreviewProxy = new(_transport);
         DevWorkstationsRepositories = new(_transport);
         DevWorkstationsScm = new(_transport);
+        DevWorkstationsScmCredential = new(_transport);
         DevWorkstationsSkillRegistries = new(_transport);
         DomainVerifications = new(_transport);
         FakerCreateSchema = new(_transport);
@@ -677,6 +681,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         DevWorkstationsPreviewProxy = new(_transport);
         DevWorkstationsRepositories = new(_transport);
         DevWorkstationsScm = new(_transport);
+        DevWorkstationsScmCredential = new(_transport);
         DevWorkstationsSkillRegistries = new(_transport);
         DomainVerifications = new(_transport);
         FakerCreateSchema = new(_transport);
@@ -1032,6 +1037,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public DevWorkstationsScmApi DevWorkstationsScm { get; }
 
     IDevWorkstationsScmApi IHyperfluidClient.DevWorkstationsScm => DevWorkstationsScm;
+
+    /// <summary>The <c>dev_workstations_scm_credential</c> operations.</summary>
+    public DevWorkstationsScmCredentialApi DevWorkstationsScmCredential { get; }
+
+    IDevWorkstationsScmCredentialApi IHyperfluidClient.DevWorkstationsScmCredential => DevWorkstationsScmCredential;
 
     /// <summary>The <c>dev_workstations_skill_registries</c> operations.</summary>
     public DevWorkstationsSkillRegistriesApi DevWorkstationsSkillRegistries { get; }

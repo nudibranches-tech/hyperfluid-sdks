@@ -12,6 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>AiAgentResponse</c> object.</summary>
 public sealed partial record AiAgentResponse
 {
+    /// <summary>
+    /// The chat channels may drive general <c>hfctl</c> (ADR-0058 §3).
+    /// </summary>
+    [JsonPropertyName("allow_platform_tools")]
+    public bool? AllowPlatformTools { get; init; }
+
     /// <summary>The <c>budgets</c> property.</summary>
     [JsonPropertyName("budgets")]
     public required AiAgentBudgetsDto Budgets { get; init; }
@@ -137,6 +143,7 @@ public sealed partial record AiAgentResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AiAgentResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AllowPlatformTools, other.AllowPlatformTools)
         && global::Hyperfluid.Equality.Equal(Budgets, other.Budgets)
         && global::Hyperfluid.Equality.Equal(Context, other.Context)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
@@ -168,6 +175,7 @@ public sealed partial record AiAgentResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AllowPlatformTools));
         hash.Add(global::Hyperfluid.Equality.Hash(Budgets));
         hash.Add(global::Hyperfluid.Equality.Hash(Context));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));

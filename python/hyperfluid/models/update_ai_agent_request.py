@@ -27,6 +27,12 @@ class UpdateAiAgentRequest(BaseModel):
     """Partial update. Only present fields are applied. Empty strings clear
     `description` / `context` / `inference.model`."""
 
+    allow_platform_tools: bool | None | Unset = UNSET
+    """Let the chat channels (Matrix, Slack, Discord) drive this agent although its
+    tools include general `hfctl` (or every tool), i.e. the organization's
+    service account (ADR-0058 §3). `false` removes the override; a channel that
+    needs it is then refused."""
+
     budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET
 
     context: str | None | Unset = UNSET
@@ -74,6 +80,12 @@ class UpdateAiAgentRequest(BaseModel):
 
 class UpdateAiAgentRequestParam(t.TypedDict, total=False):
     """The JSON of :class:`UpdateAiAgentRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    allow_platform_tools: bool | None
+    """Let the chat channels (Matrix, Slack, Discord) drive this agent although its
+    tools include general `hfctl` (or every tool), i.e. the organization's
+    service account (ADR-0058 §3). `false` removes the override; a channel that
+    needs it is then refused."""
 
     budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None
 

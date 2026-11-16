@@ -33,6 +33,13 @@ import { type AiAgentMailDto, AiAgentMailDtoSerializer } from "./aiAgentMailDto.
  * `description` / `context` / `inference.model`.
  */
 export interface UpdateAiAgentRequest {
+  /**
+   * Let the chat channels (Matrix, Slack, Discord) drive this agent although its
+   * tools include general `hfctl` (or every tool), i.e. the organization's
+   * service account (ADR-0058 §3). `false` removes the override; a channel that
+   * needs it is then refused.
+   */
+  allowPlatformTools?: boolean | null | undefined;
   budgets?: AiAgentBudgetsDto | null | undefined;
   context?: string | null | undefined;
   dataSources?: AiAgentDataSourceDto[] | null | undefined;
@@ -64,6 +71,7 @@ export const UpdateAiAgentRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "allow_platform_tools",
         "budgets",
         "context",
         "data_sources",
@@ -82,6 +90,10 @@ export const UpdateAiAgentRequestSerializer = {
         "system_prompt",
         "tools",
       ]),
+      allowPlatformTools:
+        json["allow_platform_tools"] != null
+          ? decodeBoolean(json["allow_platform_tools"], path, "allow_platform_tools")
+          : json["allow_platform_tools"],
       budgets:
         json["budgets"] != null
           ? AiAgentBudgetsDtoSerializer.parse(
@@ -186,6 +198,7 @@ export const UpdateAiAgentRequestSerializer = {
   serialize(value: UpdateAiAgentRequest): any {
     return {
       ...extraProperties(value, [
+        "allowPlatformTools",
         "budgets",
         "context",
         "dataSources",
@@ -204,6 +217,7 @@ export const UpdateAiAgentRequestSerializer = {
         "systemPrompt",
         "tools",
       ]),
+      allow_platform_tools: value.allowPlatformTools,
       budgets:
         value.budgets != null
           ? AiAgentBudgetsDtoSerializer.serialize(value.budgets)

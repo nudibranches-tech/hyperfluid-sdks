@@ -296,6 +296,11 @@ func (c *Client) DevWorkstationsScm() *DevWorkstationsScm {
 	return &DevWorkstationsScm{client: c}
 }
 
+// DevWorkstationsScmCredential returns the dev workstations scm credential API.
+func (c *Client) DevWorkstationsScmCredential() *DevWorkstationsScmCredential {
+	return &DevWorkstationsScmCredential{client: c}
+}
+
 // DevWorkstationsSkillRegistries returns the dev workstations skill registries API.
 func (c *Client) DevWorkstationsSkillRegistries() *DevWorkstationsSkillRegistries {
 	return &DevWorkstationsSkillRegistries{client: c}

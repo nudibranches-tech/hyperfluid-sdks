@@ -26,19 +26,6 @@ public class DevWorkstationsAgentChatTests
     }
 
     [Fact]
-    public async Task ListDevWorkstationAgentFiles()
-    {
-        using var mock = new PerseidMock(200, "application/json", "[{\"name\":\"sample\",\"path\":\"sample\"}]");
-        await mock.Client.DevWorkstationsAgentChat.ListDevWorkstationAgentFilesAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[] { "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/files" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
     public async Task ListDevWorkstationAgentModels()
     {
         using var mock = new PerseidMock(

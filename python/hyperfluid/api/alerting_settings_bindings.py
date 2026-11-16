@@ -81,7 +81,7 @@ class AsyncAlertingSettingsBindings(ApiBaseAsync):
     ) -> None:
         """`PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}`.
 
-        :param channel_ids: Channels that receive this signal. Empty = every enabled channel."""
+        :param channel_ids: Channels that receive this signal. Empty = every enabled channel. An alert rule that names its own channels ignores these."""
         await self._request(
             ApiRequest(
                 method="put",
@@ -172,7 +172,7 @@ class AlertingSettingsBindings(ApiBaseSync):
     ) -> None:
         """`PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}`.
 
-        :param channel_ids: Channels that receive this signal. Empty = every enabled channel."""
+        :param channel_ids: Channels that receive this signal. Empty = every enabled channel. An alert rule that names its own channels ignores these."""
         self._request(
             ApiRequest(
                 method="put",

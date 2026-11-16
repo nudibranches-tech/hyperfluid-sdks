@@ -4,6 +4,9 @@ from __future__ import annotations
 import typing as t
 
 from ..serialization import Discriminator, UnknownVariant
+from .audit_log_event_ai_agent_matrix_relogin_requested_variant import (
+    AuditLogEventAiAgentMatrixReloginRequestedVariant,
+)
 from .audit_log_event_authz_break_glass_used_variant import (
     AuditLogEventAuthzBreakGlassUsedVariant,
 )
@@ -49,6 +52,9 @@ from .audit_log_event_s3_gateway_gate_denied_variant import (
 from .audit_log_event_s3_gateway_session_issued_variant import (
     AuditLogEventS3GatewaySessionIssuedVariant,
 )
+from .audit_log_event_scm_credential_changed_variant import (
+    AuditLogEventScmCredentialChangedVariant,
+)
 from .audit_log_event_security_decision_variant import (
     AuditLogEventSecurityDecisionVariant,
 )
@@ -60,6 +66,9 @@ from .audit_log_event_virtual_machine_console_session_variant import (
 )
 from .audit_log_event_workstation_agent_request_variant import (
     AuditLogEventWorkstationAgentRequestVariant,
+)
+from .audit_log_event_workstation_file_access_variant import (
+    AuditLogEventWorkstationFileAccessVariant,
 )
 from .audit_log_event_workstation_preview_session_variant import (
     AuditLogEventWorkstationPreviewSessionVariant,
@@ -84,12 +93,15 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventWorkstationAgentRequestVariant
     | AuditLogEventWorkstationTerminalCommandVariant
     | AuditLogEventWorkstationPreviewSessionVariant
+    | AuditLogEventWorkstationFileAccessVariant
     | AuditLogEventManagedPostgresqlImportCreatedVariant
     | AuditLogEventVirtualMachineConsoleSessionVariant
     | AuditLogEventContainerAppImageSyncedVariant
     | AuditLogEventObjectStorageOwnerKeyRevealedVariant
     | AuditLogEventObjectStorageUsageCollectedVariant
     | AuditLogEventObjectStorageReplicatedVariant
+    | AuditLogEventScmCredentialChangedVariant
+    | AuditLogEventAiAgentMatrixReloginRequestedVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -109,12 +121,15 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "workstation_agent_request": AuditLogEventWorkstationAgentRequestVariant,
             "workstation_terminal_command": AuditLogEventWorkstationTerminalCommandVariant,
             "workstation_preview_session": AuditLogEventWorkstationPreviewSessionVariant,
+            "workstation_file_access": AuditLogEventWorkstationFileAccessVariant,
             "managed_postgresql_import_created": AuditLogEventManagedPostgresqlImportCreatedVariant,
             "virtual_machine_console_session": AuditLogEventVirtualMachineConsoleSessionVariant,
             "container_app_image_synced": AuditLogEventContainerAppImageSyncedVariant,
             "object_storage_owner_key_revealed": AuditLogEventObjectStorageOwnerKeyRevealedVariant,
             "object_storage_usage_collected": AuditLogEventObjectStorageUsageCollectedVariant,
             "object_storage_replicated": AuditLogEventObjectStorageReplicatedVariant,
+            "scm_credential_changed": AuditLogEventScmCredentialChangedVariant,
+            "ai_agent_matrix_relogin_requested": AuditLogEventAiAgentMatrixReloginRequestedVariant,
         },
     ),
 ]

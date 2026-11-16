@@ -17,6 +17,9 @@ class QuotaProfileResponse(BaseModel):
 
     id: UUID
 
+    is_default: bool
+    """The plan organizations created without one are placed on."""
+
     max_api_calls_daily: int
 
     max_api_keys: int
@@ -57,6 +60,8 @@ class QuotaProfileResponse(BaseModel):
     max_users: int
 
     max_vcpu: int
+
+    max_virtual_machines: int
 
     name: str
 

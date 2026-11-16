@@ -82,8 +82,9 @@ public final class GcStatusResponse {
     }
 
     /**
-     * Result of the most-recent GC job: <code>"Running"</code>, <code>"Succeeded"</code>, or <code>
-     * "Failed"</code>. <code>null</code> until the first GC run is recorded.
+     * Result of the most-recent GC job: <code>"WaitingForBackup"</code>, <code>"Running"</code>,
+     * <code>"Succeeded"</code>, or <code>"Failed"</code>. <code>null</code> until the first GC run
+     * is recorded.
      *
      * @return the value, empty when unset or null
      */
@@ -187,8 +188,9 @@ public final class GcStatusResponse {
         private Builder() {}
 
         /**
-         * Result of the most-recent GC job: <code>"Running"</code>, <code>"Succeeded"</code>, or
-         * <code>"Failed"</code>. <code>null</code> until the first GC run is recorded.
+         * Result of the most-recent GC job: <code>"WaitingForBackup"</code>, <code>"Running"</code>
+         * , <code>"Succeeded"</code>, or <code>"Failed"</code>. <code>null</code> until the first
+         * GC run is recorded.
          *
          * @param lastGcResult the value, null to send an explicit {@code null}
          * @return this builder

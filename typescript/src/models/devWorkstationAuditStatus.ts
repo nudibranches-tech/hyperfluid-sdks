@@ -9,6 +9,12 @@ import { type PreviewPosture, PreviewPostureSerializer } from "./previewPosture.
 export interface DevWorkstationAuditStatus {
   /** Requests sent to the agent are recorded. */
   agentRequestsRecorded: boolean;
+  /**
+   * The IDE's file operations (read, write, upload, download, move, delete,
+   * search) are recorded as metadata: who touched which path, how many
+   * bytes, never the content.
+   */
+  fileAccessRecorded: boolean;
   previewPosture: PreviewPosture | (string & {});
   /** Is anything at all being recorded on this workstation? */
   recording: boolean;
@@ -25,6 +31,7 @@ export const DevWorkstationAuditStatusSerializer = {
     return {
       ...extraProperties(json, [
         "agent_requests_recorded",
+        "file_access_recorded",
         "preview_posture",
         "recording",
         "retention_days",
@@ -34,6 +41,11 @@ export const DevWorkstationAuditStatusSerializer = {
         json["agent_requests_recorded"],
         path,
         "agent_requests_recorded"
+      ),
+      fileAccessRecorded: decodeBoolean(
+        json["file_access_recorded"],
+        path,
+        "file_access_recorded"
       ),
       previewPosture: PreviewPostureSerializer.parse(
         json["preview_posture"],
@@ -56,12 +68,14 @@ export const DevWorkstationAuditStatusSerializer = {
     return {
       ...extraProperties(value, [
         "agentRequestsRecorded",
+        "fileAccessRecorded",
         "previewPosture",
         "recording",
         "retentionDays",
         "terminalCommandsRecorded",
       ]),
       agent_requests_recorded: value.agentRequestsRecorded,
+      file_access_recorded: value.fileAccessRecorded,
       preview_posture: PreviewPostureSerializer.serialize(value.previewPosture),
       recording: value.recording,
       retention_days: value.retentionDays,

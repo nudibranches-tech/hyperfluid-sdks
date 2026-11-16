@@ -62,7 +62,8 @@ public final class SetBindingsBody {
     }
 
     /**
-     * Channels that receive this signal. Empty = every enabled channel.
+     * Channels that receive this signal. Empty = every enabled channel. An alert rule that names
+     * its own channels ignores these.
      *
      * @return the value, never null
      */
@@ -125,7 +126,8 @@ public final class SetBindingsBody {
         private Builder() {}
 
         /**
-         * Channels that receive this signal. Empty = every enabled channel.
+         * Channels that receive this signal. Empty = every enabled channel. An alert rule that
+         * names its own channels ignores these.
          *
          * @param channelIds the value
          * @return this builder

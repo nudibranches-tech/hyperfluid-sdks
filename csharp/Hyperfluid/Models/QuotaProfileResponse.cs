@@ -20,6 +20,12 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
 
+    /// <summary>
+    /// The plan organizations created without one are placed on.
+    /// </summary>
+    [JsonPropertyName("is_default")]
+    public required bool IsDefault { get; init; }
+
     /// <summary>The <c>max_api_calls_daily</c> property.</summary>
     [JsonPropertyName("max_api_calls_daily")]
     public required long MaxApiCallsDaily { get; init; }
@@ -100,6 +106,10 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("max_vcpu")]
     public required int MaxVcpu { get; init; }
 
+    /// <summary>The <c>max_virtual_machines</c> property.</summary>
+    [JsonPropertyName("max_virtual_machines")]
+    public required int MaxVirtualMachines { get; init; }
+
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -123,6 +133,7 @@ public sealed partial record QuotaProfileResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(IsDefault, other.IsDefault)
         && global::Hyperfluid.Equality.Equal(MaxApiCallsDaily, other.MaxApiCallsDaily)
         && global::Hyperfluid.Equality.Equal(MaxApiKeys, other.MaxApiKeys)
         && global::Hyperfluid.Equality.Equal(MaxDataDocks, other.MaxDataDocks)
@@ -141,6 +152,7 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(MaxStorageGb, other.MaxStorageGb)
         && global::Hyperfluid.Equality.Equal(MaxUsers, other.MaxUsers)
         && global::Hyperfluid.Equality.Equal(MaxVcpu, other.MaxVcpu)
+        && global::Hyperfluid.Equality.Equal(MaxVirtualMachines, other.MaxVirtualMachines)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
         && global::Hyperfluid.Equality.Equal(StorageLimits, other.StorageLimits)
@@ -152,6 +164,7 @@ public sealed partial record QuotaProfileResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(IsDefault));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxApiCallsDaily));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxApiKeys));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxDataDocks));
@@ -170,6 +183,7 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MaxStorageGb));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxUsers));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxVcpu));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxVirtualMachines));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageLimits));

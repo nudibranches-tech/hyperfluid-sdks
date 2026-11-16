@@ -4,6 +4,7 @@ import {
   decodeBoolean,
   decodeDateTime,
   decodeInteger,
+  decodeList,
   decodeNumber,
   decodeObject,
   decodePath,
@@ -16,6 +17,11 @@ import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
  * pending/firing from raw timestamps itself.
  */
 export interface AlertRuleDto {
+  /**
+   * Notification channels this rule delivers to. Empty: the rule follows
+   * its signal's routing (the bindings, else every enabled channel).
+   */
+  channelIds: string[];
   comparator: Comparator | (string & {});
   createdAt: Date;
   criticalValue?: number | null | undefined;
@@ -44,6 +50,7 @@ export const AlertRuleDtoSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "channel_ids",
         "comparator",
         "created_at",
         "critical_value",
@@ -61,6 +68,12 @@ export const AlertRuleDtoSerializer = {
         "updated_at",
         "warning_value",
       ]),
+      channelIds: decodeList(
+        json["channel_ids"],
+        path,
+        "channel_ids",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
       comparator: ComparatorSerializer.parse(
         json["comparator"],
         decodePath(path, "comparator")
@@ -101,6 +114,7 @@ export const AlertRuleDtoSerializer = {
   serialize(value: AlertRuleDto): any {
     return {
       ...extraProperties(value, [
+        "channelIds",
         "comparator",
         "createdAt",
         "criticalValue",
@@ -118,6 +132,7 @@ export const AlertRuleDtoSerializer = {
         "updatedAt",
         "warningValue",
       ]),
+      channel_ids: value.channelIds,
       comparator: ComparatorSerializer.serialize(value.comparator),
       created_at: value.createdAt,
       critical_value: value.criticalValue,

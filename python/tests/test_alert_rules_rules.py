@@ -13,7 +13,7 @@ class AlertRulesRulesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"comparator":"lt","created_at":"2024-03-15T10:30:45.123+02:00","enabled":true,"for_seconds":-2147483648,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","panel_id":"sample","resource_kind":"model","resource_name":"sample","resource_ref":"sample","state":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}]',
+            '[{"channel_ids":["00000000-0000-0000-0000-000000000000"],"comparator":"gt","created_at":"2023-12-31T23:59:59.999-05:30","enabled":false,"for_seconds":2147483647,"id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","panel_id":"sample","resource_kind":"hf_rabbitmq","resource_name":"sample","resource_ref":"sample","state":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}]',
         )
         call(
             client.alert_rules.rules.list, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6")
@@ -29,14 +29,14 @@ class AlertRulesRulesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"comparator":"lt","created_at":"2024-03-15T10:30:45.123+02:00","enabled":true,"for_seconds":-2147483648,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","panel_id":"sample","resource_kind":"model","resource_name":"sample","resource_ref":"sample","state":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"channel_ids":["00000000-0000-0000-0000-000000000000"],"comparator":"gt","created_at":"2023-12-31T23:59:59.999-05:30","enabled":false,"for_seconds":2147483647,"id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","panel_id":"sample","resource_kind":"hf_rabbitmq","resource_name":"sample","resource_ref":"sample","state":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.alert_rules.rules.create,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 AlertRuleBody,
-                '{"comparator":"lt","panel_id":"sample","resource_kind":"postgres","resource_name":"sample","resource_ref":"sample"}',
+                '{"comparator":"gt","panel_id":"sample","resource_kind":"trino","resource_name":"sample","resource_ref":"sample"}',
             ),
         )
         self.assertEqual(
@@ -50,7 +50,7 @@ class AlertRulesRulesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"comparator":"lt","created_at":"2024-03-15T10:30:45.123+02:00","enabled":true,"for_seconds":-2147483648,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","panel_id":"sample","resource_kind":"model","resource_name":"sample","resource_ref":"sample","state":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"channel_ids":["00000000-0000-0000-0000-000000000000"],"comparator":"gt","created_at":"2023-12-31T23:59:59.999-05:30","enabled":false,"for_seconds":2147483647,"id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","panel_id":"sample","resource_kind":"hf_rabbitmq","resource_name":"sample","resource_ref":"sample","state":"sample","updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.alert_rules.rules.update,
@@ -58,7 +58,7 @@ class AlertRulesRulesTest(unittest.TestCase):
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 AlertRuleBody,
-                '{"comparator":"lt","panel_id":"sample","resource_kind":"postgres","resource_name":"sample","resource_ref":"sample"}',
+                '{"comparator":"gt","panel_id":"sample","resource_kind":"trino","resource_name":"sample","resource_ref":"sample"}',
             ),
         )
         self.assertEqual(

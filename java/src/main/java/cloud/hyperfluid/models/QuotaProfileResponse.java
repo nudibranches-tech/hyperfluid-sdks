@@ -35,6 +35,9 @@ public final class QuotaProfileResponse {
     @JsonProperty("id")
     private UUID id;
 
+    @JsonProperty("is_default")
+    private Boolean isDefault;
+
     @JsonProperty("max_api_calls_daily")
     private Long maxApiCallsDaily;
 
@@ -89,6 +92,9 @@ public final class QuotaProfileResponse {
     @JsonProperty("max_vcpu")
     private Integer maxVcpu;
 
+    @JsonProperty("max_virtual_machines")
+    private Integer maxVirtualMachines;
+
     @JsonProperty("name")
     private String name;
 
@@ -105,6 +111,7 @@ public final class QuotaProfileResponse {
     private QuotaProfileResponse(Builder builder) {
         this.description = builder.description;
         this.id = builder.id;
+        this.isDefault = builder.isDefault;
         this.maxApiCallsDaily = builder.maxApiCallsDaily;
         this.maxApiKeys = builder.maxApiKeys;
         this.maxDataDocks = builder.maxDataDocks;
@@ -123,6 +130,7 @@ public final class QuotaProfileResponse {
         this.maxStorageGb = builder.maxStorageGb;
         this.maxUsers = builder.maxUsers;
         this.maxVcpu = builder.maxVcpu;
+        this.maxVirtualMachines = builder.maxVirtualMachines;
         this.name = builder.name;
         this.slug = builder.slug;
         this.storageLimits = builder.storageLimits;
@@ -147,6 +155,7 @@ public final class QuotaProfileResponse {
         Builder builder = new Builder();
         builder.description = description;
         builder.id = id;
+        builder.isDefault = isDefault;
         builder.maxApiCallsDaily = maxApiCallsDaily;
         builder.maxApiKeys = maxApiKeys;
         builder.maxDataDocks = maxDataDocks;
@@ -165,6 +174,7 @@ public final class QuotaProfileResponse {
         builder.maxStorageGb = maxStorageGb;
         builder.maxUsers = maxUsers;
         builder.maxVcpu = maxVcpu;
+        builder.maxVirtualMachines = maxVirtualMachines;
         builder.name = name;
         builder.slug = slug;
         builder.storageLimits = storageLimits;
@@ -188,6 +198,15 @@ public final class QuotaProfileResponse {
      */
     public UUID id() {
         return Utils.required(id, "id");
+    }
+
+    /**
+     * The plan organizations created without one are placed on.
+     *
+     * @return the value, never null
+     */
+    public Boolean isDefault() {
+        return Utils.required(isDefault, "is_default");
     }
 
     /**
@@ -354,6 +373,15 @@ public final class QuotaProfileResponse {
     }
 
     /**
+     * The {@code max_virtual_machines} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxVirtualMachines() {
+        return Utils.required(maxVirtualMachines, "max_virtual_machines");
+    }
+
+    /**
      * The {@code name} property.
      *
      * @return the value, never null
@@ -410,6 +438,7 @@ public final class QuotaProfileResponse {
         QuotaProfileResponse that = (QuotaProfileResponse) o;
         return Objects.equals(description, that.description)
                 && Objects.equals(id, that.id)
+                && Objects.equals(isDefault, that.isDefault)
                 && Objects.equals(maxApiCallsDaily, that.maxApiCallsDaily)
                 && Objects.equals(maxApiKeys, that.maxApiKeys)
                 && Objects.equals(maxDataDocks, that.maxDataDocks)
@@ -428,6 +457,7 @@ public final class QuotaProfileResponse {
                 && Objects.equals(maxStorageGb, that.maxStorageGb)
                 && Objects.equals(maxUsers, that.maxUsers)
                 && Objects.equals(maxVcpu, that.maxVcpu)
+                && Objects.equals(maxVirtualMachines, that.maxVirtualMachines)
                 && Objects.equals(name, that.name)
                 && Objects.equals(slug, that.slug)
                 && Objects.equals(storageLimits, that.storageLimits)
@@ -439,6 +469,7 @@ public final class QuotaProfileResponse {
         return Objects.hash(
                 description,
                 id,
+                isDefault,
                 maxApiCallsDaily,
                 maxApiKeys,
                 maxDataDocks,
@@ -457,6 +488,7 @@ public final class QuotaProfileResponse {
                 maxStorageGb,
                 maxUsers,
                 maxVcpu,
+                maxVirtualMachines,
                 name,
                 slug,
                 storageLimits,
@@ -470,6 +502,8 @@ public final class QuotaProfileResponse {
                 + description
                 + ", id="
                 + id
+                + ", isDefault="
+                + isDefault
                 + ", maxApiCallsDaily="
                 + maxApiCallsDaily
                 + ", maxApiKeys="
@@ -506,6 +540,8 @@ public final class QuotaProfileResponse {
                 + maxUsers
                 + ", maxVcpu="
                 + maxVcpu
+                + ", maxVirtualMachines="
+                + maxVirtualMachines
                 + ", name="
                 + name
                 + ", slug="
@@ -521,6 +557,7 @@ public final class QuotaProfileResponse {
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
         private UUID id;
+        private Boolean isDefault;
         private Long maxApiCallsDaily;
         private Integer maxApiKeys;
         private Integer maxDataDocks;
@@ -539,6 +576,7 @@ public final class QuotaProfileResponse {
         private Integer maxStorageGb;
         private Integer maxUsers;
         private Integer maxVcpu;
+        private Integer maxVirtualMachines;
         private String name;
         private String slug;
         private StorageLimits storageLimits;
@@ -565,6 +603,17 @@ public final class QuotaProfileResponse {
          */
         public Builder id(UUID id) {
             this.id = id;
+            return this;
+        }
+
+        /**
+         * The plan organizations created without one are placed on.
+         *
+         * @param isDefault the value
+         * @return this builder
+         */
+        public Builder isDefault(Boolean isDefault) {
+            this.isDefault = isDefault;
             return this;
         }
 
@@ -769,6 +818,17 @@ public final class QuotaProfileResponse {
         }
 
         /**
+         * The {@code max_virtual_machines} property.
+         *
+         * @param maxVirtualMachines the value
+         * @return this builder
+         */
+        public Builder maxVirtualMachines(Integer maxVirtualMachines) {
+            this.maxVirtualMachines = maxVirtualMachines;
+            return this;
+        }
+
+        /**
          * The {@code name} property.
          *
          * @param name the value
@@ -843,6 +903,7 @@ public final class QuotaProfileResponse {
          */
         public QuotaProfileResponse build() {
             Utils.checkRequired(id, "id");
+            Utils.checkRequired(isDefault, "is_default");
             Utils.checkRequired(maxApiCallsDaily, "max_api_calls_daily");
             Utils.checkRequired(maxApiKeys, "max_api_keys");
             Utils.checkRequired(maxDataDocks, "max_data_docks");
@@ -861,6 +922,7 @@ public final class QuotaProfileResponse {
             Utils.checkRequired(maxStorageGb, "max_storage_gb");
             Utils.checkRequired(maxUsers, "max_users");
             Utils.checkRequired(maxVcpu, "max_vcpu");
+            Utils.checkRequired(maxVirtualMachines, "max_virtual_machines");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(slug, "slug");
             return new QuotaProfileResponse(this);

@@ -9,7 +9,6 @@ import cloud.hyperfluid.models.AgentMode;
 import cloud.hyperfluid.models.CatalogItem;
 import cloud.hyperfluid.models.ModelOption;
 import cloud.hyperfluid.models.PendingPermission;
-import cloud.hyperfluid.models.WorkstationFile;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -26,6 +25,8 @@ import java.util.UUID;
 public final class DevWorkstationsAgentChat {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
+
+    private final DevWorkstationsAgentChatFiles files;
 
     private final DevWorkstationsAgentChatPermissionPolicy permissionPolicy;
 
@@ -44,6 +45,8 @@ public final class DevWorkstationsAgentChat {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
 
+        this.files = new DevWorkstationsAgentChatFiles(client);
+
         this.permissionPolicy = new DevWorkstationsAgentChatPermissionPolicy(client);
 
         this.questions = new DevWorkstationsAgentChatQuestions(client);
@@ -60,6 +63,15 @@ public final class DevWorkstationsAgentChat {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code files} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsAgentChatFiles files() {
+        return files;
     }
 
     /**
@@ -135,89 +147,6 @@ public final class DevWorkstationsAgentChat {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(new TypeReference<List<CatalogItem>>() {});
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @return the response body
-     */
-    public List<WorkstationFile> listDevWorkstationAgentFiles(final UUID id) {
-        return listDevWorkstationAgentFiles(
-                id,
-                DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public List<WorkstationFile> listDevWorkstationAgentFiles(
-            final UUID id,
-            final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options) {
-        return listDevWorkstationAgentFiles(id, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<WorkstationFile> listDevWorkstationAgentFiles(
-            final UUID id, final RequestOptions requestOptions) {
-        return listDevWorkstationAgentFiles(
-                id,
-                DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<WorkstationFile> listDevWorkstationAgentFiles(
-            final UUID id,
-            final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListDevWorkstationAgentFiles(id, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<WorkstationFile>> exchangeListDevWorkstationAgentFiles(
-            final UUID id,
-            final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("agent/files");
-        String value1 = options.query().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("query", value1);
-        }
-        String value2 = options.repo().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("repo", value2);
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "502")
-                .options(requestOptions)
-                .returning(new TypeReference<List<WorkstationFile>>() {});
     }
 
     /**
@@ -343,6 +272,15 @@ public final class DevWorkstationsAgentChat {
         private WithRawResponse() {}
 
         /**
+         * The {@code files} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsAgentChatFiles.WithRawResponse files() {
+            return DevWorkstationsAgentChat.this.files.withRawResponse();
+        }
+
+        /**
          * The {@code permission_policy} operations.
          *
          * @return the operations
@@ -399,64 +337,6 @@ public final class DevWorkstationsAgentChat {
                 final UUID id, final RequestOptions requestOptions) {
             return DevWorkstationsAgentChat.this
                     .exchangeListDevWorkstationAgentCatalog(id, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<WorkstationFile>> listDevWorkstationAgentFiles(final UUID id) {
-            return listDevWorkstationAgentFiles(
-                    id,
-                    DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<WorkstationFile>> listDevWorkstationAgentFiles(
-                final UUID id,
-                final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options) {
-            return listDevWorkstationAgentFiles(id, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<WorkstationFile>> listDevWorkstationAgentFiles(
-                final UUID id, final RequestOptions requestOptions) {
-            return listDevWorkstationAgentFiles(
-                    id,
-                    DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<WorkstationFile>> listDevWorkstationAgentFiles(
-                final UUID id,
-                final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsAgentChat.this
-                    .exchangeListDevWorkstationAgentFiles(id, options, requestOptions)
                     .sendRaw();
         }
 

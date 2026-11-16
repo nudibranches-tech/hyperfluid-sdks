@@ -47,6 +47,8 @@ type AuditLogEvent struct {
 	WorkstationTerminalCommand *AuditLogEventWorkstationTerminalCommandVariant `json:"-"`
 	// WorkstationPreviewSession is set when Type is AuditLogEventWorkstationPreviewSession.
 	WorkstationPreviewSession *AuditLogEventWorkstationPreviewSessionVariant `json:"-"`
+	// WorkstationFileAccess is set when Type is AuditLogEventWorkstationFileAccess.
+	WorkstationFileAccess *AuditLogEventWorkstationFileAccessVariant `json:"-"`
 	// ManagedPostgresqlImportCreated is set when Type is AuditLogEventManagedPostgresqlImportCreated.
 	ManagedPostgresqlImportCreated *AuditLogEventManagedPostgresqlImportCreatedVariant `json:"-"`
 	// VirtualMachineConsoleSession is set when Type is AuditLogEventVirtualMachineConsoleSession.
@@ -59,6 +61,10 @@ type AuditLogEvent struct {
 	ObjectStorageUsageCollected *AuditLogEventObjectStorageUsageCollectedVariant `json:"-"`
 	// ObjectStorageReplicated is set when Type is AuditLogEventObjectStorageReplicated.
 	ObjectStorageReplicated *AuditLogEventObjectStorageReplicatedVariant `json:"-"`
+	// ScmCredentialChanged is set when Type is AuditLogEventScmCredentialChanged.
+	ScmCredentialChanged *AuditLogEventScmCredentialChangedVariant `json:"-"`
+	// AiAgentMatrixReloginRequested is set when Type is AuditLogEventAiAgentMatrixReloginRequested.
+	AiAgentMatrixReloginRequested *AuditLogEventAiAgentMatrixReloginRequestedVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -88,12 +94,15 @@ const (
 	AuditLogEventWorkstationAgentRequest        AuditLogEventDiscriminator = "workstation_agent_request"
 	AuditLogEventWorkstationTerminalCommand     AuditLogEventDiscriminator = "workstation_terminal_command"
 	AuditLogEventWorkstationPreviewSession      AuditLogEventDiscriminator = "workstation_preview_session"
+	AuditLogEventWorkstationFileAccess          AuditLogEventDiscriminator = "workstation_file_access"
 	AuditLogEventManagedPostgresqlImportCreated AuditLogEventDiscriminator = "managed_postgresql_import_created"
 	AuditLogEventVirtualMachineConsoleSession   AuditLogEventDiscriminator = "virtual_machine_console_session"
 	AuditLogEventContainerAppImageSynced        AuditLogEventDiscriminator = "container_app_image_synced"
 	AuditLogEventObjectStorageOwnerKeyRevealed  AuditLogEventDiscriminator = "object_storage_owner_key_revealed"
 	AuditLogEventObjectStorageUsageCollected    AuditLogEventDiscriminator = "object_storage_usage_collected"
 	AuditLogEventObjectStorageReplicated        AuditLogEventDiscriminator = "object_storage_replicated"
+	AuditLogEventScmCredentialChanged           AuditLogEventDiscriminator = "scm_credential_changed"
+	AuditLogEventAiAgentMatrixReloginRequested  AuditLogEventDiscriminator = "ai_agent_matrix_relogin_requested"
 )
 
 // NewAuditLogEventDataDockOpaEvaluation builds a AuditLogEvent holding the data_dock_opa_evaluation variant.
@@ -171,6 +180,11 @@ func NewAuditLogEventWorkstationPreviewSession(value AuditLogEventWorkstationPre
 	return AuditLogEvent{Type: AuditLogEventWorkstationPreviewSession, WorkstationPreviewSession: &value}
 }
 
+// NewAuditLogEventWorkstationFileAccess builds a AuditLogEvent holding the workstation_file_access variant.
+func NewAuditLogEventWorkstationFileAccess(value AuditLogEventWorkstationFileAccessVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventWorkstationFileAccess, WorkstationFileAccess: &value}
+}
+
 // NewAuditLogEventManagedPostgresqlImportCreated builds a AuditLogEvent holding the managed_postgresql_import_created variant.
 func NewAuditLogEventManagedPostgresqlImportCreated(value AuditLogEventManagedPostgresqlImportCreatedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventManagedPostgresqlImportCreated, ManagedPostgresqlImportCreated: &value}
@@ -201,13 +215,23 @@ func NewAuditLogEventObjectStorageReplicated(value AuditLogEventObjectStorageRep
 	return AuditLogEvent{Type: AuditLogEventObjectStorageReplicated, ObjectStorageReplicated: &value}
 }
 
+// NewAuditLogEventScmCredentialChanged builds a AuditLogEvent holding the scm_credential_changed variant.
+func NewAuditLogEventScmCredentialChanged(value AuditLogEventScmCredentialChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventScmCredentialChanged, ScmCredentialChanged: &value}
+}
+
+// NewAuditLogEventAiAgentMatrixReloginRequested builds a AuditLogEvent holding the ai_agent_matrix_relogin_requested variant.
+func NewAuditLogEventAiAgentMatrixReloginRequested(value AuditLogEventAiAgentMatrixReloginRequestedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventAiAgentMatrixReloginRequested, AiAgentMatrixReloginRequested: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the AuditLogEvent* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested:
 		return true
 	}
 	return false
@@ -301,6 +325,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "workstation_preview_session", u.WorkstationPreviewSession)
+	case AuditLogEventWorkstationFileAccess:
+		if u.WorkstationFileAccess == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "workstation_file_access", u.WorkstationFileAccess)
 	case AuditLogEventManagedPostgresqlImportCreated:
 		if u.ManagedPostgresqlImportCreated == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -331,6 +360,16 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "object_storage_replicated", u.ObjectStorageReplicated)
+	case AuditLogEventScmCredentialChanged:
+		if u.ScmCredentialChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "scm_credential_changed", u.ScmCredentialChanged)
+	case AuditLogEventAiAgentMatrixReloginRequested:
+		if u.AiAgentMatrixReloginRequested == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "ai_agent_matrix_relogin_requested", u.AiAgentMatrixReloginRequested)
 	}
 
 	if len(u.raw) > 0 {
@@ -403,6 +442,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventWorkstationPreviewSession:
 		u.WorkstationPreviewSession = new(AuditLogEventWorkstationPreviewSessionVariant)
 		return json.Unmarshal(data, u.WorkstationPreviewSession)
+	case AuditLogEventWorkstationFileAccess:
+		u.WorkstationFileAccess = new(AuditLogEventWorkstationFileAccessVariant)
+		return json.Unmarshal(data, u.WorkstationFileAccess)
 	case AuditLogEventManagedPostgresqlImportCreated:
 		u.ManagedPostgresqlImportCreated = new(AuditLogEventManagedPostgresqlImportCreatedVariant)
 		return json.Unmarshal(data, u.ManagedPostgresqlImportCreated)
@@ -421,6 +463,12 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventObjectStorageReplicated:
 		u.ObjectStorageReplicated = new(AuditLogEventObjectStorageReplicatedVariant)
 		return json.Unmarshal(data, u.ObjectStorageReplicated)
+	case AuditLogEventScmCredentialChanged:
+		u.ScmCredentialChanged = new(AuditLogEventScmCredentialChangedVariant)
+		return json.Unmarshal(data, u.ScmCredentialChanged)
+	case AuditLogEventAiAgentMatrixReloginRequested:
+		u.AiAgentMatrixReloginRequested = new(AuditLogEventAiAgentMatrixReloginRequestedVariant)
+		return json.Unmarshal(data, u.AiAgentMatrixReloginRequested)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

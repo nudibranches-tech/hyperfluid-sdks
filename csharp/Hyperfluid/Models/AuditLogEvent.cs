@@ -218,6 +218,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventWorkstationPreviewSessionVariant value) =>
         new WorkstationPreviewSession(value);
 
+    /// <summary>The <c>workstation_file_access</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record WorkstationFileAccess(AuditLogEventWorkstationFileAccessVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "workstation_file_access";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="WorkstationFileAccess"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventWorkstationFileAccessVariant value) =>
+        new WorkstationFileAccess(value);
+
     /// <summary>The <c>managed_postgresql_import_created</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record ManagedPostgresqlImportCreated(AuditLogEventManagedPostgresqlImportCreatedVariant Value)
@@ -300,6 +313,33 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventObjectStorageReplicatedVariant value) =>
         new ObjectStorageReplicated(value);
 
+    /// <summary>The <c>scm_credential_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ScmCredentialChanged(AuditLogEventScmCredentialChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "scm_credential_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ScmCredentialChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventScmCredentialChangedVariant value) =>
+        new ScmCredentialChanged(value);
+
+    /// <summary>The <c>ai_agent_matrix_relogin_requested</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AiAgentMatrixReloginRequested(AuditLogEventAiAgentMatrixReloginRequestedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "ai_agent_matrix_relogin_requested";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AiAgentMatrixReloginRequested"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAiAgentMatrixReloginRequestedVariant value) =>
+        new AiAgentMatrixReloginRequested(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -373,6 +413,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "workstation_preview_session" => new AuditLogEvent.WorkstationPreviewSession(
                 Json.Deserialize<AuditLogEventWorkstationPreviewSessionVariant>(root, options)
             ),
+            "workstation_file_access" => new AuditLogEvent.WorkstationFileAccess(
+                Json.Deserialize<AuditLogEventWorkstationFileAccessVariant>(root, options)
+            ),
             "managed_postgresql_import_created" => new AuditLogEvent.ManagedPostgresqlImportCreated(
                 Json.Deserialize<AuditLogEventManagedPostgresqlImportCreatedVariant>(root, options)
             ),
@@ -390,6 +433,12 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "object_storage_replicated" => new AuditLogEvent.ObjectStorageReplicated(
                 Json.Deserialize<AuditLogEventObjectStorageReplicatedVariant>(root, options)
+            ),
+            "scm_credential_changed" => new AuditLogEvent.ScmCredentialChanged(
+                Json.Deserialize<AuditLogEventScmCredentialChangedVariant>(root, options)
+            ),
+            "ai_agent_matrix_relogin_requested" => new AuditLogEvent.AiAgentMatrixReloginRequested(
+                Json.Deserialize<AuditLogEventAiAgentMatrixReloginRequestedVariant>(root, options)
             ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
@@ -450,6 +499,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.WorkstationPreviewSession variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.WorkstationFileAccess variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.ManagedPostgresqlImportCreated variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
@@ -466,6 +518,12 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.ObjectStorageReplicated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ScmCredentialChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AiAgentMatrixReloginRequested variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

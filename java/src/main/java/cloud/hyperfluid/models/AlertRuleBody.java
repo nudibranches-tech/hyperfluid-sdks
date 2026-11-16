@@ -13,11 +13,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Write payload; maps 1:1 to [<code>AlertRuleInput</code>].
@@ -31,6 +34,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AlertRuleBody {
+    @JsonProperty("channel_ids")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<UUID>> channelIds = JsonField.missing();
+
     @JsonProperty("comparator")
     private Comparator comparator;
 
@@ -65,6 +72,7 @@ public final class AlertRuleBody {
     private AlertRuleBody() {}
 
     private AlertRuleBody(Builder builder) {
+        this.channelIds = builder.channelIds.map(Utils::copyList);
         this.comparator = builder.comparator;
         this.criticalValue = builder.criticalValue;
         this.enabled = builder.enabled;
@@ -93,6 +101,7 @@ public final class AlertRuleBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.channelIds = channelIds.map(Utils::mutableList);
         builder.comparator = comparator;
         builder.criticalValue = criticalValue;
         builder.enabled = enabled;
@@ -104,6 +113,16 @@ public final class AlertRuleBody {
         builder.warningValue = warningValue;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Notification channels of the organization this rule delivers to. Omitted: unchanged on
+     * update, none on create. <code>[]</code>: the rule follows its signal's routing again.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<UUID>> channelIds() {
+        return channelIds.asOptional();
     }
 
     /**
@@ -218,7 +237,8 @@ public final class AlertRuleBody {
             return false;
         }
         AlertRuleBody that = (AlertRuleBody) o;
-        return Objects.equals(comparator, that.comparator)
+        return Objects.equals(channelIds, that.channelIds)
+                && Objects.equals(comparator, that.comparator)
                 && Objects.equals(criticalValue, that.criticalValue)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(forSeconds, that.forSeconds)
@@ -233,6 +253,7 @@ public final class AlertRuleBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                channelIds,
                 comparator,
                 criticalValue,
                 enabled,
@@ -248,7 +269,9 @@ public final class AlertRuleBody {
     @Override
     public String toString() {
         return "AlertRuleBody{"
-                + "comparator="
+                + "channelIds="
+                + channelIds
+                + ", comparator="
                 + comparator
                 + ", criticalValue="
                 + criticalValue
@@ -273,6 +296,7 @@ public final class AlertRuleBody {
 
     /** Builds {@link AlertRuleBody}. */
     public static final class Builder {
+        private JsonField<List<UUID>> channelIds = JsonField.missing();
         private Comparator comparator;
         private JsonField<Double> criticalValue = JsonField.missing();
         private Boolean enabled;
@@ -285,6 +309,34 @@ public final class AlertRuleBody {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Notification channels of the organization this rule delivers to. Omitted: unchanged on
+         * update, none on create. <code>[]</code>: the rule follows its signal's routing again.
+         *
+         * @param channelIds the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder channelIds(List<UUID> channelIds) {
+            this.channelIds = JsonField.ofNullable(Utils.mutableList(channelIds));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code channel_ids}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addChannelIdsItem(UUID item) {
+            List<UUID> items = this.channelIds.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.channelIds = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
 
         /**
          * The {@code comparator} property.

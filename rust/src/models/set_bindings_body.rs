@@ -2,7 +2,8 @@
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct SetBindingsBody {
-    /// Channels that receive this signal. Empty = every enabled channel.
+    /// Channels that receive this signal. Empty = every enabled channel. An
+    /// alert rule that names its own channels ignores these.
     pub channel_ids: Vec<uuid::Uuid>,
 
     /// Properties this version of the SDK does not know, sent back as received.

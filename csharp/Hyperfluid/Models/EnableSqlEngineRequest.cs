@@ -22,8 +22,9 @@ public sealed partial record EnableSqlEngineRequest
 {
     /// <summary>
     /// Name of the HFBucket to create/reuse for the Iceberg warehouse
-    /// (only used when <c>seed_demo_catalog = true</c>). Defaults to
-    /// <c>"demo-iceberg"</c>.
+    /// (only used when <c>seed_demo_catalog = true</c>). Defaults to the
+    /// environment's own <c>"&lt;environment slug&gt;-demo-iceberg"</c>, under the
+    /// organization prefix on an <c>s3</c> zone.
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public string? BucketName { get; init; }

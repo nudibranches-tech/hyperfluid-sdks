@@ -67,6 +67,9 @@ class AiAgentResponse(BaseModel):
 
     updated_at: datetime
 
+    allow_platform_tools: bool | None = None
+    """The chat channels may drive general `hfctl` (ADR-0058 §3)."""
+
     context: str | None = None
 
     decisions: AiAgentDecisionsDto | None = None

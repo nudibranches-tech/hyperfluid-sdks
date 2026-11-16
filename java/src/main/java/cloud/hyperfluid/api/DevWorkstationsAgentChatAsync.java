@@ -7,7 +7,6 @@ import cloud.hyperfluid.models.AgentMode;
 import cloud.hyperfluid.models.CatalogItem;
 import cloud.hyperfluid.models.ModelOption;
 import cloud.hyperfluid.models.PendingPermission;
-import cloud.hyperfluid.models.WorkstationFile;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,6 +19,8 @@ import java.util.concurrent.CompletableFuture;
 public final class DevWorkstationsAgentChatAsync {
     private final DevWorkstationsAgentChat sync;
     private final WithRawResponse withRawResponse;
+
+    private final DevWorkstationsAgentChatFilesAsync files;
 
     private final DevWorkstationsAgentChatPermissionPolicyAsync permissionPolicy;
 
@@ -38,6 +39,8 @@ public final class DevWorkstationsAgentChatAsync {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
 
+        this.files = new DevWorkstationsAgentChatFilesAsync(sync.files());
+
         this.permissionPolicy =
                 new DevWorkstationsAgentChatPermissionPolicyAsync(sync.permissionPolicy());
 
@@ -55,6 +58,15 @@ public final class DevWorkstationsAgentChatAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code files} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsAgentChatFilesAsync files() {
+        return files;
     }
 
     /**
@@ -113,62 +125,6 @@ public final class DevWorkstationsAgentChatAsync {
     public CompletableFuture<List<CatalogItem>> listDevWorkstationAgentCatalog(
             final UUID id, final RequestOptions requestOptions) {
         return sync.exchangeListDevWorkstationAgentCatalog(id, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<WorkstationFile>> listDevWorkstationAgentFiles(final UUID id) {
-        return listDevWorkstationAgentFiles(
-                id,
-                DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<WorkstationFile>> listDevWorkstationAgentFiles(
-            final UUID id,
-            final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options) {
-        return listDevWorkstationAgentFiles(id, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<WorkstationFile>> listDevWorkstationAgentFiles(
-            final UUID id, final RequestOptions requestOptions) {
-        return listDevWorkstationAgentFiles(
-                id,
-                DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/files}.
-     *
-     * @param id the {@code id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<WorkstationFile>> listDevWorkstationAgentFiles(
-            final UUID id,
-            final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListDevWorkstationAgentFiles(id, options, requestOptions).sendAsync();
     }
 
     /**
@@ -243,6 +199,15 @@ public final class DevWorkstationsAgentChatAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code files} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsAgentChatFilesAsync.WithRawResponse files() {
+            return DevWorkstationsAgentChatAsync.this.files.withRawResponse();
+        }
+
+        /**
          * The {@code permission_policy} operations.
          *
          * @return the operations
@@ -299,64 +264,6 @@ public final class DevWorkstationsAgentChatAsync {
         public CompletableFuture<ApiResponse<List<CatalogItem>>> listDevWorkstationAgentCatalog(
                 final UUID id, final RequestOptions requestOptions) {
             return sync.exchangeListDevWorkstationAgentCatalog(id, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<WorkstationFile>>> listDevWorkstationAgentFiles(
-                final UUID id) {
-            return listDevWorkstationAgentFiles(
-                    id,
-                    DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<WorkstationFile>>> listDevWorkstationAgentFiles(
-                final UUID id,
-                final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options) {
-            return listDevWorkstationAgentFiles(id, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<WorkstationFile>>> listDevWorkstationAgentFiles(
-                final UUID id, final RequestOptions requestOptions) {
-            return listDevWorkstationAgentFiles(
-                    id,
-                    DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/files}.
-         *
-         * @param id the {@code id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<WorkstationFile>>> listDevWorkstationAgentFiles(
-                final UUID id,
-                final DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListDevWorkstationAgentFiles(id, options, requestOptions)
-                    .sendRawAsync();
         }
 
         /**

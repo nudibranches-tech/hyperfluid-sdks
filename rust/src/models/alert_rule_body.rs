@@ -4,6 +4,11 @@ use super::{comparator::Comparator, resource_kind::ResourceKind};
 /// Write payload; maps 1:1 to [`AlertRuleInput`].
 #[derive(Clone, Debug, PartialEq)]
 pub struct AlertRuleBody {
+    /// Notification channels of the organization this rule delivers to.
+    /// Omitted: unchanged on update, none on create. `[]`: the rule follows
+    /// its signal's routing again.
+    pub channel_ids: Option<Option<Vec<uuid::Uuid>>>,
+
     pub comparator: Comparator,
 
     pub critical_value: Option<Option<f64>>,
@@ -43,6 +48,7 @@ impl AlertRuleBody {
         resource_ref: impl Into<String>,
     ) -> Self {
         Self {
+            channel_ids: None,
             comparator: comparator.into(),
             critical_value: None,
             enabled: None,
@@ -54,6 +60,20 @@ impl AlertRuleBody {
             warning_value: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `channel_ids`.
+    #[must_use]
+    pub fn channel_ids(mut self, channel_ids: impl Into<Vec<uuid::Uuid>>) -> Self {
+        self.channel_ids = Some(Some(channel_ids.into()));
+        self
+    }
+
+    /// Sends `channel_ids` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_channel_ids(mut self) -> Self {
+        self.channel_ids = Some(None);
+        self
     }
 
     /// Sets `critical_value`.
@@ -102,26 +122,28 @@ impl AlertRuleBody {
 impl crate::models::codec::Decode for AlertRuleBody {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("comparator")?;
-        let field_1 = fields.nullable("critical_value")?;
-        let field_2 = fields.optional("enabled")?;
-        let field_3 = fields.optional("for_seconds")?;
-        let field_4 = fields.required("panel_id")?;
-        let field_5 = fields.required("resource_kind")?;
-        let field_6 = fields.required("resource_name")?;
-        let field_7 = fields.required("resource_ref")?;
-        let field_8 = fields.nullable("warning_value")?;
+        let field_0 = fields.nullable("channel_ids")?;
+        let field_1 = fields.required("comparator")?;
+        let field_2 = fields.nullable("critical_value")?;
+        let field_3 = fields.optional("enabled")?;
+        let field_4 = fields.optional("for_seconds")?;
+        let field_5 = fields.required("panel_id")?;
+        let field_6 = fields.required("resource_kind")?;
+        let field_7 = fields.required("resource_name")?;
+        let field_8 = fields.required("resource_ref")?;
+        let field_9 = fields.nullable("warning_value")?;
         let rest = fields.rest()?;
         Ok(Self {
-            comparator: field_0,
-            critical_value: field_1,
-            enabled: field_2,
-            for_seconds: field_3,
-            panel_id: field_4,
-            resource_kind: field_5,
-            resource_name: field_6,
-            resource_ref: field_7,
-            warning_value: field_8,
+            channel_ids: field_0,
+            comparator: field_1,
+            critical_value: field_2,
+            enabled: field_3,
+            for_seconds: field_4,
+            panel_id: field_5,
+            resource_kind: field_6,
+            resource_name: field_7,
+            resource_ref: field_8,
+            warning_value: field_9,
             extra: rest,
         })
     }
@@ -132,6 +154,7 @@ impl crate::models::codec::Encode for AlertRuleBody {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "channel_ids", &self.channel_ids)?;
         out.put("comparator", &self.comparator)?;
         crate::models::codec::put_some(out, "critical_value", &self.critical_value)?;
         crate::models::codec::put_some(out, "enabled", &self.enabled)?;

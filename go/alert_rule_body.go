@@ -2,12 +2,21 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/google/uuid"
+)
 
 // AlertRuleBody is the AlertRuleBody object of the Hyperfluid API.
 //
 // Write payload; maps 1:1 to [`AlertRuleInput`].
 type AlertRuleBody struct {
+	// Notification channels of the organization this rule delivers to.
+	// Omitted: unchanged on update, none on create. `[]`: the rule follows
+	// its signal's routing again.
+	ChannelIDs []uuid.UUID `json:"channel_ids,omitempty"`
+
 	Comparator Comparator `json:"comparator"`
 
 	CriticalValue *float64 `json:"critical_value,omitempty"`
@@ -47,7 +56,7 @@ func (v *AlertRuleBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "comparator", "critical_value", "enabled", "for_seconds", "panel_id", "resource_kind", "resource_name", "resource_ref", "warning_value")
+	v.ExtraFields = extraFields(fields, "channel_ids", "comparator", "critical_value", "enabled", "for_seconds", "panel_id", "resource_kind", "resource_name", "resource_ref", "warning_value")
 	return nil
 }
 

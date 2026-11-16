@@ -38,7 +38,9 @@ public sealed partial record FileContent
 
     /// <summary>
     /// Why the file is view-only / unavailable when <c>editable</c> is false:
-    /// <c>missing</c> | <c>directory</c> | <c>binary</c> | <c>too_large</c>. <c>None</c> when editable.
+    /// <c>missing</c> | <c>directory</c> | <c>binary</c> | <c>too_large</c> | <c>outside_repository</c>
+    /// (the path resolves outside the clone through a symlink). <c>None</c> when
+    /// editable.
     /// </summary>
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }

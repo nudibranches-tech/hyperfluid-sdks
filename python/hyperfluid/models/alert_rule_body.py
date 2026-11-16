@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import dataclasses
 import typing as t
+from uuid import UUID
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -28,6 +29,11 @@ class AlertRuleBody(BaseModel):
     resource_ref: str
     """The console-side identity of the watched resource — the same value the
     Monitoring page resolves to a `MonitoringTarget` for this kind."""
+
+    channel_ids: list[UUID] | None | Unset = UNSET
+    """Notification channels of the organization this rule delivers to.
+    Omitted: unchanged on update, none on create. `[]`: the rule follows
+    its signal's routing again."""
 
     critical_value: float | None | Unset = UNSET
 
@@ -58,6 +64,11 @@ class _AlertRuleBodyParamRequired(t.TypedDict):
 
 class AlertRuleBodyParam(_AlertRuleBodyParamRequired, total=False):
     """The JSON of :class:`AlertRuleBody` as a dict, keyed by its JSON names: methods take either."""
+
+    channel_ids: list[UUID] | None
+    """Notification channels of the organization this rule delivers to.
+    Omitted: unchanged on update, none on create. `[]`: the rule follows
+    its signal's routing again."""
 
     critical_value: float | None
 

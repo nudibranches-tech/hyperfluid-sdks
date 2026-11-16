@@ -3,15 +3,14 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
 from .. import models as _models
 from ..models import (
     CreateFolderRequest,
-    FileContent,
-    WriteFileRequest,
-    WriteFileResponse,
+    WorkstationSearchResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -23,6 +22,12 @@ from .common import (
     decode_response,
     encode_path_param,
     serialize_query_params,
+)
+from .dev_workstations_files_file import (
+    AsyncDevWorkstationsFilesFile,
+    AsyncDevWorkstationsFilesFileWithRawResponse,
+    DevWorkstationsFilesFile,
+    DevWorkstationsFilesFileWithRawResponse,
 )
 
 if t.TYPE_CHECKING:
@@ -37,135 +42,10 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncDevWorkstationsFilesWithRawResponse(self)
 
-    async def retrieve_dev_workstation_agent_file(
-        self,
-        id: UUID,
-        *,
-        path: str,
-        repo: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> FileContent:
-        """`GET /api/dev/workstations/{id}/agent/file`.
-
-        :param path: Repo-relative path.
-        :param repo: Clone directory of the repository the path is relative to, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository, which is what a single-repo workstation always resolves to."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/dev/workstations/{id}/agent/file",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "path": path,
-                        "repo": repo,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, FileContent)
-
-    async def update_dev_workstation_agent_file(
-        self,
-        id: UUID,
-        *,
-        content: str,
-        path: str,
-        base_hash: str | None | Unset = UNSET,
-        create_only: bool | None = None,
-        repo: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> WriteFileResponse:
-        """`PUT /api/dev/workstations/{id}/agent/file`.
-
-        :param base_hash: Hash the client loaded. The write is rejected with 409 if the on-disk file has diverged since (the agent or terminal edited it). Omit to force-write.
-        :param create_only: Create a NEW file: the write is rejected with 409 when anything already exists at `path`, so "new file" in the tree can never clobber a file the listing does not show (an ignored `.env`, say).
-        :param repo: Clone directory of the repository `path` is relative to. Absent = the primary repository."""
-        response = await self._request(
-            ApiRequest(
-                method="put",
-                path="/api/dev/workstations/{id}/agent/file",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                json_body=to_json_value(
-                    WriteFileRequest(
-                        base_hash=base_hash,
-                        content=content,
-                        create_only=create_only,
-                        path=path,
-                        repo=repo,
-                    ),
-                    WriteFileRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, WriteFileResponse)
-
-    async def delete_dev_workstation_agent_file(
-        self,
-        id: UUID,
-        *,
-        path: str,
-        repo: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/dev/workstations/{id}/agent/file`.
-
-        :param path: Repo-relative path.
-        :param repo: Clone directory of the repository the path is relative to, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository, which is what a single-repo workstation always resolves to."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/dev/workstations/{id}/agent/file",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "path": path,
-                        "repo": repo,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
+    @functools.cached_property
+    def file(self) -> AsyncDevWorkstationsFilesFile:
+        """The file API."""
+        return AsyncDevWorkstationsFilesFile(self._cfg, self._httpx_client)
 
     async def create_folder(
         self,
@@ -208,21 +88,85 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
             )
         )
 
+    async def search_workstation(
+        self,
+        id: UUID,
+        *,
+        q: str,
+        repo: str | None = None,
+        regex: bool | None = None,
+        case_sensitive: bool | None = None,
+        whole_word: bool | None = None,
+        include: str | None = None,
+        exclude: str | None = None,
+        limit: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> WorkstationSearchResponse:
+        """Search the text of the files of one clone.
+
+        One read-exec permit per workstation is held for the whole search; a
+        request waits up to 5 s for it before it is answered 429, so a fan-out over
+        several clones queues instead of failing. The clone must still be the
+        registered repository.
+
+        :param q: The text to find: 1 to 256 characters, no line break. A plain string unless `regex` is set.
+        :param repo: Clone directory of the repository to search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.
+        :param regex: Read `q` as an extended regular expression (POSIX ERE). Back-references (`\\1`-`\\9`) are refused.
+        :param case_sensitive: Match the case exactly. Off by default.
+        :param whole_word: Match whole words only.
+        :param include: Comma-separated globs a file must match to be searched (at most 8, 128 characters each). A glob without `/` matches at any depth, one ending in `/` the whole folder: `*.ts`, `src/`, `src/**/*.rs`.
+        :param exclude: Comma-separated globs of files to leave out, same rules as `include`.
+        :param limit: Most matches to return: 500 by default, 2000 at most."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/dev/workstations/{id}/agent/search",
+                path_params={
+                    "id": encode_path_param("id", id, "simple", False),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "q": q,
+                        "repo": repo,
+                        "regex": regex,
+                        "case_sensitive": case_sensitive,
+                        "whole_word": whole_word,
+                        "include": include,
+                        "exclude": exclude,
+                        "limit": limit,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, WorkstationSearchResponse)
+
 
 class AsyncDevWorkstationsFilesWithRawResponse:
     """The methods of :class:`AsyncDevWorkstationsFiles`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncDevWorkstationsFiles) -> None:
-        self.retrieve_dev_workstation_agent_file = async_to_raw_response_wrapper(
-            resource.retrieve_dev_workstation_agent_file
-        )
-        self.update_dev_workstation_agent_file = async_to_raw_response_wrapper(
-            resource.update_dev_workstation_agent_file
-        )
-        self.delete_dev_workstation_agent_file = async_to_raw_response_wrapper(
-            resource.delete_dev_workstation_agent_file
-        )
+        self._resource = resource
         self.create_folder = async_to_raw_response_wrapper(resource.create_folder)
+        self.search_workstation = async_to_raw_response_wrapper(
+            resource.search_workstation
+        )
+
+    @property
+    def file(self) -> AsyncDevWorkstationsFilesFileWithRawResponse:
+        """The file API."""
+        return AsyncDevWorkstationsFilesFileWithRawResponse(self._resource.file)
 
 
 class DevWorkstationsFiles(ApiBaseSync):
@@ -233,135 +177,10 @@ class DevWorkstationsFiles(ApiBaseSync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return DevWorkstationsFilesWithRawResponse(self)
 
-    def retrieve_dev_workstation_agent_file(
-        self,
-        id: UUID,
-        *,
-        path: str,
-        repo: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> FileContent:
-        """`GET /api/dev/workstations/{id}/agent/file`.
-
-        :param path: Repo-relative path.
-        :param repo: Clone directory of the repository the path is relative to, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository, which is what a single-repo workstation always resolves to."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/dev/workstations/{id}/agent/file",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "path": path,
-                        "repo": repo,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, FileContent)
-
-    def update_dev_workstation_agent_file(
-        self,
-        id: UUID,
-        *,
-        content: str,
-        path: str,
-        base_hash: str | None | Unset = UNSET,
-        create_only: bool | None = None,
-        repo: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> WriteFileResponse:
-        """`PUT /api/dev/workstations/{id}/agent/file`.
-
-        :param base_hash: Hash the client loaded. The write is rejected with 409 if the on-disk file has diverged since (the agent or terminal edited it). Omit to force-write.
-        :param create_only: Create a NEW file: the write is rejected with 409 when anything already exists at `path`, so "new file" in the tree can never clobber a file the listing does not show (an ignored `.env`, say).
-        :param repo: Clone directory of the repository `path` is relative to. Absent = the primary repository."""
-        response = self._request(
-            ApiRequest(
-                method="put",
-                path="/api/dev/workstations/{id}/agent/file",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                json_body=to_json_value(
-                    WriteFileRequest(
-                        base_hash=base_hash,
-                        content=content,
-                        create_only=create_only,
-                        path=path,
-                        repo=repo,
-                    ),
-                    WriteFileRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, WriteFileResponse)
-
-    def delete_dev_workstation_agent_file(
-        self,
-        id: UUID,
-        *,
-        path: str,
-        repo: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/dev/workstations/{id}/agent/file`.
-
-        :param path: Repo-relative path.
-        :param repo: Clone directory of the repository the path is relative to, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository, which is what a single-repo workstation always resolves to."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/dev/workstations/{id}/agent/file",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "path": path,
-                        "repo": repo,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
+    @functools.cached_property
+    def file(self) -> DevWorkstationsFilesFile:
+        """The file API."""
+        return DevWorkstationsFilesFile(self._cfg, self._httpx_client)
 
     def create_folder(
         self,
@@ -404,18 +223,80 @@ class DevWorkstationsFiles(ApiBaseSync):
             )
         )
 
+    def search_workstation(
+        self,
+        id: UUID,
+        *,
+        q: str,
+        repo: str | None = None,
+        regex: bool | None = None,
+        case_sensitive: bool | None = None,
+        whole_word: bool | None = None,
+        include: str | None = None,
+        exclude: str | None = None,
+        limit: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> WorkstationSearchResponse:
+        """Search the text of the files of one clone.
+
+        One read-exec permit per workstation is held for the whole search; a
+        request waits up to 5 s for it before it is answered 429, so a fan-out over
+        several clones queues instead of failing. The clone must still be the
+        registered repository.
+
+        :param q: The text to find: 1 to 256 characters, no line break. A plain string unless `regex` is set.
+        :param repo: Clone directory of the repository to search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary one.
+        :param regex: Read `q` as an extended regular expression (POSIX ERE). Back-references (`\\1`-`\\9`) are refused.
+        :param case_sensitive: Match the case exactly. Off by default.
+        :param whole_word: Match whole words only.
+        :param include: Comma-separated globs a file must match to be searched (at most 8, 128 characters each). A glob without `/` matches at any depth, one ending in `/` the whole folder: `*.ts`, `src/`, `src/**/*.rs`.
+        :param exclude: Comma-separated globs of files to leave out, same rules as `include`.
+        :param limit: Most matches to return: 500 by default, 2000 at most."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/dev/workstations/{id}/agent/search",
+                path_params={
+                    "id": encode_path_param("id", id, "simple", False),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "q": q,
+                        "repo": repo,
+                        "regex": regex,
+                        "case_sensitive": case_sensitive,
+                        "whole_word": whole_word,
+                        "include": include,
+                        "exclude": exclude,
+                        "limit": limit,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, WorkstationSearchResponse)
+
 
 class DevWorkstationsFilesWithRawResponse:
     """The methods of :class:`DevWorkstationsFiles`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: DevWorkstationsFiles) -> None:
-        self.retrieve_dev_workstation_agent_file = to_raw_response_wrapper(
-            resource.retrieve_dev_workstation_agent_file
-        )
-        self.update_dev_workstation_agent_file = to_raw_response_wrapper(
-            resource.update_dev_workstation_agent_file
-        )
-        self.delete_dev_workstation_agent_file = to_raw_response_wrapper(
-            resource.delete_dev_workstation_agent_file
-        )
+        self._resource = resource
         self.create_folder = to_raw_response_wrapper(resource.create_folder)
+        self.search_workstation = to_raw_response_wrapper(resource.search_workstation)
+
+    @property
+    def file(self) -> DevWorkstationsFilesFileWithRawResponse:
+        """The file API."""
+        return DevWorkstationsFilesFileWithRawResponse(self._resource.file)

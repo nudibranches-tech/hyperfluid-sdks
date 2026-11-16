@@ -73,7 +73,13 @@ public final class IcebergCreateIcebergDataContainer {
                 client.newUrlBuilder().addPathSegments("api/v1/data-containers/iceberg").build();
         return client.call("POST", url)
                 .json(createIcebergDataContainerRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "422", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "422",
+                        "500")
                 .options(requestOptions)
                 .returning(DataContainerOverview.class);
     }

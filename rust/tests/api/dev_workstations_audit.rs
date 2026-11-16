@@ -6,7 +6,7 @@ async fn retrieve_dev_workstation_audit() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"agent_requests_recorded":false,"preview_posture":"allow","recording":false,"terminal_commands_recorded":false}"#,
+        r#"{"agent_requests_recorded":false,"file_access_recorded":true,"preview_posture":"record","recording":true,"terminal_commands_recorded":true}"#,
     );
     client
         .dev_workstations_audit()

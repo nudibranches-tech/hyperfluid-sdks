@@ -85,7 +85,21 @@ if _t.TYPE_CHECKING:
     from .account import Account, AsyncAccount
     from .agent_verdicts import AgentVerdicts, AsyncAgentVerdicts
     from .ai_agents import AiAgents, AsyncAiAgents
+    from .ai_agents_channel_limits import (
+        AiAgentsChannelLimits,
+        AsyncAiAgentsChannelLimits,
+    )
+    from .ai_agents_channels import AiAgentsChannels, AsyncAiAgentsChannels
+    from .ai_agents_channels_matrix import (
+        AiAgentsChannelsMatrix,
+        AsyncAiAgentsChannelsMatrix,
+    )
+    from .ai_agents_channels_slack import (
+        AiAgentsChannelsSlack,
+        AsyncAiAgentsChannelsSlack,
+    )
     from .ai_agents_sessions import AiAgentsSessions, AsyncAiAgentsSessions
+    from .ai_agents_widget import AiAgentsWidget, AsyncAiAgentsWidget
     from .airflow_connections import AirflowConnections, AsyncAirflowConnections
     from .airflows import Airflows, AsyncAirflows
     from .airflows_pods import AirflowsPods, AsyncAirflowsPods
@@ -178,6 +192,10 @@ if _t.TYPE_CHECKING:
         AsyncDevWorkstationsAgentChat,
         DevWorkstationsAgentChat,
     )
+    from .dev_workstations_agent_chat_files import (
+        AsyncDevWorkstationsAgentChatFiles,
+        DevWorkstationsAgentChatFiles,
+    )
     from .dev_workstations_agent_chat_permission_policy import (
         AsyncDevWorkstationsAgentChatPermissionPolicy,
         DevWorkstationsAgentChatPermissionPolicy,
@@ -209,6 +227,10 @@ if _t.TYPE_CHECKING:
         DevWorkstationsEgressFlows,
     )
     from .dev_workstations_files import AsyncDevWorkstationsFiles, DevWorkstationsFiles
+    from .dev_workstations_files_file import (
+        AsyncDevWorkstationsFilesFile,
+        DevWorkstationsFilesFile,
+    )
     from .dev_workstations_forgejo import (
         AsyncDevWorkstationsForgejo,
         DevWorkstationsForgejo,
@@ -234,6 +256,10 @@ if _t.TYPE_CHECKING:
         DevWorkstationsRepositories,
     )
     from .dev_workstations_scm import AsyncDevWorkstationsScm, DevWorkstationsScm
+    from .dev_workstations_scm_credential import (
+        AsyncDevWorkstationsScmCredential,
+        DevWorkstationsScmCredential,
+    )
     from .dev_workstations_skill_registries import (
         AsyncDevWorkstationsSkillRegistries,
         DevWorkstationsSkillRegistries,
@@ -524,8 +550,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AgentVerdicts": "agent_verdicts",
     "AsyncAiAgents": "ai_agents",
     "AiAgents": "ai_agents",
+    "AsyncAiAgentsChannelLimits": "ai_agents_channel_limits",
+    "AiAgentsChannelLimits": "ai_agents_channel_limits",
+    "AsyncAiAgentsChannels": "ai_agents_channels",
+    "AiAgentsChannels": "ai_agents_channels",
+    "AsyncAiAgentsChannelsMatrix": "ai_agents_channels_matrix",
+    "AiAgentsChannelsMatrix": "ai_agents_channels_matrix",
+    "AsyncAiAgentsChannelsSlack": "ai_agents_channels_slack",
+    "AiAgentsChannelsSlack": "ai_agents_channels_slack",
     "AsyncAiAgentsSessions": "ai_agents_sessions",
     "AiAgentsSessions": "ai_agents_sessions",
+    "AsyncAiAgentsWidget": "ai_agents_widget",
+    "AiAgentsWidget": "ai_agents_widget",
     "AsyncAirflowConnections": "airflow_connections",
     "AirflowConnections": "airflow_connections",
     "AsyncAirflows": "airflows",
@@ -628,6 +664,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationsTerminals": "dev_workstations_terminals",
     "AsyncDevWorkstationsAgentChat": "dev_workstations_agent_chat",
     "DevWorkstationsAgentChat": "dev_workstations_agent_chat",
+    "AsyncDevWorkstationsAgentChatFiles": "dev_workstations_agent_chat_files",
+    "DevWorkstationsAgentChatFiles": "dev_workstations_agent_chat_files",
     "AsyncDevWorkstationsAgentChatPermissionPolicy": "dev_workstations_agent_chat_permission_policy",
     "DevWorkstationsAgentChatPermissionPolicy": "dev_workstations_agent_chat_permission_policy",
     "AsyncDevWorkstationsAgentChatQuestions": "dev_workstations_agent_chat_questions",
@@ -648,6 +686,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationsEgressFlows": "dev_workstations_egress_flows",
     "AsyncDevWorkstationsFiles": "dev_workstations_files",
     "DevWorkstationsFiles": "dev_workstations_files",
+    "AsyncDevWorkstationsFilesFile": "dev_workstations_files_file",
+    "DevWorkstationsFilesFile": "dev_workstations_files_file",
     "AsyncDevWorkstationsForgejo": "dev_workstations_forgejo",
     "DevWorkstationsForgejo": "dev_workstations_forgejo",
     "AsyncDevWorkstationsGitOps": "dev_workstations_git_ops",
@@ -662,6 +702,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationsRepositories": "dev_workstations_repositories",
     "AsyncDevWorkstationsScm": "dev_workstations_scm",
     "DevWorkstationsScm": "dev_workstations_scm",
+    "AsyncDevWorkstationsScmCredential": "dev_workstations_scm_credential",
+    "DevWorkstationsScmCredential": "dev_workstations_scm_credential",
     "AsyncDevWorkstationsSkillRegistries": "dev_workstations_skill_registries",
     "DevWorkstationsSkillRegistries": "dev_workstations_skill_registries",
     "AsyncDevWorkstationsSkillRegistriesSkills": "dev_workstations_skill_registries_skills",
@@ -1038,8 +1080,18 @@ __all__ = [
     "AgentVerdicts",
     "AsyncAiAgents",
     "AiAgents",
+    "AsyncAiAgentsChannelLimits",
+    "AiAgentsChannelLimits",
+    "AsyncAiAgentsChannels",
+    "AiAgentsChannels",
+    "AsyncAiAgentsChannelsMatrix",
+    "AiAgentsChannelsMatrix",
+    "AsyncAiAgentsChannelsSlack",
+    "AiAgentsChannelsSlack",
     "AsyncAiAgentsSessions",
     "AiAgentsSessions",
+    "AsyncAiAgentsWidget",
+    "AiAgentsWidget",
     "AsyncAirflowConnections",
     "AirflowConnections",
     "AsyncAirflows",
@@ -1142,6 +1194,8 @@ __all__ = [
     "DevWorkstationsTerminals",
     "AsyncDevWorkstationsAgentChat",
     "DevWorkstationsAgentChat",
+    "AsyncDevWorkstationsAgentChatFiles",
+    "DevWorkstationsAgentChatFiles",
     "AsyncDevWorkstationsAgentChatPermissionPolicy",
     "DevWorkstationsAgentChatPermissionPolicy",
     "AsyncDevWorkstationsAgentChatQuestions",
@@ -1162,6 +1216,8 @@ __all__ = [
     "DevWorkstationsEgressFlows",
     "AsyncDevWorkstationsFiles",
     "DevWorkstationsFiles",
+    "AsyncDevWorkstationsFilesFile",
+    "DevWorkstationsFilesFile",
     "AsyncDevWorkstationsForgejo",
     "DevWorkstationsForgejo",
     "AsyncDevWorkstationsGitOps",
@@ -1176,6 +1232,8 @@ __all__ = [
     "DevWorkstationsRepositories",
     "AsyncDevWorkstationsScm",
     "DevWorkstationsScm",
+    "AsyncDevWorkstationsScmCredential",
+    "DevWorkstationsScmCredential",
     "AsyncDevWorkstationsSkillRegistries",
     "DevWorkstationsSkillRegistries",
     "AsyncDevWorkstationsSkillRegistriesSkills",

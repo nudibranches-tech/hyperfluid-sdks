@@ -18,6 +18,9 @@ public interface IDevWorkstationsAgentChatApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IDevWorkstationsAgentChatApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>files</c> operations.</summary>
+    IDevWorkstationsAgentChatFilesApi Files { get; }
+
     /// <summary>The <c>permission_policy</c> operations.</summary>
     IDevWorkstationsAgentChatPermissionPolicyApi PermissionPolicy { get; }
 
@@ -37,21 +40,6 @@ public interface IDevWorkstationsAgentChatApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<CatalogItem>> ListDevWorkstationAgentCatalogAsync(
         Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/dev/workstations/{id}/agent/files</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<WorkstationFile>> ListDevWorkstationAgentFilesAsync(
-        Guid id,
-        DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -99,6 +87,9 @@ public interface IDevWorkstationsAgentChatApi
 /// <summary>The <c>dev_workstations_agent_chat</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IDevWorkstationsAgentChatApiWithRawResponse
 {
+    /// <summary>The <c>files</c> operations, returning the status and headers of the response with its body.</summary>
+    IDevWorkstationsAgentChatFilesApiWithRawResponse Files { get; }
+
     /// <summary>The <c>permission_policy</c> operations, returning the status and headers of the response with its body.</summary>
     IDevWorkstationsAgentChatPermissionPolicyApiWithRawResponse PermissionPolicy { get; }
 
@@ -117,18 +108,6 @@ public interface IDevWorkstationsAgentChatApiWithRawResponse
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<List<CatalogItem>>> ListDevWorkstationAgentCatalogAsync(
         Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsAgentChatApi.ListDevWorkstationAgentFilesAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<WorkstationFile>>> ListDevWorkstationAgentFilesAsync(
-        Guid id,
-        DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -170,6 +149,7 @@ public sealed partial class DevWorkstationsAgentChatApi : IDevWorkstationsAgentC
     internal DevWorkstationsAgentChatApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Files = new(transport);
         PermissionPolicy = new(transport);
         Questions = new(transport);
         Sessions = new(transport);
@@ -180,6 +160,11 @@ public sealed partial class DevWorkstationsAgentChatApi : IDevWorkstationsAgentC
     public DevWorkstationsAgentChatApiWithRawResponse WithRawResponse { get; }
 
     IDevWorkstationsAgentChatApiWithRawResponse IDevWorkstationsAgentChatApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IDevWorkstationsAgentChatApi.Files"/>
+    public DevWorkstationsAgentChatFilesApi Files { get; }
+
+    IDevWorkstationsAgentChatFilesApi IDevWorkstationsAgentChatApi.Files => Files;
 
     /// <inheritdoc cref="IDevWorkstationsAgentChatApi.PermissionPolicy"/>
     public DevWorkstationsAgentChatPermissionPolicyApi PermissionPolicy { get; }
@@ -210,20 +195,6 @@ public sealed partial class DevWorkstationsAgentChatApi : IDevWorkstationsAgentC
     {
         var response = await WithRawResponse
             .ListDevWorkstationAgentCatalogAsync(id, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<List<WorkstationFile>> ListDevWorkstationAgentFilesAsync(
-        Guid id,
-        DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListDevWorkstationAgentFilesAsync(id, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -276,11 +247,17 @@ public sealed class DevWorkstationsAgentChatApiWithRawResponse : IDevWorkstation
     internal DevWorkstationsAgentChatApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Files = new(transport);
         PermissionPolicy = new(transport);
         Questions = new(transport);
         Sessions = new(transport);
         Workspaces = new(transport);
     }
+
+    /// <inheritdoc cref="IDevWorkstationsAgentChatApiWithRawResponse.Files"/>
+    public DevWorkstationsAgentChatFilesApiWithRawResponse Files { get; }
+
+    IDevWorkstationsAgentChatFilesApiWithRawResponse IDevWorkstationsAgentChatApiWithRawResponse.Files => Files;
 
     /// <inheritdoc cref="IDevWorkstationsAgentChatApiWithRawResponse.PermissionPolicy"/>
     public DevWorkstationsAgentChatPermissionPolicyApiWithRawResponse PermissionPolicy { get; }
@@ -326,36 +303,6 @@ public sealed class DevWorkstationsAgentChatApiWithRawResponse : IDevWorkstation
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListCatalogItem,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<WorkstationFile>>> ListDevWorkstationAgentFilesAsync(
-        Guid id,
-        DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/dev/workstations/{idSegment}/agent/files",
-            "dev_workstations_agent_chat.list_dev_workstation_agent_files"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("502", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("query", options?.Query);
-        request.AddQuery("repo", options?.Repo);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListWorkstationFile,
             requestOptions,
             cancellationToken
         );

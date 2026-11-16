@@ -80,6 +80,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
         resource_kind: ResourceKind | ResourceKindLiteral,
         resource_name: str,
         resource_ref: str,
+        channel_ids: builtins.list[UUID] | None | Unset = UNSET,
         critical_value: float | None | Unset = UNSET,
         enabled: bool | None = None,
         for_seconds: int | None = None,
@@ -92,6 +93,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
     ) -> AlertRuleDto:
         """`POST /api/v1/organizations/{organization_id}/alerting/rules`.
 
+        :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
         :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
@@ -106,6 +108,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
+                        channel_ids=channel_ids,
                         comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
@@ -140,6 +143,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
         resource_kind: ResourceKind | ResourceKindLiteral,
         resource_name: str,
         resource_ref: str,
+        channel_ids: builtins.list[UUID] | None | Unset = UNSET,
         critical_value: float | None | Unset = UNSET,
         enabled: bool | None = None,
         for_seconds: int | None = None,
@@ -152,6 +156,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
     ) -> AlertRuleDto:
         """`PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}`.
 
+        :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
         :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
@@ -167,6 +172,7 @@ class AsyncAlertRulesRules(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
+                        channel_ids=channel_ids,
                         comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
@@ -284,6 +290,7 @@ class AlertRulesRules(ApiBaseSync):
         resource_kind: ResourceKind | ResourceKindLiteral,
         resource_name: str,
         resource_ref: str,
+        channel_ids: builtins.list[UUID] | None | Unset = UNSET,
         critical_value: float | None | Unset = UNSET,
         enabled: bool | None = None,
         for_seconds: int | None = None,
@@ -296,6 +303,7 @@ class AlertRulesRules(ApiBaseSync):
     ) -> AlertRuleDto:
         """`POST /api/v1/organizations/{organization_id}/alerting/rules`.
 
+        :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
         :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
@@ -310,6 +318,7 @@ class AlertRulesRules(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
+                        channel_ids=channel_ids,
                         comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
@@ -344,6 +353,7 @@ class AlertRulesRules(ApiBaseSync):
         resource_kind: ResourceKind | ResourceKindLiteral,
         resource_name: str,
         resource_ref: str,
+        channel_ids: builtins.list[UUID] | None | Unset = UNSET,
         critical_value: float | None | Unset = UNSET,
         enabled: bool | None = None,
         for_seconds: int | None = None,
@@ -356,6 +366,7 @@ class AlertRulesRules(ApiBaseSync):
     ) -> AlertRuleDto:
         """`PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}`.
 
+        :param channel_ids: Notification channels of the organization this rule delivers to. Omitted: unchanged on update, none on create. `[]`: the rule follows its signal's routing again.
         :param for_seconds: Mirrors the column's own default: vmalert-style rules are usually left at five minutes unless a customer has a reason to tighten or loosen it.
         :param panel_id: `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see `GET /alertable-panels`.
         :param resource_ref: The console-side identity of the watched resource — the same value the Monitoring page resolves to a `MonitoringTarget` for this kind."""
@@ -371,6 +382,7 @@ class AlertRulesRules(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
+                        channel_ids=channel_ids,
                         comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,

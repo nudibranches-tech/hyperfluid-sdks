@@ -1,6 +1,10 @@
 // this file is @generated
 import { decodeObject } from "../decode.js";
 import {
+  type AuditLogEventAiAgentMatrixReloginRequestedVariant,
+  AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer,
+} from "./auditLogEventAiAgentMatrixReloginRequestedVariant.js";
+import {
   type AuditLogEventAuthzBreakGlassUsedVariant,
   AuditLogEventAuthzBreakGlassUsedVariantSerializer,
 } from "./auditLogEventAuthzBreakGlassUsedVariant.js";
@@ -61,6 +65,10 @@ import {
   AuditLogEventS3GatewaySessionIssuedVariantSerializer,
 } from "./auditLogEventS3GatewaySessionIssuedVariant.js";
 import {
+  type AuditLogEventScmCredentialChangedVariant,
+  AuditLogEventScmCredentialChangedVariantSerializer,
+} from "./auditLogEventScmCredentialChangedVariant.js";
+import {
   type AuditLogEventSecurityDecisionVariant,
   AuditLogEventSecurityDecisionVariantSerializer,
 } from "./auditLogEventSecurityDecisionVariant.js";
@@ -76,6 +84,10 @@ import {
   type AuditLogEventWorkstationAgentRequestVariant,
   AuditLogEventWorkstationAgentRequestVariantSerializer,
 } from "./auditLogEventWorkstationAgentRequestVariant.js";
+import {
+  type AuditLogEventWorkstationFileAccessVariant,
+  AuditLogEventWorkstationFileAccessVariantSerializer,
+} from "./auditLogEventWorkstationFileAccessVariant.js";
 import {
   type AuditLogEventWorkstationPreviewSessionVariant,
   AuditLogEventWorkstationPreviewSessionVariantSerializer,
@@ -145,6 +157,10 @@ export interface AuditLogEventWorkstationPreviewSession
   extends AuditLogEventWorkstationPreviewSessionVariant {
   type: "workstation_preview_session";
 }
+export interface AuditLogEventWorkstationFileAccess
+  extends AuditLogEventWorkstationFileAccessVariant {
+  type: "workstation_file_access";
+}
 export interface AuditLogEventManagedPostgresqlImportCreated
   extends AuditLogEventManagedPostgresqlImportCreatedVariant {
   type: "managed_postgresql_import_created";
@@ -169,6 +185,14 @@ export interface AuditLogEventObjectStorageReplicated
   extends AuditLogEventObjectStorageReplicatedVariant {
   type: "object_storage_replicated";
 }
+export interface AuditLogEventScmCredentialChanged
+  extends AuditLogEventScmCredentialChangedVariant {
+  type: "scm_credential_changed";
+}
+export interface AuditLogEventAiAgentMatrixReloginRequested
+  extends AuditLogEventAiAgentMatrixReloginRequestedVariant {
+  type: "ai_agent_matrix_relogin_requested";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -186,12 +210,15 @@ export type AuditLogEvent =
   | AuditLogEventWorkstationAgentRequest
   | AuditLogEventWorkstationTerminalCommand
   | AuditLogEventWorkstationPreviewSession
+  | AuditLogEventWorkstationFileAccess
   | AuditLogEventManagedPostgresqlImportCreated
   | AuditLogEventVirtualMachineConsoleSession
   | AuditLogEventContainerAppImageSynced
   | AuditLogEventObjectStorageOwnerKeyRevealed
   | AuditLogEventObjectStorageUsageCollected
-  | AuditLogEventObjectStorageReplicated;
+  | AuditLogEventObjectStorageReplicated
+  | AuditLogEventScmCredentialChanged
+  | AuditLogEventAiAgentMatrixReloginRequested;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -276,6 +303,11 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventWorkstationPreviewSessionVariantSerializer.parse(json, path),
           type: "workstation_preview_session",
         };
+      case "workstation_file_access":
+        return {
+          ...AuditLogEventWorkstationFileAccessVariantSerializer.parse(json, path),
+          type: "workstation_file_access",
+        };
       case "managed_postgresql_import_created":
         return {
           ...AuditLogEventManagedPostgresqlImportCreatedVariantSerializer.parse(
@@ -311,6 +343,19 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventObjectStorageReplicatedVariantSerializer.parse(json, path),
           type: "object_storage_replicated",
+        };
+      case "scm_credential_changed":
+        return {
+          ...AuditLogEventScmCredentialChangedVariantSerializer.parse(json, path),
+          type: "scm_credential_changed",
+        };
+      case "ai_agent_matrix_relogin_requested":
+        return {
+          ...AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "ai_agent_matrix_relogin_requested",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -397,6 +442,11 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventWorkstationPreviewSessionVariantSerializer.serialize(value),
           type: "workstation_preview_session",
         };
+      case "workstation_file_access":
+        return {
+          ...AuditLogEventWorkstationFileAccessVariantSerializer.serialize(value),
+          type: "workstation_file_access",
+        };
       case "managed_postgresql_import_created":
         return {
           ...AuditLogEventManagedPostgresqlImportCreatedVariantSerializer.serialize(
@@ -428,6 +478,16 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventObjectStorageReplicatedVariantSerializer.serialize(value),
           type: "object_storage_replicated",
+        };
+      case "scm_credential_changed":
+        return {
+          ...AuditLogEventScmCredentialChangedVariantSerializer.serialize(value),
+          type: "scm_credential_changed",
+        };
+      case "ai_agent_matrix_relogin_requested":
+        return {
+          ...AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer.serialize(value),
+          type: "ai_agent_matrix_relogin_requested",
         };
       default:
         return value;

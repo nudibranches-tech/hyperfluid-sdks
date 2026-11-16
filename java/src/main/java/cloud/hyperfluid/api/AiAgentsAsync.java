@@ -24,7 +24,13 @@ public final class AiAgentsAsync {
     private final AiAgents sync;
     private final WithRawResponse withRawResponse;
 
+    private final AiAgentsChannelLimitsAsync channelLimits;
+
+    private final AiAgentsChannelsAsync channels;
+
     private final AiAgentsSessionsAsync sessions;
+
+    private final AiAgentsWidgetAsync widget;
 
     /**
      * The operations, sending through {@code sync}.
@@ -35,7 +41,13 @@ public final class AiAgentsAsync {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
 
+        this.channelLimits = new AiAgentsChannelLimitsAsync(sync.channelLimits());
+
+        this.channels = new AiAgentsChannelsAsync(sync.channels());
+
         this.sessions = new AiAgentsSessionsAsync(sync.sessions());
+
+        this.widget = new AiAgentsWidgetAsync(sync.widget());
     }
 
     /**
@@ -48,12 +60,39 @@ public final class AiAgentsAsync {
     }
 
     /**
+     * The {@code channel_limits} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsChannelLimitsAsync channelLimits() {
+        return channelLimits;
+    }
+
+    /**
+     * The {@code channels} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsChannelsAsync channels() {
+        return channels;
+    }
+
+    /**
      * The {@code sessions} operations.
      *
      * @return the operations
      */
     public AiAgentsSessionsAsync sessions() {
         return sessions;
+    }
+
+    /**
+     * The {@code widget} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsWidgetAsync widget() {
+        return widget;
     }
 
     /**
@@ -307,12 +346,39 @@ public final class AiAgentsAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code channel_limits} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsChannelLimitsAsync.WithRawResponse channelLimits() {
+            return AiAgentsAsync.this.channelLimits.withRawResponse();
+        }
+
+        /**
+         * The {@code channels} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsChannelsAsync.WithRawResponse channels() {
+            return AiAgentsAsync.this.channels.withRawResponse();
+        }
+
+        /**
          * The {@code sessions} operations.
          *
          * @return the operations
          */
         public AiAgentsSessionsAsync.WithRawResponse sessions() {
             return AiAgentsAsync.this.sessions.withRawResponse();
+        }
+
+        /**
+         * The {@code widget} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsWidgetAsync.WithRawResponse widget() {
+            return AiAgentsAsync.this.widget.withRawResponse();
         }
 
         /**

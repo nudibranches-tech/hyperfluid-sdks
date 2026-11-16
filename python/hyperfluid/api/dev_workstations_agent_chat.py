@@ -13,7 +13,6 @@ from ..models import (
     CatalogItem,
     ModelOption,
     PendingPermission,
-    WorkstationFile,
 )
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -24,7 +23,12 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
-    serialize_query_params,
+)
+from .dev_workstations_agent_chat_files import (
+    AsyncDevWorkstationsAgentChatFiles,
+    AsyncDevWorkstationsAgentChatFilesWithRawResponse,
+    DevWorkstationsAgentChatFiles,
+    DevWorkstationsAgentChatFilesWithRawResponse,
 )
 from .dev_workstations_agent_chat_permission_policy import (
     AsyncDevWorkstationsAgentChatPermissionPolicy,
@@ -59,6 +63,11 @@ class AsyncDevWorkstationsAgentChat(ApiBaseAsync):
     def with_raw_response(self) -> AsyncDevWorkstationsAgentChatWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncDevWorkstationsAgentChatWithRawResponse(self)
+
+    @functools.cached_property
+    def files(self) -> AsyncDevWorkstationsAgentChatFiles:
+        """The files API."""
+        return AsyncDevWorkstationsAgentChatFiles(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def permission_policy(self) -> AsyncDevWorkstationsAgentChatPermissionPolicy:
@@ -111,46 +120,6 @@ class AsyncDevWorkstationsAgentChat(ApiBaseAsync):
             )
         )
         return decode_response(response, list[CatalogItem])
-
-    async def list_dev_workstation_agent_files(
-        self,
-        id: UUID,
-        *,
-        query: str | None = None,
-        repo: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[WorkstationFile]:
-        """`GET /api/dev/workstations/{id}/agent/files`.
-
-        :param repo: Clone directory of the repository to browse/search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository. Returned paths are always relative to THIS repository, so they can be handed straight to the file and git endpoints with the same `repo`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/dev/workstations/{id}/agent/files",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "query": query,
-                        "repo": repo,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[WorkstationFile])
 
     async def list_dev_workstation_agent_models(
         self,
@@ -251,9 +220,6 @@ class AsyncDevWorkstationsAgentChatWithRawResponse:
         self.list_dev_workstation_agent_catalog = async_to_raw_response_wrapper(
             resource.list_dev_workstation_agent_catalog
         )
-        self.list_dev_workstation_agent_files = async_to_raw_response_wrapper(
-            resource.list_dev_workstation_agent_files
-        )
         self.list_dev_workstation_agent_models = async_to_raw_response_wrapper(
             resource.list_dev_workstation_agent_models
         )
@@ -263,6 +229,11 @@ class AsyncDevWorkstationsAgentChatWithRawResponse:
         self.list_dev_workstation_agent_permissions = async_to_raw_response_wrapper(
             resource.list_dev_workstation_agent_permissions
         )
+
+    @property
+    def files(self) -> AsyncDevWorkstationsAgentChatFilesWithRawResponse:
+        """The files API."""
+        return AsyncDevWorkstationsAgentChatFilesWithRawResponse(self._resource.files)
 
     @property
     def permission_policy(
@@ -302,6 +273,11 @@ class DevWorkstationsAgentChat(ApiBaseSync):
     def with_raw_response(self) -> DevWorkstationsAgentChatWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return DevWorkstationsAgentChatWithRawResponse(self)
+
+    @functools.cached_property
+    def files(self) -> DevWorkstationsAgentChatFiles:
+        """The files API."""
+        return DevWorkstationsAgentChatFiles(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def permission_policy(self) -> DevWorkstationsAgentChatPermissionPolicy:
@@ -352,46 +328,6 @@ class DevWorkstationsAgentChat(ApiBaseSync):
             )
         )
         return decode_response(response, list[CatalogItem])
-
-    def list_dev_workstation_agent_files(
-        self,
-        id: UUID,
-        *,
-        query: str | None = None,
-        repo: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[WorkstationFile]:
-        """`GET /api/dev/workstations/{id}/agent/files`.
-
-        :param repo: Clone directory of the repository to browse/search, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository. Returned paths are always relative to THIS repository, so they can be handed straight to the file and git endpoints with the same `repo`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/dev/workstations/{id}/agent/files",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "query": query,
-                        "repo": repo,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[WorkstationFile])
 
     def list_dev_workstation_agent_models(
         self,
@@ -492,9 +428,6 @@ class DevWorkstationsAgentChatWithRawResponse:
         self.list_dev_workstation_agent_catalog = to_raw_response_wrapper(
             resource.list_dev_workstation_agent_catalog
         )
-        self.list_dev_workstation_agent_files = to_raw_response_wrapper(
-            resource.list_dev_workstation_agent_files
-        )
         self.list_dev_workstation_agent_models = to_raw_response_wrapper(
             resource.list_dev_workstation_agent_models
         )
@@ -504,6 +437,11 @@ class DevWorkstationsAgentChatWithRawResponse:
         self.list_dev_workstation_agent_permissions = to_raw_response_wrapper(
             resource.list_dev_workstation_agent_permissions
         )
+
+    @property
+    def files(self) -> DevWorkstationsAgentChatFilesWithRawResponse:
+        """The files API."""
+        return DevWorkstationsAgentChatFilesWithRawResponse(self._resource.files)
 
     @property
     def permission_policy(

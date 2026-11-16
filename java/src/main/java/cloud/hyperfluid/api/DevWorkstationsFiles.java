@@ -6,9 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateFolderRequest;
-import cloud.hyperfluid.models.FileContent;
-import cloud.hyperfluid.models.WriteFileRequest;
-import cloud.hyperfluid.models.WriteFileResponse;
+import cloud.hyperfluid.models.WorkstationSearchResponse;
 
 import okhttp3.HttpUrl;
 
@@ -23,6 +21,8 @@ public final class DevWorkstationsFiles {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final DevWorkstationsFilesFile file;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -31,6 +31,8 @@ public final class DevWorkstationsFiles {
     public DevWorkstationsFiles(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.file = new DevWorkstationsFilesFile(client);
     }
 
     /**
@@ -43,227 +45,12 @@ public final class DevWorkstationsFiles {
     }
 
     /**
-     * {@code GET /api/dev/workstations/{id}/agent/file}.
+     * The {@code file} operations.
      *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @return the response body
+     * @return the operations
      */
-    public FileContent retrieveDevWorkstationAgentFile(final UUID id, final String path) {
-        return retrieveDevWorkstationAgentFile(
-                id,
-                path,
-                DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public FileContent retrieveDevWorkstationAgentFile(
-            final UUID id,
-            final String path,
-            final DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options) {
-        return retrieveDevWorkstationAgentFile(id, path, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public FileContent retrieveDevWorkstationAgentFile(
-            final UUID id, final String path, final RequestOptions requestOptions) {
-        return retrieveDevWorkstationAgentFile(
-                id,
-                path,
-                DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public FileContent retrieveDevWorkstationAgentFile(
-            final UUID id,
-            final String path,
-            final DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeRetrieveDevWorkstationAgentFile(id, path, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<FileContent> exchangeRetrieveDevWorkstationAgentFile(
-            final UUID id,
-            final String path,
-            final DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(path, "path");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("agent/file");
-        url.addQueryParameter("path", path);
-        String value2 = options.repo().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("repo", value2);
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
-                .options(requestOptions)
-                .returning(FileContent.class);
-    }
-
-    /**
-     * {@code PUT /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param writeFileRequest the request body
-     * @return the response body
-     */
-    public WriteFileResponse updateDevWorkstationAgentFile(
-            final UUID id, final WriteFileRequest writeFileRequest) {
-        return updateDevWorkstationAgentFile(id, writeFileRequest, RequestOptions.none());
-    }
-
-    /**
-     * {@code PUT /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param writeFileRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public WriteFileResponse updateDevWorkstationAgentFile(
-            final UUID id,
-            final WriteFileRequest writeFileRequest,
-            final RequestOptions requestOptions) {
-        return exchangeUpdateDevWorkstationAgentFile(id, writeFileRequest, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<WriteFileResponse> exchangeUpdateDevWorkstationAgentFile(
-            final UUID id,
-            final WriteFileRequest writeFileRequest,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(writeFileRequest, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("agent/file")
-                        .build();
-        return client.call("PUT", url)
-                .json(writeFileRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "409")
-                .options(requestOptions)
-                .returning(WriteFileResponse.class);
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     */
-    public void deleteDevWorkstationAgentFile(final UUID id, final String path) {
-        deleteDevWorkstationAgentFile(
-                id,
-                path,
-                DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @param options the optional parameters
-     */
-    public void deleteDevWorkstationAgentFile(
-            final UUID id,
-            final String path,
-            final DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options) {
-        deleteDevWorkstationAgentFile(id, path, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteDevWorkstationAgentFile(
-            final UUID id, final String path, final RequestOptions requestOptions) {
-        deleteDevWorkstationAgentFile(
-                id,
-                path,
-                DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-     *
-     * @param id the {@code id} path parameter
-     * @param path the {@code path} required parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteDevWorkstationAgentFile(
-            final UUID id,
-            final String path,
-            final DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-            final RequestOptions requestOptions) {
-        exchangeDeleteDevWorkstationAgentFile(id, path, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteDevWorkstationAgentFile(
-            final UUID id,
-            final String path,
-            final DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(path, "path");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("agent/file");
-        url.addQueryParameter("path", path);
-        String value2 = options.repo().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("repo", value2);
-        }
-        return client.call("DELETE", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
-                .options(requestOptions)
-                .returningNothing();
+    public DevWorkstationsFilesFile file() {
+        return file;
     }
 
     /**
@@ -311,170 +98,149 @@ public final class DevWorkstationsFiles {
                 .returningNothing();
     }
 
+    /**
+     * Search the text of the files of one clone.
+     *
+     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
+     * s for it before it is answered 429, so a fan-out over several clones queues instead of
+     * failing. The clone must still be the registered repository.
+     *
+     * @param id the {@code id} path parameter
+     * @param q the {@code q} required parameter
+     * @return the response body
+     */
+    public WorkstationSearchResponse searchWorkstation(final UUID id, final String q) {
+        return searchWorkstation(
+                id, q, DevWorkstationsFilesSearchWorkstationOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Search the text of the files of one clone.
+     *
+     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
+     * s for it before it is answered 429, so a fan-out over several clones queues instead of
+     * failing. The clone must still be the registered repository.
+     *
+     * @param id the {@code id} path parameter
+     * @param q the {@code q} required parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public WorkstationSearchResponse searchWorkstation(
+            final UUID id,
+            final String q,
+            final DevWorkstationsFilesSearchWorkstationOptions options) {
+        return searchWorkstation(id, q, options, RequestOptions.none());
+    }
+
+    /**
+     * Search the text of the files of one clone.
+     *
+     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
+     * s for it before it is answered 429, so a fan-out over several clones queues instead of
+     * failing. The clone must still be the registered repository.
+     *
+     * @param id the {@code id} path parameter
+     * @param q the {@code q} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public WorkstationSearchResponse searchWorkstation(
+            final UUID id, final String q, final RequestOptions requestOptions) {
+        return searchWorkstation(
+                id, q, DevWorkstationsFilesSearchWorkstationOptions.none(), requestOptions);
+    }
+
+    /**
+     * Search the text of the files of one clone.
+     *
+     * <p>One read-exec permit per workstation is held for the whole search; a request waits up to 5
+     * s for it before it is answered 429, so a fan-out over several clones queues instead of
+     * failing. The clone must still be the registered repository.
+     *
+     * @param id the {@code id} path parameter
+     * @param q the {@code q} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public WorkstationSearchResponse searchWorkstation(
+            final UUID id,
+            final String q,
+            final DevWorkstationsFilesSearchWorkstationOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeSearchWorkstation(id, q, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<WorkstationSearchResponse> exchangeSearchWorkstation(
+            final UUID id,
+            final String q,
+            final DevWorkstationsFilesSearchWorkstationOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(q, "q");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/dev/workstations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "id", Utils.encodePathParam("id", id, "simple", false)))
+                        .addPathSegments("agent/search");
+        url.addQueryParameter("q", q);
+        String value2 = options.repo().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("repo", value2);
+        }
+        Boolean value3 = options.regex().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("regex", Utils.serializeQueryParam(value3));
+        }
+        Boolean value4 = options.caseSensitive().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("case_sensitive", Utils.serializeQueryParam(value4));
+        }
+        Boolean value5 = options.wholeWord().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("whole_word", Utils.serializeQueryParam(value5));
+        }
+        String value6 = options.include().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("include", value6);
+        }
+        String value7 = options.exclude().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("exclude", value7);
+        }
+        Integer value8 = options.limit().orElse(null);
+        if (value8 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value8));
+        }
+        return client.call("GET", url.build())
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "429",
+                        "502",
+                        "504")
+                .options(requestOptions)
+                .returning(WorkstationSearchResponse.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
 
         /**
-         * {@code GET /api/dev/workstations/{id}/agent/file}.
+         * The {@code file} operations.
          *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @return the status, headers and body
+         * @return the operations
          */
-        public ApiResponse<FileContent> retrieveDevWorkstationAgentFile(
-                final UUID id, final String path) {
-            return retrieveDevWorkstationAgentFile(
-                    id,
-                    path,
-                    DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<FileContent> retrieveDevWorkstationAgentFile(
-                final UUID id,
-                final String path,
-                final DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options) {
-            return retrieveDevWorkstationAgentFile(id, path, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<FileContent> retrieveDevWorkstationAgentFile(
-                final UUID id, final String path, final RequestOptions requestOptions) {
-            return retrieveDevWorkstationAgentFile(
-                    id,
-                    path,
-                    DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<FileContent> retrieveDevWorkstationAgentFile(
-                final UUID id,
-                final String path,
-                final DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions options,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsFiles.this
-                    .exchangeRetrieveDevWorkstationAgentFile(id, path, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code PUT /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param writeFileRequest the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<WriteFileResponse> updateDevWorkstationAgentFile(
-                final UUID id, final WriteFileRequest writeFileRequest) {
-            return updateDevWorkstationAgentFile(id, writeFileRequest, RequestOptions.none());
-        }
-
-        /**
-         * {@code PUT /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param writeFileRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<WriteFileResponse> updateDevWorkstationAgentFile(
-                final UUID id,
-                final WriteFileRequest writeFileRequest,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsFiles.this
-                    .exchangeUpdateDevWorkstationAgentFile(id, writeFileRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevWorkstationAgentFile(final UUID id, final String path) {
-            return deleteDevWorkstationAgentFile(
-                    id,
-                    path,
-                    DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevWorkstationAgentFile(
-                final UUID id,
-                final String path,
-                final DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options) {
-            return deleteDevWorkstationAgentFile(id, path, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevWorkstationAgentFile(
-                final UUID id, final String path, final RequestOptions requestOptions) {
-            return deleteDevWorkstationAgentFile(
-                    id,
-                    path,
-                    DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/agent/file}.
-         *
-         * @param id the {@code id} path parameter
-         * @param path the {@code path} required parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevWorkstationAgentFile(
-                final UUID id,
-                final String path,
-                final DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions options,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsFiles.this
-                    .exchangeDeleteDevWorkstationAgentFile(id, path, options, requestOptions)
-                    .sendRaw();
+        public DevWorkstationsFilesFile.WithRawResponse file() {
+            return DevWorkstationsFiles.this.file.withRawResponse();
         }
 
         /**
@@ -503,6 +269,86 @@ public final class DevWorkstationsFiles {
                 final RequestOptions requestOptions) {
             return DevWorkstationsFiles.this
                     .exchangeCreateFolder(id, createFolderRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Search the text of the files of one clone.
+         *
+         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
+         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
+         * of failing. The clone must still be the registered repository.
+         *
+         * @param id the {@code id} path parameter
+         * @param q the {@code q} required parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<WorkstationSearchResponse> searchWorkstation(
+                final UUID id, final String q) {
+            return searchWorkstation(
+                    id,
+                    q,
+                    DevWorkstationsFilesSearchWorkstationOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Search the text of the files of one clone.
+         *
+         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
+         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
+         * of failing. The clone must still be the registered repository.
+         *
+         * @param id the {@code id} path parameter
+         * @param q the {@code q} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<WorkstationSearchResponse> searchWorkstation(
+                final UUID id,
+                final String q,
+                final DevWorkstationsFilesSearchWorkstationOptions options) {
+            return searchWorkstation(id, q, options, RequestOptions.none());
+        }
+
+        /**
+         * Search the text of the files of one clone.
+         *
+         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
+         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
+         * of failing. The clone must still be the registered repository.
+         *
+         * @param id the {@code id} path parameter
+         * @param q the {@code q} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<WorkstationSearchResponse> searchWorkstation(
+                final UUID id, final String q, final RequestOptions requestOptions) {
+            return searchWorkstation(
+                    id, q, DevWorkstationsFilesSearchWorkstationOptions.none(), requestOptions);
+        }
+
+        /**
+         * Search the text of the files of one clone.
+         *
+         * <p>One read-exec permit per workstation is held for the whole search; a request waits up
+         * to 5 s for it before it is answered 429, so a fan-out over several clones queues instead
+         * of failing. The clone must still be the registered repository.
+         *
+         * @param id the {@code id} path parameter
+         * @param q the {@code q} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<WorkstationSearchResponse> searchWorkstation(
+                final UUID id,
+                final String q,
+                final DevWorkstationsFilesSearchWorkstationOptions options,
+                final RequestOptions requestOptions) {
+            return DevWorkstationsFiles.this
+                    .exchangeSearchWorkstation(id, q, options, requestOptions)
                     .sendRaw();
         }
     }
