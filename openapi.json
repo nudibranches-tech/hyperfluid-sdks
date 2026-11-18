@@ -9676,6 +9676,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -9721,6 +9730,26 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -35050,6 +35079,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -35085,6 +35123,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -35212,6 +35270,26 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
           }
         }
       }
@@ -35275,6 +35353,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -35360,6 +35458,26 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
           }
         }
       }
@@ -35432,6 +35550,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -35571,6 +35709,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -35606,6 +35753,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -35996,6 +36163,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -36031,6 +36207,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -36320,6 +36516,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -36355,6 +36560,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -36572,6 +36797,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -36607,6 +36841,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -36758,6 +37012,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -37110,6 +37384,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -37165,6 +37448,26 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -37413,6 +37716,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -37448,6 +37760,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -37665,6 +37997,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -37700,6 +38041,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -37917,6 +38278,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -37952,6 +38322,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -38161,6 +38551,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -38196,6 +38595,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -38335,6 +38754,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -38370,6 +38798,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -38586,6 +39034,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -38621,6 +39078,26 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -38849,6 +39326,15 @@
             }
           },
           {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
+          },
+          {
             "name": "role",
             "in": "query",
             "description": "Only the pods of this role: `head` (the `nextflow run` console output),\n`task` or `cleanup`. Omitted: every pod of the run.",
@@ -38912,6 +39398,26 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -41348,6 +41854,15 @@
               "minimum": 0,
               "nullable": true
             }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Which parts of the answer to compute: `all` (default), `entries` (one\nquery; `sources` and `histogram` are empty and `skipped`) or `facets`\n(the two facet queries; `entries` is empty and `skipped`). The answer's\n`parts` field says what each part holds (ADR-0064 §4.1).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogsInclude"
+            }
           }
         ],
         "responses": {
@@ -41393,6 +41908,26 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The log store has no free slot for the query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The log store did not answer within its time budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -63497,7 +64032,7 @@
           "port": {
             "type": "integer",
             "format": "int32",
-            "description": "**Deprecated — use `ports`.** Written to the CR only when supplied, so\na request that omits it leaves the field off the spec entirely.",
+            "description": "**Deprecated — use `ports`.** With `ports` omitted, it becomes the\napp's single `http` port; it is never written to the CR itself.",
             "minimum": 0,
             "nullable": true
           },
@@ -63506,7 +64041,8 @@
             "items": {
               "$ref": "#/components/schemas/ContainerAppPortInput"
             },
-            "description": "Ports the container listens on. When non-empty this replaces `port`.\nOnly the primary port gets a public route; the others are reachable\nin-cluster through the app's Service."
+            "description": "Ports the container listens on. When present this replaces `port`.\nOmitted along with `port`, or empty, the app listens on no port, which\nno other application or internet visitor can reach; an empty array is\nrefused beside `port`, and either is refused with a health check that\nhas no port to probe.\nOnly the primary port gets a public route; the others are reachable\nin-cluster through the app's Service.",
+            "nullable": true
           },
           "replicas": {
             "type": "integer",
@@ -75239,6 +75775,35 @@
           "stderr"
         ]
       },
+      "LogsInclude": {
+        "type": "string",
+        "description": "Which parts of a logs answer the caller wants computed (ADR-0064 §4.1).\n\n`all` (default) is the historical behaviour: entries, sources and\nhistogram in one answer. `entries` sends one query, `facets` sends the two\nfacet queries and never the entries query.",
+        "enum": [
+          "all",
+          "entries",
+          "facets"
+        ]
+      },
+      "LogsPartsDto": {
+        "type": "object",
+        "description": "Which parts of a logs answer were computed (ADR-0064 §4.1). A part that is\n`skipped`, `failed`, `timeout` or `busy` is empty on purpose: the status is\nwhat tells \"nothing matched\" from \"not answered\".",
+        "required": [
+          "entries",
+          "sources",
+          "histogram"
+        ],
+        "properties": {
+          "entries": {
+            "$ref": "#/components/schemas/PartStatus"
+          },
+          "histogram": {
+            "$ref": "#/components/schemas/PartStatus"
+          },
+          "sources": {
+            "$ref": "#/components/schemas/PartStatus"
+          }
+        }
+      },
       "ManagedMailConfigResponse": {
         "type": "object",
         "description": "Managed agent-mail availability (ADR-0027 / PRD-006). Contract with the\nconsole wizard — keep this exact shape: `enabled` is always present,\n`domain` is the platform mail domain (e.g. `\"agents.acme-cloud.eu\"`) and\n`null` when managed mail is disabled.",
@@ -79300,6 +79865,17 @@
           }
         }
       },
+      "PartStatus": {
+        "type": "string",
+        "description": "What one part of a logs answer holds (ADR-0064 §4.1).",
+        "enum": [
+          "ok",
+          "skipped",
+          "failed",
+          "timeout",
+          "busy"
+        ]
+      },
       "PartitionInput": {
         "type": "object",
         "description": "A compute partition (one Slinky NodeSet + Slurm partition).",
@@ -79695,7 +80271,7 @@
           "port": {
             "type": "integer",
             "format": "int32",
-            "description": "**Deprecated — use `ports`.** Ignored by the operator once the spec\ncarries a non-empty `ports`.",
+            "description": "**Deprecated — use `ports`.** On an app without `ports` it becomes the\napp's single `http` port; once the app has `ports` it is ignored. It is\nnever written to the CR itself.",
             "minimum": 0,
             "nullable": true
           },
@@ -79704,7 +80280,7 @@
             "items": {
               "$ref": "#/components/schemas/ContainerAppPortInput"
             },
-            "description": "Ports the container listens on. PATCH semantics: `null` (omit) leaves\nexisting entries alone; an empty array clears them, falling back to the\ndeprecated single `port`; a non-empty array replaces the full list.",
+            "description": "Ports the container listens on. PATCH semantics: `null` (omit) leaves\nexisting entries alone; an array replaces the full list and drops the\ndeprecated `port`, an empty one leaving the app listening on no port,\nwhich no other application or internet visitor can reach.",
             "nullable": true
           },
           "replicas": {
@@ -83016,6 +83592,10 @@
             "format": "int32",
             "description": "Effective (clamped) entry cap applied to this query.",
             "minimum": 0
+          },
+          "parts": {
+            "$ref": "#/components/schemas/LogsPartsDto",
+            "nullable": true
           },
           "range": {
             "$ref": "#/components/schemas/MetricsRange"
