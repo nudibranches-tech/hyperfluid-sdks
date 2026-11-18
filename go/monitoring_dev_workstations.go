@@ -55,6 +55,12 @@ type MonitoringDevWorkstationsListLogsOptions struct {
 
 	// Maximum number of entries to return (clamped to 1..=1000, default 500).
 	Limit *int32
+
+	// Which parts of the answer to compute: `all` (default), `entries` (one
+	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
+	// (the two facet queries; `entries` is empty and `skipped`). The answer's
+	// `parts` field says what each part holds (ADR-0064 §4.1).
+	Include *LogsInclude
 }
 
 // MonitoringDevWorkstationsListMetricsOptions carries the optional query and header parameters of
@@ -79,6 +85,8 @@ func (a *MonitoringDevWorkstations) ListLogs(ctx context.Context, organizationID
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
@@ -109,6 +117,9 @@ func (a *MonitoringDevWorkstations) ListLogs(ctx context.Context, organizationID
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	if options != nil && options.Include != nil {
+		req.SetQueryParam("include", formatValue(*options.Include))
 	}
 	var out ResourceLogsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -154,6 +165,8 @@ func (a *MonitoringDevWorkstations) RetrieveSetupReport(ctx context.Context, org
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	var out DevWorkstationSetupReportResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

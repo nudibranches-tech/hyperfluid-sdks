@@ -482,8 +482,9 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
-     * **Deprecated — use <code>ports</code>.** Ignored by the operator once the spec carries a
-     * non-empty <code>ports</code>.
+     * **Deprecated — use <code>ports</code>.** On an app without <code>ports</code> it becomes the
+     * app's single <code>http</code> port; once the app has <code>ports</code> it is ignored. It is
+     * never written to the CR itself.
      *
      * @return the value, empty when unset or null
      */
@@ -493,8 +494,9 @@ public final class PatchContainerAppCrdRequestBody {
 
     /**
      * Ports the container listens on. PATCH semantics: <code>null</code> (omit) leaves existing
-     * entries alone; an empty array clears them, falling back to the deprecated single <code>port
-     * </code>; a non-empty array replaces the full list.
+     * entries alone; an array replaces the full list and drops the deprecated <code>port</code>, an
+     * empty one leaving the app listening on no port, which no other application or internet
+     * visitor can reach.
      *
      * @return the value, empty when unset or null
      */
@@ -1172,8 +1174,9 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
-         * **Deprecated — use <code>ports</code>.** Ignored by the operator once the spec carries a
-         * non-empty <code>ports</code>.
+         * **Deprecated — use <code>ports</code>.** On an app without <code>ports</code> it becomes
+         * the app's single <code>http</code> port; once the app has <code>ports</code> it is
+         * ignored. It is never written to the CR itself.
          *
          * @param port the value, null to send an explicit {@code null}
          * @return this builder
@@ -1185,8 +1188,9 @@ public final class PatchContainerAppCrdRequestBody {
 
         /**
          * Ports the container listens on. PATCH semantics: <code>null</code> (omit) leaves existing
-         * entries alone; an empty array clears them, falling back to the deprecated single <code>
-         * port</code>; a non-empty array replaces the full list.
+         * entries alone; an array replaces the full list and drops the deprecated <code>port</code>
+         * , an empty one leaving the app listening on no port, which no other application or
+         * internet visitor can reach.
          *
          * @param ports the value, null to send an explicit {@code null}
          * @return this builder

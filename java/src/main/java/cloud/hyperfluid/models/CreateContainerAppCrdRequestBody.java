@@ -105,7 +105,8 @@ public final class CreateContainerAppCrdRequestBody {
     private JsonField<Integer> port = JsonField.missing();
 
     @JsonProperty("ports")
-    private List<ContainerAppPortInput> ports;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<ContainerAppPortInput>> ports = JsonField.missing();
 
     @JsonProperty("replicas")
     private Integer replicas;
@@ -155,7 +156,7 @@ public final class CreateContainerAppCrdRequestBody {
         this.name = builder.name;
         this.persistence = Utils.copyList(builder.persistence);
         this.port = builder.port;
-        this.ports = Utils.copyList(builder.ports);
+        this.ports = builder.ports.map(Utils::copyList);
         this.replicas = builder.replicas;
         this.resourceMode = builder.resourceMode;
         this.resourceTier = builder.resourceTier;
@@ -203,7 +204,7 @@ public final class CreateContainerAppCrdRequestBody {
         builder.name = name;
         builder.persistence = Utils.mutableList(persistence);
         builder.port = port;
-        builder.ports = Utils.mutableList(ports);
+        builder.ports = ports.map(Utils::mutableList);
         builder.replicas = replicas;
         builder.resourceMode = resourceMode;
         builder.resourceTier = resourceTier;
@@ -419,8 +420,8 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * **Deprecated — use <code>ports</code>.** Written to the CR only when supplied, so a request
-     * that omits it leaves the field off the spec entirely.
+     * **Deprecated — use <code>ports</code>.** With <code>ports</code> omitted, it becomes the
+     * app's single <code>http</code> port; it is never written to the CR itself.
      *
      * @return the value, empty when unset or null
      */
@@ -429,14 +430,16 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * Ports the container listens on. When non-empty this replaces <code>port</code>. Only the
-     * primary port gets a public route; the others are reachable in-cluster through the app's
-     * Service.
+     * Ports the container listens on. When present this replaces <code>port</code>. Omitted along
+     * with <code>port</code>, or empty, the app listens on no port, which no other application or
+     * internet visitor can reach; an empty array is refused beside <code>port</code>, and either is
+     * refused with a health check that has no port to probe. Only the primary port gets a public
+     * route; the others are reachable in-cluster through the app's Service.
      *
-     * @return the value, empty when unset
+     * @return the value, empty when unset or null
      */
     public Optional<List<ContainerAppPortInput>> ports() {
-        return Optional.ofNullable(ports);
+        return ports.asOptional();
     }
 
     /**
@@ -681,7 +684,7 @@ public final class CreateContainerAppCrdRequestBody {
         private String name;
         private List<PersistenceInput> persistence;
         private JsonField<Integer> port = JsonField.missing();
-        private List<ContainerAppPortInput> ports;
+        private JsonField<List<ContainerAppPortInput>> ports = JsonField.missing();
         private Integer replicas;
         private JsonField<ResourceMode> resourceMode = JsonField.missing();
         private JsonField<ResourceTier> resourceTier = JsonField.missing();
@@ -1052,8 +1055,8 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * **Deprecated — use <code>ports</code>.** Written to the CR only when supplied, so a
-         * request that omits it leaves the field off the spec entirely.
+         * **Deprecated — use <code>ports</code>.** With <code>ports</code> omitted, it becomes the
+         * app's single <code>http</code> port; it is never written to the CR itself.
          *
          * @param port the value, null to send an explicit {@code null}
          * @return this builder
@@ -1064,15 +1067,18 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * Ports the container listens on. When non-empty this replaces <code>port</code>. Only the
+         * Ports the container listens on. When present this replaces <code>port</code>. Omitted
+         * along with <code>port</code>, or empty, the app listens on no port, which no other
+         * application or internet visitor can reach; an empty array is refused beside <code>port
+         * </code>, and either is refused with a health check that has no port to probe. Only the
          * primary port gets a public route; the others are reachable in-cluster through the app's
          * Service.
          *
-         * @param ports the value
+         * @param ports the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder ports(List<ContainerAppPortInput> ports) {
-            this.ports = Utils.mutableList(ports);
+            this.ports = JsonField.ofNullable(Utils.mutableList(ports));
             return this;
         }
 
@@ -1083,10 +1089,12 @@ public final class CreateContainerAppCrdRequestBody {
          * @return this builder
          */
         public Builder addPortsItem(ContainerAppPortInput item) {
-            if (this.ports == null) {
-                this.ports = new ArrayList<>();
+            List<ContainerAppPortInput> items = this.ports.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.ports = JsonField.ofNullable(items);
             }
-            this.ports.add(item);
+            items.add(item);
             return this;
         }
 

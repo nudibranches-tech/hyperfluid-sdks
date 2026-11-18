@@ -1331,6 +1331,9 @@ export { LogLevel, LogLevelSerializer } from "./logLevel.js";
 export type { LogSourceDto } from "./logSourceDto.js";
 export { LogSourceDtoSerializer } from "./logSourceDto.js";
 export { LogStream, LogStreamSerializer } from "./logStream.js";
+export { LogsInclude, LogsIncludeSerializer } from "./logsInclude.js";
+export type { LogsPartsDto } from "./logsPartsDto.js";
+export { LogsPartsDtoSerializer } from "./logsPartsDto.js";
 export type { ManagedMailConfigResponse } from "./managedMailConfigResponse.js";
 export { ManagedMailConfigResponseSerializer } from "./managedMailConfigResponse.js";
 export type { ManagedPostgresqlBackupCrdResponse } from "./managedPostgresqlBackupCrdResponse.js";
@@ -1558,6 +1561,7 @@ export { OrganizationQuotaResponseSerializer } from "./organizationQuotaResponse
 export type { OrganizationWorkloadView } from "./organizationWorkloadView.js";
 export { OrganizationWorkloadViewSerializer } from "./organizationWorkloadView.js";
 export { PanelKind, PanelKindSerializer } from "./panelKind.js";
+export { PartStatus, PartStatusSerializer } from "./partStatus.js";
 export type { PartitionInput } from "./partitionInput.js";
 export { PartitionInputSerializer } from "./partitionInput.js";
 export type { PatchAirflowConnectionRequest } from "./patchAirflowConnectionRequest.js";

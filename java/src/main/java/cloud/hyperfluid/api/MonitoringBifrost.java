@@ -155,7 +155,13 @@ public final class MonitoringBifrost {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value6));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(BifrostEventsResponse.class);
     }
@@ -269,7 +275,13 @@ public final class MonitoringBifrost {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(BifrostOverviewResponse.class);
     }
@@ -367,7 +379,13 @@ public final class MonitoringBifrost {
         }
         url.addQueryParameter("metric", Utils.serializeQueryParam(metric));
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(BifrostTimeseriesResponse.class);
     }
@@ -484,7 +502,13 @@ public final class MonitoringBifrost {
         }
         url.addQueryParameter("dimension", Utils.serializeQueryParam(dimension));
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(BifrostTopResponse.class);
     }

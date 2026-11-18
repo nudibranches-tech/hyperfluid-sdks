@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{
     histogram_bucket_dto::HistogramBucketDto, log_entry_dto::LogEntryDto,
-    log_source_dto::LogSourceDto, metrics_range::MetricsRange,
+    log_source_dto::LogSourceDto, logs_parts_dto::LogsPartsDto, metrics_range::MetricsRange,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -20,6 +20,8 @@ pub struct ResourceLogsResponse {
 
     /// Effective (clamped) entry cap applied to this query.
     pub limit: i32,
+
+    pub parts: Option<LogsPartsDto>,
 
     pub range: MetricsRange,
 
@@ -62,6 +64,7 @@ impl ResourceLogsResponse {
             entries,
             histogram,
             limit,
+            parts: None,
             range: range.into(),
             resource_id: resource_id.into(),
             resource_type: resource_type.into(),
@@ -80,24 +83,26 @@ impl crate::models::codec::Decode for ResourceLogsResponse {
         let field_1 = fields.required("entries")?;
         let field_2 = fields.required("histogram")?;
         let field_3 = fields.required("limit")?;
-        let field_4 = fields.required("range")?;
-        let field_5 = fields.required("resource_id")?;
-        let field_6 = fields.required("resource_type")?;
-        let field_7 = fields.required("sources")?;
-        let field_8 = fields.required("start")?;
-        let field_9 = fields.required("truncated")?;
+        let field_4 = fields.optional("parts")?;
+        let field_5 = fields.required("range")?;
+        let field_6 = fields.required("resource_id")?;
+        let field_7 = fields.required("resource_type")?;
+        let field_8 = fields.required("sources")?;
+        let field_9 = fields.required("start")?;
+        let field_10 = fields.required("truncated")?;
         let rest = fields.rest()?;
         Ok(Self {
             end: field_0,
             entries: field_1,
             histogram: field_2,
             limit: field_3,
-            range: field_4,
-            resource_id: field_5,
-            resource_type: field_6,
-            sources: field_7,
-            start: field_8,
-            truncated: field_9,
+            parts: field_4,
+            range: field_5,
+            resource_id: field_6,
+            resource_type: field_7,
+            sources: field_8,
+            start: field_9,
+            truncated: field_10,
             extra: rest,
         })
     }
@@ -112,6 +117,7 @@ impl crate::models::codec::Encode for ResourceLogsResponse {
         out.put("entries", &self.entries)?;
         out.put("histogram", &self.histogram)?;
         out.put("limit", &self.limit)?;
+        crate::models::codec::put_some(out, "parts", &self.parts)?;
         out.put("range", &self.range)?;
         out.put("resource_id", &self.resource_id)?;
         out.put("resource_type", &self.resource_type)?;

@@ -11,6 +11,8 @@ from ..models import (
     DevWorkstationSetupReportResponse,
     LogLevel,
     LogLevelLiteral,
+    LogsInclude,
+    LogsIncludeLiteral,
     LogStream,
     LogStreamLiteral,
     MetricsRange,
@@ -56,6 +58,7 @@ class AsyncMonitoringDevWorkstations(ApiBaseAsync):
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
+        include: LogsInclude | LogsIncludeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -72,7 +75,8 @@ class AsyncMonitoringDevWorkstations(ApiBaseAsync):
         :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
         :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
         :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
-        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500)."""
+        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
+        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -97,6 +101,7 @@ class AsyncMonitoringDevWorkstations(ApiBaseAsync):
                         "start": start,
                         "end": end,
                         "limit": limit,
+                        "include": include,
                     },
                 ),
                 error_types={
@@ -228,6 +233,7 @@ class MonitoringDevWorkstations(ApiBaseSync):
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
+        include: LogsInclude | LogsIncludeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -244,7 +250,8 @@ class MonitoringDevWorkstations(ApiBaseSync):
         :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
         :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
         :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
-        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500)."""
+        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
+        :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -269,6 +276,7 @@ class MonitoringDevWorkstations(ApiBaseSync):
                         "start": start,
                         "end": end,
                         "limit": limit,
+                        "include": include,
                     },
                 ),
                 error_types={

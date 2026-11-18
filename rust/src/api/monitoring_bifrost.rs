@@ -298,7 +298,7 @@ impl MonitoringBifrost {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 503, 504).
     pub fn list_events(
         &self,
         organization_id: uuid::Uuid,
@@ -329,7 +329,7 @@ impl MonitoringBifrost {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 503, 504).
     pub fn retrieve_overview(
         &self,
         organization_id: uuid::Uuid,
@@ -353,7 +353,7 @@ impl MonitoringBifrost {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 503, 504).
     pub fn list_timeseries(
         &self,
         organization_id: uuid::Uuid,
@@ -385,7 +385,7 @@ impl MonitoringBifrost {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 503, 504).
     pub fn retrieve_top(
         &self,
         organization_id: uuid::Uuid,

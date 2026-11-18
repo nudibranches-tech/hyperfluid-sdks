@@ -75,6 +75,14 @@ public sealed record MonitoringListNextflowRunLogsOptions
     public int? Limit { get; init; }
 
     /// <summary>
+    /// Which parts of the answer to compute: <c>all</c> (default), <c>entries</c> (one
+    /// query; <c>sources</c> and <c>histogram</c> are empty and <c>skipped</c>) or <c>facets</c>
+    /// (the two facet queries; <c>entries</c> is empty and <c>skipped</c>). The answer's
+    /// <c>parts</c> field says what each part holds (ADR-0064 §4.1).
+    /// </summary>
+    public LogsInclude? Include { get; init; }
+
+    /// <summary>
     /// Only the pods of this role: <c>head</c> (the <c>nextflow run</c> console output),
     /// <c>task</c> or <c>cleanup</c>. Omitted: every pod of the run.
     /// </summary>

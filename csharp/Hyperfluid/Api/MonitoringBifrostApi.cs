@@ -32,6 +32,8 @@ public interface IMonitoringBifrostApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     AsyncPager<MonitoringBifrostListEventsPage, BifrostEventDto> ListEventsAsync(
         Guid organizationId,
         MonitoringBifrostListEventsOptions? options = null,
@@ -49,6 +51,8 @@ public interface IMonitoringBifrostApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<BifrostOverviewResponse> RetrieveOverviewAsync(
         Guid organizationId,
         MonitoringBifrostRetrieveOverviewOptions? options = null,
@@ -66,6 +70,8 @@ public interface IMonitoringBifrostApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<BifrostTimeseriesResponse> ListTimeseriesAsync(
         Guid organizationId,
         MonitoringBifrostListTimeseriesOptions options,
@@ -91,6 +97,8 @@ public interface IMonitoringBifrostApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<BifrostTopResponse> RetrieveTopAsync(
         Guid organizationId,
         MonitoringBifrostRetrieveTopOptions options,
@@ -270,6 +278,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
         request.AddQuery("search", options?.Search);
@@ -310,6 +320,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
         return _transport.SendJsonAsync(
@@ -347,6 +359,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options.Range);
         request.AddQuery("metric", options.Metric);
@@ -385,6 +399,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options.Range);
         request.AddQuery("dimension", options.Dimension);

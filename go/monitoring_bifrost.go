@@ -63,6 +63,8 @@ func (a *MonitoringBifrost) fetchListEvents(ctx context.Context, organizationID 
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
@@ -175,6 +177,8 @@ func (a *MonitoringBifrost) RetrieveOverview(ctx context.Context, organizationID
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
@@ -196,6 +200,8 @@ func (a *MonitoringBifrost) ListTimeseries(ctx context.Context, organizationID u
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
@@ -225,6 +231,8 @@ func (a *MonitoringBifrost) RetrieveTop(ctx context.Context, organizationID uuid
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))

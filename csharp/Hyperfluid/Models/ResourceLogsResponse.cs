@@ -37,6 +37,10 @@ public sealed partial record ResourceLogsResponse
     [JsonPropertyName("limit")]
     public required int Limit { get; init; }
 
+    /// <summary>The <c>parts</c> property.</summary>
+    [JsonPropertyName("parts")]
+    public LogsPartsDto? Parts { get; init; }
+
     /// <summary>The <c>range</c> property.</summary>
     [JsonPropertyName("range")]
     public required MetricsRange Range { get; init; }
@@ -81,6 +85,7 @@ public sealed partial record ResourceLogsResponse
         && global::Hyperfluid.Equality.Equal(Entries, other.Entries)
         && global::Hyperfluid.Equality.Equal(Histogram, other.Histogram)
         && global::Hyperfluid.Equality.Equal(Limit, other.Limit)
+        && global::Hyperfluid.Equality.Equal(Parts, other.Parts)
         && global::Hyperfluid.Equality.Equal(Range, other.Range)
         && global::Hyperfluid.Equality.Equal(ResourceId, other.ResourceId)
         && global::Hyperfluid.Equality.Equal(ResourceType, other.ResourceType)
@@ -97,6 +102,7 @@ public sealed partial record ResourceLogsResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Entries));
         hash.Add(global::Hyperfluid.Equality.Hash(Histogram));
         hash.Add(global::Hyperfluid.Equality.Hash(Limit));
+        hash.Add(global::Hyperfluid.Equality.Hash(Parts));
         hash.Add(global::Hyperfluid.Equality.Hash(Range));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceId));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceType));

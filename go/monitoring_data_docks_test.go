@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestMonitoringDataDocks_ListLogs(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"1h","resource_id":"sample","resource_type":"sample","sources":[{"hits":9007199254740993}],"start":-9007199254740993,"truncated":true}`)
+	client, requests := mock(200, "application/json", `{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"30m","resource_id":"sample","resource_type":"sample","sources":[{"hits":-9007199254740993}],"start":9007199254740993,"truncated":false}`)
 	call(t, client.Monitoring().DataDocks().ListLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs")
 }

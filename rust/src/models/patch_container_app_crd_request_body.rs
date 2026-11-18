@@ -114,13 +114,15 @@ pub struct PatchContainerAppCrdRequestBody {
     /// or removing entries is allowed (subject to the orphan behavior above).
     pub persistence: Option<Option<Vec<PersistenceInput>>>,
 
-    /// **Deprecated — use `ports`.** Ignored by the operator once the spec
-    /// carries a non-empty `ports`.
+    /// **Deprecated — use `ports`.** On an app without `ports` it becomes the
+    /// app's single `http` port; once the app has `ports` it is ignored. It is
+    /// never written to the CR itself.
     pub port: Option<Option<i32>>,
 
     /// Ports the container listens on. PATCH semantics: `null` (omit) leaves
-    /// existing entries alone; an empty array clears them, falling back to the
-    /// deprecated single `port`; a non-empty array replaces the full list.
+    /// existing entries alone; an array replaces the full list and drops the
+    /// deprecated `port`, an empty one leaving the app listening on no port,
+    /// which no other application or internet visitor can reach.
     pub ports: Option<Option<Vec<ContainerAppPortInput>>>,
 
     pub replicas: Option<Option<i32>>,

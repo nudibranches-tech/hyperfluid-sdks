@@ -23,7 +23,7 @@ test("monitoring.harbors.github_runners.list_logs", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"1h","resource_id":"sample","resource_type":"sample","sources":[{"hits":9007199254740993}],"start":-9007199254740993,"truncated":true}',
+    body: '{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"30m","resource_id":"sample","resource_type":"sample","sources":[{"hits":-9007199254740993}],"start":9007199254740993,"truncated":false}',
   });
   await client.monitoring.harbors.githubRunners.listLogs(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

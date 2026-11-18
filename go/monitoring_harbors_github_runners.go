@@ -66,6 +66,12 @@ type MonitoringHarborsGithubRunnersListLogsOptions struct {
 
 	// Maximum number of entries to return (clamped to 1..=1000, default 500).
 	Limit *int32
+
+	// Which parts of the answer to compute: `all` (default), `entries` (one
+	// query; `sources` and `histogram` are empty and `skipped`) or `facets`
+	// (the two facet queries; `entries` is empty and `skipped`). The answer's
+	// `parts` field says what each part holds (ADR-0064 §4.1).
+	Include *LogsInclude
 }
 
 // MonitoringHarborsGithubRunnersListMetricsOptions carries the optional query and header parameters of
@@ -140,6 +146,8 @@ func (a *MonitoringHarborsGithubRunners) ListLogs(ctx context.Context, organizat
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
@@ -170,6 +178,9 @@ func (a *MonitoringHarborsGithubRunners) ListLogs(ctx context.Context, organizat
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	if options != nil && options.Include != nil {
+		req.SetQueryParam("include", formatValue(*options.Include))
 	}
 	var out ResourceLogsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

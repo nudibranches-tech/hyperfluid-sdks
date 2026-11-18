@@ -3,6 +3,7 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.models.LogLevel;
 import cloud.hyperfluid.models.LogStream;
+import cloud.hyperfluid.models.LogsInclude;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.NextflowPodRole;
 import cloud.hyperfluid.models.SearchMode;
@@ -25,6 +26,7 @@ public final class MonitoringListNextflowRunLogsOptions {
     private final Long start;
     private final Long end;
     private final Integer limit;
+    private final LogsInclude include;
     private final NextflowPodRole role;
 
     private MonitoringListNextflowRunLogsOptions(Builder builder) {
@@ -38,6 +40,7 @@ public final class MonitoringListNextflowRunLogsOptions {
         this.start = builder.start;
         this.end = builder.end;
         this.limit = builder.limit;
+        this.include = builder.include;
         this.role = builder.role;
     }
 
@@ -76,6 +79,7 @@ public final class MonitoringListNextflowRunLogsOptions {
         builder.start = start;
         builder.end = end;
         builder.limit = limit;
+        builder.include = include;
         builder.role = role;
         return builder;
     }
@@ -184,6 +188,18 @@ public final class MonitoringListNextflowRunLogsOptions {
     }
 
     /**
+     * Which parts of the answer to compute: <code>all</code> (default), <code>entries</code> (one
+     * query; <code>sources</code> and <code>histogram</code> are empty and <code>skipped</code>) or
+     * <code>facets</code> (the two facet queries; <code>entries</code> is empty and <code>skipped
+     * </code>). The answer's <code>parts</code> field says what each part holds (ADR-0064 §4.1).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<LogsInclude> include() {
+        return Optional.ofNullable(include);
+    }
+
+    /**
      * Only the pods of this role: <code>head</code> (the <code>nextflow run</code> console output),
      * <code>task</code> or <code>cleanup</code>. Omitted: every pod of the run.
      *
@@ -212,13 +228,25 @@ public final class MonitoringListNextflowRunLogsOptions {
                 && Objects.equals(start, that.start)
                 && Objects.equals(end, that.end)
                 && Objects.equals(limit, that.limit)
+                && Objects.equals(include, that.include)
                 && Objects.equals(role, that.role);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                range, search, searchMode, pod, container, stream, level, start, end, limit, role);
+                range,
+                search,
+                searchMode,
+                pod,
+                container,
+                stream,
+                level,
+                start,
+                end,
+                limit,
+                include,
+                role);
     }
 
     @Override
@@ -244,6 +272,8 @@ public final class MonitoringListNextflowRunLogsOptions {
                 + end
                 + ", limit="
                 + limit
+                + ", include="
+                + include
                 + ", role="
                 + role
                 + "}";
@@ -261,6 +291,7 @@ public final class MonitoringListNextflowRunLogsOptions {
         private Long start;
         private Long end;
         private Integer limit;
+        private LogsInclude include;
         private NextflowPodRole role;
 
         private Builder() {}
@@ -387,6 +418,21 @@ public final class MonitoringListNextflowRunLogsOptions {
          */
         public Builder limit(Integer limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Which parts of the answer to compute: <code>all</code> (default), <code>entries</code>
+         * (one query; <code>sources</code> and <code>histogram</code> are empty and <code>skipped
+         * </code>) or <code>facets</code> (the two facet queries; <code>entries</code> is empty and
+         * <code>skipped</code>). The answer's <code>parts</code> field says what each part holds
+         * (ADR-0064 §4.1).
+         *
+         * @param include the value, null to leave it out
+         * @return this builder
+         */
+        public Builder include(LogsInclude include) {
+            this.include = include;
             return this;
         }
 

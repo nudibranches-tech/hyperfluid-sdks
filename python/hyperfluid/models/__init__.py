@@ -1228,6 +1228,8 @@ if _t.TYPE_CHECKING:
     from .log_level import LogLevel, LogLevelLiteral
     from .log_source_dto import LogSourceDto
     from .log_stream import LogStream, LogStreamLiteral
+    from .logs_include import LogsInclude, LogsIncludeLiteral
+    from .logs_parts_dto import LogsPartsDto
     from .managed_mail_config_response import ManagedMailConfigResponse
     from .managed_postgresql_backup_crd_response import (
         ManagedPostgresqlBackupCrdResponse,
@@ -1391,6 +1393,7 @@ if _t.TYPE_CHECKING:
     from .organization_quota_response import OrganizationQuotaResponse
     from .organization_workload_view import OrganizationWorkloadView
     from .panel_kind import PanelKind, PanelKindLiteral
+    from .part_status import PartStatus, PartStatusLiteral
     from .partition_input import PartitionInput, PartitionInputParam
     from .patch_airflow_connection_request import (
         PatchAirflowConnectionRequest,
@@ -3159,6 +3162,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LogSourceDto": "log_source_dto",
     "LogStream": "log_stream",
     "LogStreamLiteral": "log_stream",
+    "LogsInclude": "logs_include",
+    "LogsIncludeLiteral": "logs_include",
+    "LogsPartsDto": "logs_parts_dto",
     "ManagedMailConfigResponse": "managed_mail_config_response",
     "ManagedPostgresqlBackupCrdResponse": "managed_postgresql_backup_crd_response",
     "ManagedPostgresqlBackupResponse": "managed_postgresql_backup_response",
@@ -3310,6 +3316,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OrganizationWorkloadView": "organization_workload_view",
     "PanelKind": "panel_kind",
     "PanelKindLiteral": "panel_kind",
+    "PartStatus": "part_status",
+    "PartStatusLiteral": "part_status",
     "PartitionInput": "partition_input",
     "PartitionInputParam": "partition_input",
     "PatchAirflowConnectionRequest": "patch_airflow_connection_request",
@@ -4968,6 +4976,9 @@ __all__ = [
     "LogSourceDto",
     "LogStream",
     "LogStreamLiteral",
+    "LogsInclude",
+    "LogsIncludeLiteral",
+    "LogsPartsDto",
     "ManagedMailConfigResponse",
     "ManagedPostgresqlBackupCrdResponse",
     "ManagedPostgresqlBackupResponse",
@@ -5119,6 +5130,8 @@ __all__ = [
     "OrganizationWorkloadView",
     "PanelKind",
     "PanelKindLiteral",
+    "PartStatus",
+    "PartStatusLiteral",
     "PartitionInput",
     "PartitionInputParam",
     "PatchAirflowConnectionRequest",

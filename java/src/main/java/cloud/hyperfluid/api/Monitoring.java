@@ -7,6 +7,7 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.LogLevel;
 import cloud.hyperfluid.models.LogStream;
+import cloud.hyperfluid.models.LogsInclude;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.NextflowPodRole;
 import cloud.hyperfluid.models.ResourceLogsResponse;
@@ -463,8 +464,18 @@ public final class Monitoring {
         if (value10 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
         }
+        LogsInclude value11 = options.include().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("include", Utils.serializeQueryParam(value11));
+        }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(ResourceLogsResponse.class);
     }
@@ -592,8 +603,18 @@ public final class Monitoring {
         if (value10 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
         }
+        LogsInclude value11 = options.include().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("include", Utils.serializeQueryParam(value11));
+        }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(ResourceLogsResponse.class);
     }
@@ -770,9 +791,13 @@ public final class Monitoring {
         if (value10 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
         }
-        NextflowPodRole value11 = options.role().orElse(null);
+        LogsInclude value11 = options.include().orElse(null);
         if (value11 != null) {
-            url.addQueryParameter("role", Utils.serializeQueryParam(value11));
+            url.addQueryParameter("include", Utils.serializeQueryParam(value11));
+        }
+        NextflowPodRole value12 = options.role().orElse(null);
+        if (value12 != null) {
+            url.addQueryParameter("role", Utils.serializeQueryParam(value12));
         }
         return client.call("GET", url.build())
                 .errors(
@@ -781,7 +806,9 @@ public final class Monitoring {
                         "401",
                         "403",
                         "404",
-                        "500")
+                        "500",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(ResourceLogsResponse.class);
     }

@@ -73,4 +73,12 @@ public sealed record MonitoringComputeDocksListLogsOptions
     /// Maximum number of entries to return (clamped to 1..=1000, default 500).
     /// </summary>
     public int? Limit { get; init; }
+
+    /// <summary>
+    /// Which parts of the answer to compute: <c>all</c> (default), <c>entries</c> (one
+    /// query; <c>sources</c> and <c>histogram</c> are empty and <c>skipped</c>) or <c>facets</c>
+    /// (the two facet queries; <c>entries</c> is empty and <c>skipped</c>). The answer's
+    /// <c>parts</c> field says what each part holds (ADR-0064 §4.1).
+    /// </summary>
+    public LogsInclude? Include { get; init; }
 }

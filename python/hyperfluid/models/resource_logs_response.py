@@ -10,6 +10,7 @@ if t.TYPE_CHECKING:
     from .histogram_bucket_dto import HistogramBucketDto
     from .log_entry_dto import LogEntryDto
     from .log_source_dto import LogSourceDto
+    from .logs_parts_dto import LogsPartsDto
     from .metrics_range import MetricsRange
 
 
@@ -47,3 +48,5 @@ class ResourceLogsResponse(BaseModel):
     truncated: bool
     """True when the backend returned `limit` entries — older matching
     entries likely exist beyond the cap."""
+
+    parts: LogsPartsDto | None = None
