@@ -1241,7 +1241,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.iceberg_optimize.runs.retrieve(data_container_id: UUID, run_id: UUID) -> IcebergOptimizeRun` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](hyperfluid/models/iceberg_optimize_run.py) |
-| `client.iceberg_optimize.runs.list_logs(data_container_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.iceberg_optimize.runs.list_logs(data_container_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 
 ## Identity providers
 
@@ -1432,9 +1432,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.monitoring.list_ai_agent_metrics(organization_id: UUID, agent_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_airflow_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_logs(organization_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_nextflow_run_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., role=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.list_airflow_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.list_logs(organization_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.list_nextflow_run_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=..., role=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.retrieve_overview(organization_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/overview` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.list_scheduled_query_metrics(organization_id: UUID, query_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
@@ -1455,7 +1455,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.compute_docks.list_logs(organization_id: UUID, compute_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.compute_docks.list_logs(organization_id: UUID, compute_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.compute_docks.list_metrics(organization_id: UUID, compute_dock_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring container apps
@@ -1464,7 +1464,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.container_apps.list_logs(organization_id: UUID, app_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.container_apps.list_logs(organization_id: UUID, app_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.container_apps.list_metrics(organization_id: UUID, app_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.container_apps.list_volumes(organization_id: UUID, app_id: UUID) -> ContainerAppVolumesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](hyperfluid/models/container_app_volumes_response.py) |
 
@@ -1483,7 +1483,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.data_docks.list_logs(organization_id: UUID, data_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.data_docks.list_logs(organization_id: UUID, data_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.data_docks.list_metrics(organization_id: UUID, data_dock_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring dev workstations
@@ -1492,7 +1492,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.dev_workstations.list_logs(organization_id: UUID, workstation_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.dev_workstations.list_logs(organization_id: UUID, workstation_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.dev_workstations.list_metrics(organization_id: UUID, workstation_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.dev_workstations.retrieve_setup_report(organization_id: UUID, workstation_id: UUID) -> DevWorkstationSetupReportResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](hyperfluid/models/dev_workstation_setup_report_response.py) |
 
@@ -1511,7 +1511,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.monitoring.harbors.github_runners.list_egress_flows(organization_id: UUID, harbor_id: UUID, name: str, *, since_secs=..., verdict=...) -> GithubRunnerPoolEgressFlowsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](hyperfluid/models/github_runner_pool_egress_flows_response.py) |
-| `client.monitoring.harbors.github_runners.list_logs(organization_id: UUID, harbor_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.harbors.github_runners.list_logs(organization_id: UUID, harbor_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.harbors.github_runners.list_metrics(organization_id: UUID, harbor_id: UUID, name: str, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring hf key value caches
@@ -1520,7 +1520,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.hf_key_value_caches.list_logs(organization_id: UUID, cache_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.hf_key_value_caches.list_logs(organization_id: UUID, cache_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.hf_key_value_caches.list_metrics(organization_id: UUID, cache_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring hf rabbitmqs
@@ -1529,7 +1529,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.hf_rabbitmqs.list_logs(organization_id: UUID, rabbitmq_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.hf_rabbitmqs.list_logs(organization_id: UUID, rabbitmq_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.hf_rabbitmqs.list_metrics(organization_id: UUID, rabbitmq_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring kafka services
@@ -1538,7 +1538,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.kafka_services.list_logs(organization_id: UUID, kafka_service_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.kafka_services.list_logs(organization_id: UUID, kafka_service_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.kafka_services.list_metrics(organization_id: UUID, kafka_service_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring managed postgresqls
@@ -1547,7 +1547,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.managed_postgresqls.list_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.managed_postgresqls.list_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.managed_postgresqls.list_metrics(organization_id: UUID, instance_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ### Monitoring model servings
@@ -1556,7 +1556,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.monitoring.model_servings.list_logs(organization_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.model_servings.list_logs(organization_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.model_servings.list_metrics(organization_id: UUID, name: str, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ## Nextflow
@@ -1803,7 +1803,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.pipelines.runs.list(organization_id: UUID, pipeline_id: UUID) -> ListRunsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](hyperfluid/models/list_runs_response.py) |
 | `client.pipelines.runs.retrieve(organization_id: UUID, pipeline_id: UUID, run_id: UUID) -> GetRunResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](hyperfluid/models/get_run_response.py) |
-| `client.pipelines.runs.list_logs(organization_id: UUID, pipeline_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.pipelines.runs.list_logs(organization_id: UUID, pipeline_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., include=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 
 ### Pipelines stats api
 

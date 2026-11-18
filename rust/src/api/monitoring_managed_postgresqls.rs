@@ -43,6 +43,11 @@ pub struct MonitoringManagedPostgresqlsListLogsOptions {
     pub end: Option<i64>,
     /// Maximum number of entries to return (clamped to 1..=1000, default 500).
     pub limit: Option<i32>,
+    /// Which parts of the answer to compute: `all` (default), `entries` (one
+    /// query; `sources` and `histogram` are empty and `skipped`) or `facets`
+    /// (the two facet queries; `entries` is empty and `skipped`). The answer's
+    /// `parts` field says what each part holds (ADR-0064 §4.1).
+    pub include: Option<LogsInclude>,
 }
 
 impl MonitoringManagedPostgresqlsListLogsOptions {
@@ -60,6 +65,7 @@ impl MonitoringManagedPostgresqlsListLogsOptions {
             start: None,
             end: None,
             limit: None,
+            include: None,
         }
     }
 
@@ -202,6 +208,20 @@ impl MonitoringManagedPostgresqlsListLogsOptions {
         self.limit = limit;
         self
     }
+
+    /// Sets the `include` query parameter.
+    #[must_use]
+    pub fn include(mut self, include: impl Into<LogsInclude>) -> Self {
+        self.include = Some(include.into());
+        self
+    }
+
+    /// Sets the `include` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_include(mut self, include: Option<LogsInclude>) -> Self {
+        self.include = include;
+        self
+    }
 }
 
 /// Query and header parameters of [`MonitoringManagedPostgresqls::list_metrics`].
@@ -275,7 +295,7 @@ impl MonitoringManagedPostgresqls {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 503, 504).
     pub fn list_logs(
         &self,
         organization_id: uuid::Uuid,
@@ -293,6 +313,7 @@ impl MonitoringManagedPostgresqls {
             start,
             end,
             limit,
+            include,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs")
@@ -309,6 +330,7 @@ impl MonitoringManagedPostgresqls {
             .with_optional_query_param("start", start)
             .with_optional_query_param("end", end)
             .with_optional_query_param("limit", limit)
+            .with_optional_query_param("include", include)
             .with_options(&self.options)
         .json(&self.cfg)
     }

@@ -229,8 +229,9 @@ public sealed partial record PatchContainerAppCrdRequestBody
     public MaybeUnset<IReadOnlyList<PersistenceInput>?> Persistence { get; init; }
 
     /// <summary>
-    /// **Deprecated — use <c>ports</c>.** Ignored by the operator once the spec
-    /// carries a non-empty <c>ports</c>.
+    /// **Deprecated — use <c>ports</c>.** On an app without <c>ports</c> it becomes the
+    /// app's single <c>http</c> port; once the app has <c>ports</c> it is ignored. It is
+    /// never written to the CR itself.
     /// </summary>
     [JsonPropertyName("port")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -239,8 +240,9 @@ public sealed partial record PatchContainerAppCrdRequestBody
 
     /// <summary>
     /// Ports the container listens on. PATCH semantics: <c>null</c> (omit) leaves
-    /// existing entries alone; an empty array clears them, falling back to the
-    /// deprecated single <c>port</c>; a non-empty array replaces the full list.
+    /// existing entries alone; an array replaces the full list and drops the
+    /// deprecated <c>port</c>, an empty one leaving the app listening on no port,
+    /// which no other application or internet visitor can reach.
     /// </summary>
     [JsonPropertyName("ports")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

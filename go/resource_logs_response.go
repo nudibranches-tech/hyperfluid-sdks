@@ -20,6 +20,8 @@ type ResourceLogsResponse struct {
 	// Effective (clamped) entry cap applied to this query.
 	Limit int32 `json:"limit"`
 
+	Parts *LogsPartsDto `json:"parts,omitempty"`
+
 	Range MetricsRange `json:"range"`
 
 	ResourceID string `json:"resource_id"`
@@ -52,7 +54,7 @@ func (v *ResourceLogsResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "end", "entries", "histogram", "limit", "range", "resource_id", "resource_type", "sources", "start", "truncated")
+	v.ExtraFields = extraFields(fields, "end", "entries", "histogram", "limit", "parts", "range", "resource_id", "resource_type", "sources", "start", "truncated")
 	return nil
 }
 

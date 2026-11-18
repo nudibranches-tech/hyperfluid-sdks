@@ -84,14 +84,18 @@ pub struct CreateContainerAppCrdRequestBody {
     /// immutable after creation in v1 — volume expansion is not yet supported.
     pub persistence: Option<Vec<PersistenceInput>>,
 
-    /// **Deprecated — use `ports`.** Written to the CR only when supplied, so
-    /// a request that omits it leaves the field off the spec entirely.
+    /// **Deprecated — use `ports`.** With `ports` omitted, it becomes the
+    /// app's single `http` port; it is never written to the CR itself.
     pub port: Option<Option<i32>>,
 
-    /// Ports the container listens on. When non-empty this replaces `port`.
+    /// Ports the container listens on. When present this replaces `port`.
+    /// Omitted along with `port`, or empty, the app listens on no port, which
+    /// no other application or internet visitor can reach; an empty array is
+    /// refused beside `port`, and either is refused with a health check that
+    /// has no port to probe.
     /// Only the primary port gets a public route; the others are reachable
     /// in-cluster through the app's Service.
-    pub ports: Option<Vec<ContainerAppPortInput>>,
+    pub ports: Option<Option<Vec<ContainerAppPortInput>>>,
 
     pub replicas: Option<i32>,
 
@@ -359,7 +363,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `ports`.
     #[must_use]
     pub fn ports(mut self, ports: impl Into<Vec<ContainerAppPortInput>>) -> Self {
-        self.ports = Some(ports.into());
+        self.ports = Some(Some(ports.into()));
+        self
+    }
+
+    /// Sends `ports` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_ports(mut self) -> Self {
+        self.ports = Some(None);
         self
     }
 
@@ -452,7 +463,7 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
         let field_19 = fields.required("name")?;
         let field_20 = fields.optional("persistence")?;
         let field_21 = fields.nullable("port")?;
-        let field_22 = fields.optional("ports")?;
+        let field_22 = fields.nullable("ports")?;
         let field_23 = fields.optional("replicas")?;
         let field_24 = fields.nullable("resource_mode")?;
         let field_25 = fields.nullable("resource_tier")?;

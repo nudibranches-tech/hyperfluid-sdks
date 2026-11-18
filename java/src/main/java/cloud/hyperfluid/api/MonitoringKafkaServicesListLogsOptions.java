@@ -3,6 +3,7 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.models.LogLevel;
 import cloud.hyperfluid.models.LogStream;
+import cloud.hyperfluid.models.LogsInclude;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.SearchMode;
 
@@ -21,6 +22,7 @@ public final class MonitoringKafkaServicesListLogsOptions {
     private final Long start;
     private final Long end;
     private final Integer limit;
+    private final LogsInclude include;
 
     private MonitoringKafkaServicesListLogsOptions(Builder builder) {
         this.range = builder.range;
@@ -33,6 +35,7 @@ public final class MonitoringKafkaServicesListLogsOptions {
         this.start = builder.start;
         this.end = builder.end;
         this.limit = builder.limit;
+        this.include = builder.include;
     }
 
     /**
@@ -70,6 +73,7 @@ public final class MonitoringKafkaServicesListLogsOptions {
         builder.start = start;
         builder.end = end;
         builder.limit = limit;
+        builder.include = include;
         return builder;
     }
 
@@ -176,6 +180,18 @@ public final class MonitoringKafkaServicesListLogsOptions {
         return Optional.ofNullable(limit);
     }
 
+    /**
+     * Which parts of the answer to compute: <code>all</code> (default), <code>entries</code> (one
+     * query; <code>sources</code> and <code>histogram</code> are empty and <code>skipped</code>) or
+     * <code>facets</code> (the two facet queries; <code>entries</code> is empty and <code>skipped
+     * </code>). The answer's <code>parts</code> field says what each part holds (ADR-0064 §4.1).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<LogsInclude> include() {
+        return Optional.ofNullable(include);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -194,13 +210,24 @@ public final class MonitoringKafkaServicesListLogsOptions {
                 && Objects.equals(level, that.level)
                 && Objects.equals(start, that.start)
                 && Objects.equals(end, that.end)
-                && Objects.equals(limit, that.limit);
+                && Objects.equals(limit, that.limit)
+                && Objects.equals(include, that.include);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                range, search, searchMode, pod, container, stream, level, start, end, limit);
+                range,
+                search,
+                searchMode,
+                pod,
+                container,
+                stream,
+                level,
+                start,
+                end,
+                limit,
+                include);
     }
 
     @Override
@@ -226,6 +253,8 @@ public final class MonitoringKafkaServicesListLogsOptions {
                 + end
                 + ", limit="
                 + limit
+                + ", include="
+                + include
                 + "}";
     }
 
@@ -241,6 +270,7 @@ public final class MonitoringKafkaServicesListLogsOptions {
         private Long start;
         private Long end;
         private Integer limit;
+        private LogsInclude include;
 
         private Builder() {}
 
@@ -366,6 +396,21 @@ public final class MonitoringKafkaServicesListLogsOptions {
          */
         public Builder limit(Integer limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Which parts of the answer to compute: <code>all</code> (default), <code>entries</code>
+         * (one query; <code>sources</code> and <code>histogram</code> are empty and <code>skipped
+         * </code>) or <code>facets</code> (the two facet queries; <code>entries</code> is empty and
+         * <code>skipped</code>). The answer's <code>parts</code> field says what each part holds
+         * (ADR-0064 §4.1).
+         *
+         * @param include the value, null to leave it out
+         * @return this builder
+         */
+        public Builder include(LogsInclude include) {
+            this.include = include;
             return this;
         }
 

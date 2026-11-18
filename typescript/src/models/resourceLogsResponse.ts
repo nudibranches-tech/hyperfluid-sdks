@@ -14,6 +14,7 @@ import {
 } from "./histogramBucketDto.js";
 import { type LogEntryDto, LogEntryDtoSerializer } from "./logEntryDto.js";
 import { type LogSourceDto, LogSourceDtoSerializer } from "./logSourceDto.js";
+import { type LogsPartsDto, LogsPartsDtoSerializer } from "./logsPartsDto.js";
 import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 
 export interface ResourceLogsResponse {
@@ -29,6 +30,7 @@ export interface ResourceLogsResponse {
   histogram: HistogramBucketDto[];
   /** Effective (clamped) entry cap applied to this query. */
   limit: number;
+  parts?: LogsPartsDto | null | undefined;
   range: MetricsRange | (string & {});
   resourceId: string;
   resourceType: string;
@@ -56,6 +58,7 @@ export const ResourceLogsResponseSerializer = {
         "entries",
         "histogram",
         "limit",
+        "parts",
         "range",
         "resource_id",
         "resource_type",
@@ -79,6 +82,10 @@ export const ResourceLogsResponseSerializer = {
           HistogramBucketDtoSerializer.parse(item, decodePath(p, i))
       ),
       limit: decodeInteger(json["limit"], path, "limit"),
+      parts:
+        json["parts"] != null
+          ? LogsPartsDtoSerializer.parse(json["parts"], decodePath(path, "parts"))
+          : json["parts"],
       range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
       resourceId: decodeString(json["resource_id"], path, "resource_id"),
       resourceType: decodeString(json["resource_type"], path, "resource_type"),
@@ -101,6 +108,7 @@ export const ResourceLogsResponseSerializer = {
         "entries",
         "histogram",
         "limit",
+        "parts",
         "range",
         "resourceId",
         "resourceType",
@@ -114,6 +122,8 @@ export const ResourceLogsResponseSerializer = {
         HistogramBucketDtoSerializer.serialize(item)
       ),
       limit: value.limit,
+      parts:
+        value.parts != null ? LogsPartsDtoSerializer.serialize(value.parts) : value.parts,
       range: MetricsRangeSerializer.serialize(value.range),
       resource_id: value.resourceId,
       resource_type: value.resourceType,

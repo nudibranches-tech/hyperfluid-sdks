@@ -112,16 +112,20 @@ export interface CreateContainerAppCrdRequestBody {
    */
   persistence?: PersistenceInput[] | undefined;
   /**
-   * **Deprecated — use `ports`.** Written to the CR only when supplied, so
-   * a request that omits it leaves the field off the spec entirely.
+   * **Deprecated — use `ports`.** With `ports` omitted, it becomes the
+   * app's single `http` port; it is never written to the CR itself.
    */
   port?: number | null | undefined;
   /**
-   * Ports the container listens on. When non-empty this replaces `port`.
+   * Ports the container listens on. When present this replaces `port`.
+   * Omitted along with `port`, or empty, the app listens on no port, which
+   * no other application or internet visitor can reach; an empty array is
+   * refused beside `port`, and either is refused with a health check that
+   * has no port to probe.
    * Only the primary port gets a public route; the others are reachable
    * in-cluster through the app's Service.
    */
-  ports?: ContainerAppPortInput[] | undefined;
+  ports?: ContainerAppPortInput[] | null | undefined;
   replicas?: number | undefined;
   resourceMode?: ResourceMode | null | undefined;
   resourceTier?: ResourceTier | null | undefined;
@@ -309,7 +313,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
           ? decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
               ContainerAppPortInputSerializer.parse(item, decodePath(p, i))
             )
-          : undefined,
+          : json["ports"],
       replicas:
         json["replicas"] != null
           ? decodeInteger(json["replicas"], path, "replicas")
@@ -442,7 +446,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
           ? value.ports.map((item: any) =>
               ContainerAppPortInputSerializer.serialize(item)
             )
-          : undefined,
+          : value.ports,
       replicas: value.replicas,
       resource_mode:
         value.resourceMode != null

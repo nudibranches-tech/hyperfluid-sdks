@@ -33,6 +33,8 @@ public interface IMonitoringManagedPostgresqlsApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<ResourceLogsResponse> ListLogsAsync(
         Guid organizationId,
         Guid instanceId,
@@ -180,6 +182,8 @@ public sealed class MonitoringManagedPostgresqlsApiWithRawResponse : IMonitoring
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
         request.AddQuery("search", options?.Search);
@@ -191,6 +195,7 @@ public sealed class MonitoringManagedPostgresqlsApiWithRawResponse : IMonitoring
         request.AddQuery("start", options?.Start);
         request.AddQuery("end", options?.End);
         request.AddQuery("limit", options?.Limit);
+        request.AddQuery("include", options?.Include);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ResourceLogsResponse,

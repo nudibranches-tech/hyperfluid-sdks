@@ -142,14 +142,18 @@ public sealed partial record CreateContainerAppCrdRequestBody
     public IReadOnlyList<PersistenceInput>? Persistence { get; init; }
 
     /// <summary>
-    /// **Deprecated — use <c>ports</c>.** Written to the CR only when supplied, so
-    /// a request that omits it leaves the field off the spec entirely.
+    /// **Deprecated — use <c>ports</c>.** With <c>ports</c> omitted, it becomes the
+    /// app's single <c>http</c> port; it is never written to the CR itself.
     /// </summary>
     [JsonPropertyName("port")]
     public int? Port { get; init; }
 
     /// <summary>
-    /// Ports the container listens on. When non-empty this replaces <c>port</c>.
+    /// Ports the container listens on. When present this replaces <c>port</c>.
+    /// Omitted along with <c>port</c>, or empty, the app listens on no port, which
+    /// no other application or internet visitor can reach; an empty array is
+    /// refused beside <c>port</c>, and either is refused with a health check that
+    /// has no port to probe.
     /// Only the primary port gets a public route; the others are reachable
     /// in-cluster through the app's Service.
     /// </summary>

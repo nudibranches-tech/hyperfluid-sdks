@@ -10,6 +10,7 @@ import {
 } from "../models/listRunsResponse.js";
 import type { LogLevel } from "../models/logLevel.js";
 import type { LogStream } from "../models/logStream.js";
+import type { LogsInclude } from "../models/logsInclude.js";
 import type { MetricsRange } from "../models/metricsRange.js";
 import {
   type ResourceLogsResponse,
@@ -75,6 +76,13 @@ export interface PipelinesRunsListLogsOptions {
   end?: number | undefined;
   /** Maximum number of entries to return (clamped to 1..=1000, default 500). */
   limit?: number | undefined;
+  /**
+   * Which parts of the answer to compute: `all` (default), `entries` (one
+   * query; `sources` and `histogram` are empty and `skipped`) or `facets`
+   * (the two facet queries; `entries` is empty and `skipped`). The answer's
+   * `parts` field says what each part holds (ADR-0064 §4.1).
+   */
+  include?: LogsInclude | undefined;
 }
 
 /** The pipelines runs operations, reached through the client's `pipelines.runs`. */
@@ -155,6 +163,7 @@ export class PipelinesRuns {
     request.setQueryParam("start", options?.start);
     request.setQueryParam("end", options?.end);
     request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("include", options?.include);
     return request.send(
       this.requestCtx,
       ResourceLogsResponseSerializer.parse,

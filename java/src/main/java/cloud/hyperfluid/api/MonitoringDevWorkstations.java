@@ -8,6 +8,7 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.DevWorkstationSetupReportResponse;
 import cloud.hyperfluid.models.LogLevel;
 import cloud.hyperfluid.models.LogStream;
+import cloud.hyperfluid.models.LogsInclude;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.ResourceLogsResponse;
 import cloud.hyperfluid.models.ResourceMetricsResponse;
@@ -177,8 +178,18 @@ public final class MonitoringDevWorkstations {
         if (value10 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
         }
+        LogsInclude value11 = options.include().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("include", Utils.serializeQueryParam(value11));
+        }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(ResourceLogsResponse.class);
     }
@@ -355,7 +366,13 @@ public final class MonitoringDevWorkstations {
                         .addPathSegments("setup-report")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "401",
+                        "403",
+                        "404",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(DevWorkstationSetupReportResponse.class);
     }

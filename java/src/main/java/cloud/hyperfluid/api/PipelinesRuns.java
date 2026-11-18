@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.GetRunResponse;
 import cloud.hyperfluid.models.ListRunsResponse;
 import cloud.hyperfluid.models.LogLevel;
 import cloud.hyperfluid.models.LogStream;
+import cloud.hyperfluid.models.LogsInclude;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.ResourceLogsResponse;
 import cloud.hyperfluid.models.SearchMode;
@@ -342,8 +343,19 @@ public final class PipelinesRuns {
         if (value10 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
         }
+        LogsInclude value11 = options.include().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("include", Utils.serializeQueryParam(value11));
+        }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "500",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(ResourceLogsResponse.class);
     }

@@ -80,11 +80,15 @@ type CreateContainerAppCrdRequestBody struct {
 	// immutable after creation in v1 — volume expansion is not yet supported.
 	Persistence []PersistenceInput `json:"persistence,omitempty"`
 
-	// Deprecated — use `ports`. Written to the CR only when supplied, so
-	// a request that omits it leaves the field off the spec entirely.
+	// Deprecated — use `ports`. With `ports` omitted, it becomes the
+	// app's single `http` port; it is never written to the CR itself.
 	Port *int32 `json:"port,omitempty"`
 
-	// Ports the container listens on. When non-empty this replaces `port`.
+	// Ports the container listens on. When present this replaces `port`.
+	// Omitted along with `port`, or empty, the app listens on no port, which
+	// no other application or internet visitor can reach; an empty array is
+	// refused beside `port`, and either is refused with a health check that
+	// has no port to probe.
 	// Only the primary port gets a public route; the others are reachable
 	// in-cluster through the app's Service.
 	Ports []ContainerAppPortInput `json:"ports,omitempty"`

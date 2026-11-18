@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -18,6 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -38,6 +40,10 @@ public final class ResourceLogsResponse {
 
     @JsonProperty("limit")
     private Integer limit;
+
+    @JsonProperty("parts")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<LogsPartsDto> parts = JsonField.missing();
 
     @JsonProperty("range")
     private MetricsRange range;
@@ -66,6 +72,7 @@ public final class ResourceLogsResponse {
         this.entries = Utils.copyList(builder.entries);
         this.histogram = Utils.copyList(builder.histogram);
         this.limit = builder.limit;
+        this.parts = builder.parts;
         this.range = builder.range;
         this.resourceId = builder.resourceId;
         this.resourceType = builder.resourceType;
@@ -95,6 +102,7 @@ public final class ResourceLogsResponse {
         builder.entries = Utils.mutableList(entries);
         builder.histogram = Utils.mutableList(histogram);
         builder.limit = limit;
+        builder.parts = parts;
         builder.range = range;
         builder.resourceId = resourceId;
         builder.resourceType = resourceType;
@@ -141,6 +149,15 @@ public final class ResourceLogsResponse {
      */
     public Integer limit() {
         return Utils.required(limit, "limit");
+    }
+
+    /**
+     * The {@code parts} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<LogsPartsDto> parts() {
+        return parts.asOptional();
     }
 
     /**
@@ -231,6 +248,7 @@ public final class ResourceLogsResponse {
                 && Objects.equals(entries, that.entries)
                 && Objects.equals(histogram, that.histogram)
                 && Objects.equals(limit, that.limit)
+                && Objects.equals(parts, that.parts)
                 && Objects.equals(range, that.range)
                 && Objects.equals(resourceId, that.resourceId)
                 && Objects.equals(resourceType, that.resourceType)
@@ -247,6 +265,7 @@ public final class ResourceLogsResponse {
                 entries,
                 histogram,
                 limit,
+                parts,
                 range,
                 resourceId,
                 resourceType,
@@ -267,6 +286,8 @@ public final class ResourceLogsResponse {
                 + histogram
                 + ", limit="
                 + limit
+                + ", parts="
+                + parts
                 + ", range="
                 + range
                 + ", resourceId="
@@ -290,6 +311,7 @@ public final class ResourceLogsResponse {
         private List<LogEntryDto> entries;
         private List<HistogramBucketDto> histogram;
         private Integer limit;
+        private JsonField<LogsPartsDto> parts = JsonField.missing();
         private MetricsRange range;
         private String resourceId;
         private String resourceType;
@@ -371,6 +393,17 @@ public final class ResourceLogsResponse {
          */
         public Builder limit(Integer limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * The {@code parts} property.
+         *
+         * @param parts the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder parts(LogsPartsDto parts) {
+            this.parts = JsonField.ofNullable(parts);
             return this;
         }
 

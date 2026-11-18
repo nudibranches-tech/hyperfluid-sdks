@@ -676,6 +676,8 @@ pub mod log_entry_dto;
 pub mod log_level;
 pub mod log_source_dto;
 pub mod log_stream;
+pub mod logs_include;
+pub mod logs_parts_dto;
 pub mod managed_mail_config_response;
 pub mod managed_postgresql_backup_crd_response;
 pub mod managed_postgresql_backup_response;
@@ -791,6 +793,7 @@ pub mod organization_policy;
 pub mod organization_quota_response;
 pub mod organization_workload_view;
 pub mod panel_kind;
+pub mod part_status;
 pub mod partition_input;
 pub mod patch_airflow_connection_request;
 pub mod patch_airflow_crd_request_body;
@@ -1708,7 +1711,8 @@ pub use self::{
     list_table_classifications_response::ListTableClassificationsResponse,
     list_user_attributes_response::ListUserAttributesResponse, live_audit_log::LiveAuditLog,
     log_entry_dto::LogEntryDto, log_level::LogLevel, log_source_dto::LogSourceDto,
-    log_stream::LogStream, managed_mail_config_response::ManagedMailConfigResponse,
+    log_stream::LogStream, logs_include::LogsInclude, logs_parts_dto::LogsPartsDto,
+    managed_mail_config_response::ManagedMailConfigResponse,
     managed_postgresql_backup_crd_response::ManagedPostgresqlBackupCrdResponse,
     managed_postgresql_backup_response::ManagedPostgresqlBackupResponse,
     managed_postgresql_backups_page::ManagedPostgresqlBackupsPage,
@@ -1787,7 +1791,7 @@ pub use self::{
     organization_policy::OrganizationPolicy,
     organization_quota_response::OrganizationQuotaResponse,
     organization_workload_view::OrganizationWorkloadView, panel_kind::PanelKind,
-    partition_input::PartitionInput,
+    part_status::PartStatus, partition_input::PartitionInput,
     patch_airflow_connection_request::PatchAirflowConnectionRequest,
     patch_airflow_crd_request_body::PatchAirflowCrdRequestBody,
     patch_app_instance_request_body::PatchAppInstanceRequestBody,

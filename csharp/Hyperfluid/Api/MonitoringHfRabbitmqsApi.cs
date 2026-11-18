@@ -29,6 +29,8 @@ public interface IMonitoringHfRabbitmqsApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503, 504: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<ResourceLogsResponse> ListLogsAsync(
         Guid organizationId,
         Guid rabbitmqId,
@@ -176,6 +178,8 @@ public sealed class MonitoringHfRabbitmqsApiWithRawResponse : IMonitoringHfRabbi
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
         request.AddQuery("search", options?.Search);
@@ -187,6 +191,7 @@ public sealed class MonitoringHfRabbitmqsApiWithRawResponse : IMonitoringHfRabbi
         request.AddQuery("start", options?.Start);
         request.AddQuery("end", options?.End);
         request.AddQuery("limit", options?.Limit);
+        request.AddQuery("include", options?.Include);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ResourceLogsResponse,
