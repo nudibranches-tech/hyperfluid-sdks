@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/java/v0.9.1...java/v0.9.2) (2026-11-18)
+
+
+### Features
+
+* **api:** update `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs`, `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs`, `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events`, `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview`, `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` and 16 more ([b33769d](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/b33769d862b5d97060e8f6a6b0cc35ecafe93f9e))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)) ([b33769d](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/b33769d862b5d97060e8f6a6b0cc35ecafe93f9e))
+
 ## [0.9.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/java/v0.9.0...java/v0.9.1) (2026-11-16)
 
 
