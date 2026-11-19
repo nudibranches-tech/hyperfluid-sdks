@@ -16,7 +16,7 @@ class VirtualMachinesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"data":[{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":false,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
+            '{"data":[{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":-2147483648,"name":"sample"}],"service_state":"ApplyFailed"},"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":false,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
         )
         call(
             client.virtual_machines.list,
@@ -34,7 +34,7 @@ class VirtualMachinesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":-2147483648,"name":"sample"}],"service_state":"ApplyFailed"},"organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.virtual_machines.create_crd,
@@ -74,7 +74,7 @@ class VirtualMachinesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":-2147483648,"name":"sample"}],"service_state":"ApplyFailed"},"organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.virtual_machines.retrieve,

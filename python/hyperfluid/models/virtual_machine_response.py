@@ -10,6 +10,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .install_media import InstallMedia
+    from .virtual_machine_network_response import VirtualMachineNetworkResponse
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -33,6 +34,8 @@ class VirtualMachineResponse(BaseModel):
     memory: str
 
     name: str
+
+    network: VirtualMachineNetworkResponse
 
     organization_id: UUID
 

@@ -10,6 +10,10 @@ import {
   decodeString,
 } from "../decode.js";
 import { type InstallMedia, InstallMediaSerializer } from "./installMedia.js";
+import {
+  type VirtualMachineNetworkResponse,
+  VirtualMachineNetworkResponseSerializer,
+} from "./virtualMachineNetworkResponse.js";
 
 export interface VirtualMachineResponse {
   /**
@@ -36,6 +40,7 @@ export interface VirtualMachineResponse {
   ipAddress?: string | null | undefined;
   memory: string;
   name: string;
+  network: VirtualMachineNetworkResponse;
   organizationId: string;
   phase?: string | null | undefined;
   running: boolean;
@@ -67,6 +72,7 @@ export const VirtualMachineResponseSerializer = {
         "ip_address",
         "memory",
         "name",
+        "network",
         "organization_id",
         "phase",
         "running",
@@ -106,6 +112,10 @@ export const VirtualMachineResponseSerializer = {
           : json["ip_address"],
       memory: decodeString(json["memory"], path, "memory"),
       name: decodeString(json["name"], path, "name"),
+      network: VirtualMachineNetworkResponseSerializer.parse(
+        json["network"],
+        decodePath(path, "network")
+      ),
       organizationId: decodeString(json["organization_id"], path, "organization_id"),
       phase:
         json["phase"] != null
@@ -146,6 +156,7 @@ export const VirtualMachineResponseSerializer = {
         "ipAddress",
         "memory",
         "name",
+        "network",
         "organizationId",
         "phase",
         "running",
@@ -173,6 +184,7 @@ export const VirtualMachineResponseSerializer = {
       ip_address: value.ipAddress,
       memory: value.memory,
       name: value.name,
+      network: VirtualMachineNetworkResponseSerializer.serialize(value.network),
       organization_id: value.organizationId,
       phase: value.phase,
       running: value.running,

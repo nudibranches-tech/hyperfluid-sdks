@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * One endpoint of a link: a service of a known kind, referenced by name within the harbor namespace
@@ -36,6 +38,10 @@ public final class ServiceRef {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("uid")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> uid = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ServiceRef() {}
@@ -43,6 +49,7 @@ public final class ServiceRef {
     private ServiceRef(Builder builder) {
         this.kind = builder.kind;
         this.name = builder.name;
+        this.uid = builder.uid;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -64,6 +71,7 @@ public final class ServiceRef {
         Builder builder = new Builder();
         builder.kind = kind;
         builder.name = name;
+        builder.uid = uid;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -84,6 +92,19 @@ public final class ServiceRef {
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * Immutable UID of the endpoint object this link was authorised for. The console stamps it for
+     * an <code>HfVirtualMachine</code> or <code>DevWorkstation</code> endpoint, so a later object
+     * that reuses the name never inherits the link (<code>EndpointReplaced</code>). Absent on a
+     * link created by hand: the operator then pins the UID it first resolves in <code>
+     * status.resolved*Uid</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> uid() {
+        return uid.asOptional();
     }
 
     /**
@@ -116,12 +137,13 @@ public final class ServiceRef {
         ServiceRef that = (ServiceRef) o;
         return Objects.equals(kind, that.kind)
                 && Objects.equals(name, that.name)
+                && Objects.equals(uid, that.uid)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(kind, name, additionalProperties);
+        return Objects.hash(kind, name, uid, additionalProperties);
     }
 
     @Override
@@ -131,6 +153,8 @@ public final class ServiceRef {
                 + kind
                 + ", name="
                 + name
+                + ", uid="
+                + uid
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -140,6 +164,7 @@ public final class ServiceRef {
     public static final class Builder {
         private ServiceLinkKind kind;
         private String name;
+        private JsonField<String> uid = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -163,6 +188,21 @@ public final class ServiceRef {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * Immutable UID of the endpoint object this link was authorised for. The console stamps it
+         * for an <code>HfVirtualMachine</code> or <code>DevWorkstation</code> endpoint, so a later
+         * object that reuses the name never inherits the link (<code>EndpointReplaced</code>).
+         * Absent on a link created by hand: the operator then pins the UID it first resolves in
+         * <code>status.resolved*Uid</code>.
+         *
+         * @param uid the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder uid(String uid) {
+            this.uid = JsonField.ofNullable(uid);
             return this;
         }
 

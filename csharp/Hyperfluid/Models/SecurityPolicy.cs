@@ -27,9 +27,17 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>invitation_links</c></summary>
     public static SecurityPolicy InvitationLinks { get; } = new("invitation_links");
 
+    /// <summary><c>dev_workstations_service_link_consumer</c></summary>
+    public static SecurityPolicy DevWorkstationsServiceLinkConsumer { get; } =
+        new("dev_workstations_service_link_consumer");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
-        Value is "container_apps_git_auto_sync" or "container_apps_command_override" or "invitation_links";
+        Value
+            is "container_apps_git_auto_sync"
+                or "container_apps_command_override"
+                or "invitation_links"
+                or "dev_workstations_service_link_consumer";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -42,6 +50,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>invitation_links</c></summary>
         public const string InvitationLinks = "invitation_links";
+
+        /// <summary><c>dev_workstations_service_link_consumer</c></summary>
+        public const string DevWorkstationsServiceLinkConsumer = "dev_workstations_service_link_consumer";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

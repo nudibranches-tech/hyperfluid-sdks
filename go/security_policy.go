@@ -20,9 +20,10 @@ type SecurityPolicy string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	SecurityPolicyContainerAppsGitAutoSync     SecurityPolicy = "container_apps_git_auto_sync"
-	SecurityPolicyContainerAppsCommandOverride SecurityPolicy = "container_apps_command_override"
-	SecurityPolicyInvitationLinks              SecurityPolicy = "invitation_links"
+	SecurityPolicyContainerAppsGitAutoSync           SecurityPolicy = "container_apps_git_auto_sync"
+	SecurityPolicyContainerAppsCommandOverride       SecurityPolicy = "container_apps_command_override"
+	SecurityPolicyInvitationLinks                    SecurityPolicy = "invitation_links"
+	SecurityPolicyDevWorkstationsServiceLinkConsumer SecurityPolicy = "dev_workstations_service_link_consumer"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -30,6 +31,7 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyContainerAppsGitAutoSync,
 	SecurityPolicyContainerAppsCommandOverride,
 	SecurityPolicyInvitationLinks,
+	SecurityPolicyDevWorkstationsServiceLinkConsumer,
 }
 
 // String returns the wire representation of the value.

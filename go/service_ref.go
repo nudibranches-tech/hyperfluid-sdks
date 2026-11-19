@@ -13,6 +13,13 @@ type ServiceRef struct {
 
 	Name string `json:"name"`
 
+	// Immutable UID of the endpoint object this link was authorised for. The
+	// console stamps it for an `HfVirtualMachine` or `DevWorkstation` endpoint,
+	// so a later object that reuses the name never inherits the link
+	// (`EndpointReplaced`). Absent on a link created by hand: the operator then
+	// pins the UID it first resolves in `status.resolved*Uid`.
+	UID *string `json:"uid,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -28,7 +35,7 @@ func (v *ServiceRef) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "kind", "name")
+	v.ExtraFields = extraFields(fields, "kind", "name", "uid")
 	return nil
 }
 

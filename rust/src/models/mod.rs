@@ -1195,7 +1195,11 @@ pub mod virtual_machine_console_session_log;
 pub mod virtual_machine_image_catalog;
 pub mod virtual_machine_image_catalog_image;
 pub mod virtual_machine_image_catalog_source;
+pub mod virtual_machine_network_response;
+pub mod virtual_machine_port_dto;
+pub mod virtual_machine_port_protocol;
 pub mod virtual_machine_response;
+pub mod virtual_machine_service_state;
 pub mod virtual_machine_user_response;
 pub mod virtual_machine_users_page;
 pub mod virtual_machines_page;
@@ -2062,7 +2066,11 @@ pub use self::{
     virtual_machine_image_catalog::VirtualMachineImageCatalog,
     virtual_machine_image_catalog_image::VirtualMachineImageCatalogImage,
     virtual_machine_image_catalog_source::VirtualMachineImageCatalogSource,
+    virtual_machine_network_response::VirtualMachineNetworkResponse,
+    virtual_machine_port_dto::VirtualMachinePortDto,
+    virtual_machine_port_protocol::VirtualMachinePortProtocol,
     virtual_machine_response::VirtualMachineResponse,
+    virtual_machine_service_state::VirtualMachineServiceState,
     virtual_machine_user_response::VirtualMachineUserResponse,
     virtual_machine_users_page::VirtualMachineUsersPage,
     virtual_machines_page::VirtualMachinesPage, vm_image_kind::VmImageKind,

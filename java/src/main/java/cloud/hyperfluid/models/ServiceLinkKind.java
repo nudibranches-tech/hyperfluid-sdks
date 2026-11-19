@@ -51,6 +51,14 @@ public final class ServiceLinkKind implements ToQueryParam {
     /** The value {@code "Pipeline"}. */
     public static final ServiceLinkKind PIPELINE = new ServiceLinkKind("Pipeline", Value.PIPELINE);
 
+    /** The value {@code "HfVirtualMachine"}. */
+    public static final ServiceLinkKind HF_VIRTUAL_MACHINE =
+            new ServiceLinkKind("HfVirtualMachine", Value.HF_VIRTUAL_MACHINE);
+
+    /** The value {@code "DevWorkstation"}. */
+    public static final ServiceLinkKind DEV_WORKSTATION =
+            new ServiceLinkKind("DevWorkstation", Value.DEV_WORKSTATION);
+
     private static final Map<String, ServiceLinkKind> constants =
             Map.ofEntries(
                     Map.entry("Airflow", AIRFLOW),
@@ -60,7 +68,9 @@ public final class ServiceLinkKind implements ToQueryParam {
                     Map.entry("ManagedPostgreSQL", MANAGED_POSTGRE_SQL),
                     Map.entry("Trino", TRINO),
                     Map.entry("Kafka", KAFKA),
-                    Map.entry("Pipeline", PIPELINE));
+                    Map.entry("Pipeline", PIPELINE),
+                    Map.entry("HfVirtualMachine", HF_VIRTUAL_MACHINE),
+                    Map.entry("DevWorkstation", DEV_WORKSTATION));
 
     private final String value;
     private final Value variant;
@@ -162,7 +172,11 @@ public final class ServiceLinkKind implements ToQueryParam {
         /** The {@code KAFKA} constant. */
         KAFKA,
         /** The {@code PIPELINE} constant. */
-        PIPELINE
+        PIPELINE,
+        /** The {@code HF_VIRTUAL_MACHINE} constant. */
+        HF_VIRTUAL_MACHINE,
+        /** The {@code DEV_WORKSTATION} constant. */
+        DEV_WORKSTATION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -183,6 +197,10 @@ public final class ServiceLinkKind implements ToQueryParam {
         KAFKA,
         /** The {@code PIPELINE} constant. */
         PIPELINE,
+        /** The {@code HF_VIRTUAL_MACHINE} constant. */
+        HF_VIRTUAL_MACHINE,
+        /** The {@code DEV_WORKSTATION} constant. */
+        DEV_WORKSTATION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

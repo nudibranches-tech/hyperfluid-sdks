@@ -80,6 +80,9 @@ public final class VirtualMachineResponse {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("network")
+    private VirtualMachineNetworkResponse network;
+
     @JsonProperty("organization_id")
     private UUID organizationId;
 
@@ -127,6 +130,7 @@ public final class VirtualMachineResponse {
         this.ipAddress = builder.ipAddress;
         this.memory = builder.memory;
         this.name = builder.name;
+        this.network = builder.network;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
         this.running = builder.running;
@@ -169,6 +173,7 @@ public final class VirtualMachineResponse {
         builder.ipAddress = ipAddress;
         builder.memory = memory;
         builder.name = name;
+        builder.network = network;
         builder.organizationId = organizationId;
         builder.phase = phase;
         builder.running = running;
@@ -319,6 +324,15 @@ public final class VirtualMachineResponse {
     }
 
     /**
+     * The {@code network} property.
+     *
+     * @return the value, never null
+     */
+    public VirtualMachineNetworkResponse network() {
+        return Utils.required(network, "network");
+    }
+
+    /**
      * The {@code organization_id} property.
      *
      * @return the value, never null
@@ -433,6 +447,7 @@ public final class VirtualMachineResponse {
                 && Objects.equals(ipAddress, that.ipAddress)
                 && Objects.equals(memory, that.memory)
                 && Objects.equals(name, that.name)
+                && Objects.equals(network, that.network)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(running, that.running)
@@ -462,6 +477,7 @@ public final class VirtualMachineResponse {
                 ipAddress,
                 memory,
                 name,
+                network,
                 organizationId,
                 phase,
                 running,
@@ -506,6 +522,8 @@ public final class VirtualMachineResponse {
                 + memory
                 + ", name="
                 + name
+                + ", network="
+                + network
                 + ", organizationId="
                 + organizationId
                 + ", phase="
@@ -544,6 +562,7 @@ public final class VirtualMachineResponse {
         private JsonField<String> ipAddress = JsonField.missing();
         private String memory;
         private String name;
+        private VirtualMachineNetworkResponse network;
         private UUID organizationId;
         private JsonField<String> phase = JsonField.missing();
         private Boolean running;
@@ -724,6 +743,17 @@ public final class VirtualMachineResponse {
         }
 
         /**
+         * The {@code network} property.
+         *
+         * @param network the value
+         * @return this builder
+         */
+        public Builder network(VirtualMachineNetworkResponse network) {
+            this.network = network;
+            return this;
+        }
+
+        /**
          * The {@code organization_id} property.
          *
          * @param organizationId the value
@@ -875,6 +905,7 @@ public final class VirtualMachineResponse {
             Utils.checkRequired(imageSourceRef, "image_source_ref");
             Utils.checkRequired(memory, "memory");
             Utils.checkRequired(name, "name");
+            Utils.checkRequired(network, "network");
             Utils.checkRequired(organizationId, "organization_id");
             Utils.checkRequired(running, "running");
             Utils.checkRequired(slug, "slug");

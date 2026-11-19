@@ -13,7 +13,7 @@ class ServiceLinksTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"links":[{"consumer":{"kind":"ContainerApp","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":123456789,"protocol":"sample"}],"ready":false,"target":{"kind":"Airflow","name":"sample"}}],"services":[{"exposed":false,"kind":"ContainerApp","name":"sample"}]}',
+            '{"links":[{"consumer":{"kind":"Trino","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":123456789,"protocol":"sample"}],"ready":false,"target":{"kind":"HfKeyValueCache","name":"sample"}}],"services":[{"exposed":false,"kind":"Pipeline","name":"sample"}]}',
         )
         call(
             client.service_links.retrieve_organization_harbor_environment_map,
@@ -31,7 +31,7 @@ class ServiceLinksTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"consumer":{"kind":"ContainerApp","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"Trino","name":"sample"}}]',
+            '[{"consumer":{"kind":"DevWorkstation","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"HfRabbitMq","name":"sample"}}]',
         )
         call(
             client.service_links.list,
@@ -49,7 +49,7 @@ class ServiceLinksTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"consumer":{"kind":"ContainerApp","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"Trino","name":"sample"}}',
+            '{"consumer":{"kind":"DevWorkstation","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"HfRabbitMq","name":"sample"}}',
         )
         call(
             client.service_links.create,
@@ -57,7 +57,7 @@ class ServiceLinksTest(unittest.TestCase):
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 CreateServiceLinkRequestBody,
-                '{"consumer":{"kind":"ContainerApp","name":"sample"},"target":{"kind":"Trino","name":"sample"}}',
+                '{"consumer":{"kind":"DevWorkstation","name":"sample"},"target":{"kind":"HfRabbitMq","name":"sample"}}',
             ),
         )
         self.assertEqual(

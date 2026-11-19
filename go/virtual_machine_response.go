@@ -47,6 +47,8 @@ type VirtualMachineResponse struct {
 
 	Name string `json:"name"`
 
+	Network VirtualMachineNetworkResponse `json:"network"`
+
 	OrganizationID uuid.UUID `json:"organization_id"`
 
 	Phase *string `json:"phase,omitempty"`
@@ -75,11 +77,11 @@ func (v *VirtualMachineResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "VirtualMachineResponse", "cpu", "created_at", "disk", "harbor_id", "id", "image_key", "image_source_ref", "memory", "name", "organization_id", "running", "slug", "tags", "updated_at")
+	fields, err := objectFields(data, "VirtualMachineResponse", "cpu", "created_at", "disk", "harbor_id", "id", "image_key", "image_source_ref", "memory", "name", "network", "organization_id", "running", "slug", "tags", "updated_at")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "disk", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "organization_id", "phase", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name")
+	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "disk", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "network", "organization_id", "phase", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name")
 	return nil
 }
 

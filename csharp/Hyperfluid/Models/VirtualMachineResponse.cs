@@ -79,6 +79,10 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>The <c>network</c> property.</summary>
+    [JsonPropertyName("network")]
+    public required VirtualMachineNetworkResponse Network { get; init; }
+
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
     public required Guid OrganizationId { get; init; }
@@ -135,6 +139,7 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(IpAddress, other.IpAddress)
         && global::Hyperfluid.Equality.Equal(Memory, other.Memory)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
@@ -164,6 +169,7 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(IpAddress));
         hash.Add(global::Hyperfluid.Equality.Hash(Memory));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));

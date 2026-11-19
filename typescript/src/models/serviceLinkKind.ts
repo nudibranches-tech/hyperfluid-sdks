@@ -19,6 +19,8 @@ export const ServiceLinkKind = {
   Trino: "Trino",
   Kafka: "Kafka",
   Pipeline: "Pipeline",
+  HfVirtualMachine: "HfVirtualMachine",
+  DevWorkstation: "DevWorkstation",
 } as const;
 export type ServiceLinkKind = (typeof ServiceLinkKind)[keyof typeof ServiceLinkKind];
 

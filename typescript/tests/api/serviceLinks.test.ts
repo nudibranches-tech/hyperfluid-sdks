@@ -8,7 +8,7 @@ test("service_links.retrieve_organization_harbor_environment_map", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"links":[{"consumer":{"kind":"ContainerApp","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":123456789,"protocol":"sample"}],"ready":false,"target":{"kind":"Airflow","name":"sample"}}],"services":[{"exposed":false,"kind":"ContainerApp","name":"sample"}]}',
+    body: '{"links":[{"consumer":{"kind":"Trino","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":123456789,"protocol":"sample"}],"ready":false,"target":{"kind":"HfKeyValueCache","name":"sample"}}],"services":[{"exposed":false,"kind":"Pipeline","name":"sample"}]}',
   });
   await client.serviceLinks.retrieveOrganizationHarborEnvironmentMap(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -23,7 +23,7 @@ test("service_links.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"consumer":{"kind":"ContainerApp","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"Trino","name":"sample"}}]',
+    body: '[{"consumer":{"kind":"DevWorkstation","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"HfRabbitMq","name":"sample"}}]',
   });
   await client.serviceLinks.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -38,14 +38,14 @@ test("service_links.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"consumer":{"kind":"ContainerApp","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"Trino","name":"sample"}}',
+    body: '{"consumer":{"kind":"DevWorkstation","name":"sample"},"harbor":{"name":"sample"},"name":"sample","ports":[{"port":-2147483648,"protocol":"sample"}],"ready":false,"target":{"kind":"HfRabbitMq","name":"sample"}}',
   });
   await client.serviceLinks.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateServiceLinkRequestBodySerializer.parse(
       parseJson(
-        '{"consumer":{"kind":"ContainerApp","name":"sample"},"target":{"kind":"Trino","name":"sample"}}'
+        '{"consumer":{"kind":"DevWorkstation","name":"sample"},"target":{"kind":"HfRabbitMq","name":"sample"}}'
       )
     )
   );

@@ -1,5 +1,7 @@
 // this file is @generated
-use super::install_media::InstallMedia;
+use super::{
+    install_media::InstallMedia, virtual_machine_network_response::VirtualMachineNetworkResponse,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -39,6 +41,8 @@ pub struct VirtualMachineResponse {
 
     pub name: String,
 
+    pub network: VirtualMachineNetworkResponse,
+
     pub organization_id: uuid::Uuid,
 
     pub phase: Option<String>,
@@ -72,6 +76,7 @@ impl VirtualMachineResponse {
         image_source_ref: impl Into<String>,
         memory: impl Into<String>,
         name: impl Into<String>,
+        network: VirtualMachineNetworkResponse,
         organization_id: uuid::Uuid,
         running: bool,
         slug: impl Into<String>,
@@ -94,6 +99,7 @@ impl VirtualMachineResponse {
             ip_address: None,
             memory: memory.into(),
             name: name.into(),
+            network,
             organization_id,
             phase: None,
             running,
@@ -125,14 +131,15 @@ impl crate::models::codec::Decode for VirtualMachineResponse {
         let field_12 = fields.optional("ip_address")?;
         let field_13 = fields.required("memory")?;
         let field_14 = fields.required("name")?;
-        let field_15 = fields.required("organization_id")?;
-        let field_16 = fields.optional("phase")?;
-        let field_17 = fields.required("running")?;
-        let field_18 = fields.required("slug")?;
-        let field_19 = fields.required("tags")?;
-        let field_20 = fields.required("updated_at")?;
-        let field_21 = fields.optional("user_data_secret_name")?;
-        let field_22 = fields.optional("vmi_name")?;
+        let field_15 = fields.required("network")?;
+        let field_16 = fields.required("organization_id")?;
+        let field_17 = fields.optional("phase")?;
+        let field_18 = fields.required("running")?;
+        let field_19 = fields.required("slug")?;
+        let field_20 = fields.required("tags")?;
+        let field_21 = fields.required("updated_at")?;
+        let field_22 = fields.optional("user_data_secret_name")?;
+        let field_23 = fields.optional("vmi_name")?;
         let rest = fields.rest()?;
         Ok(Self {
             capabilities: field_0,
@@ -150,14 +157,15 @@ impl crate::models::codec::Decode for VirtualMachineResponse {
             ip_address: field_12,
             memory: field_13,
             name: field_14,
-            organization_id: field_15,
-            phase: field_16,
-            running: field_17,
-            slug: field_18,
-            tags: field_19,
-            updated_at: field_20,
-            user_data_secret_name: field_21,
-            vmi_name: field_22,
+            network: field_15,
+            organization_id: field_16,
+            phase: field_17,
+            running: field_18,
+            slug: field_19,
+            tags: field_20,
+            updated_at: field_21,
+            user_data_secret_name: field_22,
+            vmi_name: field_23,
             extra: rest,
         })
     }
@@ -183,6 +191,7 @@ impl crate::models::codec::Encode for VirtualMachineResponse {
         crate::models::codec::put_some(out, "ip_address", &self.ip_address)?;
         out.put("memory", &self.memory)?;
         out.put("name", &self.name)?;
+        out.put("network", &self.network)?;
         out.put("organization_id", &self.organization_id)?;
         crate::models::codec::put_some(out, "phase", &self.phase)?;
         out.put("running", &self.running)?;

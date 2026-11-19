@@ -35,11 +35,20 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy INVITATION_LINKS =
             new SecurityPolicy("invitation_links", Value.INVITATION_LINKS);
 
+    /** The value {@code "dev_workstations_service_link_consumer"}. */
+    public static final SecurityPolicy DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER =
+            new SecurityPolicy(
+                    "dev_workstations_service_link_consumer",
+                    Value.DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
                     Map.entry("container_apps_command_override", CONTAINER_APPS_COMMAND_OVERRIDE),
-                    Map.entry("invitation_links", INVITATION_LINKS));
+                    Map.entry("invitation_links", INVITATION_LINKS),
+                    Map.entry(
+                            "dev_workstations_service_link_consumer",
+                            DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER));
 
     private final String value;
     private final Value variant;
@@ -131,7 +140,9 @@ public final class SecurityPolicy implements ToQueryParam {
         /** The {@code CONTAINER_APPS_COMMAND_OVERRIDE} constant. */
         CONTAINER_APPS_COMMAND_OVERRIDE,
         /** The {@code INVITATION_LINKS} constant. */
-        INVITATION_LINKS
+        INVITATION_LINKS,
+        /** The {@code DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER} constant. */
+        DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -142,6 +153,8 @@ public final class SecurityPolicy implements ToQueryParam {
         CONTAINER_APPS_COMMAND_OVERRIDE,
         /** The {@code INVITATION_LINKS} constant. */
         INVITATION_LINKS,
+        /** The {@code DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER} constant. */
+        DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

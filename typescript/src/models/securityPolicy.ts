@@ -13,6 +13,7 @@ export const SecurityPolicy = {
   ContainerAppsGitAutoSync: "container_apps_git_auto_sync",
   ContainerAppsCommandOverride: "container_apps_command_override",
   InvitationLinks: "invitation_links",
+  DevWorkstationsServiceLinkConsumer: "dev_workstations_service_link_consumer",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

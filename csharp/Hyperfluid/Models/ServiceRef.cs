@@ -23,6 +23,16 @@ public sealed partial record ServiceRef
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>
+    /// Immutable UID of the endpoint object this link was authorised for. The
+    /// console stamps it for an <c>HfVirtualMachine</c> or <c>DevWorkstation</c> endpoint,
+    /// so a later object that reuses the name never inherits the link
+    /// (<c>EndpointReplaced</c>). Absent on a link created by hand: the operator then
+    /// pins the UID it first resolves in <c>status.resolved*Uid</c>.
+    /// </summary>
+    [JsonPropertyName("uid")]
+    public string? Uid { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -34,6 +44,7 @@ public sealed partial record ServiceRef
         other is not null
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(Uid, other.Uid)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -42,6 +53,7 @@ public sealed partial record ServiceRef
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(Uid));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }
