@@ -22,6 +22,8 @@ pub enum ServiceLinkKind {
     Trino,
     Kafka,
     Pipeline,
+    HfVirtualMachine,
+    DevWorkstation,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -39,6 +41,8 @@ impl ServiceLinkKind {
             Self::Trino => "Trino",
             Self::Kafka => "Kafka",
             Self::Pipeline => "Pipeline",
+            Self::HfVirtualMachine => "HfVirtualMachine",
+            Self::DevWorkstation => "DevWorkstation",
             Self::Unknown(value) => value,
         }
     }
@@ -55,6 +59,8 @@ impl From<&str> for ServiceLinkKind {
             "Trino" => Self::Trino,
             "Kafka" => Self::Kafka,
             "Pipeline" => Self::Pipeline,
+            "HfVirtualMachine" => Self::HfVirtualMachine,
+            "DevWorkstation" => Self::DevWorkstation,
             other => Self::Unknown(other.to_owned()),
         }
     }

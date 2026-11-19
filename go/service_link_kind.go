@@ -27,6 +27,8 @@ const (
 	ServiceLinkKindTrino             ServiceLinkKind = "Trino"
 	ServiceLinkKindKafka             ServiceLinkKind = "Kafka"
 	ServiceLinkKindPipeline          ServiceLinkKind = "Pipeline"
+	ServiceLinkKindHfVirtualMachine  ServiceLinkKind = "HfVirtualMachine"
+	ServiceLinkKindDevWorkstation    ServiceLinkKind = "DevWorkstation"
 )
 
 // AllServiceLinkKindValues lists every ServiceLinkKind value known to this SDK version.
@@ -39,6 +41,8 @@ var AllServiceLinkKindValues = []ServiceLinkKind{
 	ServiceLinkKindTrino,
 	ServiceLinkKindKafka,
 	ServiceLinkKindPipeline,
+	ServiceLinkKindHfVirtualMachine,
+	ServiceLinkKindDevWorkstation,
 }
 
 // String returns the wire representation of the value.

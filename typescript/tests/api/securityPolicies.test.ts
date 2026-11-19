@@ -7,7 +7,7 @@ test("security_policies.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"policies":[{"policy":"container_apps_git_auto_sync","value":{"type":"bool","value":true}}]}',
+    body: '{"policies":[{"policy":"container_apps_command_override","value":{"type":"bool","value":true}}]}',
   });
   await client.securityPolicies.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [

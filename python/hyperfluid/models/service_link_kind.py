@@ -22,6 +22,8 @@ class ServiceLinkKind(StrEnum):
     TRINO = "Trino"
     KAFKA = "Kafka"
     PIPELINE = "Pipeline"
+    HF_VIRTUAL_MACHINE = "HfVirtualMachine"
+    DEV_WORKSTATION = "DevWorkstation"
 
 
 ServiceLinkKindLiteral: t.TypeAlias = t.Literal[
@@ -33,5 +35,7 @@ ServiceLinkKindLiteral: t.TypeAlias = t.Literal[
     "Trino",
     "Kafka",
     "Pipeline",
+    "HfVirtualMachine",
+    "DevWorkstation",
 ]
 """The values of :class:`ServiceLinkKind`, which arguments take as plain strings too."""

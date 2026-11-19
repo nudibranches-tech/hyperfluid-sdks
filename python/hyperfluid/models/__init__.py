@@ -2146,7 +2146,17 @@ if _t.TYPE_CHECKING:
     from .virtual_machine_image_catalog import VirtualMachineImageCatalog
     from .virtual_machine_image_catalog_image import VirtualMachineImageCatalogImage
     from .virtual_machine_image_catalog_source import VirtualMachineImageCatalogSource
+    from .virtual_machine_network_response import VirtualMachineNetworkResponse
+    from .virtual_machine_port_dto import VirtualMachinePortDto
+    from .virtual_machine_port_protocol import (
+        VirtualMachinePortProtocol,
+        VirtualMachinePortProtocolLiteral,
+    )
     from .virtual_machine_response import VirtualMachineResponse
+    from .virtual_machine_service_state import (
+        VirtualMachineServiceState,
+        VirtualMachineServiceStateLiteral,
+    )
     from .virtual_machine_user_response import VirtualMachineUserResponse
     from .virtual_machine_users_page import VirtualMachineUsersPage
     from .virtual_machines_page import VirtualMachinesPage
@@ -3935,7 +3945,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachineImageCatalog": "virtual_machine_image_catalog",
     "VirtualMachineImageCatalogImage": "virtual_machine_image_catalog_image",
     "VirtualMachineImageCatalogSource": "virtual_machine_image_catalog_source",
+    "VirtualMachineNetworkResponse": "virtual_machine_network_response",
+    "VirtualMachinePortDto": "virtual_machine_port_dto",
+    "VirtualMachinePortProtocol": "virtual_machine_port_protocol",
+    "VirtualMachinePortProtocolLiteral": "virtual_machine_port_protocol",
     "VirtualMachineResponse": "virtual_machine_response",
+    "VirtualMachineServiceState": "virtual_machine_service_state",
+    "VirtualMachineServiceStateLiteral": "virtual_machine_service_state",
     "VirtualMachineUserResponse": "virtual_machine_user_response",
     "VirtualMachineUsersPage": "virtual_machine_users_page",
     "VirtualMachinesPage": "virtual_machines_page",
@@ -5749,7 +5765,13 @@ __all__ = [
     "VirtualMachineImageCatalog",
     "VirtualMachineImageCatalogImage",
     "VirtualMachineImageCatalogSource",
+    "VirtualMachineNetworkResponse",
+    "VirtualMachinePortDto",
+    "VirtualMachinePortProtocol",
+    "VirtualMachinePortProtocolLiteral",
     "VirtualMachineResponse",
+    "VirtualMachineServiceState",
+    "VirtualMachineServiceStateLiteral",
     "VirtualMachineUserResponse",
     "VirtualMachineUsersPage",
     "VirtualMachinesPage",

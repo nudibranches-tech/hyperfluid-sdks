@@ -16,6 +16,7 @@ pub enum SecurityPolicy {
     ContainerAppsGitAutoSync,
     ContainerAppsCommandOverride,
     InvitationLinks,
+    DevWorkstationsServiceLinkConsumer,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -28,6 +29,7 @@ impl SecurityPolicy {
             Self::ContainerAppsGitAutoSync => "container_apps_git_auto_sync",
             Self::ContainerAppsCommandOverride => "container_apps_command_override",
             Self::InvitationLinks => "invitation_links",
+            Self::DevWorkstationsServiceLinkConsumer => "dev_workstations_service_link_consumer",
             Self::Unknown(value) => value,
         }
     }
@@ -39,6 +41,7 @@ impl From<&str> for SecurityPolicy {
             "container_apps_git_auto_sync" => Self::ContainerAppsGitAutoSync,
             "container_apps_command_override" => Self::ContainerAppsCommandOverride,
             "invitation_links" => Self::InvitationLinks,
+            "dev_workstations_service_link_consumer" => Self::DevWorkstationsServiceLinkConsumer,
             other => Self::Unknown(other.to_owned()),
         }
     }

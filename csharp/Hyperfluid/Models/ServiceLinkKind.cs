@@ -43,6 +43,12 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
     /// <summary><c>Pipeline</c></summary>
     public static ServiceLinkKind Pipeline { get; } = new("Pipeline");
 
+    /// <summary><c>HfVirtualMachine</c></summary>
+    public static ServiceLinkKind HfVirtualMachine { get; } = new("HfVirtualMachine");
+
+    /// <summary><c>DevWorkstation</c></summary>
+    public static ServiceLinkKind DevWorkstation { get; } = new("DevWorkstation");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -53,7 +59,9 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
                 or "ManagedPostgreSQL"
                 or "Trino"
                 or "Kafka"
-                or "Pipeline";
+                or "Pipeline"
+                or "HfVirtualMachine"
+                or "DevWorkstation";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -81,6 +89,12 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
 
         /// <summary><c>Pipeline</c></summary>
         public const string Pipeline = "Pipeline";
+
+        /// <summary><c>HfVirtualMachine</c></summary>
+        public const string HfVirtualMachine = "HfVirtualMachine";
+
+        /// <summary><c>DevWorkstation</c></summary>
+        public const string DevWorkstation = "DevWorkstation";
     }
 
     static ServiceLinkKind IStringEnum<ServiceLinkKind>.FromValue(string value) => new(value);

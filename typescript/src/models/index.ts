@@ -2333,8 +2333,20 @@ export type { VirtualMachineImageCatalogImage } from "./virtualMachineImageCatal
 export { VirtualMachineImageCatalogImageSerializer } from "./virtualMachineImageCatalogImage.js";
 export type { VirtualMachineImageCatalogSource } from "./virtualMachineImageCatalogSource.js";
 export { VirtualMachineImageCatalogSourceSerializer } from "./virtualMachineImageCatalogSource.js";
+export type { VirtualMachineNetworkResponse } from "./virtualMachineNetworkResponse.js";
+export { VirtualMachineNetworkResponseSerializer } from "./virtualMachineNetworkResponse.js";
+export type { VirtualMachinePortDto } from "./virtualMachinePortDto.js";
+export { VirtualMachinePortDtoSerializer } from "./virtualMachinePortDto.js";
+export {
+  VirtualMachinePortProtocol,
+  VirtualMachinePortProtocolSerializer,
+} from "./virtualMachinePortProtocol.js";
 export type { VirtualMachineResponse } from "./virtualMachineResponse.js";
 export { VirtualMachineResponseSerializer } from "./virtualMachineResponse.js";
+export {
+  VirtualMachineServiceState,
+  VirtualMachineServiceStateSerializer,
+} from "./virtualMachineServiceState.js";
 export type { VirtualMachineUserResponse } from "./virtualMachineUserResponse.js";
 export { VirtualMachineUserResponseSerializer } from "./virtualMachineUserResponse.js";
 export type { VirtualMachineUsersPage } from "./virtualMachineUsersPage.js";

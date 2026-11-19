@@ -11,7 +11,7 @@ class SecurityPoliciesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"policies":[{"policy":"container_apps_git_auto_sync","value":{"type":"bool","value":true}}]}',
+            '{"policies":[{"policy":"container_apps_command_override","value":{"type":"bool","value":true}}]}',
         )
         call(
             client.security_policies.list, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6")
