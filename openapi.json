@@ -29610,6 +29610,16 @@
               }
             }
           },
+          "403": {
+            "description": "The caller is a service account attached to a workstation or an agent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization or harbor not found",
             "content": {
@@ -29632,16 +29642,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -86050,7 +86050,8 @@
         "enum": [
           "container_apps_git_auto_sync",
           "container_apps_command_override",
-          "invitation_links"
+          "invitation_links",
+          "dev_workstations_service_link_consumer"
         ]
       },
       "SecurityPolicyValue": {
@@ -86333,18 +86334,79 @@
         }
       },
       "ServiceLinkKind": {
-        "type": "string",
-        "description": "The kind of a service participating in a link. Constrained to the kinds the\nServiceLink controller knows how to resolve into a pod selector + port.\n\nObject storage (shared Ceph/RGW) and the Hyperfluid platform control plane\nare deliberately NOT link kinds: both are effectively always-reachable\n(object storage is internet-exposed; the platform is a hard runtime\ndependency), so their egress lives unconditionally in every workload's\nbaseline policy rather than being declared per-link (ADR-0021 §6–§7).",
-        "enum": [
-          "Airflow",
-          "ContainerApp",
-          "HfKeyValueCache",
-          "HfRabbitMq",
-          "ManagedPostgreSQL",
-          "Trino",
-          "Kafka",
-          "Pipeline"
-        ]
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "An Airflow environment's task and selected component pods — **consumer\nonly**. The Airflow controller owns their egress policy; a ServiceLink\ncontributes only the target's ingress allow.",
+            "enum": [
+              "Airflow"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A CaaS workload — consumer or target (target port comes from the\ntarget ContainerApp's `spec.network.port`).",
+            "enum": [
+              "ContainerApp"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A managed Valkey/Redis cache (`:6379`).",
+            "enum": [
+              "HfKeyValueCache"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A managed RabbitMQ broker (`:5672`, AMQP), ADR-0055.",
+            "enum": [
+              "HfRabbitMq"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A managed PostgreSQL database (`:5432`).",
+            "enum": [
+              "ManagedPostgreSQL"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A Trino coordinator for a named DataDock instance (`:8443`, HTTPS).",
+            "enum": [
+              "Trino"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A Strimzi-managed Kafka cluster for a named KafkaHfService instance\n(`:9092`, the in-cluster plaintext listener).",
+            "enum": [
+              "Kafka"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A harbor-scoped Pipeline — **consumer only**. A pipeline initiates\nconnections (to Trino, ModelServing, object storage, …); nothing ever\nconnects to a pipeline over the network, so it can never be a link\ntarget. The reconciler rejects a link naming `Pipeline` as its target\nwith a clear condition (ADR-0021 Rollout §4).",
+            "enum": [
+              "Pipeline"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A KubeVirt virtual machine (`HfVirtualMachine`) — consumer or target\n(ADR-0061). As a target it opens only the ports the VM declares in\n`spec.network.ports`, named by `targetPortNames` or `targetPorts`; the\nlink never opens a port the VM does not currently declare.",
+            "enum": [
+              "HfVirtualMachine"
+            ]
+          },
+          {
+            "type": "string",
+            "description": "A personal dev workstation — **consumer only** (ADR-0061, decision W).\nNothing ever connects into a workstation over the network, so a link\nnaming one as its target is refused by the CRD schema and by the\nreconciler.",
+            "enum": [
+              "DevWorkstation"
+            ]
+          }
+        ],
+        "description": "The kind of a service participating in a link. Constrained to the kinds the\nServiceLink controller knows how to resolve into a pod selector + port.\n\nObject storage (shared Ceph/RGW) and the Hyperfluid platform control plane\nare deliberately NOT link kinds: both are effectively always-reachable\n(object storage is internet-exposed; the platform is a hard runtime\ndependency), so their egress lives unconditionally in every workload's\nbaseline policy rather than being declared per-link (ADR-0021 §6–§7)."
       },
       "ServiceLinkPort": {
         "type": "object",
@@ -86414,6 +86476,11 @@
           },
           "name": {
             "type": "string"
+          },
+          "uid": {
+            "type": "string",
+            "description": "Immutable UID of the endpoint object this link was authorised for. The\nconsole stamps it for an `HfVirtualMachine` or `DevWorkstation` endpoint,\nso a later object that reuses the name never inherits the link\n(`EndpointReplaced`). Absent on a link created by hand: the operator then\npins the UID it first resolves in `status.resolved*Uid`.",
+            "nullable": true
           }
         }
       },
@@ -91206,6 +91273,73 @@
           }
         }
       },
+      "VirtualMachineNetworkResponse": {
+        "type": "object",
+        "description": "The network surface of a virtual machine.",
+        "required": [
+          "service_state",
+          "ports"
+        ],
+        "properties": {
+          "cluster_ip": {
+            "type": "string",
+            "description": "ClusterIP of the Service, once it is applied.",
+            "nullable": true
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachinePortDto"
+            },
+            "description": "The ports the VM declares. Empty means none is declared: nothing in the\nenvironment is promised to reach the VM."
+          },
+          "service_host": {
+            "type": "string",
+            "description": "In-cluster DNS name of the Service, stable across restarts. Absent until\nthe operator has reported it.",
+            "nullable": true
+          },
+          "service_name": {
+            "type": "string",
+            "description": "Name of the ClusterIP Service in front of the VM (`vm-<name>`); absent\nwhen the VM name is too long to name one.",
+            "nullable": true
+          },
+          "service_state": {
+            "$ref": "#/components/schemas/VirtualMachineServiceState"
+          }
+        }
+      },
+      "VirtualMachinePortDto": {
+        "type": "object",
+        "description": "One port a virtual machine serves.",
+        "required": [
+          "name",
+          "container_port"
+        ],
+        "properties": {
+          "container_port": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Port the guest listens on.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the port, unique within the VM, e.g. `ssh`."
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/VirtualMachinePortProtocol",
+            "nullable": true
+          }
+        }
+      },
+      "VirtualMachinePortProtocol": {
+        "type": "string",
+        "description": "L4 protocol of a VM port, mapping 1:1 to `ServicePort.protocol`.",
+        "enum": [
+          "TCP",
+          "UDP"
+        ]
+      },
       "VirtualMachineResponse": {
         "type": "object",
         "required": [
@@ -91220,6 +91354,7 @@
           "image_source_ref",
           "image_key",
           "running",
+          "network",
           "tags",
           "created_at",
           "updated_at"
@@ -91277,6 +91412,9 @@
           "name": {
             "type": "string"
           },
+          "network": {
+            "$ref": "#/components/schemas/VirtualMachineNetworkResponse"
+          },
           "organization_id": {
             "type": "string",
             "format": "uuid"
@@ -91310,6 +91448,18 @@
             "nullable": true
           }
         }
+      },
+      "VirtualMachineServiceState": {
+        "type": "string",
+        "description": "Whether a virtual machine's address is published and enforced.",
+        "enum": [
+          "NotRequired",
+          "Pending",
+          "Ready",
+          "NameConflict",
+          "InvalidName",
+          "ApplyFailed"
+        ]
       },
       "VirtualMachineUserResponse": {
         "type": "object",
