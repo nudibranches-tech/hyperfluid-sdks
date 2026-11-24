@@ -339,6 +339,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>quotas</c> operations.</summary>
     IQuotasApi Quotas { get; }
 
+    /// <summary>The <c>red_team</c> operations.</summary>
+    IRedTeamApi RedTeam { get; }
+
     /// <summary>The <c>redeem_invitation</c> operations.</summary>
     IRedeemInvitationApi RedeemInvitation { get; }
 
@@ -440,6 +443,12 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>volume_backends</c> operations.</summary>
     IVolumeBackendsApi VolumeBackends { get; }
+
+    /// <summary>The <c>volume_backups</c> operations.</summary>
+    IVolumeBackupsApi VolumeBackups { get; }
+
+    /// <summary>The <c>volumes</c> operations.</summary>
+    IVolumesApi Volumes { get; }
 
     /// <summary>The <c>workload_security</c> operations.</summary>
     IWorkloadSecurityApi WorkloadSecurity { get; }
@@ -583,6 +592,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         PostgresqlCreatePostgresqlDataContainer = new(_transport);
         PostgresqlGetPostgresqlDataContainer = new(_transport);
         Quotas = new(_transport);
+        RedTeam = new(_transport);
         RedeemInvitation = new(_transport);
         RegisterInvitation = new(_transport);
         Registries = new(_transport);
@@ -617,6 +627,8 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         VirtualMachineUsers = new(_transport);
         VirtualMachines = new(_transport);
         VolumeBackends = new(_transport);
+        VolumeBackups = new(_transport);
+        Volumes = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
     }
@@ -741,6 +753,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         PostgresqlCreatePostgresqlDataContainer = new(_transport);
         PostgresqlGetPostgresqlDataContainer = new(_transport);
         Quotas = new(_transport);
+        RedTeam = new(_transport);
         RedeemInvitation = new(_transport);
         RegisterInvitation = new(_transport);
         Registries = new(_transport);
@@ -775,6 +788,8 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         VirtualMachineUsers = new(_transport);
         VirtualMachines = new(_transport);
         VolumeBackends = new(_transport);
+        VolumeBackups = new(_transport);
+        Volumes = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
     }
@@ -1343,6 +1358,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IQuotasApi IHyperfluidClient.Quotas => Quotas;
 
+    /// <summary>The <c>red_team</c> operations.</summary>
+    public RedTeamApi RedTeam { get; }
+
+    IRedTeamApi IHyperfluidClient.RedTeam => RedTeam;
+
     /// <summary>The <c>redeem_invitation</c> operations.</summary>
     public RedeemInvitationApi RedeemInvitation { get; }
 
@@ -1512,6 +1532,16 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public VolumeBackendsApi VolumeBackends { get; }
 
     IVolumeBackendsApi IHyperfluidClient.VolumeBackends => VolumeBackends;
+
+    /// <summary>The <c>volume_backups</c> operations.</summary>
+    public VolumeBackupsApi VolumeBackups { get; }
+
+    IVolumeBackupsApi IHyperfluidClient.VolumeBackups => VolumeBackups;
+
+    /// <summary>The <c>volumes</c> operations.</summary>
+    public VolumesApi Volumes { get; }
+
+    IVolumesApi IHyperfluidClient.Volumes => Volumes;
 
     /// <summary>The <c>workload_security</c> operations.</summary>
     public WorkloadSecurityApi WorkloadSecurity { get; }

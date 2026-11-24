@@ -6,6 +6,12 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .virtual_machine_port_dto import (
+        VirtualMachinePortDto,
+        VirtualMachinePortDtoParam,
+    )
+
 
 @dataclasses.dataclass(kw_only=True)
 class CreateVirtualMachineCrdRequestBody(BaseModel):
@@ -27,10 +33,25 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
     """Guest memory, e.g. "4Gi"."""
 
     name: str
-    """VM name, used as the CRD metadata.name. Must be a valid DNS label."""
+    """VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
+    name of its in-environment Service. Must be a DNS label of at most 60
+    characters."""
 
     description: str | None | Unset = UNSET
     """Optional description (DB-only)."""
+
+    network_ports: (
+        t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam] | None | Unset
+    ) = UNSET
+    """The ports the guest serves. Only declared ports are reachable from the
+    rest of the environment, and the VM gets a stable address
+    (`vm-<name>`). Absent or empty declares none: the VM is closed to its
+    environment until ports are declared."""
+
+    port_forward: bool | None | Unset = UNSET
+    """Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    into the spec, which reads as off. `true` is refused with 403
+    `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off."""
 
     running: bool | None = None
     """Whether the VM should be running after creation."""
@@ -60,7 +81,9 @@ class _CreateVirtualMachineCrdRequestBodyParamRequired(t.TypedDict):
     """Guest memory, e.g. "4Gi"."""
 
     name: str
-    """VM name, used as the CRD metadata.name. Must be a valid DNS label."""
+    """VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
+    name of its in-environment Service. Must be a DNS label of at most 60
+    characters."""
 
 
 class CreateVirtualMachineCrdRequestBodyParam(
@@ -70,6 +93,17 @@ class CreateVirtualMachineCrdRequestBodyParam(
 
     description: str | None
     """Optional description (DB-only)."""
+
+    network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam] | None
+    """The ports the guest serves. Only declared ports are reachable from the
+    rest of the environment, and the VM gets a stable address
+    (`vm-<name>`). Absent or empty declares none: the VM is closed to its
+    environment until ports are declared."""
+
+    port_forward: bool | None
+    """Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    into the spec, which reads as off. `true` is refused with 403
+    `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off."""
 
     running: bool
     """Whether the VM should be running after creation."""

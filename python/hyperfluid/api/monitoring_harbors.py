@@ -12,6 +12,8 @@ from ..models import (
     ContainerAppsUsageResponse,
     MetricsRange,
     MetricsRangeLiteral,
+    VirtualMachinesUsageResponse,
+    VolumesUsageResponse,
 )
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -87,6 +89,84 @@ class AsyncMonitoringHarbors(ApiBaseAsync):
         )
         return decode_response(response, ContainerAppsUsageResponse)
 
+    async def retrieve_virtual_machines_usage(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachinesUsageResponse:
+        """CPU and memory of every virtual machine of an environment."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "range": range,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachinesUsageResponse)
+
+    async def retrieve_volumes_usage(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VolumesUsageResponse:
+        """Current fill of every volume of an environment."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VolumesUsageResponse)
+
 
 class AsyncMonitoringHarborsWithRawResponse:
     """The methods of :class:`AsyncMonitoringHarbors`, returning an :class:`APIResponse`."""
@@ -95,6 +175,12 @@ class AsyncMonitoringHarborsWithRawResponse:
         self._resource = resource
         self.retrieve_container_apps_usage = async_to_raw_response_wrapper(
             resource.retrieve_container_apps_usage
+        )
+        self.retrieve_virtual_machines_usage = async_to_raw_response_wrapper(
+            resource.retrieve_virtual_machines_usage
+        )
+        self.retrieve_volumes_usage = async_to_raw_response_wrapper(
+            resource.retrieve_volumes_usage
         )
 
     @property
@@ -160,6 +246,84 @@ class MonitoringHarbors(ApiBaseSync):
         )
         return decode_response(response, ContainerAppsUsageResponse)
 
+    def retrieve_virtual_machines_usage(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachinesUsageResponse:
+        """CPU and memory of every virtual machine of an environment."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "range": range,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachinesUsageResponse)
+
+    def retrieve_volumes_usage(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VolumesUsageResponse:
+        """Current fill of every volume of an environment."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VolumesUsageResponse)
+
 
 class MonitoringHarborsWithRawResponse:
     """The methods of :class:`MonitoringHarbors`, returning an :class:`APIResponse`."""
@@ -168,6 +332,12 @@ class MonitoringHarborsWithRawResponse:
         self._resource = resource
         self.retrieve_container_apps_usage = to_raw_response_wrapper(
             resource.retrieve_container_apps_usage
+        )
+        self.retrieve_virtual_machines_usage = to_raw_response_wrapper(
+            resource.retrieve_virtual_machines_usage
+        )
+        self.retrieve_volumes_usage = to_raw_response_wrapper(
+            resource.retrieve_volumes_usage
         )
 
     @property

@@ -15,15 +15,27 @@ from ..models import (
     ArchiveImportRequest,
     BucketArchiveOperation,
     BucketCredentials,
+    BucketLifecycleResponse,
+    BucketObjectLockResponse,
+    BucketTagInput,
+    BucketVersioningRequestStatus,
+    BucketVersioningRequestStatusLiteral,
+    BucketVersioningResponse,
     CompletedPartInfo,
     CompleteMultipartUploadRequest,
     CreateHfBucketRequest,
     DedupingStrategy,
+    DefaultRetentionInput,
     HfBucketDetail,
     HfBucketView,
+    LifecycleRuleInput,
+    ObjectLockInput,
     PatchHfBucketRequest,
     PrepareArchiveImportRequest,
     PrepareArchiveImportResponse,
+    SetBucketLifecycleRequest,
+    SetBucketObjectLockRequest,
+    SetBucketVersioningRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -51,8 +63,12 @@ from .common import (
 
 if t.TYPE_CHECKING:
     from ..models import (
+        BucketTagInputParam,
         CompletedPartInfoParam,
         DedupingStrategyParam,
+        DefaultRetentionInputParam,
+        LifecycleRuleInputParam,
+        ObjectLockInputParam,
     )
 
 
@@ -119,8 +135,14 @@ class AsyncBuckets(ApiBaseAsync):
         harbor_id: UUID,
         *,
         name: str,
+        lifecycle: t.Sequence[LifecycleRuleInput | LifecycleRuleInputParam]
+        | None
+        | Unset = UNSET,
+        object_lock: ObjectLockInput | ObjectLockInputParam | None | Unset = UNSET,
         quota_gb: int | None | Unset = UNSET,
         sensitivity: str | None | Unset = UNSET,
+        tags: t.Sequence[BucketTagInput | BucketTagInputParam] | None | Unset = UNSET,
+        versioning: bool | None | Unset = UNSET,
         zone_id: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -130,9 +152,12 @@ class AsyncBuckets(ApiBaseAsync):
     ) -> HfBucketView:
         """`POST /api/v1/harbors/{harbor_id}/buckets`.
 
+        :param lifecycle: Lifecycle rules. Omitted or empty writes nothing. Needs `bucket:update`, plus `bucket:protection_update` for a rule that deletes previous versions or expires anything on a locked bucket.
         :param name: On an `s3`-driver zone this is the suffix only: the console prepends the organization's prefix (ADR-0048 D6) before anything is created.
         :param quota_gb: Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket quota on the zone. A quota above the ceiling of the organization's grant on the zone's backend is refused (403), never lowered (ADR-0048 D4).
         :param sensitivity: Data classification (ADR-0048 D3, decision 13). `High` is refused when the zone's resolved backend perimeter is `Outside` the customer's certified perimeter. `None` means "unset / low default".
+        :param tags: Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`.
+        :param versioning: `true` turns object versioning on from the first write; omitted or `false` writes nothing. Needs `bucket:protection_update` on the bucket. Versioning cannot be removed later, only suspended.
         :param zone_id: Storage zone the bucket lands in; omit for the primary. A non-default value must be a zone the org has enabled."""
         response = await self._request(
             ApiRequest(
@@ -145,9 +170,13 @@ class AsyncBuckets(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateHfBucketRequest(
+                        lifecycle=lifecycle,
                         name=name,
+                        object_lock=object_lock,
                         quota_gb=quota_gb,
                         sensitivity=sensitivity,
+                        tags=tags,
+                        versioning=versioning,
                         zone_id=zone_id,
                     ),
                     CreateHfBucketRequest,
@@ -577,6 +606,315 @@ class AsyncBuckets(ApiBaseAsync):
         )
         return decode_response(response, BucketCredentials)
 
+    async def retrieve_lifecycle(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketLifecycleResponse:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketLifecycleResponse)
+
+    async def update_lifecycle(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        rules: t.Sequence[LifecycleRuleInput | LifecycleRuleInputParam],
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketLifecycleResponse:
+        """Replaces the bucket's lifecycle rules. A rule that deletes previous
+        versions, or expires anything on a locked bucket, also needs
+        `bucket:protection_update`. The answer comes once the backend holds the
+        rules.
+
+        :param rules: The whole new set of rules (S3 semantics: it replaces the old one)."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                json_body=to_json_value(
+                    SetBucketLifecycleRequest(
+                        rules=rules,
+                    ),
+                    SetBucketLifecycleRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketLifecycleResponse)
+
+    async def delete_lifecycle(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketLifecycleResponse:
+        """Removes every lifecycle rule of the bucket. Allowed while the
+        organization's storage is frozen: removing a rule only keeps data. With
+        the zone's lifecycle unavailable or the rules refused, the setting is
+        removed altogether, so the bucket's other changes stop waiting on it."""
+        response = await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketLifecycleResponse)
+
+    async def retrieve_object_lock(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketObjectLockResponse:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketObjectLockResponse)
+
+    async def update_object_lock(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        default_retention: DefaultRetentionInput
+        | DefaultRetentionInputParam
+        | None
+        | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketObjectLockResponse:
+        """Sets or clears the default retention of a locked bucket. The lock itself
+        cannot be removed: there is no DELETE."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                json_body=to_json_value(
+                    SetBucketObjectLockRequest(
+                        default_retention=default_retention,
+                    ),
+                    SetBucketObjectLockRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketObjectLockResponse)
+
+    async def delete_tags(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Removes the bucket's tags. With the zone's tagging available the tag set
+        is emptied; with it unavailable (a create-time tag set the zone refused)
+        the setting is removed altogether, so the bucket's other changes stop
+        waiting on it."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def retrieve_versioning(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketVersioningResponse:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketVersioningResponse)
+
+    async def update_versioning(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        status: BucketVersioningRequestStatus | BucketVersioningRequestStatusLiteral,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketVersioningResponse:
+        """Enables or suspends versioning, or (`unset`) removes a versioning setting
+        the backend never held. The answer comes once the storage backend holds
+        the new state, so the returned status is the applied one."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                json_body=to_json_value(
+                    SetBucketVersioningRequest(
+                        status=status,
+                    ),
+                    SetBucketVersioningRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketVersioningResponse)
+
 
 class AsyncBucketsWithRawResponse:
     """The methods of :class:`AsyncBuckets`, returning an :class:`APIResponse`."""
@@ -600,6 +938,24 @@ class AsyncBucketsWithRawResponse:
             resource.archive_import_prepare
         )
         self.list_credentials = async_to_raw_response_wrapper(resource.list_credentials)
+        self.retrieve_lifecycle = async_to_raw_response_wrapper(
+            resource.retrieve_lifecycle
+        )
+        self.update_lifecycle = async_to_raw_response_wrapper(resource.update_lifecycle)
+        self.delete_lifecycle = async_to_raw_response_wrapper(resource.delete_lifecycle)
+        self.retrieve_object_lock = async_to_raw_response_wrapper(
+            resource.retrieve_object_lock
+        )
+        self.update_object_lock = async_to_raw_response_wrapper(
+            resource.update_object_lock
+        )
+        self.delete_tags = async_to_raw_response_wrapper(resource.delete_tags)
+        self.retrieve_versioning = async_to_raw_response_wrapper(
+            resource.retrieve_versioning
+        )
+        self.update_versioning = async_to_raw_response_wrapper(
+            resource.update_versioning
+        )
 
     @property
     def archive_operations(self) -> AsyncBucketsArchiveOperationsWithRawResponse:
@@ -677,8 +1033,14 @@ class Buckets(ApiBaseSync):
         harbor_id: UUID,
         *,
         name: str,
+        lifecycle: t.Sequence[LifecycleRuleInput | LifecycleRuleInputParam]
+        | None
+        | Unset = UNSET,
+        object_lock: ObjectLockInput | ObjectLockInputParam | None | Unset = UNSET,
         quota_gb: int | None | Unset = UNSET,
         sensitivity: str | None | Unset = UNSET,
+        tags: t.Sequence[BucketTagInput | BucketTagInputParam] | None | Unset = UNSET,
+        versioning: bool | None | Unset = UNSET,
         zone_id: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -688,9 +1050,12 @@ class Buckets(ApiBaseSync):
     ) -> HfBucketView:
         """`POST /api/v1/harbors/{harbor_id}/buckets`.
 
+        :param lifecycle: Lifecycle rules. Omitted or empty writes nothing. Needs `bucket:update`, plus `bucket:protection_update` for a rule that deletes previous versions or expires anything on a locked bucket.
         :param name: On an `s3`-driver zone this is the suffix only: the console prepends the organization's prefix (ADR-0048 D6) before anything is created.
         :param quota_gb: Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket quota on the zone. A quota above the ceiling of the organization's grant on the zone's backend is refused (403), never lowered (ADR-0048 D4).
         :param sensitivity: Data classification (ADR-0048 D3, decision 13). `High` is refused when the zone's resolved backend perimeter is `Outside` the customer's certified perimeter. `None` means "unset / low default".
+        :param tags: Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`.
+        :param versioning: `true` turns object versioning on from the first write; omitted or `false` writes nothing. Needs `bucket:protection_update` on the bucket. Versioning cannot be removed later, only suspended.
         :param zone_id: Storage zone the bucket lands in; omit for the primary. A non-default value must be a zone the org has enabled."""
         response = self._request(
             ApiRequest(
@@ -703,9 +1068,13 @@ class Buckets(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateHfBucketRequest(
+                        lifecycle=lifecycle,
                         name=name,
+                        object_lock=object_lock,
                         quota_gb=quota_gb,
                         sensitivity=sensitivity,
+                        tags=tags,
+                        versioning=versioning,
                         zone_id=zone_id,
                     ),
                     CreateHfBucketRequest,
@@ -1135,6 +1504,315 @@ class Buckets(ApiBaseSync):
         )
         return decode_response(response, BucketCredentials)
 
+    def retrieve_lifecycle(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketLifecycleResponse:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketLifecycleResponse)
+
+    def update_lifecycle(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        rules: t.Sequence[LifecycleRuleInput | LifecycleRuleInputParam],
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketLifecycleResponse:
+        """Replaces the bucket's lifecycle rules. A rule that deletes previous
+        versions, or expires anything on a locked bucket, also needs
+        `bucket:protection_update`. The answer comes once the backend holds the
+        rules.
+
+        :param rules: The whole new set of rules (S3 semantics: it replaces the old one)."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                json_body=to_json_value(
+                    SetBucketLifecycleRequest(
+                        rules=rules,
+                    ),
+                    SetBucketLifecycleRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketLifecycleResponse)
+
+    def delete_lifecycle(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketLifecycleResponse:
+        """Removes every lifecycle rule of the bucket. Allowed while the
+        organization's storage is frozen: removing a rule only keeps data. With
+        the zone's lifecycle unavailable or the rules refused, the setting is
+        removed altogether, so the bucket's other changes stop waiting on it."""
+        response = self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketLifecycleResponse)
+
+    def retrieve_object_lock(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketObjectLockResponse:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketObjectLockResponse)
+
+    def update_object_lock(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        default_retention: DefaultRetentionInput
+        | DefaultRetentionInputParam
+        | None
+        | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketObjectLockResponse:
+        """Sets or clears the default retention of a locked bucket. The lock itself
+        cannot be removed: there is no DELETE."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                json_body=to_json_value(
+                    SetBucketObjectLockRequest(
+                        default_retention=default_retention,
+                    ),
+                    SetBucketObjectLockRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketObjectLockResponse)
+
+    def delete_tags(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Removes the bucket's tags. With the zone's tagging available the tag set
+        is emptied; with it unavailable (a create-time tag set the zone refused)
+        the setting is removed altogether, so the bucket's other changes stop
+        waiting on it."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def retrieve_versioning(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketVersioningResponse:
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketVersioningResponse)
+
+    def update_versioning(
+        self,
+        harbor_id: UUID,
+        bucket_name: str,
+        *,
+        status: BucketVersioningRequestStatus | BucketVersioningRequestStatusLiteral,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BucketVersioningResponse:
+        """Enables or suspends versioning, or (`unset`) removes a versioning setting
+        the backend never held. The answer comes once the storage backend holds
+        the new state, so the returned status is the applied one."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "bucket_name": bucket_name,
+                },
+                json_body=to_json_value(
+                    SetBucketVersioningRequest(
+                        status=status,
+                    ),
+                    SetBucketVersioningRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BucketVersioningResponse)
+
 
 class BucketsWithRawResponse:
     """The methods of :class:`Buckets`, returning an :class:`APIResponse`."""
@@ -1158,6 +1836,16 @@ class BucketsWithRawResponse:
             resource.archive_import_prepare
         )
         self.list_credentials = to_raw_response_wrapper(resource.list_credentials)
+        self.retrieve_lifecycle = to_raw_response_wrapper(resource.retrieve_lifecycle)
+        self.update_lifecycle = to_raw_response_wrapper(resource.update_lifecycle)
+        self.delete_lifecycle = to_raw_response_wrapper(resource.delete_lifecycle)
+        self.retrieve_object_lock = to_raw_response_wrapper(
+            resource.retrieve_object_lock
+        )
+        self.update_object_lock = to_raw_response_wrapper(resource.update_object_lock)
+        self.delete_tags = to_raw_response_wrapper(resource.delete_tags)
+        self.retrieve_versioning = to_raw_response_wrapper(resource.retrieve_versioning)
+        self.update_versioning = to_raw_response_wrapper(resource.update_versioning)
 
     @property
     def archive_operations(self) -> BucketsArchiveOperationsWithRawResponse:

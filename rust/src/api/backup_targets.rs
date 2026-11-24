@@ -118,6 +118,24 @@ impl BackupTargets {
         .empty(&self.cfg)
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn list_volume_points(
+        &self,
+        organization_id: uuid::Uuid,
+        backup_target_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::BackupTargetVolumePointsResponse> {
+        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("backup_target_id", backup_target_id, "simple", false)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets`.
     ///
     /// # Errors

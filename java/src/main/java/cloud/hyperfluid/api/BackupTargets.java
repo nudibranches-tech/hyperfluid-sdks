@@ -7,6 +7,7 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.BackupTargetCrdSpecResponse;
 import cloud.hyperfluid.models.BackupTargetResponse;
+import cloud.hyperfluid.models.BackupTargetVolumePointsResponse;
 import cloud.hyperfluid.models.CreateBackupTargetCrdRequestBody;
 import cloud.hyperfluid.models.PatchBackupTargetCrdRequestBody;
 
@@ -300,6 +301,69 @@ public final class BackupTargets {
     }
 
     /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param backupTargetId the {@code backup_target_id} path parameter
+     * @return the response body
+     */
+    public BackupTargetVolumePointsResponse listVolumePoints(
+            final UUID organizationId, final UUID backupTargetId) {
+        return listVolumePoints(organizationId, backupTargetId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param backupTargetId the {@code backup_target_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BackupTargetVolumePointsResponse listVolumePoints(
+            final UUID organizationId,
+            final UUID backupTargetId,
+            final RequestOptions requestOptions) {
+        return exchangeListVolumePoints(organizationId, backupTargetId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<BackupTargetVolumePointsResponse> exchangeListVolumePoints(
+            final UUID organizationId,
+            final UUID backupTargetId,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(backupTargetId, "backup_target_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("backup-targets")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "backup_target_id",
+                                        Utils.encodePathParam(
+                                                "backup_target_id",
+                                                backupTargetId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("volume-points")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(BackupTargetVolumePointsResponse.class);
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -562,6 +626,37 @@ public final class BackupTargets {
                             backupTargetId,
                             patchBackupTargetCrdRequestBody,
                             requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param backupTargetId the {@code backup_target_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<BackupTargetVolumePointsResponse> listVolumePoints(
+                final UUID organizationId, final UUID backupTargetId) {
+            return listVolumePoints(organizationId, backupTargetId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param backupTargetId the {@code backup_target_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BackupTargetVolumePointsResponse> listVolumePoints(
+                final UUID organizationId,
+                final UUID backupTargetId,
+                final RequestOptions requestOptions) {
+            return BackupTargets.this
+                    .exchangeListVolumePoints(organizationId, backupTargetId, requestOptions)
                     .sendRaw();
         }
 

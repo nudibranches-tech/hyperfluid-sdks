@@ -83,6 +83,20 @@ public sealed partial record DevWorkstationResponse
     [JsonPropertyName("status")]
     public required DevWorkstationStatusResponse Status { get; init; }
 
+    /// <summary>
+    /// Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
+    /// detail GET and the PATCH only; <c>null</c> in list responses.
+    /// </summary>
+    [JsonPropertyName("volume_backup_enabled")]
+    public bool? VolumeBackupEnabled { get; init; }
+
+    /// <summary>
+    /// The backup target (its name) the workspace points go to, <c>null</c> for the platform's
+    /// placement. Populated like <c>volume_backup_enabled</c>.
+    /// </summary>
+    [JsonPropertyName("volume_backup_target")]
+    public string? VolumeBackupTarget { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -105,6 +119,8 @@ public sealed partial record DevWorkstationResponse
         && global::Hyperfluid.Equality.Equal(Repositories, other.Repositories)
         && global::Hyperfluid.Equality.Equal(ScmSecretId, other.ScmSecretId)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupEnabled, other.VolumeBackupEnabled)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupTarget, other.VolumeBackupTarget)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -124,6 +140,8 @@ public sealed partial record DevWorkstationResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Repositories));
         hash.Add(global::Hyperfluid.Equality.Hash(ScmSecretId));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupEnabled));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupTarget));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

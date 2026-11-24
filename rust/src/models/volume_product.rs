@@ -19,6 +19,7 @@ pub enum VolumeProduct {
     DevWorkstation,
     DevWorkstationOci,
     CiRunner,
+    VirtualMachineVolume,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -39,6 +40,7 @@ impl VolumeProduct {
             Self::DevWorkstation => "DevWorkstation",
             Self::DevWorkstationOci => "DevWorkstationOci",
             Self::CiRunner => "CiRunner",
+            Self::VirtualMachineVolume => "VirtualMachineVolume",
             Self::Unknown(value) => value,
         }
     }
@@ -58,6 +60,7 @@ impl From<&str> for VolumeProduct {
             "DevWorkstation" => Self::DevWorkstation,
             "DevWorkstationOci" => Self::DevWorkstationOci,
             "CiRunner" => Self::CiRunner,
+            "VirtualMachineVolume" => Self::VirtualMachineVolume,
             other => Self::Unknown(other.to_owned()),
         }
     }

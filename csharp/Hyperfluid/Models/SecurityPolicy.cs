@@ -12,7 +12,13 @@ namespace Hyperfluid.Models;
 /// (a sellable entitlement under a Helm kill switch, with plan defaults), a
 /// security policy is posture: it tightens or relaxes how a product behaves,
 /// is set by platform admins only, and resolves as
-/// <c>org override ?? platform default ?? built-in default</c>.
+/// <c>org override ?? platform default ?? built-in default</c> for an
+/// [<c>Organization</c>](SecurityPolicyScope::Organization)-scoped rule, or
+/// <c>platform default ?? built-in default</c> for a
+/// [<c>Platform</c>](SecurityPolicyScope::Platform)-scoped one. A <c>Bool</c> rule is then
+/// folded with what it [<c>requires</c>](SecurityPolicy::requires) and with whether
+/// its path is [available](SecurityPolicy::is_available): it is effective only
+/// when all of them allow it.
 /// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SecurityPolicy>))]
@@ -31,13 +37,57 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     public static SecurityPolicy DevWorkstationsServiceLinkConsumer { get; } =
         new("dev_workstations_service_link_consumer");
 
+    /// <summary><c>port_forward</c></summary>
+    public static SecurityPolicy PortForward { get; } = new("port_forward");
+
+    /// <summary><c>virtual_machines_port_forward</c></summary>
+    public static SecurityPolicy VirtualMachinesPortForward { get; } = new("virtual_machines_port_forward");
+
+    /// <summary><c>red_team_allowed_models</c></summary>
+    public static SecurityPolicy RedTeamAllowedModels { get; } = new("red_team_allowed_models");
+
+    /// <summary><c>red_team_max_profile</c></summary>
+    public static SecurityPolicy RedTeamMaxProfile { get; } = new("red_team_max_profile");
+
+    /// <summary><c>red_team_branch_runs</c></summary>
+    public static SecurityPolicy RedTeamBranchRuns { get; } = new("red_team_branch_runs");
+
+    /// <summary><c>red_team_scheduled_runs</c></summary>
+    public static SecurityPolicy RedTeamScheduledRuns { get; } = new("red_team_scheduled_runs");
+
+    /// <summary><c>red_team_service_account_runs</c></summary>
+    public static SecurityPolicy RedTeamServiceAccountRuns { get; } = new("red_team_service_account_runs");
+
+    /// <summary><c>red_team_public_repositories</c></summary>
+    public static SecurityPolicy RedTeamPublicRepositories { get; } = new("red_team_public_repositories");
+
+    /// <summary><c>red_team_findings_export</c></summary>
+    public static SecurityPolicy RedTeamFindingsExport { get; } = new("red_team_findings_export");
+
+    /// <summary><c>red_team_fix_handoff</c></summary>
+    public static SecurityPolicy RedTeamFixHandoff { get; } = new("red_team_fix_handoff");
+
+    /// <summary><c>volume_backups_required</c></summary>
+    public static SecurityPolicy VolumeBackupsRequired { get; } = new("volume_backups_required");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
             is "container_apps_git_auto_sync"
                 or "container_apps_command_override"
                 or "invitation_links"
-                or "dev_workstations_service_link_consumer";
+                or "dev_workstations_service_link_consumer"
+                or "port_forward"
+                or "virtual_machines_port_forward"
+                or "red_team_allowed_models"
+                or "red_team_max_profile"
+                or "red_team_branch_runs"
+                or "red_team_scheduled_runs"
+                or "red_team_service_account_runs"
+                or "red_team_public_repositories"
+                or "red_team_findings_export"
+                or "red_team_fix_handoff"
+                or "volume_backups_required";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -53,6 +103,39 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>dev_workstations_service_link_consumer</c></summary>
         public const string DevWorkstationsServiceLinkConsumer = "dev_workstations_service_link_consumer";
+
+        /// <summary><c>port_forward</c></summary>
+        public const string PortForward = "port_forward";
+
+        /// <summary><c>virtual_machines_port_forward</c></summary>
+        public const string VirtualMachinesPortForward = "virtual_machines_port_forward";
+
+        /// <summary><c>red_team_allowed_models</c></summary>
+        public const string RedTeamAllowedModels = "red_team_allowed_models";
+
+        /// <summary><c>red_team_max_profile</c></summary>
+        public const string RedTeamMaxProfile = "red_team_max_profile";
+
+        /// <summary><c>red_team_branch_runs</c></summary>
+        public const string RedTeamBranchRuns = "red_team_branch_runs";
+
+        /// <summary><c>red_team_scheduled_runs</c></summary>
+        public const string RedTeamScheduledRuns = "red_team_scheduled_runs";
+
+        /// <summary><c>red_team_service_account_runs</c></summary>
+        public const string RedTeamServiceAccountRuns = "red_team_service_account_runs";
+
+        /// <summary><c>red_team_public_repositories</c></summary>
+        public const string RedTeamPublicRepositories = "red_team_public_repositories";
+
+        /// <summary><c>red_team_findings_export</c></summary>
+        public const string RedTeamFindingsExport = "red_team_findings_export";
+
+        /// <summary><c>red_team_fix_handoff</c></summary>
+        public const string RedTeamFixHandoff = "red_team_fix_handoff";
+
+        /// <summary><c>volume_backups_required</c></summary>
+        public const string VolumeBackupsRequired = "volume_backups_required";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

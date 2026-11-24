@@ -35,6 +35,7 @@ export interface QuotaProfileResponse {
   maxPipelineRunsMonthly: number;
   maxPipelines: number;
   maxRamGb: number;
+  maxRedTeamRunsMonthly: number;
   maxServiceAccounts: number;
   maxStorageGb: number;
   maxUsers: number;
@@ -68,6 +69,7 @@ export const QuotaProfileResponseSerializer = {
         "max_pipeline_runs_monthly",
         "max_pipelines",
         "max_ram_gb",
+        "max_red_team_runs_monthly",
         "max_service_accounts",
         "max_storage_gb",
         "max_users",
@@ -121,6 +123,11 @@ export const QuotaProfileResponseSerializer = {
       ),
       maxPipelines: decodeInteger(json["max_pipelines"], path, "max_pipelines"),
       maxRamGb: decodeInteger(json["max_ram_gb"], path, "max_ram_gb"),
+      maxRedTeamRunsMonthly: decodeInteger(
+        json["max_red_team_runs_monthly"],
+        path,
+        "max_red_team_runs_monthly"
+      ),
       maxServiceAccounts: decodeInteger(
         json["max_service_accounts"],
         path,
@@ -166,6 +173,7 @@ export const QuotaProfileResponseSerializer = {
         "maxPipelineRunsMonthly",
         "maxPipelines",
         "maxRamGb",
+        "maxRedTeamRunsMonthly",
         "maxServiceAccounts",
         "maxStorageGb",
         "maxUsers",
@@ -192,6 +200,7 @@ export const QuotaProfileResponseSerializer = {
       max_pipeline_runs_monthly: value.maxPipelineRunsMonthly,
       max_pipelines: value.maxPipelines,
       max_ram_gb: value.maxRamGb,
+      max_red_team_runs_monthly: value.maxRedTeamRunsMonthly,
       max_service_accounts: value.maxServiceAccounts,
       max_storage_gb: value.maxStorageGb,
       max_users: value.maxUsers,

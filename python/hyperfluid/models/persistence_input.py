@@ -32,6 +32,13 @@ class PersistenceInput(BaseModel):
 
     access: PersistenceAccess | PersistenceAccessLiteral | None | Unset = UNSET
 
+    restore_from: str | None | Unset = UNSET
+    """A restore point (`GET /volume-backups`) of an app's volume to create this volume from.
+    The restore is started before the app and holds the volume until it is done, so the app
+    starts on the restored data. Needs `volume_backup:restore`; `400` when the volume is
+    smaller than the point (`restore_size_bytes`) or `perReplica`, `409` when the point is
+    not complete. Not stored in the app."""
+
     storage_class: str | None | Unset = UNSET
     """StorageClass name. When omitted, the cluster default is used. Under
     the `Enforced` volume catalogue the class must belong to a backend
@@ -64,6 +71,13 @@ class PersistenceInputParam(_PersistenceInputParamRequired, total=False):
     """The JSON of :class:`PersistenceInput` as a dict, keyed by its JSON names: methods take either."""
 
     access: PersistenceAccess | PersistenceAccessLiteral | None
+
+    restore_from: str | None
+    """A restore point (`GET /volume-backups`) of an app's volume to create this volume from.
+    The restore is started before the app and holds the volume until it is done, so the app
+    starts on the restored data. Needs `volume_backup:restore`; `400` when the volume is
+    smaller than the point (`restore_size_bytes`) or `perReplica`, `409` when the point is
+    not complete. Not stored in the app."""
 
     storage_class: str | None
     """StorageClass name. When omitted, the cluster default is used. Under

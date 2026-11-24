@@ -49,7 +49,7 @@ class BucketsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"created_at\":\"sample\",\"freeze_writes\":false,\"harbor_name\":\"sample\",\"name\":\"sample\",\"quota_is_default\":true,\"ready\":false,\"region\":\"sample\",\"s3_gateway_enabled\":false,\"zone_id\":\"sample\"}");
+                        "{\"config_applied\":{\"state\":\"pending\"},\"created_at\":\"sample\",\"freeze_writes\":false,\"harbor_name\":\"sample\",\"name\":\"sample\",\"quota_is_default\":true,\"ready\":false,\"region\":\"sample\",\"s3_gateway_enabled\":true,\"tags\":{\"managed\":true},\"zone_id\":\"sample\"}");
         mock.client
                 .buckets()
                 .retrieve(
@@ -209,6 +209,156 @@ class BucketsTest {
         assertEquals(
                 List.of(
                         "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials"),
+                mock.requests);
+    }
+
+    @Test
+    void retrieveLifecycle() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"pending\":true,\"platform_abort_incomplete_multipart_days\":-2147483648,\"rules\":[{\"status\":\"disabled\"}],\"transition_classes\":[\"sample\"],\"transition_minimum_object_size\":\"sample\"}");
+        mock.client
+                .buckets()
+                .retrieveLifecycle(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name");
+        assertEquals(
+                List.of(
+                        "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"),
+                mock.requests);
+    }
+
+    @Test
+    void updateLifecycle() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"pending\":true,\"platform_abort_incomplete_multipart_days\":-2147483648,\"rules\":[{\"status\":\"disabled\"}],\"transition_classes\":[\"sample\"],\"transition_minimum_object_size\":\"sample\"}");
+        mock.client
+                .buckets()
+                .updateLifecycle(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name",
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.SetBucketLifecycleRequest.class,
+                                "{\"rules\":[{\"status\":\"enabled\"}]}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"),
+                mock.requests);
+    }
+
+    @Test
+    void deleteLifecycle() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"pending\":true,\"platform_abort_incomplete_multipart_days\":-2147483648,\"rules\":[{\"status\":\"disabled\"}],\"transition_classes\":[\"sample\"],\"transition_minimum_object_size\":\"sample\"}");
+        mock.client
+                .buckets()
+                .deleteLifecycle(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name");
+        assertEquals(
+                List.of(
+                        "DELETE"
+                            + " /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"),
+                mock.requests);
+    }
+
+    @Test
+    void retrieveObjectLock() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"managed\":false,\"pending\":true,\"status\":\"not_enabled\"}");
+        mock.client
+                .buckets()
+                .retrieveObjectLock(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name");
+        assertEquals(
+                List.of(
+                        "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock"),
+                mock.requests);
+    }
+
+    @Test
+    void updateObjectLock() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"managed\":false,\"pending\":true,\"status\":\"not_enabled\"}");
+        mock.client
+                .buckets()
+                .updateObjectLock(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name",
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.SetBucketObjectLockRequest.class, "{}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock"),
+                mock.requests);
+    }
+
+    @Test
+    void deleteTags() throws Exception {
+        PerseidMock mock = new PerseidMock(204, null, "");
+        mock.client
+                .buckets()
+                .deleteTags(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name");
+        assertEquals(
+                List.of(
+                        "DELETE"
+                            + " /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/tags"),
+                mock.requests);
+    }
+
+    @Test
+    void retrieveVersioning() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"status\":\"unversioned\"}");
+        mock.client
+                .buckets()
+                .retrieveVersioning(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name");
+        assertEquals(
+                List.of(
+                        "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning"),
+                mock.requests);
+    }
+
+    @Test
+    void updateVersioning() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"available\":false,\"status\":\"unversioned\"}");
+        mock.client
+                .buckets()
+                .updateVersioning(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        "bucket_name",
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.SetBucketVersioningRequest.class,
+                                "{\"status\":\"suspended\"}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning"),
                 mock.requests);
     }
 }

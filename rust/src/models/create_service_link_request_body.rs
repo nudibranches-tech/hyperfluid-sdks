@@ -7,6 +7,12 @@ pub struct CreateServiceLinkRequestBody {
 
     pub target: ServiceRef,
 
+    /// The ports of a virtual machine target this link opens, by the names the
+    /// VM declares them under. A virtual machine target needs this or a
+    /// non-empty `target_ports`: a link opens the explicit list it was created
+    /// with, never every declared port and never one declared later.
+    pub target_port_names: Option<Vec<String>>,
+
     /// Specific target ports to open. Empty ⇒ the operator resolves the default
     /// (a ContainerApp's primary port, or a fixed-port kind's known port).
     pub target_ports: Option<Vec<ServiceLinkPort>>,
@@ -22,9 +28,17 @@ impl CreateServiceLinkRequestBody {
         Self {
             consumer,
             target,
+            target_port_names: None,
             target_ports: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `target_port_names`.
+    #[must_use]
+    pub fn target_port_names(mut self, target_port_names: impl Into<Vec<String>>) -> Self {
+        self.target_port_names = Some(target_port_names.into());
+        self
     }
 
     /// Sets `target_ports`.
@@ -40,12 +54,14 @@ impl crate::models::codec::Decode for CreateServiceLinkRequestBody {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("consumer")?;
         let field_1 = fields.required("target")?;
-        let field_2 = fields.optional("target_ports")?;
+        let field_2 = fields.optional("target_port_names")?;
+        let field_3 = fields.optional("target_ports")?;
         let rest = fields.rest()?;
         Ok(Self {
             consumer: field_0,
             target: field_1,
-            target_ports: field_2,
+            target_port_names: field_2,
+            target_ports: field_3,
             extra: rest,
         })
     }
@@ -58,6 +74,7 @@ impl crate::models::codec::Encode for CreateServiceLinkRequestBody {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("consumer", &self.consumer)?;
         out.put("target", &self.target)?;
+        crate::models::codec::put_some(out, "target_port_names", &self.target_port_names)?;
         crate::models::codec::put_some(out, "target_ports", &self.target_ports)?;
         crate::models::codec::flatten(out, &self.extra)
     }

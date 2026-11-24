@@ -671,6 +671,12 @@ if t.TYPE_CHECKING:
         Quotas,
         QuotasWithRawResponse,
     )
+    from .red_team import (
+        AsyncRedTeam,
+        AsyncRedTeamWithRawResponse,
+        RedTeam,
+        RedTeamWithRawResponse,
+    )
     from .redeem_invitation import (
         AsyncRedeemInvitation,
         AsyncRedeemInvitationWithRawResponse,
@@ -874,6 +880,18 @@ if t.TYPE_CHECKING:
         AsyncVolumeBackendsWithRawResponse,
         VolumeBackends,
         VolumeBackendsWithRawResponse,
+    )
+    from .volume_backups import (
+        AsyncVolumeBackups,
+        AsyncVolumeBackupsWithRawResponse,
+        VolumeBackups,
+        VolumeBackupsWithRawResponse,
+    )
+    from .volumes import (
+        AsyncVolumes,
+        AsyncVolumesWithRawResponse,
+        Volumes,
+        VolumesWithRawResponse,
     )
     from .workload_security import (
         AsyncWorkloadSecurity,
@@ -1824,6 +1842,13 @@ class Hyperfluid:
         return Quotas(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def red_team(self) -> RedTeam:
+        """The red team API."""
+        from .red_team import RedTeam
+
+        return RedTeam(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def redeem_invitation(self) -> RedeemInvitation:
         """The redeem invitation API."""
         from .redeem_invitation import RedeemInvitation
@@ -2060,6 +2085,20 @@ class Hyperfluid:
         from .volume_backends import VolumeBackends
 
         return VolumeBackends(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def volume_backups(self) -> VolumeBackups:
+        """The volume backups API."""
+        from .volume_backups import VolumeBackups
+
+        return VolumeBackups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def volumes(self) -> Volumes:
+        """The volumes API."""
+        from .volumes import Volumes
+
+        return Volumes(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def workload_security(self) -> WorkloadSecurity:
@@ -2960,6 +2999,13 @@ class HyperfluidWithRawResponse:
         return QuotasWithRawResponse(self._client.quotas)
 
     @property
+    def red_team(self) -> RedTeamWithRawResponse:
+        """The red team API."""
+        from .red_team import RedTeamWithRawResponse
+
+        return RedTeamWithRawResponse(self._client.red_team)
+
+    @property
     def redeem_invitation(self) -> RedeemInvitationWithRawResponse:
         """The redeem invitation API."""
         from .redeem_invitation import RedeemInvitationWithRawResponse
@@ -3222,6 +3268,20 @@ class HyperfluidWithRawResponse:
         from .volume_backends import VolumeBackendsWithRawResponse
 
         return VolumeBackendsWithRawResponse(self._client.volume_backends)
+
+    @property
+    def volume_backups(self) -> VolumeBackupsWithRawResponse:
+        """The volume backups API."""
+        from .volume_backups import VolumeBackupsWithRawResponse
+
+        return VolumeBackupsWithRawResponse(self._client.volume_backups)
+
+    @property
+    def volumes(self) -> VolumesWithRawResponse:
+        """The volumes API."""
+        from .volumes import VolumesWithRawResponse
+
+        return VolumesWithRawResponse(self._client.volumes)
 
     @property
     def workload_security(self) -> WorkloadSecurityWithRawResponse:
@@ -4142,6 +4202,13 @@ class AsyncHyperfluid:
         return AsyncQuotas(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def red_team(self) -> AsyncRedTeam:
+        """The red team API."""
+        from .red_team import AsyncRedTeam
+
+        return AsyncRedTeam(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def redeem_invitation(self) -> AsyncRedeemInvitation:
         """The redeem invitation API."""
         from .redeem_invitation import AsyncRedeemInvitation
@@ -4378,6 +4445,20 @@ class AsyncHyperfluid:
         from .volume_backends import AsyncVolumeBackends
 
         return AsyncVolumeBackends(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def volume_backups(self) -> AsyncVolumeBackups:
+        """The volume backups API."""
+        from .volume_backups import AsyncVolumeBackups
+
+        return AsyncVolumeBackups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def volumes(self) -> AsyncVolumes:
+        """The volumes API."""
+        from .volumes import AsyncVolumes
+
+        return AsyncVolumes(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def workload_security(self) -> AsyncWorkloadSecurity:
@@ -5320,6 +5401,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncQuotasWithRawResponse(self._client.quotas)
 
     @property
+    def red_team(self) -> AsyncRedTeamWithRawResponse:
+        """The red team API."""
+        from .red_team import AsyncRedTeamWithRawResponse
+
+        return AsyncRedTeamWithRawResponse(self._client.red_team)
+
+    @property
     def redeem_invitation(self) -> AsyncRedeemInvitationWithRawResponse:
         """The redeem invitation API."""
         from .redeem_invitation import AsyncRedeemInvitationWithRawResponse
@@ -5594,6 +5682,20 @@ class AsyncHyperfluidWithRawResponse:
         from .volume_backends import AsyncVolumeBackendsWithRawResponse
 
         return AsyncVolumeBackendsWithRawResponse(self._client.volume_backends)
+
+    @property
+    def volume_backups(self) -> AsyncVolumeBackupsWithRawResponse:
+        """The volume backups API."""
+        from .volume_backups import AsyncVolumeBackupsWithRawResponse
+
+        return AsyncVolumeBackupsWithRawResponse(self._client.volume_backups)
+
+    @property
+    def volumes(self) -> AsyncVolumesWithRawResponse:
+        """The volumes API."""
+        from .volumes import AsyncVolumesWithRawResponse
+
+        return AsyncVolumesWithRawResponse(self._client.volumes)
 
     @property
     def workload_security(self) -> AsyncWorkloadSecurityWithRawResponse:

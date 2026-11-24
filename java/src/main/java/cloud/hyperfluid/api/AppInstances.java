@@ -167,6 +167,7 @@ public final class AppInstances {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returning(AppInstanceResponse.class);

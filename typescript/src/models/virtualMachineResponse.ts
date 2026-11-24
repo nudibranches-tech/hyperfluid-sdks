@@ -11,6 +11,10 @@ import {
 } from "../decode.js";
 import { type InstallMedia, InstallMediaSerializer } from "./installMedia.js";
 import {
+  type VirtualMachineDiskDto,
+  VirtualMachineDiskDtoSerializer,
+} from "./virtualMachineDiskDto.js";
+import {
   type VirtualMachineNetworkResponse,
   VirtualMachineNetworkResponseSerializer,
 } from "./virtualMachineNetworkResponse.js";
@@ -27,6 +31,11 @@ export interface VirtualMachineResponse {
   createdAt: Date;
   description?: string | null | undefined;
   disk: string;
+  /**
+   * The volumes attached as extra disks, in the order the operator reports
+   * them. Always present: a VM with no data disk has an empty list.
+   */
+  disks: VirtualMachineDiskDto[];
   harborId: string;
   id: string;
   imageKey: string;
@@ -43,6 +52,22 @@ export interface VirtualMachineResponse {
   network: VirtualMachineNetworkResponse;
   organizationId: string;
   phase?: string | null | undefined;
+  /**
+   * Whether the owner turned port forwarding on for this VM
+   * (`spec.portForward`, ADR-0062), as the operator last reported it.
+   * Tunnels open only while the platform's rules allow them too. Absent
+   * (an older console) reads as off.
+   */
+  portForward?: boolean | undefined;
+  /**
+   * Whether the platform allows port forwarding for this VM's organization:
+   * the effective `virtual_machines_port_forward` security rule, which folds
+   * in the platform-wide `port_forward` rule and the availability. Off means
+   * a platform administrator must allow it before the owner's flag
+   * (`port_forward`) can take effect. Read-only, never accepted as input.
+   * An older console does not send it.
+   */
+  portForwardAllowed?: boolean | undefined;
   running: boolean;
   slug: string;
   tags: string[];
@@ -63,6 +88,7 @@ export const VirtualMachineResponseSerializer = {
         "created_at",
         "description",
         "disk",
+        "disks",
         "harbor_id",
         "id",
         "image_key",
@@ -75,6 +101,8 @@ export const VirtualMachineResponseSerializer = {
         "network",
         "organization_id",
         "phase",
+        "port_forward",
+        "port_forward_allowed",
         "running",
         "slug",
         "tags",
@@ -91,6 +119,9 @@ export const VirtualMachineResponseSerializer = {
           ? decodeString(json["description"], path, "description")
           : json["description"],
       disk: decodeString(json["disk"], path, "disk"),
+      disks: decodeList(json["disks"], path, "disks", (item: any, p: string, i: number) =>
+        VirtualMachineDiskDtoSerializer.parse(item, decodePath(p, i))
+      ),
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       id: decodeString(json["id"], path, "id"),
       imageKey: decodeString(json["image_key"], path, "image_key"),
@@ -121,6 +152,14 @@ export const VirtualMachineResponseSerializer = {
         json["phase"] != null
           ? decodeString(json["phase"], path, "phase")
           : json["phase"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : undefined,
+      portForwardAllowed:
+        json["port_forward_allowed"] != null
+          ? decodeBoolean(json["port_forward_allowed"], path, "port_forward_allowed")
+          : undefined,
       running: decodeBoolean(json["running"], path, "running"),
       slug: decodeString(json["slug"], path, "slug"),
       tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
@@ -147,6 +186,7 @@ export const VirtualMachineResponseSerializer = {
         "createdAt",
         "description",
         "disk",
+        "disks",
         "harborId",
         "id",
         "imageKey",
@@ -159,6 +199,8 @@ export const VirtualMachineResponseSerializer = {
         "network",
         "organizationId",
         "phase",
+        "portForward",
+        "portForwardAllowed",
         "running",
         "slug",
         "tags",
@@ -172,6 +214,9 @@ export const VirtualMachineResponseSerializer = {
       created_at: value.createdAt,
       description: value.description,
       disk: value.disk,
+      disks: value.disks.map((item: any) =>
+        VirtualMachineDiskDtoSerializer.serialize(item)
+      ),
       harbor_id: value.harborId,
       id: value.id,
       image_key: value.imageKey,
@@ -187,6 +232,8 @@ export const VirtualMachineResponseSerializer = {
       network: VirtualMachineNetworkResponseSerializer.serialize(value.network),
       organization_id: value.organizationId,
       phase: value.phase,
+      port_forward: value.portForward,
+      port_forward_allowed: value.portForwardAllowed,
       running: value.running,
       slug: value.slug,
       tags: value.tags,

@@ -112,6 +112,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventS3GatewayAccessSummaryVariant value) =>
         new S3GatewayAccessSummary(value);
 
+    /// <summary>The <c>s3_gateway_delegated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record S3GatewayDelegated(AuditLogEventS3GatewayDelegatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "s3_gateway_delegated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S3GatewayDelegated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventS3GatewayDelegatedVariant value) =>
+        new S3GatewayDelegated(value);
+
     /// <summary>The <c>authz_organization_policy_revoked</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant Value)
@@ -340,6 +353,241 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventAiAgentMatrixReloginRequestedVariant value) =>
         new AiAgentMatrixReloginRequested(value);
 
+    /// <summary>The <c>volume_backup_workspace_accessed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VolumeBackupWorkspaceAccessed(AuditLogEventVolumeBackupWorkspaceAccessedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "volume_backup_workspace_accessed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VolumeBackupWorkspaceAccessed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVolumeBackupWorkspaceAccessedVariant value) =>
+        new VolumeBackupWorkspaceAccessed(value);
+
+    /// <summary>The <c>volume_backup_action</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VolumeBackupAction(AuditLogEventVolumeBackupActionVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "volume_backup_action";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VolumeBackupAction"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVolumeBackupActionVariant value) =>
+        new VolumeBackupAction(value);
+
+    /// <summary>The <c>service_link_created</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ServiceLinkCreated(AuditLogEventServiceLinkCreatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "service_link_created";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ServiceLinkCreated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventServiceLinkCreatedVariant value) =>
+        new ServiceLinkCreated(value);
+
+    /// <summary>The <c>service_link_deleted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ServiceLinkDeleted(AuditLogEventServiceLinkDeletedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "service_link_deleted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ServiceLinkDeleted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventServiceLinkDeletedVariant value) =>
+        new ServiceLinkDeleted(value);
+
+    /// <summary>The <c>volume_lifecycle</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VolumeLifecycle(AuditLogEventVolumeLifecycleVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "volume_lifecycle";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VolumeLifecycle"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVolumeLifecycleVariant value) =>
+        new VolumeLifecycle(value);
+
+    /// <summary>The <c>port_forward</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record PortForward(AuditLogEventPortForwardVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "port_forward";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="PortForward"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventPortForwardVariant value) => new PortForward(value);
+
+    /// <summary>The <c>service_account_credentials_issued</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ServiceAccountCredentialsIssued(AuditLogEventServiceAccountCredentialsIssuedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "service_account_credentials_issued";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ServiceAccountCredentialsIssued"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventServiceAccountCredentialsIssuedVariant value) =>
+        new ServiceAccountCredentialsIssued(value);
+
+    /// <summary>The <c>red_team_repository_registered</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamRepositoryRegistered(AuditLogEventRedTeamRepositoryRegisteredVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_repository_registered";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamRepositoryRegistered"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamRepositoryRegisteredVariant value) =>
+        new RedTeamRepositoryRegistered(value);
+
+    /// <summary>The <c>red_team_run_requested</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamRunRequested(AuditLogEventRedTeamRunRequestedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_run_requested";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamRunRequested"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamRunRequestedVariant value) =>
+        new RedTeamRunRequested(value);
+
+    /// <summary>The <c>red_team_run_cancelled</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamRunCancelled(AuditLogEventRedTeamRunCancelledVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_run_cancelled";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamRunCancelled"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamRunCancelledVariant value) =>
+        new RedTeamRunCancelled(value);
+
+    /// <summary>The <c>red_team_finding_triaged</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamFindingTriaged(AuditLogEventRedTeamFindingTriagedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_finding_triaged";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamFindingTriaged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamFindingTriagedVariant value) =>
+        new RedTeamFindingTriaged(value);
+
+    /// <summary>The <c>red_team_findings_exported</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamFindingsExported(AuditLogEventRedTeamFindingsExportedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_findings_exported";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamFindingsExported"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamFindingsExportedVariant value) =>
+        new RedTeamFindingsExported(value);
+
+    /// <summary>The <c>red_team_finding_handed_off</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamFindingHandedOff(AuditLogEventRedTeamFindingHandedOffVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_finding_handed_off";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamFindingHandedOff"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamFindingHandedOffVariant value) =>
+        new RedTeamFindingHandedOff(value);
+
+    /// <summary>The <c>red_team_settings_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamSettingsChanged(AuditLogEventRedTeamSettingsChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_settings_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamSettingsChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamSettingsChangedVariant value) =>
+        new RedTeamSettingsChanged(value);
+
+    /// <summary>The <c>red_team_schedule_disabled</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RedTeamScheduleDisabled(AuditLogEventRedTeamScheduleDisabledVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "red_team_schedule_disabled";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RedTeamScheduleDisabled"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRedTeamScheduleDisabledVariant value) =>
+        new RedTeamScheduleDisabled(value);
+
+    /// <summary>The <c>bucket_created</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record BucketCreated(AuditLogEventBucketCreatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "bucket_created";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="BucketCreated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventBucketCreatedVariant value) => new BucketCreated(value);
+
+    /// <summary>The <c>bucket_object_lock_updated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record BucketObjectLockUpdated(AuditLogEventBucketObjectLockUpdatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "bucket_object_lock_updated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="BucketObjectLockUpdated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventBucketObjectLockUpdatedVariant value) =>
+        new BucketObjectLockUpdated(value);
+
+    /// <summary>The <c>bucket_lifecycle_updated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record BucketLifecycleUpdated(AuditLogEventBucketLifecycleUpdatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "bucket_lifecycle_updated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="BucketLifecycleUpdated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventBucketLifecycleUpdatedVariant value) =>
+        new BucketLifecycleUpdated(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -388,6 +636,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "s3_gateway_access_summary" => new AuditLogEvent.S3GatewayAccessSummary(
                 Json.Deserialize<AuditLogEventS3GatewayAccessSummaryVariant>(root, options)
+            ),
+            "s3_gateway_delegated" => new AuditLogEvent.S3GatewayDelegated(
+                Json.Deserialize<AuditLogEventS3GatewayDelegatedVariant>(root, options)
             ),
             "authz_organization_policy_revoked" => new AuditLogEvent.AuthzOrganizationPolicyRevoked(
                 Json.Deserialize<AuditLogEventAuthzOrganizationPolicyRevokedVariant>(root, options)
@@ -440,6 +691,60 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "ai_agent_matrix_relogin_requested" => new AuditLogEvent.AiAgentMatrixReloginRequested(
                 Json.Deserialize<AuditLogEventAiAgentMatrixReloginRequestedVariant>(root, options)
             ),
+            "volume_backup_workspace_accessed" => new AuditLogEvent.VolumeBackupWorkspaceAccessed(
+                Json.Deserialize<AuditLogEventVolumeBackupWorkspaceAccessedVariant>(root, options)
+            ),
+            "volume_backup_action" => new AuditLogEvent.VolumeBackupAction(
+                Json.Deserialize<AuditLogEventVolumeBackupActionVariant>(root, options)
+            ),
+            "service_link_created" => new AuditLogEvent.ServiceLinkCreated(
+                Json.Deserialize<AuditLogEventServiceLinkCreatedVariant>(root, options)
+            ),
+            "service_link_deleted" => new AuditLogEvent.ServiceLinkDeleted(
+                Json.Deserialize<AuditLogEventServiceLinkDeletedVariant>(root, options)
+            ),
+            "volume_lifecycle" => new AuditLogEvent.VolumeLifecycle(
+                Json.Deserialize<AuditLogEventVolumeLifecycleVariant>(root, options)
+            ),
+            "port_forward" => new AuditLogEvent.PortForward(
+                Json.Deserialize<AuditLogEventPortForwardVariant>(root, options)
+            ),
+            "service_account_credentials_issued" => new AuditLogEvent.ServiceAccountCredentialsIssued(
+                Json.Deserialize<AuditLogEventServiceAccountCredentialsIssuedVariant>(root, options)
+            ),
+            "red_team_repository_registered" => new AuditLogEvent.RedTeamRepositoryRegistered(
+                Json.Deserialize<AuditLogEventRedTeamRepositoryRegisteredVariant>(root, options)
+            ),
+            "red_team_run_requested" => new AuditLogEvent.RedTeamRunRequested(
+                Json.Deserialize<AuditLogEventRedTeamRunRequestedVariant>(root, options)
+            ),
+            "red_team_run_cancelled" => new AuditLogEvent.RedTeamRunCancelled(
+                Json.Deserialize<AuditLogEventRedTeamRunCancelledVariant>(root, options)
+            ),
+            "red_team_finding_triaged" => new AuditLogEvent.RedTeamFindingTriaged(
+                Json.Deserialize<AuditLogEventRedTeamFindingTriagedVariant>(root, options)
+            ),
+            "red_team_findings_exported" => new AuditLogEvent.RedTeamFindingsExported(
+                Json.Deserialize<AuditLogEventRedTeamFindingsExportedVariant>(root, options)
+            ),
+            "red_team_finding_handed_off" => new AuditLogEvent.RedTeamFindingHandedOff(
+                Json.Deserialize<AuditLogEventRedTeamFindingHandedOffVariant>(root, options)
+            ),
+            "red_team_settings_changed" => new AuditLogEvent.RedTeamSettingsChanged(
+                Json.Deserialize<AuditLogEventRedTeamSettingsChangedVariant>(root, options)
+            ),
+            "red_team_schedule_disabled" => new AuditLogEvent.RedTeamScheduleDisabled(
+                Json.Deserialize<AuditLogEventRedTeamScheduleDisabledVariant>(root, options)
+            ),
+            "bucket_created" => new AuditLogEvent.BucketCreated(
+                Json.Deserialize<AuditLogEventBucketCreatedVariant>(root, options)
+            ),
+            "bucket_object_lock_updated" => new AuditLogEvent.BucketObjectLockUpdated(
+                Json.Deserialize<AuditLogEventBucketObjectLockUpdatedVariant>(root, options)
+            ),
+            "bucket_lifecycle_updated" => new AuditLogEvent.BucketLifecycleUpdated(
+                Json.Deserialize<AuditLogEventBucketLifecycleUpdatedVariant>(root, options)
+            ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -473,6 +778,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.S3GatewayAccessSummary variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.S3GatewayDelegated variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AuthzOrganizationPolicyRevoked variant:
@@ -524,6 +832,60 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AiAgentMatrixReloginRequested variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VolumeBackupWorkspaceAccessed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VolumeBackupAction variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ServiceLinkCreated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ServiceLinkDeleted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VolumeLifecycle variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.PortForward variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ServiceAccountCredentialsIssued variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamRepositoryRegistered variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamRunRequested variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamRunCancelled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamFindingTriaged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamFindingsExported variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamFindingHandedOff variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamSettingsChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.RedTeamScheduleDisabled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.BucketCreated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.BucketObjectLockUpdated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.BucketLifecycleUpdated variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

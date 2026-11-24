@@ -20,10 +20,9 @@ import java.util.Objects;
 /**
  * A console-mediated read returned the raw value of a Ceph RGW tenant-owner key (a Secret-Manager
  * entry named under <code>services/ceph/&lt;binding&gt;/owner/</code> or tagged <code>
- * ceph-harbor-owner-user</code>, by <code>harbor_binding_reconciler.rs</code>'s <code>
- * publish_owner_credentials_to_console</code>). The only observability left once that credential
- * leaves Secret Manager — see <code>handlers::secrets::read_secret_value</code>. Recorded through
- * the acked emitter: a reveal that cannot be recorded is refused.
+ * ceph-harbor-owner-user</code>). The only observability left once that credential leaves Secret
+ * Manager — see <code>handlers::secrets::read_secret_value</code>. Recorded through the acked
+ * emitter: a reveal that cannot be recorded is refused.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

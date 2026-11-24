@@ -33,6 +33,14 @@ public final class PatchVirtualMachineCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("network_ports")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
+
     @JsonProperty("remove_install_media")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> removeInstallMedia = JsonField.missing();
@@ -51,6 +59,8 @@ public final class PatchVirtualMachineCrdRequestBody {
 
     private PatchVirtualMachineCrdRequestBody(Builder builder) {
         this.description = builder.description;
+        this.networkPorts = builder.networkPorts.map(Utils::copyList);
+        this.portForward = builder.portForward;
         this.removeInstallMedia = builder.removeInstallMedia;
         this.running = builder.running;
         this.tags = builder.tags.map(Utils::copyList);
@@ -74,6 +84,8 @@ public final class PatchVirtualMachineCrdRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.networkPorts = networkPorts.map(Utils::mutableList);
+        builder.portForward = portForward;
         builder.removeInstallMedia = removeInstallMedia;
         builder.running = running;
         builder.tags = tags.map(Utils::mutableList);
@@ -88,6 +100,28 @@ public final class PatchVirtualMachineCrdRequestBody {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The ports the guest serves, replacing the declared ones. Only declared ports are reachable
+     * from the rest of the environment. Absent leaves the declaration untouched; an empty list
+     * closes every port. Takes effect within seconds, without a restart.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<VirtualMachinePortDto>> networkPorts() {
+        return networkPorts.asOptional();
+    }
+
+    /**
+     * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this VM
+     * (ADR-0062). Absent leaves it untouched. <code>true</code> is refused with 403 <code>
+     * PORT_FORWARD_DISABLED</code> while the platform keeps port forwarding off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
     }
 
     /**
@@ -147,6 +181,8 @@ public final class PatchVirtualMachineCrdRequestBody {
         }
         PatchVirtualMachineCrdRequestBody that = (PatchVirtualMachineCrdRequestBody) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(networkPorts, that.networkPorts)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(removeInstallMedia, that.removeInstallMedia)
                 && Objects.equals(running, that.running)
                 && Objects.equals(tags, that.tags)
@@ -155,7 +191,14 @@ public final class PatchVirtualMachineCrdRequestBody {
 
     @Override
     public int hashCode() {
-        return Objects.hash(description, removeInstallMedia, running, tags, additionalProperties);
+        return Objects.hash(
+                description,
+                networkPorts,
+                portForward,
+                removeInstallMedia,
+                running,
+                tags,
+                additionalProperties);
     }
 
     @Override
@@ -163,6 +206,10 @@ public final class PatchVirtualMachineCrdRequestBody {
         return "PatchVirtualMachineCrdRequestBody{"
                 + "description="
                 + description
+                + ", networkPorts="
+                + networkPorts
+                + ", portForward="
+                + portForward
                 + ", removeInstallMedia="
                 + removeInstallMedia
                 + ", running="
@@ -177,6 +224,8 @@ public final class PatchVirtualMachineCrdRequestBody {
     /** Builds {@link PatchVirtualMachineCrdRequestBody}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<Boolean> removeInstallMedia = JsonField.missing();
         private JsonField<Boolean> running = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
@@ -192,6 +241,48 @@ public final class PatchVirtualMachineCrdRequestBody {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The ports the guest serves, replacing the declared ones. Only declared ports are
+         * reachable from the rest of the environment. Absent leaves the declaration untouched; an
+         * empty list closes every port. Takes effect within seconds, without a restart.
+         *
+         * @param networkPorts the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder networkPorts(List<VirtualMachinePortDto> networkPorts) {
+            this.networkPorts = JsonField.ofNullable(Utils.mutableList(networkPorts));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code network_ports}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addNetworkPortsItem(VirtualMachinePortDto item) {
+            List<VirtualMachinePortDto> items = this.networkPorts.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.networkPorts = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * Turn port forwarding on (<code>true</code>) or off (<code>false</code>) for this VM
+         * (ADR-0062). Absent leaves it untouched. <code>true</code> is refused with 403 <code>
+         * PORT_FORWARD_DISABLED</code> while the platform keeps port forwarding off.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

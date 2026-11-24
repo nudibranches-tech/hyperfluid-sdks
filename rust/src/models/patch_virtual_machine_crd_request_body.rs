@@ -1,9 +1,21 @@
 // this file is @generated
+use super::virtual_machine_port_dto::VirtualMachinePortDto;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchVirtualMachineCrdRequestBody {
     /// Optional description (DB-only, not stored in CRD).
     pub description: Option<Option<String>>,
+
+    /// The ports the guest serves, replacing the declared ones. Only declared
+    /// ports are reachable from the rest of the environment. Absent leaves the
+    /// declaration untouched; an empty list closes every port. Takes effect
+    /// within seconds, without a restart.
+    pub network_ports: Option<Option<Vec<VirtualMachinePortDto>>>,
+
+    /// Turn port forwarding on (`true`) or off (`false`) for this VM
+    /// (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+    /// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+    pub port_forward: Option<Option<bool>>,
 
     /// Set to `true` to detach the installation media of a VM installed from
     /// an installer image. Takes effect at the next restart.
@@ -25,6 +37,8 @@ impl PatchVirtualMachineCrdRequestBody {
     pub fn new() -> Self {
         Self {
             description: None,
+            network_ports: None,
+            port_forward: None,
             remove_install_media: None,
             running: None,
             tags: None,
@@ -43,6 +57,34 @@ impl PatchVirtualMachineCrdRequestBody {
     #[must_use]
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
+        self
+    }
+
+    /// Sets `network_ports`.
+    #[must_use]
+    pub fn network_ports(mut self, network_ports: impl Into<Vec<VirtualMachinePortDto>>) -> Self {
+        self.network_ports = Some(Some(network_ports.into()));
+        self
+    }
+
+    /// Sends `network_ports` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_network_ports(mut self) -> Self {
+        self.network_ports = Some(None);
+        self
+    }
+
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
         self
     }
 
@@ -93,15 +135,19 @@ impl crate::models::codec::Decode for PatchVirtualMachineCrdRequestBody {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("description")?;
-        let field_1 = fields.nullable("remove_install_media")?;
-        let field_2 = fields.nullable("running")?;
-        let field_3 = fields.nullable("tags")?;
+        let field_1 = fields.nullable("network_ports")?;
+        let field_2 = fields.nullable("port_forward")?;
+        let field_3 = fields.nullable("remove_install_media")?;
+        let field_4 = fields.nullable("running")?;
+        let field_5 = fields.nullable("tags")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
-            remove_install_media: field_1,
-            running: field_2,
-            tags: field_3,
+            network_ports: field_1,
+            port_forward: field_2,
+            remove_install_media: field_3,
+            running: field_4,
+            tags: field_5,
             extra: rest,
         })
     }
@@ -113,6 +159,8 @@ impl crate::models::codec::Encode for PatchVirtualMachineCrdRequestBody {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "network_ports", &self.network_ports)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "remove_install_media", &self.remove_install_media)?;
         crate::models::codec::put_some(out, "running", &self.running)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;

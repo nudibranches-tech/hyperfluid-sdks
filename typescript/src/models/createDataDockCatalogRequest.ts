@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodePath, decodeString } from "../decode.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type DataDockCatalogKind,
   DataDockCatalogKindSerializer,
@@ -59,6 +59,12 @@ export interface CreateDataDockCatalogRequest {
    * alphanumeric + hyphens, no leading/trailing hyphens, ≤ 63 characters.
    */
   name: string;
+  /**
+   * Create the `bronze`, `silver` and `gold` medallion schemas once the
+   * catalog is Ready (`false` when absent). Iceberg only: `true` for any
+   * other kind is a 400.
+   */
+  scaffoldMedallionSchemas?: boolean | undefined;
 }
 
 /** Converts `CreateDataDockCatalogRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -72,6 +78,7 @@ export const CreateDataDockCatalogRequestSerializer = {
         "kind",
         "managed_postgresql_user_id",
         "name",
+        "scaffold_medallion_schemas",
       ]),
       bucketName:
         json["bucket_name"] != null
@@ -91,6 +98,14 @@ export const CreateDataDockCatalogRequestSerializer = {
             )
           : json["managed_postgresql_user_id"],
       name: decodeString(json["name"], path, "name"),
+      scaffoldMedallionSchemas:
+        json["scaffold_medallion_schemas"] != null
+          ? decodeBoolean(
+              json["scaffold_medallion_schemas"],
+              path,
+              "scaffold_medallion_schemas"
+            )
+          : undefined,
     };
   },
 
@@ -102,12 +117,14 @@ export const CreateDataDockCatalogRequestSerializer = {
         "kind",
         "managedPostgresqlUserId",
         "name",
+        "scaffoldMedallionSchemas",
       ]),
       bucket_name: value.bucketName,
       connection_secret_name: value.connectionSecretName,
       kind: DataDockCatalogKindSerializer.serialize(value.kind),
       managed_postgresql_user_id: value.managedPostgresqlUserId,
       name: value.name,
+      scaffold_medallion_schemas: value.scaffoldMedallionSchemas,
     };
   },
 };

@@ -39,6 +39,7 @@ const (
 	ConsoleConfigFeatureFlagSourceControlEnabled     ConsoleConfigFeatureFlag = "source_control_enabled"
 	ConsoleConfigFeatureFlagAiGatewayEnabled         ConsoleConfigFeatureFlag = "ai_gateway_enabled"
 	ConsoleConfigFeatureFlagRabbitmqEnabled          ConsoleConfigFeatureFlag = "rabbitmq_enabled"
+	ConsoleConfigFeatureFlagRedTeamEnabled           ConsoleConfigFeatureFlag = "red_team_enabled"
 )
 
 // AllConsoleConfigFeatureFlagValues lists every ConsoleConfigFeatureFlag value known to this SDK version.
@@ -72,6 +73,7 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagSourceControlEnabled,
 	ConsoleConfigFeatureFlagAiGatewayEnabled,
 	ConsoleConfigFeatureFlagRabbitmqEnabled,
+	ConsoleConfigFeatureFlagRedTeamEnabled,
 }
 
 // String returns the wire representation of the value.

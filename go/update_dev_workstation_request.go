@@ -27,6 +27,8 @@ type UpdateDevWorkstationRequest struct {
 	// API key. When present, replaces the workstation's key secret reference.
 	OpenrouterKeySecretID *Nullable[uuid.UUID] `json:"openrouter_key_secret_id,omitempty"`
 
+	VolumeBackup *Nullable[VolumeBackupInput] `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -42,7 +44,7 @@ func (v *UpdateDevWorkstationRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "inference_model", "inference_provider", "openrouter_key_secret_id")
+	v.ExtraFields = extraFields(fields, "inference_model", "inference_provider", "openrouter_key_secret_id", "volume_backup")
 	return nil
 }
 

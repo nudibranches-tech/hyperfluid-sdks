@@ -6,12 +6,20 @@ import "encoding/json"
 
 // HfBucketDetail is the HFBucketDetail object of the Hyperfluid API.
 type HfBucketDetail struct {
+	// The bucket is under Object Lock and the platform backs up its backend
+	// (`Managed` coverage), but that copy keeps neither the retention, the
+	// legal holds nor the previous versions: a restore would not be locked
+	// as the bucket is. False for a bucket the platform does not back up.
+	BackupLockMetadataNotPreserved *bool `json:"backup_lock_metadata_not_preserved,omitempty"`
+
 	// Tenant-prefixed bucket name materialized by the operator on RGW
 	// (i.e. `.status.bucket_name`). Equals `name` for non-prefixed
 	// deployments; surfaced separately so the UI can show what the
 	// underlying object store actually sees. `None` while the operator
 	// has not yet stamped the status field.
 	BucketName *string `json:"bucket_name,omitempty"`
+
+	ConfigApplied ConfigAppliedView `json:"config_applied"`
 
 	CreatedAt string `json:"created_at"`
 
@@ -89,6 +97,8 @@ type HfBucketDetail struct {
 
 	StatusMessage *string `json:"status_message,omitempty"`
 
+	Tags BucketTagsView `json:"tags"`
+
 	// Storage zone the bucket lives in (`"default"` for the primary).
 	ZoneID string `json:"zone_id"`
 
@@ -112,11 +122,11 @@ func (v *HfBucketDetail) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "HfBucketDetail", "created_at", "freeze_writes", "harbor_name", "name", "quota_is_default", "ready", "region", "s3_gateway_enabled", "zone_id")
+	fields, err := objectFields(data, "HfBucketDetail", "config_applied", "created_at", "freeze_writes", "harbor_name", "name", "quota_is_default", "ready", "region", "s3_gateway_enabled", "tags", "zone_id")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "created_at", "deleting", "endpoint", "freeze_writes", "harbor_name", "name", "object_count", "quota_gb", "quota_is_default", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "region", "s3_gateway_enabled", "size_bytes", "source", "status_message", "zone_id", "zone_name", "zone_tier")
+	v.ExtraFields = extraFields(fields, "backup_lock_metadata_not_preserved", "bucket_name", "config_applied", "created_at", "deleting", "endpoint", "freeze_writes", "harbor_name", "name", "object_count", "quota_gb", "quota_is_default", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "region", "s3_gateway_enabled", "size_bytes", "source", "status_message", "tags", "zone_id", "zone_name", "zone_tier")
 	return nil
 }
 

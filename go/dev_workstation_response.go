@@ -52,6 +52,14 @@ type DevWorkstationResponse struct {
 
 	Status DevWorkstationStatusResponse `json:"status"`
 
+	// Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
+	// detail GET and the PATCH only; `null` in list responses.
+	VolumeBackupEnabled *bool `json:"volume_backup_enabled,omitempty"`
+
+	// The backup target (its name) the workspace points go to, `null` for the platform's
+	// placement. Populated like `volume_backup_enabled`.
+	VolumeBackupTarget *string `json:"volume_backup_target,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -67,7 +75,7 @@ func (v *DevWorkstationResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "harbor_id", "id", "inference_provider", "name", "organization_id", "owner_user_id", "preview_ports", "repo_ref", "repo_url", "repositories", "scm_secret_id", "status")
+	v.ExtraFields = extraFields(fields, "created_at", "harbor_id", "id", "inference_provider", "name", "organization_id", "owner_user_id", "preview_ports", "repo_ref", "repo_url", "repositories", "scm_secret_id", "status", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

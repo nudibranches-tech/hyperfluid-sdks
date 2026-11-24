@@ -52,6 +52,12 @@ public sealed partial record S3GatewayDecisionLog
     [JsonPropertyName("denied_keys")]
     public required IReadOnlyList<string> DeniedKeys { get; init; }
 
+    /// <summary>
+    /// The subset of <c>versions</c> a multi-delete's policy refused.
+    /// </summary>
+    [JsonPropertyName("denied_versions")]
+    public IReadOnlyList<S3VersionedKey>? DeniedVersions { get; init; }
+
     /// <summary>The <c>object</c> property.</summary>
     [JsonPropertyName("object")]
     public string? Object { get; init; }
@@ -76,6 +82,15 @@ public sealed partial record S3GatewayDecisionLog
     [JsonPropertyName("reason")]
     public required string Reason { get; init; }
 
+    /// <summary>
+    /// The Object Lock state the request asked for (<c>mode</c>, <c>retain_until</c>,
+    /// <c>retain_days</c>, <c>legal_hold</c>), as s0 put it in the input: present on a
+    /// retention or legal-hold request and on a write carrying the inline
+    /// lock headers, so the record names the hold or the period.
+    /// </summary>
+    [JsonPropertyName("requested_retention")]
+    public IReadOnlyDictionary<string, JsonNode>? RequestedRetention { get; init; }
+
     /// <summary>The <c>span_id</c> property.</summary>
     [JsonPropertyName("span_id")]
     public string? SpanId { get; init; }
@@ -91,6 +106,12 @@ public sealed partial record S3GatewayDecisionLog
     /// <summary>The <c>trace_id</c> property.</summary>
     [JsonPropertyName("trace_id")]
     public string? TraceId { get; init; }
+
+    /// <summary>
+    /// The (key, version) pairs a versioned delete named.
+    /// </summary>
+    [JsonPropertyName("versions")]
+    public IReadOnlyList<S3VersionedKey>? Versions { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -111,16 +132,19 @@ public sealed partial record S3GatewayDecisionLog
         && global::Hyperfluid.Equality.Equal(DecisionId, other.DecisionId)
         && global::Hyperfluid.Equality.Equal(DeleteKeys, other.DeleteKeys)
         && global::Hyperfluid.Equality.Equal(DeniedKeys, other.DeniedKeys)
+        && global::Hyperfluid.Equality.Equal(DeniedVersions, other.DeniedVersions)
         && global::Hyperfluid.Equality.Equal(Object, other.Object)
         && global::Hyperfluid.Equality.Equal(Obligations, other.Obligations)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Outcome, other.Outcome)
         && global::Hyperfluid.Equality.Equal(Prefix, other.Prefix)
         && global::Hyperfluid.Equality.Equal(Reason, other.Reason)
+        && global::Hyperfluid.Equality.Equal(RequestedRetention, other.RequestedRetention)
         && global::Hyperfluid.Equality.Equal(SpanId, other.SpanId)
         && global::Hyperfluid.Equality.Equal(Subject, other.Subject)
         && global::Hyperfluid.Equality.Equal(Tenant, other.Tenant)
         && global::Hyperfluid.Equality.Equal(TraceId, other.TraceId)
+        && global::Hyperfluid.Equality.Equal(Versions, other.Versions)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -137,16 +161,19 @@ public sealed partial record S3GatewayDecisionLog
         hash.Add(global::Hyperfluid.Equality.Hash(DecisionId));
         hash.Add(global::Hyperfluid.Equality.Hash(DeleteKeys));
         hash.Add(global::Hyperfluid.Equality.Hash(DeniedKeys));
+        hash.Add(global::Hyperfluid.Equality.Hash(DeniedVersions));
         hash.Add(global::Hyperfluid.Equality.Hash(Object));
         hash.Add(global::Hyperfluid.Equality.Hash(Obligations));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Outcome));
         hash.Add(global::Hyperfluid.Equality.Hash(Prefix));
         hash.Add(global::Hyperfluid.Equality.Hash(Reason));
+        hash.Add(global::Hyperfluid.Equality.Hash(RequestedRetention));
         hash.Add(global::Hyperfluid.Equality.Hash(SpanId));
         hash.Add(global::Hyperfluid.Equality.Hash(Subject));
         hash.Add(global::Hyperfluid.Equality.Hash(Tenant));
         hash.Add(global::Hyperfluid.Equality.Hash(TraceId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Versions));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

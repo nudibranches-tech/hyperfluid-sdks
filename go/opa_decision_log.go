@@ -10,6 +10,8 @@ type OpaDecisionLog struct {
 
 	DecisionID string `json:"decision_id"`
 
+	Delegated map[string]json.RawMessage `json:"delegated,omitempty"`
+
 	Erased []string `json:"erased,omitempty"`
 
 	Gate map[string]json.RawMessage `json:"gate,omitempty"`
@@ -59,7 +61,7 @@ func (v *OpaDecisionLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bundles", "decision_id", "erased", "gate", "gateway", "input", "labels", "masked", "metrics", "nd_builtin_cache", "path", "query", "req_id", "request_context", "requested_by", "result", "span_id", "timestamp", "trace_id")
+	v.ExtraFields = extraFields(fields, "bundles", "decision_id", "delegated", "erased", "gate", "gateway", "input", "labels", "masked", "metrics", "nd_builtin_cache", "path", "query", "req_id", "request_context", "requested_by", "result", "span_id", "timestamp", "trace_id")
 	return nil
 }
 

@@ -5,9 +5,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Delivery kinds, all three delivered end to end. The two webhook kinds share
-/// one transport (an HTTPS POST to a capability URL) and differ only in payload
-/// shape, so they differ here only by the host their URL must be on.
+/// Delivery kinds, all delivered end to end. The webhook kinds share one
+/// transport (an HTTPS POST to a capability URL) and differ only in payload
+/// shape, so they differ here only by the hosts their URL must be on.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<ChannelKind>))]
@@ -22,8 +22,11 @@ public readonly partial record struct ChannelKind(string Value) : IStringEnum<Ch
     /// <summary><c>discord_webhook</c></summary>
     public static ChannelKind DiscordWebhook { get; } = new("discord_webhook");
 
+    /// <summary><c>teams_webhook</c></summary>
+    public static ChannelKind TeamsWebhook { get; } = new("teams_webhook");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "email" or "slack_webhook" or "discord_webhook";
+    public bool IsKnown => Value is "email" or "slack_webhook" or "discord_webhook" or "teams_webhook";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -36,6 +39,9 @@ public readonly partial record struct ChannelKind(string Value) : IStringEnum<Ch
 
         /// <summary><c>discord_webhook</c></summary>
         public const string DiscordWebhook = "discord_webhook";
+
+        /// <summary><c>teams_webhook</c></summary>
+        public const string TeamsWebhook = "teams_webhook";
     }
 
     static ChannelKind IStringEnum<ChannelKind>.FromValue(string value) => new(value);

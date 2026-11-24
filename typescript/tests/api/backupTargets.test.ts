@@ -69,6 +69,21 @@ test("backup_targets.update_crd", async () => {
   ]);
 });
 
+test("backup_targets.list_volume_points", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"restorable_points":-2147483648}',
+  });
+  await client.backupTargets.listVolumePoints(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/3fa85f64-5717-4562-b3fc-2c963f66afa6/volume-points",
+  ]);
+});
+
 test("backup_targets.list", async () => {
   const { client, requests } = mock({
     status: 200,

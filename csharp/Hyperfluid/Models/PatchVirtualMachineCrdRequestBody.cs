@@ -21,6 +21,27 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public MaybeUnset<string?> Description { get; init; }
 
     /// <summary>
+    /// The ports the guest serves, replacing the declared ones. Only declared
+    /// ports are reachable from the rest of the environment. Absent leaves the
+    /// declaration untouched; an empty list closes every port. Takes effect
+    /// within seconds, without a restart.
+    /// </summary>
+    [JsonPropertyName("network_ports")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<VirtualMachinePortDto>?>))]
+    public MaybeUnset<IReadOnlyList<VirtualMachinePortDto>?> NetworkPorts { get; init; }
+
+    /// <summary>
+    /// Turn port forwarding on (<c>true</c>) or off (<c>false</c>) for this VM
+    /// (ADR-0062). Absent leaves it untouched. <c>true</c> is refused with 403
+    /// <c>PORT_FORWARD_DISABLED</c> while the platform keeps port forwarding off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> PortForward { get; init; }
+
+    /// <summary>
     /// Set to <c>true</c> to detach the installation media of a VM installed from
     /// an installer image. Takes effect at the next restart.
     /// </summary>
@@ -55,6 +76,8 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public bool Equals(PatchVirtualMachineCrdRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(NetworkPorts, other.NetworkPorts)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(RemoveInstallMedia, other.RemoveInstallMedia)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
@@ -65,6 +88,8 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(NetworkPorts));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(RemoveInstallMedia));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));

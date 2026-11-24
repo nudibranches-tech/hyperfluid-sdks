@@ -5,9 +5,9 @@ package hyperfluid
 // ChannelKind is one of [AllChannelKindValues], or a value this SDK version
 // does not know.
 //
-// Delivery kinds, all three delivered end to end. The two webhook kinds share
-// one transport (an HTTPS POST to a capability URL) and differ only in payload
-// shape, so they differ here only by the host their URL must be on.
+// Delivery kinds, all delivered end to end. The webhook kinds share one
+// transport (an HTTPS POST to a capability URL) and differ only in payload
+// shape, so they differ here only by the hosts their URL must be on.
 type ChannelKind string
 
 // Known values of ChannelKind.
@@ -17,6 +17,7 @@ const (
 	ChannelKindEmail          ChannelKind = "email"
 	ChannelKindSlackWebhook   ChannelKind = "slack_webhook"
 	ChannelKindDiscordWebhook ChannelKind = "discord_webhook"
+	ChannelKindTeamsWebhook   ChannelKind = "teams_webhook"
 )
 
 // AllChannelKindValues lists every ChannelKind value known to this SDK version.
@@ -24,6 +25,7 @@ var AllChannelKindValues = []ChannelKind{
 	ChannelKindEmail,
 	ChannelKindSlackWebhook,
 	ChannelKindDiscordWebhook,
+	ChannelKindTeamsWebhook,
 }
 
 // String returns the wire representation of the value.

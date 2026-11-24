@@ -1,4 +1,5 @@
 // this file is @generated
+use super::virtual_machine_port_dto::VirtualMachinePortDto;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateVirtualMachineCrdRequestBody {
@@ -20,8 +21,21 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// Guest memory, e.g. "4Gi".
     pub memory: String,
 
-    /// VM name, used as the CRD metadata.name. Must be a valid DNS label.
+    /// VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
+    /// name of its in-environment Service. Must be a DNS label of at most 60
+    /// characters.
     pub name: String,
+
+    /// The ports the guest serves. Only declared ports are reachable from the
+    /// rest of the environment, and the VM gets a stable address
+    /// (`vm-<name>`). Absent or empty declares none: the VM is closed to its
+    /// environment until ports are declared.
+    pub network_ports: Option<Option<Vec<VirtualMachinePortDto>>>,
+
+    /// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    /// into the spec, which reads as off. `true` is refused with 403
+    /// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+    pub port_forward: Option<Option<bool>>,
 
     /// Whether the VM should be running after creation.
     pub running: Option<bool>,
@@ -56,6 +70,8 @@ impl CreateVirtualMachineCrdRequestBody {
             image_source_ref: image_source_ref.into(),
             memory: memory.into(),
             name: name.into(),
+            network_ports: None,
+            port_forward: None,
             running: None,
             tags: None,
             user_data_secret_name: None,
@@ -74,6 +90,34 @@ impl CreateVirtualMachineCrdRequestBody {
     #[must_use]
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
+        self
+    }
+
+    /// Sets `network_ports`.
+    #[must_use]
+    pub fn network_ports(mut self, network_ports: impl Into<Vec<VirtualMachinePortDto>>) -> Self {
+        self.network_ports = Some(Some(network_ports.into()));
+        self
+    }
+
+    /// Sends `network_ports` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_network_ports(mut self) -> Self {
+        self.network_ports = Some(None);
+        self
+    }
+
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
         self
     }
 
@@ -116,9 +160,11 @@ impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
         let field_4 = fields.required("image_source_ref")?;
         let field_5 = fields.required("memory")?;
         let field_6 = fields.required("name")?;
-        let field_7 = fields.optional("running")?;
-        let field_8 = fields.optional("tags")?;
-        let field_9 = fields.nullable("user_data_secret_name")?;
+        let field_7 = fields.nullable("network_ports")?;
+        let field_8 = fields.nullable("port_forward")?;
+        let field_9 = fields.optional("running")?;
+        let field_10 = fields.optional("tags")?;
+        let field_11 = fields.nullable("user_data_secret_name")?;
         let rest = fields.rest()?;
         Ok(Self {
             cpu: field_0,
@@ -128,9 +174,11 @@ impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
             image_source_ref: field_4,
             memory: field_5,
             name: field_6,
-            running: field_7,
-            tags: field_8,
-            user_data_secret_name: field_9,
+            network_ports: field_7,
+            port_forward: field_8,
+            running: field_9,
+            tags: field_10,
+            user_data_secret_name: field_11,
             extra: rest,
         })
     }
@@ -148,6 +196,8 @@ impl crate::models::codec::Encode for CreateVirtualMachineCrdRequestBody {
         out.put("image_source_ref", &self.image_source_ref)?;
         out.put("memory", &self.memory)?;
         out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "network_ports", &self.network_ports)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "running", &self.running)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "user_data_secret_name", &self.user_data_secret_name)?;

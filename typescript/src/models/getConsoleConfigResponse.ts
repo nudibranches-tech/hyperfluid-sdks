@@ -1,6 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type CatalogueMode, CatalogueModeSerializer } from "./catalogueMode.js";
 import { type CephZoneResponse, CephZoneResponseSerializer } from "./cephZoneResponse.js";
 import {
@@ -64,6 +70,19 @@ export interface GetConsoleConfigResponse {
    */
   previewHostSuffix?: string | null | undefined;
   sapienceApiUrl: string;
+  /**
+   * Public base URL of the port-forward relay (ADR-0062), e.g.
+   * `"https://console.example.com"`: `hfctl port-forward` opens
+   * `<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port
+   * forwarding is unavailable (the body is then unchanged); a client
+   * that finds none uses the console origin.
+   */
+  tunnelBaseUrl?: string | null | undefined;
+  /**
+   * The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+   * page. Absent means `false`.
+   */
+  volumeBackupsEnabled?: boolean | undefined;
   volumeStorageCatalogue?: (CatalogueMode | (string & {})) | undefined;
 }
 
@@ -89,6 +108,8 @@ export const GetConsoleConfigResponseSerializer = {
         "oidc_expected_audiences",
         "preview_host_suffix",
         "sapience_api_url",
+        "tunnel_base_url",
+        "volume_backups_enabled",
         "volume_storage_catalogue",
       ]),
       appVersion: decodeString(json["app_version"], path, "app_version"),
@@ -159,6 +180,14 @@ export const GetConsoleConfigResponseSerializer = {
           ? decodeString(json["preview_host_suffix"], path, "preview_host_suffix")
           : json["preview_host_suffix"],
       sapienceApiUrl: decodeString(json["sapience_api_url"], path, "sapience_api_url"),
+      tunnelBaseUrl:
+        json["tunnel_base_url"] != null
+          ? decodeString(json["tunnel_base_url"], path, "tunnel_base_url")
+          : json["tunnel_base_url"],
+      volumeBackupsEnabled:
+        json["volume_backups_enabled"] != null
+          ? decodeBoolean(json["volume_backups_enabled"], path, "volume_backups_enabled")
+          : undefined,
       volumeStorageCatalogue:
         json["volume_storage_catalogue"] != null
           ? CatalogueModeSerializer.parse(
@@ -188,6 +217,8 @@ export const GetConsoleConfigResponseSerializer = {
         "oidcExpectedAudiences",
         "previewHostSuffix",
         "sapienceApiUrl",
+        "tunnelBaseUrl",
+        "volumeBackupsEnabled",
         "volumeStorageCatalogue",
       ]),
       app_version: value.appVersion,
@@ -213,6 +244,8 @@ export const GetConsoleConfigResponseSerializer = {
       oidc_expected_audiences: value.oidcExpectedAudiences,
       preview_host_suffix: value.previewHostSuffix,
       sapience_api_url: value.sapienceApiUrl,
+      tunnel_base_url: value.tunnelBaseUrl,
+      volume_backups_enabled: value.volumeBackupsEnabled,
       volume_storage_catalogue:
         value.volumeStorageCatalogue != null
           ? CatalogueModeSerializer.serialize(value.volumeStorageCatalogue)

@@ -54,6 +54,9 @@ public final class CreateDataDockCatalogRequest {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("scaffold_medallion_schemas")
+    private Boolean scaffoldMedallionSchemas;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateDataDockCatalogRequest() {}
@@ -64,6 +67,7 @@ public final class CreateDataDockCatalogRequest {
         this.kind = builder.kind;
         this.managedPostgresqlUserId = builder.managedPostgresqlUserId;
         this.name = builder.name;
+        this.scaffoldMedallionSchemas = builder.scaffoldMedallionSchemas;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -88,6 +92,7 @@ public final class CreateDataDockCatalogRequest {
         builder.kind = kind;
         builder.managedPostgresqlUserId = managedPostgresqlUserId;
         builder.name = name;
+        builder.scaffoldMedallionSchemas = scaffoldMedallionSchemas;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -163,6 +168,17 @@ public final class CreateDataDockCatalogRequest {
     }
 
     /**
+     * Create the <code>bronze</code>, <code>silver</code> and <code>gold</code> medallion schemas
+     * once the catalog is Ready (<code>false</code> when absent). Iceberg only: <code>true</code>
+     * for any other kind is a 400.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> scaffoldMedallionSchemas() {
+        return Optional.ofNullable(scaffoldMedallionSchemas);
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -195,6 +211,7 @@ public final class CreateDataDockCatalogRequest {
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(managedPostgresqlUserId, that.managedPostgresqlUserId)
                 && Objects.equals(name, that.name)
+                && Objects.equals(scaffoldMedallionSchemas, that.scaffoldMedallionSchemas)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -206,6 +223,7 @@ public final class CreateDataDockCatalogRequest {
                 kind,
                 managedPostgresqlUserId,
                 name,
+                scaffoldMedallionSchemas,
                 additionalProperties);
     }
 
@@ -222,6 +240,8 @@ public final class CreateDataDockCatalogRequest {
                 + managedPostgresqlUserId
                 + ", name="
                 + name
+                + ", scaffoldMedallionSchemas="
+                + scaffoldMedallionSchemas
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -234,6 +254,7 @@ public final class CreateDataDockCatalogRequest {
         private DataDockCatalogKind kind;
         private JsonField<UUID> managedPostgresqlUserId = JsonField.missing();
         private String name;
+        private Boolean scaffoldMedallionSchemas;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -315,6 +336,19 @@ public final class CreateDataDockCatalogRequest {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * Create the <code>bronze</code>, <code>silver</code> and <code>gold</code> medallion
+         * schemas once the catalog is Ready (<code>false</code> when absent). Iceberg only: <code>
+         * true</code> for any other kind is a 400.
+         *
+         * @param scaffoldMedallionSchemas the value
+         * @return this builder
+         */
+        public Builder scaffoldMedallionSchemas(Boolean scaffoldMedallionSchemas) {
+            this.scaffoldMedallionSchemas = scaffoldMedallionSchemas;
             return this;
         }
 

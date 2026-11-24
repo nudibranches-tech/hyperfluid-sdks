@@ -110,6 +110,7 @@ import cloud.hyperfluid.api.Pipelines;
 import cloud.hyperfluid.api.PostgresqlCreatePostgresqlDataContainer;
 import cloud.hyperfluid.api.PostgresqlGetPostgresqlDataContainer;
 import cloud.hyperfluid.api.Quotas;
+import cloud.hyperfluid.api.RedTeam;
 import cloud.hyperfluid.api.RedeemInvitation;
 import cloud.hyperfluid.api.RegisterInvitation;
 import cloud.hyperfluid.api.Registries;
@@ -144,6 +145,8 @@ import cloud.hyperfluid.api.VerifySignupRequest;
 import cloud.hyperfluid.api.VirtualMachineUsers;
 import cloud.hyperfluid.api.VirtualMachines;
 import cloud.hyperfluid.api.VolumeBackends;
+import cloud.hyperfluid.api.VolumeBackups;
+import cloud.hyperfluid.api.Volumes;
 import cloud.hyperfluid.api.WorkloadSecurity;
 import cloud.hyperfluid.api.WorkstationTemplates;
 import cloud.hyperfluid.internal.HyperfluidAuth;
@@ -289,6 +292,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final PostgresqlCreatePostgresqlDataContainer postgresqlCreatePostgresqlDataContainer;
     private final PostgresqlGetPostgresqlDataContainer postgresqlGetPostgresqlDataContainer;
     private final Quotas quotas;
+    private final RedTeam redTeam;
     private final RedeemInvitation redeemInvitation;
     private final RegisterInvitation registerInvitation;
     private final Registries registries;
@@ -323,6 +327,8 @@ public final class Hyperfluid implements AutoCloseable {
     private final VirtualMachineUsers virtualMachineUsers;
     private final VirtualMachines virtualMachines;
     private final VolumeBackends volumeBackends;
+    private final VolumeBackups volumeBackups;
+    private final Volumes volumes;
     private final WorkloadSecurity workloadSecurity;
     private final WorkstationTemplates workstationTemplates;
 
@@ -495,6 +501,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.postgresqlGetPostgresqlDataContainer =
                 new PostgresqlGetPostgresqlDataContainer(httpClient);
         this.quotas = new Quotas(httpClient);
+        this.redTeam = new RedTeam(httpClient);
         this.redeemInvitation = new RedeemInvitation(httpClient);
         this.registerInvitation = new RegisterInvitation(httpClient);
         this.registries = new Registries(httpClient);
@@ -529,6 +536,8 @@ public final class Hyperfluid implements AutoCloseable {
         this.virtualMachineUsers = new VirtualMachineUsers(httpClient);
         this.virtualMachines = new VirtualMachines(httpClient);
         this.volumeBackends = new VolumeBackends(httpClient);
+        this.volumeBackups = new VolumeBackups(httpClient);
+        this.volumes = new Volumes(httpClient);
         this.workloadSecurity = new WorkloadSecurity(httpClient);
         this.workstationTemplates = new WorkstationTemplates(httpClient);
         this.withRawResponse = new WithRawResponse();
@@ -1562,6 +1571,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code red_team} operations.
+     *
+     * @return the operations
+     */
+    public RedTeam redTeam() {
+        return redTeam;
+    }
+
+    /**
      * The {@code redeem_invitation} operations.
      *
      * @return the operations
@@ -1865,6 +1883,24 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public VolumeBackends volumeBackends() {
         return volumeBackends;
+    }
+
+    /**
+     * The {@code volume_backups} operations.
+     *
+     * @return the operations
+     */
+    public VolumeBackups volumeBackups() {
+        return volumeBackups;
+    }
+
+    /**
+     * The {@code volumes} operations.
+     *
+     * @return the operations
+     */
+    public Volumes volumes() {
+        return volumes;
     }
 
     /**
@@ -2880,6 +2916,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code red_team} operations.
+         *
+         * @return the operations
+         */
+        public RedTeam.WithRawResponse redTeam() {
+            return redTeam.withRawResponse();
+        }
+
+        /**
          * The {@code redeem_invitation} operations.
          *
          * @return the operations
@@ -3183,6 +3228,24 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public VolumeBackends.WithRawResponse volumeBackends() {
             return volumeBackends.withRawResponse();
+        }
+
+        /**
+         * The {@code volume_backups} operations.
+         *
+         * @return the operations
+         */
+        public VolumeBackups.WithRawResponse volumeBackups() {
+            return volumeBackups.withRawResponse();
+        }
+
+        /**
+         * The {@code volumes} operations.
+         *
+         * @return the operations
+         */
+        public Volumes.WithRawResponse volumes() {
+            return volumes.withRawResponse();
         }
 
         /**

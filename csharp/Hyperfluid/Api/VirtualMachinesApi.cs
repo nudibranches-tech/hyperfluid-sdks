@@ -18,6 +18,9 @@ public interface IVirtualMachinesApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IVirtualMachinesApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>disks</c> operations.</summary>
+    IVirtualMachinesDisksApi Disks { get; }
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -47,6 +50,7 @@ public interface IVirtualMachinesApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<VirtualMachineResponse> CreateCrdAsync(
         Guid organizationId,
@@ -93,7 +97,8 @@ public interface IVirtualMachinesApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteCrdAsync(
         Guid organizationId,
         Guid instanceId,
@@ -111,6 +116,7 @@ public interface IVirtualMachinesApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task UpdateCrdAsync(
         Guid organizationId,
@@ -124,6 +130,9 @@ public interface IVirtualMachinesApi
 /// <summary>The <c>virtual_machines</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IVirtualMachinesApiWithRawResponse
 {
+    /// <summary>The <c>disks</c> operations, returning the status and headers of the response with its body.</summary>
+    IVirtualMachinesDisksApiWithRawResponse Disks { get; }
+
     /// <summary>The single request of a page of <see cref="IVirtualMachinesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -209,12 +218,18 @@ public sealed partial class VirtualMachinesApi : IVirtualMachinesApi
     internal VirtualMachinesApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Disks = new(transport);
     }
 
     /// <inheritdoc cref="IVirtualMachinesApi.WithRawResponse"/>
     public VirtualMachinesApiWithRawResponse WithRawResponse { get; }
 
     IVirtualMachinesApiWithRawResponse IVirtualMachinesApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IVirtualMachinesApi.Disks"/>
+    public VirtualMachinesDisksApi Disks { get; }
+
+    IVirtualMachinesDisksApi IVirtualMachinesApi.Disks => Disks;
 
     /// <inheritdoc/>
     public AsyncPager<VirtualMachinesListPage, VirtualMachineResponse> ListAsync(
@@ -330,7 +345,13 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
     internal VirtualMachinesApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Disks = new(transport);
     }
+
+    /// <inheritdoc cref="IVirtualMachinesApiWithRawResponse.Disks"/>
+    public VirtualMachinesDisksApiWithRawResponse Disks { get; }
+
+    IVirtualMachinesDisksApiWithRawResponse IVirtualMachinesApiWithRawResponse.Disks => Disks;
 
     /// <inheritdoc/>
     public Task<ApiResponse<VirtualMachinesPage>> ListAsync(
@@ -413,6 +434,7 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(
@@ -541,6 +563,7 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
@@ -581,6 +604,7 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(

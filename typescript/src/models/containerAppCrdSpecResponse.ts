@@ -181,6 +181,16 @@ export interface ContainerAppCrdSpecResponse {
    * check.
    */
   tagIsFloating: boolean;
+  /**
+   * Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or
+   * always for the source-control forge.
+   */
+  volumeBackupEnabled?: boolean | undefined;
+  /**
+   * The backup target (its name) the app's volume points go to, `null` for the platform's
+   * placement. Never set for the source-control forge.
+   */
+  volumeBackupTarget?: string | null | undefined;
 }
 
 /** Converts `ContainerAppCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -227,6 +237,8 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "rightsizing",
         "secret_refs",
         "tag_is_floating",
+        "volume_backup_enabled",
+        "volume_backup_target",
       ]),
       alertOnSyncFailure:
         json["alert_on_sync_failure"] != null
@@ -407,6 +419,14 @@ export const ContainerAppCrdSpecResponseSerializer = {
           SecretRefSpecResponseSerializer.parse(item, decodePath(p, i))
       ),
       tagIsFloating: decodeBoolean(json["tag_is_floating"], path, "tag_is_floating"),
+      volumeBackupEnabled:
+        json["volume_backup_enabled"] != null
+          ? decodeBoolean(json["volume_backup_enabled"], path, "volume_backup_enabled")
+          : undefined,
+      volumeBackupTarget:
+        json["volume_backup_target"] != null
+          ? decodeString(json["volume_backup_target"], path, "volume_backup_target")
+          : json["volume_backup_target"],
     };
   },
 
@@ -451,6 +471,8 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "rightsizing",
         "secretRefs",
         "tagIsFloating",
+        "volumeBackupEnabled",
+        "volumeBackupTarget",
       ]),
       alert_on_sync_failure: value.alertOnSyncFailure,
       args: value.args,
@@ -525,6 +547,8 @@ export const ContainerAppCrdSpecResponseSerializer = {
         SecretRefSpecResponseSerializer.serialize(item)
       ),
       tag_is_floating: value.tagIsFloating,
+      volume_backup_enabled: value.volumeBackupEnabled,
+      volume_backup_target: value.volumeBackupTarget,
     };
   },
 };

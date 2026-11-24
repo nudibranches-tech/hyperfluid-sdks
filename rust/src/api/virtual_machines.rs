@@ -103,6 +103,12 @@ impl VirtualMachines {
         self
     }
 
+    /// The disks API, with the options of this one.
+    #[must_use]
+    pub fn disks(&self) -> super::VirtualMachinesDisks {
+        super::VirtualMachinesDisks::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     fn list_request(
         &self,
         organization_id: uuid::Uuid,
@@ -167,7 +173,7 @@ impl VirtualMachines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
     pub fn create_crd(
         &self,
         organization_id: uuid::Uuid,
@@ -227,7 +233,7 @@ impl VirtualMachines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500, 503).
     pub fn delete_crd(
         &self,
         organization_id: uuid::Uuid,
@@ -247,7 +253,7 @@ impl VirtualMachines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
     pub fn update_crd(
         &self,
         organization_id: uuid::Uuid,

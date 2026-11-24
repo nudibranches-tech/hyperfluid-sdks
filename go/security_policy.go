@@ -11,9 +11,19 @@ package hyperfluid
 // (a sellable entitlement under a Helm kill switch, with plan defaults), a
 // security policy is posture: it tightens or relaxes how a product behaves,
 // is set by platform admins only, and resolves as
-// `org override ?? platform default ?? built-in default`.
+// `org override ?? platform default ?? built-in default` for an
+// [`Organization`]-scoped rule, or
+// `platform default ?? built-in default` for a
+// [`Platform`]-scoped one. A `Bool` rule is then
+// folded with what it [`requires`] and with whether
+// its path is [available]: it is effective only
+// when all of them allow it.
 //
 // [`OrgFeature`]: crate::domain::feature_flags::models::OrgFeature
+// [`Organization`]: SecurityPolicyScope::Organization
+// [`Platform`]: SecurityPolicyScope::Platform
+// [`requires`]: SecurityPolicy::requires
+// [available]: SecurityPolicy::is_available
 type SecurityPolicy string
 
 // Known values of SecurityPolicy.
@@ -24,6 +34,17 @@ const (
 	SecurityPolicyContainerAppsCommandOverride       SecurityPolicy = "container_apps_command_override"
 	SecurityPolicyInvitationLinks                    SecurityPolicy = "invitation_links"
 	SecurityPolicyDevWorkstationsServiceLinkConsumer SecurityPolicy = "dev_workstations_service_link_consumer"
+	SecurityPolicyPortForward                        SecurityPolicy = "port_forward"
+	SecurityPolicyVirtualMachinesPortForward         SecurityPolicy = "virtual_machines_port_forward"
+	SecurityPolicyRedTeamAllowedModels               SecurityPolicy = "red_team_allowed_models"
+	SecurityPolicyRedTeamMaxProfile                  SecurityPolicy = "red_team_max_profile"
+	SecurityPolicyRedTeamBranchRuns                  SecurityPolicy = "red_team_branch_runs"
+	SecurityPolicyRedTeamScheduledRuns               SecurityPolicy = "red_team_scheduled_runs"
+	SecurityPolicyRedTeamServiceAccountRuns          SecurityPolicy = "red_team_service_account_runs"
+	SecurityPolicyRedTeamPublicRepositories          SecurityPolicy = "red_team_public_repositories"
+	SecurityPolicyRedTeamFindingsExport              SecurityPolicy = "red_team_findings_export"
+	SecurityPolicyRedTeamFixHandoff                  SecurityPolicy = "red_team_fix_handoff"
+	SecurityPolicyVolumeBackupsRequired              SecurityPolicy = "volume_backups_required"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -32,6 +53,17 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyContainerAppsCommandOverride,
 	SecurityPolicyInvitationLinks,
 	SecurityPolicyDevWorkstationsServiceLinkConsumer,
+	SecurityPolicyPortForward,
+	SecurityPolicyVirtualMachinesPortForward,
+	SecurityPolicyRedTeamAllowedModels,
+	SecurityPolicyRedTeamMaxProfile,
+	SecurityPolicyRedTeamBranchRuns,
+	SecurityPolicyRedTeamScheduledRuns,
+	SecurityPolicyRedTeamServiceAccountRuns,
+	SecurityPolicyRedTeamPublicRepositories,
+	SecurityPolicyRedTeamFindingsExport,
+	SecurityPolicyRedTeamFixHandoff,
+	SecurityPolicyVolumeBackupsRequired,
 }
 
 // String returns the wire representation of the value.

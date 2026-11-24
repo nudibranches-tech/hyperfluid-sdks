@@ -27,6 +27,10 @@ type VirtualMachineResponse struct {
 
 	Disk string `json:"disk"`
 
+	// The volumes attached as extra disks, in the order the operator reports
+	// them. Always present: a VM with no data disk has an empty list.
+	Disks RequiredSlice[VirtualMachineDiskDto] `json:"disks"`
+
 	HarborID uuid.UUID `json:"harbor_id"`
 
 	ID uuid.UUID `json:"id"`
@@ -53,6 +57,20 @@ type VirtualMachineResponse struct {
 
 	Phase *string `json:"phase,omitempty"`
 
+	// Whether the owner turned port forwarding on for this VM
+	// (`spec.portForward`, ADR-0062), as the operator last reported it.
+	// Tunnels open only while the platform's rules allow them too. Absent
+	// (an older console) reads as off.
+	PortForward *bool `json:"port_forward,omitempty"`
+
+	// Whether the platform allows port forwarding for this VM's organization:
+	// the effective `virtual_machines_port_forward` security rule, which folds
+	// in the platform-wide `port_forward` rule and the availability. Off means
+	// a platform administrator must allow it before the owner's flag
+	// (`port_forward`) can take effect. Read-only, never accepted as input.
+	// An older console does not send it.
+	PortForwardAllowed *bool `json:"port_forward_allowed,omitempty"`
+
 	Running bool `json:"running"`
 
 	Slug string `json:"slug"`
@@ -77,11 +95,11 @@ func (v *VirtualMachineResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "VirtualMachineResponse", "cpu", "created_at", "disk", "harbor_id", "id", "image_key", "image_source_ref", "memory", "name", "network", "organization_id", "running", "slug", "tags", "updated_at")
+	fields, err := objectFields(data, "VirtualMachineResponse", "cpu", "created_at", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "memory", "name", "network", "organization_id", "running", "slug", "tags", "updated_at")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "disk", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "network", "organization_id", "phase", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name")
+	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "network", "organization_id", "phase", "port_forward", "port_forward_allowed", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name")
 	return nil
 }
 

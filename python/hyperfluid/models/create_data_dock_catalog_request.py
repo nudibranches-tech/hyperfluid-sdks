@@ -62,6 +62,11 @@ class CreateDataDockCatalogRequest(BaseModel):
     can't be linked. Mirrors
     `CreatePostgresqlDataContainerRequestBody::managed_postgresql_user_id`."""
 
+    scaffold_medallion_schemas: bool | None = None
+    """Create the `bronze`, `silver` and `gold` medallion schemas once the
+    catalog is Ready (`false` when absent). Iceberg only: `true` for any
+    other kind is a 400."""
+
 
 class _CreateDataDockCatalogRequestParamRequired(t.TypedDict):
     kind: DataDockCatalogKind | DataDockCatalogKindLiteral
@@ -112,3 +117,8 @@ class CreateDataDockCatalogRequestParam(
     connection secret from the user's CRD status, so arbitrary secrets
     can't be linked. Mirrors
     `CreatePostgresqlDataContainerRequestBody::managed_postgresql_user_id`."""
+
+    scaffold_medallion_schemas: bool
+    """Create the `bronze`, `silver` and `gold` medallion schemas once the
+    catalog is Ready (`false` when absent). Iceberg only: `true` for any
+    other kind is a 400."""

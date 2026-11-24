@@ -7,6 +7,9 @@ from uuid import UUID
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateDevWorkstationRequest(BaseModel):
@@ -27,6 +30,8 @@ class UpdateDevWorkstationRequest(BaseModel):
     """Id of a Passe Partout secret of type `plaintext` holding the OpenRouter
     API key. When present, replaces the workstation's key secret reference."""
 
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
+
 
 class UpdateDevWorkstationRequestParam(t.TypedDict, total=False):
     """The JSON of :class:`UpdateDevWorkstationRequest` as a dict, keyed by its JSON names: methods take either."""
@@ -44,3 +49,5 @@ class UpdateDevWorkstationRequestParam(t.TypedDict, total=False):
     openrouter_key_secret_id: UUID | None
     """Id of a Passe Partout secret of type `plaintext` holding the OpenRouter
     API key. When present, replaces the workstation's key secret reference."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

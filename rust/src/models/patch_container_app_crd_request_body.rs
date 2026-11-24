@@ -6,6 +6,7 @@ use super::{
     file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
     resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
+    volume_backup_input::VolumeBackupInput,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -138,6 +139,8 @@ pub struct PatchContainerAppCrdRequestBody {
 
     pub secret_refs: Option<Option<Vec<SecretRefInput>>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -177,6 +180,7 @@ impl PatchContainerAppCrdRequestBody {
             resource_tier: None,
             resource_version: None,
             secret_refs: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -586,6 +590,20 @@ impl PatchContainerAppCrdRequestBody {
         self.secret_refs = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
@@ -621,6 +639,7 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
         let field_27 = fields.nullable("resource_tier")?;
         let field_28 = fields.nullable("resource_version")?;
         let field_29 = fields.nullable("secret_refs")?;
+        let field_30 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -653,6 +672,7 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
             resource_tier: field_27,
             resource_version: field_28,
             secret_refs: field_29,
+            volume_backup: field_30,
             extra: rest,
         })
     }
@@ -697,6 +717,7 @@ impl crate::models::codec::Encode for PatchContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "resource_tier", &self.resource_tier)?;
         crate::models::codec::put_some(out, "resource_version", &self.resource_version)?;
         crate::models::codec::put_some(out, "secret_refs", &self.secret_refs)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

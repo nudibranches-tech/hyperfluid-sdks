@@ -46,6 +46,10 @@ public final class PersistenceInput {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("restore_from")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> restoreFrom = JsonField.missing();
+
     @JsonProperty("size")
     private String size;
 
@@ -65,6 +69,7 @@ public final class PersistenceInput {
         this.access = builder.access;
         this.mountPath = builder.mountPath;
         this.name = builder.name;
+        this.restoreFrom = builder.restoreFrom;
         this.size = builder.size;
         this.storageClass = builder.storageClass;
         this.volumeBackend = builder.volumeBackend;
@@ -90,6 +95,7 @@ public final class PersistenceInput {
         builder.access = access;
         builder.mountPath = mountPath;
         builder.name = name;
+        builder.restoreFrom = restoreFrom;
         builder.size = size;
         builder.storageClass = storageClass;
         builder.volumeBackend = volumeBackend;
@@ -123,6 +129,19 @@ public final class PersistenceInput {
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * A restore point (<code>GET /volume-backups</code>) of an app's volume to create this volume
+     * from. The restore is started before the app and holds the volume until it is done, so the app
+     * starts on the restored data. Needs <code>volume_backup:restore</code>; <code>400</code> when
+     * the volume is smaller than the point (<code>restore_size_bytes</code>) or <code>perReplica
+     * </code>, <code>409</code> when the point is not complete. Not stored in the app.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> restoreFrom() {
+        return restoreFrom.asOptional();
     }
 
     /**
@@ -189,6 +208,7 @@ public final class PersistenceInput {
         return Objects.equals(access, that.access)
                 && Objects.equals(mountPath, that.mountPath)
                 && Objects.equals(name, that.name)
+                && Objects.equals(restoreFrom, that.restoreFrom)
                 && Objects.equals(size, that.size)
                 && Objects.equals(storageClass, that.storageClass)
                 && Objects.equals(volumeBackend, that.volumeBackend)
@@ -198,7 +218,14 @@ public final class PersistenceInput {
     @Override
     public int hashCode() {
         return Objects.hash(
-                access, mountPath, name, size, storageClass, volumeBackend, additionalProperties);
+                access,
+                mountPath,
+                name,
+                restoreFrom,
+                size,
+                storageClass,
+                volumeBackend,
+                additionalProperties);
     }
 
     @Override
@@ -210,6 +237,8 @@ public final class PersistenceInput {
                 + mountPath
                 + ", name="
                 + name
+                + ", restoreFrom="
+                + restoreFrom
                 + ", size="
                 + size
                 + ", storageClass="
@@ -226,6 +255,7 @@ public final class PersistenceInput {
         private JsonField<PersistenceAccess> access = JsonField.missing();
         private String mountPath;
         private String name;
+        private JsonField<String> restoreFrom = JsonField.missing();
         private String size;
         private JsonField<String> storageClass = JsonField.missing();
         private JsonField<String> volumeBackend = JsonField.missing();
@@ -264,6 +294,22 @@ public final class PersistenceInput {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * A restore point (<code>GET /volume-backups</code>) of an app's volume to create this
+         * volume from. The restore is started before the app and holds the volume until it is done,
+         * so the app starts on the restored data. Needs <code>volume_backup:restore</code>; <code>
+         * 400</code> when the volume is smaller than the point (<code>restore_size_bytes</code>) or
+         * <code>perReplica</code>, <code>409</code> when the point is not complete. Not stored in
+         * the app.
+         *
+         * @param restoreFrom the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder restoreFrom(String restoreFrom) {
+            this.restoreFrom = JsonField.ofNullable(restoreFrom);
             return this;
         }
 

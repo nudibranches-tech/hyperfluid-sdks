@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestOrgStorageZones_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"driver":"cephRgw","enabled":false,"grant_primary":true,"granted":false,"name":"sample","primary":false,"ready":true,"s3_gateway_enabled":false,"zone_id":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"driver":"s3","enabled":true,"grant_primary":false,"granted":true,"name":"sample","primary":true,"ready":false,"s3_gateway_enabled":true,"zone_id":"sample"}]`)
 	call(t, client.OrgStorage().Zones().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/storage/zones")
 }

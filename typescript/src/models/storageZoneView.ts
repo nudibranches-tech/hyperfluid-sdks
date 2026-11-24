@@ -2,8 +2,13 @@
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type BackendDriver, BackendDriverSerializer } from "./backendDriver.js";
+import {
+  type ZoneBucketOptions,
+  ZoneBucketOptionsSerializer,
+} from "./zoneBucketOptions.js";
 /** A `cephZones` catalog entry joined with whether the org has enabled it. */
 export interface StorageZoneView {
+  bucketOptions?: ZoneBucketOptions | null | undefined;
   description?: string | null | undefined;
   driver: BackendDriver | (string & {});
   /** Whether an OrgStorage exists for this org in this zone. */
@@ -67,6 +72,7 @@ export const StorageZoneViewSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "bucket_options",
         "description",
         "driver",
         "enabled",
@@ -82,6 +88,13 @@ export const StorageZoneViewSerializer = {
         "tier",
         "zone_id",
       ]),
+      bucketOptions:
+        json["bucket_options"] != null
+          ? ZoneBucketOptionsSerializer.parse(
+              json["bucket_options"],
+              decodePath(path, "bucket_options")
+            )
+          : json["bucket_options"],
       description:
         json["description"] != null
           ? decodeString(json["description"], path, "description")
@@ -119,6 +132,7 @@ export const StorageZoneViewSerializer = {
   serialize(value: StorageZoneView): any {
     return {
       ...extraProperties(value, [
+        "bucketOptions",
         "description",
         "driver",
         "enabled",
@@ -134,6 +148,10 @@ export const StorageZoneViewSerializer = {
         "tier",
         "zoneId",
       ]),
+      bucket_options:
+        value.bucketOptions != null
+          ? ZoneBucketOptionsSerializer.serialize(value.bucketOptions)
+          : value.bucketOptions,
       description: value.description,
       driver: BackendDriverSerializer.serialize(value.driver),
       enabled: value.enabled,

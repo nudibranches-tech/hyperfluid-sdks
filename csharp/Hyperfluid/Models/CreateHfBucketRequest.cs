@@ -13,11 +13,23 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateHfBucketRequest
 {
     /// <summary>
+    /// Lifecycle rules. Omitted or empty writes nothing. Needs
+    /// <c>bucket:update</c>, plus <c>bucket:protection_update</c> for a rule that
+    /// deletes previous versions or expires anything on a locked bucket.
+    /// </summary>
+    [JsonPropertyName("lifecycle")]
+    public IReadOnlyList<LifecycleRuleInput>? Lifecycle { get; init; }
+
+    /// <summary>
     /// On an <c>s3</c>-driver zone this is the suffix only: the console prepends
     /// the organization's prefix (ADR-0048 D6) before anything is created.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
+
+    /// <summary>The <c>object_lock</c> property.</summary>
+    [JsonPropertyName("object_lock")]
+    public ObjectLockInput? ObjectLock { get; init; }
 
     /// <summary>
     /// Per-bucket quota in GB, at least 1. Omit it to take the organization's
@@ -37,6 +49,20 @@ public sealed partial record CreateHfBucketRequest
     public string? Sensitivity { get; init; }
 
     /// <summary>
+    /// Bucket tags. Omitted or empty writes nothing. Needs <c>bucket:update</c>.
+    /// </summary>
+    [JsonPropertyName("tags")]
+    public IReadOnlyList<BucketTagInput>? Tags { get; init; }
+
+    /// <summary>
+    /// <c>true</c> turns object versioning on from the first write; omitted or
+    /// <c>false</c> writes nothing. Needs <c>bucket:protection_update</c> on the
+    /// bucket. Versioning cannot be removed later, only suspended.
+    /// </summary>
+    [JsonPropertyName("versioning")]
+    public bool? Versioning { get; init; }
+
+    /// <summary>
     /// Storage zone the bucket lands in; omit for the primary. A non-default
     /// value must be a zone the org has enabled.
     /// </summary>
@@ -52,9 +78,13 @@ public sealed partial record CreateHfBucketRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateHfBucketRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Lifecycle, other.Lifecycle)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(ObjectLock, other.ObjectLock)
         && global::Hyperfluid.Equality.Equal(QuotaGb, other.QuotaGb)
         && global::Hyperfluid.Equality.Equal(Sensitivity, other.Sensitivity)
+        && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
+        && global::Hyperfluid.Equality.Equal(Versioning, other.Versioning)
         && global::Hyperfluid.Equality.Equal(ZoneId, other.ZoneId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -62,9 +92,13 @@ public sealed partial record CreateHfBucketRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Lifecycle));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(ObjectLock));
         hash.Add(global::Hyperfluid.Equality.Hash(QuotaGb));
         hash.Add(global::Hyperfluid.Equality.Hash(Sensitivity));
+        hash.Add(global::Hyperfluid.Equality.Hash(Tags));
+        hash.Add(global::Hyperfluid.Equality.Hash(Versioning));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

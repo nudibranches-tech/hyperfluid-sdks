@@ -131,6 +131,10 @@ public final class OrgFeature implements ToQueryParam {
     public static final OrgFeature RABBITMQ_ENABLED =
             new OrgFeature("rabbitmq_enabled", Value.RABBITMQ_ENABLED);
 
+    /** The value {@code "red_team_enabled"}. */
+    public static final OrgFeature RED_TEAM_ENABLED =
+            new OrgFeature("red_team_enabled", Value.RED_TEAM_ENABLED);
+
     private static final Map<String, OrgFeature> constants =
             Map.ofEntries(
                     Map.entry("airflow_enabled", AIRFLOW_ENABLED),
@@ -159,7 +163,8 @@ public final class OrgFeature implements ToQueryParam {
                     Map.entry("dev_workstations_enabled", DEV_WORKSTATIONS_ENABLED),
                     Map.entry("source_control_enabled", SOURCE_CONTROL_ENABLED),
                     Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
-                    Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED));
+                    Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED),
+                    Map.entry("red_team_enabled", RED_TEAM_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -299,7 +304,9 @@ public final class OrgFeature implements ToQueryParam {
         /** The {@code AI_GATEWAY_ENABLED} constant. */
         AI_GATEWAY_ENABLED,
         /** The {@code RABBITMQ_ENABLED} constant. */
-        RABBITMQ_ENABLED
+        RABBITMQ_ENABLED,
+        /** The {@code RED_TEAM_ENABLED} constant. */
+        RED_TEAM_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -358,6 +365,8 @@ public final class OrgFeature implements ToQueryParam {
         AI_GATEWAY_ENABLED,
         /** The {@code RABBITMQ_ENABLED} constant. */
         RABBITMQ_ENABLED,
+        /** The {@code RED_TEAM_ENABLED} constant. */
+        RED_TEAM_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

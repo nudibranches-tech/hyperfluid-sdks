@@ -24,6 +24,8 @@ public sealed partial record EnvironmentMapNode
 
     /// <summary>
     /// The resource's console id, so the UI can deep-link to its detail page.
+    /// <c>null</c> for a workstation the caller does not own: its name is public to
+    /// the environment (the link's own name carries it), the page is not.
     /// </summary>
     [JsonPropertyName("id")]
     public Guid? Id { get; init; }

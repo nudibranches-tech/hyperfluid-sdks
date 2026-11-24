@@ -33,6 +33,12 @@ func TestBackupTargets_UpdateCrd(t *testing.T) {
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
 
+func TestBackupTargets_ListVolumePoints(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"restorable_points":-2147483648}`)
+	call(t, client.BackupTargets().ListVolumePoints, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/3fa85f64-5717-4562-b3fc-2c963f66afa6/volume-points")
+}
+
 func TestBackupTargets_List(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}]`)
 	call(t, client.BackupTargets().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

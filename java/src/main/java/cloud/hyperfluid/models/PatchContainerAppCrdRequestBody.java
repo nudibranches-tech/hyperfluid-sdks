@@ -149,6 +149,10 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<SecretRefInput>> secretRefs = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private PatchContainerAppCrdRequestBody() {}
@@ -184,6 +188,7 @@ public final class PatchContainerAppCrdRequestBody {
         this.resourceTier = builder.resourceTier;
         this.resourceVersion = builder.resourceVersion;
         this.secretRefs = builder.secretRefs.map(Utils::copyList);
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -233,6 +238,7 @@ public final class PatchContainerAppCrdRequestBody {
         builder.resourceTier = resourceTier;
         builder.resourceVersion = resourceVersion;
         builder.secretRefs = secretRefs.map(Utils::mutableList);
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -552,6 +558,15 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -609,6 +624,7 @@ public final class PatchContainerAppCrdRequestBody {
                 && Objects.equals(resourceTier, that.resourceTier)
                 && Objects.equals(resourceVersion, that.resourceVersion)
                 && Objects.equals(secretRefs, that.secretRefs)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -645,6 +661,7 @@ public final class PatchContainerAppCrdRequestBody {
                 resourceTier,
                 resourceVersion,
                 secretRefs,
+                volumeBackup,
                 additionalProperties);
     }
 
@@ -711,6 +728,8 @@ public final class PatchContainerAppCrdRequestBody {
                 + resourceVersion
                 + ", secretRefs="
                 + secretRefs
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -748,6 +767,7 @@ public final class PatchContainerAppCrdRequestBody {
         private JsonField<ResourceTier> resourceTier = JsonField.missing();
         private JsonField<String> resourceVersion = JsonField.missing();
         private JsonField<List<SecretRefInput>> secretRefs = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -1286,6 +1306,17 @@ public final class PatchContainerAppCrdRequestBody {
                 this.secretRefs = JsonField.ofNullable(items);
             }
             items.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

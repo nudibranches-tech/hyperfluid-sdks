@@ -62,6 +62,7 @@ if _t.TYPE_CHECKING:
         AsyncSecretsListPage,
         AsyncVirtualMachinesListPage,
         AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage,
+        AsyncVolumesListPage,
         AuditLogsGetAuditLogHandlerPage,
         AuditLogsGetAuditLogsHandlerPage,
         AuditLogsSecurityDecisionsListPage,
@@ -80,6 +81,7 @@ if _t.TYPE_CHECKING:
         SecretsListPage,
         VirtualMachinesListPage,
         VirtualMachineUsersListOrganizationVirtualMachineUsersPage,
+        VolumesListPage,
     )
     from .accept_invitation import AcceptInvitation, AsyncAcceptInvitation
     from .account import Account, AsyncAccount
@@ -137,6 +139,10 @@ if _t.TYPE_CHECKING:
         BucketsArchiveOperations,
     )
     from .buckets_objects import AsyncBucketsObjects, BucketsObjects
+    from .buckets_objects_versions import (
+        AsyncBucketsObjectsVersions,
+        BucketsObjectsVersions,
+    )
     from .changelogs import AsyncChangelogs, Changelogs
     from .check_name_availability import (
         AsyncCheckNameAvailability,
@@ -448,6 +454,14 @@ if _t.TYPE_CHECKING:
         PostgresqlGetPostgresqlDataContainer,
     )
     from .quotas import AsyncQuotas, Quotas
+    from .red_team import AsyncRedTeam, RedTeam
+    from .red_team_findings import AsyncRedTeamFindings, RedTeamFindings
+    from .red_team_repositories import AsyncRedTeamRepositories, RedTeamRepositories
+    from .red_team_runs import AsyncRedTeamRuns, RedTeamRuns
+    from .red_team_runs_coverage import AsyncRedTeamRunsCoverage, RedTeamRunsCoverage
+    from .red_team_runs_findings import AsyncRedTeamRunsFindings, RedTeamRunsFindings
+    from .red_team_schedules import AsyncRedTeamSchedules, RedTeamSchedules
+    from .red_team_settings import AsyncRedTeamSettings, RedTeamSettings
     from .redeem_invitation import AsyncRedeemInvitation, RedeemInvitation
     from .register_invitation import AsyncRegisterInvitation, RegisterInvitation
     from .registries import AsyncRegistries, Registries
@@ -520,7 +534,10 @@ if _t.TYPE_CHECKING:
     from .verify_signup_request import AsyncVerifySignupRequest, VerifySignupRequest
     from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
     from .virtual_machines import AsyncVirtualMachines, VirtualMachines
+    from .virtual_machines_disks import AsyncVirtualMachinesDisks, VirtualMachinesDisks
     from .volume_backends import AsyncVolumeBackends, VolumeBackends
+    from .volume_backups import AsyncVolumeBackups, VolumeBackups
+    from .volumes import AsyncVolumes, Volumes
     from .workload_security import AsyncWorkloadSecurity, WorkloadSecurity
     from .workload_security_cve_policies import (
         AsyncWorkloadSecurityCvePolicies,
@@ -606,6 +623,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BucketsArchiveOperations": "buckets_archive_operations",
     "AsyncBucketsObjects": "buckets_objects",
     "BucketsObjects": "buckets_objects",
+    "AsyncBucketsObjectsVersions": "buckets_objects_versions",
+    "BucketsObjectsVersions": "buckets_objects_versions",
     "AsyncChangelogs": "changelogs",
     "Changelogs": "changelogs",
     "AsyncCheckNameAvailability": "check_name_availability",
@@ -892,6 +911,22 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PostgresqlGetPostgresqlDataContainer": "postgresql_get_postgresql_data_container",
     "AsyncQuotas": "quotas",
     "Quotas": "quotas",
+    "AsyncRedTeam": "red_team",
+    "RedTeam": "red_team",
+    "AsyncRedTeamFindings": "red_team_findings",
+    "RedTeamFindings": "red_team_findings",
+    "AsyncRedTeamRepositories": "red_team_repositories",
+    "RedTeamRepositories": "red_team_repositories",
+    "AsyncRedTeamRuns": "red_team_runs",
+    "RedTeamRuns": "red_team_runs",
+    "AsyncRedTeamRunsCoverage": "red_team_runs_coverage",
+    "RedTeamRunsCoverage": "red_team_runs_coverage",
+    "AsyncRedTeamRunsFindings": "red_team_runs_findings",
+    "RedTeamRunsFindings": "red_team_runs_findings",
+    "AsyncRedTeamSchedules": "red_team_schedules",
+    "RedTeamSchedules": "red_team_schedules",
+    "AsyncRedTeamSettings": "red_team_settings",
+    "RedTeamSettings": "red_team_settings",
     "AsyncRedeemInvitation": "redeem_invitation",
     "RedeemInvitation": "redeem_invitation",
     "AsyncRegisterInvitation": "register_invitation",
@@ -976,8 +1011,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachineUsers": "virtual_machine_users",
     "AsyncVirtualMachines": "virtual_machines",
     "VirtualMachines": "virtual_machines",
+    "AsyncVirtualMachinesDisks": "virtual_machines_disks",
+    "VirtualMachinesDisks": "virtual_machines_disks",
     "AsyncVolumeBackends": "volume_backends",
     "VolumeBackends": "volume_backends",
+    "AsyncVolumeBackups": "volume_backups",
+    "VolumeBackups": "volume_backups",
+    "AsyncVolumes": "volumes",
+    "Volumes": "volumes",
     "AsyncWorkloadSecurity": "workload_security",
     "WorkloadSecurity": "workload_security",
     "AsyncWorkloadSecurityCvePolicies": "workload_security_cve_policies",
@@ -1026,6 +1067,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachineUsersListOrganizationVirtualMachineUsersPage": "_pages",
     "AsyncVirtualMachinesListPage": "_pages",
     "VirtualMachinesListPage": "_pages",
+    "AsyncVolumesListPage": "_pages",
+    "VolumesListPage": "_pages",
 }
 
 
@@ -1136,6 +1179,8 @@ __all__ = [
     "BucketsArchiveOperations",
     "AsyncBucketsObjects",
     "BucketsObjects",
+    "AsyncBucketsObjectsVersions",
+    "BucketsObjectsVersions",
     "AsyncChangelogs",
     "Changelogs",
     "AsyncCheckNameAvailability",
@@ -1422,6 +1467,22 @@ __all__ = [
     "PostgresqlGetPostgresqlDataContainer",
     "AsyncQuotas",
     "Quotas",
+    "AsyncRedTeam",
+    "RedTeam",
+    "AsyncRedTeamFindings",
+    "RedTeamFindings",
+    "AsyncRedTeamRepositories",
+    "RedTeamRepositories",
+    "AsyncRedTeamRuns",
+    "RedTeamRuns",
+    "AsyncRedTeamRunsCoverage",
+    "RedTeamRunsCoverage",
+    "AsyncRedTeamRunsFindings",
+    "RedTeamRunsFindings",
+    "AsyncRedTeamSchedules",
+    "RedTeamSchedules",
+    "AsyncRedTeamSettings",
+    "RedTeamSettings",
     "AsyncRedeemInvitation",
     "RedeemInvitation",
     "AsyncRegisterInvitation",
@@ -1506,8 +1567,14 @@ __all__ = [
     "VirtualMachineUsers",
     "AsyncVirtualMachines",
     "VirtualMachines",
+    "AsyncVirtualMachinesDisks",
+    "VirtualMachinesDisks",
     "AsyncVolumeBackends",
     "VolumeBackends",
+    "AsyncVolumeBackups",
+    "VolumeBackups",
+    "AsyncVolumes",
+    "Volumes",
     "AsyncWorkloadSecurity",
     "WorkloadSecurity",
     "AsyncWorkloadSecurityCvePolicies",
@@ -1556,4 +1623,6 @@ __all__ = [
     "VirtualMachineUsersListOrganizationVirtualMachineUsersPage",
     "AsyncVirtualMachinesListPage",
     "VirtualMachinesListPage",
+    "AsyncVolumesListPage",
+    "VolumesListPage",
 ]

@@ -22,7 +22,7 @@ func TestBuckets_Create(t *testing.T) {
 }
 
 func TestBuckets_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":false,"zone_id":"sample"}`)
+	client, requests := mock(200, "application/json", `{"config_applied":{"state":"pending"},"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":true,"tags":{"managed":true},"zone_id":"sample"}`)
 	call(t, client.Buckets().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
 	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name")
 }
@@ -73,4 +73,52 @@ func TestBuckets_ListCredentials(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"access_key":"sample","endpoint":"sample","secret_key":"sample"}`)
 	call(t, client.Buckets().ListCredentials, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
 	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials")
+}
+
+func TestBuckets_RetrieveLifecycle(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}`)
+	call(t, client.Buckets().RetrieveLifecycle, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
+	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle")
+}
+
+func TestBuckets_UpdateLifecycle(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}`)
+	call(t, client.Buckets().UpdateLifecycle, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name", decode[hyperfluid.SetBucketLifecycleRequest](t, `{"rules":[{"status":"enabled"}]}`))
+	expect(t, requests, "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle")
+}
+
+func TestBuckets_DeleteLifecycle(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}`)
+	call(t, client.Buckets().DeleteLifecycle, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
+	expect(t, requests, "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle")
+}
+
+func TestBuckets_RetrieveObjectLock(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"managed":false,"pending":true,"status":"not_enabled"}`)
+	call(t, client.Buckets().RetrieveObjectLock, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
+	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock")
+}
+
+func TestBuckets_UpdateObjectLock(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"managed":false,"pending":true,"status":"not_enabled"}`)
+	call(t, client.Buckets().UpdateObjectLock, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name", decode[hyperfluid.SetBucketObjectLockRequest](t, `{}`))
+	expect(t, requests, "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock")
+}
+
+func TestBuckets_DeleteTags(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Buckets().DeleteTags, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
+	expect(t, requests, "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/tags")
+}
+
+func TestBuckets_RetrieveVersioning(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"status":"unversioned"}`)
+	call(t, client.Buckets().RetrieveVersioning, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name")
+	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning")
+}
+
+func TestBuckets_UpdateVersioning(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"available":false,"status":"unversioned"}`)
+	call(t, client.Buckets().UpdateVersioning, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name", decode[hyperfluid.SetBucketVersioningRequest](t, `{"status":"suspended"}`))
+	expect(t, requests, "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning")
 }

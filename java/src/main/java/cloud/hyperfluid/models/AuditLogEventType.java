@@ -51,6 +51,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType S3_GATEWAY_ACCESS_SUMMARY =
             new AuditLogEventType("s3_gateway_access_summary", Value.S3_GATEWAY_ACCESS_SUMMARY);
 
+    /** The value {@code "s3_gateway_delegated"}. */
+    public static final AuditLogEventType S3_GATEWAY_DELEGATED =
+            new AuditLogEventType("s3_gateway_delegated", Value.S3_GATEWAY_DELEGATED);
+
     /** The value {@code "platform_admin_action"}. */
     public static final AuditLogEventType PLATFORM_ADMIN_ACTION =
             new AuditLogEventType("platform_admin_action", Value.PLATFORM_ADMIN_ACTION);
@@ -117,6 +121,81 @@ public final class AuditLogEventType implements ToQueryParam {
             new AuditLogEventType(
                     "ai_agent_matrix_relogin_requested", Value.AI_AGENT_MATRIX_RELOGIN_REQUESTED);
 
+    /** The value {@code "volume_backup_workspace_accessed"}. */
+    public static final AuditLogEventType VOLUME_BACKUP_WORKSPACE_ACCESSED =
+            new AuditLogEventType(
+                    "volume_backup_workspace_accessed", Value.VOLUME_BACKUP_WORKSPACE_ACCESSED);
+
+    /** The value {@code "volume_backup_action"}. */
+    public static final AuditLogEventType VOLUME_BACKUP_ACTION =
+            new AuditLogEventType("volume_backup_action", Value.VOLUME_BACKUP_ACTION);
+
+    /** The value {@code "service_link_created"}. */
+    public static final AuditLogEventType SERVICE_LINK_CREATED =
+            new AuditLogEventType("service_link_created", Value.SERVICE_LINK_CREATED);
+
+    /** The value {@code "service_link_deleted"}. */
+    public static final AuditLogEventType SERVICE_LINK_DELETED =
+            new AuditLogEventType("service_link_deleted", Value.SERVICE_LINK_DELETED);
+
+    /** The value {@code "volume_lifecycle"}. */
+    public static final AuditLogEventType VOLUME_LIFECYCLE =
+            new AuditLogEventType("volume_lifecycle", Value.VOLUME_LIFECYCLE);
+
+    /** The value {@code "port_forward"}. */
+    public static final AuditLogEventType PORT_FORWARD =
+            new AuditLogEventType("port_forward", Value.PORT_FORWARD);
+
+    /** The value {@code "service_account_credentials_issued"}. */
+    public static final AuditLogEventType SERVICE_ACCOUNT_CREDENTIALS_ISSUED =
+            new AuditLogEventType(
+                    "service_account_credentials_issued", Value.SERVICE_ACCOUNT_CREDENTIALS_ISSUED);
+
+    /** The value {@code "red_team_repository_registered"}. */
+    public static final AuditLogEventType RED_TEAM_REPOSITORY_REGISTERED =
+            new AuditLogEventType(
+                    "red_team_repository_registered", Value.RED_TEAM_REPOSITORY_REGISTERED);
+
+    /** The value {@code "red_team_run_requested"}. */
+    public static final AuditLogEventType RED_TEAM_RUN_REQUESTED =
+            new AuditLogEventType("red_team_run_requested", Value.RED_TEAM_RUN_REQUESTED);
+
+    /** The value {@code "red_team_run_cancelled"}. */
+    public static final AuditLogEventType RED_TEAM_RUN_CANCELLED =
+            new AuditLogEventType("red_team_run_cancelled", Value.RED_TEAM_RUN_CANCELLED);
+
+    /** The value {@code "red_team_finding_triaged"}. */
+    public static final AuditLogEventType RED_TEAM_FINDING_TRIAGED =
+            new AuditLogEventType("red_team_finding_triaged", Value.RED_TEAM_FINDING_TRIAGED);
+
+    /** The value {@code "red_team_findings_exported"}. */
+    public static final AuditLogEventType RED_TEAM_FINDINGS_EXPORTED =
+            new AuditLogEventType("red_team_findings_exported", Value.RED_TEAM_FINDINGS_EXPORTED);
+
+    /** The value {@code "red_team_finding_handed_off"}. */
+    public static final AuditLogEventType RED_TEAM_FINDING_HANDED_OFF =
+            new AuditLogEventType("red_team_finding_handed_off", Value.RED_TEAM_FINDING_HANDED_OFF);
+
+    /** The value {@code "red_team_settings_changed"}. */
+    public static final AuditLogEventType RED_TEAM_SETTINGS_CHANGED =
+            new AuditLogEventType("red_team_settings_changed", Value.RED_TEAM_SETTINGS_CHANGED);
+
+    /** The value {@code "red_team_schedule_disabled"}. */
+    public static final AuditLogEventType RED_TEAM_SCHEDULE_DISABLED =
+            new AuditLogEventType("red_team_schedule_disabled", Value.RED_TEAM_SCHEDULE_DISABLED);
+
+    /** The value {@code "bucket_created"}. */
+    public static final AuditLogEventType BUCKET_CREATED =
+            new AuditLogEventType("bucket_created", Value.BUCKET_CREATED);
+
+    /** The value {@code "bucket_object_lock_updated"}. */
+    public static final AuditLogEventType BUCKET_OBJECT_LOCK_UPDATED =
+            new AuditLogEventType("bucket_object_lock_updated", Value.BUCKET_OBJECT_LOCK_UPDATED);
+
+    /** The value {@code "bucket_lifecycle_updated"}. */
+    public static final AuditLogEventType BUCKET_LIFECYCLE_UPDATED =
+            new AuditLogEventType("bucket_lifecycle_updated", Value.BUCKET_LIFECYCLE_UPDATED);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -129,6 +208,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("s3_gateway_session_issued", S3_GATEWAY_SESSION_ISSUED),
                     Map.entry("s3_gateway_gate_denied", S3_GATEWAY_GATE_DENIED),
                     Map.entry("s3_gateway_access_summary", S3_GATEWAY_ACCESS_SUMMARY),
+                    Map.entry("s3_gateway_delegated", S3_GATEWAY_DELEGATED),
                     Map.entry("platform_admin_action", PLATFORM_ADMIN_ACTION),
                     Map.entry("runtime_security_alert", RUNTIME_SECURITY_ALERT),
                     Map.entry("trino_query_completed", TRINO_QUERY_COMPLETED),
@@ -146,8 +226,27 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("object_storage_replicated", OBJECT_STORAGE_REPLICATED),
                     Map.entry("scm_credential_changed", SCM_CREDENTIAL_CHANGED),
                     Map.entry(
-                            "ai_agent_matrix_relogin_requested",
-                            AI_AGENT_MATRIX_RELOGIN_REQUESTED));
+                            "ai_agent_matrix_relogin_requested", AI_AGENT_MATRIX_RELOGIN_REQUESTED),
+                    Map.entry("volume_backup_workspace_accessed", VOLUME_BACKUP_WORKSPACE_ACCESSED),
+                    Map.entry("volume_backup_action", VOLUME_BACKUP_ACTION),
+                    Map.entry("service_link_created", SERVICE_LINK_CREATED),
+                    Map.entry("service_link_deleted", SERVICE_LINK_DELETED),
+                    Map.entry("volume_lifecycle", VOLUME_LIFECYCLE),
+                    Map.entry("port_forward", PORT_FORWARD),
+                    Map.entry(
+                            "service_account_credentials_issued",
+                            SERVICE_ACCOUNT_CREDENTIALS_ISSUED),
+                    Map.entry("red_team_repository_registered", RED_TEAM_REPOSITORY_REGISTERED),
+                    Map.entry("red_team_run_requested", RED_TEAM_RUN_REQUESTED),
+                    Map.entry("red_team_run_cancelled", RED_TEAM_RUN_CANCELLED),
+                    Map.entry("red_team_finding_triaged", RED_TEAM_FINDING_TRIAGED),
+                    Map.entry("red_team_findings_exported", RED_TEAM_FINDINGS_EXPORTED),
+                    Map.entry("red_team_finding_handed_off", RED_TEAM_FINDING_HANDED_OFF),
+                    Map.entry("red_team_settings_changed", RED_TEAM_SETTINGS_CHANGED),
+                    Map.entry("red_team_schedule_disabled", RED_TEAM_SCHEDULE_DISABLED),
+                    Map.entry("bucket_created", BUCKET_CREATED),
+                    Map.entry("bucket_object_lock_updated", BUCKET_OBJECT_LOCK_UPDATED),
+                    Map.entry("bucket_lifecycle_updated", BUCKET_LIFECYCLE_UPDATED));
 
     private final String value;
     private final Value variant;
@@ -253,58 +352,8 @@ public final class AuditLogEventType implements ToQueryParam {
         S3_GATEWAY_GATE_DENIED,
         /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
         S3_GATEWAY_ACCESS_SUMMARY,
-        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
-        PLATFORM_ADMIN_ACTION,
-        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
-        RUNTIME_SECURITY_ALERT,
-        /** The {@code TRINO_QUERY_COMPLETED} constant. */
-        TRINO_QUERY_COMPLETED,
-        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
-        WORKSTATION_AGENT_REQUEST,
-        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
-        WORKSTATION_TERMINAL_COMMAND,
-        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
-        WORKSTATION_PREVIEW_SESSION,
-        /** The {@code WORKSTATION_FILE_ACCESS} constant. */
-        WORKSTATION_FILE_ACCESS,
-        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
-        MANAGED_POSTGRESQL_IMPORT_CREATED,
-        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
-        VIRTUAL_MACHINE_CONSOLE_SESSION,
-        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
-        CONTAINER_APP_IMAGE_SYNCED,
-        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
-        OBJECT_STORAGE_OWNER_KEY_REVEALED,
-        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
-        OBJECT_STORAGE_USAGE_COLLECTED,
-        /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
-        OBJECT_STORAGE_REPLICATED,
-        /** The {@code SCM_CREDENTIAL_CHANGED} constant. */
-        SCM_CREDENTIAL_CHANGED,
-        /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
-        AI_AGENT_MATRIX_RELOGIN_REQUESTED
-    }
-
-    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
-    public enum Value {
-        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
-        DATA_DOCK_OPA_EVALUATION,
-        /** The {@code SECURITY_DECISION} constant. */
-        SECURITY_DECISION,
-        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
-        CONSOLE_AUTHZ_DECISION,
-        /** The {@code S3_GATEWAY_DECISION} constant. */
-        S3_GATEWAY_DECISION,
-        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
-        AUTHZ_ORGANIZATION_POLICY_REVOKED,
-        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
-        AUTHZ_BREAK_GLASS_USED,
-        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
-        S3_GATEWAY_SESSION_ISSUED,
-        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
-        S3_GATEWAY_GATE_DENIED,
-        /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
-        S3_GATEWAY_ACCESS_SUMMARY,
+        /** The {@code S3_GATEWAY_DELEGATED} constant. */
+        S3_GATEWAY_DELEGATED,
         /** The {@code PLATFORM_ADMIN_ACTION} constant. */
         PLATFORM_ADMIN_ACTION,
         /** The {@code RUNTIME_SECURITY_ALERT} constant. */
@@ -335,6 +384,132 @@ public final class AuditLogEventType implements ToQueryParam {
         SCM_CREDENTIAL_CHANGED,
         /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
         AI_AGENT_MATRIX_RELOGIN_REQUESTED,
+        /** The {@code VOLUME_BACKUP_WORKSPACE_ACCESSED} constant. */
+        VOLUME_BACKUP_WORKSPACE_ACCESSED,
+        /** The {@code VOLUME_BACKUP_ACTION} constant. */
+        VOLUME_BACKUP_ACTION,
+        /** The {@code SERVICE_LINK_CREATED} constant. */
+        SERVICE_LINK_CREATED,
+        /** The {@code SERVICE_LINK_DELETED} constant. */
+        SERVICE_LINK_DELETED,
+        /** The {@code VOLUME_LIFECYCLE} constant. */
+        VOLUME_LIFECYCLE,
+        /** The {@code PORT_FORWARD} constant. */
+        PORT_FORWARD,
+        /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
+        SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
+        /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
+        RED_TEAM_REPOSITORY_REGISTERED,
+        /** The {@code RED_TEAM_RUN_REQUESTED} constant. */
+        RED_TEAM_RUN_REQUESTED,
+        /** The {@code RED_TEAM_RUN_CANCELLED} constant. */
+        RED_TEAM_RUN_CANCELLED,
+        /** The {@code RED_TEAM_FINDING_TRIAGED} constant. */
+        RED_TEAM_FINDING_TRIAGED,
+        /** The {@code RED_TEAM_FINDINGS_EXPORTED} constant. */
+        RED_TEAM_FINDINGS_EXPORTED,
+        /** The {@code RED_TEAM_FINDING_HANDED_OFF} constant. */
+        RED_TEAM_FINDING_HANDED_OFF,
+        /** The {@code RED_TEAM_SETTINGS_CHANGED} constant. */
+        RED_TEAM_SETTINGS_CHANGED,
+        /** The {@code RED_TEAM_SCHEDULE_DISABLED} constant. */
+        RED_TEAM_SCHEDULE_DISABLED,
+        /** The {@code BUCKET_CREATED} constant. */
+        BUCKET_CREATED,
+        /** The {@code BUCKET_OBJECT_LOCK_UPDATED} constant. */
+        BUCKET_OBJECT_LOCK_UPDATED,
+        /** The {@code BUCKET_LIFECYCLE_UPDATED} constant. */
+        BUCKET_LIFECYCLE_UPDATED
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
+        DATA_DOCK_OPA_EVALUATION,
+        /** The {@code SECURITY_DECISION} constant. */
+        SECURITY_DECISION,
+        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
+        CONSOLE_AUTHZ_DECISION,
+        /** The {@code S3_GATEWAY_DECISION} constant. */
+        S3_GATEWAY_DECISION,
+        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
+        AUTHZ_ORGANIZATION_POLICY_REVOKED,
+        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
+        AUTHZ_BREAK_GLASS_USED,
+        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
+        S3_GATEWAY_SESSION_ISSUED,
+        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
+        S3_GATEWAY_GATE_DENIED,
+        /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
+        S3_GATEWAY_ACCESS_SUMMARY,
+        /** The {@code S3_GATEWAY_DELEGATED} constant. */
+        S3_GATEWAY_DELEGATED,
+        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
+        PLATFORM_ADMIN_ACTION,
+        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
+        RUNTIME_SECURITY_ALERT,
+        /** The {@code TRINO_QUERY_COMPLETED} constant. */
+        TRINO_QUERY_COMPLETED,
+        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
+        WORKSTATION_AGENT_REQUEST,
+        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
+        WORKSTATION_TERMINAL_COMMAND,
+        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
+        WORKSTATION_PREVIEW_SESSION,
+        /** The {@code WORKSTATION_FILE_ACCESS} constant. */
+        WORKSTATION_FILE_ACCESS,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
+        MANAGED_POSTGRESQL_IMPORT_CREATED,
+        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
+        VIRTUAL_MACHINE_CONSOLE_SESSION,
+        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
+        CONTAINER_APP_IMAGE_SYNCED,
+        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
+        OBJECT_STORAGE_OWNER_KEY_REVEALED,
+        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
+        OBJECT_STORAGE_USAGE_COLLECTED,
+        /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
+        OBJECT_STORAGE_REPLICATED,
+        /** The {@code SCM_CREDENTIAL_CHANGED} constant. */
+        SCM_CREDENTIAL_CHANGED,
+        /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
+        AI_AGENT_MATRIX_RELOGIN_REQUESTED,
+        /** The {@code VOLUME_BACKUP_WORKSPACE_ACCESSED} constant. */
+        VOLUME_BACKUP_WORKSPACE_ACCESSED,
+        /** The {@code VOLUME_BACKUP_ACTION} constant. */
+        VOLUME_BACKUP_ACTION,
+        /** The {@code SERVICE_LINK_CREATED} constant. */
+        SERVICE_LINK_CREATED,
+        /** The {@code SERVICE_LINK_DELETED} constant. */
+        SERVICE_LINK_DELETED,
+        /** The {@code VOLUME_LIFECYCLE} constant. */
+        VOLUME_LIFECYCLE,
+        /** The {@code PORT_FORWARD} constant. */
+        PORT_FORWARD,
+        /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
+        SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
+        /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
+        RED_TEAM_REPOSITORY_REGISTERED,
+        /** The {@code RED_TEAM_RUN_REQUESTED} constant. */
+        RED_TEAM_RUN_REQUESTED,
+        /** The {@code RED_TEAM_RUN_CANCELLED} constant. */
+        RED_TEAM_RUN_CANCELLED,
+        /** The {@code RED_TEAM_FINDING_TRIAGED} constant. */
+        RED_TEAM_FINDING_TRIAGED,
+        /** The {@code RED_TEAM_FINDINGS_EXPORTED} constant. */
+        RED_TEAM_FINDINGS_EXPORTED,
+        /** The {@code RED_TEAM_FINDING_HANDED_OFF} constant. */
+        RED_TEAM_FINDING_HANDED_OFF,
+        /** The {@code RED_TEAM_SETTINGS_CHANGED} constant. */
+        RED_TEAM_SETTINGS_CHANGED,
+        /** The {@code RED_TEAM_SCHEDULE_DISABLED} constant. */
+        RED_TEAM_SCHEDULE_DISABLED,
+        /** The {@code BUCKET_CREATED} constant. */
+        BUCKET_CREATED,
+        /** The {@code BUCKET_OBJECT_LOCK_UPDATED} constant. */
+        BUCKET_OBJECT_LOCK_UPDATED,
+        /** The {@code BUCKET_LIFECYCLE_UPDATED} constant. */
+        BUCKET_LIFECYCLE_UPDATED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

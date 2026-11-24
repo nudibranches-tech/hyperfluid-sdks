@@ -8,6 +8,7 @@ import {
   type DeletePrefixResult,
   DeletePrefixResultSerializer,
 } from "../models/deletePrefixResult.js";
+import { BucketsObjectsVersions } from "./bucketsObjectsVersions.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -31,6 +32,8 @@ export interface BucketsObjectsDeleteOptions {
 /** The query and header parameters of `download`. */
 export interface BucketsObjectsDownloadOptions {
   key: string;
+  /** One version of the object rather than the current one. */
+  versionId?: string | undefined;
 }
 
 /** The query and header parameters of `deletePrefix`. */
@@ -46,8 +49,15 @@ export interface BucketsObjectsUploadOptions {
 
 /** The buckets objects operations, reached through the client's `buckets.objects`. */
 export class BucketsObjects {
+  private _versions?: BucketsObjectsVersions;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The versions operations. */
+  public get versions(): BucketsObjectsVersions {
+    this._versions ??= new BucketsObjectsVersions(this.requestCtx);
+    return this._versions;
+  }
 
   /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`. */
   public list(
@@ -106,6 +116,7 @@ export class BucketsObjects {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setPathParam("bucket_name", bucketName);
     request.setQueryParam("key", options.key);
+    request.setQueryParam("version_id", options?.versionId);
     return request.sendBinary(this.requestCtx, requestOptions);
   }
 

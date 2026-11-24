@@ -1,4 +1,5 @@
 // this file is @generated
+use super::volume_backup_input::VolumeBackupInput;
 
 /// Partial update of a workstation's inference settings. Every field is
 /// optional; only present fields are applied to the CR `spec.inference`.
@@ -18,6 +19,8 @@ pub struct UpdateDevWorkstationRequest {
     /// API key. When present, replaces the workstation's key secret reference.
     pub openrouter_key_secret_id: Option<Option<uuid::Uuid>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -30,6 +33,7 @@ impl UpdateDevWorkstationRequest {
             inference_model: None,
             inference_provider: None,
             openrouter_key_secret_id: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -78,6 +82,20 @@ impl UpdateDevWorkstationRequest {
         self.openrouter_key_secret_id = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for UpdateDevWorkstationRequest {
@@ -86,11 +104,13 @@ impl crate::models::codec::Decode for UpdateDevWorkstationRequest {
         let field_0 = fields.nullable("inference_model")?;
         let field_1 = fields.nullable("inference_provider")?;
         let field_2 = fields.nullable("openrouter_key_secret_id")?;
+        let field_3 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             inference_model: field_0,
             inference_provider: field_1,
             openrouter_key_secret_id: field_2,
+            volume_backup: field_3,
             extra: rest,
         })
     }
@@ -108,6 +128,7 @@ impl crate::models::codec::Encode for UpdateDevWorkstationRequest {
             "openrouter_key_secret_id",
             &self.openrouter_key_secret_id,
         )?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

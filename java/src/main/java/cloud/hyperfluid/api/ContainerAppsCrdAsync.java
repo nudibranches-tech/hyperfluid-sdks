@@ -70,7 +70,23 @@ public final class ContainerAppsCrdAsync {
      * @return the response body, once received
      */
     public CompletableFuture<Void> delete(final UUID organizationId, final UUID appId) {
-        return delete(organizationId, appId, RequestOptions.none());
+        return delete(
+                organizationId, appId, ContainerAppsCrdDeleteOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param appId the {@code app_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> delete(
+            final UUID organizationId,
+            final UUID appId,
+            final ContainerAppsCrdDeleteOptions options) {
+        return delete(organizationId, appId, options, RequestOptions.none());
     }
 
     /**
@@ -83,7 +99,24 @@ public final class ContainerAppsCrdAsync {
      */
     public CompletableFuture<Void> delete(
             final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return sync.exchangeDelete(organizationId, appId, requestOptions).sendAsync();
+        return delete(organizationId, appId, ContainerAppsCrdDeleteOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param appId the {@code app_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> delete(
+            final UUID organizationId,
+            final UUID appId,
+            final ContainerAppsCrdDeleteOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDelete(organizationId, appId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -218,7 +251,26 @@ public final class ContainerAppsCrdAsync {
          */
         public CompletableFuture<ApiResponse<Void>> delete(
                 final UUID organizationId, final UUID appId) {
-            return delete(organizationId, appId, RequestOptions.none());
+            return delete(
+                    organizationId,
+                    appId,
+                    ContainerAppsCrdDeleteOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param appId the {@code app_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> delete(
+                final UUID organizationId,
+                final UUID appId,
+                final ContainerAppsCrdDeleteOptions options) {
+            return delete(organizationId, appId, options, RequestOptions.none());
         }
 
         /**
@@ -231,7 +283,26 @@ public final class ContainerAppsCrdAsync {
          */
         public CompletableFuture<ApiResponse<Void>> delete(
                 final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return sync.exchangeDelete(organizationId, appId, requestOptions).sendRawAsync();
+            return delete(
+                    organizationId, appId, ContainerAppsCrdDeleteOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param appId the {@code app_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> delete(
+                final UUID organizationId,
+                final UUID appId,
+                final ContainerAppsCrdDeleteOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDelete(organizationId, appId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

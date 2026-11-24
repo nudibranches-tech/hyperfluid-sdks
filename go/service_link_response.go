@@ -25,6 +25,12 @@ type ServiceLinkResponse struct {
 
 	Target ServiceRef `json:"target"`
 
+	// The virtual machine ports the link was created to open, by name. Set on
+	// the create response only: the list and the environment map are served
+	// from the read model, which projects the resolved `ports` below and not
+	// the request.
+	TargetPortNames RequiredSlice[string] `json:"target_port_names"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -36,11 +42,11 @@ func (v *ServiceLinkResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ServiceLinkResponse", "consumer", "harbor", "name", "ports", "ready", "target")
+	fields, err := objectFields(data, "ServiceLinkResponse", "consumer", "harbor", "name", "ports", "ready", "target", "target_port_names")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "consumer", "harbor", "name", "ports", "ready", "target")
+	v.ExtraFields = extraFields(fields, "consumer", "harbor", "name", "ports", "ready", "target", "target_port_names")
 	return nil
 }
 

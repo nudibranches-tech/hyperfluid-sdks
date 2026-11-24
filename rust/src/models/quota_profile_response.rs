@@ -44,6 +44,8 @@ pub struct QuotaProfileResponse {
 
     pub max_ram_gb: i32,
 
+    pub max_red_team_runs_monthly: i32,
+
     pub max_service_accounts: i32,
 
     pub max_storage_gb: i32,
@@ -84,6 +86,7 @@ impl QuotaProfileResponse {
         max_pipeline_runs_monthly: i32,
         max_pipelines: i32,
         max_ram_gb: i32,
+        max_red_team_runs_monthly: i32,
         max_service_accounts: i32,
         max_storage_gb: i32,
         max_users: i32,
@@ -110,6 +113,7 @@ impl QuotaProfileResponse {
             max_pipeline_runs_monthly,
             max_pipelines,
             max_ram_gb,
+            max_red_team_runs_monthly,
             max_service_accounts,
             max_storage_gb,
             max_users,
@@ -143,14 +147,15 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
         let field_14 = fields.required("max_pipeline_runs_monthly")?;
         let field_15 = fields.required("max_pipelines")?;
         let field_16 = fields.required("max_ram_gb")?;
-        let field_17 = fields.required("max_service_accounts")?;
-        let field_18 = fields.required("max_storage_gb")?;
-        let field_19 = fields.required("max_users")?;
-        let field_20 = fields.required("max_vcpu")?;
-        let field_21 = fields.required("max_virtual_machines")?;
-        let field_22 = fields.required("name")?;
-        let field_23 = fields.required("slug")?;
-        let field_24 = fields.optional("storage_limits")?;
+        let field_17 = fields.required("max_red_team_runs_monthly")?;
+        let field_18 = fields.required("max_service_accounts")?;
+        let field_19 = fields.required("max_storage_gb")?;
+        let field_20 = fields.required("max_users")?;
+        let field_21 = fields.required("max_vcpu")?;
+        let field_22 = fields.required("max_virtual_machines")?;
+        let field_23 = fields.required("name")?;
+        let field_24 = fields.required("slug")?;
+        let field_25 = fields.optional("storage_limits")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
@@ -170,14 +175,15 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
             max_pipeline_runs_monthly: field_14,
             max_pipelines: field_15,
             max_ram_gb: field_16,
-            max_service_accounts: field_17,
-            max_storage_gb: field_18,
-            max_users: field_19,
-            max_vcpu: field_20,
-            max_virtual_machines: field_21,
-            name: field_22,
-            slug: field_23,
-            storage_limits: field_24,
+            max_red_team_runs_monthly: field_17,
+            max_service_accounts: field_18,
+            max_storage_gb: field_19,
+            max_users: field_20,
+            max_vcpu: field_21,
+            max_virtual_machines: field_22,
+            name: field_23,
+            slug: field_24,
+            storage_limits: field_25,
             extra: rest,
         })
     }
@@ -205,6 +211,7 @@ impl crate::models::codec::Encode for QuotaProfileResponse {
         out.put("max_pipeline_runs_monthly", &self.max_pipeline_runs_monthly)?;
         out.put("max_pipelines", &self.max_pipelines)?;
         out.put("max_ram_gb", &self.max_ram_gb)?;
+        out.put("max_red_team_runs_monthly", &self.max_red_team_runs_monthly)?;
         out.put("max_service_accounts", &self.max_service_accounts)?;
         out.put("max_storage_gb", &self.max_storage_gb)?;
         out.put("max_users", &self.max_users)?;

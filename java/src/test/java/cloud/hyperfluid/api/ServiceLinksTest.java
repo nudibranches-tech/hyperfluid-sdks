@@ -15,7 +15,7 @@ class ServiceLinksTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"links\":[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfKeyValueCache\",\"name\":\"sample\"}}],\"services\":[{\"exposed\":false,\"kind\":\"Pipeline\",\"name\":\"sample\"}]}");
+                        "{\"links\":[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfKeyValueCache\",\"name\":\"sample\"},\"target_port_names\":[\"sample\"]}],\"services\":[{\"exposed\":false,\"kind\":\"Pipeline\",\"name\":\"sample\"}]}");
         mock.client
                 .serviceLinks()
                 .retrieveOrganizationHarborEnvironmentMap(
@@ -33,7 +33,7 @@ class ServiceLinksTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"}}]");
+                        "[{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"},\"target_port_names\":[\"sample\"]}]");
         mock.client
                 .serviceLinks()
                 .list(
@@ -51,7 +51,7 @@ class ServiceLinksTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"}}");
+                        "{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"},\"target_port_names\":[\"sample\"]}");
         mock.client
                 .serviceLinks()
                 .create(

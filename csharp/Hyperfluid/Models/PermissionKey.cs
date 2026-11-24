@@ -128,6 +128,12 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>bucket:delete</c></summary>
     public static PermissionKey BucketDelete { get; } = new("bucket:delete");
 
+    /// <summary><c>bucket:protection_update</c></summary>
+    public static PermissionKey BucketProtectionUpdate { get; } = new("bucket:protection_update");
+
+    /// <summary><c>bucket:object_lock_update</c></summary>
+    public static PermissionKey BucketObjectLockUpdate { get; } = new("bucket:object_lock_update");
+
     /// <summary><c>bucket:credentials_read</c></summary>
     public static PermissionKey BucketCredentialsRead { get; } = new("bucket:credentials_read");
 
@@ -143,8 +149,17 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>bucket:delete_objects</c></summary>
     public static PermissionKey BucketDeleteObjects { get; } = new("bucket:delete_objects");
 
+    /// <summary><c>bucket:delete_object_versions</c></summary>
+    public static PermissionKey BucketDeleteObjectVersions { get; } = new("bucket:delete_object_versions");
+
     /// <summary><c>bucket:write_object_tags</c></summary>
     public static PermissionKey BucketWriteObjectTags { get; } = new("bucket:write_object_tags");
+
+    /// <summary><c>bucket:write_object_retention</c></summary>
+    public static PermissionKey BucketWriteObjectRetention { get; } = new("bucket:write_object_retention");
+
+    /// <summary><c>bucket:write_object_legal_hold</c></summary>
+    public static PermissionKey BucketWriteObjectLegalHold { get; } = new("bucket:write_object_legal_hold");
 
     /// <summary><c>org_storage:read</c></summary>
     public static PermissionKey OrgStorageRead { get; } = new("org_storage:read");
@@ -209,6 +224,18 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>managed_postgresql_backup:delete</c></summary>
     public static PermissionKey ManagedPostgresqlBackupDelete { get; } = new("managed_postgresql_backup:delete");
 
+    /// <summary><c>volume_backup:read</c></summary>
+    public static PermissionKey VolumeBackupRead { get; } = new("volume_backup:read");
+
+    /// <summary><c>volume_backup:create</c></summary>
+    public static PermissionKey VolumeBackupCreate { get; } = new("volume_backup:create");
+
+    /// <summary><c>volume_backup:restore</c></summary>
+    public static PermissionKey VolumeBackupRestore { get; } = new("volume_backup:restore");
+
+    /// <summary><c>volume_backup:manage_workspaces</c></summary>
+    public static PermissionKey VolumeBackupManageWorkspaces { get; } = new("volume_backup:manage_workspaces");
+
     /// <summary><c>managed_postgresql_import:create</c></summary>
     public static PermissionKey ManagedPostgresqlImportCreate { get; } = new("managed_postgresql_import:create");
 
@@ -233,6 +260,9 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>virtual_machine:console</c></summary>
     public static PermissionKey VirtualMachineConsole { get; } = new("virtual_machine:console");
 
+    /// <summary><c>virtual_machine:port_forward</c></summary>
+    public static PermissionKey VirtualMachinePortForward { get; } = new("virtual_machine:port_forward");
+
     /// <summary><c>virtual_machine_user:create</c></summary>
     public static PermissionKey VirtualMachineUserCreate { get; } = new("virtual_machine_user:create");
 
@@ -244,6 +274,21 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
     /// <summary><c>virtual_machine_user:delete</c></summary>
     public static PermissionKey VirtualMachineUserDelete { get; } = new("virtual_machine_user:delete");
+
+    /// <summary><c>volume:create</c></summary>
+    public static PermissionKey VolumeCreate { get; } = new("volume:create");
+
+    /// <summary><c>volume:read</c></summary>
+    public static PermissionKey VolumeRead { get; } = new("volume:read");
+
+    /// <summary><c>volume:update</c></summary>
+    public static PermissionKey VolumeUpdate { get; } = new("volume:update");
+
+    /// <summary><c>volume:attach</c></summary>
+    public static PermissionKey VolumeAttach { get; } = new("volume:attach");
+
+    /// <summary><c>volume:delete</c></summary>
+    public static PermissionKey VolumeDelete { get; } = new("volume:delete");
 
     /// <summary><c>airflow:create</c></summary>
     public static PermissionKey AirflowCreate { get; } = new("airflow:create");
@@ -599,6 +644,21 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>workload_security:scan</c></summary>
     public static PermissionKey WorkloadSecurityScan { get; } = new("workload_security:scan");
 
+    /// <summary><c>red_team:read</c></summary>
+    public static PermissionKey RedTeamRead { get; } = new("red_team:read");
+
+    /// <summary><c>red_team:run</c></summary>
+    public static PermissionKey RedTeamRun { get; } = new("red_team:run");
+
+    /// <summary><c>red_team:findings_read</c></summary>
+    public static PermissionKey RedTeamFindingsRead { get; } = new("red_team:findings_read");
+
+    /// <summary><c>red_team:triage</c></summary>
+    public static PermissionKey RedTeamTriage { get; } = new("red_team:triage");
+
+    /// <summary><c>red_team:manage</c></summary>
+    public static PermissionKey RedTeamManage { get; } = new("red_team:manage");
+
     /// <summary><c>sql_engine_table:describe</c></summary>
     public static PermissionKey SqlEngineTableDescribe { get; } = new("sql_engine_table:describe");
 
@@ -628,7 +688,7 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
-        Value is "organization:read" or "organization:update" or "organization:delete" or "harbor:create" or "harbor:read" or "harbor:delete" or "data_dock:create" or "data_dock:read" or "data_dock:update" or "data_dock:delete" or "data_container:create" or "data_container:read" or "data_container:update" or "data_container:delete" or "query:read" or "query:execute" or "query:cancel" or "query:create" or "query:update" or "query:delete" or "pipeline:create" or "pipeline:read" or "pipeline:update" or "pipeline:delete" or "pipeline:run" or "secret:create" or "secret:read" or "secret:access" or "secret:update" or "secret:delete" or "inference_service:create" or "inference_service:read" or "inference_service:update" or "inference_service:delete" or "inference_service:invoke" or "bucket:create" or "bucket:read" or "bucket:update" or "bucket:delete" or "bucket:credentials_read" or "bucket:read_objects" or "bucket:list_objects" or "bucket:write_objects" or "bucket:delete_objects" or "bucket:write_object_tags" or "org_storage:read" or "org_storage:update" or "backup_target:create" or "backup_target:read" or "backup_target:update" or "backup_target:delete" or "kafka_hf_service:create" or "kafka_hf_service:read" or "kafka_hf_service:update" or "kafka_hf_service:delete" or "managed_postgresql:create" or "managed_postgresql:read" or "managed_postgresql:update" or "managed_postgresql:delete" or "managed_postgresql_user:create" or "managed_postgresql_user:read" or "managed_postgresql_user:update" or "managed_postgresql_user:delete" or "managed_postgresql_backup:create" or "managed_postgresql_backup:read" or "managed_postgresql_backup:delete" or "managed_postgresql_import:create" or "managed_postgresql_import:read" or "managed_postgresql_import:delete" or "virtual_machine:create" or "virtual_machine:read" or "virtual_machine:update" or "virtual_machine:delete" or "virtual_machine:console" or "virtual_machine_user:create" or "virtual_machine_user:read" or "virtual_machine_user:update" or "virtual_machine_user:delete" or "airflow:create" or "airflow:read" or "airflow:update" or "airflow:delete" or "airflow:operate" or "airflow:dags_write" or "airflow:connections_manage" or "airflow:environment_logs_read" or "airflow:run_logs_read" or "airflow:ui_access" or "airflow:dag_run" or "airflow:ui_operate" or "airflow:ui_admin" or "container_app:create" or "container_app:read" or "container_app:update" or "container_app:restart" or "container_app:delete" or "compute_dock:create" or "compute_dock:read" or "compute_dock:update" or "compute_dock:delete" or "nextflow:create" or "nextflow:read" or "nextflow:update" or "nextflow:delete" or "nextflow:run" or "app_instance:create" or "app_instance:read" or "app_instance:update" or "app_instance:delete" or "domain_verification:create" or "domain_verification:read" or "domain_verification:update" or "domain_verification:delete" or "workstation_template:create" or "workstation_template:update" or "workstation_template:delete" or "dev_workstation:create" or "dev_workstation:read" or "dev_workstation:update" or "dev_workstation:delete" or "dev_workstation:audit_read" or "agent_verdicts:read" or "agent_verdicts:lift" or "ai_agent:create" or "ai_agent:read" or "ai_agent:update" or "ai_agent:delete" or "api_key:create" or "api_key:read" or "api_key:delete" or "user:invite" or "user:read" or "user:update" or "user:remove" or "service_account:create" or "service_account:read" or "service_account:update" or "service_account:delete" or "service_account:issue_s3_key" or "service_account:manage_credentials" or "group:create" or "group:read" or "group:update" or "group:delete" or "role:create" or "role:read" or "role:update" or "role:delete" or "grant:read" or "grant:create" or "grant:delete" or "organization_policy:read" or "organization_policy:create" or "organization_policy:delete" or "user_attribute:read" or "user_attribute:assign" or "audit_log:read" or "vauban_rule:create" or "vauban_rule:read" or "vauban_rule:update" or "vauban_rule:delete" or "label:create" or "label:read" or "label:update" or "label:delete" or "monitoring:read" or "alerting:read" or "alerting:manage" or "support:read" or "support:read_all" or "support:write" or "docs:read" or "docs:manage" or "registry:pull" or "registry:push" or "registry:delete" or "registry:read" or "registry:manage" or "registry:admin" or "forgejo_runner:read" or "forgejo_runner:manage" or "hf_key_value_cache:read" or "hf_key_value_cache:manage" or "hf_rabbitmq:read" or "hf_rabbitmq:manage" or "service_link:read" or "service_link:manage" or "dashboard:read" or "dashboard:write" or "ontology:create" or "ontology:read" or "ontology:update" or "ontology:delete" or "ontology:execute" or "workload_security:read" or "workload_security:scan" or "sql_engine_table:describe" or "sql_engine_table:select" or "sql_engine_table:insert" or "sql_engine_table:update" or "sql_engine_table:delete" or "sql_engine_table:annotate" or "sql_engine_table:alter" or "sql_engine_table:create" or "sql_engine_table:drop";
+        Value is "organization:read" or "organization:update" or "organization:delete" or "harbor:create" or "harbor:read" or "harbor:delete" or "data_dock:create" or "data_dock:read" or "data_dock:update" or "data_dock:delete" or "data_container:create" or "data_container:read" or "data_container:update" or "data_container:delete" or "query:read" or "query:execute" or "query:cancel" or "query:create" or "query:update" or "query:delete" or "pipeline:create" or "pipeline:read" or "pipeline:update" or "pipeline:delete" or "pipeline:run" or "secret:create" or "secret:read" or "secret:access" or "secret:update" or "secret:delete" or "inference_service:create" or "inference_service:read" or "inference_service:update" or "inference_service:delete" or "inference_service:invoke" or "bucket:create" or "bucket:read" or "bucket:update" or "bucket:delete" or "bucket:protection_update" or "bucket:object_lock_update" or "bucket:credentials_read" or "bucket:read_objects" or "bucket:list_objects" or "bucket:write_objects" or "bucket:delete_objects" or "bucket:delete_object_versions" or "bucket:write_object_tags" or "bucket:write_object_retention" or "bucket:write_object_legal_hold" or "org_storage:read" or "org_storage:update" or "backup_target:create" or "backup_target:read" or "backup_target:update" or "backup_target:delete" or "kafka_hf_service:create" or "kafka_hf_service:read" or "kafka_hf_service:update" or "kafka_hf_service:delete" or "managed_postgresql:create" or "managed_postgresql:read" or "managed_postgresql:update" or "managed_postgresql:delete" or "managed_postgresql_user:create" or "managed_postgresql_user:read" or "managed_postgresql_user:update" or "managed_postgresql_user:delete" or "managed_postgresql_backup:create" or "managed_postgresql_backup:read" or "managed_postgresql_backup:delete" or "volume_backup:read" or "volume_backup:create" or "volume_backup:restore" or "volume_backup:manage_workspaces" or "managed_postgresql_import:create" or "managed_postgresql_import:read" or "managed_postgresql_import:delete" or "virtual_machine:create" or "virtual_machine:read" or "virtual_machine:update" or "virtual_machine:delete" or "virtual_machine:console" or "virtual_machine:port_forward" or "virtual_machine_user:create" or "virtual_machine_user:read" or "virtual_machine_user:update" or "virtual_machine_user:delete" or "volume:create" or "volume:read" or "volume:update" or "volume:attach" or "volume:delete" or "airflow:create" or "airflow:read" or "airflow:update" or "airflow:delete" or "airflow:operate" or "airflow:dags_write" or "airflow:connections_manage" or "airflow:environment_logs_read" or "airflow:run_logs_read" or "airflow:ui_access" or "airflow:dag_run" or "airflow:ui_operate" or "airflow:ui_admin" or "container_app:create" or "container_app:read" or "container_app:update" or "container_app:restart" or "container_app:delete" or "compute_dock:create" or "compute_dock:read" or "compute_dock:update" or "compute_dock:delete" or "nextflow:create" or "nextflow:read" or "nextflow:update" or "nextflow:delete" or "nextflow:run" or "app_instance:create" or "app_instance:read" or "app_instance:update" or "app_instance:delete" or "domain_verification:create" or "domain_verification:read" or "domain_verification:update" or "domain_verification:delete" or "workstation_template:create" or "workstation_template:update" or "workstation_template:delete" or "dev_workstation:create" or "dev_workstation:read" or "dev_workstation:update" or "dev_workstation:delete" or "dev_workstation:audit_read" or "agent_verdicts:read" or "agent_verdicts:lift" or "ai_agent:create" or "ai_agent:read" or "ai_agent:update" or "ai_agent:delete" or "api_key:create" or "api_key:read" or "api_key:delete" or "user:invite" or "user:read" or "user:update" or "user:remove" or "service_account:create" or "service_account:read" or "service_account:update" or "service_account:delete" or "service_account:issue_s3_key" or "service_account:manage_credentials" or "group:create" or "group:read" or "group:update" or "group:delete" or "role:create" or "role:read" or "role:update" or "role:delete" or "grant:read" or "grant:create" or "grant:delete" or "organization_policy:read" or "organization_policy:create" or "organization_policy:delete" or "user_attribute:read" or "user_attribute:assign" or "audit_log:read" or "vauban_rule:create" or "vauban_rule:read" or "vauban_rule:update" or "vauban_rule:delete" or "label:create" or "label:read" or "label:update" or "label:delete" or "monitoring:read" or "alerting:read" or "alerting:manage" or "support:read" or "support:read_all" or "support:write" or "docs:read" or "docs:manage" or "registry:pull" or "registry:push" or "registry:delete" or "registry:read" or "registry:manage" or "registry:admin" or "forgejo_runner:read" or "forgejo_runner:manage" or "hf_key_value_cache:read" or "hf_key_value_cache:manage" or "hf_rabbitmq:read" or "hf_rabbitmq:manage" or "service_link:read" or "service_link:manage" or "dashboard:read" or "dashboard:write" or "ontology:create" or "ontology:read" or "ontology:update" or "ontology:delete" or "ontology:execute" or "workload_security:read" or "workload_security:scan" or "red_team:read" or "red_team:run" or "red_team:findings_read" or "red_team:triage" or "red_team:manage" or "sql_engine_table:describe" or "sql_engine_table:select" or "sql_engine_table:insert" or "sql_engine_table:update" or "sql_engine_table:delete" or "sql_engine_table:annotate" or "sql_engine_table:alter" or "sql_engine_table:create" or "sql_engine_table:drop";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -750,6 +810,12 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>bucket:delete</c></summary>
         public const string BucketDelete = "bucket:delete";
 
+        /// <summary><c>bucket:protection_update</c></summary>
+        public const string BucketProtectionUpdate = "bucket:protection_update";
+
+        /// <summary><c>bucket:object_lock_update</c></summary>
+        public const string BucketObjectLockUpdate = "bucket:object_lock_update";
+
         /// <summary><c>bucket:credentials_read</c></summary>
         public const string BucketCredentialsRead = "bucket:credentials_read";
 
@@ -765,8 +831,17 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>bucket:delete_objects</c></summary>
         public const string BucketDeleteObjects = "bucket:delete_objects";
 
+        /// <summary><c>bucket:delete_object_versions</c></summary>
+        public const string BucketDeleteObjectVersions = "bucket:delete_object_versions";
+
         /// <summary><c>bucket:write_object_tags</c></summary>
         public const string BucketWriteObjectTags = "bucket:write_object_tags";
+
+        /// <summary><c>bucket:write_object_retention</c></summary>
+        public const string BucketWriteObjectRetention = "bucket:write_object_retention";
+
+        /// <summary><c>bucket:write_object_legal_hold</c></summary>
+        public const string BucketWriteObjectLegalHold = "bucket:write_object_legal_hold";
 
         /// <summary><c>org_storage:read</c></summary>
         public const string OrgStorageRead = "org_storage:read";
@@ -831,6 +906,18 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>managed_postgresql_backup:delete</c></summary>
         public const string ManagedPostgresqlBackupDelete = "managed_postgresql_backup:delete";
 
+        /// <summary><c>volume_backup:read</c></summary>
+        public const string VolumeBackupRead = "volume_backup:read";
+
+        /// <summary><c>volume_backup:create</c></summary>
+        public const string VolumeBackupCreate = "volume_backup:create";
+
+        /// <summary><c>volume_backup:restore</c></summary>
+        public const string VolumeBackupRestore = "volume_backup:restore";
+
+        /// <summary><c>volume_backup:manage_workspaces</c></summary>
+        public const string VolumeBackupManageWorkspaces = "volume_backup:manage_workspaces";
+
         /// <summary><c>managed_postgresql_import:create</c></summary>
         public const string ManagedPostgresqlImportCreate = "managed_postgresql_import:create";
 
@@ -855,6 +942,9 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>virtual_machine:console</c></summary>
         public const string VirtualMachineConsole = "virtual_machine:console";
 
+        /// <summary><c>virtual_machine:port_forward</c></summary>
+        public const string VirtualMachinePortForward = "virtual_machine:port_forward";
+
         /// <summary><c>virtual_machine_user:create</c></summary>
         public const string VirtualMachineUserCreate = "virtual_machine_user:create";
 
@@ -866,6 +956,21 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
         /// <summary><c>virtual_machine_user:delete</c></summary>
         public const string VirtualMachineUserDelete = "virtual_machine_user:delete";
+
+        /// <summary><c>volume:create</c></summary>
+        public const string VolumeCreate = "volume:create";
+
+        /// <summary><c>volume:read</c></summary>
+        public const string VolumeRead = "volume:read";
+
+        /// <summary><c>volume:update</c></summary>
+        public const string VolumeUpdate = "volume:update";
+
+        /// <summary><c>volume:attach</c></summary>
+        public const string VolumeAttach = "volume:attach";
+
+        /// <summary><c>volume:delete</c></summary>
+        public const string VolumeDelete = "volume:delete";
 
         /// <summary><c>airflow:create</c></summary>
         public const string AirflowCreate = "airflow:create";
@@ -1220,6 +1325,21 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
         /// <summary><c>workload_security:scan</c></summary>
         public const string WorkloadSecurityScan = "workload_security:scan";
+
+        /// <summary><c>red_team:read</c></summary>
+        public const string RedTeamRead = "red_team:read";
+
+        /// <summary><c>red_team:run</c></summary>
+        public const string RedTeamRun = "red_team:run";
+
+        /// <summary><c>red_team:findings_read</c></summary>
+        public const string RedTeamFindingsRead = "red_team:findings_read";
+
+        /// <summary><c>red_team:triage</c></summary>
+        public const string RedTeamTriage = "red_team:triage";
+
+        /// <summary><c>red_team:manage</c></summary>
+        public const string RedTeamManage = "red_team:manage";
 
         /// <summary><c>sql_engine_table:describe</c></summary>
         public const string SqlEngineTableDescribe = "sql_engine_table:describe";

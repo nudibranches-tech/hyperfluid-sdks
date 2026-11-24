@@ -7,6 +7,9 @@ from uuid import UUID
 
 from ..serialization import BaseModel
 
+if t.TYPE_CHECKING:
+    from .s3_versioned_key import S3VersionedKey
+
 
 @dataclasses.dataclass(kw_only=True)
 class S3GatewayDecisionLog(BaseModel):
@@ -44,10 +47,22 @@ class S3GatewayDecisionLog(BaseModel):
 
     delete_keys: list[str] | None = None
 
+    denied_versions: list[S3VersionedKey] | None = None
+    """The subset of `versions` a multi-delete's policy refused."""
+
     object: str | None = None
 
     prefix: str | None = None
 
+    requested_retention: dict[str, t.Any] | None = None
+    """The Object Lock state the request asked for (`mode`, `retain_until`,
+    `retain_days`, `legal_hold`), as s0 put it in the input: present on a
+    retention or legal-hold request and on a write carrying the inline
+    lock headers, so the record names the hold or the period."""
+
     span_id: str | None = None
 
     trace_id: str | None = None
+
+    versions: list[S3VersionedKey] | None = None
+    """The (key, version) pairs a versioned delete named."""

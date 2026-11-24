@@ -11,7 +11,7 @@ export interface VirtualMachinePortDto {
   containerPort: number;
   /** Name of the port, unique within the VM, e.g. `ssh`. */
   name: string;
-  protocol?: (VirtualMachinePortProtocol | (string & {})) | null | undefined;
+  protocol?: VirtualMachinePortProtocol | null | undefined;
 }
 
 /** Converts `VirtualMachinePortDto` values from (`parse`) and to (`serialize`) their JSON form. */

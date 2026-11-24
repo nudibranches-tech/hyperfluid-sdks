@@ -11,12 +11,29 @@ class SecurityPolicy(StrEnum):
     (a sellable entitlement under a Helm kill switch, with plan defaults), a
     security policy is posture: it tightens or relaxes how a product behaves,
     is set by platform admins only, and resolves as
-    `org override ?? platform default ?? built-in default`."""
+    `org override ?? platform default ?? built-in default` for an
+    [`Organization`](SecurityPolicyScope::Organization)-scoped rule, or
+    `platform default ?? built-in default` for a
+    [`Platform`](SecurityPolicyScope::Platform)-scoped one. A `Bool` rule is then
+    folded with what it [`requires`](SecurityPolicy::requires) and with whether
+    its path is [available](SecurityPolicy::is_available): it is effective only
+    when all of them allow it."""
 
     CONTAINER_APPS_GIT_AUTO_SYNC = "container_apps_git_auto_sync"
     CONTAINER_APPS_COMMAND_OVERRIDE = "container_apps_command_override"
     INVITATION_LINKS = "invitation_links"
     DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER = "dev_workstations_service_link_consumer"
+    PORT_FORWARD = "port_forward"
+    VIRTUAL_MACHINES_PORT_FORWARD = "virtual_machines_port_forward"
+    RED_TEAM_ALLOWED_MODELS = "red_team_allowed_models"
+    RED_TEAM_MAX_PROFILE = "red_team_max_profile"
+    RED_TEAM_BRANCH_RUNS = "red_team_branch_runs"
+    RED_TEAM_SCHEDULED_RUNS = "red_team_scheduled_runs"
+    RED_TEAM_SERVICE_ACCOUNT_RUNS = "red_team_service_account_runs"
+    RED_TEAM_PUBLIC_REPOSITORIES = "red_team_public_repositories"
+    RED_TEAM_FINDINGS_EXPORT = "red_team_findings_export"
+    RED_TEAM_FIX_HANDOFF = "red_team_fix_handoff"
+    VOLUME_BACKUPS_REQUIRED = "volume_backups_required"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -24,5 +41,16 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "container_apps_command_override",
     "invitation_links",
     "dev_workstations_service_link_consumer",
+    "port_forward",
+    "virtual_machines_port_forward",
+    "red_team_allowed_models",
+    "red_team_max_profile",
+    "red_team_branch_runs",
+    "red_team_scheduled_runs",
+    "red_team_service_account_runs",
+    "red_team_public_repositories",
+    "red_team_findings_export",
+    "red_team_fix_handoff",
+    "volume_backups_required",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

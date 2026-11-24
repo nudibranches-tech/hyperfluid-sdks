@@ -111,6 +111,8 @@ type CreateContainerAppCrdRequestBody struct {
 	// Tags shown on the app: at most 20, none blank, each at most 64 characters.
 	Tags []string `json:"tags,omitempty"`
 
+	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -126,7 +128,7 @@ func (v *CreateContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "command", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "command", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
 	return nil
 }
 

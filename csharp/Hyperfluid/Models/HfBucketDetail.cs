@@ -13,6 +13,15 @@ namespace Hyperfluid.Models;
 public sealed partial record HfBucketDetail
 {
     /// <summary>
+    /// The bucket is under Object Lock and the platform backs up its backend
+    /// (<c>Managed</c> coverage), but that copy keeps neither the retention, the
+    /// legal holds nor the previous versions: a restore would not be locked
+    /// as the bucket is. False for a bucket the platform does not back up.
+    /// </summary>
+    [JsonPropertyName("backup_lock_metadata_not_preserved")]
+    public bool? BackupLockMetadataNotPreserved { get; init; }
+
+    /// <summary>
     /// Tenant-prefixed bucket name materialized by the operator on RGW
     /// (i.e. <c>.status.bucket_name</c>). Equals <c>name</c> for non-prefixed
     /// deployments; surfaced separately so the UI can show what the
@@ -21,6 +30,10 @@ public sealed partial record HfBucketDetail
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public string? BucketName { get; init; }
+
+    /// <summary>The <c>config_applied</c> property.</summary>
+    [JsonPropertyName("config_applied")]
+    public required ConfigAppliedView ConfigApplied { get; init; }
 
     /// <summary>The <c>created_at</c> property.</summary>
     [JsonPropertyName("created_at")]
@@ -149,6 +162,10 @@ public sealed partial record HfBucketDetail
     [JsonPropertyName("status_message")]
     public string? StatusMessage { get; init; }
 
+    /// <summary>The <c>tags</c> property.</summary>
+    [JsonPropertyName("tags")]
+    public required BucketTagsView Tags { get; init; }
+
     /// <summary>
     /// Storage zone the bucket lives in (<c>"default"</c> for the primary).
     /// </summary>
@@ -179,7 +196,9 @@ public sealed partial record HfBucketDetail
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(HfBucketDetail? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(BackupLockMetadataNotPreserved, other.BackupLockMetadataNotPreserved)
         && global::Hyperfluid.Equality.Equal(BucketName, other.BucketName)
+        && global::Hyperfluid.Equality.Equal(ConfigApplied, other.ConfigApplied)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Deleting, other.Deleting)
         && global::Hyperfluid.Equality.Equal(Endpoint, other.Endpoint)
@@ -199,6 +218,7 @@ public sealed partial record HfBucketDetail
         && global::Hyperfluid.Equality.Equal(SizeBytes, other.SizeBytes)
         && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(StatusMessage, other.StatusMessage)
+        && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(ZoneId, other.ZoneId)
         && global::Hyperfluid.Equality.Equal(ZoneName, other.ZoneName)
         && global::Hyperfluid.Equality.Equal(ZoneTier, other.ZoneTier)
@@ -208,7 +228,9 @@ public sealed partial record HfBucketDetail
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(BackupLockMetadataNotPreserved));
         hash.Add(global::Hyperfluid.Equality.Hash(BucketName));
+        hash.Add(global::Hyperfluid.Equality.Hash(ConfigApplied));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Deleting));
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoint));
@@ -228,6 +250,7 @@ public sealed partial record HfBucketDetail
         hash.Add(global::Hyperfluid.Equality.Hash(SizeBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(StatusMessage));
+        hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneId));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneName));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneTier));

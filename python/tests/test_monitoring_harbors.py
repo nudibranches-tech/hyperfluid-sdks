@@ -24,3 +24,39 @@ class MonitoringHarborsTest(unittest.TestCase):
                 "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/usage"
             ],
         )
+
+    def test_retrieve_virtual_machines_usage(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"harbor_id":"00000000-0000-0000-0000-000000000000","range":"sample","virtual_machines":[{"cpu_millicores":[{"ts":9007199254740993}],"memory_mib":[{"ts":-9007199254740993}],"name":"sample"}]}',
+        )
+        call(
+            client.monitoring.harbors.retrieve_virtual_machines_usage,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/usage"
+            ],
+        )
+
+    def test_retrieve_volumes_usage(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"harbor_id":"00000000-0000-0000-0000-000000000000","volumes":[{"name":"sample"}]}',
+        )
+        call(
+            client.monitoring.harbors.retrieve_volumes_usage,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/volumes/usage"
+            ],
+        )

@@ -9,6 +9,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
     from .workstation_repository_input import (
         WorkstationRepositoryInput,
         WorkstationRepositoryInputParam,
@@ -87,6 +88,13 @@ class CreateDevWorkstationRequest(BaseModel):
 
     repo_ref: str | None | Unset = UNSET
 
+    restore_workspace_from: str | None | Unset = UNSET
+    """A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
+    `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+    and holds the volume until it is done. The caller must own the point, or hold
+    `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
+    when the point is not complete."""
+
     scm_secret_id: UUID | None | Unset = UNSET
     """Id of a Passe Partout secret of type `scm_credential` holding the git token.
     Required for `github` and `gitlab`, where it also carries the instance URL
@@ -121,6 +129,8 @@ class CreateDevWorkstationRequest(BaseModel):
     """Template version to pin. When set alongside `template_ref`, the resolve
     step checks that the template's version matches this value. When absent,
     the current version is used and recorded."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
 
 class _CreateDevWorkstationRequestParamRequired(t.TypedDict):
@@ -198,6 +208,13 @@ class CreateDevWorkstationRequestParam(
 
     repo_ref: str | None
 
+    restore_workspace_from: str | None
+    """A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
+    `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+    and holds the volume until it is done. The caller must own the point, or hold
+    `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
+    when the point is not complete."""
+
     scm_secret_id: UUID | None
     """Id of a Passe Partout secret of type `scm_credential` holding the git token.
     Required for `github` and `gitlab`, where it also carries the instance URL
@@ -230,3 +247,5 @@ class CreateDevWorkstationRequestParam(
     """Template version to pin. When set alongside `template_ref`, the resolve
     step checks that the template's version matches this value. When absent,
     the current version is used and recorded."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

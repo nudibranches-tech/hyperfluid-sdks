@@ -21,6 +21,15 @@ public sealed partial record CreateServiceLinkRequestBody
     public required ServiceRef Target { get; init; }
 
     /// <summary>
+    /// The ports of a virtual machine target this link opens, by the names the
+    /// VM declares them under. A virtual machine target needs this or a
+    /// non-empty <c>target_ports</c>: a link opens the explicit list it was created
+    /// with, never every declared port and never one declared later.
+    /// </summary>
+    [JsonPropertyName("target_port_names")]
+    public IReadOnlyList<string>? TargetPortNames { get; init; }
+
+    /// <summary>
     /// Specific target ports to open. Empty ⇒ the operator resolves the default
     /// (a ContainerApp's primary port, or a fixed-port kind's known port).
     /// </summary>
@@ -38,6 +47,7 @@ public sealed partial record CreateServiceLinkRequestBody
         other is not null
         && global::Hyperfluid.Equality.Equal(Consumer, other.Consumer)
         && global::Hyperfluid.Equality.Equal(Target, other.Target)
+        && global::Hyperfluid.Equality.Equal(TargetPortNames, other.TargetPortNames)
         && global::Hyperfluid.Equality.Equal(TargetPorts, other.TargetPorts)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -47,6 +57,7 @@ public sealed partial record CreateServiceLinkRequestBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Consumer));
         hash.Add(global::Hyperfluid.Equality.Hash(Target));
+        hash.Add(global::Hyperfluid.Equality.Hash(TargetPortNames));
         hash.Add(global::Hyperfluid.Equality.Hash(TargetPorts));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

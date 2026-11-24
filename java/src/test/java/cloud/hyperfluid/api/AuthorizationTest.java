@@ -15,14 +15,14 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"action\":\"app_instance:create\",\"allowed\":true,\"resource_id\":\"sample\"}]");
+                        "[{\"action\":\"role:read\",\"allowed\":true,\"resource_id\":\"sample\"}]");
         mock.client
                 .authorization()
                 .checkAccess(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.AccessCheckRequestBody.class,
-                                "{\"checks\":[{\"action\":\"sql_engine_table:drop\"}]}"));
+                                "{\"checks\":[{\"action\":\"virtual_machine_user:create\"}]}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check"),

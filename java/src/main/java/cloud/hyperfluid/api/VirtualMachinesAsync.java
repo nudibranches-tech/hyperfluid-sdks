@@ -21,6 +21,8 @@ public final class VirtualMachinesAsync {
     private final VirtualMachines sync;
     private final WithRawResponse withRawResponse;
 
+    private final VirtualMachinesDisksAsync disks;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -29,6 +31,8 @@ public final class VirtualMachinesAsync {
     public VirtualMachinesAsync(VirtualMachines sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.disks = new VirtualMachinesDisksAsync(sync.disks());
     }
 
     /**
@@ -38,6 +42,15 @@ public final class VirtualMachinesAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code disks} operations.
+     *
+     * @return the operations
+     */
+    public VirtualMachinesDisksAsync disks() {
+        return disks;
     }
 
     /**
@@ -292,6 +305,15 @@ public final class VirtualMachinesAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code disks} operations.
+         *
+         * @return the operations
+         */
+        public VirtualMachinesDisksAsync.WithRawResponse disks() {
+            return VirtualMachinesAsync.this.disks.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines}.

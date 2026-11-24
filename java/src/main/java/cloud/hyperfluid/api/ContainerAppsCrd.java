@@ -100,7 +100,21 @@ public final class ContainerAppsCrd {
      * @param appId the {@code app_id} path parameter
      */
     public void delete(final UUID organizationId, final UUID appId) {
-        delete(organizationId, appId, RequestOptions.none());
+        delete(organizationId, appId, ContainerAppsCrdDeleteOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param appId the {@code app_id} path parameter
+     * @param options the optional parameters
+     */
+    public void delete(
+            final UUID organizationId,
+            final UUID appId,
+            final ContainerAppsCrdDeleteOptions options) {
+        delete(organizationId, appId, options, RequestOptions.none());
     }
 
     /**
@@ -112,14 +126,34 @@ public final class ContainerAppsCrd {
      */
     public void delete(
             final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        exchangeDelete(organizationId, appId, requestOptions).send();
+        delete(organizationId, appId, ContainerAppsCrdDeleteOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param appId the {@code app_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void delete(
+            final UUID organizationId,
+            final UUID appId,
+            final ContainerAppsCrdDeleteOptions options,
+            final RequestOptions requestOptions) {
+        exchangeDelete(organizationId, appId, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<Void> exchangeDelete(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
+            final UUID organizationId,
+            final UUID appId,
+            final ContainerAppsCrdDeleteOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(appId, "app_id");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
                         .addEncodedPathSegment(
@@ -135,9 +169,12 @@ public final class ContainerAppsCrd {
                                 Utils.encodedPathSegment(
                                         "app_id",
                                         Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("crd")
-                        .build();
-        return client.call("DELETE", url)
+                        .addPathSegments("crd");
+        Boolean value1 = options.skipFinalBackup().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("skip_final_backup", Utils.serializeQueryParam(value1));
+        }
+        return client.call("DELETE", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returningNothing();
@@ -331,6 +368,7 @@ public final class ContainerAppsCrd {
                         "404",
                         "409",
                         "422",
+                        "429",
                         "500")
                 .options(requestOptions)
                 .returningNothing();
@@ -375,7 +413,26 @@ public final class ContainerAppsCrd {
          * @return the status, headers and body
          */
         public ApiResponse<Void> delete(final UUID organizationId, final UUID appId) {
-            return delete(organizationId, appId, RequestOptions.none());
+            return delete(
+                    organizationId,
+                    appId,
+                    ContainerAppsCrdDeleteOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param appId the {@code app_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> delete(
+                final UUID organizationId,
+                final UUID appId,
+                final ContainerAppsCrdDeleteOptions options) {
+            return delete(organizationId, appId, options, RequestOptions.none());
         }
 
         /**
@@ -388,8 +445,26 @@ public final class ContainerAppsCrd {
          */
         public ApiResponse<Void> delete(
                 final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
+            return delete(
+                    organizationId, appId, ContainerAppsCrdDeleteOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param appId the {@code app_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> delete(
+                final UUID organizationId,
+                final UUID appId,
+                final ContainerAppsCrdDeleteOptions options,
+                final RequestOptions requestOptions) {
             return ContainerAppsCrd.this
-                    .exchangeDelete(organizationId, appId, requestOptions)
+                    .exchangeDelete(organizationId, appId, options, requestOptions)
                     .sendRaw();
         }
 

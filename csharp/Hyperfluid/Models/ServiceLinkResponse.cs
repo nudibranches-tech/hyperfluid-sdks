@@ -46,6 +46,15 @@ public sealed partial record ServiceLinkResponse
     [JsonPropertyName("target")]
     public required ServiceRef Target { get; init; }
 
+    /// <summary>
+    /// The virtual machine ports the link was created to open, by name. Set on
+    /// the create response only: the list and the environment map are served
+    /// from the read model, which projects the resolved <c>ports</c> below and not
+    /// the request.
+    /// </summary>
+    [JsonPropertyName("target_port_names")]
+    public required IReadOnlyList<string> TargetPortNames { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -61,6 +70,7 @@ public sealed partial record ServiceLinkResponse
         && global::Hyperfluid.Equality.Equal(Ports, other.Ports)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
         && global::Hyperfluid.Equality.Equal(Target, other.Target)
+        && global::Hyperfluid.Equality.Equal(TargetPortNames, other.TargetPortNames)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -73,6 +83,7 @@ public sealed partial record ServiceLinkResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Ports));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
         hash.Add(global::Hyperfluid.Equality.Hash(Target));
+        hash.Add(global::Hyperfluid.Equality.Hash(TargetPortNames));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

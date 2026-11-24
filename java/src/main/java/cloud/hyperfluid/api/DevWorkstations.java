@@ -120,7 +120,14 @@ public final class DevWorkstations {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/dev/workstations").build();
         return client.call("POST", url)
                 .json(createDevWorkstationRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "429",
+                        "500")
                 .options(requestOptions)
                 .returning(DevWorkstationResponse.class);
     }
@@ -169,7 +176,19 @@ public final class DevWorkstations {
      * @param id the {@code id} path parameter
      */
     public void deleteDevWorkstation(final UUID id) {
-        deleteDevWorkstation(id, RequestOptions.none());
+        deleteDevWorkstation(
+                id, DevWorkstationsDeleteDevWorkstationOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/dev/workstations/{id}}.
+     *
+     * @param id the {@code id} path parameter
+     * @param options the optional parameters
+     */
+    public void deleteDevWorkstation(
+            final UUID id, final DevWorkstationsDeleteDevWorkstationOptions options) {
+        deleteDevWorkstation(id, options, RequestOptions.none());
     }
 
     /**
@@ -179,21 +198,41 @@ public final class DevWorkstations {
      * @param requestOptions headers, timeout and retries of this call
      */
     public void deleteDevWorkstation(final UUID id, final RequestOptions requestOptions) {
-        exchangeDeleteDevWorkstation(id, requestOptions).send();
+        deleteDevWorkstation(id, DevWorkstationsDeleteDevWorkstationOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/dev/workstations/{id}}.
+     *
+     * @param id the {@code id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteDevWorkstation(
+            final UUID id,
+            final DevWorkstationsDeleteDevWorkstationOptions options,
+            final RequestOptions requestOptions) {
+        exchangeDeleteDevWorkstation(id, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<Void> exchangeDeleteDevWorkstation(
-            final UUID id, final RequestOptions requestOptions) {
+            final UUID id,
+            final DevWorkstationsDeleteDevWorkstationOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(id, "id");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/dev/workstations")
                         .addEncodedPathSegment(
                                 Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                                        "id", Utils.encodePathParam("id", id, "simple", false)));
+        Boolean value1 = options.skipFinalBackup().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("skip_final_backup", Utils.serializeQueryParam(value1));
+        }
+        return client.call("DELETE", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500", "503")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -537,7 +576,20 @@ public final class DevWorkstations {
          * @return the status, headers and body
          */
         public ApiResponse<Void> deleteDevWorkstation(final UUID id) {
-            return deleteDevWorkstation(id, RequestOptions.none());
+            return deleteDevWorkstation(
+                    id, DevWorkstationsDeleteDevWorkstationOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/dev/workstations/{id}}.
+         *
+         * @param id the {@code id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteDevWorkstation(
+                final UUID id, final DevWorkstationsDeleteDevWorkstationOptions options) {
+            return deleteDevWorkstation(id, options, RequestOptions.none());
         }
 
         /**
@@ -549,7 +601,25 @@ public final class DevWorkstations {
          */
         public ApiResponse<Void> deleteDevWorkstation(
                 final UUID id, final RequestOptions requestOptions) {
-            return DevWorkstations.this.exchangeDeleteDevWorkstation(id, requestOptions).sendRaw();
+            return deleteDevWorkstation(
+                    id, DevWorkstationsDeleteDevWorkstationOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/dev/workstations/{id}}.
+         *
+         * @param id the {@code id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteDevWorkstation(
+                final UUID id,
+                final DevWorkstationsDeleteDevWorkstationOptions options,
+                final RequestOptions requestOptions) {
+            return DevWorkstations.this
+                    .exchangeDeleteDevWorkstation(id, options, requestOptions)
+                    .sendRaw();
         }
 
         /**

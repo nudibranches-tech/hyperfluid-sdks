@@ -29,7 +29,7 @@ func TestDevWorkstations_RetrieveDevWorkstation(t *testing.T) {
 
 func TestDevWorkstations_DeleteDevWorkstation(t *testing.T) {
 	client, requests := mock(204, "", ``)
-	call(t, client.DevWorkstations().DeleteDevWorkstation, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	call(t, client.DevWorkstations().DeleteDevWorkstation, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "DELETE /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 

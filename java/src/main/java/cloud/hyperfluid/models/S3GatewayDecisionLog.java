@@ -63,6 +63,9 @@ public final class S3GatewayDecisionLog {
     @JsonProperty("denied_keys")
     private List<String> deniedKeys;
 
+    @JsonProperty("denied_versions")
+    private List<S3VersionedKey> deniedVersions;
+
     @JsonProperty("object")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> object = JsonField.missing();
@@ -83,6 +86,10 @@ public final class S3GatewayDecisionLog {
     @JsonProperty("reason")
     private String reason;
 
+    @JsonProperty("requested_retention")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Map<String, Object>> requestedRetention = JsonField.missing();
+
     @JsonProperty("span_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> spanId = JsonField.missing();
@@ -96,6 +103,9 @@ public final class S3GatewayDecisionLog {
     @JsonProperty("trace_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> traceId = JsonField.missing();
+
+    @JsonProperty("versions")
+    private List<S3VersionedKey> versions;
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -112,16 +122,19 @@ public final class S3GatewayDecisionLog {
         this.decisionId = builder.decisionId;
         this.deleteKeys = builder.deleteKeys.map(Utils::copyList);
         this.deniedKeys = Utils.copyList(builder.deniedKeys);
+        this.deniedVersions = Utils.copyList(builder.deniedVersions);
         this.object = builder.object;
         this.obligations = Utils.copyMap(builder.obligations);
         this.organizationId = builder.organizationId;
         this.outcome = builder.outcome;
         this.prefix = builder.prefix;
         this.reason = builder.reason;
+        this.requestedRetention = builder.requestedRetention.map(Utils::copyMap);
         this.spanId = builder.spanId;
         this.subject = builder.subject;
         this.tenant = builder.tenant;
         this.traceId = builder.traceId;
+        this.versions = Utils.copyList(builder.versions);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -151,16 +164,19 @@ public final class S3GatewayDecisionLog {
         builder.decisionId = decisionId;
         builder.deleteKeys = deleteKeys.map(Utils::mutableList);
         builder.deniedKeys = Utils.mutableList(deniedKeys);
+        builder.deniedVersions = Utils.mutableList(deniedVersions);
         builder.object = object;
         builder.obligations = Utils.mutableMap(obligations);
         builder.organizationId = organizationId;
         builder.outcome = outcome;
         builder.prefix = prefix;
         builder.reason = reason;
+        builder.requestedRetention = requestedRetention.map(Utils::mutableMap);
         builder.spanId = spanId;
         builder.subject = subject;
         builder.tenant = tenant;
         builder.traceId = traceId;
+        builder.versions = Utils.mutableList(versions);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -256,6 +272,15 @@ public final class S3GatewayDecisionLog {
     }
 
     /**
+     * The subset of <code>versions</code> a multi-delete's policy refused.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<S3VersionedKey>> deniedVersions() {
+        return Optional.ofNullable(deniedVersions);
+    }
+
+    /**
      * The {@code object} property.
      *
      * @return the value, empty when unset or null
@@ -310,6 +335,18 @@ public final class S3GatewayDecisionLog {
     }
 
     /**
+     * The Object Lock state the request asked for (<code>mode</code>, <code>retain_until</code>,
+     * <code>retain_days</code>, <code>legal_hold</code>), as s0 put it in the input: present on a
+     * retention or legal-hold request and on a write carrying the inline lock headers, so the
+     * record names the hold or the period.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Map<String, Object>> requestedRetention() {
+        return requestedRetention.asOptional();
+    }
+
+    /**
      * The {@code span_id} property.
      *
      * @return the value, empty when unset or null
@@ -343,6 +380,15 @@ public final class S3GatewayDecisionLog {
      */
     public Optional<String> traceId() {
         return traceId.asOptional();
+    }
+
+    /**
+     * The (key, version) pairs a versioned delete named.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<S3VersionedKey>> versions() {
+        return Optional.ofNullable(versions);
     }
 
     /**
@@ -383,16 +429,19 @@ public final class S3GatewayDecisionLog {
                 && Objects.equals(decisionId, that.decisionId)
                 && Objects.equals(deleteKeys, that.deleteKeys)
                 && Objects.equals(deniedKeys, that.deniedKeys)
+                && Objects.equals(deniedVersions, that.deniedVersions)
                 && Objects.equals(object, that.object)
                 && Objects.equals(obligations, that.obligations)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(outcome, that.outcome)
                 && Objects.equals(prefix, that.prefix)
                 && Objects.equals(reason, that.reason)
+                && Objects.equals(requestedRetention, that.requestedRetention)
                 && Objects.equals(spanId, that.spanId)
                 && Objects.equals(subject, that.subject)
                 && Objects.equals(tenant, that.tenant)
                 && Objects.equals(traceId, that.traceId)
+                && Objects.equals(versions, that.versions)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -409,16 +458,19 @@ public final class S3GatewayDecisionLog {
                 decisionId,
                 deleteKeys,
                 deniedKeys,
+                deniedVersions,
                 object,
                 obligations,
                 organizationId,
                 outcome,
                 prefix,
                 reason,
+                requestedRetention,
                 spanId,
                 subject,
                 tenant,
                 traceId,
+                versions,
                 additionalProperties);
     }
 
@@ -445,6 +497,8 @@ public final class S3GatewayDecisionLog {
                 + deleteKeys
                 + ", deniedKeys="
                 + deniedKeys
+                + ", deniedVersions="
+                + deniedVersions
                 + ", object="
                 + object
                 + ", obligations="
@@ -457,6 +511,8 @@ public final class S3GatewayDecisionLog {
                 + prefix
                 + ", reason="
                 + reason
+                + ", requestedRetention="
+                + requestedRetention
                 + ", spanId="
                 + spanId
                 + ", subject="
@@ -465,6 +521,8 @@ public final class S3GatewayDecisionLog {
                 + tenant
                 + ", traceId="
                 + traceId
+                + ", versions="
+                + versions
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -482,16 +540,19 @@ public final class S3GatewayDecisionLog {
         private String decisionId;
         private JsonField<List<String>> deleteKeys = JsonField.missing();
         private List<String> deniedKeys;
+        private List<S3VersionedKey> deniedVersions;
         private JsonField<String> object = JsonField.missing();
         private Map<String, Object> obligations;
         private UUID organizationId;
         private String outcome;
         private JsonField<String> prefix = JsonField.missing();
         private String reason;
+        private JsonField<Map<String, Object>> requestedRetention = JsonField.missing();
         private JsonField<String> spanId = JsonField.missing();
         private String subject;
         private String tenant;
         private JsonField<String> traceId = JsonField.missing();
+        private List<S3VersionedKey> versions;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -654,6 +715,31 @@ public final class S3GatewayDecisionLog {
         }
 
         /**
+         * The subset of <code>versions</code> a multi-delete's policy refused.
+         *
+         * @param deniedVersions the value
+         * @return this builder
+         */
+        public Builder deniedVersions(List<S3VersionedKey> deniedVersions) {
+            this.deniedVersions = Utils.mutableList(deniedVersions);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code denied_versions}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDeniedVersionsItem(S3VersionedKey item) {
+            if (this.deniedVersions == null) {
+                this.deniedVersions = new ArrayList<>();
+            }
+            this.deniedVersions.add(item);
+            return this;
+        }
+
+        /**
          * The {@code object} property.
          *
          * @param object the value, null to send an explicit {@code null}
@@ -735,6 +821,37 @@ public final class S3GatewayDecisionLog {
         }
 
         /**
+         * The Object Lock state the request asked for (<code>mode</code>, <code>retain_until</code>
+         * , <code>retain_days</code>, <code>legal_hold</code>), as s0 put it in the input: present
+         * on a retention or legal-hold request and on a write carrying the inline lock headers, so
+         * the record names the hold or the period.
+         *
+         * @param requestedRetention the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder requestedRetention(Map<String, Object> requestedRetention) {
+            this.requestedRetention = JsonField.ofNullable(Utils.mutableMap(requestedRetention));
+            return this;
+        }
+
+        /**
+         * Puts an entry in {@code requested_retention}.
+         *
+         * @param key the key
+         * @param item the item
+         * @return this builder
+         */
+        public Builder putRequestedRetentionItem(String key, Object item) {
+            Map<String, Object> items = this.requestedRetention.orNull();
+            if (items == null) {
+                items = new LinkedHashMap<>();
+                this.requestedRetention = JsonField.ofNullable(items);
+            }
+            items.put(key, item);
+            return this;
+        }
+
+        /**
          * The {@code span_id} property.
          *
          * @param spanId the value, null to send an explicit {@code null}
@@ -775,6 +892,31 @@ public final class S3GatewayDecisionLog {
          */
         public Builder traceId(String traceId) {
             this.traceId = JsonField.ofNullable(traceId);
+            return this;
+        }
+
+        /**
+         * The (key, version) pairs a versioned delete named.
+         *
+         * @param versions the value
+         * @return this builder
+         */
+        public Builder versions(List<S3VersionedKey> versions) {
+            this.versions = Utils.mutableList(versions);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code versions}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addVersionsItem(S3VersionedKey item) {
+            if (this.versions == null) {
+                this.versions = new ArrayList<>();
+            }
+            this.versions.add(item);
             return this;
         }
 

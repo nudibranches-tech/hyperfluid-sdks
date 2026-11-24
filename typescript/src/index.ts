@@ -108,6 +108,7 @@ import { Pipelines } from "./api/pipelines.js";
 import { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
 import { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
 import { Quotas } from "./api/quotas.js";
+import { RedTeam } from "./api/redTeam.js";
 import { RedeemInvitation } from "./api/redeemInvitation.js";
 import { RegisterInvitation } from "./api/registerInvitation.js";
 import { Registries } from "./api/registries.js";
@@ -142,6 +143,8 @@ import { VerifySignupRequest } from "./api/verifySignupRequest.js";
 import { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 import { VirtualMachines } from "./api/virtualMachines.js";
 import { VolumeBackends } from "./api/volumeBackends.js";
+import { VolumeBackups } from "./api/volumeBackups.js";
+import { Volumes } from "./api/volumes.js";
 import { WorkloadSecurity } from "./api/workloadSecurity.js";
 import { WorkstationTemplates } from "./api/workstationTemplates.js";
 import type { Security, SecurityScheme } from "./auth.js";
@@ -254,6 +257,10 @@ export type { BucketsObjectsDeleteOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsDownloadOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsDeletePrefixOptions } from "./api/bucketsObjects.js";
 export type { BucketsObjectsUploadOptions } from "./api/bucketsObjects.js";
+export { BucketsObjectsVersions } from "./api/bucketsObjectsVersions.js";
+export type { BucketsObjectsVersionsListOptions } from "./api/bucketsObjectsVersions.js";
+export type { BucketsObjectsVersionsDeleteOptions } from "./api/bucketsObjectsVersions.js";
+export type { BucketsObjectsVersionsRestoreOptions } from "./api/bucketsObjectsVersions.js";
 export { Changelogs } from "./api/changelogs.js";
 export { CheckNameAvailability } from "./api/checkNameAvailability.js";
 export { CiRunners } from "./api/ciRunners.js";
@@ -264,6 +271,7 @@ export { ContainerApps } from "./api/containerApps.js";
 export type { ContainerAppsCheckCustomDomainAvailabilityOptions } from "./api/containerApps.js";
 export type { ContainerAppsRetrievePlatformUrlOptions } from "./api/containerApps.js";
 export { ContainerAppsCrd } from "./api/containerAppsCrd.js";
+export type { ContainerAppsCrdDeleteOptions } from "./api/containerAppsCrd.js";
 export { ContainerAppsPods } from "./api/containerAppsPods.js";
 export type { ContainerAppsPodsListLogsOptions } from "./api/containerAppsPods.js";
 export { ContainerAppsGitSource } from "./api/containerAppsGitSource.js";
@@ -289,6 +297,7 @@ export { DataDocksCatalog } from "./api/dataDocksCatalog.js";
 export { Decisions } from "./api/decisions.js";
 export { DeclineInvitation } from "./api/declineInvitation.js";
 export { DevWorkstations } from "./api/devWorkstations.js";
+export type { DevWorkstationsDeleteDevWorkstationOptions } from "./api/devWorkstations.js";
 export { DevWorkstationsTerminals } from "./api/devWorkstationsTerminals.js";
 export { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
 export { DevWorkstationsAgentChatFiles } from "./api/devWorkstationsAgentChatFiles.js";
@@ -429,6 +438,7 @@ export type { MonitoringDevWorkstationsListLogsOptions } from "./api/monitoringD
 export type { MonitoringDevWorkstationsListMetricsOptions } from "./api/monitoringDevWorkstations.js";
 export { MonitoringHarbors } from "./api/monitoringHarbors.js";
 export type { MonitoringHarborsRetrieveContainerAppsUsageOptions } from "./api/monitoringHarbors.js";
+export type { MonitoringHarborsRetrieveVirtualMachinesUsageOptions } from "./api/monitoringHarbors.js";
 export { MonitoringHarborsGithubRunners } from "./api/monitoringHarborsGithubRunners.js";
 export type { MonitoringHarborsGithubRunnersListEgressFlowsOptions } from "./api/monitoringHarborsGithubRunners.js";
 export type { MonitoringHarborsGithubRunnersListLogsOptions } from "./api/monitoringHarborsGithubRunners.js";
@@ -493,6 +503,18 @@ export type { PipelinesStatsApiGetPipelinesStatsOptions } from "./api/pipelinesS
 export { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
 export { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
 export { Quotas } from "./api/quotas.js";
+export { RedTeam } from "./api/redTeam.js";
+export { RedTeamFindings } from "./api/redTeamFindings.js";
+export type { RedTeamFindingsListOptions } from "./api/redTeamFindings.js";
+export { RedTeamRepositories } from "./api/redTeamRepositories.js";
+export type { RedTeamRepositoriesRetrieveTrendOptions } from "./api/redTeamRepositories.js";
+export { RedTeamRuns } from "./api/redTeamRuns.js";
+export type { RedTeamRunsListOptions } from "./api/redTeamRuns.js";
+export { RedTeamRunsCoverage } from "./api/redTeamRunsCoverage.js";
+export { RedTeamRunsFindings } from "./api/redTeamRunsFindings.js";
+export type { RedTeamRunsFindingsRetrieveHandoffPromptOptions } from "./api/redTeamRunsFindings.js";
+export { RedTeamSchedules } from "./api/redTeamSchedules.js";
+export { RedTeamSettings } from "./api/redTeamSettings.js";
 export { RedeemInvitation } from "./api/redeemInvitation.js";
 export { RegisterInvitation } from "./api/registerInvitation.js";
 export { Registries } from "./api/registries.js";
@@ -557,8 +579,16 @@ export { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 export type { VirtualMachineUsersListOrganizationVirtualMachineUsersOptions } from "./api/virtualMachineUsers.js";
 export { VirtualMachines } from "./api/virtualMachines.js";
 export type { VirtualMachinesListOptions } from "./api/virtualMachines.js";
+export { VirtualMachinesDisks } from "./api/virtualMachinesDisks.js";
 export { VolumeBackends } from "./api/volumeBackends.js";
 export type { VolumeBackendsListOptions } from "./api/volumeBackends.js";
+export { VolumeBackups } from "./api/volumeBackups.js";
+export type { VolumeBackupsRetrieveOrganizationHarborVolumeBackupAlignmentOptions } from "./api/volumeBackups.js";
+export type { VolumeBackupsListOrganizationHarborVolumeBackupCoverageOptions } from "./api/volumeBackups.js";
+export type { VolumeBackupsListOptions } from "./api/volumeBackups.js";
+export type { VolumeBackupsListOrganizationHarborVolumeRestoresOptions } from "./api/volumeBackups.js";
+export { Volumes } from "./api/volumes.js";
+export type { VolumesListOptions } from "./api/volumes.js";
 export { WorkloadSecurity } from "./api/workloadSecurity.js";
 export type { WorkloadSecurityListRestartsOptions } from "./api/workloadSecurity.js";
 export { WorkloadSecurityCvePolicies } from "./api/workloadSecurityCvePolicies.js";
@@ -750,6 +780,7 @@ export class Hyperfluid {
   private _postgresqlCreatePostgresqlDataContainer?: PostgresqlCreatePostgresqlDataContainer;
   private _postgresqlGetPostgresqlDataContainer?: PostgresqlGetPostgresqlDataContainer;
   private _quotas?: Quotas;
+  private _redTeam?: RedTeam;
   private _redeemInvitation?: RedeemInvitation;
   private _registerInvitation?: RegisterInvitation;
   private _registries?: Registries;
@@ -784,6 +815,8 @@ export class Hyperfluid {
   private _virtualMachineUsers?: VirtualMachineUsers;
   private _virtualMachines?: VirtualMachines;
   private _volumeBackends?: VolumeBackends;
+  private _volumeBackups?: VolumeBackups;
+  private _volumes?: Volumes;
   private _workloadSecurity?: WorkloadSecurity;
   private _workstationTemplates?: WorkstationTemplates;
 
@@ -1501,6 +1534,12 @@ export class Hyperfluid {
     return this._quotas;
   }
 
+  /** The red team API. */
+  public get redTeam(): RedTeam {
+    this._redTeam ??= new RedTeam(this.requestCtx);
+    return this._redTeam;
+  }
+
   /** The redeem invitation API. */
   public get redeemInvitation(): RedeemInvitation {
     this._redeemInvitation ??= new RedeemInvitation(this.requestCtx);
@@ -1711,6 +1750,18 @@ export class Hyperfluid {
   public get volumeBackends(): VolumeBackends {
     this._volumeBackends ??= new VolumeBackends(this.requestCtx);
     return this._volumeBackends;
+  }
+
+  /** The volume backups API. */
+  public get volumeBackups(): VolumeBackups {
+    this._volumeBackups ??= new VolumeBackups(this.requestCtx);
+    return this._volumeBackups;
+  }
+
+  /** The volumes API. */
+  public get volumes(): Volumes {
+    this._volumes ??= new Volumes(this.requestCtx);
+    return this._volumes;
   }
 
   /** The workload security API. */

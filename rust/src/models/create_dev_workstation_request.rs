@@ -1,6 +1,6 @@
 // this file is @generated
 use super::{
-    skill_registry_ref_dto::SkillRegistryRefDto,
+    skill_registry_ref_dto::SkillRegistryRefDto, volume_backup_input::VolumeBackupInput,
     workstation_repository_input::WorkstationRepositoryInput,
 };
 
@@ -72,6 +72,13 @@ pub struct CreateDevWorkstationRequest {
 
     pub repo_url: String,
 
+    /// A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
+    /// `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+    /// and holds the volume until it is done. The caller must own the point, or hold
+    /// `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
+    /// when the point is not complete.
+    pub restore_workspace_from: Option<Option<String>>,
+
     /// Id of a Passe Partout secret of type `scm_credential` holding the git token.
     /// Required for `github` and `gitlab`, where it also carries the instance URL
     /// that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
@@ -105,6 +112,8 @@ pub struct CreateDevWorkstationRequest {
     /// the current version is used and recorded.
     pub template_version: Option<Option<String>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -133,11 +142,13 @@ impl CreateDevWorkstationRequest {
             repo_provider: None,
             repo_ref: None,
             repo_url: repo_url.into(),
+            restore_workspace_from: None,
             scm_secret_id: None,
             service_account_id: None,
             skill_registries: None,
             template_ref: None,
             template_version: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -295,6 +306,20 @@ impl CreateDevWorkstationRequest {
         self
     }
 
+    /// Sets `restore_workspace_from`.
+    #[must_use]
+    pub fn restore_workspace_from(mut self, restore_workspace_from: impl Into<String>) -> Self {
+        self.restore_workspace_from = Some(Some(restore_workspace_from.into()));
+        self
+    }
+
+    /// Sends `restore_workspace_from` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_restore_workspace_from(mut self) -> Self {
+        self.restore_workspace_from = Some(None);
+        self
+    }
+
     /// Sets `scm_secret_id`.
     #[must_use]
     pub fn scm_secret_id(mut self, scm_secret_id: impl Into<uuid::Uuid>) -> Self {
@@ -360,6 +385,20 @@ impl CreateDevWorkstationRequest {
         self.template_version = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateDevWorkstationRequest {
@@ -380,11 +419,13 @@ impl crate::models::codec::Decode for CreateDevWorkstationRequest {
         let field_12 = fields.nullable("repo_provider")?;
         let field_13 = fields.nullable("repo_ref")?;
         let field_14 = fields.required("repo_url")?;
-        let field_15 = fields.nullable("scm_secret_id")?;
-        let field_16 = fields.nullable("service_account_id")?;
-        let field_17 = fields.optional("skill_registries")?;
-        let field_18 = fields.nullable("template_ref")?;
-        let field_19 = fields.nullable("template_version")?;
+        let field_15 = fields.nullable("restore_workspace_from")?;
+        let field_16 = fields.nullable("scm_secret_id")?;
+        let field_17 = fields.nullable("service_account_id")?;
+        let field_18 = fields.optional("skill_registries")?;
+        let field_19 = fields.nullable("template_ref")?;
+        let field_20 = fields.nullable("template_version")?;
+        let field_21 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             additional_repositories: field_0,
@@ -402,11 +443,13 @@ impl crate::models::codec::Decode for CreateDevWorkstationRequest {
             repo_provider: field_12,
             repo_ref: field_13,
             repo_url: field_14,
-            scm_secret_id: field_15,
-            service_account_id: field_16,
-            skill_registries: field_17,
-            template_ref: field_18,
-            template_version: field_19,
+            restore_workspace_from: field_15,
+            scm_secret_id: field_16,
+            service_account_id: field_17,
+            skill_registries: field_18,
+            template_ref: field_19,
+            template_version: field_20,
+            volume_backup: field_21,
             extra: rest,
         })
     }
@@ -440,11 +483,17 @@ impl crate::models::codec::Encode for CreateDevWorkstationRequest {
         crate::models::codec::put_some(out, "repo_provider", &self.repo_provider)?;
         crate::models::codec::put_some(out, "repo_ref", &self.repo_ref)?;
         out.put("repo_url", &self.repo_url)?;
+        crate::models::codec::put_some(
+            out,
+            "restore_workspace_from",
+            &self.restore_workspace_from,
+        )?;
         crate::models::codec::put_some(out, "scm_secret_id", &self.scm_secret_id)?;
         crate::models::codec::put_some(out, "service_account_id", &self.service_account_id)?;
         crate::models::codec::put_some(out, "skill_registries", &self.skill_registries)?;
         crate::models::codec::put_some(out, "template_ref", &self.template_ref)?;
         crate::models::codec::put_some(out, "template_version", &self.template_version)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

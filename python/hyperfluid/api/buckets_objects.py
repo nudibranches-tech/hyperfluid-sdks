@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -17,6 +18,12 @@ from ._streaming import (
     AsyncBinaryResponse,
     BinaryResponse,
     UploadContent,
+)
+from .buckets_objects_versions import (
+    AsyncBucketsObjectsVersions,
+    AsyncBucketsObjectsVersionsWithRawResponse,
+    BucketsObjectsVersions,
+    BucketsObjectsVersionsWithRawResponse,
 )
 from .common import (
     ApiBaseAsync,
@@ -36,6 +43,11 @@ class AsyncBucketsObjects(ApiBaseAsync):
     def with_raw_response(self) -> AsyncBucketsObjectsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncBucketsObjectsWithRawResponse(self)
+
+    @functools.cached_property
+    def versions(self) -> AsyncBucketsObjectsVersions:
+        """The versions API."""
+        return AsyncBucketsObjectsVersions(self._cfg, self._httpx_client)
 
     async def list(
         self,
@@ -126,13 +138,16 @@ class AsyncBucketsObjects(ApiBaseAsync):
         bucket_name: str,
         *,
         key: str,
+        version_id: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AsyncBinaryResponse:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`."""
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
+
+        :param version_id: One version of the object rather than the current one."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -146,6 +161,7 @@ class AsyncBucketsObjects(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "key": key,
+                        "version_id": version_id,
                     },
                 ),
                 binary=True,
@@ -249,11 +265,17 @@ class AsyncBucketsObjectsWithRawResponse:
     """The methods of :class:`AsyncBucketsObjects`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncBucketsObjects) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
         self.delete = async_to_raw_response_wrapper(resource.delete)
         self.download = async_to_raw_response_wrapper(resource.download)
         self.delete_prefix = async_to_raw_response_wrapper(resource.delete_prefix)
         self.upload = async_to_raw_response_wrapper(resource.upload)
+
+    @property
+    def versions(self) -> AsyncBucketsObjectsVersionsWithRawResponse:
+        """The versions API."""
+        return AsyncBucketsObjectsVersionsWithRawResponse(self._resource.versions)
 
 
 class BucketsObjects(ApiBaseSync):
@@ -263,6 +285,11 @@ class BucketsObjects(ApiBaseSync):
     def with_raw_response(self) -> BucketsObjectsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return BucketsObjectsWithRawResponse(self)
+
+    @functools.cached_property
+    def versions(self) -> BucketsObjectsVersions:
+        """The versions API."""
+        return BucketsObjectsVersions(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -353,13 +380,16 @@ class BucketsObjects(ApiBaseSync):
         bucket_name: str,
         *,
         key: str,
+        version_id: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BinaryResponse:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`."""
+        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
+
+        :param version_id: One version of the object rather than the current one."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -373,6 +403,7 @@ class BucketsObjects(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "key": key,
+                        "version_id": version_id,
                     },
                 ),
                 binary=True,
@@ -476,8 +507,14 @@ class BucketsObjectsWithRawResponse:
     """The methods of :class:`BucketsObjects`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: BucketsObjects) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
         self.delete = to_raw_response_wrapper(resource.delete)
         self.download = to_raw_response_wrapper(resource.download)
         self.delete_prefix = to_raw_response_wrapper(resource.delete_prefix)
         self.upload = to_raw_response_wrapper(resource.upload)
+
+    @property
+    def versions(self) -> BucketsObjectsVersionsWithRawResponse:
+        """The versions API."""
+        return BucketsObjectsVersionsWithRawResponse(self._resource.versions)

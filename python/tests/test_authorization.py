@@ -23,14 +23,14 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"action":"app_instance:create","allowed":true,"resource_id":"sample"}]',
+            '[{"action":"role:read","allowed":true,"resource_id":"sample"}]',
         )
         call(
             client.authorization.check_access,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 AccessCheckRequestBody,
-                '{"checks":[{"action":"sql_engine_table:drop"}]}',
+                '{"checks":[{"action":"virtual_machine_user:create"}]}',
             ),
         )
         self.assertEqual(

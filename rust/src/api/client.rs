@@ -755,6 +755,12 @@ impl Hyperfluid {
         super::Quotas::new(self.cfg.clone())
     }
 
+    /// The red team API.
+    #[must_use]
+    pub fn red_team(&self) -> super::RedTeam {
+        super::RedTeam::new(self.cfg.clone())
+    }
+
     /// The redeem invitation API.
     #[must_use]
     pub fn redeem_invitation(&self) -> super::RedeemInvitation {
@@ -957,6 +963,18 @@ impl Hyperfluid {
     #[must_use]
     pub fn volume_backends(&self) -> super::VolumeBackends {
         super::VolumeBackends::new(self.cfg.clone())
+    }
+
+    /// The volume backups API.
+    #[must_use]
+    pub fn volume_backups(&self) -> super::VolumeBackups {
+        super::VolumeBackups::new(self.cfg.clone())
+    }
+
+    /// The volumes API.
+    #[must_use]
+    pub fn volumes(&self) -> super::Volumes {
+        super::Volumes::new(self.cfg.clone())
     }
 
     /// The workload security API.

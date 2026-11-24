@@ -10,30 +10,49 @@ type AuditLogEventType string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	AuditLogEventTypeDataDockOpaEvaluation          AuditLogEventType = "data_dock_opa_evaluation"
-	AuditLogEventTypeSecurityDecision               AuditLogEventType = "security_decision"
-	AuditLogEventTypeConsoleAuthzDecision           AuditLogEventType = "console_authz_decision"
-	AuditLogEventTypeS3GatewayDecision              AuditLogEventType = "s3_gateway_decision"
-	AuditLogEventTypeAuthzOrganizationPolicyRevoked AuditLogEventType = "authz_organization_policy_revoked"
-	AuditLogEventTypeAuthzBreakGlassUsed            AuditLogEventType = "authz_break_glass_used"
-	AuditLogEventTypeS3GatewaySessionIssued         AuditLogEventType = "s3_gateway_session_issued"
-	AuditLogEventTypeS3GatewayGateDenied            AuditLogEventType = "s3_gateway_gate_denied"
-	AuditLogEventTypeS3GatewayAccessSummary         AuditLogEventType = "s3_gateway_access_summary"
-	AuditLogEventTypePlatformAdminAction            AuditLogEventType = "platform_admin_action"
-	AuditLogEventTypeRuntimeSecurityAlert           AuditLogEventType = "runtime_security_alert"
-	AuditLogEventTypeTrinoQueryCompleted            AuditLogEventType = "trino_query_completed"
-	AuditLogEventTypeWorkstationAgentRequest        AuditLogEventType = "workstation_agent_request"
-	AuditLogEventTypeWorkstationTerminalCommand     AuditLogEventType = "workstation_terminal_command"
-	AuditLogEventTypeWorkstationPreviewSession      AuditLogEventType = "workstation_preview_session"
-	AuditLogEventTypeWorkstationFileAccess          AuditLogEventType = "workstation_file_access"
-	AuditLogEventTypeManagedPostgresqlImportCreated AuditLogEventType = "managed_postgresql_import_created"
-	AuditLogEventTypeVirtualMachineConsoleSession   AuditLogEventType = "virtual_machine_console_session"
-	AuditLogEventTypeContainerAppImageSynced        AuditLogEventType = "container_app_image_synced"
-	AuditLogEventTypeObjectStorageOwnerKeyRevealed  AuditLogEventType = "object_storage_owner_key_revealed"
-	AuditLogEventTypeObjectStorageUsageCollected    AuditLogEventType = "object_storage_usage_collected"
-	AuditLogEventTypeObjectStorageReplicated        AuditLogEventType = "object_storage_replicated"
-	AuditLogEventTypeScmCredentialChanged           AuditLogEventType = "scm_credential_changed"
-	AuditLogEventTypeAiAgentMatrixReloginRequested  AuditLogEventType = "ai_agent_matrix_relogin_requested"
+	AuditLogEventTypeDataDockOpaEvaluation           AuditLogEventType = "data_dock_opa_evaluation"
+	AuditLogEventTypeSecurityDecision                AuditLogEventType = "security_decision"
+	AuditLogEventTypeConsoleAuthzDecision            AuditLogEventType = "console_authz_decision"
+	AuditLogEventTypeS3GatewayDecision               AuditLogEventType = "s3_gateway_decision"
+	AuditLogEventTypeAuthzOrganizationPolicyRevoked  AuditLogEventType = "authz_organization_policy_revoked"
+	AuditLogEventTypeAuthzBreakGlassUsed             AuditLogEventType = "authz_break_glass_used"
+	AuditLogEventTypeS3GatewaySessionIssued          AuditLogEventType = "s3_gateway_session_issued"
+	AuditLogEventTypeS3GatewayGateDenied             AuditLogEventType = "s3_gateway_gate_denied"
+	AuditLogEventTypeS3GatewayAccessSummary          AuditLogEventType = "s3_gateway_access_summary"
+	AuditLogEventTypeS3GatewayDelegated              AuditLogEventType = "s3_gateway_delegated"
+	AuditLogEventTypePlatformAdminAction             AuditLogEventType = "platform_admin_action"
+	AuditLogEventTypeRuntimeSecurityAlert            AuditLogEventType = "runtime_security_alert"
+	AuditLogEventTypeTrinoQueryCompleted             AuditLogEventType = "trino_query_completed"
+	AuditLogEventTypeWorkstationAgentRequest         AuditLogEventType = "workstation_agent_request"
+	AuditLogEventTypeWorkstationTerminalCommand      AuditLogEventType = "workstation_terminal_command"
+	AuditLogEventTypeWorkstationPreviewSession       AuditLogEventType = "workstation_preview_session"
+	AuditLogEventTypeWorkstationFileAccess           AuditLogEventType = "workstation_file_access"
+	AuditLogEventTypeManagedPostgresqlImportCreated  AuditLogEventType = "managed_postgresql_import_created"
+	AuditLogEventTypeVirtualMachineConsoleSession    AuditLogEventType = "virtual_machine_console_session"
+	AuditLogEventTypeContainerAppImageSynced         AuditLogEventType = "container_app_image_synced"
+	AuditLogEventTypeObjectStorageOwnerKeyRevealed   AuditLogEventType = "object_storage_owner_key_revealed"
+	AuditLogEventTypeObjectStorageUsageCollected     AuditLogEventType = "object_storage_usage_collected"
+	AuditLogEventTypeObjectStorageReplicated         AuditLogEventType = "object_storage_replicated"
+	AuditLogEventTypeScmCredentialChanged            AuditLogEventType = "scm_credential_changed"
+	AuditLogEventTypeAiAgentMatrixReloginRequested   AuditLogEventType = "ai_agent_matrix_relogin_requested"
+	AuditLogEventTypeVolumeBackupWorkspaceAccessed   AuditLogEventType = "volume_backup_workspace_accessed"
+	AuditLogEventTypeVolumeBackupAction              AuditLogEventType = "volume_backup_action"
+	AuditLogEventTypeServiceLinkCreated              AuditLogEventType = "service_link_created"
+	AuditLogEventTypeServiceLinkDeleted              AuditLogEventType = "service_link_deleted"
+	AuditLogEventTypeVolumeLifecycle                 AuditLogEventType = "volume_lifecycle"
+	AuditLogEventTypePortForward                     AuditLogEventType = "port_forward"
+	AuditLogEventTypeServiceAccountCredentialsIssued AuditLogEventType = "service_account_credentials_issued"
+	AuditLogEventTypeRedTeamRepositoryRegistered     AuditLogEventType = "red_team_repository_registered"
+	AuditLogEventTypeRedTeamRunRequested             AuditLogEventType = "red_team_run_requested"
+	AuditLogEventTypeRedTeamRunCancelled             AuditLogEventType = "red_team_run_cancelled"
+	AuditLogEventTypeRedTeamFindingTriaged           AuditLogEventType = "red_team_finding_triaged"
+	AuditLogEventTypeRedTeamFindingsExported         AuditLogEventType = "red_team_findings_exported"
+	AuditLogEventTypeRedTeamFindingHandedOff         AuditLogEventType = "red_team_finding_handed_off"
+	AuditLogEventTypeRedTeamSettingsChanged          AuditLogEventType = "red_team_settings_changed"
+	AuditLogEventTypeRedTeamScheduleDisabled         AuditLogEventType = "red_team_schedule_disabled"
+	AuditLogEventTypeBucketCreated                   AuditLogEventType = "bucket_created"
+	AuditLogEventTypeBucketObjectLockUpdated         AuditLogEventType = "bucket_object_lock_updated"
+	AuditLogEventTypeBucketLifecycleUpdated          AuditLogEventType = "bucket_lifecycle_updated"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -47,6 +66,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeS3GatewaySessionIssued,
 	AuditLogEventTypeS3GatewayGateDenied,
 	AuditLogEventTypeS3GatewayAccessSummary,
+	AuditLogEventTypeS3GatewayDelegated,
 	AuditLogEventTypePlatformAdminAction,
 	AuditLogEventTypeRuntimeSecurityAlert,
 	AuditLogEventTypeTrinoQueryCompleted,
@@ -62,6 +82,24 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeObjectStorageReplicated,
 	AuditLogEventTypeScmCredentialChanged,
 	AuditLogEventTypeAiAgentMatrixReloginRequested,
+	AuditLogEventTypeVolumeBackupWorkspaceAccessed,
+	AuditLogEventTypeVolumeBackupAction,
+	AuditLogEventTypeServiceLinkCreated,
+	AuditLogEventTypeServiceLinkDeleted,
+	AuditLogEventTypeVolumeLifecycle,
+	AuditLogEventTypePortForward,
+	AuditLogEventTypeServiceAccountCredentialsIssued,
+	AuditLogEventTypeRedTeamRepositoryRegistered,
+	AuditLogEventTypeRedTeamRunRequested,
+	AuditLogEventTypeRedTeamRunCancelled,
+	AuditLogEventTypeRedTeamFindingTriaged,
+	AuditLogEventTypeRedTeamFindingsExported,
+	AuditLogEventTypeRedTeamFindingHandedOff,
+	AuditLogEventTypeRedTeamSettingsChanged,
+	AuditLogEventTypeRedTeamScheduleDisabled,
+	AuditLogEventTypeBucketCreated,
+	AuditLogEventTypeBucketObjectLockUpdated,
+	AuditLogEventTypeBucketLifecycleUpdated,
 }
 
 // String returns the wire representation of the value.

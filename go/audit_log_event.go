@@ -31,6 +31,8 @@ type AuditLogEvent struct {
 	S3GatewayGateDenied *AuditLogEventS3GatewayGateDeniedVariant `json:"-"`
 	// S3GatewayAccessSummary is set when Type is AuditLogEventS3GatewayAccessSummary.
 	S3GatewayAccessSummary *AuditLogEventS3GatewayAccessSummaryVariant `json:"-"`
+	// S3GatewayDelegated is set when Type is AuditLogEventS3GatewayDelegated.
+	S3GatewayDelegated *AuditLogEventS3GatewayDelegatedVariant `json:"-"`
 	// AuthzOrganizationPolicyRevoked is set when Type is AuditLogEventAuthzOrganizationPolicyRevoked.
 	AuthzOrganizationPolicyRevoked *AuditLogEventAuthzOrganizationPolicyRevokedVariant `json:"-"`
 	// AuthzBreakGlassUsed is set when Type is AuditLogEventAuthzBreakGlassUsed.
@@ -65,6 +67,42 @@ type AuditLogEvent struct {
 	ScmCredentialChanged *AuditLogEventScmCredentialChangedVariant `json:"-"`
 	// AiAgentMatrixReloginRequested is set when Type is AuditLogEventAiAgentMatrixReloginRequested.
 	AiAgentMatrixReloginRequested *AuditLogEventAiAgentMatrixReloginRequestedVariant `json:"-"`
+	// VolumeBackupWorkspaceAccessed is set when Type is AuditLogEventVolumeBackupWorkspaceAccessed.
+	VolumeBackupWorkspaceAccessed *AuditLogEventVolumeBackupWorkspaceAccessedVariant `json:"-"`
+	// VolumeBackupAction is set when Type is AuditLogEventVolumeBackupAction.
+	VolumeBackupAction *AuditLogEventVolumeBackupActionVariant `json:"-"`
+	// ServiceLinkCreated is set when Type is AuditLogEventServiceLinkCreated.
+	ServiceLinkCreated *AuditLogEventServiceLinkCreatedVariant `json:"-"`
+	// ServiceLinkDeleted is set when Type is AuditLogEventServiceLinkDeleted.
+	ServiceLinkDeleted *AuditLogEventServiceLinkDeletedVariant `json:"-"`
+	// VolumeLifecycle is set when Type is AuditLogEventVolumeLifecycle.
+	VolumeLifecycle *AuditLogEventVolumeLifecycleVariant `json:"-"`
+	// PortForward is set when Type is AuditLogEventPortForward.
+	PortForward *AuditLogEventPortForwardVariant `json:"-"`
+	// ServiceAccountCredentialsIssued is set when Type is AuditLogEventServiceAccountCredentialsIssued.
+	ServiceAccountCredentialsIssued *AuditLogEventServiceAccountCredentialsIssuedVariant `json:"-"`
+	// RedTeamRepositoryRegistered is set when Type is AuditLogEventRedTeamRepositoryRegistered.
+	RedTeamRepositoryRegistered *AuditLogEventRedTeamRepositoryRegisteredVariant `json:"-"`
+	// RedTeamRunRequested is set when Type is AuditLogEventRedTeamRunRequested.
+	RedTeamRunRequested *AuditLogEventRedTeamRunRequestedVariant `json:"-"`
+	// RedTeamRunCancelled is set when Type is AuditLogEventRedTeamRunCancelled.
+	RedTeamRunCancelled *AuditLogEventRedTeamRunCancelledVariant `json:"-"`
+	// RedTeamFindingTriaged is set when Type is AuditLogEventRedTeamFindingTriaged.
+	RedTeamFindingTriaged *AuditLogEventRedTeamFindingTriagedVariant `json:"-"`
+	// RedTeamFindingsExported is set when Type is AuditLogEventRedTeamFindingsExported.
+	RedTeamFindingsExported *AuditLogEventRedTeamFindingsExportedVariant `json:"-"`
+	// RedTeamFindingHandedOff is set when Type is AuditLogEventRedTeamFindingHandedOff.
+	RedTeamFindingHandedOff *AuditLogEventRedTeamFindingHandedOffVariant `json:"-"`
+	// RedTeamSettingsChanged is set when Type is AuditLogEventRedTeamSettingsChanged.
+	RedTeamSettingsChanged *AuditLogEventRedTeamSettingsChangedVariant `json:"-"`
+	// RedTeamScheduleDisabled is set when Type is AuditLogEventRedTeamScheduleDisabled.
+	RedTeamScheduleDisabled *AuditLogEventRedTeamScheduleDisabledVariant `json:"-"`
+	// BucketCreated is set when Type is AuditLogEventBucketCreated.
+	BucketCreated *AuditLogEventBucketCreatedVariant `json:"-"`
+	// BucketObjectLockUpdated is set when Type is AuditLogEventBucketObjectLockUpdated.
+	BucketObjectLockUpdated *AuditLogEventBucketObjectLockUpdatedVariant `json:"-"`
+	// BucketLifecycleUpdated is set when Type is AuditLogEventBucketLifecycleUpdated.
+	BucketLifecycleUpdated *AuditLogEventBucketLifecycleUpdatedVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -79,30 +117,49 @@ type AuditLogEventDiscriminator string
 
 // Discriminator values for AuditLogEvent.
 const (
-	AuditLogEventDataDockOpaEvaluation          AuditLogEventDiscriminator = "data_dock_opa_evaluation"
-	AuditLogEventSecurityDecision               AuditLogEventDiscriminator = "security_decision"
-	AuditLogEventConsoleAuthzDecision           AuditLogEventDiscriminator = "console_authz_decision"
-	AuditLogEventS3GatewayDecision              AuditLogEventDiscriminator = "s3_gateway_decision"
-	AuditLogEventS3GatewaySessionIssued         AuditLogEventDiscriminator = "s3_gateway_session_issued"
-	AuditLogEventS3GatewayGateDenied            AuditLogEventDiscriminator = "s3_gateway_gate_denied"
-	AuditLogEventS3GatewayAccessSummary         AuditLogEventDiscriminator = "s3_gateway_access_summary"
-	AuditLogEventAuthzOrganizationPolicyRevoked AuditLogEventDiscriminator = "authz_organization_policy_revoked"
-	AuditLogEventAuthzBreakGlassUsed            AuditLogEventDiscriminator = "authz_break_glass_used"
-	AuditLogEventPlatformAdminAction            AuditLogEventDiscriminator = "platform_admin_action"
-	AuditLogEventRuntimeSecurityAlert           AuditLogEventDiscriminator = "runtime_security_alert"
-	AuditLogEventTrinoQueryCompleted            AuditLogEventDiscriminator = "trino_query_completed"
-	AuditLogEventWorkstationAgentRequest        AuditLogEventDiscriminator = "workstation_agent_request"
-	AuditLogEventWorkstationTerminalCommand     AuditLogEventDiscriminator = "workstation_terminal_command"
-	AuditLogEventWorkstationPreviewSession      AuditLogEventDiscriminator = "workstation_preview_session"
-	AuditLogEventWorkstationFileAccess          AuditLogEventDiscriminator = "workstation_file_access"
-	AuditLogEventManagedPostgresqlImportCreated AuditLogEventDiscriminator = "managed_postgresql_import_created"
-	AuditLogEventVirtualMachineConsoleSession   AuditLogEventDiscriminator = "virtual_machine_console_session"
-	AuditLogEventContainerAppImageSynced        AuditLogEventDiscriminator = "container_app_image_synced"
-	AuditLogEventObjectStorageOwnerKeyRevealed  AuditLogEventDiscriminator = "object_storage_owner_key_revealed"
-	AuditLogEventObjectStorageUsageCollected    AuditLogEventDiscriminator = "object_storage_usage_collected"
-	AuditLogEventObjectStorageReplicated        AuditLogEventDiscriminator = "object_storage_replicated"
-	AuditLogEventScmCredentialChanged           AuditLogEventDiscriminator = "scm_credential_changed"
-	AuditLogEventAiAgentMatrixReloginRequested  AuditLogEventDiscriminator = "ai_agent_matrix_relogin_requested"
+	AuditLogEventDataDockOpaEvaluation           AuditLogEventDiscriminator = "data_dock_opa_evaluation"
+	AuditLogEventSecurityDecision                AuditLogEventDiscriminator = "security_decision"
+	AuditLogEventConsoleAuthzDecision            AuditLogEventDiscriminator = "console_authz_decision"
+	AuditLogEventS3GatewayDecision               AuditLogEventDiscriminator = "s3_gateway_decision"
+	AuditLogEventS3GatewaySessionIssued          AuditLogEventDiscriminator = "s3_gateway_session_issued"
+	AuditLogEventS3GatewayGateDenied             AuditLogEventDiscriminator = "s3_gateway_gate_denied"
+	AuditLogEventS3GatewayAccessSummary          AuditLogEventDiscriminator = "s3_gateway_access_summary"
+	AuditLogEventS3GatewayDelegated              AuditLogEventDiscriminator = "s3_gateway_delegated"
+	AuditLogEventAuthzOrganizationPolicyRevoked  AuditLogEventDiscriminator = "authz_organization_policy_revoked"
+	AuditLogEventAuthzBreakGlassUsed             AuditLogEventDiscriminator = "authz_break_glass_used"
+	AuditLogEventPlatformAdminAction             AuditLogEventDiscriminator = "platform_admin_action"
+	AuditLogEventRuntimeSecurityAlert            AuditLogEventDiscriminator = "runtime_security_alert"
+	AuditLogEventTrinoQueryCompleted             AuditLogEventDiscriminator = "trino_query_completed"
+	AuditLogEventWorkstationAgentRequest         AuditLogEventDiscriminator = "workstation_agent_request"
+	AuditLogEventWorkstationTerminalCommand      AuditLogEventDiscriminator = "workstation_terminal_command"
+	AuditLogEventWorkstationPreviewSession       AuditLogEventDiscriminator = "workstation_preview_session"
+	AuditLogEventWorkstationFileAccess           AuditLogEventDiscriminator = "workstation_file_access"
+	AuditLogEventManagedPostgresqlImportCreated  AuditLogEventDiscriminator = "managed_postgresql_import_created"
+	AuditLogEventVirtualMachineConsoleSession    AuditLogEventDiscriminator = "virtual_machine_console_session"
+	AuditLogEventContainerAppImageSynced         AuditLogEventDiscriminator = "container_app_image_synced"
+	AuditLogEventObjectStorageOwnerKeyRevealed   AuditLogEventDiscriminator = "object_storage_owner_key_revealed"
+	AuditLogEventObjectStorageUsageCollected     AuditLogEventDiscriminator = "object_storage_usage_collected"
+	AuditLogEventObjectStorageReplicated         AuditLogEventDiscriminator = "object_storage_replicated"
+	AuditLogEventScmCredentialChanged            AuditLogEventDiscriminator = "scm_credential_changed"
+	AuditLogEventAiAgentMatrixReloginRequested   AuditLogEventDiscriminator = "ai_agent_matrix_relogin_requested"
+	AuditLogEventVolumeBackupWorkspaceAccessed   AuditLogEventDiscriminator = "volume_backup_workspace_accessed"
+	AuditLogEventVolumeBackupAction              AuditLogEventDiscriminator = "volume_backup_action"
+	AuditLogEventServiceLinkCreated              AuditLogEventDiscriminator = "service_link_created"
+	AuditLogEventServiceLinkDeleted              AuditLogEventDiscriminator = "service_link_deleted"
+	AuditLogEventVolumeLifecycle                 AuditLogEventDiscriminator = "volume_lifecycle"
+	AuditLogEventPortForward                     AuditLogEventDiscriminator = "port_forward"
+	AuditLogEventServiceAccountCredentialsIssued AuditLogEventDiscriminator = "service_account_credentials_issued"
+	AuditLogEventRedTeamRepositoryRegistered     AuditLogEventDiscriminator = "red_team_repository_registered"
+	AuditLogEventRedTeamRunRequested             AuditLogEventDiscriminator = "red_team_run_requested"
+	AuditLogEventRedTeamRunCancelled             AuditLogEventDiscriminator = "red_team_run_cancelled"
+	AuditLogEventRedTeamFindingTriaged           AuditLogEventDiscriminator = "red_team_finding_triaged"
+	AuditLogEventRedTeamFindingsExported         AuditLogEventDiscriminator = "red_team_findings_exported"
+	AuditLogEventRedTeamFindingHandedOff         AuditLogEventDiscriminator = "red_team_finding_handed_off"
+	AuditLogEventRedTeamSettingsChanged          AuditLogEventDiscriminator = "red_team_settings_changed"
+	AuditLogEventRedTeamScheduleDisabled         AuditLogEventDiscriminator = "red_team_schedule_disabled"
+	AuditLogEventBucketCreated                   AuditLogEventDiscriminator = "bucket_created"
+	AuditLogEventBucketObjectLockUpdated         AuditLogEventDiscriminator = "bucket_object_lock_updated"
+	AuditLogEventBucketLifecycleUpdated          AuditLogEventDiscriminator = "bucket_lifecycle_updated"
 )
 
 // NewAuditLogEventDataDockOpaEvaluation builds a AuditLogEvent holding the data_dock_opa_evaluation variant.
@@ -138,6 +195,11 @@ func NewAuditLogEventS3GatewayGateDenied(value AuditLogEventS3GatewayGateDeniedV
 // NewAuditLogEventS3GatewayAccessSummary builds a AuditLogEvent holding the s3_gateway_access_summary variant.
 func NewAuditLogEventS3GatewayAccessSummary(value AuditLogEventS3GatewayAccessSummaryVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventS3GatewayAccessSummary, S3GatewayAccessSummary: &value}
+}
+
+// NewAuditLogEventS3GatewayDelegated builds a AuditLogEvent holding the s3_gateway_delegated variant.
+func NewAuditLogEventS3GatewayDelegated(value AuditLogEventS3GatewayDelegatedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventS3GatewayDelegated, S3GatewayDelegated: &value}
 }
 
 // NewAuditLogEventAuthzOrganizationPolicyRevoked builds a AuditLogEvent holding the authz_organization_policy_revoked variant.
@@ -225,13 +287,103 @@ func NewAuditLogEventAiAgentMatrixReloginRequested(value AuditLogEventAiAgentMat
 	return AuditLogEvent{Type: AuditLogEventAiAgentMatrixReloginRequested, AiAgentMatrixReloginRequested: &value}
 }
 
+// NewAuditLogEventVolumeBackupWorkspaceAccessed builds a AuditLogEvent holding the volume_backup_workspace_accessed variant.
+func NewAuditLogEventVolumeBackupWorkspaceAccessed(value AuditLogEventVolumeBackupWorkspaceAccessedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventVolumeBackupWorkspaceAccessed, VolumeBackupWorkspaceAccessed: &value}
+}
+
+// NewAuditLogEventVolumeBackupAction builds a AuditLogEvent holding the volume_backup_action variant.
+func NewAuditLogEventVolumeBackupAction(value AuditLogEventVolumeBackupActionVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventVolumeBackupAction, VolumeBackupAction: &value}
+}
+
+// NewAuditLogEventServiceLinkCreated builds a AuditLogEvent holding the service_link_created variant.
+func NewAuditLogEventServiceLinkCreated(value AuditLogEventServiceLinkCreatedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventServiceLinkCreated, ServiceLinkCreated: &value}
+}
+
+// NewAuditLogEventServiceLinkDeleted builds a AuditLogEvent holding the service_link_deleted variant.
+func NewAuditLogEventServiceLinkDeleted(value AuditLogEventServiceLinkDeletedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventServiceLinkDeleted, ServiceLinkDeleted: &value}
+}
+
+// NewAuditLogEventVolumeLifecycle builds a AuditLogEvent holding the volume_lifecycle variant.
+func NewAuditLogEventVolumeLifecycle(value AuditLogEventVolumeLifecycleVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventVolumeLifecycle, VolumeLifecycle: &value}
+}
+
+// NewAuditLogEventPortForward builds a AuditLogEvent holding the port_forward variant.
+func NewAuditLogEventPortForward(value AuditLogEventPortForwardVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventPortForward, PortForward: &value}
+}
+
+// NewAuditLogEventServiceAccountCredentialsIssued builds a AuditLogEvent holding the service_account_credentials_issued variant.
+func NewAuditLogEventServiceAccountCredentialsIssued(value AuditLogEventServiceAccountCredentialsIssuedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventServiceAccountCredentialsIssued, ServiceAccountCredentialsIssued: &value}
+}
+
+// NewAuditLogEventRedTeamRepositoryRegistered builds a AuditLogEvent holding the red_team_repository_registered variant.
+func NewAuditLogEventRedTeamRepositoryRegistered(value AuditLogEventRedTeamRepositoryRegisteredVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamRepositoryRegistered, RedTeamRepositoryRegistered: &value}
+}
+
+// NewAuditLogEventRedTeamRunRequested builds a AuditLogEvent holding the red_team_run_requested variant.
+func NewAuditLogEventRedTeamRunRequested(value AuditLogEventRedTeamRunRequestedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamRunRequested, RedTeamRunRequested: &value}
+}
+
+// NewAuditLogEventRedTeamRunCancelled builds a AuditLogEvent holding the red_team_run_cancelled variant.
+func NewAuditLogEventRedTeamRunCancelled(value AuditLogEventRedTeamRunCancelledVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamRunCancelled, RedTeamRunCancelled: &value}
+}
+
+// NewAuditLogEventRedTeamFindingTriaged builds a AuditLogEvent holding the red_team_finding_triaged variant.
+func NewAuditLogEventRedTeamFindingTriaged(value AuditLogEventRedTeamFindingTriagedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamFindingTriaged, RedTeamFindingTriaged: &value}
+}
+
+// NewAuditLogEventRedTeamFindingsExported builds a AuditLogEvent holding the red_team_findings_exported variant.
+func NewAuditLogEventRedTeamFindingsExported(value AuditLogEventRedTeamFindingsExportedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamFindingsExported, RedTeamFindingsExported: &value}
+}
+
+// NewAuditLogEventRedTeamFindingHandedOff builds a AuditLogEvent holding the red_team_finding_handed_off variant.
+func NewAuditLogEventRedTeamFindingHandedOff(value AuditLogEventRedTeamFindingHandedOffVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamFindingHandedOff, RedTeamFindingHandedOff: &value}
+}
+
+// NewAuditLogEventRedTeamSettingsChanged builds a AuditLogEvent holding the red_team_settings_changed variant.
+func NewAuditLogEventRedTeamSettingsChanged(value AuditLogEventRedTeamSettingsChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamSettingsChanged, RedTeamSettingsChanged: &value}
+}
+
+// NewAuditLogEventRedTeamScheduleDisabled builds a AuditLogEvent holding the red_team_schedule_disabled variant.
+func NewAuditLogEventRedTeamScheduleDisabled(value AuditLogEventRedTeamScheduleDisabledVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventRedTeamScheduleDisabled, RedTeamScheduleDisabled: &value}
+}
+
+// NewAuditLogEventBucketCreated builds a AuditLogEvent holding the bucket_created variant.
+func NewAuditLogEventBucketCreated(value AuditLogEventBucketCreatedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventBucketCreated, BucketCreated: &value}
+}
+
+// NewAuditLogEventBucketObjectLockUpdated builds a AuditLogEvent holding the bucket_object_lock_updated variant.
+func NewAuditLogEventBucketObjectLockUpdated(value AuditLogEventBucketObjectLockUpdatedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventBucketObjectLockUpdated, BucketObjectLockUpdated: &value}
+}
+
+// NewAuditLogEventBucketLifecycleUpdated builds a AuditLogEvent holding the bucket_lifecycle_updated variant.
+func NewAuditLogEventBucketLifecycleUpdated(value AuditLogEventBucketLifecycleUpdatedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventBucketLifecycleUpdated, BucketLifecycleUpdated: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the AuditLogEvent* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventVolumeLifecycle, AuditLogEventPortForward, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated:
 		return true
 	}
 	return false
@@ -285,6 +437,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "s3_gateway_access_summary", u.S3GatewayAccessSummary)
+	case AuditLogEventS3GatewayDelegated:
+		if u.S3GatewayDelegated == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "s3_gateway_delegated", u.S3GatewayDelegated)
 	case AuditLogEventAuthzOrganizationPolicyRevoked:
 		if u.AuthzOrganizationPolicyRevoked == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -370,6 +527,96 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "ai_agent_matrix_relogin_requested", u.AiAgentMatrixReloginRequested)
+	case AuditLogEventVolumeBackupWorkspaceAccessed:
+		if u.VolumeBackupWorkspaceAccessed == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "volume_backup_workspace_accessed", u.VolumeBackupWorkspaceAccessed)
+	case AuditLogEventVolumeBackupAction:
+		if u.VolumeBackupAction == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "volume_backup_action", u.VolumeBackupAction)
+	case AuditLogEventServiceLinkCreated:
+		if u.ServiceLinkCreated == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "service_link_created", u.ServiceLinkCreated)
+	case AuditLogEventServiceLinkDeleted:
+		if u.ServiceLinkDeleted == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "service_link_deleted", u.ServiceLinkDeleted)
+	case AuditLogEventVolumeLifecycle:
+		if u.VolumeLifecycle == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "volume_lifecycle", u.VolumeLifecycle)
+	case AuditLogEventPortForward:
+		if u.PortForward == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "port_forward", u.PortForward)
+	case AuditLogEventServiceAccountCredentialsIssued:
+		if u.ServiceAccountCredentialsIssued == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "service_account_credentials_issued", u.ServiceAccountCredentialsIssued)
+	case AuditLogEventRedTeamRepositoryRegistered:
+		if u.RedTeamRepositoryRegistered == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_repository_registered", u.RedTeamRepositoryRegistered)
+	case AuditLogEventRedTeamRunRequested:
+		if u.RedTeamRunRequested == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_run_requested", u.RedTeamRunRequested)
+	case AuditLogEventRedTeamRunCancelled:
+		if u.RedTeamRunCancelled == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_run_cancelled", u.RedTeamRunCancelled)
+	case AuditLogEventRedTeamFindingTriaged:
+		if u.RedTeamFindingTriaged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_finding_triaged", u.RedTeamFindingTriaged)
+	case AuditLogEventRedTeamFindingsExported:
+		if u.RedTeamFindingsExported == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_findings_exported", u.RedTeamFindingsExported)
+	case AuditLogEventRedTeamFindingHandedOff:
+		if u.RedTeamFindingHandedOff == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_finding_handed_off", u.RedTeamFindingHandedOff)
+	case AuditLogEventRedTeamSettingsChanged:
+		if u.RedTeamSettingsChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_settings_changed", u.RedTeamSettingsChanged)
+	case AuditLogEventRedTeamScheduleDisabled:
+		if u.RedTeamScheduleDisabled == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "red_team_schedule_disabled", u.RedTeamScheduleDisabled)
+	case AuditLogEventBucketCreated:
+		if u.BucketCreated == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "bucket_created", u.BucketCreated)
+	case AuditLogEventBucketObjectLockUpdated:
+		if u.BucketObjectLockUpdated == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "bucket_object_lock_updated", u.BucketObjectLockUpdated)
+	case AuditLogEventBucketLifecycleUpdated:
+		if u.BucketLifecycleUpdated == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "bucket_lifecycle_updated", u.BucketLifecycleUpdated)
 	}
 
 	if len(u.raw) > 0 {
@@ -418,6 +665,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventS3GatewayAccessSummary:
 		u.S3GatewayAccessSummary = new(AuditLogEventS3GatewayAccessSummaryVariant)
 		return json.Unmarshal(data, u.S3GatewayAccessSummary)
+	case AuditLogEventS3GatewayDelegated:
+		u.S3GatewayDelegated = new(AuditLogEventS3GatewayDelegatedVariant)
+		return json.Unmarshal(data, u.S3GatewayDelegated)
 	case AuditLogEventAuthzOrganizationPolicyRevoked:
 		u.AuthzOrganizationPolicyRevoked = new(AuditLogEventAuthzOrganizationPolicyRevokedVariant)
 		return json.Unmarshal(data, u.AuthzOrganizationPolicyRevoked)
@@ -469,6 +719,60 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventAiAgentMatrixReloginRequested:
 		u.AiAgentMatrixReloginRequested = new(AuditLogEventAiAgentMatrixReloginRequestedVariant)
 		return json.Unmarshal(data, u.AiAgentMatrixReloginRequested)
+	case AuditLogEventVolumeBackupWorkspaceAccessed:
+		u.VolumeBackupWorkspaceAccessed = new(AuditLogEventVolumeBackupWorkspaceAccessedVariant)
+		return json.Unmarshal(data, u.VolumeBackupWorkspaceAccessed)
+	case AuditLogEventVolumeBackupAction:
+		u.VolumeBackupAction = new(AuditLogEventVolumeBackupActionVariant)
+		return json.Unmarshal(data, u.VolumeBackupAction)
+	case AuditLogEventServiceLinkCreated:
+		u.ServiceLinkCreated = new(AuditLogEventServiceLinkCreatedVariant)
+		return json.Unmarshal(data, u.ServiceLinkCreated)
+	case AuditLogEventServiceLinkDeleted:
+		u.ServiceLinkDeleted = new(AuditLogEventServiceLinkDeletedVariant)
+		return json.Unmarshal(data, u.ServiceLinkDeleted)
+	case AuditLogEventVolumeLifecycle:
+		u.VolumeLifecycle = new(AuditLogEventVolumeLifecycleVariant)
+		return json.Unmarshal(data, u.VolumeLifecycle)
+	case AuditLogEventPortForward:
+		u.PortForward = new(AuditLogEventPortForwardVariant)
+		return json.Unmarshal(data, u.PortForward)
+	case AuditLogEventServiceAccountCredentialsIssued:
+		u.ServiceAccountCredentialsIssued = new(AuditLogEventServiceAccountCredentialsIssuedVariant)
+		return json.Unmarshal(data, u.ServiceAccountCredentialsIssued)
+	case AuditLogEventRedTeamRepositoryRegistered:
+		u.RedTeamRepositoryRegistered = new(AuditLogEventRedTeamRepositoryRegisteredVariant)
+		return json.Unmarshal(data, u.RedTeamRepositoryRegistered)
+	case AuditLogEventRedTeamRunRequested:
+		u.RedTeamRunRequested = new(AuditLogEventRedTeamRunRequestedVariant)
+		return json.Unmarshal(data, u.RedTeamRunRequested)
+	case AuditLogEventRedTeamRunCancelled:
+		u.RedTeamRunCancelled = new(AuditLogEventRedTeamRunCancelledVariant)
+		return json.Unmarshal(data, u.RedTeamRunCancelled)
+	case AuditLogEventRedTeamFindingTriaged:
+		u.RedTeamFindingTriaged = new(AuditLogEventRedTeamFindingTriagedVariant)
+		return json.Unmarshal(data, u.RedTeamFindingTriaged)
+	case AuditLogEventRedTeamFindingsExported:
+		u.RedTeamFindingsExported = new(AuditLogEventRedTeamFindingsExportedVariant)
+		return json.Unmarshal(data, u.RedTeamFindingsExported)
+	case AuditLogEventRedTeamFindingHandedOff:
+		u.RedTeamFindingHandedOff = new(AuditLogEventRedTeamFindingHandedOffVariant)
+		return json.Unmarshal(data, u.RedTeamFindingHandedOff)
+	case AuditLogEventRedTeamSettingsChanged:
+		u.RedTeamSettingsChanged = new(AuditLogEventRedTeamSettingsChangedVariant)
+		return json.Unmarshal(data, u.RedTeamSettingsChanged)
+	case AuditLogEventRedTeamScheduleDisabled:
+		u.RedTeamScheduleDisabled = new(AuditLogEventRedTeamScheduleDisabledVariant)
+		return json.Unmarshal(data, u.RedTeamScheduleDisabled)
+	case AuditLogEventBucketCreated:
+		u.BucketCreated = new(AuditLogEventBucketCreatedVariant)
+		return json.Unmarshal(data, u.BucketCreated)
+	case AuditLogEventBucketObjectLockUpdated:
+		u.BucketObjectLockUpdated = new(AuditLogEventBucketObjectLockUpdatedVariant)
+		return json.Unmarshal(data, u.BucketObjectLockUpdated)
+	case AuditLogEventBucketLifecycleUpdated:
+		u.BucketLifecycleUpdated = new(AuditLogEventBucketLifecycleUpdatedVariant)
+		return json.Unmarshal(data, u.BucketLifecycleUpdated)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

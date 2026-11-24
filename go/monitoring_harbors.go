@@ -15,6 +15,12 @@ type MonitoringHarborsRetrieveContainerAppsUsageOptions struct {
 	Range *MetricsRange
 }
 
+// MonitoringHarborsRetrieveVirtualMachinesUsageOptions carries the optional query and header parameters of
+// [MonitoringHarbors.RetrieveVirtualMachinesUsage]. Leave a field nil to omit it.
+type MonitoringHarborsRetrieveVirtualMachinesUsageOptions struct {
+	Range *MetricsRange
+}
+
 // MonitoringHarbors groups the monitoring harbors operations of the Hyperfluid API.
 type MonitoringHarbors struct {
 	client *Client
@@ -41,6 +47,47 @@ func (a *MonitoringHarbors) RetrieveContainerAppsUsage(ctx context.Context, orga
 		req.SetQueryParam("range", formatValue(*options.Range))
 	}
 	var out ContainerAppsUsageResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveVirtualMachinesUsage sends GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage.
+//
+// CPU and memory of every virtual machine of an environment.
+func (a *MonitoringHarbors) RetrieveVirtualMachinesUsage(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *MonitoringHarborsRetrieveVirtualMachinesUsageOptions, opts ...RequestOption) (*VirtualMachinesUsageResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Range != nil {
+		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	var out VirtualMachinesUsageResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveVolumesUsage sends GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage.
+//
+// Current fill of every volume of an environment.
+func (a *MonitoringHarbors) RetrieveVolumesUsage(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) (*VolumesUsageResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out VolumesUsageResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

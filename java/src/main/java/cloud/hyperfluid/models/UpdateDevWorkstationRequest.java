@@ -45,6 +45,10 @@ public final class UpdateDevWorkstationRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> openrouterKeySecretId = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UpdateDevWorkstationRequest() {}
@@ -53,6 +57,7 @@ public final class UpdateDevWorkstationRequest {
         this.inferenceModel = builder.inferenceModel;
         this.inferenceProvider = builder.inferenceProvider;
         this.openrouterKeySecretId = builder.openrouterKeySecretId;
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -75,6 +80,7 @@ public final class UpdateDevWorkstationRequest {
         builder.inferenceModel = inferenceModel;
         builder.inferenceProvider = inferenceProvider;
         builder.openrouterKeySecretId = openrouterKeySecretId;
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -112,6 +118,15 @@ public final class UpdateDevWorkstationRequest {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -142,13 +157,18 @@ public final class UpdateDevWorkstationRequest {
         return Objects.equals(inferenceModel, that.inferenceModel)
                 && Objects.equals(inferenceProvider, that.inferenceProvider)
                 && Objects.equals(openrouterKeySecretId, that.openrouterKeySecretId)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                inferenceModel, inferenceProvider, openrouterKeySecretId, additionalProperties);
+                inferenceModel,
+                inferenceProvider,
+                openrouterKeySecretId,
+                volumeBackup,
+                additionalProperties);
     }
 
     @Override
@@ -160,6 +180,8 @@ public final class UpdateDevWorkstationRequest {
                 + inferenceProvider
                 + ", openrouterKeySecretId="
                 + openrouterKeySecretId
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -170,6 +192,7 @@ public final class UpdateDevWorkstationRequest {
         private JsonField<String> inferenceModel = JsonField.missing();
         private JsonField<String> inferenceProvider = JsonField.missing();
         private JsonField<UUID> openrouterKeySecretId = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -209,6 +232,17 @@ public final class UpdateDevWorkstationRequest {
          */
         public Builder openrouterKeySecretId(UUID openrouterKeySecretId) {
             this.openrouterKeySecretId = JsonField.ofNullable(openrouterKeySecretId);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

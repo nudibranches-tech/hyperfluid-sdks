@@ -1,10 +1,12 @@
 // this file is @generated
-use super::backend_driver::BackendDriver;
+use super::{backend_driver::BackendDriver, zone_bucket_options::ZoneBucketOptions};
 
 /// A `cephZones` catalog entry joined with whether the org has enabled it.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct StorageZoneView {
+    pub bucket_options: Option<ZoneBucketOptions>,
+
     pub description: Option<String>,
 
     pub driver: BackendDriver,
@@ -79,6 +81,7 @@ impl StorageZoneView {
         zone_id: impl Into<String>,
     ) -> Self {
         Self {
+            bucket_options: None,
             description: None,
             driver: driver.into(),
             enabled,
@@ -101,36 +104,38 @@ impl StorageZoneView {
 impl crate::models::codec::Decode for StorageZoneView {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("description")?;
-        let field_1 = fields.required("driver")?;
-        let field_2 = fields.required("enabled")?;
-        let field_3 = fields.optional("endpoint")?;
-        let field_4 = fields.optional("external_endpoint")?;
-        let field_5 = fields.required("grant_primary")?;
-        let field_6 = fields.required("granted")?;
-        let field_7 = fields.required("name")?;
-        let field_8 = fields.required("primary")?;
-        let field_9 = fields.required("ready")?;
-        let field_10 = fields.required("s3_gateway_enabled")?;
-        let field_11 = fields.optional("s3_name_prefix")?;
-        let field_12 = fields.optional("tier")?;
-        let field_13 = fields.required("zone_id")?;
+        let field_0 = fields.optional("bucket_options")?;
+        let field_1 = fields.optional("description")?;
+        let field_2 = fields.required("driver")?;
+        let field_3 = fields.required("enabled")?;
+        let field_4 = fields.optional("endpoint")?;
+        let field_5 = fields.optional("external_endpoint")?;
+        let field_6 = fields.required("grant_primary")?;
+        let field_7 = fields.required("granted")?;
+        let field_8 = fields.required("name")?;
+        let field_9 = fields.required("primary")?;
+        let field_10 = fields.required("ready")?;
+        let field_11 = fields.required("s3_gateway_enabled")?;
+        let field_12 = fields.optional("s3_name_prefix")?;
+        let field_13 = fields.optional("tier")?;
+        let field_14 = fields.required("zone_id")?;
         let rest = fields.rest()?;
         Ok(Self {
-            description: field_0,
-            driver: field_1,
-            enabled: field_2,
-            endpoint: field_3,
-            external_endpoint: field_4,
-            grant_primary: field_5,
-            granted: field_6,
-            name: field_7,
-            primary: field_8,
-            ready: field_9,
-            s3_gateway_enabled: field_10,
-            s3_name_prefix: field_11,
-            tier: field_12,
-            zone_id: field_13,
+            bucket_options: field_0,
+            description: field_1,
+            driver: field_2,
+            enabled: field_3,
+            endpoint: field_4,
+            external_endpoint: field_5,
+            grant_primary: field_6,
+            granted: field_7,
+            name: field_8,
+            primary: field_9,
+            ready: field_10,
+            s3_gateway_enabled: field_11,
+            s3_name_prefix: field_12,
+            tier: field_13,
+            zone_id: field_14,
             extra: rest,
         })
     }
@@ -141,6 +146,7 @@ impl crate::models::codec::Encode for StorageZoneView {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "bucket_options", &self.bucket_options)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
         out.put("driver", &self.driver)?;
         out.put("enabled", &self.enabled)?;

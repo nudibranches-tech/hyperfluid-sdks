@@ -13,17 +13,18 @@ type VolumeProduct string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	VolumeProductContainerApp       VolumeProduct = "ContainerApp"
-	VolumeProductContainerAppShared VolumeProduct = "ContainerAppShared"
-	VolumeProductManagedPostgreSQL  VolumeProduct = "ManagedPostgreSQL"
-	VolumeProductKafka              VolumeProduct = "Kafka"
-	VolumeProductTrino              VolumeProduct = "Trino"
-	VolumeProductComputeDockHome    VolumeProduct = "ComputeDockHome"
-	VolumeProductNextflowWork       VolumeProduct = "NextflowWork"
-	VolumeProductVirtualMachine     VolumeProduct = "VirtualMachine"
-	VolumeProductDevWorkstation     VolumeProduct = "DevWorkstation"
-	VolumeProductDevWorkstationOci  VolumeProduct = "DevWorkstationOci"
-	VolumeProductCiRunner           VolumeProduct = "CiRunner"
+	VolumeProductContainerApp         VolumeProduct = "ContainerApp"
+	VolumeProductContainerAppShared   VolumeProduct = "ContainerAppShared"
+	VolumeProductManagedPostgreSQL    VolumeProduct = "ManagedPostgreSQL"
+	VolumeProductKafka                VolumeProduct = "Kafka"
+	VolumeProductTrino                VolumeProduct = "Trino"
+	VolumeProductComputeDockHome      VolumeProduct = "ComputeDockHome"
+	VolumeProductNextflowWork         VolumeProduct = "NextflowWork"
+	VolumeProductVirtualMachine       VolumeProduct = "VirtualMachine"
+	VolumeProductDevWorkstation       VolumeProduct = "DevWorkstation"
+	VolumeProductDevWorkstationOci    VolumeProduct = "DevWorkstationOci"
+	VolumeProductCiRunner             VolumeProduct = "CiRunner"
+	VolumeProductVirtualMachineVolume VolumeProduct = "VirtualMachineVolume"
 )
 
 // AllVolumeProductValues lists every VolumeProduct value known to this SDK version.
@@ -39,6 +40,7 @@ var AllVolumeProductValues = []VolumeProduct{
 	VolumeProductDevWorkstation,
 	VolumeProductDevWorkstationOci,
 	VolumeProductCiRunner,
+	VolumeProductVirtualMachineVolume,
 }
 
 // String returns the wire representation of the value.

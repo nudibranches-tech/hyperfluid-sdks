@@ -3,15 +3,16 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Delivery kinds, all three delivered end to end. The two webhook kinds share
-/// one transport (an HTTPS POST to a capability URL) and differ only in payload
-/// shape, so they differ here only by the host their URL must be on.
+/// Delivery kinds, all delivered end to end. The webhook kinds share one
+/// transport (an HTTPS POST to a capability URL) and differ only in payload
+/// shape, so they differ here only by the hosts their URL must be on.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum ChannelKind {
     Email,
     SlackWebhook,
     DiscordWebhook,
+    TeamsWebhook,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -24,6 +25,7 @@ impl ChannelKind {
             Self::Email => "email",
             Self::SlackWebhook => "slack_webhook",
             Self::DiscordWebhook => "discord_webhook",
+            Self::TeamsWebhook => "teams_webhook",
             Self::Unknown(value) => value,
         }
     }
@@ -35,6 +37,7 @@ impl From<&str> for ChannelKind {
             "email" => Self::Email,
             "slack_webhook" => Self::SlackWebhook,
             "discord_webhook" => Self::DiscordWebhook,
+            "teams_webhook" => Self::TeamsWebhook,
             other => Self::Unknown(other.to_owned()),
         }
     }

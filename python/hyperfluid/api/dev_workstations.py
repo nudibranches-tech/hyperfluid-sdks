@@ -16,6 +16,7 @@ from ..models import (
     UpdateDevWorkstationNetworkRequest,
     UpdateDevWorkstationRequest,
     UpdateWorkstationSkillRegistriesRequest,
+    VolumeBackupInput,
     WorkstationRepositoryInput,
     WorkstationSkillRegistriesResponse,
 )
@@ -28,6 +29,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 from .dev_workstations_terminals import (
     AsyncDevWorkstationsTerminals,
@@ -39,6 +41,7 @@ from .dev_workstations_terminals import (
 if t.TYPE_CHECKING:
     from ..models import (
         SkillRegistryRefDtoParam,
+        VolumeBackupInputParam,
         WorkstationRepositoryInputParam,
     )
 
@@ -103,12 +106,17 @@ class AsyncDevWorkstations(ApiBaseAsync):
         openrouter_key_secret_id: UUID | None | Unset = UNSET,
         repo_provider: str | None | Unset = UNSET,
         repo_ref: str | None | Unset = UNSET,
+        restore_workspace_from: str | None | Unset = UNSET,
         scm_secret_id: UUID | None | Unset = UNSET,
         service_account_id: UUID | None | Unset = UNSET,
         skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam]
         | None = None,
         template_ref: str | None | Unset = UNSET,
         template_version: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -128,6 +136,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
         :param oci_store_size: Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
         :param openrouter_key_secret_id: Id of a Passe Partout secret of type `plaintext` holding the external provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude). Required when `inference_provider` is `openrouter`; optional for `claude` (without it the user signs in interactively in the TUI).
         :param repo_provider: SCM provider: `github` (external, default), `gitlab` (external) or `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a self-managed instance alike; which one is decided by the instance URL on the `scm_secret_id` credential, not here.
+        :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
         :param scm_secret_id: Id of a Passe Partout secret of type `scm_credential` holding the git token. Required for `github` and `gitlab`, where it also carries the instance URL that identifies a self-managed GitLab; omit for an in-cluster `forgejo` workstation — the operator mints a token from the owner's OIDC identity (ADR-0016 phase 2).
         :param service_account_id: Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod. When set, the operator resolves the SA credentials and mounts them at /run/secrets/hfctl/sa.json. Optional.
         :param skill_registries: Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped entries must already exist in this harbor; platform ones are the stock registries the chart installs.  Empty is the wire default. Attach-by-default (the wizard pre-checking the platform essentials registry and any `auto_attach` harbor registry) is console policy applied by the caller, never a default filled in here. Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
@@ -154,11 +163,13 @@ class AsyncDevWorkstations(ApiBaseAsync):
                         repo_provider=repo_provider,
                         repo_ref=repo_ref,
                         repo_url=repo_url,
+                        restore_workspace_from=restore_workspace_from,
                         scm_secret_id=scm_secret_id,
                         service_account_id=service_account_id,
                         skill_registries=skill_registries,
                         template_ref=template_ref,
                         template_version=template_version,
+                        volume_backup=volume_backup,
                     ),
                     CreateDevWorkstationRequest,
                 ),
@@ -208,13 +219,16 @@ class AsyncDevWorkstations(ApiBaseAsync):
         self,
         id: UUID,
         *,
+        skip_final_backup: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """`DELETE /api/dev/workstations/{id}`."""
+        """`DELETE /api/dev/workstations/{id}`.
+
+        :param skip_final_backup: Delete the workstation without taking the final restore point of its workspace (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -222,6 +236,11 @@ class AsyncDevWorkstations(ApiBaseAsync):
                 path_params={
                     "id": encode_path_param("id", id, "simple", False),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "skip_final_backup": skip_final_backup,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -240,6 +259,10 @@ class AsyncDevWorkstations(ApiBaseAsync):
         inference_model: str | None | Unset = UNSET,
         inference_provider: str | None | Unset = UNSET,
         openrouter_key_secret_id: UUID | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -263,6 +286,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
                         inference_model=inference_model,
                         inference_provider=inference_provider,
                         openrouter_key_secret_id=openrouter_key_secret_id,
+                        volume_backup=volume_backup,
                     ),
                     UpdateDevWorkstationRequest,
                 ),
@@ -533,12 +557,17 @@ class DevWorkstations(ApiBaseSync):
         openrouter_key_secret_id: UUID | None | Unset = UNSET,
         repo_provider: str | None | Unset = UNSET,
         repo_ref: str | None | Unset = UNSET,
+        restore_workspace_from: str | None | Unset = UNSET,
         scm_secret_id: UUID | None | Unset = UNSET,
         service_account_id: UUID | None | Unset = UNSET,
         skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam]
         | None = None,
         template_ref: str | None | Unset = UNSET,
         template_version: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -558,6 +587,7 @@ class DevWorkstations(ApiBaseSync):
         :param oci_store_size: Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
         :param openrouter_key_secret_id: Id of a Passe Partout secret of type `plaintext` holding the external provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude). Required when `inference_provider` is `openrouter`; optional for `claude` (without it the user signs in interactively in the TUI).
         :param repo_provider: SCM provider: `github` (external, default), `gitlab` (external) or `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a self-managed instance alike; which one is decided by the instance URL on the `scm_secret_id` credential, not here.
+        :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
         :param scm_secret_id: Id of a Passe Partout secret of type `scm_credential` holding the git token. Required for `github` and `gitlab`, where it also carries the instance URL that identifies a self-managed GitLab; omit for an in-cluster `forgejo` workstation — the operator mints a token from the owner's OIDC identity (ADR-0016 phase 2).
         :param service_account_id: Id of a Hyperfluid Service-Account to authenticate hfctl with inside the workstation pod. When set, the operator resolves the SA credentials and mounts them at /run/secrets/hfctl/sa.json. Optional.
         :param skill_registries: Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped entries must already exist in this harbor; platform ones are the stock registries the chart installs.  Empty is the wire default. Attach-by-default (the wizard pre-checking the platform essentials registry and any `auto_attach` harbor registry) is console policy applied by the caller, never a default filled in here. Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
@@ -584,11 +614,13 @@ class DevWorkstations(ApiBaseSync):
                         repo_provider=repo_provider,
                         repo_ref=repo_ref,
                         repo_url=repo_url,
+                        restore_workspace_from=restore_workspace_from,
                         scm_secret_id=scm_secret_id,
                         service_account_id=service_account_id,
                         skill_registries=skill_registries,
                         template_ref=template_ref,
                         template_version=template_version,
+                        volume_backup=volume_backup,
                     ),
                     CreateDevWorkstationRequest,
                 ),
@@ -638,13 +670,16 @@ class DevWorkstations(ApiBaseSync):
         self,
         id: UUID,
         *,
+        skip_final_backup: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """`DELETE /api/dev/workstations/{id}`."""
+        """`DELETE /api/dev/workstations/{id}`.
+
+        :param skip_final_backup: Delete the workstation without taking the final restore point of its workspace (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -652,6 +687,11 @@ class DevWorkstations(ApiBaseSync):
                 path_params={
                     "id": encode_path_param("id", id, "simple", False),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "skip_final_backup": skip_final_backup,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -670,6 +710,10 @@ class DevWorkstations(ApiBaseSync):
         inference_model: str | None | Unset = UNSET,
         inference_provider: str | None | Unset = UNSET,
         openrouter_key_secret_id: UUID | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -693,6 +737,7 @@ class DevWorkstations(ApiBaseSync):
                         inference_model=inference_model,
                         inference_provider=inference_provider,
                         openrouter_key_secret_id=openrouter_key_secret_id,
+                        volume_backup=volume_backup,
                     ),
                     UpdateDevWorkstationRequest,
                 ),

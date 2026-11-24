@@ -7,7 +7,7 @@ test("org_storage.zones.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"driver":"cephRgw","enabled":false,"grant_primary":true,"granted":false,"name":"sample","primary":false,"ready":true,"s3_gateway_enabled":false,"zone_id":"sample"}]',
+    body: '[{"driver":"s3","enabled":true,"grant_primary":false,"granted":true,"name":"sample","primary":true,"ready":false,"s3_gateway_enabled":true,"zone_id":"sample"}]',
   });
   await client.orgStorage.zones.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [

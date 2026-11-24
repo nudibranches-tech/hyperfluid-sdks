@@ -12,6 +12,10 @@ import {
   SkillRegistryRefDtoSerializer,
 } from "./skillRegistryRefDto.js";
 import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
+import {
   type WorkstationRepositoryInput,
   WorkstationRepositoryInputSerializer,
 } from "./workstationRepositoryInput.js";
@@ -87,6 +91,14 @@ export interface CreateDevWorkstationRequest {
   repoRef?: string | null | undefined;
   repoUrl: string;
   /**
+   * A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
+   * `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+   * and holds the volume until it is done. The caller must own the point, or hold
+   * `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
+   * when the point is not complete.
+   */
+  restoreWorkspaceFrom?: string | null | undefined;
+  /**
    * Id of a Passe Partout secret of type `scm_credential` holding the git token.
    * Required for `github` and `gitlab`, where it also carries the instance URL
    * that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
@@ -124,6 +136,7 @@ export interface CreateDevWorkstationRequest {
    * the current version is used and recorded.
    */
   templateVersion?: string | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `CreateDevWorkstationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -147,11 +160,13 @@ export const CreateDevWorkstationRequestSerializer = {
         "repo_provider",
         "repo_ref",
         "repo_url",
+        "restore_workspace_from",
         "scm_secret_id",
         "service_account_id",
         "skill_registries",
         "template_ref",
         "template_version",
+        "volume_backup",
       ]),
       additionalRepositories:
         json["additional_repositories"] != null
@@ -229,6 +244,10 @@ export const CreateDevWorkstationRequestSerializer = {
           ? decodeString(json["repo_ref"], path, "repo_ref")
           : json["repo_ref"],
       repoUrl: decodeString(json["repo_url"], path, "repo_url"),
+      restoreWorkspaceFrom:
+        json["restore_workspace_from"] != null
+          ? decodeString(json["restore_workspace_from"], path, "restore_workspace_from")
+          : json["restore_workspace_from"],
       scmSecretId:
         json["scm_secret_id"] != null
           ? decodeString(json["scm_secret_id"], path, "scm_secret_id")
@@ -255,6 +274,13 @@ export const CreateDevWorkstationRequestSerializer = {
         json["template_version"] != null
           ? decodeString(json["template_version"], path, "template_version")
           : json["template_version"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -276,11 +302,13 @@ export const CreateDevWorkstationRequestSerializer = {
         "repoProvider",
         "repoRef",
         "repoUrl",
+        "restoreWorkspaceFrom",
         "scmSecretId",
         "serviceAccountId",
         "skillRegistries",
         "templateRef",
         "templateVersion",
+        "volumeBackup",
       ]),
       additional_repositories:
         value.additionalRepositories != null
@@ -302,6 +330,7 @@ export const CreateDevWorkstationRequestSerializer = {
       repo_provider: value.repoProvider,
       repo_ref: value.repoRef,
       repo_url: value.repoUrl,
+      restore_workspace_from: value.restoreWorkspaceFrom,
       scm_secret_id: value.scmSecretId,
       service_account_id: value.serviceAccountId,
       skill_registries:
@@ -312,6 +341,10 @@ export const CreateDevWorkstationRequestSerializer = {
           : undefined,
       template_ref: value.templateRef,
       template_version: value.templateVersion,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

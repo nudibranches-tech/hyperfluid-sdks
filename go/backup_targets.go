@@ -76,6 +76,23 @@ func (a *BackupTargets) UpdateCrd(ctx context.Context, organizationID uuid.UUID,
 	return a.client.execute(ctx, req, nil)
 }
 
+// ListVolumePoints sends GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points.
+func (a *BackupTargets) ListVolumePoints(ctx context.Context, organizationID uuid.UUID, backupTargetID uuid.UUID, opts ...RequestOption) (*BackupTargetVolumePointsResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("backup_target_id", backupTargetID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out BackupTargetVolumePointsResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets.
 func (a *BackupTargets) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]BackupTargetResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets", opts)

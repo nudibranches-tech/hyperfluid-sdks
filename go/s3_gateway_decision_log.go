@@ -30,6 +30,9 @@ type S3GatewayDecisionLog struct {
 
 	DeniedKeys RequiredSlice[string] `json:"denied_keys"`
 
+	// The subset of `versions` a multi-delete's policy refused.
+	DeniedVersions []S3VersionedKey `json:"denied_versions,omitempty"`
+
 	Object *string `json:"object,omitempty"`
 
 	Obligations RequiredMap[json.RawMessage] `json:"obligations"`
@@ -42,6 +45,12 @@ type S3GatewayDecisionLog struct {
 
 	Reason string `json:"reason"`
 
+	// The Object Lock state the request asked for (`mode`, `retain_until`,
+	// `retain_days`, `legal_hold`), as s0 put it in the input: present on a
+	// retention or legal-hold request and on a write carrying the inline
+	// lock headers, so the record names the hold or the period.
+	RequestedRetention map[string]json.RawMessage `json:"requested_retention,omitempty"`
+
 	SpanID *string `json:"span_id,omitempty"`
 
 	Subject string `json:"subject"`
@@ -49,6 +58,9 @@ type S3GatewayDecisionLog struct {
 	Tenant string `json:"tenant"`
 
 	TraceID *string `json:"trace_id,omitempty"`
+
+	// The (key, version) pairs a versioned delete named.
+	Versions []S3VersionedKey `json:"versions,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -65,7 +77,7 @@ func (v *S3GatewayDecisionLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "action", "allow", "backend_id", "backend_kind", "backend_status", "bucket", "copy_source", "decision_id", "delete_keys", "denied_keys", "object", "obligations", "organization_id", "outcome", "prefix", "reason", "span_id", "subject", "tenant", "trace_id")
+	v.ExtraFields = extraFields(fields, "action", "allow", "backend_id", "backend_kind", "backend_status", "bucket", "copy_source", "decision_id", "delete_keys", "denied_keys", "denied_versions", "object", "obligations", "organization_id", "outcome", "prefix", "reason", "requested_retention", "span_id", "subject", "tenant", "trace_id", "versions")
 	return nil
 }
 

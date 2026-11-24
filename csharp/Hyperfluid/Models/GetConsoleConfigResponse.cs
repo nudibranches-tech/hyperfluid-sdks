@@ -106,6 +106,23 @@ public sealed partial record GetConsoleConfigResponse
     [JsonPropertyName("sapience_api_url")]
     public required string SapienceApiUrl { get; init; }
 
+    /// <summary>
+    /// Public base URL of the port-forward relay (ADR-0062), e.g.
+    /// <c>"https://console.example.com"</c>: <c>hfctl port-forward</c> opens
+    /// <c>&lt;tunnel_base_url&gt;/tunnel/v1/...</c> on it, as <c>wss://</c>. Absent when port
+    /// forwarding is unavailable (the body is then unchanged); a client
+    /// that finds none uses the console origin.
+    /// </summary>
+    [JsonPropertyName("tunnel_base_url")]
+    public string? TunnelBaseUrl { get; init; }
+
+    /// <summary>
+    /// The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+    /// page. Absent means <c>false</c>.
+    /// </summary>
+    [JsonPropertyName("volume_backups_enabled")]
+    public bool? VolumeBackupsEnabled { get; init; }
+
     /// <summary>The <c>volume_storage_catalogue</c> property.</summary>
     [JsonPropertyName("volume_storage_catalogue")]
     public CatalogueMode? VolumeStorageCatalogue { get; init; }
@@ -135,6 +152,8 @@ public sealed partial record GetConsoleConfigResponse
         && global::Hyperfluid.Equality.Equal(OidcExpectedAudiences, other.OidcExpectedAudiences)
         && global::Hyperfluid.Equality.Equal(PreviewHostSuffix, other.PreviewHostSuffix)
         && global::Hyperfluid.Equality.Equal(SapienceApiUrl, other.SapienceApiUrl)
+        && global::Hyperfluid.Equality.Equal(TunnelBaseUrl, other.TunnelBaseUrl)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupsEnabled, other.VolumeBackupsEnabled)
         && global::Hyperfluid.Equality.Equal(VolumeStorageCatalogue, other.VolumeStorageCatalogue)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -158,6 +177,8 @@ public sealed partial record GetConsoleConfigResponse
         hash.Add(global::Hyperfluid.Equality.Hash(OidcExpectedAudiences));
         hash.Add(global::Hyperfluid.Equality.Hash(PreviewHostSuffix));
         hash.Add(global::Hyperfluid.Equality.Hash(SapienceApiUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(TunnelBaseUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupsEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(VolumeStorageCatalogue));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

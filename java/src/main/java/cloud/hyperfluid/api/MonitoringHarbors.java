@@ -7,6 +7,8 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.ContainerAppsUsageResponse;
 import cloud.hyperfluid.models.MetricsRange;
+import cloud.hyperfluid.models.VirtualMachinesUsageResponse;
+import cloud.hyperfluid.models.VolumesUsageResponse;
 
 import okhttp3.HttpUrl;
 
@@ -155,6 +157,165 @@ public final class MonitoringHarbors {
                 .returning(ContainerAppsUsageResponse.class);
     }
 
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public VirtualMachinesUsageResponse retrieveVirtualMachinesUsage(
+            final UUID organizationId, final UUID harborId) {
+        return retrieveVirtualMachinesUsage(
+                organizationId,
+                harborId,
+                MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public VirtualMachinesUsageResponse retrieveVirtualMachinesUsage(
+            final UUID organizationId,
+            final UUID harborId,
+            final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options) {
+        return retrieveVirtualMachinesUsage(
+                organizationId, harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public VirtualMachinesUsageResponse retrieveVirtualMachinesUsage(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return retrieveVirtualMachinesUsage(
+                organizationId,
+                harborId,
+                MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public VirtualMachinesUsageResponse retrieveVirtualMachinesUsage(
+            final UUID organizationId,
+            final UUID harborId,
+            final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveVirtualMachinesUsage(
+                        organizationId, harborId, options, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<VirtualMachinesUsageResponse>
+            exchangeRetrieveVirtualMachinesUsage(
+                    final UUID organizationId,
+                    final UUID harborId,
+                    final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options,
+                    final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("monitoring/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("virtual-machines/usage");
+        MetricsRange value1 = options.range().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .options(requestOptions)
+                .returning(VirtualMachinesUsageResponse.class);
+    }
+
+    /**
+     * Current fill of every volume of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public VolumesUsageResponse retrieveVolumesUsage(
+            final UUID organizationId, final UUID harborId) {
+        return retrieveVolumesUsage(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * Current fill of every volume of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public VolumesUsageResponse retrieveVolumesUsage(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return exchangeRetrieveVolumesUsage(organizationId, harborId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<VolumesUsageResponse> exchangeRetrieveVolumesUsage(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("monitoring/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("volumes/usage")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
+                .options(requestOptions)
+                .returning(VolumesUsageResponse.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -236,6 +397,106 @@ public final class MonitoringHarbors {
             return MonitoringHarbors.this
                     .exchangeRetrieveContainerAppsUsage(
                             organizationId, harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+                final UUID organizationId, final UUID harborId) {
+            return retrieveVirtualMachinesUsage(
+                    organizationId,
+                    harborId,
+                    MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+                final UUID organizationId,
+                final UUID harborId,
+                final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options) {
+            return retrieveVirtualMachinesUsage(
+                    organizationId, harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return retrieveVirtualMachinesUsage(
+                    organizationId,
+                    harborId,
+                    MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+                final UUID organizationId,
+                final UUID harborId,
+                final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options,
+                final RequestOptions requestOptions) {
+            return MonitoringHarbors.this
+                    .exchangeRetrieveVirtualMachinesUsage(
+                            organizationId, harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Current fill of every volume of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<VolumesUsageResponse> retrieveVolumesUsage(
+                final UUID organizationId, final UUID harborId) {
+            return retrieveVolumesUsage(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * Current fill of every volume of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<VolumesUsageResponse> retrieveVolumesUsage(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return MonitoringHarbors.this
+                    .exchangeRetrieveVolumesUsage(organizationId, harborId, requestOptions)
                     .sendRaw();
         }
     }

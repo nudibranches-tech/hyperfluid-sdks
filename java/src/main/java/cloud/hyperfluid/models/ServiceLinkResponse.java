@@ -50,6 +50,9 @@ public final class ServiceLinkResponse {
     @JsonProperty("target")
     private ServiceRef target;
 
+    @JsonProperty("target_port_names")
+    private List<String> targetPortNames;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ServiceLinkResponse() {}
@@ -61,6 +64,7 @@ public final class ServiceLinkResponse {
         this.ports = Utils.copyList(builder.ports);
         this.ready = builder.ready;
         this.target = builder.target;
+        this.targetPortNames = Utils.copyList(builder.targetPortNames);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -86,6 +90,7 @@ public final class ServiceLinkResponse {
         builder.ports = Utils.mutableList(ports);
         builder.ready = ready;
         builder.target = target;
+        builder.targetPortNames = Utils.mutableList(targetPortNames);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -146,6 +151,17 @@ public final class ServiceLinkResponse {
     }
 
     /**
+     * The virtual machine ports the link was created to open, by name. Set on the create response
+     * only: the list and the environment map are served from the read model, which projects the
+     * resolved <code>ports</code> below and not the request.
+     *
+     * @return the value, never null
+     */
+    public List<String> targetPortNames() {
+        return Utils.required(targetPortNames, "target_port_names");
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -179,12 +195,21 @@ public final class ServiceLinkResponse {
                 && Objects.equals(ports, that.ports)
                 && Objects.equals(ready, that.ready)
                 && Objects.equals(target, that.target)
+                && Objects.equals(targetPortNames, that.targetPortNames)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(consumer, harbor, name, ports, ready, target, additionalProperties);
+        return Objects.hash(
+                consumer,
+                harbor,
+                name,
+                ports,
+                ready,
+                target,
+                targetPortNames,
+                additionalProperties);
     }
 
     @Override
@@ -202,6 +227,8 @@ public final class ServiceLinkResponse {
                 + ready
                 + ", target="
                 + target
+                + ", targetPortNames="
+                + targetPortNames
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -215,6 +242,7 @@ public final class ServiceLinkResponse {
         private List<ServiceLinkPort> ports;
         private Boolean ready;
         private ServiceRef target;
+        private List<String> targetPortNames;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -301,6 +329,33 @@ public final class ServiceLinkResponse {
         }
 
         /**
+         * The virtual machine ports the link was created to open, by name. Set on the create
+         * response only: the list and the environment map are served from the read model, which
+         * projects the resolved <code>ports</code> below and not the request.
+         *
+         * @param targetPortNames the value
+         * @return this builder
+         */
+        public Builder targetPortNames(List<String> targetPortNames) {
+            this.targetPortNames = Utils.mutableList(targetPortNames);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code target_port_names}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTargetPortNamesItem(String item) {
+            if (this.targetPortNames == null) {
+                this.targetPortNames = new ArrayList<>();
+            }
+            this.targetPortNames.add(item);
+            return this;
+        }
+
+        /**
          * A property the SDK does not know, sent along.
          *
          * @param name the property name
@@ -347,6 +402,7 @@ public final class ServiceLinkResponse {
             Utils.checkRequired(ports, "ports");
             Utils.checkRequired(ready, "ready");
             Utils.checkRequired(target, "target");
+            Utils.checkRequired(targetPortNames, "target_port_names");
             return new ServiceLinkResponse(this);
         }
     }

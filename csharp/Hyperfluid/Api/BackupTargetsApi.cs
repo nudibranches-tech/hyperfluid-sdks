@@ -81,6 +81,21 @@ public interface IBackupTargetsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="backupTargetId">The <c>backup_target_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BackupTargetVolumePointsResponse> ListVolumePointsAsync(
+        Guid organizationId,
+        Guid backupTargetId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -164,6 +179,18 @@ public interface IBackupTargetsApiWithRawResponse
         Guid organizationId,
         Guid backupTargetId,
         PatchBackupTargetCrdRequestBody patchBackupTargetCrdRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBackupTargetsApi.ListVolumePointsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="backupTargetId">The <c>backup_target_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BackupTargetVolumePointsResponse>> ListVolumePointsAsync(
+        Guid organizationId,
+        Guid backupTargetId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -259,6 +286,20 @@ public sealed partial class BackupTargetsApi : IBackupTargetsApi
             requestOptions,
             cancellationToken
         );
+
+    /// <inheritdoc/>
+    public async Task<BackupTargetVolumePointsResponse> ListVolumePointsAsync(
+        Guid organizationId,
+        Guid backupTargetId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListVolumePointsAsync(organizationId, backupTargetId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public async Task<List<BackupTargetResponse>> ListAsync(
@@ -466,6 +507,47 @@ public sealed class BackupTargetsApiWithRawResponse : IBackupTargetsApiWithRawRe
             HyperfluidJsonContext.Default.PatchBackupTargetCrdRequestBody
         );
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BackupTargetVolumePointsResponse>> ListVolumePointsAsync(
+        Guid organizationId,
+        Guid backupTargetId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var backupTargetIdSegment = ApiRequest.EncodePathParam(
+            "backup_target_id",
+            backupTargetId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/backup-targets/{backupTargetIdSegment}/volume-points",
+            "backup_targets.list_volume_points"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BackupTargetVolumePointsResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

@@ -6,6 +6,7 @@ use super::{
     file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
     resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
+    volume_backup_input::VolumeBackupInput,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -115,6 +116,8 @@ pub struct CreateContainerAppCrdRequestBody {
     /// Tags shown on the app: at most 20, none blank, each at most 64 characters.
     pub tags: Option<Vec<String>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -153,6 +156,7 @@ impl CreateContainerAppCrdRequestBody {
             secret_refs: None,
             slug: None,
             tags: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -436,6 +440,20 @@ impl CreateContainerAppCrdRequestBody {
         self.tags = Some(tags.into());
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
@@ -470,6 +488,7 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
         let field_26 = fields.optional("secret_refs")?;
         let field_27 = fields.nullable("slug")?;
         let field_28 = fields.optional("tags")?;
+        let field_29 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -501,6 +520,7 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
             secret_refs: field_26,
             slug: field_27,
             tags: field_28,
+            volume_backup: field_29,
             extra: rest,
         })
     }
@@ -540,6 +560,7 @@ impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "secret_refs", &self.secret_refs)?;
         crate::models::codec::put_some(out, "slug", &self.slug)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

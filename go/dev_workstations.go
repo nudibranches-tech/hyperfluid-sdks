@@ -9,6 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
+// DevWorkstationsDeleteDevWorkstationOptions carries the optional query and header parameters of
+// [DevWorkstations.DeleteDevWorkstation]. Leave a field nil to omit it.
+type DevWorkstationsDeleteDevWorkstationOptions struct {
+	// Delete the workstation without taking the final restore point of its workspace
+	// (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`.
+	SkipFinalBackup *bool
+}
+
 // DevWorkstations groups the dev workstations operations of the Hyperfluid API.
 type DevWorkstations struct {
 	client *Client
@@ -39,6 +47,9 @@ func (a *DevWorkstations) CreateDevWorkstation(ctx context.Context, createDevWor
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createDevWorkstationRequest)
@@ -65,12 +76,17 @@ func (a *DevWorkstations) RetrieveDevWorkstation(ctx context.Context, id uuid.UU
 }
 
 // DeleteDevWorkstation sends DELETE /api/dev/workstations/{id}.
-func (a *DevWorkstations) DeleteDevWorkstation(ctx context.Context, id uuid.UUID, opts ...RequestOption) error {
+func (a *DevWorkstations) DeleteDevWorkstation(ctx context.Context, id uuid.UUID, options *DevWorkstationsDeleteDevWorkstationOptions, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/dev/workstations/{id}", opts)
 	req.SetStyledPathParam("id", id, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.SkipFinalBackup != nil {
+		req.SetQueryParam("skip_final_backup", formatBool(*options.SkipFinalBackup))
 	}
 	return a.client.execute(ctx, req, nil)
 }

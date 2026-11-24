@@ -31,6 +31,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class StorageZoneView {
+    @JsonProperty("bucket_options")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ZoneBucketOptions> bucketOptions = JsonField.missing();
+
     @JsonProperty("description")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
@@ -83,6 +87,7 @@ public final class StorageZoneView {
     private StorageZoneView() {}
 
     private StorageZoneView(Builder builder) {
+        this.bucketOptions = builder.bucketOptions;
         this.description = builder.description;
         this.driver = builder.driver;
         this.enabled = builder.enabled;
@@ -116,6 +121,7 @@ public final class StorageZoneView {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.bucketOptions = bucketOptions;
         builder.description = description;
         builder.driver = driver;
         builder.enabled = enabled;
@@ -132,6 +138,15 @@ public final class StorageZoneView {
         builder.zoneId = zoneId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code bucket_options} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ZoneBucketOptions> bucketOptions() {
+        return bucketOptions.asOptional();
     }
 
     /**
@@ -305,7 +320,8 @@ public final class StorageZoneView {
             return false;
         }
         StorageZoneView that = (StorageZoneView) o;
-        return Objects.equals(description, that.description)
+        return Objects.equals(bucketOptions, that.bucketOptions)
+                && Objects.equals(description, that.description)
                 && Objects.equals(driver, that.driver)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(endpoint, that.endpoint)
@@ -325,6 +341,7 @@ public final class StorageZoneView {
     @Override
     public int hashCode() {
         return Objects.hash(
+                bucketOptions,
                 description,
                 driver,
                 enabled,
@@ -345,7 +362,9 @@ public final class StorageZoneView {
     @Override
     public String toString() {
         return "StorageZoneView{"
-                + "description="
+                + "bucketOptions="
+                + bucketOptions
+                + ", description="
                 + description
                 + ", driver="
                 + driver
@@ -380,6 +399,7 @@ public final class StorageZoneView {
 
     /** Builds {@link StorageZoneView}. */
     public static final class Builder {
+        private JsonField<ZoneBucketOptions> bucketOptions = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
         private BackendDriver driver;
         private Boolean enabled;
@@ -397,6 +417,17 @@ public final class StorageZoneView {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code bucket_options} property.
+         *
+         * @param bucketOptions the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bucketOptions(ZoneBucketOptions bucketOptions) {
+            this.bucketOptions = JsonField.ofNullable(bucketOptions);
+            return this;
+        }
 
         /**
          * The {@code description} property.

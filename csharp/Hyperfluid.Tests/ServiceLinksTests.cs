@@ -14,7 +14,7 @@ public class ServiceLinksTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"links\":[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfKeyValueCache\",\"name\":\"sample\"}}],\"services\":[{\"exposed\":false,\"kind\":\"Pipeline\",\"name\":\"sample\"}]}"
+            "{\"links\":[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfKeyValueCache\",\"name\":\"sample\"},\"target_port_names\":[\"sample\"]}],\"services\":[{\"exposed\":false,\"kind\":\"Pipeline\",\"name\":\"sample\"}]}"
         );
         await mock.Client.ServiceLinks.RetrieveOrganizationHarborEnvironmentMapAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -35,7 +35,7 @@ public class ServiceLinksTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"}}]"
+            "[{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"},\"target_port_names\":[\"sample\"]}]"
         );
         await mock.Client.ServiceLinks.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -56,7 +56,7 @@ public class ServiceLinksTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"}}"
+            "{\"consumer\":{\"kind\":\"DevWorkstation\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"HfRabbitMq\",\"name\":\"sample\"},\"target_port_names\":[\"sample\"]}"
         );
         await mock.Client.ServiceLinks.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

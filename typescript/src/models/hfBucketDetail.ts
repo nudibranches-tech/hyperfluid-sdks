@@ -7,9 +7,21 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type BucketTagsView, BucketTagsViewSerializer } from "./bucketTagsView.js";
+import {
+  type ConfigAppliedView,
+  ConfigAppliedViewSerializer,
+} from "./configAppliedView.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
 
 export interface HfBucketDetail {
+  /**
+   * The bucket is under Object Lock and the platform backs up its backend
+   * (`Managed` coverage), but that copy keeps neither the retention, the
+   * legal holds nor the previous versions: a restore would not be locked
+   * as the bucket is. False for a bucket the platform does not back up.
+   */
+  backupLockMetadataNotPreserved?: boolean | undefined;
   /**
    * Tenant-prefixed bucket name materialized by the operator on RGW
    * (i.e. `.status.bucket_name`). Equals `name` for non-prefixed
@@ -18,6 +30,7 @@ export interface HfBucketDetail {
    * has not yet stamped the status field.
    */
   bucketName?: string | null | undefined;
+  configApplied: ConfigAppliedView;
   createdAt: string;
   /**
    * True once the bucket is being deleted (the HFBucket has a
@@ -95,6 +108,7 @@ export interface HfBucketDetail {
   sizeBytes?: number | null | undefined;
   source?: ResourceOrigin | null | undefined;
   statusMessage?: string | null | undefined;
+  tags: BucketTagsView;
   /** Storage zone the bucket lives in (`"default"` for the primary). */
   zoneId: string;
   /**
@@ -116,7 +130,9 @@ export const HfBucketDetailSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "backup_lock_metadata_not_preserved",
         "bucket_name",
+        "config_applied",
         "created_at",
         "deleting",
         "endpoint",
@@ -136,14 +152,27 @@ export const HfBucketDetailSerializer = {
         "size_bytes",
         "source",
         "status_message",
+        "tags",
         "zone_id",
         "zone_name",
         "zone_tier",
       ]),
+      backupLockMetadataNotPreserved:
+        json["backup_lock_metadata_not_preserved"] != null
+          ? decodeBoolean(
+              json["backup_lock_metadata_not_preserved"],
+              path,
+              "backup_lock_metadata_not_preserved"
+            )
+          : undefined,
       bucketName:
         json["bucket_name"] != null
           ? decodeString(json["bucket_name"], path, "bucket_name")
           : json["bucket_name"],
+      configApplied: ConfigAppliedViewSerializer.parse(
+        json["config_applied"],
+        decodePath(path, "config_applied")
+      ),
       createdAt: decodeString(json["created_at"], path, "created_at"),
       deleting:
         json["deleting"] != null
@@ -200,6 +229,7 @@ export const HfBucketDetailSerializer = {
         json["status_message"] != null
           ? decodeString(json["status_message"], path, "status_message")
           : json["status_message"],
+      tags: BucketTagsViewSerializer.parse(json["tags"], decodePath(path, "tags")),
       zoneId: decodeString(json["zone_id"], path, "zone_id"),
       zoneName:
         json["zone_name"] != null
@@ -215,7 +245,9 @@ export const HfBucketDetailSerializer = {
   serialize(value: HfBucketDetail): any {
     return {
       ...extraProperties(value, [
+        "backupLockMetadataNotPreserved",
         "bucketName",
+        "configApplied",
         "createdAt",
         "deleting",
         "endpoint",
@@ -235,11 +267,14 @@ export const HfBucketDetailSerializer = {
         "sizeBytes",
         "source",
         "statusMessage",
+        "tags",
         "zoneId",
         "zoneName",
         "zoneTier",
       ]),
+      backup_lock_metadata_not_preserved: value.backupLockMetadataNotPreserved,
       bucket_name: value.bucketName,
+      config_applied: ConfigAppliedViewSerializer.serialize(value.configApplied),
       created_at: value.createdAt,
       deleting: value.deleting,
       endpoint: value.endpoint,
@@ -262,6 +297,7 @@ export const HfBucketDetailSerializer = {
           ? ResourceOriginSerializer.serialize(value.source)
           : value.source,
       status_message: value.statusMessage,
+      tags: BucketTagsViewSerializer.serialize(value.tags),
       zone_id: value.zoneId,
       zone_name: value.zoneName,
       zone_tier: value.zoneTier,

@@ -57,7 +57,9 @@ func (a *ServiceLinks) Create(ctx context.Context, organizationID uuid.UUID, har
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createServiceLinkRequestBody)
 	var out ServiceLinkResponse
@@ -77,6 +79,7 @@ func (a *ServiceLinks) Delete(ctx context.Context, organizationID uuid.UUID, har
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }

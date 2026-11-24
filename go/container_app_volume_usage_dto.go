@@ -8,6 +8,8 @@ import "encoding/json"
 //
 // One persistent volume of a container app with its current fill.
 type ContainerAppVolumeUsageDto struct {
+	Backup *VolumeBackupCoverageResponse `json:"backup,omitempty"`
+
 	// The filesystem's capacity in bytes — a little under `size`, the
 	// filesystem keeps its own overhead. `null` without a recent sample.
 	CapacityBytes *int64 `json:"capacity_bytes,omitempty"`
@@ -62,7 +64,7 @@ func (v *ContainerAppVolumeUsageDto) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "capacity_bytes", "claim_name", "effective_storage_class", "effective_volume_backend", "mount_path", "name", "size", "storage_class", "usage_percent", "used_bytes", "volume_backend")
+	v.ExtraFields = extraFields(fields, "backup", "capacity_bytes", "claim_name", "effective_storage_class", "effective_volume_backend", "mount_path", "name", "size", "storage_class", "usage_percent", "used_bytes", "volume_backend")
 	return nil
 }
 

@@ -5,6 +5,14 @@ import {
   ContainerAppsUsageResponseSerializer,
 } from "../models/containerAppsUsageResponse.js";
 import type { MetricsRange } from "../models/metricsRange.js";
+import {
+  type VirtualMachinesUsageResponse,
+  VirtualMachinesUsageResponseSerializer,
+} from "../models/virtualMachinesUsageResponse.js";
+import {
+  type VolumesUsageResponse,
+  VolumesUsageResponseSerializer,
+} from "../models/volumesUsageResponse.js";
 import { MonitoringHarborsGithubRunners } from "./monitoringHarborsGithubRunners.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
@@ -15,6 +23,11 @@ import {
 
 /** The query and header parameters of `retrieveContainerAppsUsage`. */
 export interface MonitoringHarborsRetrieveContainerAppsUsageOptions {
+  range?: MetricsRange | undefined;
+}
+
+/** The query and header parameters of `retrieveVirtualMachinesUsage`. */
+export interface MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
   range?: MetricsRange | undefined;
 }
 
@@ -48,6 +61,48 @@ export class MonitoringHarbors {
     return request.send(
       this.requestCtx,
       ContainerAppsUsageResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** CPU and memory of every virtual machine of an environment. */
+  public retrieveVirtualMachinesUsage(
+    organizationId: string,
+    harborId: string,
+    options?: MonitoringHarborsRetrieveVirtualMachinesUsageOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<VirtualMachinesUsageResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("range", options?.range);
+    return request.send(
+      this.requestCtx,
+      VirtualMachinesUsageResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** Current fill of every volume of an environment. */
+  public retrieveVolumesUsage(
+    organizationId: string,
+    harborId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<VolumesUsageResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      VolumesUsageResponseSerializer.parse,
       requestOptions
     );
   }

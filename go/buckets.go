@@ -92,6 +92,9 @@ func (a *Buckets) Delete(ctx context.Context, harborID uuid.UUID, bucketName str
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }
@@ -102,6 +105,7 @@ func (a *Buckets) Update(ctx context.Context, harborID uuid.UUID, bucketName str
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.SetPathParam("bucket_name", bucketName)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 	}
@@ -215,6 +219,167 @@ func (a *Buckets) ListCredentials(ctx context.Context, harborID uuid.UUID, bucke
 		"409": errorSchema[APIErrorBody],
 	}
 	var out BucketCredentials
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveLifecycle sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle.
+func (a *Buckets) RetrieveLifecycle(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*BucketLifecycleResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out BucketLifecycleResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateLifecycle sends PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle.
+//
+// Replaces the bucket's lifecycle rules. A rule that deletes previous
+// versions, or expires anything on a locked bucket, also needs
+// `bucket:protection_update`. The answer comes once the backend holds the
+// rules.
+func (a *Buckets) UpdateLifecycle(ctx context.Context, harborID uuid.UUID, bucketName string, setBucketLifecycleRequest SetBucketLifecycleRequest, opts ...RequestOption) (*BucketLifecycleResponse, error) {
+	req := newRequest(http.MethodPut, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setBucketLifecycleRequest)
+	var out BucketLifecycleResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteLifecycle sends DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle.
+//
+// Removes every lifecycle rule of the bucket. Allowed while the
+// organization's storage is frozen: removing a rule only keeps data. With
+// the zone's lifecycle unavailable or the rules refused, the setting is
+// removed altogether, so the bucket's other changes stop waiting on it.
+func (a *Buckets) DeleteLifecycle(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*BucketLifecycleResponse, error) {
+	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	var out BucketLifecycleResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveObjectLock sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock.
+func (a *Buckets) RetrieveObjectLock(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*BucketObjectLockResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out BucketObjectLockResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateObjectLock sends PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock.
+//
+// Sets or clears the default retention of a locked bucket. The lock itself
+// cannot be removed: there is no DELETE.
+func (a *Buckets) UpdateObjectLock(ctx context.Context, harborID uuid.UUID, bucketName string, setBucketObjectLockRequest SetBucketObjectLockRequest, opts ...RequestOption) (*BucketObjectLockResponse, error) {
+	req := newRequest(http.MethodPut, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setBucketObjectLockRequest)
+	var out BucketObjectLockResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteTags sends DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags.
+//
+// Removes the bucket's tags. With the zone's tagging available the tag set
+// is emptied; with it unavailable (a create-time tag set the zone refused)
+// the setting is removed altogether, so the bucket's other changes stop
+// waiting on it.
+func (a *Buckets) DeleteTags(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// RetrieveVersioning sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning.
+func (a *Buckets) RetrieveVersioning(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*BucketVersioningResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out BucketVersioningResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateVersioning sends PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning.
+//
+// Enables or suspends versioning, or (`unset`) removes a versioning setting
+// the backend never held. The answer comes once the storage backend holds
+// the new state, so the returned status is the applied one.
+func (a *Buckets) UpdateVersioning(ctx context.Context, harborID uuid.UUID, bucketName string, setBucketVersioningRequest SetBucketVersioningRequest, opts ...RequestOption) (*BucketVersioningResponse, error) {
+	req := newRequest(http.MethodPut, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetPathParam("bucket_name", bucketName)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setBucketVersioningRequest)
+	var out BucketVersioningResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

@@ -26,6 +26,7 @@ from ..models import (
     ResourceTier,
     ResourceTierLiteral,
     SecretRefInput,
+    VolumeBackupInput,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -36,6 +37,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
@@ -51,6 +53,7 @@ if t.TYPE_CHECKING:
         InitContainerInputParam,
         PersistenceInputParam,
         SecretRefInputParam,
+        VolumeBackupInputParam,
     )
 
 
@@ -101,13 +104,16 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         organization_id: UUID,
         app_id: UUID,
         *,
+        skip_final_backup: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`."""
+        """`DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
+
+        :param skip_final_backup: Delete the app without taking the final restore point of its volumes (ADR-0063 D9). The volumes are lost with the app. Audited. Defaults to `false`."""
         await self._request(
             ApiRequest(
                 method="delete",
@@ -118,6 +124,11 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                     ),
                     "app_id": encode_path_param("app_id", app_id, "simple", False),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "skip_final_backup": skip_final_backup,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -177,6 +188,10 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET,
         resource_version: str | None | Unset = UNSET,
         secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam]
+        | None
+        | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
         | None
         | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -248,6 +263,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         resource_tier=resource_tier,
                         resource_version=resource_version,
                         secret_refs=secret_refs,
+                        volume_backup=volume_backup,
                     ),
                     PatchContainerAppCrdRequestBody,
                 ),
@@ -336,6 +352,10 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None = None,
         slug: str | None | Unset = UNSET,
         tags: list[str] | None = None,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -404,6 +424,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         secret_refs=secret_refs,
                         slug=slug,
                         tags=tags,
+                        volume_backup=volume_backup,
                     ),
                     CreateContainerAppCrdRequestBody,
                 ),
@@ -477,13 +498,16 @@ class ContainerAppsCrd(ApiBaseSync):
         organization_id: UUID,
         app_id: UUID,
         *,
+        skip_final_backup: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`."""
+        """`DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
+
+        :param skip_final_backup: Delete the app without taking the final restore point of its volumes (ADR-0063 D9). The volumes are lost with the app. Audited. Defaults to `false`."""
         self._request(
             ApiRequest(
                 method="delete",
@@ -494,6 +518,11 @@ class ContainerAppsCrd(ApiBaseSync):
                     ),
                     "app_id": encode_path_param("app_id", app_id, "simple", False),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "skip_final_backup": skip_final_backup,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -553,6 +582,10 @@ class ContainerAppsCrd(ApiBaseSync):
         resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET,
         resource_version: str | None | Unset = UNSET,
         secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam]
+        | None
+        | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
         | None
         | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -624,6 +657,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         resource_tier=resource_tier,
                         resource_version=resource_version,
                         secret_refs=secret_refs,
+                        volume_backup=volume_backup,
                     ),
                     PatchContainerAppCrdRequestBody,
                 ),
@@ -712,6 +746,10 @@ class ContainerAppsCrd(ApiBaseSync):
         secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None = None,
         slug: str | None | Unset = UNSET,
         tags: list[str] | None = None,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -780,6 +818,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         secret_refs=secret_refs,
                         slug=slug,
                         tags=tags,
+                        volume_backup=volume_backup,
                     ),
                     CreateContainerAppCrdRequestBody,
                 ),

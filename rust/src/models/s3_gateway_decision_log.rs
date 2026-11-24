@@ -1,4 +1,5 @@
 // this file is @generated
+use super::s3_versioned_key::S3VersionedKey;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -23,6 +24,9 @@ pub struct S3GatewayDecisionLog {
 
     pub denied_keys: Vec<String>,
 
+    /// The subset of `versions` a multi-delete's policy refused.
+    pub denied_versions: Option<Vec<S3VersionedKey>>,
+
     pub object: Option<String>,
 
     pub obligations: std::collections::HashMap<String, serde_json::Value>,
@@ -35,6 +39,12 @@ pub struct S3GatewayDecisionLog {
 
     pub reason: String,
 
+    /// The Object Lock state the request asked for (`mode`, `retain_until`,
+    /// `retain_days`, `legal_hold`), as s0 put it in the input: present on a
+    /// retention or legal-hold request and on a write carrying the inline
+    /// lock headers, so the record names the hold or the period.
+    pub requested_retention: Option<std::collections::HashMap<String, serde_json::Value>>,
+
     pub span_id: Option<String>,
 
     pub subject: String,
@@ -42,6 +52,9 @@ pub struct S3GatewayDecisionLog {
     pub tenant: String,
 
     pub trace_id: Option<String>,
+
+    /// The (key, version) pairs a versioned delete named.
+    pub versions: Option<Vec<S3VersionedKey>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -76,16 +89,19 @@ impl S3GatewayDecisionLog {
             decision_id: decision_id.into(),
             delete_keys: None,
             denied_keys,
+            denied_versions: None,
             object: None,
             obligations,
             organization_id,
             outcome: outcome.into(),
             prefix: None,
             reason: reason.into(),
+            requested_retention: None,
             span_id: None,
             subject: subject.into(),
             tenant: tenant.into(),
             trace_id: None,
+            versions: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -104,16 +120,19 @@ impl crate::models::codec::Decode for S3GatewayDecisionLog {
         let field_7 = fields.required("decision_id")?;
         let field_8 = fields.optional("delete_keys")?;
         let field_9 = fields.required("denied_keys")?;
-        let field_10 = fields.optional("object")?;
-        let field_11 = fields.required("obligations")?;
-        let field_12 = fields.required("organization_id")?;
-        let field_13 = fields.required("outcome")?;
-        let field_14 = fields.optional("prefix")?;
-        let field_15 = fields.required("reason")?;
-        let field_16 = fields.optional("span_id")?;
-        let field_17 = fields.required("subject")?;
-        let field_18 = fields.required("tenant")?;
-        let field_19 = fields.optional("trace_id")?;
+        let field_10 = fields.optional("denied_versions")?;
+        let field_11 = fields.optional("object")?;
+        let field_12 = fields.required("obligations")?;
+        let field_13 = fields.required("organization_id")?;
+        let field_14 = fields.required("outcome")?;
+        let field_15 = fields.optional("prefix")?;
+        let field_16 = fields.required("reason")?;
+        let field_17 = fields.optional("requested_retention")?;
+        let field_18 = fields.optional("span_id")?;
+        let field_19 = fields.required("subject")?;
+        let field_20 = fields.required("tenant")?;
+        let field_21 = fields.optional("trace_id")?;
+        let field_22 = fields.optional("versions")?;
         let rest = fields.rest()?;
         Ok(Self {
             action: field_0,
@@ -126,16 +145,19 @@ impl crate::models::codec::Decode for S3GatewayDecisionLog {
             decision_id: field_7,
             delete_keys: field_8,
             denied_keys: field_9,
-            object: field_10,
-            obligations: field_11,
-            organization_id: field_12,
-            outcome: field_13,
-            prefix: field_14,
-            reason: field_15,
-            span_id: field_16,
-            subject: field_17,
-            tenant: field_18,
-            trace_id: field_19,
+            denied_versions: field_10,
+            object: field_11,
+            obligations: field_12,
+            organization_id: field_13,
+            outcome: field_14,
+            prefix: field_15,
+            reason: field_16,
+            requested_retention: field_17,
+            span_id: field_18,
+            subject: field_19,
+            tenant: field_20,
+            trace_id: field_21,
+            versions: field_22,
             extra: rest,
         })
     }
@@ -156,16 +178,19 @@ impl crate::models::codec::Encode for S3GatewayDecisionLog {
         out.put("decision_id", &self.decision_id)?;
         crate::models::codec::put_some(out, "delete_keys", &self.delete_keys)?;
         out.put("denied_keys", &self.denied_keys)?;
+        crate::models::codec::put_some(out, "denied_versions", &self.denied_versions)?;
         crate::models::codec::put_some(out, "object", &self.object)?;
         out.put("obligations", &self.obligations)?;
         out.put("organization_id", &self.organization_id)?;
         out.put("outcome", &self.outcome)?;
         crate::models::codec::put_some(out, "prefix", &self.prefix)?;
         out.put("reason", &self.reason)?;
+        crate::models::codec::put_some(out, "requested_retention", &self.requested_retention)?;
         crate::models::codec::put_some(out, "span_id", &self.span_id)?;
         out.put("subject", &self.subject)?;
         out.put("tenant", &self.tenant)?;
         crate::models::codec::put_some(out, "trace_id", &self.trace_id)?;
+        crate::models::codec::put_some(out, "versions", &self.versions)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

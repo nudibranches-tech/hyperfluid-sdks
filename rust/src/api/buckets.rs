@@ -138,7 +138,7 @@ impl Buckets {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500, 503).
     pub fn delete(&self, harbor_id: uuid::Uuid, bucket_name: &str) -> crate::api::Call<()> {
         crate::request::Request::new(
             http::Method::DELETE,
@@ -154,7 +154,7 @@ impl Buckets {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
     pub fn update(
         &self,
         harbor_id: uuid::Uuid,
@@ -309,6 +309,190 @@ impl Buckets {
         )
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_lifecycle(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+    ) -> crate::api::Call<crate::models::BucketLifecycleResponse> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Replaces the bucket's lifecycle rules. A rule that deletes previous
+    /// versions, or expires anything on a locked bucket, also needs
+    /// `bucket:protection_update`. The answer comes once the backend holds the
+    /// rules.
+    ///
+    /// `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 503).
+    pub fn update_lifecycle(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        set_bucket_lifecycle_request: crate::models::SetBucketLifecycleRequest,
+    ) -> crate::api::Call<crate::models::BucketLifecycleResponse> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_body_param(set_bucket_lifecycle_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Removes every lifecycle rule of the bucket. Allowed while the
+    /// organization's storage is frozen: removing a rule only keeps data. With
+    /// the zone's lifecycle unavailable or the rules refused, the setting is
+    /// removed altogether, so the bucket's other changes stop waiting on it.
+    ///
+    /// `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
+    pub fn delete_lifecycle(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+    ) -> crate::api::Call<crate::models::BucketLifecycleResponse> {
+        crate::request::Request::new(
+            http::Method::DELETE,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_object_lock(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+    ) -> crate::api::Call<crate::models::BucketObjectLockResponse> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Sets or clears the default retention of a locked bucket. The lock itself
+    /// cannot be removed: there is no DELETE.
+    ///
+    /// `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 503).
+    pub fn update_object_lock(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        set_bucket_object_lock_request: crate::models::SetBucketObjectLockRequest,
+    ) -> crate::api::Call<crate::models::BucketObjectLockResponse> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_body_param(set_bucket_object_lock_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Removes the bucket's tags. With the zone's tagging available the tag set
+    /// is emptied; with it unavailable (a create-time tag set the zone refused)
+    /// the setting is removed altogether, so the bucket's other changes stop
+    /// waiting on it.
+    ///
+    /// `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
+    pub fn delete_tags(&self, harbor_id: uuid::Uuid, bucket_name: &str) -> crate::api::Call<()> {
+        crate::request::Request::new(
+            http::Method::DELETE,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_versioning(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+    ) -> crate::api::Call<crate::models::BucketVersioningResponse> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Enables or suspends versioning, or (`unset`) removes a versioning setting
+    /// the backend never held. The answer comes once the storage backend holds
+    /// the new state, so the returned status is the applied one.
+    ///
+    /// `PUT /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
+    pub fn update_versioning(
+        &self,
+        harbor_id: uuid::Uuid,
+        bucket_name: &str,
+        set_bucket_versioning_request: crate::models::SetBucketVersioningRequest,
+    ) -> crate::api::Call<crate::models::BucketVersioningResponse> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_path_param("bucket_name", bucket_name)
+        .with_body_param(set_bucket_versioning_request)
         .with_options(&self.options)
         .json(&self.cfg)
     }

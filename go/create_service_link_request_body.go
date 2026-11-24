@@ -10,6 +10,12 @@ type CreateServiceLinkRequestBody struct {
 
 	Target ServiceRef `json:"target"`
 
+	// The ports of a virtual machine target this link opens, by the names the
+	// VM declares them under. A virtual machine target needs this or a
+	// non-empty `target_ports`: a link opens the explicit list it was created
+	// with, never every declared port and never one declared later.
+	TargetPortNames []string `json:"target_port_names,omitempty"`
+
 	// Specific target ports to open. Empty ⇒ the operator resolves the default
 	// (a ContainerApp's primary port, or a fixed-port kind's known port).
 	TargetPorts []ServiceLinkPort `json:"target_ports,omitempty"`
@@ -29,7 +35,7 @@ func (v *CreateServiceLinkRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "consumer", "target", "target_ports")
+	v.ExtraFields = extraFields(fields, "consumer", "target", "target_port_names", "target_ports")
 	return nil
 }
 

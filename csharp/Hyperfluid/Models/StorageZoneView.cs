@@ -14,6 +14,10 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record StorageZoneView
 {
+    /// <summary>The <c>bucket_options</c> property.</summary>
+    [JsonPropertyName("bucket_options")]
+    public ZoneBucketOptions? BucketOptions { get; init; }
+
     /// <summary>The <c>description</c> property.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -116,6 +120,7 @@ public sealed partial record StorageZoneView
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(StorageZoneView? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(BucketOptions, other.BucketOptions)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Driver, other.Driver)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
@@ -136,6 +141,7 @@ public sealed partial record StorageZoneView
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(BucketOptions));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Driver));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));

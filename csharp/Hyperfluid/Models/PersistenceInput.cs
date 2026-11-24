@@ -39,6 +39,16 @@ public sealed partial record PersistenceInput
     public required string Name { get; init; }
 
     /// <summary>
+    /// A restore point (<c>GET /volume-backups</c>) of an app's volume to create this volume from.
+    /// The restore is started before the app and holds the volume until it is done, so the app
+    /// starts on the restored data. Needs <c>volume_backup:restore</c>; <c>400</c> when the volume is
+    /// smaller than the point (<c>restore_size_bytes</c>) or <c>perReplica</c>, <c>409</c> when the point is
+    /// not complete. Not stored in the app.
+    /// </summary>
+    [JsonPropertyName("restore_from")]
+    public string? RestoreFrom { get; init; }
+
+    /// <summary>
     /// K8s storage quantity, e.g. <c>"10Gi"</c>, <c>"500Mi"</c>.
     /// </summary>
     [JsonPropertyName("size")]
@@ -76,6 +86,7 @@ public sealed partial record PersistenceInput
         && global::Hyperfluid.Equality.Equal(Access, other.Access)
         && global::Hyperfluid.Equality.Equal(MountPath, other.MountPath)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(RestoreFrom, other.RestoreFrom)
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
         && global::Hyperfluid.Equality.Equal(StorageClass, other.StorageClass)
         && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
@@ -88,6 +99,7 @@ public sealed partial record PersistenceInput
         hash.Add(global::Hyperfluid.Equality.Hash(Access));
         hash.Add(global::Hyperfluid.Equality.Hash(MountPath));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(RestoreFrom));
         hash.Add(global::Hyperfluid.Equality.Hash(Size));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageClass));
         hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));

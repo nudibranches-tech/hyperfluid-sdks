@@ -14,7 +14,7 @@ public class SecurityPoliciesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"policies\":[{\"policy\":\"container_apps_command_override\",\"value\":{\"type\":\"bool\",\"value\":true}}]}"
+            "{\"policies\":[{\"policy\":\"red_team_scheduled_runs\",\"value\":{\"type\":\"bool\",\"value\":true}}]}"
         );
         await mock.Client.SecurityPolicies.ListAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         Assert.Equal(

@@ -53,6 +53,8 @@ class QuotaProfileResponse(BaseModel):
 
     max_ram_gb: int
 
+    max_red_team_runs_monthly: int
+
     max_service_accounts: int
 
     max_storage_gb: int

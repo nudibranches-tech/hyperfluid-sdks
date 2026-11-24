@@ -23,6 +23,14 @@ export interface PersistenceInput {
    * or end with a hyphen).
    */
   name: string;
+  /**
+   * A restore point (`GET /volume-backups`) of an app's volume to create this volume from.
+   * The restore is started before the app and holds the volume until it is done, so the app
+   * starts on the restored data. Needs `volume_backup:restore`; `400` when the volume is
+   * smaller than the point (`restore_size_bytes`) or `perReplica`, `409` when the point is
+   * not complete. Not stored in the app.
+   */
+  restoreFrom?: string | null | undefined;
   /** K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`. */
   size: string;
   /**
@@ -52,6 +60,7 @@ export const PersistenceInputSerializer = {
         "access",
         "mount_path",
         "name",
+        "restore_from",
         "size",
         "storage_class",
         "volume_backend",
@@ -62,6 +71,10 @@ export const PersistenceInputSerializer = {
           : json["access"],
       mountPath: decodeString(json["mount_path"], path, "mount_path"),
       name: decodeString(json["name"], path, "name"),
+      restoreFrom:
+        json["restore_from"] != null
+          ? decodeString(json["restore_from"], path, "restore_from")
+          : json["restore_from"],
       size: decodeString(json["size"], path, "size"),
       storageClass:
         json["storage_class"] != null
@@ -80,6 +93,7 @@ export const PersistenceInputSerializer = {
         "access",
         "mountPath",
         "name",
+        "restoreFrom",
         "size",
         "storageClass",
         "volumeBackend",
@@ -90,6 +104,7 @@ export const PersistenceInputSerializer = {
           : value.access,
       mount_path: value.mountPath,
       name: value.name,
+      restore_from: value.restoreFrom,
       size: value.size,
       storage_class: value.storageClass,
       volume_backend: value.volumeBackend,

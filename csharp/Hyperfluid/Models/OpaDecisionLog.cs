@@ -20,6 +20,10 @@ public sealed partial record OpaDecisionLog
     [JsonPropertyName("decision_id")]
     public required string DecisionId { get; init; }
 
+    /// <summary>The <c>delegated</c> property.</summary>
+    [JsonPropertyName("delegated")]
+    public IReadOnlyDictionary<string, JsonNode>? Delegated { get; init; }
+
     /// <summary>The <c>erased</c> property.</summary>
     [JsonPropertyName("erased")]
     public IReadOnlyList<string>? Erased { get; init; }
@@ -99,6 +103,7 @@ public sealed partial record OpaDecisionLog
         other is not null
         && global::Hyperfluid.Equality.Equal(Bundles, other.Bundles)
         && global::Hyperfluid.Equality.Equal(DecisionId, other.DecisionId)
+        && global::Hyperfluid.Equality.Equal(Delegated, other.Delegated)
         && global::Hyperfluid.Equality.Equal(Erased, other.Erased)
         && global::Hyperfluid.Equality.Equal(Gate, other.Gate)
         && global::Hyperfluid.Equality.Equal(Gateway, other.Gateway)
@@ -124,6 +129,7 @@ public sealed partial record OpaDecisionLog
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Bundles));
         hash.Add(global::Hyperfluid.Equality.Hash(DecisionId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Delegated));
         hash.Add(global::Hyperfluid.Equality.Hash(Erased));
         hash.Add(global::Hyperfluid.Equality.Hash(Gate));
         hash.Add(global::Hyperfluid.Equality.Hash(Gateway));

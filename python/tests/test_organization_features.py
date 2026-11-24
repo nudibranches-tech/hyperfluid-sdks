@@ -11,7 +11,7 @@ class OrganizationFeaturesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"features":[{"enabled":false,"feature":"model_serving_enabled"}]}',
+            '{"features":[{"enabled":false,"feature":"kafka_enabled"}]}',
         )
         call(
             client.organization_features.list_org_features,

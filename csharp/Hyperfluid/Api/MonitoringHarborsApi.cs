@@ -39,6 +39,42 @@ public interface IMonitoringHarborsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// CPU and memory of every virtual machine of an environment.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<VirtualMachinesUsageResponse> RetrieveVirtualMachinesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringHarborsRetrieveVirtualMachinesUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Current fill of every volume of an environment.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<VolumesUsageResponse> RetrieveVolumesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>monitoring.harbors</c> operations, returning the status and headers of the response with its body.</summary>
@@ -57,6 +93,32 @@ public interface IMonitoringHarborsApiWithRawResponse
         Guid organizationId,
         Guid harborId,
         MonitoringHarborsRetrieveContainerAppsUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IMonitoringHarborsApi.RetrieveVirtualMachinesUsageAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<VirtualMachinesUsageResponse>> RetrieveVirtualMachinesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringHarborsRetrieveVirtualMachinesUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IMonitoringHarborsApi.RetrieveVolumesUsageAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<VolumesUsageResponse>> RetrieveVolumesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -92,6 +154,35 @@ public sealed partial class MonitoringHarborsApi : IMonitoringHarborsApi
     {
         var response = await WithRawResponse
             .RetrieveContainerAppsUsageAsync(organizationId, harborId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<VirtualMachinesUsageResponse> RetrieveVirtualMachinesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringHarborsRetrieveVirtualMachinesUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveVirtualMachinesUsageAsync(organizationId, harborId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<VolumesUsageResponse> RetrieveVolumesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveVolumesUsageAsync(organizationId, harborId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -152,6 +243,90 @@ public sealed class MonitoringHarborsApiWithRawResponse : IMonitoringHarborsApiW
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ContainerAppsUsageResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<VirtualMachinesUsageResponse>> RetrieveVirtualMachinesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringHarborsRetrieveVirtualMachinesUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/monitoring/harbors/{harborIdSegment}/virtual-machines/usage",
+            "monitoring_harbors.retrieve_virtual_machines_usage"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("range", options?.Range);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.VirtualMachinesUsageResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<VolumesUsageResponse>> RetrieveVolumesUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/monitoring/harbors/{harborIdSegment}/volumes/usage",
+            "monitoring_harbors.retrieve_volumes_usage"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.VolumesUsageResponse,
             requestOptions,
             cancellationToken
         );

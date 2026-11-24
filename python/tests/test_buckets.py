@@ -11,6 +11,9 @@ from hyperfluid.models import (
     AbortMultipartUploadRequest,
     CompleteMultipartUploadRequest,
     PrepareArchiveImportRequest,
+    SetBucketLifecycleRequest,
+    SetBucketObjectLockRequest,
+    SetBucketVersioningRequest,
 )
 
 from perseid_mock import call, decode, mock
@@ -49,7 +52,7 @@ class BucketsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":false,"zone_id":"sample"}',
+            '{"config_applied":{"state":"pending"},"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":true,"tags":{"managed":true},"zone_id":"sample"}',
         )
         call(
             client.buckets.retrieve,
@@ -213,5 +216,144 @@ class BucketsTest(unittest.TestCase):
             requests,
             [
                 "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials"
+            ],
+        )
+
+    def test_retrieve_lifecycle(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}',
+        )
+        call(
+            client.buckets.retrieve_lifecycle,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"
+            ],
+        )
+
+    def test_update_lifecycle(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}',
+        )
+        call(
+            client.buckets.update_lifecycle,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+            body=decode(SetBucketLifecycleRequest, '{"rules":[{"status":"enabled"}]}'),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"
+            ],
+        )
+
+    def test_delete_lifecycle(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}',
+        )
+        call(
+            client.buckets.delete_lifecycle,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"
+            ],
+        )
+
+    def test_retrieve_object_lock(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"available":false,"managed":false,"pending":true,"status":"not_enabled"}',
+        )
+        call(
+            client.buckets.retrieve_object_lock,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock"
+            ],
+        )
+
+    def test_update_object_lock(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"available":false,"managed":false,"pending":true,"status":"not_enabled"}',
+        )
+        call(
+            client.buckets.update_object_lock,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+            body=decode(SetBucketObjectLockRequest, "{}"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock"
+            ],
+        )
+
+    def test_delete_tags(self) -> None:
+        client, requests = mock(204, None, "")
+        call(
+            client.buckets.delete_tags,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/tags"
+            ],
+        )
+
+    def test_retrieve_versioning(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"available":false,"status":"unversioned"}'
+        )
+        call(
+            client.buckets.retrieve_versioning,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning"
+            ],
+        )
+
+    def test_update_versioning(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"available":false,"status":"unversioned"}'
+        )
+        call(
+            client.buckets.update_versioning,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+            body=decode(SetBucketVersioningRequest, '{"status":"suspended"}'),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning"
             ],
         )

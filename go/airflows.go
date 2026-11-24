@@ -143,6 +143,7 @@ func (a *Airflows) CreateCrd(ctx context.Context, organizationID uuid.UUID, harb
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createAirflowCrdRequestBody)

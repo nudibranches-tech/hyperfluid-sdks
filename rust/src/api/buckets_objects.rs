@@ -94,13 +94,32 @@ impl BucketsObjectsDeleteOptions {
 pub struct BucketsObjectsDownloadOptions {
     /// The `key` query parameter.
     pub key: String,
+    /// One version of the object rather than the current one.
+    pub version_id: Option<String>,
 }
 
 impl BucketsObjectsDownloadOptions {
     /// Options with the required parameters set.
     #[must_use]
     pub fn new(key: impl Into<String>) -> Self {
-        Self { key: key.into() }
+        Self {
+            key: key.into(),
+            version_id: None,
+        }
+    }
+
+    /// Sets the `version_id` query parameter.
+    #[must_use]
+    pub fn version_id(mut self, version_id: impl Into<String>) -> Self {
+        self.version_id = Some(version_id.into());
+        self
+    }
+
+    /// Sets the `version_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_version_id(mut self, version_id: Option<String>) -> Self {
+        self.version_id = version_id;
+        self
     }
 }
 
@@ -172,6 +191,12 @@ impl BucketsObjects {
         self
     }
 
+    /// The versions API, with the options of this one.
+    #[must_use]
+    pub fn versions(&self) -> super::BucketsObjectsVersions {
+        super::BucketsObjectsVersions::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`.
     ///
     /// # Errors
@@ -237,7 +262,7 @@ impl BucketsObjects {
         bucket_name: &str,
         options: BucketsObjectsDownloadOptions,
     ) -> crate::api::Call<crate::api::BinaryResponse> {
-        let BucketsObjectsDownloadOptions { key } = options;
+        let BucketsObjectsDownloadOptions { key, version_id } = options;
 
         crate::request::Request::new(
             http::Method::GET,
@@ -246,6 +271,7 @@ impl BucketsObjects {
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_query_param("key", &key)
+        .with_optional_query_param("version_id", version_id)
         .with_options(&self.options)
         .binary(&self.cfg)
     }

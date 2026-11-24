@@ -37,6 +37,9 @@ public interface IDevWorkstationsApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<DevWorkstationResponse> CreateDevWorkstationAsync(
         CreateDevWorkstationRequest createDevWorkstationRequest,
@@ -58,12 +61,16 @@ public interface IDevWorkstationsApi
 
     /// <summary>Calls <c>DELETE /api/dev/workstations/{id}</c>.</summary>
     /// <param name="id">The <c>id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteDevWorkstationAsync(
         Guid id,
+        DevWorkstationsDeleteDevWorkstationOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -193,10 +200,12 @@ public interface IDevWorkstationsApiWithRawResponse
 
     /// <summary><see cref="IDevWorkstationsApi.DeleteDevWorkstationAsync"/>, with the status and headers of the response.</summary>
     /// <param name="id">The <c>id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse> DeleteDevWorkstationAsync(
         Guid id,
+        DevWorkstationsDeleteDevWorkstationOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -318,9 +327,10 @@ public sealed partial class DevWorkstationsApi : IDevWorkstationsApi
     /// <inheritdoc/>
     public Task DeleteDevWorkstationAsync(
         Guid id,
+        DevWorkstationsDeleteDevWorkstationOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteDevWorkstationAsync(id, requestOptions, cancellationToken);
+    ) => WithRawResponse.DeleteDevWorkstationAsync(id, options, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<DevWorkstationResponse> UpdateDevWorkstationAsync(
@@ -450,6 +460,9 @@ public sealed class DevWorkstationsApiWithRawResponse : IDevWorkstationsApiWithR
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createDevWorkstationRequest, HyperfluidJsonContext.Default.CreateDevWorkstationRequest);
@@ -490,6 +503,7 @@ public sealed class DevWorkstationsApiWithRawResponse : IDevWorkstationsApiWithR
     /// <inheritdoc/>
     public Task<ApiResponse> DeleteDevWorkstationAsync(
         Guid id,
+        DevWorkstationsDeleteDevWorkstationOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -504,7 +518,10 @@ public sealed class DevWorkstationsApiWithRawResponse : IDevWorkstationsApiWithR
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("skip_final_backup", options?.SkipFinalBackup);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 

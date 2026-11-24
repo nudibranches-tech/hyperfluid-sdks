@@ -48,7 +48,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":false,"zone_id":"sample"}"#,
+        r#"{"config_applied":{"state":"pending"},"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":true,"tags":{"managed":true},"zone_id":"sample"}"#,
     );
     client
         .buckets()
@@ -196,4 +196,152 @@ async fn list_credentials() {
         .await
         .unwrap();
     assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials"]);
+}
+
+#[tokio::test]
+async fn retrieve_lifecycle() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}"#,
+    );
+    client
+        .buckets()
+        .retrieve_lifecycle(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"]);
+}
+
+#[tokio::test]
+async fn update_lifecycle() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}"#,
+    );
+    client
+        .buckets()
+        .update_lifecycle(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+            decode::<hyperfluid::models::SetBucketLifecycleRequest>(
+                r#"{"rules":[{"status":"enabled"}]}"#,
+            ),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"]);
+}
+
+#[tokio::test]
+async fn delete_lifecycle() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}"#,
+    );
+    client
+        .buckets()
+        .delete_lifecycle(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle"]);
+}
+
+#[tokio::test]
+async fn retrieve_object_lock() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"managed":false,"pending":true,"status":"not_enabled"}"#,
+    );
+    client
+        .buckets()
+        .retrieve_object_lock(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock"]);
+}
+
+#[tokio::test]
+async fn update_object_lock() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"managed":false,"pending":true,"status":"not_enabled"}"#,
+    );
+    client
+        .buckets()
+        .update_object_lock(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+            decode::<hyperfluid::models::SetBucketObjectLockRequest>(r#"{}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock"]);
+}
+
+#[tokio::test]
+async fn delete_tags() {
+    let (client, requests) = mock(204, None, r#""#);
+    client
+        .buckets()
+        .delete_tags(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/tags"]
+    );
+}
+
+#[tokio::test]
+async fn retrieve_versioning() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"status":"unversioned"}"#,
+    );
+    client
+        .buckets()
+        .retrieve_versioning(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning"]);
+}
+
+#[tokio::test]
+async fn update_versioning() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"available":false,"status":"unversioned"}"#,
+    );
+    client
+        .buckets()
+        .update_versioning(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "bucket_name",
+            decode::<hyperfluid::models::SetBucketVersioningRequest>(r#"{"status":"suspended"}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning"]);
 }

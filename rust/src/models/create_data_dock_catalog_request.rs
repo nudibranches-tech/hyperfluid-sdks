@@ -51,6 +51,11 @@ pub struct CreateDataDockCatalogRequest {
     /// alphanumeric + hyphens, no leading/trailing hyphens, ≤ 63 characters.
     pub name: String,
 
+    /// Create the `bronze`, `silver` and `gold` medallion schemas once the
+    /// catalog is Ready (`false` when absent). Iceberg only: `true` for any
+    /// other kind is a 400.
+    pub scaffold_medallion_schemas: Option<bool>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -65,6 +70,7 @@ impl CreateDataDockCatalogRequest {
             kind: kind.into(),
             managed_postgresql_user_id: None,
             name: name.into(),
+            scaffold_medallion_schemas: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -113,6 +119,16 @@ impl CreateDataDockCatalogRequest {
         self.managed_postgresql_user_id = Some(None);
         self
     }
+
+    /// Sets `scaffold_medallion_schemas`.
+    #[must_use]
+    pub fn scaffold_medallion_schemas(
+        mut self,
+        scaffold_medallion_schemas: impl Into<bool>,
+    ) -> Self {
+        self.scaffold_medallion_schemas = Some(scaffold_medallion_schemas.into());
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateDataDockCatalogRequest {
@@ -123,6 +139,7 @@ impl crate::models::codec::Decode for CreateDataDockCatalogRequest {
         let field_2 = fields.required("kind")?;
         let field_3 = fields.nullable("managed_postgresql_user_id")?;
         let field_4 = fields.required("name")?;
+        let field_5 = fields.optional("scaffold_medallion_schemas")?;
         let rest = fields.rest()?;
         Ok(Self {
             bucket_name: field_0,
@@ -130,6 +147,7 @@ impl crate::models::codec::Decode for CreateDataDockCatalogRequest {
             kind: field_2,
             managed_postgresql_user_id: field_3,
             name: field_4,
+            scaffold_medallion_schemas: field_5,
             extra: rest,
         })
     }
@@ -153,6 +171,11 @@ impl crate::models::codec::Encode for CreateDataDockCatalogRequest {
             &self.managed_postgresql_user_id,
         )?;
         out.put("name", &self.name)?;
+        crate::models::codec::put_some(
+            out,
+            "scaffold_medallion_schemas",
+            &self.scaffold_medallion_schemas,
+        )?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

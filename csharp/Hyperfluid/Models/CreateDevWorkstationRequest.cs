@@ -121,6 +121,16 @@ public sealed partial record CreateDevWorkstationRequest
     public required string RepoUrl { get; init; }
 
     /// <summary>
+    /// A restore point (<c>GET /volume-backups</c>) of a workspace to start the new workstation's
+    /// <c>/workspace</c> volume from (ADR-0063 D9). The restore is started before the workstation
+    /// and holds the volume until it is done. The caller must own the point, or hold
+    /// <c>volume_backup:manage_workspaces</c> (audited), and hold <c>volume_backup:restore</c>. <c>409</c>
+    /// when the point is not complete.
+    /// </summary>
+    [JsonPropertyName("restore_workspace_from")]
+    public string? RestoreWorkspaceFrom { get; init; }
+
+    /// <summary>
     /// Id of a Passe Partout secret of type <c>scm_credential</c> holding the git token.
     /// Required for <c>github</c> and <c>gitlab</c>, where it also carries the instance URL
     /// that identifies a self-managed GitLab; omit for an in-cluster <c>forgejo</c>
@@ -169,6 +179,10 @@ public sealed partial record CreateDevWorkstationRequest
     [JsonPropertyName("template_version")]
     public string? TemplateVersion { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    public VolumeBackupInput? VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -193,11 +207,13 @@ public sealed partial record CreateDevWorkstationRequest
         && global::Hyperfluid.Equality.Equal(RepoProvider, other.RepoProvider)
         && global::Hyperfluid.Equality.Equal(RepoRef, other.RepoRef)
         && global::Hyperfluid.Equality.Equal(RepoUrl, other.RepoUrl)
+        && global::Hyperfluid.Equality.Equal(RestoreWorkspaceFrom, other.RestoreWorkspaceFrom)
         && global::Hyperfluid.Equality.Equal(ScmSecretId, other.ScmSecretId)
         && global::Hyperfluid.Equality.Equal(ServiceAccountId, other.ServiceAccountId)
         && global::Hyperfluid.Equality.Equal(SkillRegistries, other.SkillRegistries)
         && global::Hyperfluid.Equality.Equal(TemplateRef, other.TemplateRef)
         && global::Hyperfluid.Equality.Equal(TemplateVersion, other.TemplateVersion)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -219,11 +235,13 @@ public sealed partial record CreateDevWorkstationRequest
         hash.Add(global::Hyperfluid.Equality.Hash(RepoProvider));
         hash.Add(global::Hyperfluid.Equality.Hash(RepoRef));
         hash.Add(global::Hyperfluid.Equality.Hash(RepoUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(RestoreWorkspaceFrom));
         hash.Add(global::Hyperfluid.Equality.Hash(ScmSecretId));
         hash.Add(global::Hyperfluid.Equality.Hash(ServiceAccountId));
         hash.Add(global::Hyperfluid.Equality.Hash(SkillRegistries));
         hash.Add(global::Hyperfluid.Equality.Hash(TemplateRef));
         hash.Add(global::Hyperfluid.Equality.Hash(TemplateVersion));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }
