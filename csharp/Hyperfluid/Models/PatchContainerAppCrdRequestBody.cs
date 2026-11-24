@@ -283,6 +283,12 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<SecretRefInput>?>))]
     public MaybeUnset<IReadOnlyList<SecretRefInput>?> SecretRefs { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<VolumeBackupInput?>))]
+    public MaybeUnset<VolumeBackupInput?> VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -322,6 +328,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(ResourceTier, other.ResourceTier)
         && global::Hyperfluid.Equality.Equal(ResourceVersion, other.ResourceVersion)
         && global::Hyperfluid.Equality.Equal(SecretRefs, other.SecretRefs)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -358,6 +365,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceTier));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceVersion));
         hash.Add(global::Hyperfluid.Equality.Hash(SecretRefs));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

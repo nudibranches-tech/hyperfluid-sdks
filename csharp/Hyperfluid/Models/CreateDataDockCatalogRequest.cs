@@ -81,6 +81,14 @@ public sealed partial record CreateDataDockCatalogRequest
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>
+    /// Create the <c>bronze</c>, <c>silver</c> and <c>gold</c> medallion schemas once the
+    /// catalog is Ready (<c>false</c> when absent). Iceberg only: <c>true</c> for any
+    /// other kind is a 400.
+    /// </summary>
+    [JsonPropertyName("scaffold_medallion_schemas")]
+    public bool? ScaffoldMedallionSchemas { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -95,6 +103,7 @@ public sealed partial record CreateDataDockCatalogRequest
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(ManagedPostgresqlUserId, other.ManagedPostgresqlUserId)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(ScaffoldMedallionSchemas, other.ScaffoldMedallionSchemas)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -106,6 +115,7 @@ public sealed partial record CreateDataDockCatalogRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(ManagedPostgresqlUserId));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(ScaffoldMedallionSchemas));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

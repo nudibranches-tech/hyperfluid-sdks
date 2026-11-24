@@ -12,8 +12,7 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// A console-mediated read returned the raw value of a Ceph RGW
 /// tenant-owner key (a Secret-Manager entry named under
-/// <c>services/ceph/&lt;binding&gt;/owner/</c> or tagged <c>ceph-harbor-owner-user</c>, by
-/// <c>harbor_binding_reconciler.rs</c>'s <c>publish_owner_credentials_to_console</c>).
+/// <c>services/ceph/&lt;binding&gt;/owner/</c> or tagged <c>ceph-harbor-owner-user</c>).
 /// The only observability left once that credential leaves Secret Manager —
 /// see <c>handlers::secrets::read_secret_value</c>. Recorded through the acked
 /// emitter: a reveal that cannot be recorded is refused.

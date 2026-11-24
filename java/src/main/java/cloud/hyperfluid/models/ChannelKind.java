@@ -10,9 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Delivery kinds, all three delivered end to end. The two webhook kinds share one transport (an
- * HTTPS POST to a capability URL) and differ only in payload shape, so they differ here only by the
- * host their URL must be on.
+ * Delivery kinds, all delivered end to end. The webhook kinds share one transport (an HTTPS POST to
+ * a capability URL) and differ only in payload shape, so they differ here only by the hosts their
+ * URL must be on.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
@@ -30,11 +30,16 @@ public final class ChannelKind implements ToQueryParam {
     public static final ChannelKind DISCORD_WEBHOOK =
             new ChannelKind("discord_webhook", Value.DISCORD_WEBHOOK);
 
+    /** The value {@code "teams_webhook"}. */
+    public static final ChannelKind TEAMS_WEBHOOK =
+            new ChannelKind("teams_webhook", Value.TEAMS_WEBHOOK);
+
     private static final Map<String, ChannelKind> constants =
             Map.ofEntries(
                     Map.entry("email", EMAIL),
                     Map.entry("slack_webhook", SLACK_WEBHOOK),
-                    Map.entry("discord_webhook", DISCORD_WEBHOOK));
+                    Map.entry("discord_webhook", DISCORD_WEBHOOK),
+                    Map.entry("teams_webhook", TEAMS_WEBHOOK));
 
     private final String value;
     private final Value variant;
@@ -126,7 +131,9 @@ public final class ChannelKind implements ToQueryParam {
         /** The {@code SLACK_WEBHOOK} constant. */
         SLACK_WEBHOOK,
         /** The {@code DISCORD_WEBHOOK} constant. */
-        DISCORD_WEBHOOK
+        DISCORD_WEBHOOK,
+        /** The {@code TEAMS_WEBHOOK} constant. */
+        TEAMS_WEBHOOK
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -137,6 +144,8 @@ public final class ChannelKind implements ToQueryParam {
         SLACK_WEBHOOK,
         /** The {@code DISCORD_WEBHOOK} constant. */
         DISCORD_WEBHOOK,
+        /** The {@code TEAMS_WEBHOOK} constant. */
+        TEAMS_WEBHOOK,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

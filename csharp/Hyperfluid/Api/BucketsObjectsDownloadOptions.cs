@@ -13,4 +13,9 @@ public sealed record BucketsObjectsDownloadOptions
 {
     /// <summary>The <c>key</c> query parameter.</summary>
     public required string Key { get; init; }
+
+    /// <summary>
+    /// One version of the object rather than the current one.
+    /// </summary>
+    public string? VersionId { get; init; }
 }

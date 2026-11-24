@@ -25,6 +25,8 @@ public final class VirtualMachines {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final VirtualMachinesDisks disks;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -33,6 +35,8 @@ public final class VirtualMachines {
     public VirtualMachines(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.disks = new VirtualMachinesDisks(client);
     }
 
     /**
@@ -42,6 +46,15 @@ public final class VirtualMachines {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code disks} operations.
+     *
+     * @return the operations
+     */
+    public VirtualMachinesDisks disks() {
+        return disks;
     }
 
     /**
@@ -262,6 +275,7 @@ public final class VirtualMachines {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returning(VirtualMachineResponse.class);
@@ -421,7 +435,7 @@ public final class VirtualMachines {
                         .addPathSegments("crd")
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500", "503")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -500,6 +514,7 @@ public final class VirtualMachines {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returningNothing();
@@ -508,6 +523,15 @@ public final class VirtualMachines {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code disks} operations.
+         *
+         * @return the operations
+         */
+        public VirtualMachinesDisks.WithRawResponse disks() {
+            return VirtualMachines.this.disks.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines}.

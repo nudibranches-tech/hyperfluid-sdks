@@ -13,6 +13,18 @@ import {
   AuditLogEventAuthzOrganizationPolicyRevokedVariantSerializer,
 } from "./auditLogEventAuthzOrganizationPolicyRevokedVariant.js";
 import {
+  type AuditLogEventBucketCreatedVariant,
+  AuditLogEventBucketCreatedVariantSerializer,
+} from "./auditLogEventBucketCreatedVariant.js";
+import {
+  type AuditLogEventBucketLifecycleUpdatedVariant,
+  AuditLogEventBucketLifecycleUpdatedVariantSerializer,
+} from "./auditLogEventBucketLifecycleUpdatedVariant.js";
+import {
+  type AuditLogEventBucketObjectLockUpdatedVariant,
+  AuditLogEventBucketObjectLockUpdatedVariantSerializer,
+} from "./auditLogEventBucketObjectLockUpdatedVariant.js";
+import {
   type AuditLogEventConsoleAuthzDecisionVariant,
   AuditLogEventConsoleAuthzDecisionVariantSerializer,
 } from "./auditLogEventConsoleAuthzDecisionVariant.js";
@@ -45,6 +57,42 @@ import {
   AuditLogEventPlatformAdminActionVariantSerializer,
 } from "./auditLogEventPlatformAdminActionVariant.js";
 import {
+  type AuditLogEventPortForwardVariant,
+  AuditLogEventPortForwardVariantSerializer,
+} from "./auditLogEventPortForwardVariant.js";
+import {
+  type AuditLogEventRedTeamFindingHandedOffVariant,
+  AuditLogEventRedTeamFindingHandedOffVariantSerializer,
+} from "./auditLogEventRedTeamFindingHandedOffVariant.js";
+import {
+  type AuditLogEventRedTeamFindingTriagedVariant,
+  AuditLogEventRedTeamFindingTriagedVariantSerializer,
+} from "./auditLogEventRedTeamFindingTriagedVariant.js";
+import {
+  type AuditLogEventRedTeamFindingsExportedVariant,
+  AuditLogEventRedTeamFindingsExportedVariantSerializer,
+} from "./auditLogEventRedTeamFindingsExportedVariant.js";
+import {
+  type AuditLogEventRedTeamRepositoryRegisteredVariant,
+  AuditLogEventRedTeamRepositoryRegisteredVariantSerializer,
+} from "./auditLogEventRedTeamRepositoryRegisteredVariant.js";
+import {
+  type AuditLogEventRedTeamRunCancelledVariant,
+  AuditLogEventRedTeamRunCancelledVariantSerializer,
+} from "./auditLogEventRedTeamRunCancelledVariant.js";
+import {
+  type AuditLogEventRedTeamRunRequestedVariant,
+  AuditLogEventRedTeamRunRequestedVariantSerializer,
+} from "./auditLogEventRedTeamRunRequestedVariant.js";
+import {
+  type AuditLogEventRedTeamScheduleDisabledVariant,
+  AuditLogEventRedTeamScheduleDisabledVariantSerializer,
+} from "./auditLogEventRedTeamScheduleDisabledVariant.js";
+import {
+  type AuditLogEventRedTeamSettingsChangedVariant,
+  AuditLogEventRedTeamSettingsChangedVariantSerializer,
+} from "./auditLogEventRedTeamSettingsChangedVariant.js";
+import {
   type AuditLogEventRuntimeSecurityAlertVariant,
   AuditLogEventRuntimeSecurityAlertVariantSerializer,
 } from "./auditLogEventRuntimeSecurityAlertVariant.js";
@@ -56,6 +104,10 @@ import {
   type AuditLogEventS3GatewayDecisionVariant,
   AuditLogEventS3GatewayDecisionVariantSerializer,
 } from "./auditLogEventS3GatewayDecisionVariant.js";
+import {
+  type AuditLogEventS3GatewayDelegatedVariant,
+  AuditLogEventS3GatewayDelegatedVariantSerializer,
+} from "./auditLogEventS3GatewayDelegatedVariant.js";
 import {
   type AuditLogEventS3GatewayGateDeniedVariant,
   AuditLogEventS3GatewayGateDeniedVariantSerializer,
@@ -73,6 +125,18 @@ import {
   AuditLogEventSecurityDecisionVariantSerializer,
 } from "./auditLogEventSecurityDecisionVariant.js";
 import {
+  type AuditLogEventServiceAccountCredentialsIssuedVariant,
+  AuditLogEventServiceAccountCredentialsIssuedVariantSerializer,
+} from "./auditLogEventServiceAccountCredentialsIssuedVariant.js";
+import {
+  type AuditLogEventServiceLinkCreatedVariant,
+  AuditLogEventServiceLinkCreatedVariantSerializer,
+} from "./auditLogEventServiceLinkCreatedVariant.js";
+import {
+  type AuditLogEventServiceLinkDeletedVariant,
+  AuditLogEventServiceLinkDeletedVariantSerializer,
+} from "./auditLogEventServiceLinkDeletedVariant.js";
+import {
   type AuditLogEventTrinoQueryCompletedVariant,
   AuditLogEventTrinoQueryCompletedVariantSerializer,
 } from "./auditLogEventTrinoQueryCompletedVariant.js";
@@ -80,6 +144,18 @@ import {
   type AuditLogEventVirtualMachineConsoleSessionVariant,
   AuditLogEventVirtualMachineConsoleSessionVariantSerializer,
 } from "./auditLogEventVirtualMachineConsoleSessionVariant.js";
+import {
+  type AuditLogEventVolumeBackupActionVariant,
+  AuditLogEventVolumeBackupActionVariantSerializer,
+} from "./auditLogEventVolumeBackupActionVariant.js";
+import {
+  type AuditLogEventVolumeBackupWorkspaceAccessedVariant,
+  AuditLogEventVolumeBackupWorkspaceAccessedVariantSerializer,
+} from "./auditLogEventVolumeBackupWorkspaceAccessedVariant.js";
+import {
+  type AuditLogEventVolumeLifecycleVariant,
+  AuditLogEventVolumeLifecycleVariantSerializer,
+} from "./auditLogEventVolumeLifecycleVariant.js";
 import {
   type AuditLogEventWorkstationAgentRequestVariant,
   AuditLogEventWorkstationAgentRequestVariantSerializer,
@@ -124,6 +200,10 @@ export interface AuditLogEventS3GatewayGateDenied
 export interface AuditLogEventS3GatewayAccessSummary
   extends AuditLogEventS3GatewayAccessSummaryVariant {
   type: "s3_gateway_access_summary";
+}
+export interface AuditLogEventS3GatewayDelegated
+  extends AuditLogEventS3GatewayDelegatedVariant {
+  type: "s3_gateway_delegated";
 }
 export interface AuditLogEventAuthzOrganizationPolicyRevoked
   extends AuditLogEventAuthzOrganizationPolicyRevokedVariant {
@@ -193,6 +273,76 @@ export interface AuditLogEventAiAgentMatrixReloginRequested
   extends AuditLogEventAiAgentMatrixReloginRequestedVariant {
   type: "ai_agent_matrix_relogin_requested";
 }
+export interface AuditLogEventVolumeBackupWorkspaceAccessed
+  extends AuditLogEventVolumeBackupWorkspaceAccessedVariant {
+  type: "volume_backup_workspace_accessed";
+}
+export interface AuditLogEventVolumeBackupAction
+  extends AuditLogEventVolumeBackupActionVariant {
+  type: "volume_backup_action";
+}
+export interface AuditLogEventServiceLinkCreated
+  extends AuditLogEventServiceLinkCreatedVariant {
+  type: "service_link_created";
+}
+export interface AuditLogEventServiceLinkDeleted
+  extends AuditLogEventServiceLinkDeletedVariant {
+  type: "service_link_deleted";
+}
+export interface AuditLogEventVolumeLifecycle
+  extends AuditLogEventVolumeLifecycleVariant {
+  type: "volume_lifecycle";
+}
+export interface AuditLogEventPortForward extends AuditLogEventPortForwardVariant {
+  type: "port_forward";
+}
+export interface AuditLogEventServiceAccountCredentialsIssued
+  extends AuditLogEventServiceAccountCredentialsIssuedVariant {
+  type: "service_account_credentials_issued";
+}
+export interface AuditLogEventRedTeamRepositoryRegistered
+  extends AuditLogEventRedTeamRepositoryRegisteredVariant {
+  type: "red_team_repository_registered";
+}
+export interface AuditLogEventRedTeamRunRequested
+  extends AuditLogEventRedTeamRunRequestedVariant {
+  type: "red_team_run_requested";
+}
+export interface AuditLogEventRedTeamRunCancelled
+  extends AuditLogEventRedTeamRunCancelledVariant {
+  type: "red_team_run_cancelled";
+}
+export interface AuditLogEventRedTeamFindingTriaged
+  extends AuditLogEventRedTeamFindingTriagedVariant {
+  type: "red_team_finding_triaged";
+}
+export interface AuditLogEventRedTeamFindingsExported
+  extends AuditLogEventRedTeamFindingsExportedVariant {
+  type: "red_team_findings_exported";
+}
+export interface AuditLogEventRedTeamFindingHandedOff
+  extends AuditLogEventRedTeamFindingHandedOffVariant {
+  type: "red_team_finding_handed_off";
+}
+export interface AuditLogEventRedTeamSettingsChanged
+  extends AuditLogEventRedTeamSettingsChangedVariant {
+  type: "red_team_settings_changed";
+}
+export interface AuditLogEventRedTeamScheduleDisabled
+  extends AuditLogEventRedTeamScheduleDisabledVariant {
+  type: "red_team_schedule_disabled";
+}
+export interface AuditLogEventBucketCreated extends AuditLogEventBucketCreatedVariant {
+  type: "bucket_created";
+}
+export interface AuditLogEventBucketObjectLockUpdated
+  extends AuditLogEventBucketObjectLockUpdatedVariant {
+  type: "bucket_object_lock_updated";
+}
+export interface AuditLogEventBucketLifecycleUpdated
+  extends AuditLogEventBucketLifecycleUpdatedVariant {
+  type: "bucket_lifecycle_updated";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -202,6 +352,7 @@ export type AuditLogEvent =
   | AuditLogEventS3GatewaySessionIssued
   | AuditLogEventS3GatewayGateDenied
   | AuditLogEventS3GatewayAccessSummary
+  | AuditLogEventS3GatewayDelegated
   | AuditLogEventAuthzOrganizationPolicyRevoked
   | AuditLogEventAuthzBreakGlassUsed
   | AuditLogEventPlatformAdminAction
@@ -218,7 +369,25 @@ export type AuditLogEvent =
   | AuditLogEventObjectStorageUsageCollected
   | AuditLogEventObjectStorageReplicated
   | AuditLogEventScmCredentialChanged
-  | AuditLogEventAiAgentMatrixReloginRequested;
+  | AuditLogEventAiAgentMatrixReloginRequested
+  | AuditLogEventVolumeBackupWorkspaceAccessed
+  | AuditLogEventVolumeBackupAction
+  | AuditLogEventServiceLinkCreated
+  | AuditLogEventServiceLinkDeleted
+  | AuditLogEventVolumeLifecycle
+  | AuditLogEventPortForward
+  | AuditLogEventServiceAccountCredentialsIssued
+  | AuditLogEventRedTeamRepositoryRegistered
+  | AuditLogEventRedTeamRunRequested
+  | AuditLogEventRedTeamRunCancelled
+  | AuditLogEventRedTeamFindingTriaged
+  | AuditLogEventRedTeamFindingsExported
+  | AuditLogEventRedTeamFindingHandedOff
+  | AuditLogEventRedTeamSettingsChanged
+  | AuditLogEventRedTeamScheduleDisabled
+  | AuditLogEventBucketCreated
+  | AuditLogEventBucketObjectLockUpdated
+  | AuditLogEventBucketLifecycleUpdated;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -259,6 +428,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventS3GatewayAccessSummaryVariantSerializer.parse(json, path),
           type: "s3_gateway_access_summary",
+        };
+      case "s3_gateway_delegated":
+        return {
+          ...AuditLogEventS3GatewayDelegatedVariantSerializer.parse(json, path),
+          type: "s3_gateway_delegated",
         };
       case "authz_organization_policy_revoked":
         return {
@@ -357,6 +531,102 @@ export const AuditLogEventSerializer = {
           ),
           type: "ai_agent_matrix_relogin_requested",
         };
+      case "volume_backup_workspace_accessed":
+        return {
+          ...AuditLogEventVolumeBackupWorkspaceAccessedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "volume_backup_workspace_accessed",
+        };
+      case "volume_backup_action":
+        return {
+          ...AuditLogEventVolumeBackupActionVariantSerializer.parse(json, path),
+          type: "volume_backup_action",
+        };
+      case "service_link_created":
+        return {
+          ...AuditLogEventServiceLinkCreatedVariantSerializer.parse(json, path),
+          type: "service_link_created",
+        };
+      case "service_link_deleted":
+        return {
+          ...AuditLogEventServiceLinkDeletedVariantSerializer.parse(json, path),
+          type: "service_link_deleted",
+        };
+      case "volume_lifecycle":
+        return {
+          ...AuditLogEventVolumeLifecycleVariantSerializer.parse(json, path),
+          type: "volume_lifecycle",
+        };
+      case "port_forward":
+        return {
+          ...AuditLogEventPortForwardVariantSerializer.parse(json, path),
+          type: "port_forward",
+        };
+      case "service_account_credentials_issued":
+        return {
+          ...AuditLogEventServiceAccountCredentialsIssuedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "service_account_credentials_issued",
+        };
+      case "red_team_repository_registered":
+        return {
+          ...AuditLogEventRedTeamRepositoryRegisteredVariantSerializer.parse(json, path),
+          type: "red_team_repository_registered",
+        };
+      case "red_team_run_requested":
+        return {
+          ...AuditLogEventRedTeamRunRequestedVariantSerializer.parse(json, path),
+          type: "red_team_run_requested",
+        };
+      case "red_team_run_cancelled":
+        return {
+          ...AuditLogEventRedTeamRunCancelledVariantSerializer.parse(json, path),
+          type: "red_team_run_cancelled",
+        };
+      case "red_team_finding_triaged":
+        return {
+          ...AuditLogEventRedTeamFindingTriagedVariantSerializer.parse(json, path),
+          type: "red_team_finding_triaged",
+        };
+      case "red_team_findings_exported":
+        return {
+          ...AuditLogEventRedTeamFindingsExportedVariantSerializer.parse(json, path),
+          type: "red_team_findings_exported",
+        };
+      case "red_team_finding_handed_off":
+        return {
+          ...AuditLogEventRedTeamFindingHandedOffVariantSerializer.parse(json, path),
+          type: "red_team_finding_handed_off",
+        };
+      case "red_team_settings_changed":
+        return {
+          ...AuditLogEventRedTeamSettingsChangedVariantSerializer.parse(json, path),
+          type: "red_team_settings_changed",
+        };
+      case "red_team_schedule_disabled":
+        return {
+          ...AuditLogEventRedTeamScheduleDisabledVariantSerializer.parse(json, path),
+          type: "red_team_schedule_disabled",
+        };
+      case "bucket_created":
+        return {
+          ...AuditLogEventBucketCreatedVariantSerializer.parse(json, path),
+          type: "bucket_created",
+        };
+      case "bucket_object_lock_updated":
+        return {
+          ...AuditLogEventBucketObjectLockUpdatedVariantSerializer.parse(json, path),
+          type: "bucket_object_lock_updated",
+        };
+      case "bucket_lifecycle_updated":
+        return {
+          ...AuditLogEventBucketLifecycleUpdatedVariantSerializer.parse(json, path),
+          type: "bucket_lifecycle_updated",
+        };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
         return json;
@@ -399,6 +669,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventS3GatewayAccessSummaryVariantSerializer.serialize(value),
           type: "s3_gateway_access_summary",
+        };
+      case "s3_gateway_delegated":
+        return {
+          ...AuditLogEventS3GatewayDelegatedVariantSerializer.serialize(value),
+          type: "s3_gateway_delegated",
         };
       case "authz_organization_policy_revoked":
         return {
@@ -488,6 +763,98 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer.serialize(value),
           type: "ai_agent_matrix_relogin_requested",
+        };
+      case "volume_backup_workspace_accessed":
+        return {
+          ...AuditLogEventVolumeBackupWorkspaceAccessedVariantSerializer.serialize(value),
+          type: "volume_backup_workspace_accessed",
+        };
+      case "volume_backup_action":
+        return {
+          ...AuditLogEventVolumeBackupActionVariantSerializer.serialize(value),
+          type: "volume_backup_action",
+        };
+      case "service_link_created":
+        return {
+          ...AuditLogEventServiceLinkCreatedVariantSerializer.serialize(value),
+          type: "service_link_created",
+        };
+      case "service_link_deleted":
+        return {
+          ...AuditLogEventServiceLinkDeletedVariantSerializer.serialize(value),
+          type: "service_link_deleted",
+        };
+      case "volume_lifecycle":
+        return {
+          ...AuditLogEventVolumeLifecycleVariantSerializer.serialize(value),
+          type: "volume_lifecycle",
+        };
+      case "port_forward":
+        return {
+          ...AuditLogEventPortForwardVariantSerializer.serialize(value),
+          type: "port_forward",
+        };
+      case "service_account_credentials_issued":
+        return {
+          ...AuditLogEventServiceAccountCredentialsIssuedVariantSerializer.serialize(
+            value
+          ),
+          type: "service_account_credentials_issued",
+        };
+      case "red_team_repository_registered":
+        return {
+          ...AuditLogEventRedTeamRepositoryRegisteredVariantSerializer.serialize(value),
+          type: "red_team_repository_registered",
+        };
+      case "red_team_run_requested":
+        return {
+          ...AuditLogEventRedTeamRunRequestedVariantSerializer.serialize(value),
+          type: "red_team_run_requested",
+        };
+      case "red_team_run_cancelled":
+        return {
+          ...AuditLogEventRedTeamRunCancelledVariantSerializer.serialize(value),
+          type: "red_team_run_cancelled",
+        };
+      case "red_team_finding_triaged":
+        return {
+          ...AuditLogEventRedTeamFindingTriagedVariantSerializer.serialize(value),
+          type: "red_team_finding_triaged",
+        };
+      case "red_team_findings_exported":
+        return {
+          ...AuditLogEventRedTeamFindingsExportedVariantSerializer.serialize(value),
+          type: "red_team_findings_exported",
+        };
+      case "red_team_finding_handed_off":
+        return {
+          ...AuditLogEventRedTeamFindingHandedOffVariantSerializer.serialize(value),
+          type: "red_team_finding_handed_off",
+        };
+      case "red_team_settings_changed":
+        return {
+          ...AuditLogEventRedTeamSettingsChangedVariantSerializer.serialize(value),
+          type: "red_team_settings_changed",
+        };
+      case "red_team_schedule_disabled":
+        return {
+          ...AuditLogEventRedTeamScheduleDisabledVariantSerializer.serialize(value),
+          type: "red_team_schedule_disabled",
+        };
+      case "bucket_created":
+        return {
+          ...AuditLogEventBucketCreatedVariantSerializer.serialize(value),
+          type: "bucket_created",
+        };
+      case "bucket_object_lock_updated":
+        return {
+          ...AuditLogEventBucketObjectLockUpdatedVariantSerializer.serialize(value),
+          type: "bucket_object_lock_updated",
+        };
+      case "bucket_lifecycle_updated":
+        return {
+          ...AuditLogEventBucketLifecycleUpdatedVariantSerializer.serialize(value),
+          type: "bucket_lifecycle_updated",
         };
       default:
         return value;

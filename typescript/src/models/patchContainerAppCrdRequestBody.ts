@@ -36,6 +36,10 @@ import { type PersistenceInput, PersistenceInputSerializer } from "./persistence
 import { type ResourceMode, ResourceModeSerializer } from "./resourceMode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 import { type SecretRefInput, SecretRefInputSerializer } from "./secretRefInput.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 
 export interface PatchContainerAppCrdRequestBody {
   /**
@@ -168,6 +172,7 @@ export interface PatchContainerAppCrdRequestBody {
    */
   resourceVersion?: string | null | undefined;
   secretRefs?: SecretRefInput[] | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `PatchContainerAppCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -206,6 +211,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "resource_tier",
         "resource_version",
         "secret_refs",
+        "volume_backup",
       ]),
       alertOnSyncFailure:
         json["alert_on_sync_failure"] != null
@@ -393,6 +399,13 @@ export const PatchContainerAppCrdRequestBodySerializer = {
                 SecretRefInputSerializer.parse(item, decodePath(p, i))
             )
           : json["secret_refs"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -429,6 +442,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "resourceTier",
         "resourceVersion",
         "secretRefs",
+        "volumeBackup",
       ]),
       alert_on_sync_failure: value.alertOnSyncFailure,
       args: value.args,
@@ -507,6 +521,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         value.secretRefs != null
           ? value.secretRefs.map((item: any) => SecretRefInputSerializer.serialize(item))
           : value.secretRefs,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

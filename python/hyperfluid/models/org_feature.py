@@ -41,6 +41,7 @@ class OrgFeature(StrEnum):
     SOURCE_CONTROL_ENABLED = "source_control_enabled"
     AI_GATEWAY_ENABLED = "ai_gateway_enabled"
     RABBITMQ_ENABLED = "rabbitmq_enabled"
+    RED_TEAM_ENABLED = "red_team_enabled"
 
 
 OrgFeatureLiteral: t.TypeAlias = t.Literal[
@@ -71,5 +72,6 @@ OrgFeatureLiteral: t.TypeAlias = t.Literal[
     "source_control_enabled",
     "ai_gateway_enabled",
     "rabbitmq_enabled",
+    "red_team_enabled",
 ]
 """The values of :class:`OrgFeature`, which arguments take as plain strings too."""

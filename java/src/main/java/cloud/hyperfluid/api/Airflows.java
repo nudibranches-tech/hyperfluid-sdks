@@ -548,6 +548,7 @@ public final class Airflows {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returning(AirflowResponse.class);

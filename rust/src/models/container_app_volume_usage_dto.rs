@@ -1,10 +1,15 @@
 // this file is @generated
-use super::effective_volume_backend::EffectiveVolumeBackend;
+use super::{
+    effective_volume_backend::EffectiveVolumeBackend,
+    volume_backup_coverage_response::VolumeBackupCoverageResponse,
+};
 
 /// One persistent volume of a container app with its current fill.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ContainerAppVolumeUsageDto {
+    pub backup: Option<VolumeBackupCoverageResponse>,
+
     /// The filesystem's capacity in bytes — a little under `size`, the
     /// filesystem keeps its own overhead. `null` without a recent sample.
     pub capacity_bytes: Option<i64>,
@@ -58,6 +63,7 @@ impl ContainerAppVolumeUsageDto {
         size: impl Into<String>,
     ) -> Self {
         Self {
+            backup: None,
             capacity_bytes: None,
             claim_name: claim_name.into(),
             effective_storage_class: None,
@@ -77,30 +83,32 @@ impl ContainerAppVolumeUsageDto {
 impl crate::models::codec::Decode for ContainerAppVolumeUsageDto {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("capacity_bytes")?;
-        let field_1 = fields.required("claim_name")?;
-        let field_2 = fields.optional("effective_storage_class")?;
-        let field_3 = fields.optional("effective_volume_backend")?;
-        let field_4 = fields.required("mount_path")?;
-        let field_5 = fields.required("name")?;
-        let field_6 = fields.required("size")?;
-        let field_7 = fields.optional("storage_class")?;
-        let field_8 = fields.optional("usage_percent")?;
-        let field_9 = fields.optional("used_bytes")?;
-        let field_10 = fields.optional("volume_backend")?;
+        let field_0 = fields.optional("backup")?;
+        let field_1 = fields.optional("capacity_bytes")?;
+        let field_2 = fields.required("claim_name")?;
+        let field_3 = fields.optional("effective_storage_class")?;
+        let field_4 = fields.optional("effective_volume_backend")?;
+        let field_5 = fields.required("mount_path")?;
+        let field_6 = fields.required("name")?;
+        let field_7 = fields.required("size")?;
+        let field_8 = fields.optional("storage_class")?;
+        let field_9 = fields.optional("usage_percent")?;
+        let field_10 = fields.optional("used_bytes")?;
+        let field_11 = fields.optional("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
-            capacity_bytes: field_0,
-            claim_name: field_1,
-            effective_storage_class: field_2,
-            effective_volume_backend: field_3,
-            mount_path: field_4,
-            name: field_5,
-            size: field_6,
-            storage_class: field_7,
-            usage_percent: field_8,
-            used_bytes: field_9,
-            volume_backend: field_10,
+            backup: field_0,
+            capacity_bytes: field_1,
+            claim_name: field_2,
+            effective_storage_class: field_3,
+            effective_volume_backend: field_4,
+            mount_path: field_5,
+            name: field_6,
+            size: field_7,
+            storage_class: field_8,
+            usage_percent: field_9,
+            used_bytes: field_10,
+            volume_backend: field_11,
             extra: rest,
         })
     }
@@ -111,6 +119,7 @@ impl crate::models::codec::Encode for ContainerAppVolumeUsageDto {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "backup", &self.backup)?;
         crate::models::codec::put_some(out, "capacity_bytes", &self.capacity_bytes)?;
         out.put("claim_name", &self.claim_name)?;
         crate::models::codec::put_some(

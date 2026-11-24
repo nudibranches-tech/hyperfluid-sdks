@@ -8,8 +8,7 @@ import {
 /**
  * A console-mediated read returned the raw value of a Ceph RGW
  * tenant-owner key (a Secret-Manager entry named under
- * `services/ceph/<binding>/owner/` or tagged `ceph-harbor-owner-user`, by
- * `harbor_binding_reconciler.rs`'s `publish_owner_credentials_to_console`).
+ * `services/ceph/<binding>/owner/` or tagged `ceph-harbor-owner-user`).
  * The only observability left once that credential leaves Secret Manager —
  * see `handlers::secrets::read_secret_value`. Recorded through the acked
  * emitter: a reveal that cannot be recorded is refused.

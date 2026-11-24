@@ -34,6 +34,9 @@ public final class CreateServiceLinkRequestBody {
     @JsonProperty("target")
     private ServiceRef target;
 
+    @JsonProperty("target_port_names")
+    private List<String> targetPortNames;
+
     @JsonProperty("target_ports")
     private List<ServiceLinkPort> targetPorts;
 
@@ -44,6 +47,7 @@ public final class CreateServiceLinkRequestBody {
     private CreateServiceLinkRequestBody(Builder builder) {
         this.consumer = builder.consumer;
         this.target = builder.target;
+        this.targetPortNames = Utils.copyList(builder.targetPortNames);
         this.targetPorts = Utils.copyList(builder.targetPorts);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -66,6 +70,7 @@ public final class CreateServiceLinkRequestBody {
         Builder builder = new Builder();
         builder.consumer = consumer;
         builder.target = target;
+        builder.targetPortNames = Utils.mutableList(targetPortNames);
         builder.targetPorts = Utils.mutableList(targetPorts);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -87,6 +92,18 @@ public final class CreateServiceLinkRequestBody {
      */
     public ServiceRef target() {
         return Utils.required(target, "target");
+    }
+
+    /**
+     * The ports of a virtual machine target this link opens, by the names the VM declares them
+     * under. A virtual machine target needs this or a non-empty <code>target_ports</code>: a link
+     * opens the explicit list it was created with, never every declared port and never one declared
+     * later.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> targetPortNames() {
+        return Optional.ofNullable(targetPortNames);
     }
 
     /**
@@ -129,13 +146,14 @@ public final class CreateServiceLinkRequestBody {
         CreateServiceLinkRequestBody that = (CreateServiceLinkRequestBody) o;
         return Objects.equals(consumer, that.consumer)
                 && Objects.equals(target, that.target)
+                && Objects.equals(targetPortNames, that.targetPortNames)
                 && Objects.equals(targetPorts, that.targetPorts)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(consumer, target, targetPorts, additionalProperties);
+        return Objects.hash(consumer, target, targetPortNames, targetPorts, additionalProperties);
     }
 
     @Override
@@ -145,6 +163,8 @@ public final class CreateServiceLinkRequestBody {
                 + consumer
                 + ", target="
                 + target
+                + ", targetPortNames="
+                + targetPortNames
                 + ", targetPorts="
                 + targetPorts
                 + ", additionalProperties="
@@ -156,6 +176,7 @@ public final class CreateServiceLinkRequestBody {
     public static final class Builder {
         private ServiceRef consumer;
         private ServiceRef target;
+        private List<String> targetPortNames;
         private List<ServiceLinkPort> targetPorts;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -180,6 +201,34 @@ public final class CreateServiceLinkRequestBody {
          */
         public Builder target(ServiceRef target) {
             this.target = target;
+            return this;
+        }
+
+        /**
+         * The ports of a virtual machine target this link opens, by the names the VM declares them
+         * under. A virtual machine target needs this or a non-empty <code>target_ports</code>: a
+         * link opens the explicit list it was created with, never every declared port and never one
+         * declared later.
+         *
+         * @param targetPortNames the value
+         * @return this builder
+         */
+        public Builder targetPortNames(List<String> targetPortNames) {
+            this.targetPortNames = Utils.mutableList(targetPortNames);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code target_port_names}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTargetPortNamesItem(String item) {
+            if (this.targetPortNames == null) {
+                this.targetPortNames = new ArrayList<>();
+            }
+            this.targetPortNames.add(item);
             return this;
         }
 

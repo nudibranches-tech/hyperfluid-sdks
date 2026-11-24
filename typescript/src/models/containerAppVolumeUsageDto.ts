@@ -11,8 +11,13 @@ import {
   type EffectiveVolumeBackend,
   EffectiveVolumeBackendSerializer,
 } from "./effectiveVolumeBackend.js";
+import {
+  type VolumeBackupCoverageResponse,
+  VolumeBackupCoverageResponseSerializer,
+} from "./volumeBackupCoverageResponse.js";
 /** One persistent volume of a container app with its current fill. */
 export interface ContainerAppVolumeUsageDto {
+  backup?: VolumeBackupCoverageResponse | null | undefined;
   /**
    * The filesystem's capacity in bytes — a little under `size`, the
    * filesystem keeps its own overhead. `null` without a recent sample.
@@ -59,6 +64,7 @@ export const ContainerAppVolumeUsageDtoSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "backup",
         "capacity_bytes",
         "claim_name",
         "effective_storage_class",
@@ -71,6 +77,13 @@ export const ContainerAppVolumeUsageDtoSerializer = {
         "used_bytes",
         "volume_backend",
       ]),
+      backup:
+        json["backup"] != null
+          ? VolumeBackupCoverageResponseSerializer.parse(
+              json["backup"],
+              decodePath(path, "backup")
+            )
+          : json["backup"],
       capacityBytes:
         json["capacity_bytes"] != null
           ? decodeInteger(json["capacity_bytes"], path, "capacity_bytes")
@@ -112,6 +125,7 @@ export const ContainerAppVolumeUsageDtoSerializer = {
   serialize(value: ContainerAppVolumeUsageDto): any {
     return {
       ...extraProperties(value, [
+        "backup",
         "capacityBytes",
         "claimName",
         "effectiveStorageClass",
@@ -124,6 +138,10 @@ export const ContainerAppVolumeUsageDtoSerializer = {
         "usedBytes",
         "volumeBackend",
       ]),
+      backup:
+        value.backup != null
+          ? VolumeBackupCoverageResponseSerializer.serialize(value.backup)
+          : value.backup,
       capacity_bytes: value.capacityBytes,
       claim_name: value.claimName,
       effective_storage_class: value.effectiveStorageClass,

@@ -47,6 +47,14 @@ pub struct DevWorkstationResponse {
 
     pub status: DevWorkstationStatusResponse,
 
+    /// Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
+    /// detail GET and the PATCH only; `null` in list responses.
+    pub volume_backup_enabled: Option<bool>,
+
+    /// The backup target (its name) the workspace points go to, `null` for the platform's
+    /// placement. Populated like `volume_backup_enabled`.
+    pub volume_backup_target: Option<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -81,6 +89,8 @@ impl DevWorkstationResponse {
             repositories,
             scm_secret_id: None,
             status,
+            volume_backup_enabled: None,
+            volume_backup_target: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -102,6 +112,8 @@ impl crate::models::codec::Decode for DevWorkstationResponse {
         let field_10 = fields.required("repositories")?;
         let field_11 = fields.optional("scm_secret_id")?;
         let field_12 = fields.required("status")?;
+        let field_13 = fields.optional("volume_backup_enabled")?;
+        let field_14 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -117,6 +129,8 @@ impl crate::models::codec::Decode for DevWorkstationResponse {
             repositories: field_10,
             scm_secret_id: field_11,
             status: field_12,
+            volume_backup_enabled: field_13,
+            volume_backup_target: field_14,
             extra: rest,
         })
     }
@@ -140,6 +154,8 @@ impl crate::models::codec::Encode for DevWorkstationResponse {
         out.put("repositories", &self.repositories)?;
         crate::models::codec::put_some(out, "scm_secret_id", &self.scm_secret_id)?;
         out.put("status", &self.status)?;
+        crate::models::codec::put_some(out, "volume_backup_enabled", &self.volume_backup_enabled)?;
+        crate::models::codec::put_some(out, "volume_backup_target", &self.volume_backup_target)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

@@ -110,6 +110,7 @@ import cloud.hyperfluid.api.PipelinesAsync;
 import cloud.hyperfluid.api.PostgresqlCreatePostgresqlDataContainerAsync;
 import cloud.hyperfluid.api.PostgresqlGetPostgresqlDataContainerAsync;
 import cloud.hyperfluid.api.QuotasAsync;
+import cloud.hyperfluid.api.RedTeamAsync;
 import cloud.hyperfluid.api.RedeemInvitationAsync;
 import cloud.hyperfluid.api.RegisterInvitationAsync;
 import cloud.hyperfluid.api.RegistriesAsync;
@@ -144,6 +145,8 @@ import cloud.hyperfluid.api.VerifySignupRequestAsync;
 import cloud.hyperfluid.api.VirtualMachineUsersAsync;
 import cloud.hyperfluid.api.VirtualMachinesAsync;
 import cloud.hyperfluid.api.VolumeBackendsAsync;
+import cloud.hyperfluid.api.VolumeBackupsAsync;
+import cloud.hyperfluid.api.VolumesAsync;
 import cloud.hyperfluid.api.WorkloadSecurityAsync;
 import cloud.hyperfluid.api.WorkstationTemplatesAsync;
 
@@ -267,6 +270,7 @@ public final class HyperfluidAsync implements AutoCloseable {
             postgresqlCreatePostgresqlDataContainer;
     private final PostgresqlGetPostgresqlDataContainerAsync postgresqlGetPostgresqlDataContainer;
     private final QuotasAsync quotas;
+    private final RedTeamAsync redTeam;
     private final RedeemInvitationAsync redeemInvitation;
     private final RegisterInvitationAsync registerInvitation;
     private final RegistriesAsync registries;
@@ -301,6 +305,8 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final VirtualMachineUsersAsync virtualMachineUsers;
     private final VirtualMachinesAsync virtualMachines;
     private final VolumeBackendsAsync volumeBackends;
+    private final VolumeBackupsAsync volumeBackups;
+    private final VolumesAsync volumes;
     private final WorkloadSecurityAsync workloadSecurity;
     private final WorkstationTemplatesAsync workstationTemplates;
 
@@ -444,6 +450,7 @@ public final class HyperfluidAsync implements AutoCloseable {
                 new PostgresqlGetPostgresqlDataContainerAsync(
                         sync.postgresqlGetPostgresqlDataContainer());
         this.quotas = new QuotasAsync(sync.quotas());
+        this.redTeam = new RedTeamAsync(sync.redTeam());
         this.redeemInvitation = new RedeemInvitationAsync(sync.redeemInvitation());
         this.registerInvitation = new RegisterInvitationAsync(sync.registerInvitation());
         this.registries = new RegistriesAsync(sync.registries());
@@ -483,6 +490,8 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.virtualMachineUsers = new VirtualMachineUsersAsync(sync.virtualMachineUsers());
         this.virtualMachines = new VirtualMachinesAsync(sync.virtualMachines());
         this.volumeBackends = new VolumeBackendsAsync(sync.volumeBackends());
+        this.volumeBackups = new VolumeBackupsAsync(sync.volumeBackups());
+        this.volumes = new VolumesAsync(sync.volumes());
         this.workloadSecurity = new WorkloadSecurityAsync(sync.workloadSecurity());
         this.workstationTemplates = new WorkstationTemplatesAsync(sync.workstationTemplates());
         this.withRawResponse = new WithRawResponse();
@@ -1492,6 +1501,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code red_team} operations.
+     *
+     * @return the operations
+     */
+    public RedTeamAsync redTeam() {
+        return redTeam;
+    }
+
+    /**
      * The {@code redeem_invitation} operations.
      *
      * @return the operations
@@ -1795,6 +1813,24 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public VolumeBackendsAsync volumeBackends() {
         return volumeBackends;
+    }
+
+    /**
+     * The {@code volume_backups} operations.
+     *
+     * @return the operations
+     */
+    public VolumeBackupsAsync volumeBackups() {
+        return volumeBackups;
+    }
+
+    /**
+     * The {@code volumes} operations.
+     *
+     * @return the operations
+     */
+    public VolumesAsync volumes() {
+        return volumes;
     }
 
     /**
@@ -2819,6 +2855,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code red_team} operations.
+         *
+         * @return the operations
+         */
+        public RedTeamAsync.WithRawResponse redTeam() {
+            return redTeam.withRawResponse();
+        }
+
+        /**
          * The {@code redeem_invitation} operations.
          *
          * @return the operations
@@ -3122,6 +3167,24 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public VolumeBackendsAsync.WithRawResponse volumeBackends() {
             return volumeBackends.withRawResponse();
+        }
+
+        /**
+         * The {@code volume_backups} operations.
+         *
+         * @return the operations
+         */
+        public VolumeBackupsAsync.WithRawResponse volumeBackups() {
+            return volumeBackups.withRawResponse();
+        }
+
+        /**
+         * The {@code volumes} operations.
+         *
+         * @return the operations
+         */
+        public VolumesAsync.WithRawResponse volumes() {
+            return volumes.withRawResponse();
         }
 
         /**

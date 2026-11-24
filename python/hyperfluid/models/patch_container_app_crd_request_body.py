@@ -23,6 +23,7 @@ if t.TYPE_CHECKING:
     from .resource_mode import ResourceMode, ResourceModeLiteral
     from .resource_tier import ResourceTier, ResourceTierLiteral
     from .secret_ref_input import SecretRefInput, SecretRefInputParam
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -167,6 +168,8 @@ class PatchContainerAppCrdRequestBody(BaseModel):
 
     secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None | Unset = UNSET
 
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
+
 
 class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`PatchContainerAppCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
@@ -298,3 +301,5 @@ class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     silent last-write-wins on concurrent modifications."""
 
     secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

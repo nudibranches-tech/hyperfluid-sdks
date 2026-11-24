@@ -25,7 +25,7 @@ import "encoding/json"
 type Condition struct {
 	// Kind selects the active variant. Compare it against the
 	// Condition* constants.
-	Kind ConditionKind `json:"kind"`
+	Kind ConditionDiscriminator `json:"kind"`
 
 	// PrincipalAttributeEquals is set when Kind is ConditionPrincipalAttributeEquals.
 	PrincipalAttributeEquals *ConditionPrincipalAttributeEqualsVariant `json:"-"`
@@ -39,14 +39,14 @@ type Condition struct {
 	raw json.RawMessage
 }
 
-// ConditionKind is the kind of a [Condition], one of the Condition*
+// ConditionDiscriminator is the kind of a [Condition], one of the Condition*
 // constants for a variant this SDK version knows.
-type ConditionKind string
+type ConditionDiscriminator string
 
 // Discriminator values for Condition.
 const (
-	ConditionPrincipalAttributeEquals ConditionKind = "principal_attribute_equals"
-	ConditionRequestAttributeEquals   ConditionKind = "request_attribute_equals"
+	ConditionPrincipalAttributeEquals ConditionDiscriminator = "principal_attribute_equals"
+	ConditionRequestAttributeEquals   ConditionDiscriminator = "request_attribute_equals"
 )
 
 // NewConditionPrincipalAttributeEquals builds a Condition holding the principal_attribute_equals variant.
@@ -113,7 +113,7 @@ func (u Condition) MarshalJSON() ([]byte, error) {
 // bytes: `encoding/json` compacts whitespace and escapes `<`, `>` and `&`.
 func (u *Condition) UnmarshalJSON(data []byte) error {
 	var tag struct {
-		Kind ConditionKind `json:"kind"`
+		Kind ConditionDiscriminator `json:"kind"`
 	}
 	if err := json.Unmarshal(data, &tag); err != nil {
 		return err

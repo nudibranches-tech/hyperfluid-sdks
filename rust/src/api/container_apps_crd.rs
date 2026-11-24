@@ -4,6 +4,39 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
+/// Query and header parameters of [`ContainerAppsCrd::delete`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct ContainerAppsCrdDeleteOptions {
+    /// Delete the app without taking the final restore point of its volumes (ADR-0063 D9).
+    /// The volumes are lost with the app. Audited. Defaults to `false`.
+    pub skip_final_backup: Option<bool>,
+}
+
+impl ContainerAppsCrdDeleteOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            skip_final_backup: None,
+        }
+    }
+
+    /// Sets the `skip_final_backup` query parameter.
+    #[must_use]
+    pub fn skip_final_backup(mut self, skip_final_backup: impl Into<bool>) -> Self {
+        self.skip_final_backup = Some(skip_final_backup.into());
+        self
+    }
+
+    /// Sets the `skip_final_backup` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_skip_final_backup(mut self, skip_final_backup: Option<bool>) -> Self {
+        self.skip_final_backup = skip_final_backup;
+        self
+    }
+}
+
 /// The container apps crd API, from
 /// [`ContainerApps::crd`](crate::api::ContainerApps::crd).
 #[derive(Clone)]
@@ -61,13 +94,22 @@ impl ContainerAppsCrd {
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn delete(&self, organization_id: uuid::Uuid, app_id: uuid::Uuid) -> crate::api::Call<()> {
+    pub fn delete(
+        &self,
+        organization_id: uuid::Uuid,
+        app_id: uuid::Uuid,
+        options: impl Into<Option<ContainerAppsCrdDeleteOptions>>,
+    ) -> crate::api::Call<()> {
+        let ContainerAppsCrdDeleteOptions { skip_final_backup } =
+            options.into().unwrap_or_default();
+
         crate::request::Request::new(
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("app_id", app_id, "simple", false)
+        .with_optional_query_param("skip_final_backup", skip_final_backup)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -114,7 +156,7 @@ impl ContainerAppsCrd {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 429, 500).
     pub fn create(
         &self,
         organization_id: uuid::Uuid,

@@ -10,6 +10,9 @@ import {
   AbortMultipartUploadRequestSerializer,
   CompleteMultipartUploadRequestSerializer,
   PrepareArchiveImportRequestSerializer,
+  SetBucketLifecycleRequestSerializer,
+  SetBucketObjectLockRequestSerializer,
+  SetBucketVersioningRequestSerializer,
 } from "../../src/index.js";
 import { mock } from "./mock.js";
 
@@ -44,7 +47,7 @@ test("buckets.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":false,"zone_id":"sample"}',
+    body: '{"config_applied":{"state":"pending"},"created_at":"sample","freeze_writes":false,"harbor_name":"sample","name":"sample","quota_is_default":true,"ready":false,"region":"sample","s3_gateway_enabled":true,"tags":{"managed":true},"zone_id":"sample"}',
   });
   await client.buckets.retrieve("3fa85f64-5717-4562-b3fc-2c963f66afa6", "bucket_name");
   assert.deepEqual(requests, [
@@ -186,5 +189,127 @@ test("buckets.list_credentials", async () => {
   );
   assert.deepEqual(requests, [
     "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials",
+  ]);
+});
+
+test("buckets.retrieve_lifecycle", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}',
+  });
+  await client.buckets.retrieveLifecycle(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle",
+  ]);
+});
+
+test("buckets.update_lifecycle", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}',
+  });
+  await client.buckets.updateLifecycle(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name",
+    SetBucketLifecycleRequestSerializer.parse(
+      parseJson('{"rules":[{"status":"enabled"}]}')
+    )
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle",
+  ]);
+});
+
+test("buckets.delete_lifecycle", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"pending":true,"platform_abort_incomplete_multipart_days":-2147483648,"rules":[{"status":"disabled"}],"transition_classes":["sample"],"transition_minimum_object_size":"sample"}',
+  });
+  await client.buckets.deleteLifecycle(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name"
+  );
+  assert.deepEqual(requests, [
+    "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle",
+  ]);
+});
+
+test("buckets.retrieve_object_lock", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"managed":false,"pending":true,"status":"not_enabled"}',
+  });
+  await client.buckets.retrieveObjectLock(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock",
+  ]);
+});
+
+test("buckets.update_object_lock", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"managed":false,"pending":true,"status":"not_enabled"}',
+  });
+  await client.buckets.updateObjectLock(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name",
+    SetBucketObjectLockRequestSerializer.parse(parseJson("{}"))
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock",
+  ]);
+});
+
+test("buckets.delete_tags", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.buckets.deleteTags("3fa85f64-5717-4562-b3fc-2c963f66afa6", "bucket_name");
+  assert.deepEqual(requests, [
+    "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/tags",
+  ]);
+});
+
+test("buckets.retrieve_versioning", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"status":"unversioned"}',
+  });
+  await client.buckets.retrieveVersioning(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning",
+  ]);
+});
+
+test("buckets.update_versioning", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"available":false,"status":"unversioned"}',
+  });
+  await client.buckets.updateVersioning(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "bucket_name",
+    SetBucketVersioningRequestSerializer.parse(parseJson('{"status":"suspended"}'))
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning",
   ]);
 });

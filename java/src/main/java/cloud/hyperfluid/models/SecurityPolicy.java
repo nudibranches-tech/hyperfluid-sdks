@@ -15,7 +15,12 @@ import java.util.Objects;
  * <p>Unlike an [<code>OrgFeature</code>](crate::domain::feature_flags::models::OrgFeature) (a
  * sellable entitlement under a Helm kill switch, with plan defaults), a security policy is posture:
  * it tightens or relaxes how a product behaves, is set by platform admins only, and resolves as
- * <code>org override ?? platform default ?? built-in default</code>.
+ * <code>org override ?? platform default ?? built-in default</code> for an [<code>Organization
+ * </code>](SecurityPolicyScope::Organization)-scoped rule, or <code>
+ * platform default ?? built-in default</code> for a [<code>Platform</code>
+ * ](SecurityPolicyScope::Platform)-scoped one. A <code>Bool</code> rule is then folded with what it
+ * [<code>requires</code>](SecurityPolicy::requires) and with whether its path is
+ * [available](SecurityPolicy::is_available): it is effective only when all of them allow it.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
@@ -41,6 +46,52 @@ public final class SecurityPolicy implements ToQueryParam {
                     "dev_workstations_service_link_consumer",
                     Value.DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER);
 
+    /** The value {@code "port_forward"}. */
+    public static final SecurityPolicy PORT_FORWARD =
+            new SecurityPolicy("port_forward", Value.PORT_FORWARD);
+
+    /** The value {@code "virtual_machines_port_forward"}. */
+    public static final SecurityPolicy VIRTUAL_MACHINES_PORT_FORWARD =
+            new SecurityPolicy(
+                    "virtual_machines_port_forward", Value.VIRTUAL_MACHINES_PORT_FORWARD);
+
+    /** The value {@code "red_team_allowed_models"}. */
+    public static final SecurityPolicy RED_TEAM_ALLOWED_MODELS =
+            new SecurityPolicy("red_team_allowed_models", Value.RED_TEAM_ALLOWED_MODELS);
+
+    /** The value {@code "red_team_max_profile"}. */
+    public static final SecurityPolicy RED_TEAM_MAX_PROFILE =
+            new SecurityPolicy("red_team_max_profile", Value.RED_TEAM_MAX_PROFILE);
+
+    /** The value {@code "red_team_branch_runs"}. */
+    public static final SecurityPolicy RED_TEAM_BRANCH_RUNS =
+            new SecurityPolicy("red_team_branch_runs", Value.RED_TEAM_BRANCH_RUNS);
+
+    /** The value {@code "red_team_scheduled_runs"}. */
+    public static final SecurityPolicy RED_TEAM_SCHEDULED_RUNS =
+            new SecurityPolicy("red_team_scheduled_runs", Value.RED_TEAM_SCHEDULED_RUNS);
+
+    /** The value {@code "red_team_service_account_runs"}. */
+    public static final SecurityPolicy RED_TEAM_SERVICE_ACCOUNT_RUNS =
+            new SecurityPolicy(
+                    "red_team_service_account_runs", Value.RED_TEAM_SERVICE_ACCOUNT_RUNS);
+
+    /** The value {@code "red_team_public_repositories"}. */
+    public static final SecurityPolicy RED_TEAM_PUBLIC_REPOSITORIES =
+            new SecurityPolicy("red_team_public_repositories", Value.RED_TEAM_PUBLIC_REPOSITORIES);
+
+    /** The value {@code "red_team_findings_export"}. */
+    public static final SecurityPolicy RED_TEAM_FINDINGS_EXPORT =
+            new SecurityPolicy("red_team_findings_export", Value.RED_TEAM_FINDINGS_EXPORT);
+
+    /** The value {@code "red_team_fix_handoff"}. */
+    public static final SecurityPolicy RED_TEAM_FIX_HANDOFF =
+            new SecurityPolicy("red_team_fix_handoff", Value.RED_TEAM_FIX_HANDOFF);
+
+    /** The value {@code "volume_backups_required"}. */
+    public static final SecurityPolicy VOLUME_BACKUPS_REQUIRED =
+            new SecurityPolicy("volume_backups_required", Value.VOLUME_BACKUPS_REQUIRED);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
@@ -48,7 +99,18 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("invitation_links", INVITATION_LINKS),
                     Map.entry(
                             "dev_workstations_service_link_consumer",
-                            DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER));
+                            DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER),
+                    Map.entry("port_forward", PORT_FORWARD),
+                    Map.entry("virtual_machines_port_forward", VIRTUAL_MACHINES_PORT_FORWARD),
+                    Map.entry("red_team_allowed_models", RED_TEAM_ALLOWED_MODELS),
+                    Map.entry("red_team_max_profile", RED_TEAM_MAX_PROFILE),
+                    Map.entry("red_team_branch_runs", RED_TEAM_BRANCH_RUNS),
+                    Map.entry("red_team_scheduled_runs", RED_TEAM_SCHEDULED_RUNS),
+                    Map.entry("red_team_service_account_runs", RED_TEAM_SERVICE_ACCOUNT_RUNS),
+                    Map.entry("red_team_public_repositories", RED_TEAM_PUBLIC_REPOSITORIES),
+                    Map.entry("red_team_findings_export", RED_TEAM_FINDINGS_EXPORT),
+                    Map.entry("red_team_fix_handoff", RED_TEAM_FIX_HANDOFF),
+                    Map.entry("volume_backups_required", VOLUME_BACKUPS_REQUIRED));
 
     private final String value;
     private final Value variant;
@@ -142,7 +204,29 @@ public final class SecurityPolicy implements ToQueryParam {
         /** The {@code INVITATION_LINKS} constant. */
         INVITATION_LINKS,
         /** The {@code DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER} constant. */
-        DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER
+        DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER,
+        /** The {@code PORT_FORWARD} constant. */
+        PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
+        VIRTUAL_MACHINES_PORT_FORWARD,
+        /** The {@code RED_TEAM_ALLOWED_MODELS} constant. */
+        RED_TEAM_ALLOWED_MODELS,
+        /** The {@code RED_TEAM_MAX_PROFILE} constant. */
+        RED_TEAM_MAX_PROFILE,
+        /** The {@code RED_TEAM_BRANCH_RUNS} constant. */
+        RED_TEAM_BRANCH_RUNS,
+        /** The {@code RED_TEAM_SCHEDULED_RUNS} constant. */
+        RED_TEAM_SCHEDULED_RUNS,
+        /** The {@code RED_TEAM_SERVICE_ACCOUNT_RUNS} constant. */
+        RED_TEAM_SERVICE_ACCOUNT_RUNS,
+        /** The {@code RED_TEAM_PUBLIC_REPOSITORIES} constant. */
+        RED_TEAM_PUBLIC_REPOSITORIES,
+        /** The {@code RED_TEAM_FINDINGS_EXPORT} constant. */
+        RED_TEAM_FINDINGS_EXPORT,
+        /** The {@code RED_TEAM_FIX_HANDOFF} constant. */
+        RED_TEAM_FIX_HANDOFF,
+        /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
+        VOLUME_BACKUPS_REQUIRED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -155,6 +239,28 @@ public final class SecurityPolicy implements ToQueryParam {
         INVITATION_LINKS,
         /** The {@code DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER} constant. */
         DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER,
+        /** The {@code PORT_FORWARD} constant. */
+        PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
+        VIRTUAL_MACHINES_PORT_FORWARD,
+        /** The {@code RED_TEAM_ALLOWED_MODELS} constant. */
+        RED_TEAM_ALLOWED_MODELS,
+        /** The {@code RED_TEAM_MAX_PROFILE} constant. */
+        RED_TEAM_MAX_PROFILE,
+        /** The {@code RED_TEAM_BRANCH_RUNS} constant. */
+        RED_TEAM_BRANCH_RUNS,
+        /** The {@code RED_TEAM_SCHEDULED_RUNS} constant. */
+        RED_TEAM_SCHEDULED_RUNS,
+        /** The {@code RED_TEAM_SERVICE_ACCOUNT_RUNS} constant. */
+        RED_TEAM_SERVICE_ACCOUNT_RUNS,
+        /** The {@code RED_TEAM_PUBLIC_REPOSITORIES} constant. */
+        RED_TEAM_PUBLIC_REPOSITORIES,
+        /** The {@code RED_TEAM_FINDINGS_EXPORT} constant. */
+        RED_TEAM_FINDINGS_EXPORT,
+        /** The {@code RED_TEAM_FIX_HANDOFF} constant. */
+        RED_TEAM_FIX_HANDOFF,
+        /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
+        VOLUME_BACKUPS_REQUIRED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

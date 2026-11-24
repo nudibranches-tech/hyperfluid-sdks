@@ -10,6 +10,9 @@ import cloud.hyperfluid.models.ArchiveExportRequest;
 import cloud.hyperfluid.models.ArchiveImportRequest;
 import cloud.hyperfluid.models.BucketArchiveOperation;
 import cloud.hyperfluid.models.BucketCredentials;
+import cloud.hyperfluid.models.BucketLifecycleResponse;
+import cloud.hyperfluid.models.BucketObjectLockResponse;
+import cloud.hyperfluid.models.BucketVersioningResponse;
 import cloud.hyperfluid.models.CompleteMultipartUploadRequest;
 import cloud.hyperfluid.models.CreateHfBucketRequest;
 import cloud.hyperfluid.models.HfBucketDetail;
@@ -17,6 +20,9 @@ import cloud.hyperfluid.models.HfBucketView;
 import cloud.hyperfluid.models.PatchHfBucketRequest;
 import cloud.hyperfluid.models.PrepareArchiveImportRequest;
 import cloud.hyperfluid.models.PrepareArchiveImportResponse;
+import cloud.hyperfluid.models.SetBucketLifecycleRequest;
+import cloud.hyperfluid.models.SetBucketObjectLockRequest;
+import cloud.hyperfluid.models.SetBucketVersioningRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -290,7 +296,13 @@ public final class Buckets {
                         .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -348,7 +360,7 @@ public final class Buckets {
                         .build();
         return client.call("PATCH", url)
                 .json(patchHfBucketRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
                 .options(requestOptions)
                 .returning(HfBucketView.class);
     }
@@ -717,6 +729,452 @@ public final class Buckets {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
                 .options(requestOptions)
                 .returning(BucketCredentials.class);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @return the response body
+     */
+    public BucketLifecycleResponse retrieveLifecycle(final UUID harborId, final String bucketName) {
+        return retrieveLifecycle(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketLifecycleResponse retrieveLifecycle(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        return exchangeRetrieveLifecycle(harborId, bucketName, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketLifecycleResponse> exchangeRetrieveLifecycle(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("lifecycle")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(BucketLifecycleResponse.class);
+    }
+
+    /**
+     * Replaces the bucket's lifecycle rules. A rule that deletes previous versions, or expires
+     * anything on a locked bucket, also needs <code>bucket:protection_update</code>. The answer
+     * comes once the backend holds the rules.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param setBucketLifecycleRequest the request body
+     * @return the response body
+     */
+    public BucketLifecycleResponse updateLifecycle(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketLifecycleRequest setBucketLifecycleRequest) {
+        return updateLifecycle(
+                harborId, bucketName, setBucketLifecycleRequest, RequestOptions.none());
+    }
+
+    /**
+     * Replaces the bucket's lifecycle rules. A rule that deletes previous versions, or expires
+     * anything on a locked bucket, also needs <code>bucket:protection_update</code>. The answer
+     * comes once the backend holds the rules.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param setBucketLifecycleRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketLifecycleResponse updateLifecycle(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketLifecycleRequest setBucketLifecycleRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateLifecycle(
+                        harborId, bucketName, setBucketLifecycleRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketLifecycleResponse> exchangeUpdateLifecycle(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketLifecycleRequest setBucketLifecycleRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        Objects.requireNonNull(setBucketLifecycleRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("lifecycle")
+                        .build();
+        return client.call("PUT", url)
+                .json(setBucketLifecycleRequest)
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "503")
+                .options(requestOptions)
+                .returning(BucketLifecycleResponse.class);
+    }
+
+    /**
+     * Removes every lifecycle rule of the bucket. Allowed while the organization's storage is
+     * frozen: removing a rule only keeps data. With the zone's lifecycle unavailable or the rules
+     * refused, the setting is removed altogether, so the bucket's other changes stop waiting on it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @return the response body
+     */
+    public BucketLifecycleResponse deleteLifecycle(final UUID harborId, final String bucketName) {
+        return deleteLifecycle(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * Removes every lifecycle rule of the bucket. Allowed while the organization's storage is
+     * frozen: removing a rule only keeps data. With the zone's lifecycle unavailable or the rules
+     * refused, the setting is removed altogether, so the bucket's other changes stop waiting on it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketLifecycleResponse deleteLifecycle(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        return exchangeDeleteLifecycle(harborId, bucketName, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketLifecycleResponse> exchangeDeleteLifecycle(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("lifecycle")
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
+                .options(requestOptions)
+                .returning(BucketLifecycleResponse.class);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @return the response body
+     */
+    public BucketObjectLockResponse retrieveObjectLock(
+            final UUID harborId, final String bucketName) {
+        return retrieveObjectLock(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketObjectLockResponse retrieveObjectLock(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        return exchangeRetrieveObjectLock(harborId, bucketName, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketObjectLockResponse> exchangeRetrieveObjectLock(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("object-lock")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(BucketObjectLockResponse.class);
+    }
+
+    /**
+     * Sets or clears the default retention of a locked bucket. The lock itself cannot be removed:
+     * there is no DELETE.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param setBucketObjectLockRequest the request body
+     * @return the response body
+     */
+    public BucketObjectLockResponse updateObjectLock(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketObjectLockRequest setBucketObjectLockRequest) {
+        return updateObjectLock(
+                harborId, bucketName, setBucketObjectLockRequest, RequestOptions.none());
+    }
+
+    /**
+     * Sets or clears the default retention of a locked bucket. The lock itself cannot be removed:
+     * there is no DELETE.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param setBucketObjectLockRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketObjectLockResponse updateObjectLock(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketObjectLockRequest setBucketObjectLockRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateObjectLock(
+                        harborId, bucketName, setBucketObjectLockRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketObjectLockResponse> exchangeUpdateObjectLock(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketObjectLockRequest setBucketObjectLockRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        Objects.requireNonNull(setBucketObjectLockRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("object-lock")
+                        .build();
+        return client.call("PUT", url)
+                .json(setBucketObjectLockRequest)
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "503")
+                .options(requestOptions)
+                .returning(BucketObjectLockResponse.class);
+    }
+
+    /**
+     * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with it
+     * unavailable (a create-time tag set the zone refused) the setting is removed altogether, so
+     * the bucket's other changes stop waiting on it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     */
+    public void deleteTags(final UUID harborId, final String bucketName) {
+        deleteTags(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with it
+     * unavailable (a create-time tag set the zone refused) the setting is removed altogether, so
+     * the bucket's other changes stop waiting on it.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteTags(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        exchangeDeleteTags(harborId, bucketName, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeleteTags(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("tags")
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @return the response body
+     */
+    public BucketVersioningResponse retrieveVersioning(
+            final UUID harborId, final String bucketName) {
+        return retrieveVersioning(harborId, bucketName, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketVersioningResponse retrieveVersioning(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        return exchangeRetrieveVersioning(harborId, bucketName, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketVersioningResponse> exchangeRetrieveVersioning(
+            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("versioning")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(BucketVersioningResponse.class);
+    }
+
+    /**
+     * Enables or suspends versioning, or (<code>unset</code>) removes a versioning setting the
+     * backend never held. The answer comes once the storage backend holds the new state, so the
+     * returned status is the applied one.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param setBucketVersioningRequest the request body
+     * @return the response body
+     */
+    public BucketVersioningResponse updateVersioning(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketVersioningRequest setBucketVersioningRequest) {
+        return updateVersioning(
+                harborId, bucketName, setBucketVersioningRequest, RequestOptions.none());
+    }
+
+    /**
+     * Enables or suspends versioning, or (<code>unset</code>) removes a versioning setting the
+     * backend never held. The answer comes once the storage backend holds the new state, so the
+     * returned status is the applied one.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param setBucketVersioningRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BucketVersioningResponse updateVersioning(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketVersioningRequest setBucketVersioningRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateVersioning(
+                        harborId, bucketName, setBucketVersioningRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<BucketVersioningResponse> exchangeUpdateVersioning(
+            final UUID harborId,
+            final String bucketName,
+            final SetBucketVersioningRequest setBucketVersioningRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(bucketName, "bucket_name");
+        Objects.requireNonNull(setBucketVersioningRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("buckets")
+                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
+                        .addPathSegments("versioning")
+                        .build();
+        return client.call("PUT", url)
+                .json(setBucketVersioningRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
+                .options(requestOptions)
+                .returning(BucketVersioningResponse.class);
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -1123,6 +1581,266 @@ public final class Buckets {
                 final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
             return Buckets.this
                     .exchangeListCredentials(harborId, bucketName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketLifecycleResponse> retrieveLifecycle(
+                final UUID harborId, final String bucketName) {
+            return retrieveLifecycle(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketLifecycleResponse> retrieveLifecycle(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeRetrieveLifecycle(harborId, bucketName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Replaces the bucket's lifecycle rules. A rule that deletes previous versions, or expires
+         * anything on a locked bucket, also needs <code>bucket:protection_update</code>. The answer
+         * comes once the backend holds the rules.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param setBucketLifecycleRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketLifecycleResponse> updateLifecycle(
+                final UUID harborId,
+                final String bucketName,
+                final SetBucketLifecycleRequest setBucketLifecycleRequest) {
+            return updateLifecycle(
+                    harborId, bucketName, setBucketLifecycleRequest, RequestOptions.none());
+        }
+
+        /**
+         * Replaces the bucket's lifecycle rules. A rule that deletes previous versions, or expires
+         * anything on a locked bucket, also needs <code>bucket:protection_update</code>. The answer
+         * comes once the backend holds the rules.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param setBucketLifecycleRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketLifecycleResponse> updateLifecycle(
+                final UUID harborId,
+                final String bucketName,
+                final SetBucketLifecycleRequest setBucketLifecycleRequest,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeUpdateLifecycle(
+                            harborId, bucketName, setBucketLifecycleRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Removes every lifecycle rule of the bucket. Allowed while the organization's storage is
+         * frozen: removing a rule only keeps data. With the zone's lifecycle unavailable or the
+         * rules refused, the setting is removed altogether, so the bucket's other changes stop
+         * waiting on it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketLifecycleResponse> deleteLifecycle(
+                final UUID harborId, final String bucketName) {
+            return deleteLifecycle(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * Removes every lifecycle rule of the bucket. Allowed while the organization's storage is
+         * frozen: removing a rule only keeps data. With the zone's lifecycle unavailable or the
+         * rules refused, the setting is removed altogether, so the bucket's other changes stop
+         * waiting on it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketLifecycleResponse> deleteLifecycle(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeDeleteLifecycle(harborId, bucketName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketObjectLockResponse> retrieveObjectLock(
+                final UUID harborId, final String bucketName) {
+            return retrieveObjectLock(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketObjectLockResponse> retrieveObjectLock(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeRetrieveObjectLock(harborId, bucketName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Sets or clears the default retention of a locked bucket. The lock itself cannot be
+         * removed: there is no DELETE.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param setBucketObjectLockRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketObjectLockResponse> updateObjectLock(
+                final UUID harborId,
+                final String bucketName,
+                final SetBucketObjectLockRequest setBucketObjectLockRequest) {
+            return updateObjectLock(
+                    harborId, bucketName, setBucketObjectLockRequest, RequestOptions.none());
+        }
+
+        /**
+         * Sets or clears the default retention of a locked bucket. The lock itself cannot be
+         * removed: there is no DELETE.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param setBucketObjectLockRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketObjectLockResponse> updateObjectLock(
+                final UUID harborId,
+                final String bucketName,
+                final SetBucketObjectLockRequest setBucketObjectLockRequest,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeUpdateObjectLock(
+                            harborId, bucketName, setBucketObjectLockRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with
+         * it unavailable (a create-time tag set the zone refused) the setting is removed
+         * altogether, so the bucket's other changes stop waiting on it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteTags(final UUID harborId, final String bucketName) {
+            return deleteTags(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * Removes the bucket's tags. With the zone's tagging available the tag set is emptied; with
+         * it unavailable (a create-time tag set the zone refused) the setting is removed
+         * altogether, so the bucket's other changes stop waiting on it.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteTags(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return Buckets.this.exchangeDeleteTags(harborId, bucketName, requestOptions).sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketVersioningResponse> retrieveVersioning(
+                final UUID harborId, final String bucketName) {
+            return retrieveVersioning(harborId, bucketName, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketVersioningResponse> retrieveVersioning(
+                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeRetrieveVersioning(harborId, bucketName, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Enables or suspends versioning, or (<code>unset</code>) removes a versioning setting the
+         * backend never held. The answer comes once the storage backend holds the new state, so the
+         * returned status is the applied one.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param setBucketVersioningRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketVersioningResponse> updateVersioning(
+                final UUID harborId,
+                final String bucketName,
+                final SetBucketVersioningRequest setBucketVersioningRequest) {
+            return updateVersioning(
+                    harborId, bucketName, setBucketVersioningRequest, RequestOptions.none());
+        }
+
+        /**
+         * Enables or suspends versioning, or (<code>unset</code>) removes a versioning setting the
+         * backend never held. The answer comes once the storage backend holds the new state, so the
+         * returned status is the applied one.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param setBucketVersioningRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BucketVersioningResponse> updateVersioning(
+                final UUID harborId,
+                final String bucketName,
+                final SetBucketVersioningRequest setBucketVersioningRequest,
+                final RequestOptions requestOptions) {
+            return Buckets.this
+                    .exchangeUpdateVersioning(
+                            harborId, bucketName, setBucketVersioningRequest, requestOptions)
                     .sendRaw();
         }
     }

@@ -27,9 +27,15 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class HfBucketDetail {
+    @JsonProperty("backup_lock_metadata_not_preserved")
+    private Boolean backupLockMetadataNotPreserved;
+
     @JsonProperty("bucket_name")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> bucketName = JsonField.missing();
+
+    @JsonProperty("config_applied")
+    private ConfigAppliedView configApplied;
 
     @JsonProperty("created_at")
     private String createdAt;
@@ -97,6 +103,9 @@ public final class HfBucketDetail {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> statusMessage = JsonField.missing();
 
+    @JsonProperty("tags")
+    private BucketTagsView tags;
+
     @JsonProperty("zone_id")
     private String zoneId;
 
@@ -113,7 +122,9 @@ public final class HfBucketDetail {
     private HfBucketDetail() {}
 
     private HfBucketDetail(Builder builder) {
+        this.backupLockMetadataNotPreserved = builder.backupLockMetadataNotPreserved;
         this.bucketName = builder.bucketName;
+        this.configApplied = builder.configApplied;
         this.createdAt = builder.createdAt;
         this.deleting = builder.deleting;
         this.endpoint = builder.endpoint;
@@ -133,6 +144,7 @@ public final class HfBucketDetail {
         this.sizeBytes = builder.sizeBytes;
         this.source = builder.source;
         this.statusMessage = builder.statusMessage;
+        this.tags = builder.tags;
         this.zoneId = builder.zoneId;
         this.zoneName = builder.zoneName;
         this.zoneTier = builder.zoneTier;
@@ -155,7 +167,9 @@ public final class HfBucketDetail {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.backupLockMetadataNotPreserved = backupLockMetadataNotPreserved;
         builder.bucketName = bucketName;
+        builder.configApplied = configApplied;
         builder.createdAt = createdAt;
         builder.deleting = deleting;
         builder.endpoint = endpoint;
@@ -175,11 +189,24 @@ public final class HfBucketDetail {
         builder.sizeBytes = sizeBytes;
         builder.source = source;
         builder.statusMessage = statusMessage;
+        builder.tags = tags;
         builder.zoneId = zoneId;
         builder.zoneName = zoneName;
         builder.zoneTier = zoneTier;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The bucket is under Object Lock and the platform backs up its backend (<code>Managed</code>
+     * coverage), but that copy keeps neither the retention, the legal holds nor the previous
+     * versions: a restore would not be locked as the bucket is. False for a bucket the platform
+     * does not back up.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> backupLockMetadataNotPreserved() {
+        return Optional.ofNullable(backupLockMetadataNotPreserved);
     }
 
     /**
@@ -192,6 +219,15 @@ public final class HfBucketDetail {
      */
     public Optional<String> bucketName() {
         return bucketName.asOptional();
+    }
+
+    /**
+     * The {@code config_applied} property.
+     *
+     * @return the value, never null
+     */
+    public ConfigAppliedView configApplied() {
+        return Utils.required(configApplied, "config_applied");
     }
 
     /**
@@ -389,6 +425,15 @@ public final class HfBucketDetail {
     }
 
     /**
+     * The {@code tags} property.
+     *
+     * @return the value, never null
+     */
+    public BucketTagsView tags() {
+        return Utils.required(tags, "tags");
+    }
+
+    /**
      * Storage zone the bucket lives in (<code>"default"</code> for the primary).
      *
      * @return the value, never null
@@ -446,7 +491,9 @@ public final class HfBucketDetail {
             return false;
         }
         HfBucketDetail that = (HfBucketDetail) o;
-        return Objects.equals(bucketName, that.bucketName)
+        return Objects.equals(backupLockMetadataNotPreserved, that.backupLockMetadataNotPreserved)
+                && Objects.equals(bucketName, that.bucketName)
+                && Objects.equals(configApplied, that.configApplied)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(deleting, that.deleting)
                 && Objects.equals(endpoint, that.endpoint)
@@ -466,6 +513,7 @@ public final class HfBucketDetail {
                 && Objects.equals(sizeBytes, that.sizeBytes)
                 && Objects.equals(source, that.source)
                 && Objects.equals(statusMessage, that.statusMessage)
+                && Objects.equals(tags, that.tags)
                 && Objects.equals(zoneId, that.zoneId)
                 && Objects.equals(zoneName, that.zoneName)
                 && Objects.equals(zoneTier, that.zoneTier)
@@ -475,7 +523,9 @@ public final class HfBucketDetail {
     @Override
     public int hashCode() {
         return Objects.hash(
+                backupLockMetadataNotPreserved,
                 bucketName,
+                configApplied,
                 createdAt,
                 deleting,
                 endpoint,
@@ -495,6 +545,7 @@ public final class HfBucketDetail {
                 sizeBytes,
                 source,
                 statusMessage,
+                tags,
                 zoneId,
                 zoneName,
                 zoneTier,
@@ -504,8 +555,12 @@ public final class HfBucketDetail {
     @Override
     public String toString() {
         return "HfBucketDetail{"
-                + "bucketName="
+                + "backupLockMetadataNotPreserved="
+                + backupLockMetadataNotPreserved
+                + ", bucketName="
                 + bucketName
+                + ", configApplied="
+                + configApplied
                 + ", createdAt="
                 + createdAt
                 + ", deleting="
@@ -544,6 +599,8 @@ public final class HfBucketDetail {
                 + source
                 + ", statusMessage="
                 + statusMessage
+                + ", tags="
+                + tags
                 + ", zoneId="
                 + zoneId
                 + ", zoneName="
@@ -557,7 +614,9 @@ public final class HfBucketDetail {
 
     /** Builds {@link HfBucketDetail}. */
     public static final class Builder {
+        private Boolean backupLockMetadataNotPreserved;
         private JsonField<String> bucketName = JsonField.missing();
+        private ConfigAppliedView configApplied;
         private String createdAt;
         private Boolean deleting;
         private JsonField<String> endpoint = JsonField.missing();
@@ -577,12 +636,27 @@ public final class HfBucketDetail {
         private JsonField<Long> sizeBytes = JsonField.missing();
         private JsonField<ResourceOrigin> source = JsonField.missing();
         private JsonField<String> statusMessage = JsonField.missing();
+        private BucketTagsView tags;
         private String zoneId;
         private JsonField<String> zoneName = JsonField.missing();
         private JsonField<String> zoneTier = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The bucket is under Object Lock and the platform backs up its backend (<code>Managed
+         * </code> coverage), but that copy keeps neither the retention, the legal holds nor the
+         * previous versions: a restore would not be locked as the bucket is. False for a bucket the
+         * platform does not back up.
+         *
+         * @param backupLockMetadataNotPreserved the value
+         * @return this builder
+         */
+        public Builder backupLockMetadataNotPreserved(Boolean backupLockMetadataNotPreserved) {
+            this.backupLockMetadataNotPreserved = backupLockMetadataNotPreserved;
+            return this;
+        }
 
         /**
          * Tenant-prefixed bucket name materialized by the operator on RGW (i.e. <code>
@@ -595,6 +669,17 @@ public final class HfBucketDetail {
          */
         public Builder bucketName(String bucketName) {
             this.bucketName = JsonField.ofNullable(bucketName);
+            return this;
+        }
+
+        /**
+         * The {@code config_applied} property.
+         *
+         * @param configApplied the value
+         * @return this builder
+         */
+        public Builder configApplied(ConfigAppliedView configApplied) {
+            this.configApplied = configApplied;
             return this;
         }
 
@@ -831,6 +916,17 @@ public final class HfBucketDetail {
         }
 
         /**
+         * The {@code tags} property.
+         *
+         * @param tags the value
+         * @return this builder
+         */
+        public Builder tags(BucketTagsView tags) {
+            this.tags = tags;
+            return this;
+        }
+
+        /**
          * Storage zone the bucket lives in (<code>"default"</code> for the primary).
          *
          * @param zoneId the value
@@ -907,6 +1003,7 @@ public final class HfBucketDetail {
          * @throws IllegalStateException when a required property is not set
          */
         public HfBucketDetail build() {
+            Utils.checkRequired(configApplied, "config_applied");
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(freezeWrites, "freeze_writes");
             Utils.checkRequired(harborName, "harbor_name");
@@ -915,6 +1012,7 @@ public final class HfBucketDetail {
             Utils.checkRequired(ready, "ready");
             Utils.checkRequired(region, "region");
             Utils.checkRequired(s3GatewayEnabled, "s3_gateway_enabled");
+            Utils.checkRequired(tags, "tags");
             Utils.checkRequired(zoneId, "zone_id");
             return new HfBucketDetail(this);
         }

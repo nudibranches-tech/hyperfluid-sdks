@@ -4,6 +4,8 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.ContainerAppsUsageResponse;
+import cloud.hyperfluid.models.VirtualMachinesUsageResponse;
+import cloud.hyperfluid.models.VolumesUsageResponse;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -115,6 +117,100 @@ public final class MonitoringHarborsAsync {
                 .sendAsync();
     }
 
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+            final UUID organizationId, final UUID harborId) {
+        return retrieveVirtualMachinesUsage(
+                organizationId,
+                harborId,
+                MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+            final UUID organizationId,
+            final UUID harborId,
+            final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options) {
+        return retrieveVirtualMachinesUsage(
+                organizationId, harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return retrieveVirtualMachinesUsage(
+                organizationId,
+                harborId,
+                MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * CPU and memory of every virtual machine of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachinesUsageResponse> retrieveVirtualMachinesUsage(
+            final UUID organizationId,
+            final UUID harborId,
+            final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveVirtualMachinesUsage(
+                        organizationId, harborId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Current fill of every volume of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<VolumesUsageResponse> retrieveVolumesUsage(
+            final UUID organizationId, final UUID harborId) {
+        return retrieveVolumesUsage(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * Current fill of every volume of an environment.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<VolumesUsageResponse> retrieveVolumesUsage(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveVolumesUsage(organizationId, harborId, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -198,6 +294,107 @@ public final class MonitoringHarborsAsync {
                         final RequestOptions requestOptions) {
             return sync.exchangeRetrieveContainerAppsUsage(
                             organizationId, harborId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachinesUsageResponse>>
+                retrieveVirtualMachinesUsage(final UUID organizationId, final UUID harborId) {
+            return retrieveVirtualMachinesUsage(
+                    organizationId,
+                    harborId,
+                    MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachinesUsageResponse>>
+                retrieveVirtualMachinesUsage(
+                        final UUID organizationId,
+                        final UUID harborId,
+                        final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options) {
+            return retrieveVirtualMachinesUsage(
+                    organizationId, harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachinesUsageResponse>>
+                retrieveVirtualMachinesUsage(
+                        final UUID organizationId,
+                        final UUID harborId,
+                        final RequestOptions requestOptions) {
+            return retrieveVirtualMachinesUsage(
+                    organizationId,
+                    harborId,
+                    MonitoringHarborsRetrieveVirtualMachinesUsageOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * CPU and memory of every virtual machine of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachinesUsageResponse>>
+                retrieveVirtualMachinesUsage(
+                        final UUID organizationId,
+                        final UUID harborId,
+                        final MonitoringHarborsRetrieveVirtualMachinesUsageOptions options,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveVirtualMachinesUsage(
+                            organizationId, harborId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Current fill of every volume of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VolumesUsageResponse>> retrieveVolumesUsage(
+                final UUID organizationId, final UUID harborId) {
+            return retrieveVolumesUsage(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * Current fill of every volume of an environment.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VolumesUsageResponse>> retrieveVolumesUsage(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveVolumesUsage(organizationId, harborId, requestOptions)
                     .sendRawAsync();
         }
     }

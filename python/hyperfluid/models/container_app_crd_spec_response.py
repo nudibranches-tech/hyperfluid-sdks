@@ -166,3 +166,11 @@ class ContainerAppCrdSpecResponse(BaseModel):
     resource_tier: ResourceTier | None = None
 
     rightsizing: RightsizingSuggestionResponse | None = None
+
+    volume_backup_enabled: bool | None = None
+    """Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or
+    always for the source-control forge."""
+
+    volume_backup_target: str | None = None
+    """The backup target (its name) the app's volume points go to, `null` for the platform's
+    placement. Never set for the source-control forge."""

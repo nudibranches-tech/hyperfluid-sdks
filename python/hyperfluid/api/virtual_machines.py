@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from uuid import UUID
 
@@ -12,6 +13,7 @@ from ..models import (
     CreateVirtualMachineCrdRequestBody,
     PatchVirtualMachineCrdRequestBody,
     VirtualMachineImageCatalog,
+    VirtualMachinePortDto,
     VirtualMachineResponse,
     VirtualMachinesPage,
 )
@@ -34,9 +36,17 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .virtual_machines_disks import (
+    AsyncVirtualMachinesDisks,
+    AsyncVirtualMachinesDisksWithRawResponse,
+    VirtualMachinesDisks,
+    VirtualMachinesDisksWithRawResponse,
+)
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        VirtualMachinePortDtoParam,
+    )
 
 
 class AsyncVirtualMachines(ApiBaseAsync):
@@ -46,6 +56,11 @@ class AsyncVirtualMachines(ApiBaseAsync):
     def with_raw_response(self) -> AsyncVirtualMachinesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncVirtualMachinesWithRawResponse(self)
+
+    @functools.cached_property
+    def disks(self) -> AsyncVirtualMachinesDisks:
+        """The disks API."""
+        return AsyncVirtualMachinesDisks(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -119,6 +134,10 @@ class AsyncVirtualMachines(ApiBaseAsync):
         memory: str,
         name: str,
         description: str | None | Unset = UNSET,
+        network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
+        | None
+        | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         running: bool | None = None,
         tags: builtins.list[str] | None = None,
         user_data_secret_name: str | None | Unset = UNSET,
@@ -136,7 +155,9 @@ class AsyncVirtualMachines(ApiBaseAsync):
         :param image_key: Object key of an enabled image of that source, from the image catalog.
         :param image_source_ref: Name of the platform image source, from the image catalog.
         :param memory: Guest memory, e.g. "4Gi".
-        :param name: VM name, used as the CRD metadata.name. Must be a valid DNS label.
+        :param name: VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the name of its in-environment Service. Must be a DNS label of at most 60 characters.
+        :param network_ports: The ports the guest serves. Only declared ports are reachable from the rest of the environment, and the VM gets a stable address (`vm-<name>`). Absent or empty declares none: the VM is closed to its environment until ports are declared.
+        :param port_forward: Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param running: Whether the VM should be running after creation.
         :param tags: User-defined tags (DB-only).
         :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
@@ -161,6 +182,8 @@ class AsyncVirtualMachines(ApiBaseAsync):
                         image_source_ref=image_source_ref,
                         memory=memory,
                         name=name,
+                        network_ports=network_ports,
+                        port_forward=port_forward,
                         running=running,
                         tags=tags,
                         user_data_secret_name=user_data_secret_name,
@@ -292,6 +315,10 @@ class AsyncVirtualMachines(ApiBaseAsync):
         instance_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
+        | None
+        | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         remove_install_media: bool | None | Unset = UNSET,
         running: bool | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
@@ -304,6 +331,8 @@ class AsyncVirtualMachines(ApiBaseAsync):
         """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
 
         :param description: Optional description (DB-only, not stored in CRD).
+        :param network_ports: The ports the guest serves, replacing the declared ones. Only declared ports are reachable from the rest of the environment. Absent leaves the declaration untouched; an empty list closes every port. Takes effect within seconds, without a restart.
+        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM (ADR-0062). Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
         :param running: Set to `true` to start the VM, `false` to stop it.
         :param tags: User-defined tags (DB-only, not stored in CRD)."""
@@ -322,6 +351,8 @@ class AsyncVirtualMachines(ApiBaseAsync):
                 json_body=to_json_value(
                     PatchVirtualMachineCrdRequestBody(
                         description=description,
+                        network_ports=network_ports,
+                        port_forward=port_forward,
                         remove_install_media=remove_install_media,
                         running=running,
                         tags=tags,
@@ -344,6 +375,7 @@ class AsyncVirtualMachinesWithRawResponse:
     """The methods of :class:`AsyncVirtualMachines`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncVirtualMachines) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
         self.retrieve_image_catalog = async_to_raw_response_wrapper(
@@ -353,6 +385,11 @@ class AsyncVirtualMachinesWithRawResponse:
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
 
+    @property
+    def disks(self) -> AsyncVirtualMachinesDisksWithRawResponse:
+        """The disks API."""
+        return AsyncVirtualMachinesDisksWithRawResponse(self._resource.disks)
+
 
 class VirtualMachines(ApiBaseSync):
     """Virtual machines API."""
@@ -361,6 +398,11 @@ class VirtualMachines(ApiBaseSync):
     def with_raw_response(self) -> VirtualMachinesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return VirtualMachinesWithRawResponse(self)
+
+    @functools.cached_property
+    def disks(self) -> VirtualMachinesDisks:
+        """The disks API."""
+        return VirtualMachinesDisks(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -432,6 +474,10 @@ class VirtualMachines(ApiBaseSync):
         memory: str,
         name: str,
         description: str | None | Unset = UNSET,
+        network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
+        | None
+        | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         running: bool | None = None,
         tags: builtins.list[str] | None = None,
         user_data_secret_name: str | None | Unset = UNSET,
@@ -449,7 +495,9 @@ class VirtualMachines(ApiBaseSync):
         :param image_key: Object key of an enabled image of that source, from the image catalog.
         :param image_source_ref: Name of the platform image source, from the image catalog.
         :param memory: Guest memory, e.g. "4Gi".
-        :param name: VM name, used as the CRD metadata.name. Must be a valid DNS label.
+        :param name: VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the name of its in-environment Service. Must be a DNS label of at most 60 characters.
+        :param network_ports: The ports the guest serves. Only declared ports are reachable from the rest of the environment, and the VM gets a stable address (`vm-<name>`). Absent or empty declares none: the VM is closed to its environment until ports are declared.
+        :param port_forward: Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param running: Whether the VM should be running after creation.
         :param tags: User-defined tags (DB-only).
         :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
@@ -474,6 +522,8 @@ class VirtualMachines(ApiBaseSync):
                         image_source_ref=image_source_ref,
                         memory=memory,
                         name=name,
+                        network_ports=network_ports,
+                        port_forward=port_forward,
                         running=running,
                         tags=tags,
                         user_data_secret_name=user_data_secret_name,
@@ -605,6 +655,10 @@ class VirtualMachines(ApiBaseSync):
         instance_id: UUID,
         *,
         description: str | None | Unset = UNSET,
+        network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
+        | None
+        | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         remove_install_media: bool | None | Unset = UNSET,
         running: bool | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
@@ -617,6 +671,8 @@ class VirtualMachines(ApiBaseSync):
         """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
 
         :param description: Optional description (DB-only, not stored in CRD).
+        :param network_ports: The ports the guest serves, replacing the declared ones. Only declared ports are reachable from the rest of the environment. Absent leaves the declaration untouched; an empty list closes every port. Takes effect within seconds, without a restart.
+        :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM (ADR-0062). Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
         :param running: Set to `true` to start the VM, `false` to stop it.
         :param tags: User-defined tags (DB-only, not stored in CRD)."""
@@ -635,6 +691,8 @@ class VirtualMachines(ApiBaseSync):
                 json_body=to_json_value(
                     PatchVirtualMachineCrdRequestBody(
                         description=description,
+                        network_ports=network_ports,
+                        port_forward=port_forward,
                         remove_install_media=remove_install_media,
                         running=running,
                         tags=tags,
@@ -657,6 +715,7 @@ class VirtualMachinesWithRawResponse:
     """The methods of :class:`VirtualMachines`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: VirtualMachines) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
         self.create_crd = to_raw_response_wrapper(resource.create_crd)
         self.retrieve_image_catalog = to_raw_response_wrapper(
@@ -665,3 +724,8 @@ class VirtualMachinesWithRawResponse:
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)
+
+    @property
+    def disks(self) -> VirtualMachinesDisksWithRawResponse:
+        """The disks API."""
+        return VirtualMachinesDisksWithRawResponse(self._resource.disks)

@@ -35,6 +35,10 @@ public final class OpaDecisionLog {
     @JsonProperty("decision_id")
     private String decisionId;
 
+    @JsonProperty("delegated")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Map<String, Object>> delegated = JsonField.missing();
+
     @JsonProperty("erased")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<String>> erased = JsonField.missing();
@@ -105,6 +109,7 @@ public final class OpaDecisionLog {
     private OpaDecisionLog(Builder builder) {
         this.bundles = Utils.copyMap(builder.bundles);
         this.decisionId = builder.decisionId;
+        this.delegated = builder.delegated.map(Utils::copyMap);
         this.erased = builder.erased.map(Utils::copyList);
         this.gate = builder.gate.map(Utils::copyMap);
         this.gateway = builder.gateway.map(Utils::copyMap);
@@ -143,6 +148,7 @@ public final class OpaDecisionLog {
         Builder builder = new Builder();
         builder.bundles = Utils.mutableMap(bundles);
         builder.decisionId = decisionId;
+        builder.delegated = delegated.map(Utils::mutableMap);
         builder.erased = erased.map(Utils::mutableList);
         builder.gate = gate.map(Utils::mutableMap);
         builder.gateway = gateway.map(Utils::mutableMap);
@@ -180,6 +186,15 @@ public final class OpaDecisionLog {
      */
     public String decisionId() {
         return Utils.required(decisionId, "decision_id");
+    }
+
+    /**
+     * The {@code delegated} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Map<String, Object>> delegated() {
+        return delegated.asOptional();
     }
 
     /**
@@ -365,6 +380,7 @@ public final class OpaDecisionLog {
         OpaDecisionLog that = (OpaDecisionLog) o;
         return Objects.equals(bundles, that.bundles)
                 && Objects.equals(decisionId, that.decisionId)
+                && Objects.equals(delegated, that.delegated)
                 && Objects.equals(erased, that.erased)
                 && Objects.equals(gate, that.gate)
                 && Objects.equals(gateway, that.gateway)
@@ -390,6 +406,7 @@ public final class OpaDecisionLog {
         return Objects.hash(
                 bundles,
                 decisionId,
+                delegated,
                 erased,
                 gate,
                 gateway,
@@ -417,6 +434,8 @@ public final class OpaDecisionLog {
                 + bundles
                 + ", decisionId="
                 + decisionId
+                + ", delegated="
+                + delegated
                 + ", erased="
                 + erased
                 + ", gate="
@@ -460,6 +479,7 @@ public final class OpaDecisionLog {
     public static final class Builder {
         private Map<String, Object> bundles;
         private String decisionId;
+        private JsonField<Map<String, Object>> delegated = JsonField.missing();
         private JsonField<List<String>> erased = JsonField.missing();
         private JsonField<Map<String, Object>> gate = JsonField.missing();
         private JsonField<Map<String, Object>> gateway = JsonField.missing();
@@ -515,6 +535,34 @@ public final class OpaDecisionLog {
          */
         public Builder decisionId(String decisionId) {
             this.decisionId = decisionId;
+            return this;
+        }
+
+        /**
+         * The {@code delegated} property.
+         *
+         * @param delegated the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder delegated(Map<String, Object> delegated) {
+            this.delegated = JsonField.ofNullable(Utils.mutableMap(delegated));
+            return this;
+        }
+
+        /**
+         * Puts an entry in {@code delegated}.
+         *
+         * @param key the key
+         * @param item the item
+         * @return this builder
+         */
+        public Builder putDelegatedItem(String key, Object item) {
+            Map<String, Object> items = this.delegated.orNull();
+            if (items == null) {
+                items = new LinkedHashMap<>();
+                this.delegated = JsonField.ofNullable(items);
+            }
+            items.put(key, item);
             return this;
         }
 

@@ -77,6 +77,22 @@ class BackupTargetsTest(unittest.TestCase):
             ],
         )
 
+    def test_list_volume_points(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"restorable_points":-2147483648}'
+        )
+        call(
+            client.backup_targets.list_volume_points,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/3fa85f64-5717-4562-b3fc-2c963f66afa6/volume-points"
+            ],
+        )
+
     def test_list(self) -> None:
         client, requests = mock(
             200,

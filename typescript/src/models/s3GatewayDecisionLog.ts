@@ -6,8 +6,10 @@ import {
   decodeList,
   decodeMap,
   decodeObject,
+  decodePath,
   decodeString,
 } from "../decode.js";
+import { type S3VersionedKey, S3VersionedKeySerializer } from "./s3VersionedKey.js";
 
 export interface S3GatewayDecisionLog {
   action: string;
@@ -20,16 +22,27 @@ export interface S3GatewayDecisionLog {
   decisionId: string;
   deleteKeys?: string[] | null | undefined;
   deniedKeys: string[];
+  /** The subset of `versions` a multi-delete's policy refused. */
+  deniedVersions?: S3VersionedKey[] | undefined;
   object?: string | null | undefined;
   obligations: { [key: string]: unknown };
   organizationId: string;
   outcome: string;
   prefix?: string | null | undefined;
   reason: string;
+  /**
+   * The Object Lock state the request asked for (`mode`, `retain_until`,
+   * `retain_days`, `legal_hold`), as s0 put it in the input: present on a
+   * retention or legal-hold request and on a write carrying the inline
+   * lock headers, so the record names the hold or the period.
+   */
+  requestedRetention?: { [key: string]: unknown } | null | undefined;
   spanId?: string | null | undefined;
   subject: string;
   tenant: string;
   traceId?: string | null | undefined;
+  /** The (key, version) pairs a versioned delete named. */
+  versions?: S3VersionedKey[] | undefined;
 }
 
 /** Converts `S3GatewayDecisionLog` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -48,16 +61,19 @@ export const S3GatewayDecisionLogSerializer = {
         "decision_id",
         "delete_keys",
         "denied_keys",
+        "denied_versions",
         "object",
         "obligations",
         "organization_id",
         "outcome",
         "prefix",
         "reason",
+        "requested_retention",
         "span_id",
         "subject",
         "tenant",
         "trace_id",
+        "versions",
       ]),
       action: decodeString(json["action"], path, "action"),
       allow: decodeBoolean(json["allow"], path, "allow"),
@@ -88,6 +104,16 @@ export const S3GatewayDecisionLogSerializer = {
         "denied_keys",
         (item: any, p: string, i: number) => decodeString(item, p, i)
       ),
+      deniedVersions:
+        json["denied_versions"] != null
+          ? decodeList(
+              json["denied_versions"],
+              path,
+              "denied_versions",
+              (item: any, p: string, i: number) =>
+                S3VersionedKeySerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
       object:
         json["object"] != null
           ? decodeString(json["object"], path, "object")
@@ -105,6 +131,15 @@ export const S3GatewayDecisionLogSerializer = {
           ? decodeString(json["prefix"], path, "prefix")
           : json["prefix"],
       reason: decodeString(json["reason"], path, "reason"),
+      requestedRetention:
+        json["requested_retention"] != null
+          ? decodeMap(
+              json["requested_retention"],
+              path,
+              "requested_retention",
+              (entry: any) => entry
+            )
+          : json["requested_retention"],
       spanId:
         json["span_id"] != null
           ? decodeString(json["span_id"], path, "span_id")
@@ -115,6 +150,16 @@ export const S3GatewayDecisionLogSerializer = {
         json["trace_id"] != null
           ? decodeString(json["trace_id"], path, "trace_id")
           : json["trace_id"],
+      versions:
+        json["versions"] != null
+          ? decodeList(
+              json["versions"],
+              path,
+              "versions",
+              (item: any, p: string, i: number) =>
+                S3VersionedKeySerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
     };
   },
 
@@ -131,16 +176,19 @@ export const S3GatewayDecisionLogSerializer = {
         "decisionId",
         "deleteKeys",
         "deniedKeys",
+        "deniedVersions",
         "object",
         "obligations",
         "organizationId",
         "outcome",
         "prefix",
         "reason",
+        "requestedRetention",
         "spanId",
         "subject",
         "tenant",
         "traceId",
+        "versions",
       ]),
       action: value.action,
       allow: value.allow,
@@ -152,16 +200,27 @@ export const S3GatewayDecisionLogSerializer = {
       decision_id: value.decisionId,
       delete_keys: value.deleteKeys,
       denied_keys: value.deniedKeys,
+      denied_versions:
+        value.deniedVersions != null
+          ? value.deniedVersions.map((item: any) =>
+              S3VersionedKeySerializer.serialize(item)
+            )
+          : undefined,
       object: value.object,
       obligations: value.obligations,
       organization_id: value.organizationId,
       outcome: value.outcome,
       prefix: value.prefix,
       reason: value.reason,
+      requested_retention: value.requestedRetention,
       span_id: value.spanId,
       subject: value.subject,
       tenant: value.tenant,
       trace_id: value.traceId,
+      versions:
+        value.versions != null
+          ? value.versions.map((item: any) => S3VersionedKeySerializer.serialize(item))
+          : undefined,
     };
   },
 };

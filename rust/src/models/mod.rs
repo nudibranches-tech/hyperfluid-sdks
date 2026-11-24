@@ -12,6 +12,7 @@ pub(crate) mod codec;
 #[path = "../unions.rs"]
 pub(crate) mod union_rules;
 
+pub mod abort_incomplete_multipart_upload_input;
 pub mod abort_managed_postgresql_import_upload_request_body;
 pub mod abort_multipart_upload_request;
 pub mod accept_invitation_body;
@@ -139,6 +140,8 @@ pub mod atlas_status;
 pub mod atlas_verification;
 pub mod atlas_visibility;
 pub mod atlas_workspace;
+pub mod attach_virtual_machine_disk_request_body;
+pub mod attempt_status;
 pub mod audit_actor;
 pub mod audit_actor_kind;
 pub mod audit_entry_kind;
@@ -146,6 +149,9 @@ pub mod audit_log_event;
 pub mod audit_log_event_ai_agent_matrix_relogin_requested_variant;
 pub mod audit_log_event_authz_break_glass_used_variant;
 pub mod audit_log_event_authz_organization_policy_revoked_variant;
+pub mod audit_log_event_bucket_created_variant;
+pub mod audit_log_event_bucket_lifecycle_updated_variant;
+pub mod audit_log_event_bucket_object_lock_updated_variant;
 pub mod audit_log_event_console_authz_decision_variant;
 pub mod audit_log_event_container_app_image_synced_variant;
 pub mod audit_log_event_data_dock_opa_evaluation_variant;
@@ -154,16 +160,32 @@ pub mod audit_log_event_object_storage_owner_key_revealed_variant;
 pub mod audit_log_event_object_storage_replicated_variant;
 pub mod audit_log_event_object_storage_usage_collected_variant;
 pub mod audit_log_event_platform_admin_action_variant;
+pub mod audit_log_event_port_forward_variant;
+pub mod audit_log_event_red_team_finding_handed_off_variant;
+pub mod audit_log_event_red_team_finding_triaged_variant;
+pub mod audit_log_event_red_team_findings_exported_variant;
+pub mod audit_log_event_red_team_repository_registered_variant;
+pub mod audit_log_event_red_team_run_cancelled_variant;
+pub mod audit_log_event_red_team_run_requested_variant;
+pub mod audit_log_event_red_team_schedule_disabled_variant;
+pub mod audit_log_event_red_team_settings_changed_variant;
 pub mod audit_log_event_runtime_security_alert_variant;
 pub mod audit_log_event_s3_gateway_access_summary_variant;
 pub mod audit_log_event_s3_gateway_decision_variant;
+pub mod audit_log_event_s3_gateway_delegated_variant;
 pub mod audit_log_event_s3_gateway_gate_denied_variant;
 pub mod audit_log_event_s3_gateway_session_issued_variant;
 pub mod audit_log_event_scm_credential_changed_variant;
 pub mod audit_log_event_security_decision_variant;
+pub mod audit_log_event_service_account_credentials_issued_variant;
+pub mod audit_log_event_service_link_created_variant;
+pub mod audit_log_event_service_link_deleted_variant;
 pub mod audit_log_event_trino_query_completed_variant;
 pub mod audit_log_event_type;
 pub mod audit_log_event_virtual_machine_console_session_variant;
+pub mod audit_log_event_volume_backup_action_variant;
+pub mod audit_log_event_volume_backup_workspace_accessed_variant;
+pub mod audit_log_event_volume_lifecycle_variant;
 pub mod audit_log_event_workstation_agent_request_variant;
 pub mod audit_log_event_workstation_file_access_variant;
 pub mod audit_log_event_workstation_preview_session_variant;
@@ -189,6 +211,7 @@ pub mod backup_target_response;
 pub mod backup_target_source_request;
 pub mod backup_target_source_request_external_variant;
 pub mod backup_target_source_request_internal_variant;
+pub mod backup_target_volume_points_response;
 pub mod bifrost_event_dto;
 pub mod bifrost_event_status;
 pub mod bifrost_events_response;
@@ -202,12 +225,28 @@ pub mod bifrost_top_response;
 pub mod bifrost_top_row_dto;
 pub mod branch_list;
 pub mod bucket_archive_operation;
+pub mod bucket_created_log;
 pub mod bucket_credentials;
 pub mod bucket_field;
+pub mod bucket_lifecycle_response;
+pub mod bucket_lifecycle_updated_log;
 pub mod bucket_object;
 pub mod bucket_object_listing;
+pub mod bucket_object_lock_response;
+pub mod bucket_object_lock_status;
+pub mod bucket_object_lock_updated_log;
+pub mod bucket_object_version;
+pub mod bucket_object_version_listing;
+pub mod bucket_option_unavailable;
 pub mod bucket_ref_spec_response;
+pub mod bucket_tag_input;
+pub mod bucket_tags_view;
+pub mod bucket_versioning_request_status;
+pub mod bucket_versioning_response;
+pub mod bucket_versioning_setting;
+pub mod bucket_versioning_status;
 pub mod budget_author;
+pub mod canonical_refs;
 pub mod capacity_usage_item_response;
 pub mod catalog_exposure_response;
 pub mod catalog_exposure_table_entry;
@@ -226,6 +265,7 @@ pub mod chart_encodings;
 pub mod chart_options;
 pub mod chart_type;
 pub mod check_image_source_response;
+pub mod check_method;
 pub mod check_name_availability_response_data;
 pub mod check_organization_name_availability_response_data;
 pub mod checkout_request;
@@ -233,6 +273,7 @@ pub mod classification_config;
 pub mod classification_stats_response;
 pub mod cli_version_response;
 pub mod clone_iceberg_table_request_body;
+pub mod code_change;
 pub mod commit_request;
 pub mod commit_response;
 pub mod comparator;
@@ -245,9 +286,14 @@ pub mod compute_dock_partition_status;
 pub mod compute_dock_response;
 pub mod compute_engine_input;
 pub mod condition;
+pub mod condition_kind;
 pub mod condition_principal_attribute_equals_variant;
 pub mod condition_request_attribute_equals_variant;
 pub mod condition_view;
+pub mod confidence;
+pub mod confidence_assessment;
+pub mod config_applied_state;
+pub mod config_applied_view;
 pub mod configuration_model;
 pub mod connector_descriptor_response;
 pub mod console_authz_decision_log;
@@ -282,6 +328,9 @@ pub mod copy_s3_source_config_harbor_bucket_variant;
 pub mod copy_source_config;
 pub mod count_ref_request;
 pub mod count_secrets_response;
+pub mod coverage_attempt;
+pub mod coverage_status;
+pub mod coverage_unit;
 pub mod crd_owner;
 pub mod crd_owner_gitops_variant;
 pub mod crd_owner_pipeline_variant;
@@ -362,6 +411,7 @@ pub mod create_pipeline_request_v2g_drive_variant;
 pub mod create_pipeline_request_v2s3_copy_variant;
 pub mod create_postgresql_data_container_request_body;
 pub mod create_property_definition_request;
+pub mod create_red_team_schedule_request;
 pub mod create_ref_request;
 pub mod create_registry_project_request_body;
 pub mod create_role_request_body;
@@ -384,6 +434,9 @@ pub mod create_trino_pipeline_request;
 pub mod create_user;
 pub mod create_virtual_machine_crd_request_body;
 pub mod create_virtual_machine_user_crd_request_body;
+pub mod create_volume_backup_request;
+pub mod create_volume_crd_request_body;
+pub mod create_volume_restore_request;
 pub mod create_workstation_template_request;
 pub mod credential_location;
 pub mod credit_balance;
@@ -448,6 +501,7 @@ pub mod declared_extension;
 pub mod declared_link;
 pub mod declared_network;
 pub mod deduping_strategy;
+pub mod default_retention_input;
 pub mod delete_directory_response;
 pub mod delete_prefix_result;
 pub mod delete_preview_downstream;
@@ -465,6 +519,7 @@ pub mod dev_workstation_setup_report_response;
 pub mod dev_workstation_status_response;
 pub mod dev_workstation_transcript_entry;
 pub mod discard_request;
+pub mod document_kind;
 pub mod domain_verification_response;
 pub mod domain_verification_state_dto;
 pub mod downgrade_offer;
@@ -484,14 +539,18 @@ pub mod egress_verdict_dto;
 pub mod email_auth_policy;
 pub mod enable_sql_engine_request;
 pub mod enable_sql_engine_response;
+pub mod encryption_at_rest;
 pub mod enforcement_status;
 pub mod engine;
 pub mod env_var_input;
 pub mod env_var_spec_response;
 pub mod environment_map_node;
 pub mod environment_map_response;
+pub mod evidence_item;
+pub mod excluded_block;
 pub mod execute_action_request;
 pub mod execute_request;
+pub mod execution;
 pub mod exposed_table_ref;
 pub mod exposure_mode;
 pub mod extension_catalog_item;
@@ -526,6 +585,7 @@ pub mod finding_filter;
 pub mod fixable_counts;
 pub mod flow_direction;
 pub mod flow_verdict;
+pub mod forge_alignment_response;
 pub mod forgejo_repo_entry;
 pub mod forgejo_runner_response;
 pub mod forgejo_runner_status_response;
@@ -589,6 +649,8 @@ pub mod hf_key_value_cache_response;
 pub mod hf_rabbit_mq_crd_spec_response;
 pub mod hf_rabbit_mq_response;
 pub mod hf_table;
+pub mod hf_volume_attachment_state;
+pub mod hf_volume_phase;
 pub mod histogram_bucket_dto;
 pub mod iceberg_column_definition;
 pub mod iceberg_connector_data_container;
@@ -654,6 +716,12 @@ pub mod label;
 pub mod label_type_dynamic_variant;
 pub mod label_type_static_variant;
 pub mod launch_nextflow_run_request_body;
+pub mod lifecycle_expiration_input;
+pub mod lifecycle_filter_input;
+pub mod lifecycle_rule_audit;
+pub mod lifecycle_rule_input;
+pub mod lifecycle_rule_status_input;
+pub mod lifecycle_transition_input;
 pub mod lift_agent_verdict_body;
 pub mod link_forgejo_credential_request;
 pub mod link_forgejo_credential_response;
@@ -672,6 +740,7 @@ pub mod list_service_accounts_response_data;
 pub mod list_table_classifications_response;
 pub mod list_user_attributes_response;
 pub mod live_audit_log;
+pub mod local_check;
 pub mod log_entry_dto;
 pub mod log_level;
 pub mod log_source_dto;
@@ -750,11 +819,15 @@ pub mod nextflow_scm_request;
 pub mod nextflow_storage_request;
 pub mod nextflow_task_quota_request;
 pub mod node_tier;
+pub mod noncurrent_version_expiration_input;
+pub mod noncurrent_version_transition_input;
 pub mod normalized_message;
 pub mod notification_channel_dto;
 pub mod noul_criteria;
 pub mod object_delete_failure;
 pub mod object_instance;
+pub mod object_lock_input;
+pub mod object_lock_mode_input;
 pub mod object_storage_owner_key_revealed_log;
 pub mod object_storage_replicated_log;
 pub mod object_storage_usage_collected_log;
@@ -773,6 +846,7 @@ pub mod open_data_catalog_response;
 pub mod open_data_column_response;
 pub mod open_data_dataset_response;
 pub mod open_data_source_config;
+pub mod option_availability;
 pub mod org;
 pub mod org_cve_policy_view;
 pub mod org_feature;
@@ -813,6 +887,7 @@ pub mod patch_model_serving_request;
 pub mod patch_nextflow_crd_request_body;
 pub mod patch_org_storage_request;
 pub mod patch_virtual_machine_crd_request_body;
+pub mod patch_volume_crd_request_body;
 pub mod pending_permission;
 pub mod pending_question;
 pub mod permission_action;
@@ -848,6 +923,10 @@ pub mod platform;
 pub mod platform_admin_action_log;
 pub mod policy_mode;
 pub mod policy_preset;
+pub mod port_forward_end_reason;
+pub mod port_forward_log;
+pub mod port_forward_phase;
+pub mod port_forward_principal_kind;
 pub mod port_protocol;
 pub mod post_message_request;
 pub mod postgresql_connector_detail;
@@ -868,6 +947,7 @@ pub mod preview_ports_response;
 pub mod preview_posture;
 pub mod principal_usage;
 pub mod principal_usage_time_point;
+pub mod prior_status;
 pub mod property_definition;
 pub mod proposed_link_type;
 pub mod proposed_object_type;
@@ -889,6 +969,59 @@ pub mod quota_resource_type;
 pub mod quota_status;
 pub mod quota_usage_item_response;
 pub mod rabbit_mq_plugin;
+pub mod red_team_condition;
+pub mod red_team_coverage_counts;
+pub mod red_team_coverage_summary_response;
+pub mod red_team_coverage_unit_response;
+pub mod red_team_document_response;
+pub mod red_team_environment_overview;
+pub mod red_team_exported_run;
+pub mod red_team_finding;
+pub mod red_team_finding_confirmed_variant;
+pub mod red_team_finding_handed_off_log;
+pub mod red_team_finding_needs_validation_variant;
+pub mod red_team_finding_rejected_variant;
+pub mod red_team_finding_response;
+pub mod red_team_finding_triaged_log;
+pub mod red_team_findings_export;
+pub mod red_team_findings_exported_log;
+pub mod red_team_handoff_prompt_response;
+pub mod red_team_identity_detail_response;
+pub mod red_team_identity_response;
+pub mod red_team_incomplete_reason;
+pub mod red_team_lineage;
+pub mod red_team_organization_overview;
+pub mod red_team_owner_validation_request;
+pub mod red_team_principal_kind;
+pub mod red_team_prior_context;
+pub mod red_team_profile;
+pub mod red_team_repository_registered_log;
+pub mod red_team_repository_response;
+pub mod red_team_repository_trend_response;
+pub mod red_team_run_cancelled_log;
+pub mod red_team_run_failure;
+pub mod red_team_run_progress_response;
+pub mod red_team_run_requested_log;
+pub mod red_team_run_response;
+pub mod red_team_run_state;
+pub mod red_team_run_summary;
+pub mod red_team_run_trigger;
+pub mod red_team_schedule_disabled_log;
+pub mod red_team_schedule_refusal;
+pub mod red_team_schedule_response;
+pub mod red_team_scm_provider;
+pub mod red_team_settings_changed_log;
+pub mod red_team_settings_response;
+pub mod red_team_severity;
+pub mod red_team_severity_counts;
+pub mod red_team_trend_point;
+pub mod red_team_triage_actor_kind;
+pub mod red_team_triage_event_kind;
+pub mod red_team_triage_event_response;
+pub mod red_team_triage_request;
+pub mod red_team_triage_state;
+pub mod red_team_validation_errors_response;
+pub mod red_team_verdict_counts;
 pub mod r#ref;
 pub mod ref_status;
 pub mod refresh_credentials_summary;
@@ -896,10 +1029,12 @@ pub mod refresh_data_docks_response;
 pub mod refresh_workstation_scm_credential_request;
 pub mod refusal_reason;
 pub mod register_invitation_request;
+pub mod register_red_team_repository_request;
 pub mod registry_project_response;
 pub mod registry_project_usage_response;
 pub mod registry_response;
 pub mod registry_usage_response;
+pub mod remediation;
 pub mod rename_terminal_request;
 pub mod replace_workstation_scm_credential_request;
 pub mod requested_size;
@@ -928,6 +1063,7 @@ pub mod restart_row;
 pub mod restore_from_backup;
 pub mod restriction_evaluation_result;
 pub mod results_page;
+pub mod retention_audit;
 pub mod revoke_sessions_response;
 pub mod revoked_s3_key;
 pub mod rightsizing_direction;
@@ -935,6 +1071,7 @@ pub mod rightsizing_suggestion_response;
 pub mod risk_class;
 pub mod role;
 pub mod rule_conditions;
+pub mod rule_id;
 pub mod rule_match;
 pub mod rule_origin;
 pub mod runner_flavor_catalog_entry;
@@ -955,10 +1092,12 @@ pub mod runtime_alert_priority;
 pub mod runtime_security_alert_log;
 pub mod s3_gateway_access_summary_log;
 pub mod s3_gateway_decision_log;
+pub mod s3_gateway_delegated_log;
 pub mod s3_gateway_gate_denied_log;
 pub mod s3_gateway_session_issued_log;
 pub mod s3_key_list_entry;
 pub mod s3_session_credentials;
+pub mod s3_versioned_key;
 pub mod saml_metadata;
 pub mod saml_name_id_format;
 pub mod saml_settings;
@@ -987,6 +1126,7 @@ pub mod scm_repository_access;
 pub mod scm_secret_scope;
 pub mod scm_token_verification;
 pub mod scoped_bucket_request;
+pub mod scored_reason;
 pub mod search_mode;
 pub mod secret_manager_ref;
 pub mod secret_manager_type;
@@ -1017,6 +1157,10 @@ pub mod sensitivity_level;
 pub mod service_account;
 pub mod service_account_attributes_response;
 pub mod service_account_crd_config;
+pub mod service_account_credentials_action;
+pub mod service_account_credentials_issued_log;
+pub mod service_link_audit_endpoint;
+pub mod service_link_audit_log;
 pub mod service_link_kind;
 pub mod service_link_port;
 pub mod service_link_response;
@@ -1026,6 +1170,9 @@ pub mod session_workspace;
 pub mod session_workspace_request;
 pub mod set_api_key_rate_limits_request;
 pub mod set_bindings_body;
+pub mod set_bucket_lifecycle_request;
+pub mod set_bucket_object_lock_request;
+pub mod set_bucket_versioning_request;
 pub mod set_key_budget_body;
 pub mod set_managed_postgresql_extensions_request_body;
 pub mod set_org_settings_body;
@@ -1036,6 +1183,7 @@ pub mod set_thresholds_body;
 pub mod set_user_attributes_request;
 pub mod setup_outcome;
 pub mod severity;
+pub mod severity_assessment;
 pub mod sha256_hash_deduping_strategy;
 pub mod share_point_source_config;
 pub mod shared_model_response;
@@ -1059,11 +1207,13 @@ pub mod sql_copilot_repair_context;
 pub mod sql_copilot_request;
 pub mod sql_copilot_response;
 pub mod start_health_scan_response;
+pub mod start_red_team_run_request;
 pub mod storage_limit_cell;
 pub mod storage_limit_matrix;
 pub mod storage_limit_scope;
 pub mod storage_limits;
 pub mod storage_zone_view;
+pub mod stored_validation_error;
 pub mod support_ticket_event_response;
 pub mod support_ticket_message_response;
 pub mod support_ticket_response;
@@ -1111,6 +1261,8 @@ pub mod timeseries_metric;
 pub mod tiny_query_limits_response;
 pub mod tool_permission;
 pub mod top_dimension;
+pub mod trace_kind;
+pub mod trace_step;
 pub mod transfer_dashboard_request;
 pub mod trino_catalog;
 pub mod trino_connector_descriptor_response;
@@ -1158,6 +1310,8 @@ pub mod update_pipeline_config_request_g_drive_variant;
 pub mod update_pipeline_config_request_share_point_variant;
 pub mod update_pipeline_request;
 pub mod update_property_definition_request;
+pub mod update_red_team_schedule_request;
+pub mod update_red_team_settings_request;
 pub mod update_ref_request;
 pub mod update_role_request_body;
 pub mod update_saved_query_request;
@@ -1180,8 +1334,10 @@ pub mod user_attributes_entry;
 pub mod user_context_response;
 pub mod user_denial_count;
 pub mod user_with_roles;
+pub mod validation_plan;
 pub mod value;
 pub mod value_format;
+pub mod verdict;
 pub mod verdict_evidence;
 pub mod verdict_evidence_catalogue_sweep_variant;
 pub mod verdict_evidence_looping_agent_variant;
@@ -1192,6 +1348,8 @@ pub mod version_entry;
 pub mod versions_response;
 pub mod vetted_base_response;
 pub mod virtual_machine_console_session_log;
+pub mod virtual_machine_disk_dto;
+pub mod virtual_machine_disk_state;
 pub mod virtual_machine_image_catalog;
 pub mod virtual_machine_image_catalog_image;
 pub mod virtual_machine_image_catalog_source;
@@ -1200,17 +1358,40 @@ pub mod virtual_machine_port_dto;
 pub mod virtual_machine_port_protocol;
 pub mod virtual_machine_response;
 pub mod virtual_machine_service_state;
+pub mod virtual_machine_usage_dto;
 pub mod virtual_machine_user_response;
 pub mod virtual_machine_users_page;
 pub mod virtual_machines_page;
+pub mod virtual_machines_usage_response;
 pub mod vm_image_kind;
 pub mod volume_access_mode;
+pub mod volume_attachment_dto;
 pub mod volume_backend_default;
 pub mod volume_backend_listing;
 pub mod volume_backend_view;
+pub mod volume_backup_action_log;
+pub mod volume_backup_coverage_response;
+pub mod volume_backup_coverage_state;
+pub mod volume_backup_input;
+pub mod volume_backup_location_kind;
+pub mod volume_backup_point_origin;
+pub mod volume_backup_point_phase;
+pub mod volume_backup_response;
+pub mod volume_backup_source_kind;
+pub mod volume_backup_uncovered_reason;
+pub mod volume_backup_workspace_accessed_log;
 pub mod volume_default_level;
+pub mod volume_fill_dto;
+pub mod volume_lifecycle_action;
+pub mod volume_lifecycle_log;
 pub mod volume_mode;
 pub mod volume_product;
+pub mod volume_response;
+pub mod volume_restore_mode;
+pub mod volume_restore_phase;
+pub mod volume_restore_response;
+pub mod volumes_page;
+pub mod volumes_usage_response;
 pub mod vulnerability_counts;
 pub mod warning_severity;
 pub mod widget_chart;
@@ -1243,7 +1424,9 @@ pub mod workstation_terminal_command_log;
 pub mod workstation_tool_dto;
 pub mod write_file_request;
 pub mod write_file_response;
+pub mod zone_bucket_options;
 pub use self::{
+    abort_incomplete_multipart_upload_input::AbortIncompleteMultipartUploadInput,
     abort_managed_postgresql_import_upload_request_body::AbortManagedPostgresqlImportUploadRequestBody,
     abort_multipart_upload_request::AbortMultipartUploadRequest,
     accept_invitation_body::AcceptInvitationBody, access_binding::AccessBinding,
@@ -1327,11 +1510,16 @@ pub use self::{
     atlas_search_request::AtlasSearchRequest, atlas_search_response::AtlasSearchResponse,
     atlas_search_result::AtlasSearchResult, atlas_status::AtlasStatus,
     atlas_verification::AtlasVerification, atlas_visibility::AtlasVisibility,
-    atlas_workspace::AtlasWorkspace, audit_actor::AuditActor, audit_actor_kind::AuditActorKind,
+    atlas_workspace::AtlasWorkspace,
+    attach_virtual_machine_disk_request_body::AttachVirtualMachineDiskRequestBody,
+    attempt_status::AttemptStatus, audit_actor::AuditActor, audit_actor_kind::AuditActorKind,
     audit_entry_kind::AuditEntryKind, audit_log_event::AuditLogEvent,
     audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
+    audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
+    audit_log_event_bucket_lifecycle_updated_variant::AuditLogEventBucketLifecycleUpdatedVariant,
+    audit_log_event_bucket_object_lock_updated_variant::AuditLogEventBucketObjectLockUpdatedVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
@@ -1340,16 +1528,32 @@ pub use self::{
     audit_log_event_object_storage_replicated_variant::AuditLogEventObjectStorageReplicatedVariant,
     audit_log_event_object_storage_usage_collected_variant::AuditLogEventObjectStorageUsageCollectedVariant,
     audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
+    audit_log_event_port_forward_variant::AuditLogEventPortForwardVariant,
+    audit_log_event_red_team_finding_handed_off_variant::AuditLogEventRedTeamFindingHandedOffVariant,
+    audit_log_event_red_team_finding_triaged_variant::AuditLogEventRedTeamFindingTriagedVariant,
+    audit_log_event_red_team_findings_exported_variant::AuditLogEventRedTeamFindingsExportedVariant,
+    audit_log_event_red_team_repository_registered_variant::AuditLogEventRedTeamRepositoryRegisteredVariant,
+    audit_log_event_red_team_run_cancelled_variant::AuditLogEventRedTeamRunCancelledVariant,
+    audit_log_event_red_team_run_requested_variant::AuditLogEventRedTeamRunRequestedVariant,
+    audit_log_event_red_team_schedule_disabled_variant::AuditLogEventRedTeamScheduleDisabledVariant,
+    audit_log_event_red_team_settings_changed_variant::AuditLogEventRedTeamSettingsChangedVariant,
     audit_log_event_runtime_security_alert_variant::AuditLogEventRuntimeSecurityAlertVariant,
     audit_log_event_s3_gateway_access_summary_variant::AuditLogEventS3GatewayAccessSummaryVariant,
     audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
+    audit_log_event_s3_gateway_delegated_variant::AuditLogEventS3GatewayDelegatedVariant,
     audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
     audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
+    audit_log_event_service_account_credentials_issued_variant::AuditLogEventServiceAccountCredentialsIssuedVariant,
+    audit_log_event_service_link_created_variant::AuditLogEventServiceLinkCreatedVariant,
+    audit_log_event_service_link_deleted_variant::AuditLogEventServiceLinkDeletedVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_type::AuditLogEventType,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
+    audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
+    audit_log_event_volume_backup_workspace_accessed_variant::AuditLogEventVolumeBackupWorkspaceAccessedVariant,
+    audit_log_event_volume_lifecycle_variant::AuditLogEventVolumeLifecycleVariant,
     audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
     audit_log_event_workstation_file_access_variant::AuditLogEventWorkstationFileAccessVariant,
     audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
@@ -1369,6 +1573,7 @@ pub use self::{
     backup_target_source_request::BackupTargetSourceRequest,
     backup_target_source_request_external_variant::BackupTargetSourceRequestExternalVariant,
     backup_target_source_request_internal_variant::BackupTargetSourceRequestInternalVariant,
+    backup_target_volume_points_response::BackupTargetVolumePointsResponse,
     bifrost_event_dto::BifrostEventDto, bifrost_event_status::BifrostEventStatus,
     bifrost_events_response::BifrostEventsResponse,
     bifrost_feature_status_response::BifrostFeatureStatusResponse,
@@ -1377,9 +1582,23 @@ pub use self::{
     bifrost_timeseries_response::BifrostTimeseriesResponse,
     bifrost_top_response::BifrostTopResponse, bifrost_top_row_dto::BifrostTopRowDto,
     branch_list::BranchList, bucket_archive_operation::BucketArchiveOperation,
-    bucket_credentials::BucketCredentials, bucket_field::BucketField, bucket_object::BucketObject,
-    bucket_object_listing::BucketObjectListing, bucket_ref_spec_response::BucketRefSpecResponse,
-    budget_author::BudgetAuthor, capacity_usage_item_response::CapacityUsageItemResponse,
+    bucket_created_log::BucketCreatedLog, bucket_credentials::BucketCredentials,
+    bucket_field::BucketField, bucket_lifecycle_response::BucketLifecycleResponse,
+    bucket_lifecycle_updated_log::BucketLifecycleUpdatedLog, bucket_object::BucketObject,
+    bucket_object_listing::BucketObjectListing,
+    bucket_object_lock_response::BucketObjectLockResponse,
+    bucket_object_lock_status::BucketObjectLockStatus,
+    bucket_object_lock_updated_log::BucketObjectLockUpdatedLog,
+    bucket_object_version::BucketObjectVersion,
+    bucket_object_version_listing::BucketObjectVersionListing,
+    bucket_option_unavailable::BucketOptionUnavailable,
+    bucket_ref_spec_response::BucketRefSpecResponse, bucket_tag_input::BucketTagInput,
+    bucket_tags_view::BucketTagsView,
+    bucket_versioning_request_status::BucketVersioningRequestStatus,
+    bucket_versioning_response::BucketVersioningResponse,
+    bucket_versioning_setting::BucketVersioningSetting,
+    bucket_versioning_status::BucketVersioningStatus, budget_author::BudgetAuthor,
+    canonical_refs::CanonicalRefs, capacity_usage_item_response::CapacityUsageItemResponse,
     catalog_exposure_response::CatalogExposureResponse,
     catalog_exposure_table_entry::CatalogExposureTableEntry,
     catalog_failure_kind::CatalogFailureKind,
@@ -1389,24 +1608,26 @@ pub use self::{
     ceph_zone_response::CephZoneResponse, changelog_entry_response::ChangelogEntryResponse,
     channel_body::ChannelBody, channel_kind::ChannelKind, chart_encodings::ChartEncodings,
     chart_options::ChartOptions, chart_type::ChartType,
-    check_image_source_response::CheckImageSourceResponse,
+    check_image_source_response::CheckImageSourceResponse, check_method::CheckMethod,
     check_name_availability_response_data::CheckNameAvailabilityResponseData,
     check_organization_name_availability_response_data::CheckOrganizationNameAvailabilityResponseData,
     checkout_request::CheckoutRequest, classification_config::ClassificationConfig,
     classification_stats_response::ClassificationStatsResponse,
     cli_version_response::CliVersionResponse,
-    clone_iceberg_table_request_body::CloneIcebergTableRequestBody, commit_request::CommitRequest,
-    commit_response::CommitResponse, comparator::Comparator,
+    clone_iceberg_table_request_body::CloneIcebergTableRequestBody, code_change::CodeChange,
+    commit_request::CommitRequest, commit_response::CommitResponse, comparator::Comparator,
     complete_managed_postgresql_import_upload_request_body::CompleteManagedPostgresqlImportUploadRequestBody,
     complete_multipart_upload_request::CompleteMultipartUploadRequest,
     completed_part_info::CompletedPartInfo, compute_dock_crd_partition::ComputeDockCrdPartition,
     compute_dock_crd_spec_response::ComputeDockCrdSpecResponse,
     compute_dock_partition_status::ComputeDockPartitionStatus,
     compute_dock_response::ComputeDockResponse, compute_engine_input::ComputeEngineInput,
-    condition::Condition,
+    condition::Condition, condition_kind::ConditionKind,
     condition_principal_attribute_equals_variant::ConditionPrincipalAttributeEqualsVariant,
     condition_request_attribute_equals_variant::ConditionRequestAttributeEqualsVariant,
-    condition_view::ConditionView, configuration_model::ConfigurationModel,
+    condition_view::ConditionView, confidence::Confidence,
+    confidence_assessment::ConfidenceAssessment, config_applied_state::ConfigAppliedState,
+    config_applied_view::ConfigAppliedView, configuration_model::ConfigurationModel,
     connector_descriptor_response::ConnectorDescriptorResponse,
     console_authz_decision_log::ConsoleAuthzDecisionLog,
     console_config_feature_flag::ConsoleConfigFeatureFlag,
@@ -1433,7 +1654,8 @@ pub use self::{
     copy_s3_source_config_data_container_variant::CopyS3SourceConfigDataContainerVariant,
     copy_s3_source_config_harbor_bucket_variant::CopyS3SourceConfigHarborBucketVariant,
     copy_source_config::CopySourceConfig, count_ref_request::CountRefRequest,
-    count_secrets_response::CountSecretsResponse, crd_owner::CrdOwner,
+    count_secrets_response::CountSecretsResponse, coverage_attempt::CoverageAttempt,
+    coverage_status::CoverageStatus, coverage_unit::CoverageUnit, crd_owner::CrdOwner,
     crd_owner_gitops_variant::CrdOwnerGitopsVariant,
     crd_owner_pipeline_variant::CrdOwnerPipelineVariant, crd_owner_ui_variant::CrdOwnerUiVariant,
     crd_owner_unknown_variant::CrdOwnerUnknownVariant, crd_status_snapshot::CrdStatusSnapshot,
@@ -1510,6 +1732,7 @@ pub use self::{
     create_pipeline_request_v2s3_copy_variant::CreatePipelineRequestV2s3CopyVariant,
     create_postgresql_data_container_request_body::CreatePostgresqlDataContainerRequestBody,
     create_property_definition_request::CreatePropertyDefinitionRequest,
+    create_red_team_schedule_request::CreateRedTeamScheduleRequest,
     create_ref_request::CreateRefRequest,
     create_registry_project_request_body::CreateRegistryProjectRequestBody,
     create_role_request_body::CreateRoleRequestBody,
@@ -1530,6 +1753,9 @@ pub use self::{
     create_trino_pipeline_request::CreateTrinoPipelineRequest, create_user::CreateUser,
     create_virtual_machine_crd_request_body::CreateVirtualMachineCrdRequestBody,
     create_virtual_machine_user_crd_request_body::CreateVirtualMachineUserCrdRequestBody,
+    create_volume_backup_request::CreateVolumeBackupRequest,
+    create_volume_crd_request_body::CreateVolumeCrdRequestBody,
+    create_volume_restore_request::CreateVolumeRestoreRequest,
     create_workstation_template_request::CreateWorkstationTemplateRequest,
     credential_location::CredentialLocation, credit_balance::CreditBalance,
     credit_budgets_response::CreditBudgetsResponse, credit_ledger_line::CreditLedgerLine,
@@ -1571,6 +1797,7 @@ pub use self::{
     decision_serving_config::DecisionServingConfig, decision_surface::DecisionSurface,
     declared_extension::DeclaredExtension, declared_link::DeclaredLink,
     declared_network::DeclaredNetwork, deduping_strategy::DedupingStrategy,
+    default_retention_input::DefaultRetentionInput,
     delete_directory_response::DeleteDirectoryResponse, delete_prefix_result::DeletePrefixResult,
     delete_preview_downstream::DeletePreviewDownstream,
     delete_preview_response::DeletePreviewResponse, delete_warning::DeleteWarning,
@@ -1584,7 +1811,8 @@ pub use self::{
     dev_workstation_setup_report_response::DevWorkstationSetupReportResponse,
     dev_workstation_status_response::DevWorkstationStatusResponse,
     dev_workstation_transcript_entry::DevWorkstationTranscriptEntry,
-    discard_request::DiscardRequest, domain_verification_response::DomainVerificationResponse,
+    discard_request::DiscardRequest, document_kind::DocumentKind,
+    domain_verification_response::DomainVerificationResponse,
     domain_verification_state_dto::DomainVerificationStateDto, downgrade_offer::DowngradeOffer,
     download_service_account_response::DownloadServiceAccountResponse,
     duplicate_dashboard_request::DuplicateDashboardRequest, dynamic_label::DynamicLabel,
@@ -1597,19 +1825,21 @@ pub use self::{
     egress_destination_kind_dto::EgressDestinationKindDto,
     egress_flow_summary_dto::EgressFlowSummaryDto, egress_verdict_dto::EgressVerdictDto,
     email_auth_policy::EmailAuthPolicy, enable_sql_engine_request::EnableSqlEngineRequest,
-    enable_sql_engine_response::EnableSqlEngineResponse, enforcement_status::EnforcementStatus,
-    engine::Engine, env_var_input::EnvVarInput, env_var_spec_response::EnvVarSpecResponse,
-    environment_map_node::EnvironmentMapNode, environment_map_response::EnvironmentMapResponse,
-    execute_action_request::ExecuteActionRequest, execute_request::ExecuteRequest,
-    exposed_table_ref::ExposedTableRef, exposure_mode::ExposureMode,
-    extension_catalog_item::ExtensionCatalogItem, extension_ensure::ExtensionEnsure,
-    extension_phase::ExtensionPhase, extension_request_item::ExtensionRequestItem,
-    extension_status::ExtensionStatus, faker_field_type::FakerFieldType,
-    faker_schema_overview::FakerSchemaOverview, faker_table_field_options::FakerTableFieldOptions,
-    faker_table_fields::FakerTableFields, faker_table_overview::FakerTableOverview,
-    faker_table_template::FakerTableTemplate, file_content::FileContent,
-    file_import_result::FileImportResult, file_mount_input::FileMountInput,
-    file_mount_response::FileMountResponse, file_mount_source_input::FileMountSourceInput,
+    enable_sql_engine_response::EnableSqlEngineResponse, encryption_at_rest::EncryptionAtRest,
+    enforcement_status::EnforcementStatus, engine::Engine, env_var_input::EnvVarInput,
+    env_var_spec_response::EnvVarSpecResponse, environment_map_node::EnvironmentMapNode,
+    environment_map_response::EnvironmentMapResponse, evidence_item::EvidenceItem,
+    excluded_block::ExcludedBlock, execute_action_request::ExecuteActionRequest,
+    execute_request::ExecuteRequest, execution::Execution, exposed_table_ref::ExposedTableRef,
+    exposure_mode::ExposureMode, extension_catalog_item::ExtensionCatalogItem,
+    extension_ensure::ExtensionEnsure, extension_phase::ExtensionPhase,
+    extension_request_item::ExtensionRequestItem, extension_status::ExtensionStatus,
+    faker_field_type::FakerFieldType, faker_schema_overview::FakerSchemaOverview,
+    faker_table_field_options::FakerTableFieldOptions, faker_table_fields::FakerTableFields,
+    faker_table_overview::FakerTableOverview, faker_table_template::FakerTableTemplate,
+    file_content::FileContent, file_import_result::FileImportResult,
+    file_mount_input::FileMountInput, file_mount_response::FileMountResponse,
+    file_mount_source_input::FileMountSourceInput,
     file_mount_source_input_inline_variant::FileMountSourceInputInlineVariant,
     file_mount_source_input_secret_manager_variant::FileMountSourceInputSecretManagerVariant,
     file_mount_source_response::FileMountSourceResponse,
@@ -1621,7 +1851,8 @@ pub use self::{
     file_sorter_source_config_data_container_variant::FileSorterSourceConfigDataContainerVariant,
     file_sorter_source_config_harbor_bucket_variant::FileSorterSourceConfigHarborBucketVariant,
     finding::Finding, finding_filter::FindingFilter, fixable_counts::FixableCounts,
-    flow_direction::FlowDirection, flow_verdict::FlowVerdict, forgejo_repo_entry::ForgejoRepoEntry,
+    flow_direction::FlowDirection, flow_verdict::FlowVerdict,
+    forge_alignment_response::ForgeAlignmentResponse, forgejo_repo_entry::ForgejoRepoEntry,
     forgejo_runner_response::ForgejoRunnerResponse,
     forgejo_runner_status_response::ForgejoRunnerStatusResponse,
     g_drive_extraction_config::GDriveExtractionConfig,
@@ -1662,6 +1893,7 @@ pub use self::{
     hf_key_value_cache_response::HfKeyValueCacheResponse,
     hf_rabbit_mq_crd_spec_response::HfRabbitMqCrdSpecResponse,
     hf_rabbit_mq_response::HfRabbitMqResponse, hf_table::HfTable,
+    hf_volume_attachment_state::HfVolumeAttachmentState, hf_volume_phase::HfVolumePhase,
     histogram_bucket_dto::HistogramBucketDto, iceberg_column_definition::IcebergColumnDefinition,
     iceberg_connector_data_container::IcebergConnectorDataContainer,
     iceberg_health_report::IcebergHealthReport, iceberg_health_scan::IcebergHealthScan,
@@ -1700,6 +1932,11 @@ pub use self::{
     label_type_dynamic_variant::LabelTypeDynamicVariant,
     label_type_static_variant::LabelTypeStaticVariant,
     launch_nextflow_run_request_body::LaunchNextflowRunRequestBody,
+    lifecycle_expiration_input::LifecycleExpirationInput,
+    lifecycle_filter_input::LifecycleFilterInput, lifecycle_rule_audit::LifecycleRuleAudit,
+    lifecycle_rule_input::LifecycleRuleInput,
+    lifecycle_rule_status_input::LifecycleRuleStatusInput,
+    lifecycle_transition_input::LifecycleTransitionInput,
     lift_agent_verdict_body::LiftAgentVerdictBody,
     link_forgejo_credential_request::LinkForgejoCredentialRequest,
     link_forgejo_credential_response::LinkForgejoCredentialResponse, link_type::LinkType,
@@ -1714,9 +1951,9 @@ pub use self::{
     list_service_accounts_response_data::ListServiceAccountsResponseData,
     list_table_classifications_response::ListTableClassificationsResponse,
     list_user_attributes_response::ListUserAttributesResponse, live_audit_log::LiveAuditLog,
-    log_entry_dto::LogEntryDto, log_level::LogLevel, log_source_dto::LogSourceDto,
-    log_stream::LogStream, logs_include::LogsInclude, logs_parts_dto::LogsPartsDto,
-    managed_mail_config_response::ManagedMailConfigResponse,
+    local_check::LocalCheck, log_entry_dto::LogEntryDto, log_level::LogLevel,
+    log_source_dto::LogSourceDto, log_stream::LogStream, logs_include::LogsInclude,
+    logs_parts_dto::LogsPartsDto, managed_mail_config_response::ManagedMailConfigResponse,
     managed_postgresql_backup_crd_response::ManagedPostgresqlBackupCrdResponse,
     managed_postgresql_backup_response::ManagedPostgresqlBackupResponse,
     managed_postgresql_backups_page::ManagedPostgresqlBackupsPage,
@@ -1766,9 +2003,12 @@ pub use self::{
     nextflow_scm_platform::NextflowScmPlatform, nextflow_scm_request::NextflowScmRequest,
     nextflow_storage_request::NextflowStorageRequest,
     nextflow_task_quota_request::NextflowTaskQuotaRequest, node_tier::NodeTier,
+    noncurrent_version_expiration_input::NoncurrentVersionExpirationInput,
+    noncurrent_version_transition_input::NoncurrentVersionTransitionInput,
     normalized_message::NormalizedMessage, notification_channel_dto::NotificationChannelDto,
     noul_criteria::NoulCriteria, object_delete_failure::ObjectDeleteFailure,
-    object_instance::ObjectInstance,
+    object_instance::ObjectInstance, object_lock_input::ObjectLockInput,
+    object_lock_mode_input::ObjectLockModeInput,
     object_storage_owner_key_revealed_log::ObjectStorageOwnerKeyRevealedLog,
     object_storage_replicated_log::ObjectStorageReplicatedLog,
     object_storage_usage_collected_log::ObjectStorageUsageCollectedLog, object_type::ObjectType,
@@ -1781,10 +2021,10 @@ pub use self::{
     open_data_catalog_response::OpenDataCatalogResponse,
     open_data_column_response::OpenDataColumnResponse,
     open_data_dataset_response::OpenDataDatasetResponse,
-    open_data_source_config::OpenDataSourceConfig, org::Org, org_cve_policy_view::OrgCvePolicyView,
-    org_feature::OrgFeature, org_feature_state::OrgFeatureState,
-    org_features_response::OrgFeaturesResponse, org_posture::OrgPosture, org_ref::OrgRef,
-    org_rescan_request_body::OrgRescanRequestBody,
+    open_data_source_config::OpenDataSourceConfig, option_availability::OptionAvailability,
+    org::Org, org_cve_policy_view::OrgCvePolicyView, org_feature::OrgFeature,
+    org_feature_state::OrgFeatureState, org_features_response::OrgFeaturesResponse,
+    org_posture::OrgPosture, org_ref::OrgRef, org_rescan_request_body::OrgRescanRequestBody,
     org_security_policies_response::OrgSecurityPoliciesResponse,
     org_security_policy_state::OrgSecurityPolicyState,
     org_security_settings_response::OrgSecuritySettingsResponse, org_storage_view::OrgStorageView,
@@ -1814,6 +2054,7 @@ pub use self::{
     patch_nextflow_crd_request_body::PatchNextflowCrdRequestBody,
     patch_org_storage_request::PatchOrgStorageRequest,
     patch_virtual_machine_crd_request_body::PatchVirtualMachineCrdRequestBody,
+    patch_volume_crd_request_body::PatchVolumeCrdRequestBody,
     pending_permission::PendingPermission, pending_question::PendingQuestion,
     permission_action::PermissionAction, permission_catalog_entry::PermissionCatalogEntry,
     permission_key::PermissionKey, permission_level::PermissionLevel,
@@ -1833,7 +2074,9 @@ pub use self::{
     pipeline_type::PipelineType, pipeline_type_count::PipelineTypeCount,
     pipelines_page::PipelinesPage, pipelines_stats::PipelinesStats, pitr_request::PitrRequest,
     platform::Platform, platform_admin_action_log::PlatformAdminActionLog, policy_mode::PolicyMode,
-    policy_preset::PolicyPreset, port_protocol::PortProtocol,
+    policy_preset::PolicyPreset, port_forward_end_reason::PortForwardEndReason,
+    port_forward_log::PortForwardLog, port_forward_phase::PortForwardPhase,
+    port_forward_principal_kind::PortForwardPrincipalKind, port_protocol::PortProtocol,
     post_message_request::PostMessageRequest,
     postgresql_connector_detail::PostgresqlConnectorDetail, pr_checks::PrChecks,
     pr_request::PrRequest, pr_response::PrResponse, pr_summary::PrSummary,
@@ -1847,24 +2090,68 @@ pub use self::{
     preview_image_source_response::PreviewImageSourceResponse, preview_port::PreviewPort,
     preview_ports_response::PreviewPortsResponse, preview_posture::PreviewPosture,
     principal_usage::PrincipalUsage, principal_usage_time_point::PrincipalUsageTimePoint,
-    property_definition::PropertyDefinition, proposed_link_type::ProposedLinkType,
-    proposed_object_type::ProposedObjectType, proposed_property::ProposedProperty,
-    public_signup_page_copy::PublicSignupPageCopy, query_history_entry::QueryHistoryEntry,
-    query_history_page::QueryHistoryPage, query_result::QueryResult,
-    query_result_column::QueryResultColumn, query_run::QueryRun, query_run_error::QueryRunError,
-    query_run_status::QueryRunStatus, question_info::QuestionInfo, question_option::QuestionOption,
-    question_reply_request::QuestionReplyRequest, quota_capacity_dimension::QuotaCapacityDimension,
-    quota_profile_response::QuotaProfileResponse, quota_resource_type::QuotaResourceType,
-    quota_status::QuotaStatus, quota_usage_item_response::QuotaUsageItemResponse, r#ref::Ref,
-    rabbit_mq_plugin::RabbitMqPlugin, ref_status::RefStatus,
+    prior_status::PriorStatus, property_definition::PropertyDefinition,
+    proposed_link_type::ProposedLinkType, proposed_object_type::ProposedObjectType,
+    proposed_property::ProposedProperty, public_signup_page_copy::PublicSignupPageCopy,
+    query_history_entry::QueryHistoryEntry, query_history_page::QueryHistoryPage,
+    query_result::QueryResult, query_result_column::QueryResultColumn, query_run::QueryRun,
+    query_run_error::QueryRunError, query_run_status::QueryRunStatus, question_info::QuestionInfo,
+    question_option::QuestionOption, question_reply_request::QuestionReplyRequest,
+    quota_capacity_dimension::QuotaCapacityDimension, quota_profile_response::QuotaProfileResponse,
+    quota_resource_type::QuotaResourceType, quota_status::QuotaStatus,
+    quota_usage_item_response::QuotaUsageItemResponse, r#ref::Ref,
+    rabbit_mq_plugin::RabbitMqPlugin, red_team_condition::RedTeamCondition,
+    red_team_coverage_counts::RedTeamCoverageCounts,
+    red_team_coverage_summary_response::RedTeamCoverageSummaryResponse,
+    red_team_coverage_unit_response::RedTeamCoverageUnitResponse,
+    red_team_document_response::RedTeamDocumentResponse,
+    red_team_environment_overview::RedTeamEnvironmentOverview,
+    red_team_exported_run::RedTeamExportedRun, red_team_finding::RedTeamFinding,
+    red_team_finding_confirmed_variant::RedTeamFindingConfirmedVariant,
+    red_team_finding_handed_off_log::RedTeamFindingHandedOffLog,
+    red_team_finding_needs_validation_variant::RedTeamFindingNeedsValidationVariant,
+    red_team_finding_rejected_variant::RedTeamFindingRejectedVariant,
+    red_team_finding_response::RedTeamFindingResponse,
+    red_team_finding_triaged_log::RedTeamFindingTriagedLog,
+    red_team_findings_export::RedTeamFindingsExport,
+    red_team_findings_exported_log::RedTeamFindingsExportedLog,
+    red_team_handoff_prompt_response::RedTeamHandoffPromptResponse,
+    red_team_identity_detail_response::RedTeamIdentityDetailResponse,
+    red_team_identity_response::RedTeamIdentityResponse,
+    red_team_incomplete_reason::RedTeamIncompleteReason, red_team_lineage::RedTeamLineage,
+    red_team_organization_overview::RedTeamOrganizationOverview,
+    red_team_owner_validation_request::RedTeamOwnerValidationRequest,
+    red_team_principal_kind::RedTeamPrincipalKind, red_team_prior_context::RedTeamPriorContext,
+    red_team_profile::RedTeamProfile,
+    red_team_repository_registered_log::RedTeamRepositoryRegisteredLog,
+    red_team_repository_response::RedTeamRepositoryResponse,
+    red_team_repository_trend_response::RedTeamRepositoryTrendResponse,
+    red_team_run_cancelled_log::RedTeamRunCancelledLog, red_team_run_failure::RedTeamRunFailure,
+    red_team_run_progress_response::RedTeamRunProgressResponse,
+    red_team_run_requested_log::RedTeamRunRequestedLog, red_team_run_response::RedTeamRunResponse,
+    red_team_run_state::RedTeamRunState, red_team_run_summary::RedTeamRunSummary,
+    red_team_run_trigger::RedTeamRunTrigger,
+    red_team_schedule_disabled_log::RedTeamScheduleDisabledLog,
+    red_team_schedule_refusal::RedTeamScheduleRefusal,
+    red_team_schedule_response::RedTeamScheduleResponse, red_team_scm_provider::RedTeamScmProvider,
+    red_team_settings_changed_log::RedTeamSettingsChangedLog,
+    red_team_settings_response::RedTeamSettingsResponse, red_team_severity::RedTeamSeverity,
+    red_team_severity_counts::RedTeamSeverityCounts, red_team_trend_point::RedTeamTrendPoint,
+    red_team_triage_actor_kind::RedTeamTriageActorKind,
+    red_team_triage_event_kind::RedTeamTriageEventKind,
+    red_team_triage_event_response::RedTeamTriageEventResponse,
+    red_team_triage_request::RedTeamTriageRequest, red_team_triage_state::RedTeamTriageState,
+    red_team_validation_errors_response::RedTeamValidationErrorsResponse,
+    red_team_verdict_counts::RedTeamVerdictCounts, ref_status::RefStatus,
     refresh_credentials_summary::RefreshCredentialsSummary,
     refresh_data_docks_response::RefreshDataDocksResponse,
     refresh_workstation_scm_credential_request::RefreshWorkstationScmCredentialRequest,
     refusal_reason::RefusalReason, register_invitation_request::RegisterInvitationRequest,
+    register_red_team_repository_request::RegisterRedTeamRepositoryRequest,
     registry_project_response::RegistryProjectResponse,
     registry_project_usage_response::RegistryProjectUsageResponse,
     registry_response::RegistryResponse, registry_usage_response::RegistryUsageResponse,
-    rename_terminal_request::RenameTerminalRequest,
+    remediation::Remediation, rename_terminal_request::RenameTerminalRequest,
     replace_workstation_scm_credential_request::ReplaceWorkstationScmCredentialRequest,
     requested_size::RequestedSize, requester_kind::RequesterKind, rescan_response::RescanResponse,
     rescan_scope::RescanScope, resolution_source::ResolutionSource,
@@ -1880,11 +2167,11 @@ pub use self::{
     resource_tier_catalog_response::ResourceTierCatalogResponse, restart_row::RestartRow,
     restore_from_backup::RestoreFromBackup,
     restriction_evaluation_result::RestrictionEvaluationResult, results_page::ResultsPage,
-    revoke_sessions_response::RevokeSessionsResponse, revoked_s3_key::RevokedS3Key,
-    rightsizing_direction::RightsizingDirection,
+    retention_audit::RetentionAudit, revoke_sessions_response::RevokeSessionsResponse,
+    revoked_s3_key::RevokedS3Key, rightsizing_direction::RightsizingDirection,
     rightsizing_suggestion_response::RightsizingSuggestionResponse, risk_class::RiskClass,
-    role::Role, rule_conditions::RuleConditions, rule_match::RuleMatch, rule_origin::RuleOrigin,
-    runner_flavor_catalog_entry::RunnerFlavorCatalogEntry,
+    role::Role, rule_conditions::RuleConditions, rule_id::RuleId, rule_match::RuleMatch,
+    rule_origin::RuleOrigin, runner_flavor_catalog_entry::RunnerFlavorCatalogEntry,
     runner_flavor_catalog_response::RunnerFlavorCatalogResponse,
     runner_flavor_dto::RunnerFlavorDto, runner_flavor_dto_c2_variant::RunnerFlavorDtoC2Variant,
     runner_flavor_dto_c3_variant::RunnerFlavorDtoC3Variant,
@@ -1898,12 +2185,12 @@ pub use self::{
     runner_resources_dto::RunnerResourcesDto, runtime_alert_priority::RuntimeAlertPriority,
     runtime_security_alert_log::RuntimeSecurityAlertLog,
     s3_gateway_access_summary_log::S3GatewayAccessSummaryLog,
-    s3_gateway_decision_log::S3GatewayDecisionLog,
+    s3_gateway_decision_log::S3GatewayDecisionLog, s3_gateway_delegated_log::S3GatewayDelegatedLog,
     s3_gateway_gate_denied_log::S3GatewayGateDeniedLog,
     s3_gateway_session_issued_log::S3GatewaySessionIssuedLog, s3_key_list_entry::S3KeyListEntry,
-    s3_session_credentials::S3SessionCredentials, saml_metadata::SamlMetadata,
-    saml_name_id_format::SamlNameIdFormat, saml_settings::SamlSettings,
-    saved_queries_page::SavedQueriesPage, saved_query::SavedQuery,
+    s3_session_credentials::S3SessionCredentials, s3_versioned_key::S3VersionedKey,
+    saml_metadata::SamlMetadata, saml_name_id_format::SamlNameIdFormat,
+    saml_settings::SamlSettings, saved_queries_page::SavedQueriesPage, saved_query::SavedQuery,
     saved_query_sort::SavedQuerySort, scan_pipeline_health::ScanPipelineHealth,
     scan_state::ScanState, scan_status::ScanStatus, scan_summary::ScanSummary,
     scan_trigger::ScanTrigger, schedule_state::ScheduleState,
@@ -1915,7 +2202,7 @@ pub use self::{
     scm_repo_access::ScmRepoAccess, scm_repository::ScmRepository,
     scm_repository_access::ScmRepositoryAccess, scm_secret_scope::ScmSecretScope,
     scm_token_verification::ScmTokenVerification, scoped_bucket_request::ScopedBucketRequest,
-    search_mode::SearchMode, secret_manager_ref::SecretManagerRef,
+    scored_reason::ScoredReason, search_mode::SearchMode, secret_manager_ref::SecretManagerRef,
     secret_manager_type::SecretManagerType, secret_metadata_response::SecretMetadataResponse,
     secret_origin::SecretOrigin, secret_ref::SecretRef, secret_ref_input::SecretRefInput,
     secret_ref_spec_response::SecretRefSpecResponse, secret_scope::SecretScope,
@@ -1934,19 +2221,26 @@ pub use self::{
     security_summary_response::SecuritySummaryResponse, sender_pattern::SenderPattern,
     sensitivity_level::SensitivityLevel, service_account::ServiceAccount,
     service_account_attributes_response::ServiceAccountAttributesResponse,
-    service_account_crd_config::ServiceAccountCrdConfig, service_link_kind::ServiceLinkKind,
+    service_account_crd_config::ServiceAccountCrdConfig,
+    service_account_credentials_action::ServiceAccountCredentialsAction,
+    service_account_credentials_issued_log::ServiceAccountCredentialsIssuedLog,
+    service_link_audit_endpoint::ServiceLinkAuditEndpoint,
+    service_link_audit_log::ServiceLinkAuditLog, service_link_kind::ServiceLinkKind,
     service_link_port::ServiceLinkPort, service_link_response::ServiceLinkResponse,
     service_ref::ServiceRef, session_summary::SessionSummary, session_workspace::SessionWorkspace,
     session_workspace_request::SessionWorkspaceRequest,
     set_api_key_rate_limits_request::SetApiKeyRateLimitsRequest,
-    set_bindings_body::SetBindingsBody, set_key_budget_body::SetKeyBudgetBody,
+    set_bindings_body::SetBindingsBody, set_bucket_lifecycle_request::SetBucketLifecycleRequest,
+    set_bucket_object_lock_request::SetBucketObjectLockRequest,
+    set_bucket_versioning_request::SetBucketVersioningRequest,
+    set_key_budget_body::SetKeyBudgetBody,
     set_managed_postgresql_extensions_request_body::SetManagedPostgresqlExtensionsRequestBody,
     set_org_settings_body::SetOrgSettingsBody,
     set_organization_logs_retention_request_body::SetOrganizationLogsRetentionRequestBody,
     set_role_permissions_request_body::SetRolePermissionsRequestBody,
     set_service_account_attributes_request::SetServiceAccountAttributesRequest,
     set_thresholds_body::SetThresholdsBody, set_user_attributes_request::SetUserAttributesRequest,
-    setup_outcome::SetupOutcome, severity::Severity,
+    setup_outcome::SetupOutcome, severity::Severity, severity_assessment::SeverityAssessment,
     sha256_hash_deduping_strategy::Sha256HashDedupingStrategy,
     share_point_source_config::SharePointSourceConfig, shared_model_response::SharedModelResponse,
     sheet_preview::SheetPreview, sign_compute_dock_ssh_key_request::SignComputeDockSshKeyRequest,
@@ -1960,9 +2254,11 @@ pub use self::{
     spend_budget::SpendBudget, spend_window::SpendWindow,
     sql_copilot_repair_context::SqlCopilotRepairContext, sql_copilot_request::SqlCopilotRequest,
     sql_copilot_response::SqlCopilotResponse, start_health_scan_response::StartHealthScanResponse,
-    storage_limit_cell::StorageLimitCell, storage_limit_matrix::StorageLimitMatrix,
-    storage_limit_scope::StorageLimitScope, storage_limits::StorageLimits,
-    storage_zone_view::StorageZoneView, support_ticket_event_response::SupportTicketEventResponse,
+    start_red_team_run_request::StartRedTeamRunRequest, storage_limit_cell::StorageLimitCell,
+    storage_limit_matrix::StorageLimitMatrix, storage_limit_scope::StorageLimitScope,
+    storage_limits::StorageLimits, storage_zone_view::StorageZoneView,
+    stored_validation_error::StoredValidationError,
+    support_ticket_event_response::SupportTicketEventResponse,
     support_ticket_message_response::SupportTicketMessageResponse,
     support_ticket_response::SupportTicketResponse,
     sync_image_source_request::SyncImageSourceRequest,
@@ -1996,8 +2292,9 @@ pub use self::{
     test_oci_login_response::TestOciLoginResponse, test_oci_login_verdict::TestOciLoginVerdict,
     ticket_category::TicketCategory, ticket_priority::TicketPriority, ticket_status::TicketStatus,
     timeseries_metric::TimeseriesMetric, tiny_query_limits_response::TinyQueryLimitsResponse,
-    tool_permission::ToolPermission, top_dimension::TopDimension,
-    transfer_dashboard_request::TransferDashboardRequest, trino_catalog::TrinoCatalog,
+    tool_permission::ToolPermission, top_dimension::TopDimension, trace_kind::TraceKind,
+    trace_step::TraceStep, transfer_dashboard_request::TransferDashboardRequest,
+    trino_catalog::TrinoCatalog,
     trino_connector_descriptor_response::TrinoConnectorDescriptorResponse,
     trino_internal_config::TrinoInternalConfig,
     trino_internal_config_response::TrinoInternalConfigResponse, trino_metadata::TrinoMetadata,
@@ -2039,6 +2336,8 @@ pub use self::{
     update_pipeline_config_request_share_point_variant::UpdatePipelineConfigRequestSharePointVariant,
     update_pipeline_request::UpdatePipelineRequest,
     update_property_definition_request::UpdatePropertyDefinitionRequest,
+    update_red_team_schedule_request::UpdateRedTeamScheduleRequest,
+    update_red_team_settings_request::UpdateRedTeamSettingsRequest,
     update_ref_request::UpdateRefRequest, update_role_request_body::UpdateRoleRequestBody,
     update_saved_query_request::UpdateSavedQueryRequest,
     update_secret_request_body::UpdateSecretRequestBody,
@@ -2055,14 +2354,16 @@ pub use self::{
     upsert_optimize_config_request::UpsertOptimizeConfigRequest, usage_source::UsageSource,
     usage_summary::UsageSummary, user::User, user_attributes_entry::UserAttributesEntry,
     user_context_response::UserContextResponse, user_denial_count::UserDenialCount,
-    user_with_roles::UserWithRoles, value::Value, value_format::ValueFormat,
-    verdict_evidence::VerdictEvidence,
+    user_with_roles::UserWithRoles, validation_plan::ValidationPlan, value::Value,
+    value_format::ValueFormat, verdict::Verdict, verdict_evidence::VerdictEvidence,
     verdict_evidence_catalogue_sweep_variant::VerdictEvidenceCatalogueSweepVariant,
     verdict_evidence_looping_agent_variant::VerdictEvidenceLoopingAgentVariant,
     verdict_rule::VerdictRule, verify_scm_token_request::VerifyScmTokenRequest,
     verify_signup_request_body::VerifySignupRequestBody, version_entry::VersionEntry,
     versions_response::VersionsResponse, vetted_base_response::VettedBaseResponse,
     virtual_machine_console_session_log::VirtualMachineConsoleSessionLog,
+    virtual_machine_disk_dto::VirtualMachineDiskDto,
+    virtual_machine_disk_state::VirtualMachineDiskState,
     virtual_machine_image_catalog::VirtualMachineImageCatalog,
     virtual_machine_image_catalog_image::VirtualMachineImageCatalogImage,
     virtual_machine_image_catalog_source::VirtualMachineImageCatalogSource,
@@ -2071,13 +2372,29 @@ pub use self::{
     virtual_machine_port_protocol::VirtualMachinePortProtocol,
     virtual_machine_response::VirtualMachineResponse,
     virtual_machine_service_state::VirtualMachineServiceState,
+    virtual_machine_usage_dto::VirtualMachineUsageDto,
     virtual_machine_user_response::VirtualMachineUserResponse,
     virtual_machine_users_page::VirtualMachineUsersPage,
-    virtual_machines_page::VirtualMachinesPage, vm_image_kind::VmImageKind,
-    volume_access_mode::VolumeAccessMode, volume_backend_default::VolumeBackendDefault,
-    volume_backend_listing::VolumeBackendListing, volume_backend_view::VolumeBackendView,
-    volume_default_level::VolumeDefaultLevel, volume_mode::VolumeMode,
-    volume_product::VolumeProduct, vulnerability_counts::VulnerabilityCounts,
+    virtual_machines_page::VirtualMachinesPage,
+    virtual_machines_usage_response::VirtualMachinesUsageResponse, vm_image_kind::VmImageKind,
+    volume_access_mode::VolumeAccessMode, volume_attachment_dto::VolumeAttachmentDto,
+    volume_backend_default::VolumeBackendDefault, volume_backend_listing::VolumeBackendListing,
+    volume_backend_view::VolumeBackendView, volume_backup_action_log::VolumeBackupActionLog,
+    volume_backup_coverage_response::VolumeBackupCoverageResponse,
+    volume_backup_coverage_state::VolumeBackupCoverageState,
+    volume_backup_input::VolumeBackupInput, volume_backup_location_kind::VolumeBackupLocationKind,
+    volume_backup_point_origin::VolumeBackupPointOrigin,
+    volume_backup_point_phase::VolumeBackupPointPhase,
+    volume_backup_response::VolumeBackupResponse,
+    volume_backup_source_kind::VolumeBackupSourceKind,
+    volume_backup_uncovered_reason::VolumeBackupUncoveredReason,
+    volume_backup_workspace_accessed_log::VolumeBackupWorkspaceAccessedLog,
+    volume_default_level::VolumeDefaultLevel, volume_fill_dto::VolumeFillDto,
+    volume_lifecycle_action::VolumeLifecycleAction, volume_lifecycle_log::VolumeLifecycleLog,
+    volume_mode::VolumeMode, volume_product::VolumeProduct, volume_response::VolumeResponse,
+    volume_restore_mode::VolumeRestoreMode, volume_restore_phase::VolumeRestorePhase,
+    volume_restore_response::VolumeRestoreResponse, volumes_page::VolumesPage,
+    volumes_usage_response::VolumesUsageResponse, vulnerability_counts::VulnerabilityCounts,
     warning_severity::WarningSeverity, widget_chart::WidgetChart, widget_health::WidgetHealth,
     widget_layout::WidgetLayout, worker_auto_scaling::WorkerAutoScaling,
     worker_auto_scaling_response::WorkerAutoScalingResponse, workload_detail::WorkloadDetail,
@@ -2099,7 +2416,7 @@ pub use self::{
     workstation_template_scope_dto::WorkstationTemplateScopeDto,
     workstation_terminal_command_log::WorkstationTerminalCommandLog,
     workstation_tool_dto::WorkstationToolDto, write_file_request::WriteFileRequest,
-    write_file_response::WriteFileResponse,
+    write_file_response::WriteFileResponse, zone_bucket_options::ZoneBucketOptions,
 };
 
 impl crate::request::QueryParamValue for chrono::DateTime<chrono::Utc> {

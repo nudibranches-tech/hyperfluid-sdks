@@ -44,6 +44,12 @@ public sealed partial record UpdateDevWorkstationRequest
     [JsonConverter(typeof(MaybeUnsetConverter<Guid?>))]
     public MaybeUnset<Guid?> OpenrouterKeySecretId { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<VolumeBackupInput?>))]
+    public MaybeUnset<VolumeBackupInput?> VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -56,6 +62,7 @@ public sealed partial record UpdateDevWorkstationRequest
         && global::Hyperfluid.Equality.Equal(InferenceModel, other.InferenceModel)
         && global::Hyperfluid.Equality.Equal(InferenceProvider, other.InferenceProvider)
         && global::Hyperfluid.Equality.Equal(OpenrouterKeySecretId, other.OpenrouterKeySecretId)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -65,6 +72,7 @@ public sealed partial record UpdateDevWorkstationRequest
         hash.Add(global::Hyperfluid.Equality.Hash(InferenceModel));
         hash.Add(global::Hyperfluid.Equality.Hash(InferenceProvider));
         hash.Add(global::Hyperfluid.Equality.Hash(OpenrouterKeySecretId));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

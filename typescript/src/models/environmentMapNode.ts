@@ -12,7 +12,11 @@ export interface EnvironmentMapNode {
    * external endpoint), so the map can flag it.
    */
   exposed: boolean;
-  /** The resource's console id, so the UI can deep-link to its detail page. */
+  /**
+   * The resource's console id, so the UI can deep-link to its detail page.
+   * `null` for a workstation the caller does not own: its name is public to
+   * the environment (the link's own name carries it), the page is not.
+   */
   id?: string | null | undefined;
   kind: ServiceLinkKind | (string & {});
   /** The resource's slug (matches the operator's pod selector). */

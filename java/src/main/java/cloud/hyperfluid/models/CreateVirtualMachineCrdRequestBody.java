@@ -51,6 +51,14 @@ public final class CreateVirtualMachineCrdRequestBody {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("network_ports")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
+
     @JsonProperty("running")
     private Boolean running;
 
@@ -73,6 +81,8 @@ public final class CreateVirtualMachineCrdRequestBody {
         this.imageSourceRef = builder.imageSourceRef;
         this.memory = builder.memory;
         this.name = builder.name;
+        this.networkPorts = builder.networkPorts.map(Utils::copyList);
+        this.portForward = builder.portForward;
         this.running = builder.running;
         this.tags = Utils.copyList(builder.tags);
         this.userDataSecretName = builder.userDataSecretName;
@@ -102,6 +112,8 @@ public final class CreateVirtualMachineCrdRequestBody {
         builder.imageSourceRef = imageSourceRef;
         builder.memory = memory;
         builder.name = name;
+        builder.networkPorts = networkPorts.map(Utils::mutableList);
+        builder.portForward = portForward;
         builder.running = running;
         builder.tags = Utils.mutableList(tags);
         builder.userDataSecretName = userDataSecretName;
@@ -164,12 +176,35 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
-     * VM name, used as the CRD metadata.name. Must be a valid DNS label.
+     * VM name, used as the CRD metadata.name and, with a <code>vm-</code> prefix, as the name of
+     * its in-environment Service. Must be a DNS label of at most 60 characters.
      *
      * @return the value, never null
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * The ports the guest serves. Only declared ports are reachable from the rest of the
+     * environment, and the VM gets a stable address (<code>vm-&lt;name&gt;</code>). Absent or empty
+     * declares none: the VM is closed to its environment until ports are declared.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<VirtualMachinePortDto>> networkPorts() {
+        return networkPorts.asOptional();
+    }
+
+    /**
+     * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which
+     * reads as off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while
+     * the platform keeps port forwarding off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
     }
 
     /**
@@ -235,6 +270,8 @@ public final class CreateVirtualMachineCrdRequestBody {
                 && Objects.equals(imageSourceRef, that.imageSourceRef)
                 && Objects.equals(memory, that.memory)
                 && Objects.equals(name, that.name)
+                && Objects.equals(networkPorts, that.networkPorts)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(running, that.running)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(userDataSecretName, that.userDataSecretName)
@@ -251,6 +288,8 @@ public final class CreateVirtualMachineCrdRequestBody {
                 imageSourceRef,
                 memory,
                 name,
+                networkPorts,
+                portForward,
                 running,
                 tags,
                 userDataSecretName,
@@ -274,6 +313,10 @@ public final class CreateVirtualMachineCrdRequestBody {
                 + memory
                 + ", name="
                 + name
+                + ", networkPorts="
+                + networkPorts
+                + ", portForward="
+                + portForward
                 + ", running="
                 + running
                 + ", tags="
@@ -294,6 +337,8 @@ public final class CreateVirtualMachineCrdRequestBody {
         private String imageSourceRef;
         private String memory;
         private String name;
+        private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private Boolean running;
         private List<String> tags;
         private JsonField<String> userDataSecretName = JsonField.missing();
@@ -368,13 +413,56 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
-         * VM name, used as the CRD metadata.name. Must be a valid DNS label.
+         * VM name, used as the CRD metadata.name and, with a <code>vm-</code> prefix, as the name
+         * of its in-environment Service. Must be a DNS label of at most 60 characters.
          *
          * @param name the value
          * @return this builder
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * The ports the guest serves. Only declared ports are reachable from the rest of the
+         * environment, and the VM gets a stable address (<code>vm-&lt;name&gt;</code>). Absent or
+         * empty declares none: the VM is closed to its environment until ports are declared.
+         *
+         * @param networkPorts the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder networkPorts(List<VirtualMachinePortDto> networkPorts) {
+            this.networkPorts = JsonField.ofNullable(Utils.mutableList(networkPorts));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code network_ports}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addNetworkPortsItem(VirtualMachinePortDto item) {
+            List<VirtualMachinePortDto> items = this.networkPorts.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.networkPorts = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec,
+         * which reads as off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED
+         * </code> while the platform keeps port forwarding off.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

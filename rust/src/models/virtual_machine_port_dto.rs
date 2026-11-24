@@ -3,7 +3,6 @@ use super::virtual_machine_port_protocol::VirtualMachinePortProtocol;
 
 /// One port a virtual machine serves.
 #[derive(Clone, Debug, PartialEq)]
-#[non_exhaustive]
 pub struct VirtualMachinePortDto {
     /// Port the guest listens on.
     pub container_port: i32,
@@ -27,6 +26,13 @@ impl VirtualMachinePortDto {
             protocol: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `protocol`.
+    #[must_use]
+    pub fn protocol(mut self, protocol: impl Into<VirtualMachinePortProtocol>) -> Self {
+        self.protocol = Some(protocol.into());
+        self
     }
 }
 

@@ -76,6 +76,9 @@ public interface IBucketsApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteAsync(
         Guid harborId,
         string bucketName,
@@ -89,6 +92,7 @@ public interface IBucketsApi
     /// <param name="patchHfBucketRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<HfBucketView> UpdateAsync(
@@ -205,6 +209,158 @@ public interface IBucketsApi
     Task<BucketCredentials> ListCredentialsAsync(
         Guid harborId,
         string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketLifecycleResponse> RetrieveLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Replaces the bucket's lifecycle rules. A rule that deletes previous
+    /// versions, or expires anything on a locked bucket, also needs
+    /// <c>bucket:protection_update</c>. The answer comes once the backend holds the
+    /// rules.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="setBucketLifecycleRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketLifecycleResponse> UpdateLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketLifecycleRequest setBucketLifecycleRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Removes every lifecycle rule of the bucket. Allowed while the
+    /// organization's storage is frozen: removing a rule only keeps data. With
+    /// the zone's lifecycle unavailable or the rules refused, the setting is
+    /// removed altogether, so the bucket's other changes stop waiting on it.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketLifecycleResponse> DeleteLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketObjectLockResponse> RetrieveObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Sets or clears the default retention of a locked bucket. The lock itself
+    /// cannot be removed: there is no DELETE.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="setBucketObjectLockRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketObjectLockResponse> UpdateObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketObjectLockRequest setBucketObjectLockRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Removes the bucket's tags. With the zone's tagging available the tag set
+    /// is emptied; with it unavailable (a create-time tag set the zone refused)
+    /// the setting is removed altogether, so the bucket's other changes stop
+    /// waiting on it.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task DeleteTagsAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketVersioningResponse> RetrieveVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Enables or suspends versioning, or (<c>unset</c>) removes a versioning setting
+    /// the backend never held. The answer comes once the storage backend holds
+    /// the new state, so the returned status is the applied one.
+    /// </summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="setBucketVersioningRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BucketVersioningResponse> UpdateVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketVersioningRequest setBucketVersioningRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -359,6 +515,108 @@ public interface IBucketsApiWithRawResponse
     Task<ApiResponse<BucketCredentials>> ListCredentialsAsync(
         Guid harborId,
         string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.RetrieveLifecycleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketLifecycleResponse>> RetrieveLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.UpdateLifecycleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="setBucketLifecycleRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketLifecycleResponse>> UpdateLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketLifecycleRequest setBucketLifecycleRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.DeleteLifecycleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketLifecycleResponse>> DeleteLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.RetrieveObjectLockAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketObjectLockResponse>> RetrieveObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.UpdateObjectLockAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="setBucketObjectLockRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketObjectLockResponse>> UpdateObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketObjectLockRequest setBucketObjectLockRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.DeleteTagsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> DeleteTagsAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.RetrieveVersioningAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketVersioningResponse>> RetrieveVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IBucketsApi.UpdateVersioningAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="setBucketVersioningRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BucketVersioningResponse>> UpdateVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketVersioningRequest setBucketVersioningRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -550,6 +808,115 @@ public sealed partial class BucketsApi : IBucketsApi
             .ConfigureAwait(false);
         return response.Value;
     }
+
+    /// <inheritdoc/>
+    public async Task<BucketLifecycleResponse> RetrieveLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveLifecycleAsync(harborId, bucketName, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BucketLifecycleResponse> UpdateLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketLifecycleRequest setBucketLifecycleRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateLifecycleAsync(harborId, bucketName, setBucketLifecycleRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BucketLifecycleResponse> DeleteLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .DeleteLifecycleAsync(harborId, bucketName, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BucketObjectLockResponse> RetrieveObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveObjectLockAsync(harborId, bucketName, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BucketObjectLockResponse> UpdateObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketObjectLockRequest setBucketObjectLockRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateObjectLockAsync(harborId, bucketName, setBucketObjectLockRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public Task DeleteTagsAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) => WithRawResponse.DeleteTagsAsync(harborId, bucketName, requestOptions, cancellationToken);
+
+    /// <inheritdoc/>
+    public async Task<BucketVersioningResponse> RetrieveVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveVersioningAsync(harborId, bucketName, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BucketVersioningResponse> UpdateVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketVersioningRequest setBucketVersioningRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateVersioningAsync(harborId, bucketName, setBucketVersioningRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>buckets</c> operations, returning the status and headers of the response with its body.</summary>
@@ -700,6 +1067,9 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
@@ -730,6 +1100,7 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
@@ -959,6 +1330,302 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.BucketCredentials,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketLifecycleResponse>> RetrieveLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/lifecycle",
+            "buckets.retrieve_lifecycle"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketLifecycleResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketLifecycleResponse>> UpdateLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketLifecycleRequest setBucketLifecycleRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+        ArgumentNullException.ThrowIfNull(setBucketLifecycleRequest);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/lifecycle",
+            "buckets.update_lifecycle"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(setBucketLifecycleRequest, HyperfluidJsonContext.Default.SetBucketLifecycleRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketLifecycleResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketLifecycleResponse>> DeleteLifecycleAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Delete,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/lifecycle",
+            "buckets.delete_lifecycle"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketLifecycleResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketObjectLockResponse>> RetrieveObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/object-lock",
+            "buckets.retrieve_object_lock"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketObjectLockResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketObjectLockResponse>> UpdateObjectLockAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketObjectLockRequest setBucketObjectLockRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+        ArgumentNullException.ThrowIfNull(setBucketObjectLockRequest);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/object-lock",
+            "buckets.update_object_lock"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(setBucketObjectLockRequest, HyperfluidJsonContext.Default.SetBucketObjectLockRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketObjectLockResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> DeleteTagsAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Delete,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/tags",
+            "buckets.delete_tags"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketVersioningResponse>> RetrieveVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/versioning",
+            "buckets.retrieve_versioning"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketVersioningResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BucketVersioningResponse>> UpdateVersioningAsync(
+        Guid harborId,
+        string bucketName,
+        SetBucketVersioningRequest setBucketVersioningRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(bucketName);
+        ArgumentNullException.ThrowIfNull(setBucketVersioningRequest);
+
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/harbors/{harborIdSegment}/buckets/{Uri.EscapeDataString(bucketName)}/versioning",
+            "buckets.update_versioning"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(setBucketVersioningRequest, HyperfluidJsonContext.Default.SetBucketVersioningRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BucketVersioningResponse,
             requestOptions,
             cancellationToken
         );

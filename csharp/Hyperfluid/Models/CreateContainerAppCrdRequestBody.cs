@@ -192,6 +192,10 @@ public sealed partial record CreateContainerAppCrdRequestBody
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    public VolumeBackupInput? VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -230,6 +234,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(SecretRefs, other.SecretRefs)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -265,6 +270,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(SecretRefs));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

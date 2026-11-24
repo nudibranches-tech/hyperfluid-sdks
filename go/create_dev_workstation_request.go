@@ -76,6 +76,13 @@ type CreateDevWorkstationRequest struct {
 
 	RepoURL string `json:"repo_url"`
 
+	// A restore point (`GET /volume-backups`) of a workspace to start the new workstation's
+	// `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation
+	// and holds the volume until it is done. The caller must own the point, or hold
+	// `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`
+	// when the point is not complete.
+	RestoreWorkspaceFrom *string `json:"restore_workspace_from,omitempty"`
+
 	// Id of a Passe Partout secret of type `scm_credential` holding the git token.
 	// Required for `github` and `gitlab`, where it also carries the instance URL
 	// that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
@@ -109,6 +116,8 @@ type CreateDevWorkstationRequest struct {
 	// the current version is used and recorded.
 	TemplateVersion *string `json:"template_version,omitempty"`
 
+	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -124,7 +133,7 @@ func (v *CreateDevWorkstationRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version")
+	v.ExtraFields = extraFields(fields, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "restore_workspace_from", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version", "volume_backup")
 	return nil
 }
 

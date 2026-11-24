@@ -50,7 +50,10 @@ async fn delete_dev_workstation() {
     let (client, requests) = mock(204, None, r#""#);
     client
         .dev_workstations()
-        .delete_dev_workstation("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .delete_dev_workstation(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
+        )
         .await
         .unwrap();
     assert_eq!(

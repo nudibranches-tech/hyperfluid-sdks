@@ -51,12 +51,17 @@ const (
 	PermissionKeyBucketRead                      PermissionKey = "bucket:read"
 	PermissionKeyBucketUpdate                    PermissionKey = "bucket:update"
 	PermissionKeyBucketDelete                    PermissionKey = "bucket:delete"
+	PermissionKeyBucketProtectionUpdate          PermissionKey = "bucket:protection_update"
+	PermissionKeyBucketObjectLockUpdate          PermissionKey = "bucket:object_lock_update"
 	PermissionKeyBucketCredentialsRead           PermissionKey = "bucket:credentials_read"
 	PermissionKeyBucketReadObjects               PermissionKey = "bucket:read_objects"
 	PermissionKeyBucketListObjects               PermissionKey = "bucket:list_objects"
 	PermissionKeyBucketWriteObjects              PermissionKey = "bucket:write_objects"
 	PermissionKeyBucketDeleteObjects             PermissionKey = "bucket:delete_objects"
+	PermissionKeyBucketDeleteObjectVersions      PermissionKey = "bucket:delete_object_versions"
 	PermissionKeyBucketWriteObjectTags           PermissionKey = "bucket:write_object_tags"
+	PermissionKeyBucketWriteObjectRetention      PermissionKey = "bucket:write_object_retention"
+	PermissionKeyBucketWriteObjectLegalHold      PermissionKey = "bucket:write_object_legal_hold"
 	PermissionKeyOrgStorageRead                  PermissionKey = "org_storage:read"
 	PermissionKeyOrgStorageUpdate                PermissionKey = "org_storage:update"
 	PermissionKeyBackupTargetCreate              PermissionKey = "backup_target:create"
@@ -78,6 +83,10 @@ const (
 	PermissionKeyManagedPostgresqlBackupCreate   PermissionKey = "managed_postgresql_backup:create"
 	PermissionKeyManagedPostgresqlBackupRead     PermissionKey = "managed_postgresql_backup:read"
 	PermissionKeyManagedPostgresqlBackupDelete   PermissionKey = "managed_postgresql_backup:delete"
+	PermissionKeyVolumeBackupRead                PermissionKey = "volume_backup:read"
+	PermissionKeyVolumeBackupCreate              PermissionKey = "volume_backup:create"
+	PermissionKeyVolumeBackupRestore             PermissionKey = "volume_backup:restore"
+	PermissionKeyVolumeBackupManageWorkspaces    PermissionKey = "volume_backup:manage_workspaces"
 	PermissionKeyManagedPostgresqlImportCreate   PermissionKey = "managed_postgresql_import:create"
 	PermissionKeyManagedPostgresqlImportRead     PermissionKey = "managed_postgresql_import:read"
 	PermissionKeyManagedPostgresqlImportDelete   PermissionKey = "managed_postgresql_import:delete"
@@ -86,10 +95,16 @@ const (
 	PermissionKeyVirtualMachineUpdate            PermissionKey = "virtual_machine:update"
 	PermissionKeyVirtualMachineDelete            PermissionKey = "virtual_machine:delete"
 	PermissionKeyVirtualMachineConsole           PermissionKey = "virtual_machine:console"
+	PermissionKeyVirtualMachinePortForward       PermissionKey = "virtual_machine:port_forward"
 	PermissionKeyVirtualMachineUserCreate        PermissionKey = "virtual_machine_user:create"
 	PermissionKeyVirtualMachineUserRead          PermissionKey = "virtual_machine_user:read"
 	PermissionKeyVirtualMachineUserUpdate        PermissionKey = "virtual_machine_user:update"
 	PermissionKeyVirtualMachineUserDelete        PermissionKey = "virtual_machine_user:delete"
+	PermissionKeyVolumeCreate                    PermissionKey = "volume:create"
+	PermissionKeyVolumeRead                      PermissionKey = "volume:read"
+	PermissionKeyVolumeUpdate                    PermissionKey = "volume:update"
+	PermissionKeyVolumeAttach                    PermissionKey = "volume:attach"
+	PermissionKeyVolumeDelete                    PermissionKey = "volume:delete"
 	PermissionKeyAirflowCreate                   PermissionKey = "airflow:create"
 	PermissionKeyAirflowRead                     PermissionKey = "airflow:read"
 	PermissionKeyAirflowUpdate                   PermissionKey = "airflow:update"
@@ -208,6 +223,11 @@ const (
 	PermissionKeyOntologyExecute                 PermissionKey = "ontology:execute"
 	PermissionKeyWorkloadSecurityRead            PermissionKey = "workload_security:read"
 	PermissionKeyWorkloadSecurityScan            PermissionKey = "workload_security:scan"
+	PermissionKeyRedTeamRead                     PermissionKey = "red_team:read"
+	PermissionKeyRedTeamRun                      PermissionKey = "red_team:run"
+	PermissionKeyRedTeamFindingsRead             PermissionKey = "red_team:findings_read"
+	PermissionKeyRedTeamTriage                   PermissionKey = "red_team:triage"
+	PermissionKeyRedTeamManage                   PermissionKey = "red_team:manage"
 	PermissionKeySQLEngineTableDescribe          PermissionKey = "sql_engine_table:describe"
 	PermissionKeySQLEngineTableSelect            PermissionKey = "sql_engine_table:select"
 	PermissionKeySQLEngineTableInsert            PermissionKey = "sql_engine_table:insert"
@@ -260,12 +280,17 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyBucketRead,
 	PermissionKeyBucketUpdate,
 	PermissionKeyBucketDelete,
+	PermissionKeyBucketProtectionUpdate,
+	PermissionKeyBucketObjectLockUpdate,
 	PermissionKeyBucketCredentialsRead,
 	PermissionKeyBucketReadObjects,
 	PermissionKeyBucketListObjects,
 	PermissionKeyBucketWriteObjects,
 	PermissionKeyBucketDeleteObjects,
+	PermissionKeyBucketDeleteObjectVersions,
 	PermissionKeyBucketWriteObjectTags,
+	PermissionKeyBucketWriteObjectRetention,
+	PermissionKeyBucketWriteObjectLegalHold,
 	PermissionKeyOrgStorageRead,
 	PermissionKeyOrgStorageUpdate,
 	PermissionKeyBackupTargetCreate,
@@ -287,6 +312,10 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyManagedPostgresqlBackupCreate,
 	PermissionKeyManagedPostgresqlBackupRead,
 	PermissionKeyManagedPostgresqlBackupDelete,
+	PermissionKeyVolumeBackupRead,
+	PermissionKeyVolumeBackupCreate,
+	PermissionKeyVolumeBackupRestore,
+	PermissionKeyVolumeBackupManageWorkspaces,
 	PermissionKeyManagedPostgresqlImportCreate,
 	PermissionKeyManagedPostgresqlImportRead,
 	PermissionKeyManagedPostgresqlImportDelete,
@@ -295,10 +324,16 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyVirtualMachineUpdate,
 	PermissionKeyVirtualMachineDelete,
 	PermissionKeyVirtualMachineConsole,
+	PermissionKeyVirtualMachinePortForward,
 	PermissionKeyVirtualMachineUserCreate,
 	PermissionKeyVirtualMachineUserRead,
 	PermissionKeyVirtualMachineUserUpdate,
 	PermissionKeyVirtualMachineUserDelete,
+	PermissionKeyVolumeCreate,
+	PermissionKeyVolumeRead,
+	PermissionKeyVolumeUpdate,
+	PermissionKeyVolumeAttach,
+	PermissionKeyVolumeDelete,
 	PermissionKeyAirflowCreate,
 	PermissionKeyAirflowRead,
 	PermissionKeyAirflowUpdate,
@@ -417,6 +452,11 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyOntologyExecute,
 	PermissionKeyWorkloadSecurityRead,
 	PermissionKeyWorkloadSecurityScan,
+	PermissionKeyRedTeamRead,
+	PermissionKeyRedTeamRun,
+	PermissionKeyRedTeamFindingsRead,
+	PermissionKeyRedTeamTriage,
+	PermissionKeyRedTeamManage,
 	PermissionKeySQLEngineTableDescribe,
 	PermissionKeySQLEngineTableSelect,
 	PermissionKeySQLEngineTableInsert,

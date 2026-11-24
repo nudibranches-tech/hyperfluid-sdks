@@ -134,6 +134,8 @@ type PatchContainerAppCrdRequestBody struct {
 
 	SecretRefs *Nullable[[]SecretRefInput] `json:"secret_refs,omitempty"`
 
+	VolumeBackup *Nullable[VolumeBackupInput] `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -149,7 +151,7 @@ func (v *PatchContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "clear_autoscaling", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "clear_autoscaling", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
 	return nil
 }
 

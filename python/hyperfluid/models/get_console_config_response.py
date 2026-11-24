@@ -73,4 +73,15 @@ class GetConsoleConfigResponse(BaseModel):
     single-host console uses; the frontend falls back to
     `window.location.host` there."""
 
+    tunnel_base_url: str | None = None
+    """Public base URL of the port-forward relay (ADR-0062), e.g.
+    `"https://console.example.com"`: `hfctl port-forward` opens
+    `<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port
+    forwarding is unavailable (the body is then unchanged); a client
+    that finds none uses the console origin."""
+
+    volume_backups_enabled: bool | None = None
+    """The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+    page. Absent means `false`."""
+
     volume_storage_catalogue: CatalogueMode | None = None

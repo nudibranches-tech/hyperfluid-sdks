@@ -36,6 +36,7 @@ public interface IContainerAppsCrdApi
     /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="appId">The <c>app_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -44,6 +45,7 @@ public interface IContainerAppsCrdApi
     Task DeleteAsync(
         Guid organizationId,
         Guid appId,
+        ContainerAppsCrdDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -94,6 +96,7 @@ public interface IContainerAppsCrdApi
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="RateLimitException">429: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task CreateAsync(
         Guid organizationId,
@@ -122,11 +125,13 @@ public interface IContainerAppsCrdApiWithRawResponse
     /// <summary><see cref="IContainerAppsCrdApi.DeleteAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="appId">The <c>app_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse> DeleteAsync(
         Guid organizationId,
         Guid appId,
+        ContainerAppsCrdDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -203,9 +208,10 @@ public sealed partial class ContainerAppsCrdApi : IContainerAppsCrdApi
     public Task DeleteAsync(
         Guid organizationId,
         Guid appId,
+        ContainerAppsCrdDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteAsync(organizationId, appId, requestOptions, cancellationToken);
+    ) => WithRawResponse.DeleteAsync(organizationId, appId, options, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public Task UpdateAsync(
@@ -303,6 +309,7 @@ public sealed class ContainerAppsCrdApiWithRawResponse : IContainerAppsCrdApiWit
     public Task<ApiResponse> DeleteAsync(
         Guid organizationId,
         Guid appId,
+        ContainerAppsCrdDeleteOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -332,6 +339,7 @@ public sealed class ContainerAppsCrdApiWithRawResponse : IContainerAppsCrdApiWit
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("skip_final_backup", options?.SkipFinalBackup);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
@@ -454,6 +462,7 @@ public sealed class ContainerAppsCrdApiWithRawResponse : IContainerAppsCrdApiWit
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("429", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(

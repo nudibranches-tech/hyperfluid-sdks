@@ -59,6 +59,11 @@ type CreateDataDockCatalogRequest struct {
 	// alphanumeric + hyphens, no leading/trailing hyphens, ≤ 63 characters.
 	Name string `json:"name"`
 
+	// Create the `bronze`, `silver` and `gold` medallion schemas once the
+	// catalog is Ready (`false` when absent). Iceberg only: `true` for any
+	// other kind is a 400.
+	ScaffoldMedallionSchemas *bool `json:"scaffold_medallion_schemas,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -74,7 +79,7 @@ func (v *CreateDataDockCatalogRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "connection_secret_name", "kind", "managed_postgresql_user_id", "name")
+	v.ExtraFields = extraFields(fields, "bucket_name", "connection_secret_name", "kind", "managed_postgresql_user_id", "name", "scaffold_medallion_schemas")
 	return nil
 }
 

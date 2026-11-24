@@ -12,3 +12,15 @@ func TestMonitoringHarbors_RetrieveContainerAppsUsage(t *testing.T) {
 	call(t, client.Monitoring().Harbors().RetrieveContainerAppsUsage, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/usage")
 }
+
+func TestMonitoringHarbors_RetrieveVirtualMachinesUsage(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"harbor_id":"00000000-0000-0000-0000-000000000000","range":"sample","virtual_machines":[{"cpu_millicores":[{"ts":9007199254740993}],"memory_mib":[{"ts":-9007199254740993}],"name":"sample"}]}`)
+	call(t, client.Monitoring().Harbors().RetrieveVirtualMachinesUsage, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/usage")
+}
+
+func TestMonitoringHarbors_RetrieveVolumesUsage(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"harbor_id":"00000000-0000-0000-0000-000000000000","volumes":[{"name":"sample"}]}`)
+	call(t, client.Monitoring().Harbors().RetrieveVolumesUsage, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/volumes/usage")
+}

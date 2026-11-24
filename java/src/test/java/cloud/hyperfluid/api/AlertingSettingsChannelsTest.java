@@ -15,7 +15,7 @@ class AlertingSettingsChannelsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"enabled\":true,\"id\":\"00000000-0000-0000-0000-000000000000\",\"kind\":\"slack_webhook\",\"name\":\"sample\",\"recipients\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}]");
+                        "[{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"enabled\":true,\"id\":\"00000000-0000-0000-0000-000000000000\",\"kind\":\"email\",\"name\":\"sample\",\"recipients\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}]");
         mock.client
                 .alertingSettings()
                 .channels()
@@ -32,7 +32,7 @@ class AlertingSettingsChannelsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"enabled\":true,\"id\":\"00000000-0000-0000-0000-000000000000\",\"kind\":\"slack_webhook\",\"name\":\"sample\",\"recipients\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
+                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"enabled\":true,\"id\":\"00000000-0000-0000-0000-000000000000\",\"kind\":\"email\",\"name\":\"sample\",\"recipients\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
         mock.client
                 .alertingSettings()
                 .channels()
@@ -53,7 +53,7 @@ class AlertingSettingsChannelsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"enabled\":true,\"id\":\"00000000-0000-0000-0000-000000000000\",\"kind\":\"slack_webhook\",\"name\":\"sample\",\"recipients\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
+                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"enabled\":true,\"id\":\"00000000-0000-0000-0000-000000000000\",\"kind\":\"email\",\"name\":\"sample\",\"recipients\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
         mock.client
                 .alertingSettings()
                 .channels()

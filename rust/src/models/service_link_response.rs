@@ -22,6 +22,12 @@ pub struct ServiceLinkResponse {
 
     pub target: ServiceRef,
 
+    /// The virtual machine ports the link was created to open, by name. Set on
+    /// the create response only: the list and the environment map are served
+    /// from the read model, which projects the resolved `ports` below and not
+    /// the request.
+    pub target_port_names: Vec<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -36,6 +42,7 @@ impl ServiceLinkResponse {
         ports: Vec<ServiceLinkPort>,
         ready: bool,
         target: ServiceRef,
+        target_port_names: Vec<String>,
     ) -> Self {
         Self {
             consumer,
@@ -44,6 +51,7 @@ impl ServiceLinkResponse {
             ports,
             ready,
             target,
+            target_port_names,
             extra: serde_json::Map::new(),
         }
     }
@@ -58,6 +66,7 @@ impl crate::models::codec::Decode for ServiceLinkResponse {
         let field_3 = fields.required("ports")?;
         let field_4 = fields.required("ready")?;
         let field_5 = fields.required("target")?;
+        let field_6 = fields.required("target_port_names")?;
         let rest = fields.rest()?;
         Ok(Self {
             consumer: field_0,
@@ -66,6 +75,7 @@ impl crate::models::codec::Decode for ServiceLinkResponse {
             ports: field_3,
             ready: field_4,
             target: field_5,
+            target_port_names: field_6,
             extra: rest,
         })
     }
@@ -82,6 +92,7 @@ impl crate::models::codec::Encode for ServiceLinkResponse {
         out.put("ports", &self.ports)?;
         out.put("ready", &self.ready)?;
         out.put("target", &self.target)?;
+        out.put("target_port_names", &self.target_port_names)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

@@ -14,7 +14,7 @@ public class OrgStorageZonesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"driver\":\"cephRgw\",\"enabled\":false,\"grant_primary\":true,\"granted\":false,\"name\":\"sample\",\"primary\":false,\"ready\":true,\"s3_gateway_enabled\":false,\"zone_id\":\"sample\"}]"
+            "[{\"driver\":\"s3\",\"enabled\":true,\"grant_primary\":false,\"granted\":true,\"name\":\"sample\",\"primary\":true,\"ready\":false,\"s3_gateway_enabled\":true,\"zone_id\":\"sample\"}]"
         );
         await mock.Client.OrgStorage.Zones.ListAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         Assert.Equal(

@@ -1,6 +1,7 @@
 // this file is @generated
 use super::{
-    install_media::InstallMedia, virtual_machine_network_response::VirtualMachineNetworkResponse,
+    install_media::InstallMedia, virtual_machine_disk_dto::VirtualMachineDiskDto,
+    virtual_machine_network_response::VirtualMachineNetworkResponse,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -20,6 +21,10 @@ pub struct VirtualMachineResponse {
     pub description: Option<String>,
 
     pub disk: String,
+
+    /// The volumes attached as extra disks, in the order the operator reports
+    /// them. Always present: a VM with no data disk has an empty list.
+    pub disks: Vec<VirtualMachineDiskDto>,
 
     pub harbor_id: uuid::Uuid,
 
@@ -47,6 +52,20 @@ pub struct VirtualMachineResponse {
 
     pub phase: Option<String>,
 
+    /// Whether the owner turned port forwarding on for this VM
+    /// (`spec.portForward`, ADR-0062), as the operator last reported it.
+    /// Tunnels open only while the platform's rules allow them too. Absent
+    /// (an older console) reads as off.
+    pub port_forward: Option<bool>,
+
+    /// Whether the platform allows port forwarding for this VM's organization:
+    /// the effective `virtual_machines_port_forward` security rule, which folds
+    /// in the platform-wide `port_forward` rule and the availability. Off means
+    /// a platform administrator must allow it before the owner's flag
+    /// (`port_forward`) can take effect. Read-only, never accepted as input.
+    /// An older console does not send it.
+    pub port_forward_allowed: Option<bool>,
+
     pub running: bool,
 
     pub slug: String,
@@ -70,6 +89,7 @@ impl VirtualMachineResponse {
         cpu: impl Into<String>,
         created_at: chrono::DateTime<chrono::Utc>,
         disk: impl Into<String>,
+        disks: Vec<VirtualMachineDiskDto>,
         harbor_id: uuid::Uuid,
         id: uuid::Uuid,
         image_key: impl Into<String>,
@@ -90,6 +110,7 @@ impl VirtualMachineResponse {
             created_at,
             description: None,
             disk: disk.into(),
+            disks,
             harbor_id,
             id,
             image_key: image_key.into(),
@@ -102,6 +123,8 @@ impl VirtualMachineResponse {
             network,
             organization_id,
             phase: None,
+            port_forward: None,
+            port_forward_allowed: None,
             running,
             slug: slug.into(),
             tags,
@@ -122,24 +145,27 @@ impl crate::models::codec::Decode for VirtualMachineResponse {
         let field_3 = fields.required("created_at")?;
         let field_4 = fields.optional("description")?;
         let field_5 = fields.required("disk")?;
-        let field_6 = fields.required("harbor_id")?;
-        let field_7 = fields.required("id")?;
-        let field_8 = fields.required("image_key")?;
-        let field_9 = fields.required("image_source_ref")?;
-        let field_10 = fields.optional("import_progress")?;
-        let field_11 = fields.optional("install_media")?;
-        let field_12 = fields.optional("ip_address")?;
-        let field_13 = fields.required("memory")?;
-        let field_14 = fields.required("name")?;
-        let field_15 = fields.required("network")?;
-        let field_16 = fields.required("organization_id")?;
-        let field_17 = fields.optional("phase")?;
-        let field_18 = fields.required("running")?;
-        let field_19 = fields.required("slug")?;
-        let field_20 = fields.required("tags")?;
-        let field_21 = fields.required("updated_at")?;
-        let field_22 = fields.optional("user_data_secret_name")?;
-        let field_23 = fields.optional("vmi_name")?;
+        let field_6 = fields.required("disks")?;
+        let field_7 = fields.required("harbor_id")?;
+        let field_8 = fields.required("id")?;
+        let field_9 = fields.required("image_key")?;
+        let field_10 = fields.required("image_source_ref")?;
+        let field_11 = fields.optional("import_progress")?;
+        let field_12 = fields.optional("install_media")?;
+        let field_13 = fields.optional("ip_address")?;
+        let field_14 = fields.required("memory")?;
+        let field_15 = fields.required("name")?;
+        let field_16 = fields.required("network")?;
+        let field_17 = fields.required("organization_id")?;
+        let field_18 = fields.optional("phase")?;
+        let field_19 = fields.optional("port_forward")?;
+        let field_20 = fields.optional("port_forward_allowed")?;
+        let field_21 = fields.required("running")?;
+        let field_22 = fields.required("slug")?;
+        let field_23 = fields.required("tags")?;
+        let field_24 = fields.required("updated_at")?;
+        let field_25 = fields.optional("user_data_secret_name")?;
+        let field_26 = fields.optional("vmi_name")?;
         let rest = fields.rest()?;
         Ok(Self {
             capabilities: field_0,
@@ -148,24 +174,27 @@ impl crate::models::codec::Decode for VirtualMachineResponse {
             created_at: field_3,
             description: field_4,
             disk: field_5,
-            harbor_id: field_6,
-            id: field_7,
-            image_key: field_8,
-            image_source_ref: field_9,
-            import_progress: field_10,
-            install_media: field_11,
-            ip_address: field_12,
-            memory: field_13,
-            name: field_14,
-            network: field_15,
-            organization_id: field_16,
-            phase: field_17,
-            running: field_18,
-            slug: field_19,
-            tags: field_20,
-            updated_at: field_21,
-            user_data_secret_name: field_22,
-            vmi_name: field_23,
+            disks: field_6,
+            harbor_id: field_7,
+            id: field_8,
+            image_key: field_9,
+            image_source_ref: field_10,
+            import_progress: field_11,
+            install_media: field_12,
+            ip_address: field_13,
+            memory: field_14,
+            name: field_15,
+            network: field_16,
+            organization_id: field_17,
+            phase: field_18,
+            port_forward: field_19,
+            port_forward_allowed: field_20,
+            running: field_21,
+            slug: field_22,
+            tags: field_23,
+            updated_at: field_24,
+            user_data_secret_name: field_25,
+            vmi_name: field_26,
             extra: rest,
         })
     }
@@ -182,6 +211,7 @@ impl crate::models::codec::Encode for VirtualMachineResponse {
         out.put("created_at", &self.created_at)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
         out.put("disk", &self.disk)?;
+        out.put("disks", &self.disks)?;
         out.put("harbor_id", &self.harbor_id)?;
         out.put("id", &self.id)?;
         out.put("image_key", &self.image_key)?;
@@ -194,6 +224,8 @@ impl crate::models::codec::Encode for VirtualMachineResponse {
         out.put("network", &self.network)?;
         out.put("organization_id", &self.organization_id)?;
         crate::models::codec::put_some(out, "phase", &self.phase)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
+        crate::models::codec::put_some(out, "port_forward_allowed", &self.port_forward_allowed)?;
         out.put("running", &self.running)?;
         out.put("slug", &self.slug)?;
         out.put("tags", &self.tags)?;

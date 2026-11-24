@@ -139,7 +139,7 @@ public final class HarborsCrd {
                         .addPathSegment(Utils.pathSegment("harbor_slug", harborSlug))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }

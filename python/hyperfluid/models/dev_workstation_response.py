@@ -56,3 +56,11 @@ class DevWorkstationResponse(BaseModel):
     scm_secret_id: UUID | None = None
     """Secret reference used to browse repositories with the workstation's
     SCM credential. The credential value is never exposed."""
+
+    volume_backup_enabled: bool | None = None
+    """Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
+    detail GET and the PATCH only; `null` in list responses."""
+
+    volume_backup_target: str | None = None
+    """The backup target (its name) the workspace points go to, `null` for the platform's
+    placement. Populated like `volume_backup_enabled`."""

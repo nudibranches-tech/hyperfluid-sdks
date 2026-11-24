@@ -17,7 +17,7 @@ func TestContainerAppsCrd_Retrieve(t *testing.T) {
 
 func TestContainerAppsCrd_Delete(t *testing.T) {
 	client, requests := mock(204, "", ``)
-	call(t, client.ContainerApps().Crd().Delete, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	call(t, client.ContainerApps().Crd().Delete, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
 

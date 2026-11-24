@@ -90,6 +90,10 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("max_ram_gb")]
     public required int MaxRamGb { get; init; }
 
+    /// <summary>The <c>max_red_team_runs_monthly</c> property.</summary>
+    [JsonPropertyName("max_red_team_runs_monthly")]
+    public required int MaxRedTeamRunsMonthly { get; init; }
+
     /// <summary>The <c>max_service_accounts</c> property.</summary>
     [JsonPropertyName("max_service_accounts")]
     public required int MaxServiceAccounts { get; init; }
@@ -148,6 +152,7 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(MaxPipelineRunsMonthly, other.MaxPipelineRunsMonthly)
         && global::Hyperfluid.Equality.Equal(MaxPipelines, other.MaxPipelines)
         && global::Hyperfluid.Equality.Equal(MaxRamGb, other.MaxRamGb)
+        && global::Hyperfluid.Equality.Equal(MaxRedTeamRunsMonthly, other.MaxRedTeamRunsMonthly)
         && global::Hyperfluid.Equality.Equal(MaxServiceAccounts, other.MaxServiceAccounts)
         && global::Hyperfluid.Equality.Equal(MaxStorageGb, other.MaxStorageGb)
         && global::Hyperfluid.Equality.Equal(MaxUsers, other.MaxUsers)
@@ -179,6 +184,7 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MaxPipelineRunsMonthly));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxPipelines));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxRamGb));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxRedTeamRunsMonthly));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxServiceAccounts));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxStorageGb));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxUsers));

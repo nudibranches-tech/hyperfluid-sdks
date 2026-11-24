@@ -46,6 +46,7 @@ const (
 	OrgFeatureSourceControlEnabled     OrgFeature = "source_control_enabled"
 	OrgFeatureAiGatewayEnabled         OrgFeature = "ai_gateway_enabled"
 	OrgFeatureRabbitmqEnabled          OrgFeature = "rabbitmq_enabled"
+	OrgFeatureRedTeamEnabled           OrgFeature = "red_team_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
@@ -77,6 +78,7 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureSourceControlEnabled,
 	OrgFeatureAiGatewayEnabled,
 	OrgFeatureRabbitmqEnabled,
+	OrgFeatureRedTeamEnabled,
 }
 
 // String returns the wire representation of the value.

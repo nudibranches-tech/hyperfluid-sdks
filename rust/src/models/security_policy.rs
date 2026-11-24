@@ -9,7 +9,13 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 /// (a sellable entitlement under a Helm kill switch, with plan defaults), a
 /// security policy is posture: it tightens or relaxes how a product behaves,
 /// is set by platform admins only, and resolves as
-/// `org override ?? platform default ?? built-in default`.
+/// `org override ?? platform default ?? built-in default` for an
+/// [`Organization`](SecurityPolicyScope::Organization)-scoped rule, or
+/// `platform default ?? built-in default` for a
+/// [`Platform`](SecurityPolicyScope::Platform)-scoped one. A `Bool` rule is then
+/// folded with what it [`requires`](SecurityPolicy::requires) and with whether
+/// its path is [available](SecurityPolicy::is_available): it is effective only
+/// when all of them allow it.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum SecurityPolicy {
@@ -17,6 +23,17 @@ pub enum SecurityPolicy {
     ContainerAppsCommandOverride,
     InvitationLinks,
     DevWorkstationsServiceLinkConsumer,
+    PortForward,
+    VirtualMachinesPortForward,
+    RedTeamAllowedModels,
+    RedTeamMaxProfile,
+    RedTeamBranchRuns,
+    RedTeamScheduledRuns,
+    RedTeamServiceAccountRuns,
+    RedTeamPublicRepositories,
+    RedTeamFindingsExport,
+    RedTeamFixHandoff,
+    VolumeBackupsRequired,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -30,6 +47,17 @@ impl SecurityPolicy {
             Self::ContainerAppsCommandOverride => "container_apps_command_override",
             Self::InvitationLinks => "invitation_links",
             Self::DevWorkstationsServiceLinkConsumer => "dev_workstations_service_link_consumer",
+            Self::PortForward => "port_forward",
+            Self::VirtualMachinesPortForward => "virtual_machines_port_forward",
+            Self::RedTeamAllowedModels => "red_team_allowed_models",
+            Self::RedTeamMaxProfile => "red_team_max_profile",
+            Self::RedTeamBranchRuns => "red_team_branch_runs",
+            Self::RedTeamScheduledRuns => "red_team_scheduled_runs",
+            Self::RedTeamServiceAccountRuns => "red_team_service_account_runs",
+            Self::RedTeamPublicRepositories => "red_team_public_repositories",
+            Self::RedTeamFindingsExport => "red_team_findings_export",
+            Self::RedTeamFixHandoff => "red_team_fix_handoff",
+            Self::VolumeBackupsRequired => "volume_backups_required",
             Self::Unknown(value) => value,
         }
     }
@@ -42,6 +70,17 @@ impl From<&str> for SecurityPolicy {
             "container_apps_command_override" => Self::ContainerAppsCommandOverride,
             "invitation_links" => Self::InvitationLinks,
             "dev_workstations_service_link_consumer" => Self::DevWorkstationsServiceLinkConsumer,
+            "port_forward" => Self::PortForward,
+            "virtual_machines_port_forward" => Self::VirtualMachinesPortForward,
+            "red_team_allowed_models" => Self::RedTeamAllowedModels,
+            "red_team_max_profile" => Self::RedTeamMaxProfile,
+            "red_team_branch_runs" => Self::RedTeamBranchRuns,
+            "red_team_scheduled_runs" => Self::RedTeamScheduledRuns,
+            "red_team_service_account_runs" => Self::RedTeamServiceAccountRuns,
+            "red_team_public_repositories" => Self::RedTeamPublicRepositories,
+            "red_team_findings_export" => Self::RedTeamFindingsExport,
+            "red_team_fix_handoff" => Self::RedTeamFixHandoff,
+            "volume_backups_required" => Self::VolumeBackupsRequired,
             other => Self::Unknown(other.to_owned()),
         }
     }

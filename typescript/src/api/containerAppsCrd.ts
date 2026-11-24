@@ -19,6 +19,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `delete`. */
+export interface ContainerAppsCrdDeleteOptions {
+  /**
+   * Delete the app without taking the final restore point of its volumes (ADR-0063 D9).
+   * The volumes are lost with the app. Audited. Defaults to `false`.
+   */
+  skipFinalBackup?: boolean | undefined;
+}
+
 /** The container apps crd operations, reached through the client's `containerApps.crd`. */
 export class ContainerAppsCrd {
   /** @internal */
@@ -48,6 +57,7 @@ export class ContainerAppsCrd {
   public delete(
     organizationId: string,
     appId: string,
+    options?: ContainerAppsCrdDeleteOptions,
     requestOptions?: RequestOptions
   ): APIPromise<void> {
     const request = new HyperfluidRequest(
@@ -57,6 +67,7 @@ export class ContainerAppsCrd {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("app_id", appId, "simple", false);
+    request.setQueryParam("skip_final_backup", options?.skipFinalBackup);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 

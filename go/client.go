@@ -596,6 +596,11 @@ func (c *Client) Quotas() *Quotas {
 	return &Quotas{client: c}
 }
 
+// RedTeam returns the red team API.
+func (c *Client) RedTeam() *RedTeam {
+	return &RedTeam{client: c}
+}
+
 // RedeemInvitation returns the redeem invitation API.
 func (c *Client) RedeemInvitation() *RedeemInvitation {
 	return &RedeemInvitation{client: c}
@@ -764,6 +769,16 @@ func (c *Client) VirtualMachines() *VirtualMachines {
 // VolumeBackends returns the volume backends API.
 func (c *Client) VolumeBackends() *VolumeBackends {
 	return &VolumeBackends{client: c}
+}
+
+// VolumeBackups returns the volume backups API.
+func (c *Client) VolumeBackups() *VolumeBackups {
+	return &VolumeBackups{client: c}
+}
+
+// Volumes returns the volumes API.
+func (c *Client) Volumes() *Volumes {
+	return &Volumes{client: c}
 }
 
 // WorkloadSecurity returns the workload security API.

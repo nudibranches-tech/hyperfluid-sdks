@@ -19,6 +19,13 @@ pub struct PersistenceInput {
     /// or end with a hyphen).
     pub name: String,
 
+    /// A restore point (`GET /volume-backups`) of an app's volume to create this volume from.
+    /// The restore is started before the app and holds the volume until it is done, so the app
+    /// starts on the restored data. Needs `volume_backup:restore`; `400` when the volume is
+    /// smaller than the point (`restore_size_bytes`) or `perReplica`, `409` when the point is
+    /// not complete. Not stored in the app.
+    pub restore_from: Option<Option<String>>,
+
     /// K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`.
     pub size: String,
 
@@ -52,6 +59,7 @@ impl PersistenceInput {
             access: None,
             mount_path: mount_path.into(),
             name: name.into(),
+            restore_from: None,
             size: size.into(),
             storage_class: None,
             volume_backend: None,
@@ -70,6 +78,20 @@ impl PersistenceInput {
     #[must_use]
     pub fn clear_access(mut self) -> Self {
         self.access = Some(None);
+        self
+    }
+
+    /// Sets `restore_from`.
+    #[must_use]
+    pub fn restore_from(mut self, restore_from: impl Into<String>) -> Self {
+        self.restore_from = Some(Some(restore_from.into()));
+        self
+    }
+
+    /// Sends `restore_from` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_restore_from(mut self) -> Self {
+        self.restore_from = Some(None);
         self
     }
 
@@ -108,17 +130,19 @@ impl crate::models::codec::Decode for PersistenceInput {
         let field_0 = fields.nullable("access")?;
         let field_1 = fields.required("mount_path")?;
         let field_2 = fields.required("name")?;
-        let field_3 = fields.required("size")?;
-        let field_4 = fields.nullable("storage_class")?;
-        let field_5 = fields.nullable("volume_backend")?;
+        let field_3 = fields.nullable("restore_from")?;
+        let field_4 = fields.required("size")?;
+        let field_5 = fields.nullable("storage_class")?;
+        let field_6 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             access: field_0,
             mount_path: field_1,
             name: field_2,
-            size: field_3,
-            storage_class: field_4,
-            volume_backend: field_5,
+            restore_from: field_3,
+            size: field_4,
+            storage_class: field_5,
+            volume_backend: field_6,
             extra: rest,
         })
     }
@@ -132,6 +156,7 @@ impl crate::models::codec::Encode for PersistenceInput {
         crate::models::codec::put_some(out, "access", &self.access)?;
         out.put("mount_path", &self.mount_path)?;
         out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "restore_from", &self.restore_from)?;
         out.put("size", &self.size)?;
         crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
         crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;

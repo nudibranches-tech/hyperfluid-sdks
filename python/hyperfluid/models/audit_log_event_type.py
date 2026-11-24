@@ -16,6 +16,7 @@ class AuditLogEventType(StrEnum):
     S3_GATEWAY_SESSION_ISSUED = "s3_gateway_session_issued"
     S3_GATEWAY_GATE_DENIED = "s3_gateway_gate_denied"
     S3_GATEWAY_ACCESS_SUMMARY = "s3_gateway_access_summary"
+    S3_GATEWAY_DELEGATED = "s3_gateway_delegated"
     PLATFORM_ADMIN_ACTION = "platform_admin_action"
     RUNTIME_SECURITY_ALERT = "runtime_security_alert"
     TRINO_QUERY_COMPLETED = "trino_query_completed"
@@ -31,6 +32,24 @@ class AuditLogEventType(StrEnum):
     OBJECT_STORAGE_REPLICATED = "object_storage_replicated"
     SCM_CREDENTIAL_CHANGED = "scm_credential_changed"
     AI_AGENT_MATRIX_RELOGIN_REQUESTED = "ai_agent_matrix_relogin_requested"
+    VOLUME_BACKUP_WORKSPACE_ACCESSED = "volume_backup_workspace_accessed"
+    VOLUME_BACKUP_ACTION = "volume_backup_action"
+    SERVICE_LINK_CREATED = "service_link_created"
+    SERVICE_LINK_DELETED = "service_link_deleted"
+    VOLUME_LIFECYCLE = "volume_lifecycle"
+    PORT_FORWARD = "port_forward"
+    SERVICE_ACCOUNT_CREDENTIALS_ISSUED = "service_account_credentials_issued"
+    RED_TEAM_REPOSITORY_REGISTERED = "red_team_repository_registered"
+    RED_TEAM_RUN_REQUESTED = "red_team_run_requested"
+    RED_TEAM_RUN_CANCELLED = "red_team_run_cancelled"
+    RED_TEAM_FINDING_TRIAGED = "red_team_finding_triaged"
+    RED_TEAM_FINDINGS_EXPORTED = "red_team_findings_exported"
+    RED_TEAM_FINDING_HANDED_OFF = "red_team_finding_handed_off"
+    RED_TEAM_SETTINGS_CHANGED = "red_team_settings_changed"
+    RED_TEAM_SCHEDULE_DISABLED = "red_team_schedule_disabled"
+    BUCKET_CREATED = "bucket_created"
+    BUCKET_OBJECT_LOCK_UPDATED = "bucket_object_lock_updated"
+    BUCKET_LIFECYCLE_UPDATED = "bucket_lifecycle_updated"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -43,6 +62,7 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "s3_gateway_session_issued",
     "s3_gateway_gate_denied",
     "s3_gateway_access_summary",
+    "s3_gateway_delegated",
     "platform_admin_action",
     "runtime_security_alert",
     "trino_query_completed",
@@ -58,5 +78,23 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "object_storage_replicated",
     "scm_credential_changed",
     "ai_agent_matrix_relogin_requested",
+    "volume_backup_workspace_accessed",
+    "volume_backup_action",
+    "service_link_created",
+    "service_link_deleted",
+    "volume_lifecycle",
+    "port_forward",
+    "service_account_credentials_issued",
+    "red_team_repository_registered",
+    "red_team_run_requested",
+    "red_team_run_cancelled",
+    "red_team_finding_triaged",
+    "red_team_findings_exported",
+    "red_team_finding_handed_off",
+    "red_team_settings_changed",
+    "red_team_schedule_disabled",
+    "bucket_created",
+    "bucket_object_lock_updated",
+    "bucket_lifecycle_updated",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

@@ -9,6 +9,10 @@ import {
   BackupTargetResponseSerializer,
 } from "../models/backupTargetResponse.js";
 import {
+  type BackupTargetVolumePointsResponse,
+  BackupTargetVolumePointsResponseSerializer,
+} from "../models/backupTargetVolumePointsResponse.js";
+import {
   type CreateBackupTargetCrdRequestBody,
   CreateBackupTargetCrdRequestBodySerializer,
 } from "../models/createBackupTargetCrdRequestBody.js";
@@ -103,6 +107,26 @@ export class BackupTargets {
       PatchBackupTargetCrdRequestBodySerializer.serialize(patchBackupTargetCrdRequestBody)
     );
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points`. */
+  public listVolumePoints(
+    organizationId: string,
+    backupTargetId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<BackupTargetVolumePointsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("backup_target_id", backupTargetId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      BackupTargetVolumePointsResponseSerializer.parse,
+      requestOptions
+    );
   }
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets`. */

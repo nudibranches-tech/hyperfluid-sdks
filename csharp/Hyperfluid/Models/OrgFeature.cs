@@ -100,6 +100,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
     /// <summary><c>rabbitmq_enabled</c></summary>
     public static OrgFeature RabbitmqEnabled { get; } = new("rabbitmq_enabled");
 
+    /// <summary><c>red_team_enabled</c></summary>
+    public static OrgFeature RedTeamEnabled { get; } = new("red_team_enabled");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -129,7 +132,8 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
                 or "dev_workstations_enabled"
                 or "source_control_enabled"
                 or "ai_gateway_enabled"
-                or "rabbitmq_enabled";
+                or "rabbitmq_enabled"
+                or "red_team_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -214,6 +218,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
 
         /// <summary><c>rabbitmq_enabled</c></summary>
         public const string RabbitmqEnabled = "rabbitmq_enabled";
+
+        /// <summary><c>red_team_enabled</c></summary>
+        public const string RedTeamEnabled = "red_team_enabled";
     }
 
     static OrgFeature IStringEnum<OrgFeature>.FromValue(string value) => new(value);

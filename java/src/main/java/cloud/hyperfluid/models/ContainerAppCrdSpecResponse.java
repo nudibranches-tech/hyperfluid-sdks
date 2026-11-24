@@ -162,6 +162,13 @@ public final class ContainerAppCrdSpecResponse {
     @JsonProperty("tag_is_floating")
     private Boolean tagIsFloating;
 
+    @JsonProperty("volume_backup_enabled")
+    private Boolean volumeBackupEnabled;
+
+    @JsonProperty("volume_backup_target")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackupTarget = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ContainerAppCrdSpecResponse() {}
@@ -205,6 +212,8 @@ public final class ContainerAppCrdSpecResponse {
         this.rightsizing = builder.rightsizing;
         this.secretRefs = Utils.copyList(builder.secretRefs);
         this.tagIsFloating = builder.tagIsFloating;
+        this.volumeBackupEnabled = builder.volumeBackupEnabled;
+        this.volumeBackupTarget = builder.volumeBackupTarget;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -262,6 +271,8 @@ public final class ContainerAppCrdSpecResponse {
         builder.rightsizing = rightsizing;
         builder.secretRefs = Utils.mutableList(secretRefs);
         builder.tagIsFloating = tagIsFloating;
+        builder.volumeBackupEnabled = volumeBackupEnabled;
+        builder.volumeBackupTarget = volumeBackupTarget;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -650,6 +661,26 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
+     * Whether the app's volumes are backed up (ADR-0063 D2): its <code>volumeBackup</code> choice,
+     * or always for the source-control forge.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> volumeBackupEnabled() {
+        return Optional.ofNullable(volumeBackupEnabled);
+    }
+
+    /**
+     * The backup target (its name) the app's volume points go to, <code>null</code> for the
+     * platform's placement. Never set for the source-control forge.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackupTarget() {
+        return volumeBackupTarget.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -715,6 +746,8 @@ public final class ContainerAppCrdSpecResponse {
                 && Objects.equals(rightsizing, that.rightsizing)
                 && Objects.equals(secretRefs, that.secretRefs)
                 && Objects.equals(tagIsFloating, that.tagIsFloating)
+                && Objects.equals(volumeBackupEnabled, that.volumeBackupEnabled)
+                && Objects.equals(volumeBackupTarget, that.volumeBackupTarget)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -759,6 +792,8 @@ public final class ContainerAppCrdSpecResponse {
                 rightsizing,
                 secretRefs,
                 tagIsFloating,
+                volumeBackupEnabled,
+                volumeBackupTarget,
                 additionalProperties);
     }
 
@@ -841,6 +876,10 @@ public final class ContainerAppCrdSpecResponse {
                 + secretRefs
                 + ", tagIsFloating="
                 + tagIsFloating
+                + ", volumeBackupEnabled="
+                + volumeBackupEnabled
+                + ", volumeBackupTarget="
+                + volumeBackupTarget
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -886,6 +925,8 @@ public final class ContainerAppCrdSpecResponse {
         private JsonField<RightsizingSuggestionResponse> rightsizing = JsonField.missing();
         private List<SecretRefSpecResponse> secretRefs;
         private Boolean tagIsFloating;
+        private Boolean volumeBackupEnabled;
+        private JsonField<String> volumeBackupTarget = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -1503,6 +1544,30 @@ public final class ContainerAppCrdSpecResponse {
          */
         public Builder tagIsFloating(Boolean tagIsFloating) {
             this.tagIsFloating = tagIsFloating;
+            return this;
+        }
+
+        /**
+         * Whether the app's volumes are backed up (ADR-0063 D2): its <code>volumeBackup</code>
+         * choice, or always for the source-control forge.
+         *
+         * @param volumeBackupEnabled the value
+         * @return this builder
+         */
+        public Builder volumeBackupEnabled(Boolean volumeBackupEnabled) {
+            this.volumeBackupEnabled = volumeBackupEnabled;
+            return this;
+        }
+
+        /**
+         * The backup target (its name) the app's volume points go to, <code>null</code> for the
+         * platform's placement. Never set for the source-control forge.
+         *
+         * @param volumeBackupTarget the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupTarget(String volumeBackupTarget) {
+            this.volumeBackupTarget = JsonField.ofNullable(volumeBackupTarget);
             return this;
         }
 

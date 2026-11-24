@@ -173,6 +173,14 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey BUCKET_DELETE =
             new PermissionKey("bucket:delete", Value.BUCKET_DELETE);
 
+    /** The value {@code "bucket:protection_update"}. */
+    public static final PermissionKey BUCKET_PROTECTION_UPDATE =
+            new PermissionKey("bucket:protection_update", Value.BUCKET_PROTECTION_UPDATE);
+
+    /** The value {@code "bucket:object_lock_update"}. */
+    public static final PermissionKey BUCKET_OBJECT_LOCK_UPDATE =
+            new PermissionKey("bucket:object_lock_update", Value.BUCKET_OBJECT_LOCK_UPDATE);
+
     /** The value {@code "bucket:credentials_read"}. */
     public static final PermissionKey BUCKET_CREDENTIALS_READ =
             new PermissionKey("bucket:credentials_read", Value.BUCKET_CREDENTIALS_READ);
@@ -193,9 +201,22 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey BUCKET_DELETE_OBJECTS =
             new PermissionKey("bucket:delete_objects", Value.BUCKET_DELETE_OBJECTS);
 
+    /** The value {@code "bucket:delete_object_versions"}. */
+    public static final PermissionKey BUCKET_DELETE_OBJECT_VERSIONS =
+            new PermissionKey("bucket:delete_object_versions", Value.BUCKET_DELETE_OBJECT_VERSIONS);
+
     /** The value {@code "bucket:write_object_tags"}. */
     public static final PermissionKey BUCKET_WRITE_OBJECT_TAGS =
             new PermissionKey("bucket:write_object_tags", Value.BUCKET_WRITE_OBJECT_TAGS);
+
+    /** The value {@code "bucket:write_object_retention"}. */
+    public static final PermissionKey BUCKET_WRITE_OBJECT_RETENTION =
+            new PermissionKey("bucket:write_object_retention", Value.BUCKET_WRITE_OBJECT_RETENTION);
+
+    /** The value {@code "bucket:write_object_legal_hold"}. */
+    public static final PermissionKey BUCKET_WRITE_OBJECT_LEGAL_HOLD =
+            new PermissionKey(
+                    "bucket:write_object_legal_hold", Value.BUCKET_WRITE_OBJECT_LEGAL_HOLD);
 
     /** The value {@code "org_storage:read"}. */
     public static final PermissionKey ORG_STORAGE_READ =
@@ -287,6 +308,23 @@ public final class PermissionKey implements ToQueryParam {
             new PermissionKey(
                     "managed_postgresql_backup:delete", Value.MANAGED_POSTGRESQL_BACKUP_DELETE);
 
+    /** The value {@code "volume_backup:read"}. */
+    public static final PermissionKey VOLUME_BACKUP_READ =
+            new PermissionKey("volume_backup:read", Value.VOLUME_BACKUP_READ);
+
+    /** The value {@code "volume_backup:create"}. */
+    public static final PermissionKey VOLUME_BACKUP_CREATE =
+            new PermissionKey("volume_backup:create", Value.VOLUME_BACKUP_CREATE);
+
+    /** The value {@code "volume_backup:restore"}. */
+    public static final PermissionKey VOLUME_BACKUP_RESTORE =
+            new PermissionKey("volume_backup:restore", Value.VOLUME_BACKUP_RESTORE);
+
+    /** The value {@code "volume_backup:manage_workspaces"}. */
+    public static final PermissionKey VOLUME_BACKUP_MANAGE_WORKSPACES =
+            new PermissionKey(
+                    "volume_backup:manage_workspaces", Value.VOLUME_BACKUP_MANAGE_WORKSPACES);
+
     /** The value {@code "managed_postgresql_import:create"}. */
     public static final PermissionKey MANAGED_POSTGRESQL_IMPORT_CREATE =
             new PermissionKey(
@@ -322,6 +360,10 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey VIRTUAL_MACHINE_CONSOLE =
             new PermissionKey("virtual_machine:console", Value.VIRTUAL_MACHINE_CONSOLE);
 
+    /** The value {@code "virtual_machine:port_forward"}. */
+    public static final PermissionKey VIRTUAL_MACHINE_PORT_FORWARD =
+            new PermissionKey("virtual_machine:port_forward", Value.VIRTUAL_MACHINE_PORT_FORWARD);
+
     /** The value {@code "virtual_machine_user:create"}. */
     public static final PermissionKey VIRTUAL_MACHINE_USER_CREATE =
             new PermissionKey("virtual_machine_user:create", Value.VIRTUAL_MACHINE_USER_CREATE);
@@ -337,6 +379,26 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "virtual_machine_user:delete"}. */
     public static final PermissionKey VIRTUAL_MACHINE_USER_DELETE =
             new PermissionKey("virtual_machine_user:delete", Value.VIRTUAL_MACHINE_USER_DELETE);
+
+    /** The value {@code "volume:create"}. */
+    public static final PermissionKey VOLUME_CREATE =
+            new PermissionKey("volume:create", Value.VOLUME_CREATE);
+
+    /** The value {@code "volume:read"}. */
+    public static final PermissionKey VOLUME_READ =
+            new PermissionKey("volume:read", Value.VOLUME_READ);
+
+    /** The value {@code "volume:update"}. */
+    public static final PermissionKey VOLUME_UPDATE =
+            new PermissionKey("volume:update", Value.VOLUME_UPDATE);
+
+    /** The value {@code "volume:attach"}. */
+    public static final PermissionKey VOLUME_ATTACH =
+            new PermissionKey("volume:attach", Value.VOLUME_ATTACH);
+
+    /** The value {@code "volume:delete"}. */
+    public static final PermissionKey VOLUME_DELETE =
+            new PermissionKey("volume:delete", Value.VOLUME_DELETE);
 
     /** The value {@code "airflow:create"}. */
     public static final PermissionKey AIRFLOW_CREATE =
@@ -808,6 +870,26 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey WORKLOAD_SECURITY_SCAN =
             new PermissionKey("workload_security:scan", Value.WORKLOAD_SECURITY_SCAN);
 
+    /** The value {@code "red_team:read"}. */
+    public static final PermissionKey RED_TEAM_READ =
+            new PermissionKey("red_team:read", Value.RED_TEAM_READ);
+
+    /** The value {@code "red_team:run"}. */
+    public static final PermissionKey RED_TEAM_RUN =
+            new PermissionKey("red_team:run", Value.RED_TEAM_RUN);
+
+    /** The value {@code "red_team:findings_read"}. */
+    public static final PermissionKey RED_TEAM_FINDINGS_READ =
+            new PermissionKey("red_team:findings_read", Value.RED_TEAM_FINDINGS_READ);
+
+    /** The value {@code "red_team:triage"}. */
+    public static final PermissionKey RED_TEAM_TRIAGE =
+            new PermissionKey("red_team:triage", Value.RED_TEAM_TRIAGE);
+
+    /** The value {@code "red_team:manage"}. */
+    public static final PermissionKey RED_TEAM_MANAGE =
+            new PermissionKey("red_team:manage", Value.RED_TEAM_MANAGE);
+
     /** The value {@code "sql_engine_table:describe"}. */
     public static final PermissionKey SQL_ENGINE_TABLE_DESCRIBE =
             new PermissionKey("sql_engine_table:describe", Value.SQL_ENGINE_TABLE_DESCRIBE);
@@ -885,12 +967,17 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("bucket:read", BUCKET_READ),
                     Map.entry("bucket:update", BUCKET_UPDATE),
                     Map.entry("bucket:delete", BUCKET_DELETE),
+                    Map.entry("bucket:protection_update", BUCKET_PROTECTION_UPDATE),
+                    Map.entry("bucket:object_lock_update", BUCKET_OBJECT_LOCK_UPDATE),
                     Map.entry("bucket:credentials_read", BUCKET_CREDENTIALS_READ),
                     Map.entry("bucket:read_objects", BUCKET_READ_OBJECTS),
                     Map.entry("bucket:list_objects", BUCKET_LIST_OBJECTS),
                     Map.entry("bucket:write_objects", BUCKET_WRITE_OBJECTS),
                     Map.entry("bucket:delete_objects", BUCKET_DELETE_OBJECTS),
+                    Map.entry("bucket:delete_object_versions", BUCKET_DELETE_OBJECT_VERSIONS),
                     Map.entry("bucket:write_object_tags", BUCKET_WRITE_OBJECT_TAGS),
+                    Map.entry("bucket:write_object_retention", BUCKET_WRITE_OBJECT_RETENTION),
+                    Map.entry("bucket:write_object_legal_hold", BUCKET_WRITE_OBJECT_LEGAL_HOLD),
                     Map.entry("org_storage:read", ORG_STORAGE_READ),
                     Map.entry("org_storage:update", ORG_STORAGE_UPDATE),
                     Map.entry("backup_target:create", BACKUP_TARGET_CREATE),
@@ -912,6 +999,10 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("managed_postgresql_backup:create", MANAGED_POSTGRESQL_BACKUP_CREATE),
                     Map.entry("managed_postgresql_backup:read", MANAGED_POSTGRESQL_BACKUP_READ),
                     Map.entry("managed_postgresql_backup:delete", MANAGED_POSTGRESQL_BACKUP_DELETE),
+                    Map.entry("volume_backup:read", VOLUME_BACKUP_READ),
+                    Map.entry("volume_backup:create", VOLUME_BACKUP_CREATE),
+                    Map.entry("volume_backup:restore", VOLUME_BACKUP_RESTORE),
+                    Map.entry("volume_backup:manage_workspaces", VOLUME_BACKUP_MANAGE_WORKSPACES),
                     Map.entry("managed_postgresql_import:create", MANAGED_POSTGRESQL_IMPORT_CREATE),
                     Map.entry("managed_postgresql_import:read", MANAGED_POSTGRESQL_IMPORT_READ),
                     Map.entry("managed_postgresql_import:delete", MANAGED_POSTGRESQL_IMPORT_DELETE),
@@ -920,10 +1011,16 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("virtual_machine:update", VIRTUAL_MACHINE_UPDATE),
                     Map.entry("virtual_machine:delete", VIRTUAL_MACHINE_DELETE),
                     Map.entry("virtual_machine:console", VIRTUAL_MACHINE_CONSOLE),
+                    Map.entry("virtual_machine:port_forward", VIRTUAL_MACHINE_PORT_FORWARD),
                     Map.entry("virtual_machine_user:create", VIRTUAL_MACHINE_USER_CREATE),
                     Map.entry("virtual_machine_user:read", VIRTUAL_MACHINE_USER_READ),
                     Map.entry("virtual_machine_user:update", VIRTUAL_MACHINE_USER_UPDATE),
                     Map.entry("virtual_machine_user:delete", VIRTUAL_MACHINE_USER_DELETE),
+                    Map.entry("volume:create", VOLUME_CREATE),
+                    Map.entry("volume:read", VOLUME_READ),
+                    Map.entry("volume:update", VOLUME_UPDATE),
+                    Map.entry("volume:attach", VOLUME_ATTACH),
+                    Map.entry("volume:delete", VOLUME_DELETE),
                     Map.entry("airflow:create", AIRFLOW_CREATE),
                     Map.entry("airflow:read", AIRFLOW_READ),
                     Map.entry("airflow:update", AIRFLOW_UPDATE),
@@ -1044,6 +1141,11 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("ontology:execute", ONTOLOGY_EXECUTE),
                     Map.entry("workload_security:read", WORKLOAD_SECURITY_READ),
                     Map.entry("workload_security:scan", WORKLOAD_SECURITY_SCAN),
+                    Map.entry("red_team:read", RED_TEAM_READ),
+                    Map.entry("red_team:run", RED_TEAM_RUN),
+                    Map.entry("red_team:findings_read", RED_TEAM_FINDINGS_READ),
+                    Map.entry("red_team:triage", RED_TEAM_TRIAGE),
+                    Map.entry("red_team:manage", RED_TEAM_MANAGE),
                     Map.entry("sql_engine_table:describe", SQL_ENGINE_TABLE_DESCRIBE),
                     Map.entry("sql_engine_table:select", SQL_ENGINE_TABLE_SELECT),
                     Map.entry("sql_engine_table:insert", SQL_ENGINE_TABLE_INSERT),
@@ -1217,6 +1319,10 @@ public final class PermissionKey implements ToQueryParam {
         BUCKET_UPDATE,
         /** The {@code BUCKET_DELETE} constant. */
         BUCKET_DELETE,
+        /** The {@code BUCKET_PROTECTION_UPDATE} constant. */
+        BUCKET_PROTECTION_UPDATE,
+        /** The {@code BUCKET_OBJECT_LOCK_UPDATE} constant. */
+        BUCKET_OBJECT_LOCK_UPDATE,
         /** The {@code BUCKET_CREDENTIALS_READ} constant. */
         BUCKET_CREDENTIALS_READ,
         /** The {@code BUCKET_READ_OBJECTS} constant. */
@@ -1227,8 +1333,14 @@ public final class PermissionKey implements ToQueryParam {
         BUCKET_WRITE_OBJECTS,
         /** The {@code BUCKET_DELETE_OBJECTS} constant. */
         BUCKET_DELETE_OBJECTS,
+        /** The {@code BUCKET_DELETE_OBJECT_VERSIONS} constant. */
+        BUCKET_DELETE_OBJECT_VERSIONS,
         /** The {@code BUCKET_WRITE_OBJECT_TAGS} constant. */
         BUCKET_WRITE_OBJECT_TAGS,
+        /** The {@code BUCKET_WRITE_OBJECT_RETENTION} constant. */
+        BUCKET_WRITE_OBJECT_RETENTION,
+        /** The {@code BUCKET_WRITE_OBJECT_LEGAL_HOLD} constant. */
+        BUCKET_WRITE_OBJECT_LEGAL_HOLD,
         /** The {@code ORG_STORAGE_READ} constant. */
         ORG_STORAGE_READ,
         /** The {@code ORG_STORAGE_UPDATE} constant. */
@@ -1271,6 +1383,14 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_BACKUP_READ,
         /** The {@code MANAGED_POSTGRESQL_BACKUP_DELETE} constant. */
         MANAGED_POSTGRESQL_BACKUP_DELETE,
+        /** The {@code VOLUME_BACKUP_READ} constant. */
+        VOLUME_BACKUP_READ,
+        /** The {@code VOLUME_BACKUP_CREATE} constant. */
+        VOLUME_BACKUP_CREATE,
+        /** The {@code VOLUME_BACKUP_RESTORE} constant. */
+        VOLUME_BACKUP_RESTORE,
+        /** The {@code VOLUME_BACKUP_MANAGE_WORKSPACES} constant. */
+        VOLUME_BACKUP_MANAGE_WORKSPACES,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATE} constant. */
         MANAGED_POSTGRESQL_IMPORT_CREATE,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_READ} constant. */
@@ -1287,6 +1407,8 @@ public final class PermissionKey implements ToQueryParam {
         VIRTUAL_MACHINE_DELETE,
         /** The {@code VIRTUAL_MACHINE_CONSOLE} constant. */
         VIRTUAL_MACHINE_CONSOLE,
+        /** The {@code VIRTUAL_MACHINE_PORT_FORWARD} constant. */
+        VIRTUAL_MACHINE_PORT_FORWARD,
         /** The {@code VIRTUAL_MACHINE_USER_CREATE} constant. */
         VIRTUAL_MACHINE_USER_CREATE,
         /** The {@code VIRTUAL_MACHINE_USER_READ} constant. */
@@ -1295,6 +1417,16 @@ public final class PermissionKey implements ToQueryParam {
         VIRTUAL_MACHINE_USER_UPDATE,
         /** The {@code VIRTUAL_MACHINE_USER_DELETE} constant. */
         VIRTUAL_MACHINE_USER_DELETE,
+        /** The {@code VOLUME_CREATE} constant. */
+        VOLUME_CREATE,
+        /** The {@code VOLUME_READ} constant. */
+        VOLUME_READ,
+        /** The {@code VOLUME_UPDATE} constant. */
+        VOLUME_UPDATE,
+        /** The {@code VOLUME_ATTACH} constant. */
+        VOLUME_ATTACH,
+        /** The {@code VOLUME_DELETE} constant. */
+        VOLUME_DELETE,
         /** The {@code AIRFLOW_CREATE} constant. */
         AIRFLOW_CREATE,
         /** The {@code AIRFLOW_READ} constant. */
@@ -1531,6 +1663,16 @@ public final class PermissionKey implements ToQueryParam {
         WORKLOAD_SECURITY_READ,
         /** The {@code WORKLOAD_SECURITY_SCAN} constant. */
         WORKLOAD_SECURITY_SCAN,
+        /** The {@code RED_TEAM_READ} constant. */
+        RED_TEAM_READ,
+        /** The {@code RED_TEAM_RUN} constant. */
+        RED_TEAM_RUN,
+        /** The {@code RED_TEAM_FINDINGS_READ} constant. */
+        RED_TEAM_FINDINGS_READ,
+        /** The {@code RED_TEAM_TRIAGE} constant. */
+        RED_TEAM_TRIAGE,
+        /** The {@code RED_TEAM_MANAGE} constant. */
+        RED_TEAM_MANAGE,
         /** The {@code SQL_ENGINE_TABLE_DESCRIBE} constant. */
         SQL_ENGINE_TABLE_DESCRIBE,
         /** The {@code SQL_ENGINE_TABLE_SELECT} constant. */
@@ -1631,6 +1773,10 @@ public final class PermissionKey implements ToQueryParam {
         BUCKET_UPDATE,
         /** The {@code BUCKET_DELETE} constant. */
         BUCKET_DELETE,
+        /** The {@code BUCKET_PROTECTION_UPDATE} constant. */
+        BUCKET_PROTECTION_UPDATE,
+        /** The {@code BUCKET_OBJECT_LOCK_UPDATE} constant. */
+        BUCKET_OBJECT_LOCK_UPDATE,
         /** The {@code BUCKET_CREDENTIALS_READ} constant. */
         BUCKET_CREDENTIALS_READ,
         /** The {@code BUCKET_READ_OBJECTS} constant. */
@@ -1641,8 +1787,14 @@ public final class PermissionKey implements ToQueryParam {
         BUCKET_WRITE_OBJECTS,
         /** The {@code BUCKET_DELETE_OBJECTS} constant. */
         BUCKET_DELETE_OBJECTS,
+        /** The {@code BUCKET_DELETE_OBJECT_VERSIONS} constant. */
+        BUCKET_DELETE_OBJECT_VERSIONS,
         /** The {@code BUCKET_WRITE_OBJECT_TAGS} constant. */
         BUCKET_WRITE_OBJECT_TAGS,
+        /** The {@code BUCKET_WRITE_OBJECT_RETENTION} constant. */
+        BUCKET_WRITE_OBJECT_RETENTION,
+        /** The {@code BUCKET_WRITE_OBJECT_LEGAL_HOLD} constant. */
+        BUCKET_WRITE_OBJECT_LEGAL_HOLD,
         /** The {@code ORG_STORAGE_READ} constant. */
         ORG_STORAGE_READ,
         /** The {@code ORG_STORAGE_UPDATE} constant. */
@@ -1685,6 +1837,14 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_BACKUP_READ,
         /** The {@code MANAGED_POSTGRESQL_BACKUP_DELETE} constant. */
         MANAGED_POSTGRESQL_BACKUP_DELETE,
+        /** The {@code VOLUME_BACKUP_READ} constant. */
+        VOLUME_BACKUP_READ,
+        /** The {@code VOLUME_BACKUP_CREATE} constant. */
+        VOLUME_BACKUP_CREATE,
+        /** The {@code VOLUME_BACKUP_RESTORE} constant. */
+        VOLUME_BACKUP_RESTORE,
+        /** The {@code VOLUME_BACKUP_MANAGE_WORKSPACES} constant. */
+        VOLUME_BACKUP_MANAGE_WORKSPACES,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATE} constant. */
         MANAGED_POSTGRESQL_IMPORT_CREATE,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_READ} constant. */
@@ -1701,6 +1861,8 @@ public final class PermissionKey implements ToQueryParam {
         VIRTUAL_MACHINE_DELETE,
         /** The {@code VIRTUAL_MACHINE_CONSOLE} constant. */
         VIRTUAL_MACHINE_CONSOLE,
+        /** The {@code VIRTUAL_MACHINE_PORT_FORWARD} constant. */
+        VIRTUAL_MACHINE_PORT_FORWARD,
         /** The {@code VIRTUAL_MACHINE_USER_CREATE} constant. */
         VIRTUAL_MACHINE_USER_CREATE,
         /** The {@code VIRTUAL_MACHINE_USER_READ} constant. */
@@ -1709,6 +1871,16 @@ public final class PermissionKey implements ToQueryParam {
         VIRTUAL_MACHINE_USER_UPDATE,
         /** The {@code VIRTUAL_MACHINE_USER_DELETE} constant. */
         VIRTUAL_MACHINE_USER_DELETE,
+        /** The {@code VOLUME_CREATE} constant. */
+        VOLUME_CREATE,
+        /** The {@code VOLUME_READ} constant. */
+        VOLUME_READ,
+        /** The {@code VOLUME_UPDATE} constant. */
+        VOLUME_UPDATE,
+        /** The {@code VOLUME_ATTACH} constant. */
+        VOLUME_ATTACH,
+        /** The {@code VOLUME_DELETE} constant. */
+        VOLUME_DELETE,
         /** The {@code AIRFLOW_CREATE} constant. */
         AIRFLOW_CREATE,
         /** The {@code AIRFLOW_READ} constant. */
@@ -1945,6 +2117,16 @@ public final class PermissionKey implements ToQueryParam {
         WORKLOAD_SECURITY_READ,
         /** The {@code WORKLOAD_SECURITY_SCAN} constant. */
         WORKLOAD_SECURITY_SCAN,
+        /** The {@code RED_TEAM_READ} constant. */
+        RED_TEAM_READ,
+        /** The {@code RED_TEAM_RUN} constant. */
+        RED_TEAM_RUN,
+        /** The {@code RED_TEAM_FINDINGS_READ} constant. */
+        RED_TEAM_FINDINGS_READ,
+        /** The {@code RED_TEAM_TRIAGE} constant. */
+        RED_TEAM_TRIAGE,
+        /** The {@code RED_TEAM_MANAGE} constant. */
+        RED_TEAM_MANAGE,
         /** The {@code SQL_ENGINE_TABLE_DESCRIBE} constant. */
         SQL_ENGINE_TABLE_DESCRIBE,
         /** The {@code SQL_ENGINE_TABLE_SELECT} constant. */

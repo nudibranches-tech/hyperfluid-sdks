@@ -9,6 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
+// ContainerAppsCrdDeleteOptions carries the optional query and header parameters of
+// [ContainerAppsCrd.Delete]. Leave a field nil to omit it.
+type ContainerAppsCrdDeleteOptions struct {
+	// Delete the app without taking the final restore point of its volumes (ADR-0063 D9).
+	// The volumes are lost with the app. Audited. Defaults to `false`.
+	SkipFinalBackup *bool
+}
+
 // ContainerAppsCrd groups the container apps crd operations of the Hyperfluid API.
 type ContainerAppsCrd struct {
 	client *Client
@@ -32,7 +40,7 @@ func (a *ContainerAppsCrd) Retrieve(ctx context.Context, organizationID uuid.UUI
 }
 
 // Delete sends DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd.
-func (a *ContainerAppsCrd) Delete(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, opts ...RequestOption) error {
+func (a *ContainerAppsCrd) Delete(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, options *ContainerAppsCrdDeleteOptions, opts ...RequestOption) error {
 	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("app_id", appID, "simple", false)
@@ -40,6 +48,9 @@ func (a *ContainerAppsCrd) Delete(ctx context.Context, organizationID uuid.UUID,
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.SkipFinalBackup != nil {
+		req.SetQueryParam("skip_final_backup", formatBool(*options.SkipFinalBackup))
 	}
 	return a.client.execute(ctx, req, nil)
 }
@@ -85,6 +96,7 @@ func (a *ContainerAppsCrd) Create(ctx context.Context, organizationID uuid.UUID,
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createContainerAppCrdRequestBody)

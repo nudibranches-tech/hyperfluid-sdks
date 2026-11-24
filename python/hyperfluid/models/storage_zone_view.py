@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .backend_driver import BackendDriver
+    from .zone_bucket_options import ZoneBucketOptions
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -44,6 +45,8 @@ class StorageZoneView(BaseModel):
     than offer one that can only 409."""
 
     zone_id: str
+
+    bucket_options: ZoneBucketOptions | None = None
 
     description: str | None = None
 

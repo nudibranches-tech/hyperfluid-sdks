@@ -40,6 +40,7 @@ func (a *HarborsCrd) Delete(ctx context.Context, organizationID uuid.UUID, harbo
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)

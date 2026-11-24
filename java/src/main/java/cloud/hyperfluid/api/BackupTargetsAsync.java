@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.BackupTargetCrdSpecResponse;
 import cloud.hyperfluid.models.BackupTargetResponse;
+import cloud.hyperfluid.models.BackupTargetVolumePointsResponse;
 import cloud.hyperfluid.models.CreateBackupTargetCrdRequestBody;
 import cloud.hyperfluid.models.PatchBackupTargetCrdRequestBody;
 
@@ -157,6 +158,36 @@ public final class BackupTargetsAsync {
                         backupTargetId,
                         patchBackupTargetCrdRequestBody,
                         requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param backupTargetId the {@code backup_target_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<BackupTargetVolumePointsResponse> listVolumePoints(
+            final UUID organizationId, final UUID backupTargetId) {
+        return listVolumePoints(organizationId, backupTargetId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param backupTargetId the {@code backup_target_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<BackupTargetVolumePointsResponse> listVolumePoints(
+            final UUID organizationId,
+            final UUID backupTargetId,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListVolumePoints(organizationId, backupTargetId, requestOptions)
                 .sendAsync();
     }
 
@@ -352,6 +383,36 @@ public final class BackupTargetsAsync {
                             backupTargetId,
                             patchBackupTargetCrdRequestBody,
                             requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param backupTargetId the {@code backup_target_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BackupTargetVolumePointsResponse>> listVolumePoints(
+                final UUID organizationId, final UUID backupTargetId) {
+            return listVolumePoints(organizationId, backupTargetId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param backupTargetId the {@code backup_target_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BackupTargetVolumePointsResponse>> listVolumePoints(
+                final UUID organizationId,
+                final UUID backupTargetId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListVolumePoints(organizationId, backupTargetId, requestOptions)
                     .sendRawAsync();
         }
 

@@ -12,6 +12,7 @@ import {
 export interface OpaDecisionLog {
   bundles?: { [key: string]: unknown } | undefined;
   decisionId: string;
+  delegated?: { [key: string]: unknown } | null | undefined;
   erased?: string[] | null | undefined;
   gate?: { [key: string]: unknown } | null | undefined;
   gateway?: { [key: string]: unknown } | null | undefined;
@@ -39,6 +40,7 @@ export const OpaDecisionLogSerializer = {
       ...extraProperties(json, [
         "bundles",
         "decision_id",
+        "delegated",
         "erased",
         "gate",
         "gateway",
@@ -62,6 +64,10 @@ export const OpaDecisionLogSerializer = {
           ? decodeMap(json["bundles"], path, "bundles", (entry: any) => entry)
           : undefined,
       decisionId: decodeString(json["decision_id"], path, "decision_id"),
+      delegated:
+        json["delegated"] != null
+          ? decodeMap(json["delegated"], path, "delegated", (entry: any) => entry)
+          : json["delegated"],
       erased:
         json["erased"] != null
           ? decodeList(
@@ -141,6 +147,7 @@ export const OpaDecisionLogSerializer = {
       ...extraProperties(value, [
         "bundles",
         "decisionId",
+        "delegated",
         "erased",
         "gate",
         "gateway",
@@ -161,6 +168,7 @@ export const OpaDecisionLogSerializer = {
       ]),
       bundles: value.bundles,
       decision_id: value.decisionId,
+      delegated: value.delegated,
       erased: value.erased,
       gate: value.gate,
       gateway: value.gateway,

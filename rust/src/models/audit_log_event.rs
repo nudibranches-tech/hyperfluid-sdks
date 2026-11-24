@@ -5,6 +5,9 @@ use super::{
     audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
+    audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
+    audit_log_event_bucket_lifecycle_updated_variant::AuditLogEventBucketLifecycleUpdatedVariant,
+    audit_log_event_bucket_object_lock_updated_variant::AuditLogEventBucketObjectLockUpdatedVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
@@ -13,15 +16,31 @@ use super::{
     audit_log_event_object_storage_replicated_variant::AuditLogEventObjectStorageReplicatedVariant,
     audit_log_event_object_storage_usage_collected_variant::AuditLogEventObjectStorageUsageCollectedVariant,
     audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
+    audit_log_event_port_forward_variant::AuditLogEventPortForwardVariant,
+    audit_log_event_red_team_finding_handed_off_variant::AuditLogEventRedTeamFindingHandedOffVariant,
+    audit_log_event_red_team_finding_triaged_variant::AuditLogEventRedTeamFindingTriagedVariant,
+    audit_log_event_red_team_findings_exported_variant::AuditLogEventRedTeamFindingsExportedVariant,
+    audit_log_event_red_team_repository_registered_variant::AuditLogEventRedTeamRepositoryRegisteredVariant,
+    audit_log_event_red_team_run_cancelled_variant::AuditLogEventRedTeamRunCancelledVariant,
+    audit_log_event_red_team_run_requested_variant::AuditLogEventRedTeamRunRequestedVariant,
+    audit_log_event_red_team_schedule_disabled_variant::AuditLogEventRedTeamScheduleDisabledVariant,
+    audit_log_event_red_team_settings_changed_variant::AuditLogEventRedTeamSettingsChangedVariant,
     audit_log_event_runtime_security_alert_variant::AuditLogEventRuntimeSecurityAlertVariant,
     audit_log_event_s3_gateway_access_summary_variant::AuditLogEventS3GatewayAccessSummaryVariant,
     audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
+    audit_log_event_s3_gateway_delegated_variant::AuditLogEventS3GatewayDelegatedVariant,
     audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
     audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
+    audit_log_event_service_account_credentials_issued_variant::AuditLogEventServiceAccountCredentialsIssuedVariant,
+    audit_log_event_service_link_created_variant::AuditLogEventServiceLinkCreatedVariant,
+    audit_log_event_service_link_deleted_variant::AuditLogEventServiceLinkDeletedVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
+    audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
+    audit_log_event_volume_backup_workspace_accessed_variant::AuditLogEventVolumeBackupWorkspaceAccessedVariant,
+    audit_log_event_volume_lifecycle_variant::AuditLogEventVolumeLifecycleVariant,
     audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
     audit_log_event_workstation_file_access_variant::AuditLogEventWorkstationFileAccessVariant,
     audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
@@ -40,6 +59,7 @@ pub enum AuditLogEvent {
     S3GatewaySessionIssued(AuditLogEventS3GatewaySessionIssuedVariant),
     S3GatewayGateDenied(AuditLogEventS3GatewayGateDeniedVariant),
     S3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant),
+    S3GatewayDelegated(AuditLogEventS3GatewayDelegatedVariant),
     AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant),
     AuthzBreakGlassUsed(AuditLogEventAuthzBreakGlassUsedVariant),
     PlatformAdminAction(AuditLogEventPlatformAdminActionVariant),
@@ -57,6 +77,24 @@ pub enum AuditLogEvent {
     ObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant),
     ScmCredentialChanged(AuditLogEventScmCredentialChangedVariant),
     AiAgentMatrixReloginRequested(AuditLogEventAiAgentMatrixReloginRequestedVariant),
+    VolumeBackupWorkspaceAccessed(AuditLogEventVolumeBackupWorkspaceAccessedVariant),
+    VolumeBackupAction(AuditLogEventVolumeBackupActionVariant),
+    ServiceLinkCreated(AuditLogEventServiceLinkCreatedVariant),
+    ServiceLinkDeleted(AuditLogEventServiceLinkDeletedVariant),
+    VolumeLifecycle(AuditLogEventVolumeLifecycleVariant),
+    PortForward(AuditLogEventPortForwardVariant),
+    ServiceAccountCredentialsIssued(AuditLogEventServiceAccountCredentialsIssuedVariant),
+    RedTeamRepositoryRegistered(AuditLogEventRedTeamRepositoryRegisteredVariant),
+    RedTeamRunRequested(AuditLogEventRedTeamRunRequestedVariant),
+    RedTeamRunCancelled(AuditLogEventRedTeamRunCancelledVariant),
+    RedTeamFindingTriaged(AuditLogEventRedTeamFindingTriagedVariant),
+    RedTeamFindingsExported(AuditLogEventRedTeamFindingsExportedVariant),
+    RedTeamFindingHandedOff(AuditLogEventRedTeamFindingHandedOffVariant),
+    RedTeamSettingsChanged(AuditLogEventRedTeamSettingsChangedVariant),
+    RedTeamScheduleDisabled(AuditLogEventRedTeamScheduleDisabledVariant),
+    BucketCreated(AuditLogEventBucketCreatedVariant),
+    BucketObjectLockUpdated(AuditLogEventBucketObjectLockUpdatedVariant),
+    BucketLifecycleUpdated(AuditLogEventBucketLifecycleUpdatedVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -73,6 +111,7 @@ impl AuditLogEvent {
             Self::S3GatewaySessionIssued(_) => Some("s3_gateway_session_issued"),
             Self::S3GatewayGateDenied(_) => Some("s3_gateway_gate_denied"),
             Self::S3GatewayAccessSummary(_) => Some("s3_gateway_access_summary"),
+            Self::S3GatewayDelegated(_) => Some("s3_gateway_delegated"),
             Self::AuthzOrganizationPolicyRevoked(_) => Some("authz_organization_policy_revoked"),
             Self::AuthzBreakGlassUsed(_) => Some("authz_break_glass_used"),
             Self::PlatformAdminAction(_) => Some("platform_admin_action"),
@@ -90,6 +129,24 @@ impl AuditLogEvent {
             Self::ObjectStorageReplicated(_) => Some("object_storage_replicated"),
             Self::ScmCredentialChanged(_) => Some("scm_credential_changed"),
             Self::AiAgentMatrixReloginRequested(_) => Some("ai_agent_matrix_relogin_requested"),
+            Self::VolumeBackupWorkspaceAccessed(_) => Some("volume_backup_workspace_accessed"),
+            Self::VolumeBackupAction(_) => Some("volume_backup_action"),
+            Self::ServiceLinkCreated(_) => Some("service_link_created"),
+            Self::ServiceLinkDeleted(_) => Some("service_link_deleted"),
+            Self::VolumeLifecycle(_) => Some("volume_lifecycle"),
+            Self::PortForward(_) => Some("port_forward"),
+            Self::ServiceAccountCredentialsIssued(_) => Some("service_account_credentials_issued"),
+            Self::RedTeamRepositoryRegistered(_) => Some("red_team_repository_registered"),
+            Self::RedTeamRunRequested(_) => Some("red_team_run_requested"),
+            Self::RedTeamRunCancelled(_) => Some("red_team_run_cancelled"),
+            Self::RedTeamFindingTriaged(_) => Some("red_team_finding_triaged"),
+            Self::RedTeamFindingsExported(_) => Some("red_team_findings_exported"),
+            Self::RedTeamFindingHandedOff(_) => Some("red_team_finding_handed_off"),
+            Self::RedTeamSettingsChanged(_) => Some("red_team_settings_changed"),
+            Self::RedTeamScheduleDisabled(_) => Some("red_team_schedule_disabled"),
+            Self::BucketCreated(_) => Some("bucket_created"),
+            Self::BucketObjectLockUpdated(_) => Some("bucket_object_lock_updated"),
+            Self::BucketLifecycleUpdated(_) => Some("bucket_lifecycle_updated"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -134,6 +191,12 @@ impl From<AuditLogEventS3GatewayGateDeniedVariant> for AuditLogEvent {
 impl From<AuditLogEventS3GatewayAccessSummaryVariant> for AuditLogEvent {
     fn from(value: AuditLogEventS3GatewayAccessSummaryVariant) -> Self {
         Self::S3GatewayAccessSummary(value)
+    }
+}
+
+impl From<AuditLogEventS3GatewayDelegatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventS3GatewayDelegatedVariant) -> Self {
+        Self::S3GatewayDelegated(value)
     }
 }
 
@@ -239,6 +302,114 @@ impl From<AuditLogEventAiAgentMatrixReloginRequestedVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventVolumeBackupWorkspaceAccessedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVolumeBackupWorkspaceAccessedVariant) -> Self {
+        Self::VolumeBackupWorkspaceAccessed(value)
+    }
+}
+
+impl From<AuditLogEventVolumeBackupActionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVolumeBackupActionVariant) -> Self {
+        Self::VolumeBackupAction(value)
+    }
+}
+
+impl From<AuditLogEventServiceLinkCreatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventServiceLinkCreatedVariant) -> Self {
+        Self::ServiceLinkCreated(value)
+    }
+}
+
+impl From<AuditLogEventServiceLinkDeletedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventServiceLinkDeletedVariant) -> Self {
+        Self::ServiceLinkDeleted(value)
+    }
+}
+
+impl From<AuditLogEventVolumeLifecycleVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVolumeLifecycleVariant) -> Self {
+        Self::VolumeLifecycle(value)
+    }
+}
+
+impl From<AuditLogEventPortForwardVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventPortForwardVariant) -> Self {
+        Self::PortForward(value)
+    }
+}
+
+impl From<AuditLogEventServiceAccountCredentialsIssuedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventServiceAccountCredentialsIssuedVariant) -> Self {
+        Self::ServiceAccountCredentialsIssued(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamRepositoryRegisteredVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamRepositoryRegisteredVariant) -> Self {
+        Self::RedTeamRepositoryRegistered(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamRunRequestedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamRunRequestedVariant) -> Self {
+        Self::RedTeamRunRequested(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamRunCancelledVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamRunCancelledVariant) -> Self {
+        Self::RedTeamRunCancelled(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamFindingTriagedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamFindingTriagedVariant) -> Self {
+        Self::RedTeamFindingTriaged(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamFindingsExportedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamFindingsExportedVariant) -> Self {
+        Self::RedTeamFindingsExported(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamFindingHandedOffVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamFindingHandedOffVariant) -> Self {
+        Self::RedTeamFindingHandedOff(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamSettingsChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamSettingsChangedVariant) -> Self {
+        Self::RedTeamSettingsChanged(value)
+    }
+}
+
+impl From<AuditLogEventRedTeamScheduleDisabledVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRedTeamScheduleDisabledVariant) -> Self {
+        Self::RedTeamScheduleDisabled(value)
+    }
+}
+
+impl From<AuditLogEventBucketCreatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventBucketCreatedVariant) -> Self {
+        Self::BucketCreated(value)
+    }
+}
+
+impl From<AuditLogEventBucketObjectLockUpdatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventBucketObjectLockUpdatedVariant) -> Self {
+        Self::BucketObjectLockUpdated(value)
+    }
+}
+
+impl From<AuditLogEventBucketLifecycleUpdatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventBucketLifecycleUpdatedVariant) -> Self {
+        Self::BucketLifecycleUpdated(value)
+    }
+}
+
 impl Serialize for AuditLogEvent {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -262,6 +433,9 @@ impl Serialize for AuditLogEvent {
             }
             Self::S3GatewayAccessSummary(value) => {
                 codec::internally_tagged(serializer, "type", "s3_gateway_access_summary", value)
+            }
+            Self::S3GatewayDelegated(value) => {
+                codec::internally_tagged(serializer, "type", "s3_gateway_delegated", value)
             }
             Self::AuthzOrganizationPolicyRevoked(value) => codec::internally_tagged(
                 serializer,
@@ -332,6 +506,69 @@ impl Serialize for AuditLogEvent {
                 "ai_agent_matrix_relogin_requested",
                 value,
             ),
+            Self::VolumeBackupWorkspaceAccessed(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "volume_backup_workspace_accessed",
+                value,
+            ),
+            Self::VolumeBackupAction(value) => {
+                codec::internally_tagged(serializer, "type", "volume_backup_action", value)
+            }
+            Self::ServiceLinkCreated(value) => {
+                codec::internally_tagged(serializer, "type", "service_link_created", value)
+            }
+            Self::ServiceLinkDeleted(value) => {
+                codec::internally_tagged(serializer, "type", "service_link_deleted", value)
+            }
+            Self::VolumeLifecycle(value) => {
+                codec::internally_tagged(serializer, "type", "volume_lifecycle", value)
+            }
+            Self::PortForward(value) => {
+                codec::internally_tagged(serializer, "type", "port_forward", value)
+            }
+            Self::ServiceAccountCredentialsIssued(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "service_account_credentials_issued",
+                value,
+            ),
+            Self::RedTeamRepositoryRegistered(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "red_team_repository_registered",
+                value,
+            ),
+            Self::RedTeamRunRequested(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_run_requested", value)
+            }
+            Self::RedTeamRunCancelled(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_run_cancelled", value)
+            }
+            Self::RedTeamFindingTriaged(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_finding_triaged", value)
+            }
+            Self::RedTeamFindingsExported(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_findings_exported", value)
+            }
+            Self::RedTeamFindingHandedOff(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_finding_handed_off", value)
+            }
+            Self::RedTeamSettingsChanged(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_settings_changed", value)
+            }
+            Self::RedTeamScheduleDisabled(value) => {
+                codec::internally_tagged(serializer, "type", "red_team_schedule_disabled", value)
+            }
+            Self::BucketCreated(value) => {
+                codec::internally_tagged(serializer, "type", "bucket_created", value)
+            }
+            Self::BucketObjectLockUpdated(value) => {
+                codec::internally_tagged(serializer, "type", "bucket_object_lock_updated", value)
+            }
+            Self::BucketLifecycleUpdated(value) => {
+                codec::internally_tagged(serializer, "type", "bucket_lifecycle_updated", value)
+            }
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -348,6 +585,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "s3_gateway_session_issued" => Self::S3GatewaySessionIssued(codec::from_value(value)?),
             "s3_gateway_gate_denied" => Self::S3GatewayGateDenied(codec::from_value(value)?),
             "s3_gateway_access_summary" => Self::S3GatewayAccessSummary(codec::from_value(value)?),
+            "s3_gateway_delegated" => Self::S3GatewayDelegated(codec::from_value(value)?),
             "authz_organization_policy_revoked" => {
                 Self::AuthzOrganizationPolicyRevoked(codec::from_value(value)?)
             }
@@ -383,6 +621,38 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "ai_agent_matrix_relogin_requested" => {
                 Self::AiAgentMatrixReloginRequested(codec::from_value(value)?)
             }
+            "volume_backup_workspace_accessed" => {
+                Self::VolumeBackupWorkspaceAccessed(codec::from_value(value)?)
+            }
+            "volume_backup_action" => Self::VolumeBackupAction(codec::from_value(value)?),
+            "service_link_created" => Self::ServiceLinkCreated(codec::from_value(value)?),
+            "service_link_deleted" => Self::ServiceLinkDeleted(codec::from_value(value)?),
+            "volume_lifecycle" => Self::VolumeLifecycle(codec::from_value(value)?),
+            "port_forward" => Self::PortForward(codec::from_value(value)?),
+            "service_account_credentials_issued" => {
+                Self::ServiceAccountCredentialsIssued(codec::from_value(value)?)
+            }
+            "red_team_repository_registered" => {
+                Self::RedTeamRepositoryRegistered(codec::from_value(value)?)
+            }
+            "red_team_run_requested" => Self::RedTeamRunRequested(codec::from_value(value)?),
+            "red_team_run_cancelled" => Self::RedTeamRunCancelled(codec::from_value(value)?),
+            "red_team_finding_triaged" => Self::RedTeamFindingTriaged(codec::from_value(value)?),
+            "red_team_findings_exported" => {
+                Self::RedTeamFindingsExported(codec::from_value(value)?)
+            }
+            "red_team_finding_handed_off" => {
+                Self::RedTeamFindingHandedOff(codec::from_value(value)?)
+            }
+            "red_team_settings_changed" => Self::RedTeamSettingsChanged(codec::from_value(value)?),
+            "red_team_schedule_disabled" => {
+                Self::RedTeamScheduleDisabled(codec::from_value(value)?)
+            }
+            "bucket_created" => Self::BucketCreated(codec::from_value(value)?),
+            "bucket_object_lock_updated" => {
+                Self::BucketObjectLockUpdated(codec::from_value(value)?)
+            }
+            "bucket_lifecycle_updated" => Self::BucketLifecycleUpdated(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

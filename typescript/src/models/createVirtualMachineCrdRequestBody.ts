@@ -1,6 +1,16 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type VirtualMachinePortDto,
+  VirtualMachinePortDtoSerializer,
+} from "./virtualMachinePortDto.js";
 
 export interface CreateVirtualMachineCrdRequestBody {
   /** Number of vCPUs, e.g. "2". */
@@ -15,8 +25,25 @@ export interface CreateVirtualMachineCrdRequestBody {
   imageSourceRef: string;
   /** Guest memory, e.g. "4Gi". */
   memory: string;
-  /** VM name, used as the CRD metadata.name. Must be a valid DNS label. */
+  /**
+   * VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
+   * name of its in-environment Service. Must be a DNS label of at most 60
+   * characters.
+   */
   name: string;
+  /**
+   * The ports the guest serves. Only declared ports are reachable from the
+   * rest of the environment, and the VM gets a stable address
+   * (`vm-<name>`). Absent or empty declares none: the VM is closed to its
+   * environment until ports are declared.
+   */
+  networkPorts?: VirtualMachinePortDto[] | null | undefined;
+  /**
+   * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+   * into the spec, which reads as off. `true` is refused with 403
+   * `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+   */
+  portForward?: boolean | null | undefined;
   /** Whether the VM should be running after creation. */
   running?: boolean | undefined;
   /** User-defined tags (DB-only). */
@@ -41,6 +68,8 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
         "image_source_ref",
         "memory",
         "name",
+        "network_ports",
+        "port_forward",
         "running",
         "tags",
         "user_data_secret_name",
@@ -55,6 +84,20 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
       imageSourceRef: decodeString(json["image_source_ref"], path, "image_source_ref"),
       memory: decodeString(json["memory"], path, "memory"),
       name: decodeString(json["name"], path, "name"),
+      networkPorts:
+        json["network_ports"] != null
+          ? decodeList(
+              json["network_ports"],
+              path,
+              "network_ports",
+              (item: any, p: string, i: number) =>
+                VirtualMachinePortDtoSerializer.parse(item, decodePath(p, i))
+            )
+          : json["network_ports"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : json["port_forward"],
       running:
         json["running"] != null
           ? decodeBoolean(json["running"], path, "running")
@@ -82,6 +125,8 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
         "imageSourceRef",
         "memory",
         "name",
+        "networkPorts",
+        "portForward",
         "running",
         "tags",
         "userDataSecretName",
@@ -93,6 +138,13 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
       image_source_ref: value.imageSourceRef,
       memory: value.memory,
       name: value.name,
+      network_ports:
+        value.networkPorts != null
+          ? value.networkPorts.map((item: any) =>
+              VirtualMachinePortDtoSerializer.serialize(item)
+            )
+          : value.networkPorts,
+      port_forward: value.portForward,
       running: value.running,
       tags: value.tags,
       user_data_secret_name: value.userDataSecretName,

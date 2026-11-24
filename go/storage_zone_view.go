@@ -8,6 +8,8 @@ import "encoding/json"
 //
 // A `cephZones` catalog entry joined with whether the org has enabled it.
 type StorageZoneView struct {
+	BucketOptions *ZoneBucketOptions `json:"bucket_options,omitempty"`
+
 	Description *string `json:"description,omitempty"`
 
 	Driver BackendDriver `json:"driver"`
@@ -78,7 +80,7 @@ func (v *StorageZoneView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "driver", "enabled", "endpoint", "external_endpoint", "grant_primary", "granted", "name", "primary", "ready", "s3_gateway_enabled", "s3_name_prefix", "tier", "zone_id")
+	v.ExtraFields = extraFields(fields, "bucket_options", "description", "driver", "enabled", "endpoint", "external_endpoint", "grant_primary", "granted", "name", "primary", "ready", "s3_gateway_enabled", "s3_name_prefix", "tier", "zone_id")
 	return nil
 }
 

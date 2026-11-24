@@ -19,12 +19,12 @@ test("authorization.check_access", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"action":"app_instance:create","allowed":true,"resource_id":"sample"}]',
+    body: '[{"action":"role:read","allowed":true,"resource_id":"sample"}]',
   });
   await client.authorization.checkAccess(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AccessCheckRequestBodySerializer.parse(
-      parseJson('{"checks":[{"action":"sql_engine_table:drop"}]}')
+      parseJson('{"checks":[{"action":"virtual_machine_user:create"}]}')
     )
   );
   assert.deepEqual(requests, [

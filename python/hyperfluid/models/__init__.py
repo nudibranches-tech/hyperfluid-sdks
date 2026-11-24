@@ -15,6 +15,10 @@ import typing as _t
 from ..serialization import UNSET, UnknownVariant, Unset
 
 if _t.TYPE_CHECKING:
+    from .abort_incomplete_multipart_upload_input import (
+        AbortIncompleteMultipartUploadInput,
+        AbortIncompleteMultipartUploadInputParam,
+    )
     from .abort_managed_postgresql_import_upload_request_body import (
         AbortManagedPostgresqlImportUploadRequestBody,
         AbortManagedPostgresqlImportUploadRequestBodyParam,
@@ -216,6 +220,11 @@ if _t.TYPE_CHECKING:
     from .atlas_verification import AtlasVerification
     from .atlas_visibility import AtlasVisibility, AtlasVisibilityLiteral
     from .atlas_workspace import AtlasWorkspace
+    from .attach_virtual_machine_disk_request_body import (
+        AttachVirtualMachineDiskRequestBody,
+        AttachVirtualMachineDiskRequestBodyParam,
+    )
+    from .attempt_status import AttemptStatus, AttemptStatusLiteral
     from .audit_actor import AuditActor
     from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
     from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
@@ -228,6 +237,15 @@ if _t.TYPE_CHECKING:
     )
     from .audit_log_event_authz_organization_policy_revoked_variant import (
         AuditLogEventAuthzOrganizationPolicyRevokedVariant,
+    )
+    from .audit_log_event_bucket_created_variant import (
+        AuditLogEventBucketCreatedVariant,
+    )
+    from .audit_log_event_bucket_lifecycle_updated_variant import (
+        AuditLogEventBucketLifecycleUpdatedVariant,
+    )
+    from .audit_log_event_bucket_object_lock_updated_variant import (
+        AuditLogEventBucketObjectLockUpdatedVariant,
     )
     from .audit_log_event_console_authz_decision_variant import (
         AuditLogEventConsoleAuthzDecisionVariant,
@@ -253,6 +271,31 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_platform_admin_action_variant import (
         AuditLogEventPlatformAdminActionVariant,
     )
+    from .audit_log_event_port_forward_variant import AuditLogEventPortForwardVariant
+    from .audit_log_event_red_team_finding_handed_off_variant import (
+        AuditLogEventRedTeamFindingHandedOffVariant,
+    )
+    from .audit_log_event_red_team_finding_triaged_variant import (
+        AuditLogEventRedTeamFindingTriagedVariant,
+    )
+    from .audit_log_event_red_team_findings_exported_variant import (
+        AuditLogEventRedTeamFindingsExportedVariant,
+    )
+    from .audit_log_event_red_team_repository_registered_variant import (
+        AuditLogEventRedTeamRepositoryRegisteredVariant,
+    )
+    from .audit_log_event_red_team_run_cancelled_variant import (
+        AuditLogEventRedTeamRunCancelledVariant,
+    )
+    from .audit_log_event_red_team_run_requested_variant import (
+        AuditLogEventRedTeamRunRequestedVariant,
+    )
+    from .audit_log_event_red_team_schedule_disabled_variant import (
+        AuditLogEventRedTeamScheduleDisabledVariant,
+    )
+    from .audit_log_event_red_team_settings_changed_variant import (
+        AuditLogEventRedTeamSettingsChangedVariant,
+    )
     from .audit_log_event_runtime_security_alert_variant import (
         AuditLogEventRuntimeSecurityAlertVariant,
     )
@@ -261,6 +304,9 @@ if _t.TYPE_CHECKING:
     )
     from .audit_log_event_s3_gateway_decision_variant import (
         AuditLogEventS3GatewayDecisionVariant,
+    )
+    from .audit_log_event_s3_gateway_delegated_variant import (
+        AuditLogEventS3GatewayDelegatedVariant,
     )
     from .audit_log_event_s3_gateway_gate_denied_variant import (
         AuditLogEventS3GatewayGateDeniedVariant,
@@ -274,12 +320,30 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_security_decision_variant import (
         AuditLogEventSecurityDecisionVariant,
     )
+    from .audit_log_event_service_account_credentials_issued_variant import (
+        AuditLogEventServiceAccountCredentialsIssuedVariant,
+    )
+    from .audit_log_event_service_link_created_variant import (
+        AuditLogEventServiceLinkCreatedVariant,
+    )
+    from .audit_log_event_service_link_deleted_variant import (
+        AuditLogEventServiceLinkDeletedVariant,
+    )
     from .audit_log_event_trino_query_completed_variant import (
         AuditLogEventTrinoQueryCompletedVariant,
     )
     from .audit_log_event_type import AuditLogEventType, AuditLogEventTypeLiteral
     from .audit_log_event_virtual_machine_console_session_variant import (
         AuditLogEventVirtualMachineConsoleSessionVariant,
+    )
+    from .audit_log_event_volume_backup_action_variant import (
+        AuditLogEventVolumeBackupActionVariant,
+    )
+    from .audit_log_event_volume_backup_workspace_accessed_variant import (
+        AuditLogEventVolumeBackupWorkspaceAccessedVariant,
+    )
+    from .audit_log_event_volume_lifecycle_variant import (
+        AuditLogEventVolumeLifecycleVariant,
     )
     from .audit_log_event_workstation_agent_request_variant import (
         AuditLogEventWorkstationAgentRequestVariant,
@@ -328,6 +392,7 @@ if _t.TYPE_CHECKING:
         BackupTargetSourceRequestInternalVariant,
         BackupTargetSourceRequestInternalVariantParam,
     )
+    from .backup_target_volume_points_response import BackupTargetVolumePointsResponse
     from .bifrost_event_dto import BifrostEventDto
     from .bifrost_event_status import BifrostEventStatus, BifrostEventStatusLiteral
     from .bifrost_events_response import BifrostEventsResponse
@@ -341,12 +406,43 @@ if _t.TYPE_CHECKING:
     from .bifrost_top_row_dto import BifrostTopRowDto
     from .branch_list import BranchList
     from .bucket_archive_operation import BucketArchiveOperation
+    from .bucket_created_log import BucketCreatedLog
     from .bucket_credentials import BucketCredentials
     from .bucket_field import BucketField, BucketFieldLiteral
+    from .bucket_lifecycle_response import BucketLifecycleResponse
+    from .bucket_lifecycle_updated_log import BucketLifecycleUpdatedLog
     from .bucket_object import BucketObject
     from .bucket_object_listing import BucketObjectListing
+    from .bucket_object_lock_response import BucketObjectLockResponse
+    from .bucket_object_lock_status import (
+        BucketObjectLockStatus,
+        BucketObjectLockStatusLiteral,
+    )
+    from .bucket_object_lock_updated_log import BucketObjectLockUpdatedLog
+    from .bucket_object_version import BucketObjectVersion
+    from .bucket_object_version_listing import BucketObjectVersionListing
+    from .bucket_option_unavailable import (
+        BucketOptionUnavailable,
+        BucketOptionUnavailableLiteral,
+    )
     from .bucket_ref_spec_response import BucketRefSpecResponse
+    from .bucket_tag_input import BucketTagInput, BucketTagInputParam
+    from .bucket_tags_view import BucketTagsView
+    from .bucket_versioning_request_status import (
+        BucketVersioningRequestStatus,
+        BucketVersioningRequestStatusLiteral,
+    )
+    from .bucket_versioning_response import BucketVersioningResponse
+    from .bucket_versioning_setting import (
+        BucketVersioningSetting,
+        BucketVersioningSettingLiteral,
+    )
+    from .bucket_versioning_status import (
+        BucketVersioningStatus,
+        BucketVersioningStatusLiteral,
+    )
     from .budget_author import BudgetAuthor, BudgetAuthorLiteral
+    from .canonical_refs import CanonicalRefs
     from .capacity_usage_item_response import CapacityUsageItemResponse
     from .catalog_exposure_response import CatalogExposureResponse
     from .catalog_exposure_table_entry import CatalogExposureTableEntry
@@ -365,6 +461,7 @@ if _t.TYPE_CHECKING:
     from .chart_options import ChartOptions, ChartOptionsParam
     from .chart_type import ChartType, ChartTypeLiteral
     from .check_image_source_response import CheckImageSourceResponse
+    from .check_method import CheckMethod, CheckMethodLiteral
     from .check_name_availability_response_data import CheckNameAvailabilityResponseData
     from .check_organization_name_availability_response_data import (
         CheckOrganizationNameAvailabilityResponseData,
@@ -377,6 +474,7 @@ if _t.TYPE_CHECKING:
         CloneIcebergTableRequestBody,
         CloneIcebergTableRequestBodyParam,
     )
+    from .code_change import CodeChange
     from .commit_request import CommitRequest, CommitRequestParam
     from .commit_response import CommitResponse
     from .comparator import Comparator, ComparatorLiteral
@@ -395,6 +493,7 @@ if _t.TYPE_CHECKING:
     from .compute_dock_response import ComputeDockResponse
     from .compute_engine_input import ComputeEngineInput, ComputeEngineInputLiteral
     from .condition import Condition, ConditionParam
+    from .condition_kind import ConditionKind, ConditionKindLiteral
     from .condition_principal_attribute_equals_variant import (
         ConditionPrincipalAttributeEqualsVariant,
         ConditionPrincipalAttributeEqualsVariantParam,
@@ -404,6 +503,10 @@ if _t.TYPE_CHECKING:
         ConditionRequestAttributeEqualsVariantParam,
     )
     from .condition_view import ConditionView
+    from .confidence import Confidence, ConfidenceLiteral
+    from .confidence_assessment import ConfidenceAssessment
+    from .config_applied_state import ConfigAppliedState, ConfigAppliedStateLiteral
+    from .config_applied_view import ConfigAppliedView
     from .configuration_model import ConfigurationModel, ConfigurationModelLiteral
     from .connector_descriptor_response import ConnectorDescriptorResponse
     from .console_authz_decision_log import ConsoleAuthzDecisionLog
@@ -462,6 +565,9 @@ if _t.TYPE_CHECKING:
     from .copy_source_config import CopySourceConfig, CopySourceConfigParam
     from .count_ref_request import CountRefRequest, CountRefRequestParam
     from .count_secrets_response import CountSecretsResponse
+    from .coverage_attempt import CoverageAttempt
+    from .coverage_status import CoverageStatus, CoverageStatusLiteral
+    from .coverage_unit import CoverageUnit
     from .crd_owner import CrdOwner
     from .crd_owner_gitops_variant import CrdOwnerGitopsVariant
     from .crd_owner_pipeline_variant import CrdOwnerPipelineVariant
@@ -724,6 +830,10 @@ if _t.TYPE_CHECKING:
         CreatePropertyDefinitionRequest,
         CreatePropertyDefinitionRequestParam,
     )
+    from .create_red_team_schedule_request import (
+        CreateRedTeamScheduleRequest,
+        CreateRedTeamScheduleRequestParam,
+    )
     from .create_ref_request import CreateRefRequest, CreateRefRequestParam
     from .create_registry_project_request_body import (
         CreateRegistryProjectRequestBody,
@@ -784,6 +894,18 @@ if _t.TYPE_CHECKING:
     from .create_virtual_machine_user_crd_request_body import (
         CreateVirtualMachineUserCrdRequestBody,
         CreateVirtualMachineUserCrdRequestBodyParam,
+    )
+    from .create_volume_backup_request import (
+        CreateVolumeBackupRequest,
+        CreateVolumeBackupRequestParam,
+    )
+    from .create_volume_crd_request_body import (
+        CreateVolumeCrdRequestBody,
+        CreateVolumeCrdRequestBodyParam,
+    )
+    from .create_volume_restore_request import (
+        CreateVolumeRestoreRequest,
+        CreateVolumeRestoreRequestParam,
     )
     from .create_workstation_template_request import (
         CreateWorkstationTemplateRequest,
@@ -869,6 +991,10 @@ if _t.TYPE_CHECKING:
     from .declared_link import DeclaredLink
     from .declared_network import DeclaredNetwork
     from .deduping_strategy import DedupingStrategy, DedupingStrategyParam
+    from .default_retention_input import (
+        DefaultRetentionInput,
+        DefaultRetentionInputParam,
+    )
     from .delete_directory_response import DeleteDirectoryResponse
     from .delete_prefix_result import DeletePrefixResult
     from .delete_preview_downstream import DeletePreviewDownstream
@@ -889,6 +1015,7 @@ if _t.TYPE_CHECKING:
     from .dev_workstation_status_response import DevWorkstationStatusResponse
     from .dev_workstation_transcript_entry import DevWorkstationTranscriptEntry
     from .discard_request import DiscardRequest, DiscardRequestParam
+    from .document_kind import DocumentKind, DocumentKindLiteral
     from .domain_verification_response import DomainVerificationResponse
     from .domain_verification_state_dto import (
         DomainVerificationStateDto,
@@ -923,14 +1050,18 @@ if _t.TYPE_CHECKING:
         EnableSqlEngineRequestParam,
     )
     from .enable_sql_engine_response import EnableSqlEngineResponse
+    from .encryption_at_rest import EncryptionAtRest, EncryptionAtRestLiteral
     from .enforcement_status import EnforcementStatus, EnforcementStatusLiteral
     from .engine import Engine, EngineLiteral
     from .env_var_input import EnvVarInput, EnvVarInputParam
     from .env_var_spec_response import EnvVarSpecResponse
     from .environment_map_node import EnvironmentMapNode
     from .environment_map_response import EnvironmentMapResponse
+    from .evidence_item import EvidenceItem
+    from .excluded_block import ExcludedBlock
     from .execute_action_request import ExecuteActionRequest, ExecuteActionRequestParam
     from .execute_request import ExecuteRequest, ExecuteRequestParam
+    from .execution import Execution
     from .exposed_table_ref import ExposedTableRef, ExposedTableRefParam
     from .exposure_mode import ExposureMode, ExposureModeLiteral
     from .extension_catalog_item import ExtensionCatalogItem
@@ -993,6 +1124,7 @@ if _t.TYPE_CHECKING:
     from .fixable_counts import FixableCounts
     from .flow_direction import FlowDirection, FlowDirectionLiteral
     from .flow_verdict import FlowVerdict, FlowVerdictLiteral
+    from .forge_alignment_response import ForgeAlignmentResponse
     from .forgejo_repo_entry import ForgejoRepoEntry
     from .forgejo_runner_response import ForgejoRunnerResponse
     from .forgejo_runner_status_response import ForgejoRunnerStatusResponse
@@ -1088,6 +1220,11 @@ if _t.TYPE_CHECKING:
     from .hf_rabbit_mq_crd_spec_response import HfRabbitMqCrdSpecResponse
     from .hf_rabbit_mq_response import HfRabbitMqResponse
     from .hf_table import HfTable
+    from .hf_volume_attachment_state import (
+        HfVolumeAttachmentState,
+        HfVolumeAttachmentStateLiteral,
+    )
+    from .hf_volume_phase import HfVolumePhase, HfVolumePhaseLiteral
     from .histogram_bucket_dto import HistogramBucketDto
     from .iceberg_column_definition import (
         IcebergColumnDefinition,
@@ -1201,6 +1338,21 @@ if _t.TYPE_CHECKING:
         LaunchNextflowRunRequestBody,
         LaunchNextflowRunRequestBodyParam,
     )
+    from .lifecycle_expiration_input import (
+        LifecycleExpirationInput,
+        LifecycleExpirationInputParam,
+    )
+    from .lifecycle_filter_input import LifecycleFilterInput, LifecycleFilterInputParam
+    from .lifecycle_rule_audit import LifecycleRuleAudit
+    from .lifecycle_rule_input import LifecycleRuleInput, LifecycleRuleInputParam
+    from .lifecycle_rule_status_input import (
+        LifecycleRuleStatusInput,
+        LifecycleRuleStatusInputLiteral,
+    )
+    from .lifecycle_transition_input import (
+        LifecycleTransitionInput,
+        LifecycleTransitionInputParam,
+    )
     from .lift_agent_verdict_body import LiftAgentVerdictBody, LiftAgentVerdictBodyParam
     from .link_forgejo_credential_request import (
         LinkForgejoCredentialRequest,
@@ -1224,6 +1376,7 @@ if _t.TYPE_CHECKING:
     from .list_table_classifications_response import ListTableClassificationsResponse
     from .list_user_attributes_response import ListUserAttributesResponse
     from .live_audit_log import LiveAuditLog
+    from .local_check import LocalCheck
     from .log_entry_dto import LogEntryDto
     from .log_level import LogLevel, LogLevelLiteral
     from .log_source_dto import LogSourceDto
@@ -1344,11 +1497,21 @@ if _t.TYPE_CHECKING:
         NextflowTaskQuotaRequestParam,
     )
     from .node_tier import NodeTier, NodeTierLiteral
+    from .noncurrent_version_expiration_input import (
+        NoncurrentVersionExpirationInput,
+        NoncurrentVersionExpirationInputParam,
+    )
+    from .noncurrent_version_transition_input import (
+        NoncurrentVersionTransitionInput,
+        NoncurrentVersionTransitionInputParam,
+    )
     from .normalized_message import NormalizedMessage
     from .notification_channel_dto import NotificationChannelDto
     from .noul_criteria import NoulCriteria, NoulCriteriaParam
     from .object_delete_failure import ObjectDeleteFailure
     from .object_instance import ObjectInstance
+    from .object_lock_input import ObjectLockInput, ObjectLockInputParam
+    from .object_lock_mode_input import ObjectLockModeInput, ObjectLockModeInputLiteral
     from .object_storage_owner_key_revealed_log import ObjectStorageOwnerKeyRevealedLog
     from .object_storage_replicated_log import ObjectStorageReplicatedLog
     from .object_storage_usage_collected_log import ObjectStorageUsageCollectedLog
@@ -1373,6 +1536,7 @@ if _t.TYPE_CHECKING:
     from .open_data_column_response import OpenDataColumnResponse
     from .open_data_dataset_response import OpenDataDatasetResponse
     from .open_data_source_config import OpenDataSourceConfig, OpenDataSourceConfigParam
+    from .option_availability import OptionAvailability
     from .org import Org
     from .org_cve_policy_view import OrgCvePolicyView
     from .org_feature import OrgFeature, OrgFeatureLiteral
@@ -1461,6 +1625,10 @@ if _t.TYPE_CHECKING:
         PatchVirtualMachineCrdRequestBody,
         PatchVirtualMachineCrdRequestBodyParam,
     )
+    from .patch_volume_crd_request_body import (
+        PatchVolumeCrdRequestBody,
+        PatchVolumeCrdRequestBodyParam,
+    )
     from .pending_permission import PendingPermission
     from .pending_question import PendingQuestion
     from .permission_action import PermissionAction, PermissionActionLiteral
@@ -1510,6 +1678,16 @@ if _t.TYPE_CHECKING:
     from .platform_admin_action_log import PlatformAdminActionLog
     from .policy_mode import PolicyMode, PolicyModeLiteral
     from .policy_preset import PolicyPreset, PolicyPresetLiteral
+    from .port_forward_end_reason import (
+        PortForwardEndReason,
+        PortForwardEndReasonLiteral,
+    )
+    from .port_forward_log import PortForwardLog
+    from .port_forward_phase import PortForwardPhase, PortForwardPhaseLiteral
+    from .port_forward_principal_kind import (
+        PortForwardPrincipalKind,
+        PortForwardPrincipalKindLiteral,
+    )
     from .port_protocol import PortProtocol, PortProtocolLiteral
     from .post_message_request import PostMessageRequest, PostMessageRequestParam
     from .postgresql_connector_detail import PostgresqlConnectorDetail
@@ -1545,6 +1723,7 @@ if _t.TYPE_CHECKING:
     from .preview_posture import PreviewPosture, PreviewPostureLiteral
     from .principal_usage import PrincipalUsage
     from .principal_usage_time_point import PrincipalUsageTimePoint
+    from .prior_status import PriorStatus, PriorStatusLiteral
     from .property_definition import PropertyDefinition
     from .proposed_link_type import ProposedLinkType, ProposedLinkTypeParam
     from .proposed_object_type import ProposedObjectType, ProposedObjectTypeParam
@@ -1569,6 +1748,79 @@ if _t.TYPE_CHECKING:
     from .quota_status import QuotaStatus, QuotaStatusLiteral
     from .quota_usage_item_response import QuotaUsageItemResponse
     from .rabbit_mq_plugin import RabbitMqPlugin, RabbitMqPluginLiteral
+    from .red_team_condition import RedTeamCondition
+    from .red_team_coverage_counts import RedTeamCoverageCounts
+    from .red_team_coverage_summary_response import RedTeamCoverageSummaryResponse
+    from .red_team_coverage_unit_response import RedTeamCoverageUnitResponse
+    from .red_team_document_response import RedTeamDocumentResponse
+    from .red_team_environment_overview import RedTeamEnvironmentOverview
+    from .red_team_exported_run import RedTeamExportedRun
+    from .red_team_finding import RedTeamFinding
+    from .red_team_finding_confirmed_variant import RedTeamFindingConfirmedVariant
+    from .red_team_finding_handed_off_log import RedTeamFindingHandedOffLog
+    from .red_team_finding_needs_validation_variant import (
+        RedTeamFindingNeedsValidationVariant,
+    )
+    from .red_team_finding_rejected_variant import RedTeamFindingRejectedVariant
+    from .red_team_finding_response import RedTeamFindingResponse
+    from .red_team_finding_triaged_log import RedTeamFindingTriagedLog
+    from .red_team_findings_export import RedTeamFindingsExport
+    from .red_team_findings_exported_log import RedTeamFindingsExportedLog
+    from .red_team_handoff_prompt_response import RedTeamHandoffPromptResponse
+    from .red_team_identity_detail_response import RedTeamIdentityDetailResponse
+    from .red_team_identity_response import RedTeamIdentityResponse
+    from .red_team_incomplete_reason import (
+        RedTeamIncompleteReason,
+        RedTeamIncompleteReasonLiteral,
+    )
+    from .red_team_lineage import RedTeamLineage, RedTeamLineageLiteral
+    from .red_team_organization_overview import RedTeamOrganizationOverview
+    from .red_team_owner_validation_request import (
+        RedTeamOwnerValidationRequest,
+        RedTeamOwnerValidationRequestParam,
+    )
+    from .red_team_principal_kind import (
+        RedTeamPrincipalKind,
+        RedTeamPrincipalKindLiteral,
+    )
+    from .red_team_prior_context import RedTeamPriorContext, RedTeamPriorContextLiteral
+    from .red_team_profile import RedTeamProfile, RedTeamProfileLiteral
+    from .red_team_repository_registered_log import RedTeamRepositoryRegisteredLog
+    from .red_team_repository_response import RedTeamRepositoryResponse
+    from .red_team_repository_trend_response import RedTeamRepositoryTrendResponse
+    from .red_team_run_cancelled_log import RedTeamRunCancelledLog
+    from .red_team_run_failure import RedTeamRunFailure, RedTeamRunFailureLiteral
+    from .red_team_run_progress_response import RedTeamRunProgressResponse
+    from .red_team_run_requested_log import RedTeamRunRequestedLog
+    from .red_team_run_response import RedTeamRunResponse
+    from .red_team_run_state import RedTeamRunState, RedTeamRunStateLiteral
+    from .red_team_run_summary import RedTeamRunSummary
+    from .red_team_run_trigger import RedTeamRunTrigger, RedTeamRunTriggerLiteral
+    from .red_team_schedule_disabled_log import RedTeamScheduleDisabledLog
+    from .red_team_schedule_refusal import (
+        RedTeamScheduleRefusal,
+        RedTeamScheduleRefusalLiteral,
+    )
+    from .red_team_schedule_response import RedTeamScheduleResponse
+    from .red_team_scm_provider import RedTeamScmProvider, RedTeamScmProviderLiteral
+    from .red_team_settings_changed_log import RedTeamSettingsChangedLog
+    from .red_team_settings_response import RedTeamSettingsResponse
+    from .red_team_severity import RedTeamSeverity, RedTeamSeverityLiteral
+    from .red_team_severity_counts import RedTeamSeverityCounts
+    from .red_team_trend_point import RedTeamTrendPoint
+    from .red_team_triage_actor_kind import (
+        RedTeamTriageActorKind,
+        RedTeamTriageActorKindLiteral,
+    )
+    from .red_team_triage_event_kind import (
+        RedTeamTriageEventKind,
+        RedTeamTriageEventKindLiteral,
+    )
+    from .red_team_triage_event_response import RedTeamTriageEventResponse
+    from .red_team_triage_request import RedTeamTriageRequest, RedTeamTriageRequestParam
+    from .red_team_triage_state import RedTeamTriageState, RedTeamTriageStateLiteral
+    from .red_team_validation_errors_response import RedTeamValidationErrorsResponse
+    from .red_team_verdict_counts import RedTeamVerdictCounts
     from .ref import Ref
     from .ref_status import RefStatus, RefStatusLiteral
     from .refresh_credentials_summary import RefreshCredentialsSummary
@@ -1582,10 +1834,15 @@ if _t.TYPE_CHECKING:
         RegisterInvitationRequest,
         RegisterInvitationRequestParam,
     )
+    from .register_red_team_repository_request import (
+        RegisterRedTeamRepositoryRequest,
+        RegisterRedTeamRepositoryRequestParam,
+    )
     from .registry_project_response import RegistryProjectResponse
     from .registry_project_usage_response import RegistryProjectUsageResponse
     from .registry_response import RegistryResponse
     from .registry_usage_response import RegistryUsageResponse
+    from .remediation import Remediation
     from .rename_terminal_request import (
         RenameTerminalRequest,
         RenameTerminalRequestParam,
@@ -1626,6 +1883,7 @@ if _t.TYPE_CHECKING:
     from .restore_from_backup import RestoreFromBackup, RestoreFromBackupParam
     from .restriction_evaluation_result import RestrictionEvaluationResult
     from .results_page import ResultsPage
+    from .retention_audit import RetentionAudit
     from .revoke_sessions_response import RevokeSessionsResponse
     from .revoked_s3_key import RevokedS3Key
     from .rightsizing_direction import RightsizingDirection, RightsizingDirectionLiteral
@@ -1633,6 +1891,7 @@ if _t.TYPE_CHECKING:
     from .risk_class import RiskClass, RiskClassLiteral
     from .role import Role
     from .rule_conditions import RuleConditions, RuleConditionsParam
+    from .rule_id import RuleId, RuleIdLiteral
     from .rule_match import RuleMatch
     from .rule_origin import RuleOrigin, RuleOriginLiteral
     from .runner_flavor_catalog_entry import RunnerFlavorCatalogEntry
@@ -1683,10 +1942,12 @@ if _t.TYPE_CHECKING:
     from .runtime_security_alert_log import RuntimeSecurityAlertLog
     from .s3_gateway_access_summary_log import S3GatewayAccessSummaryLog
     from .s3_gateway_decision_log import S3GatewayDecisionLog
+    from .s3_gateway_delegated_log import S3GatewayDelegatedLog
     from .s3_gateway_gate_denied_log import S3GatewayGateDeniedLog
     from .s3_gateway_session_issued_log import S3GatewaySessionIssuedLog
     from .s3_key_list_entry import S3KeyListEntry
     from .s3_session_credentials import S3SessionCredentials
+    from .s3_versioned_key import S3VersionedKey
     from .saml_metadata import SamlMetadata
     from .saml_name_id_format import SamlNameIdFormat, SamlNameIdFormatLiteral
     from .saml_settings import SamlSettings, SamlSettingsParam
@@ -1718,6 +1979,7 @@ if _t.TYPE_CHECKING:
     from .scm_secret_scope import ScmSecretScope, ScmSecretScopeLiteral
     from .scm_token_verification import ScmTokenVerification
     from .scoped_bucket_request import ScopedBucketRequest, ScopedBucketRequestParam
+    from .scored_reason import ScoredReason
     from .search_mode import SearchMode, SearchModeLiteral
     from .secret_manager_ref import SecretManagerRef, SecretManagerRefParam
     from .secret_manager_type import SecretManagerType, SecretManagerTypeLiteral
@@ -1755,6 +2017,15 @@ if _t.TYPE_CHECKING:
     from .service_account import ServiceAccount
     from .service_account_attributes_response import ServiceAccountAttributesResponse
     from .service_account_crd_config import ServiceAccountCrdConfig
+    from .service_account_credentials_action import (
+        ServiceAccountCredentialsAction,
+        ServiceAccountCredentialsActionLiteral,
+    )
+    from .service_account_credentials_issued_log import (
+        ServiceAccountCredentialsIssuedLog,
+    )
+    from .service_link_audit_endpoint import ServiceLinkAuditEndpoint
+    from .service_link_audit_log import ServiceLinkAuditLog
     from .service_link_kind import ServiceLinkKind, ServiceLinkKindLiteral
     from .service_link_port import ServiceLinkPort, ServiceLinkPortParam
     from .service_link_response import ServiceLinkResponse
@@ -1770,6 +2041,18 @@ if _t.TYPE_CHECKING:
         SetApiKeyRateLimitsRequestParam,
     )
     from .set_bindings_body import SetBindingsBody, SetBindingsBodyParam
+    from .set_bucket_lifecycle_request import (
+        SetBucketLifecycleRequest,
+        SetBucketLifecycleRequestParam,
+    )
+    from .set_bucket_object_lock_request import (
+        SetBucketObjectLockRequest,
+        SetBucketObjectLockRequestParam,
+    )
+    from .set_bucket_versioning_request import (
+        SetBucketVersioningRequest,
+        SetBucketVersioningRequestParam,
+    )
     from .set_key_budget_body import SetKeyBudgetBody, SetKeyBudgetBodyParam
     from .set_managed_postgresql_extensions_request_body import (
         SetManagedPostgresqlExtensionsRequestBody,
@@ -1795,6 +2078,7 @@ if _t.TYPE_CHECKING:
     )
     from .setup_outcome import SetupOutcome, SetupOutcomeLiteral
     from .severity import Severity, SeverityLiteral
+    from .severity_assessment import SeverityAssessment
     from .sha256_hash_deduping_strategy import (
         Sha256HashDedupingStrategy,
         Sha256HashDedupingStrategyParam,
@@ -1833,11 +2117,16 @@ if _t.TYPE_CHECKING:
     from .sql_copilot_request import SqlCopilotRequest, SqlCopilotRequestParam
     from .sql_copilot_response import SqlCopilotResponse
     from .start_health_scan_response import StartHealthScanResponse
+    from .start_red_team_run_request import (
+        StartRedTeamRunRequest,
+        StartRedTeamRunRequestParam,
+    )
     from .storage_limit_cell import StorageLimitCell
     from .storage_limit_matrix import StorageLimitMatrix
     from .storage_limit_scope import StorageLimitScope, StorageLimitScopeLiteral
     from .storage_limits import StorageLimits
     from .storage_zone_view import StorageZoneView
+    from .stored_validation_error import StoredValidationError
     from .support_ticket_event_response import SupportTicketEventResponse
     from .support_ticket_message_response import SupportTicketMessageResponse
     from .support_ticket_response import SupportTicketResponse
@@ -1918,6 +2207,8 @@ if _t.TYPE_CHECKING:
     from .tiny_query_limits_response import TinyQueryLimitsResponse
     from .tool_permission import ToolPermission, ToolPermissionParam
     from .top_dimension import TopDimension, TopDimensionLiteral
+    from .trace_kind import TraceKind, TraceKindLiteral
+    from .trace_step import TraceStep
     from .transfer_dashboard_request import (
         TransferDashboardRequest,
         TransferDashboardRequestParam,
@@ -2064,6 +2355,14 @@ if _t.TYPE_CHECKING:
         UpdatePropertyDefinitionRequest,
         UpdatePropertyDefinitionRequestParam,
     )
+    from .update_red_team_schedule_request import (
+        UpdateRedTeamScheduleRequest,
+        UpdateRedTeamScheduleRequestParam,
+    )
+    from .update_red_team_settings_request import (
+        UpdateRedTeamSettingsRequest,
+        UpdateRedTeamSettingsRequestParam,
+    )
     from .update_ref_request import UpdateRefRequest, UpdateRefRequestParam
     from .update_role_request_body import (
         UpdateRoleRequestBody,
@@ -2121,8 +2420,10 @@ if _t.TYPE_CHECKING:
     from .user_context_response import UserContextResponse
     from .user_denial_count import UserDenialCount
     from .user_with_roles import UserWithRoles
+    from .validation_plan import ValidationPlan
     from .value import Value
     from .value_format import ValueFormat, ValueFormatLiteral
+    from .verdict import Verdict, VerdictLiteral
     from .verdict_evidence import VerdictEvidence
     from .verdict_evidence_catalogue_sweep_variant import (
         VerdictEvidenceCatalogueSweepVariant,
@@ -2143,11 +2444,19 @@ if _t.TYPE_CHECKING:
     from .versions_response import VersionsResponse
     from .vetted_base_response import VettedBaseResponse
     from .virtual_machine_console_session_log import VirtualMachineConsoleSessionLog
+    from .virtual_machine_disk_dto import VirtualMachineDiskDto
+    from .virtual_machine_disk_state import (
+        VirtualMachineDiskState,
+        VirtualMachineDiskStateLiteral,
+    )
     from .virtual_machine_image_catalog import VirtualMachineImageCatalog
     from .virtual_machine_image_catalog_image import VirtualMachineImageCatalogImage
     from .virtual_machine_image_catalog_source import VirtualMachineImageCatalogSource
     from .virtual_machine_network_response import VirtualMachineNetworkResponse
-    from .virtual_machine_port_dto import VirtualMachinePortDto
+    from .virtual_machine_port_dto import (
+        VirtualMachinePortDto,
+        VirtualMachinePortDtoParam,
+    )
     from .virtual_machine_port_protocol import (
         VirtualMachinePortProtocol,
         VirtualMachinePortProtocolLiteral,
@@ -2157,17 +2466,61 @@ if _t.TYPE_CHECKING:
         VirtualMachineServiceState,
         VirtualMachineServiceStateLiteral,
     )
+    from .virtual_machine_usage_dto import VirtualMachineUsageDto
     from .virtual_machine_user_response import VirtualMachineUserResponse
     from .virtual_machine_users_page import VirtualMachineUsersPage
     from .virtual_machines_page import VirtualMachinesPage
+    from .virtual_machines_usage_response import VirtualMachinesUsageResponse
     from .vm_image_kind import VmImageKind, VmImageKindLiteral
     from .volume_access_mode import VolumeAccessMode, VolumeAccessModeLiteral
+    from .volume_attachment_dto import VolumeAttachmentDto
     from .volume_backend_default import VolumeBackendDefault
     from .volume_backend_listing import VolumeBackendListing
     from .volume_backend_view import VolumeBackendView
+    from .volume_backup_action_log import VolumeBackupActionLog
+    from .volume_backup_coverage_response import VolumeBackupCoverageResponse
+    from .volume_backup_coverage_state import (
+        VolumeBackupCoverageState,
+        VolumeBackupCoverageStateLiteral,
+    )
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+    from .volume_backup_location_kind import (
+        VolumeBackupLocationKind,
+        VolumeBackupLocationKindLiteral,
+    )
+    from .volume_backup_point_origin import (
+        VolumeBackupPointOrigin,
+        VolumeBackupPointOriginLiteral,
+    )
+    from .volume_backup_point_phase import (
+        VolumeBackupPointPhase,
+        VolumeBackupPointPhaseLiteral,
+    )
+    from .volume_backup_response import VolumeBackupResponse
+    from .volume_backup_source_kind import (
+        VolumeBackupSourceKind,
+        VolumeBackupSourceKindLiteral,
+    )
+    from .volume_backup_uncovered_reason import (
+        VolumeBackupUncoveredReason,
+        VolumeBackupUncoveredReasonLiteral,
+    )
+    from .volume_backup_workspace_accessed_log import VolumeBackupWorkspaceAccessedLog
     from .volume_default_level import VolumeDefaultLevel, VolumeDefaultLevelLiteral
+    from .volume_fill_dto import VolumeFillDto
+    from .volume_lifecycle_action import (
+        VolumeLifecycleAction,
+        VolumeLifecycleActionLiteral,
+    )
+    from .volume_lifecycle_log import VolumeLifecycleLog
     from .volume_mode import VolumeMode, VolumeModeLiteral
     from .volume_product import VolumeProduct, VolumeProductLiteral
+    from .volume_response import VolumeResponse
+    from .volume_restore_mode import VolumeRestoreMode, VolumeRestoreModeLiteral
+    from .volume_restore_phase import VolumeRestorePhase, VolumeRestorePhaseLiteral
+    from .volume_restore_response import VolumeRestoreResponse
+    from .volumes_page import VolumesPage
+    from .volumes_usage_response import VolumesUsageResponse
     from .vulnerability_counts import VulnerabilityCounts
     from .warning_severity import WarningSeverity, WarningSeverityLiteral
     from .widget_chart import WidgetChart, WidgetChartParam
@@ -2210,8 +2563,11 @@ if _t.TYPE_CHECKING:
     from .workstation_tool_dto import WorkstationToolDto, WorkstationToolDtoParam
     from .write_file_request import WriteFileRequest, WriteFileRequestParam
     from .write_file_response import WriteFileResponse
+    from .zone_bucket_options import ZoneBucketOptions
 
 _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
+    "AbortIncompleteMultipartUploadInput": "abort_incomplete_multipart_upload_input",
+    "AbortIncompleteMultipartUploadInputParam": "abort_incomplete_multipart_upload_input",
     "AbortManagedPostgresqlImportUploadRequestBody": "abort_managed_postgresql_import_upload_request_body",
     "AbortManagedPostgresqlImportUploadRequestBodyParam": "abort_managed_postgresql_import_upload_request_body",
     "AbortMultipartUploadRequest": "abort_multipart_upload_request",
@@ -2393,6 +2749,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AtlasVisibility": "atlas_visibility",
     "AtlasVisibilityLiteral": "atlas_visibility",
     "AtlasWorkspace": "atlas_workspace",
+    "AttachVirtualMachineDiskRequestBody": "attach_virtual_machine_disk_request_body",
+    "AttachVirtualMachineDiskRequestBodyParam": "attach_virtual_machine_disk_request_body",
+    "AttemptStatus": "attempt_status",
+    "AttemptStatusLiteral": "attempt_status",
     "AuditActor": "audit_actor",
     "AuditActorKind": "audit_actor_kind",
     "AuditActorKindLiteral": "audit_actor_kind",
@@ -2402,6 +2762,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventAiAgentMatrixReloginRequestedVariant": "audit_log_event_ai_agent_matrix_relogin_requested_variant",
     "AuditLogEventAuthzBreakGlassUsedVariant": "audit_log_event_authz_break_glass_used_variant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant": "audit_log_event_authz_organization_policy_revoked_variant",
+    "AuditLogEventBucketCreatedVariant": "audit_log_event_bucket_created_variant",
+    "AuditLogEventBucketLifecycleUpdatedVariant": "audit_log_event_bucket_lifecycle_updated_variant",
+    "AuditLogEventBucketObjectLockUpdatedVariant": "audit_log_event_bucket_object_lock_updated_variant",
     "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
     "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
@@ -2410,17 +2773,33 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventObjectStorageReplicatedVariant": "audit_log_event_object_storage_replicated_variant",
     "AuditLogEventObjectStorageUsageCollectedVariant": "audit_log_event_object_storage_usage_collected_variant",
     "AuditLogEventPlatformAdminActionVariant": "audit_log_event_platform_admin_action_variant",
+    "AuditLogEventPortForwardVariant": "audit_log_event_port_forward_variant",
+    "AuditLogEventRedTeamFindingHandedOffVariant": "audit_log_event_red_team_finding_handed_off_variant",
+    "AuditLogEventRedTeamFindingTriagedVariant": "audit_log_event_red_team_finding_triaged_variant",
+    "AuditLogEventRedTeamFindingsExportedVariant": "audit_log_event_red_team_findings_exported_variant",
+    "AuditLogEventRedTeamRepositoryRegisteredVariant": "audit_log_event_red_team_repository_registered_variant",
+    "AuditLogEventRedTeamRunCancelledVariant": "audit_log_event_red_team_run_cancelled_variant",
+    "AuditLogEventRedTeamRunRequestedVariant": "audit_log_event_red_team_run_requested_variant",
+    "AuditLogEventRedTeamScheduleDisabledVariant": "audit_log_event_red_team_schedule_disabled_variant",
+    "AuditLogEventRedTeamSettingsChangedVariant": "audit_log_event_red_team_settings_changed_variant",
     "AuditLogEventRuntimeSecurityAlertVariant": "audit_log_event_runtime_security_alert_variant",
     "AuditLogEventS3GatewayAccessSummaryVariant": "audit_log_event_s3_gateway_access_summary_variant",
     "AuditLogEventS3GatewayDecisionVariant": "audit_log_event_s3_gateway_decision_variant",
+    "AuditLogEventS3GatewayDelegatedVariant": "audit_log_event_s3_gateway_delegated_variant",
     "AuditLogEventS3GatewayGateDeniedVariant": "audit_log_event_s3_gateway_gate_denied_variant",
     "AuditLogEventS3GatewaySessionIssuedVariant": "audit_log_event_s3_gateway_session_issued_variant",
     "AuditLogEventScmCredentialChangedVariant": "audit_log_event_scm_credential_changed_variant",
     "AuditLogEventSecurityDecisionVariant": "audit_log_event_security_decision_variant",
+    "AuditLogEventServiceAccountCredentialsIssuedVariant": "audit_log_event_service_account_credentials_issued_variant",
+    "AuditLogEventServiceLinkCreatedVariant": "audit_log_event_service_link_created_variant",
+    "AuditLogEventServiceLinkDeletedVariant": "audit_log_event_service_link_deleted_variant",
     "AuditLogEventTrinoQueryCompletedVariant": "audit_log_event_trino_query_completed_variant",
     "AuditLogEventType": "audit_log_event_type",
     "AuditLogEventTypeLiteral": "audit_log_event_type",
     "AuditLogEventVirtualMachineConsoleSessionVariant": "audit_log_event_virtual_machine_console_session_variant",
+    "AuditLogEventVolumeBackupActionVariant": "audit_log_event_volume_backup_action_variant",
+    "AuditLogEventVolumeBackupWorkspaceAccessedVariant": "audit_log_event_volume_backup_workspace_accessed_variant",
+    "AuditLogEventVolumeLifecycleVariant": "audit_log_event_volume_lifecycle_variant",
     "AuditLogEventWorkstationAgentRequestVariant": "audit_log_event_workstation_agent_request_variant",
     "AuditLogEventWorkstationFileAccessVariant": "audit_log_event_workstation_file_access_variant",
     "AuditLogEventWorkstationPreviewSessionVariant": "audit_log_event_workstation_preview_session_variant",
@@ -2456,6 +2835,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BackupTargetSourceRequestExternalVariantParam": "backup_target_source_request_external_variant",
     "BackupTargetSourceRequestInternalVariant": "backup_target_source_request_internal_variant",
     "BackupTargetSourceRequestInternalVariantParam": "backup_target_source_request_internal_variant",
+    "BackupTargetVolumePointsResponse": "backup_target_volume_points_response",
     "BifrostEventDto": "bifrost_event_dto",
     "BifrostEventStatus": "bifrost_event_status",
     "BifrostEventStatusLiteral": "bifrost_event_status",
@@ -2471,14 +2851,36 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BifrostTopRowDto": "bifrost_top_row_dto",
     "BranchList": "branch_list",
     "BucketArchiveOperation": "bucket_archive_operation",
+    "BucketCreatedLog": "bucket_created_log",
     "BucketCredentials": "bucket_credentials",
     "BucketField": "bucket_field",
     "BucketFieldLiteral": "bucket_field",
+    "BucketLifecycleResponse": "bucket_lifecycle_response",
+    "BucketLifecycleUpdatedLog": "bucket_lifecycle_updated_log",
     "BucketObject": "bucket_object",
     "BucketObjectListing": "bucket_object_listing",
+    "BucketObjectLockResponse": "bucket_object_lock_response",
+    "BucketObjectLockStatus": "bucket_object_lock_status",
+    "BucketObjectLockStatusLiteral": "bucket_object_lock_status",
+    "BucketObjectLockUpdatedLog": "bucket_object_lock_updated_log",
+    "BucketObjectVersion": "bucket_object_version",
+    "BucketObjectVersionListing": "bucket_object_version_listing",
+    "BucketOptionUnavailable": "bucket_option_unavailable",
+    "BucketOptionUnavailableLiteral": "bucket_option_unavailable",
     "BucketRefSpecResponse": "bucket_ref_spec_response",
+    "BucketTagInput": "bucket_tag_input",
+    "BucketTagInputParam": "bucket_tag_input",
+    "BucketTagsView": "bucket_tags_view",
+    "BucketVersioningRequestStatus": "bucket_versioning_request_status",
+    "BucketVersioningRequestStatusLiteral": "bucket_versioning_request_status",
+    "BucketVersioningResponse": "bucket_versioning_response",
+    "BucketVersioningSetting": "bucket_versioning_setting",
+    "BucketVersioningSettingLiteral": "bucket_versioning_setting",
+    "BucketVersioningStatus": "bucket_versioning_status",
+    "BucketVersioningStatusLiteral": "bucket_versioning_status",
     "BudgetAuthor": "budget_author",
     "BudgetAuthorLiteral": "budget_author",
+    "CanonicalRefs": "canonical_refs",
     "CapacityUsageItemResponse": "capacity_usage_item_response",
     "CatalogExposureResponse": "catalog_exposure_response",
     "CatalogExposureTableEntry": "catalog_exposure_table_entry",
@@ -2504,6 +2906,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ChartType": "chart_type",
     "ChartTypeLiteral": "chart_type",
     "CheckImageSourceResponse": "check_image_source_response",
+    "CheckMethod": "check_method",
+    "CheckMethodLiteral": "check_method",
     "CheckNameAvailabilityResponseData": "check_name_availability_response_data",
     "CheckOrganizationNameAvailabilityResponseData": "check_organization_name_availability_response_data",
     "CheckoutRequest": "checkout_request",
@@ -2514,6 +2918,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CliVersionResponse": "cli_version_response",
     "CloneIcebergTableRequestBody": "clone_iceberg_table_request_body",
     "CloneIcebergTableRequestBodyParam": "clone_iceberg_table_request_body",
+    "CodeChange": "code_change",
     "CommitRequest": "commit_request",
     "CommitRequestParam": "commit_request",
     "CommitResponse": "commit_response",
@@ -2533,11 +2938,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ComputeEngineInputLiteral": "compute_engine_input",
     "Condition": "condition",
     "ConditionParam": "condition",
+    "ConditionKind": "condition_kind",
+    "ConditionKindLiteral": "condition_kind",
     "ConditionPrincipalAttributeEqualsVariant": "condition_principal_attribute_equals_variant",
     "ConditionPrincipalAttributeEqualsVariantParam": "condition_principal_attribute_equals_variant",
     "ConditionRequestAttributeEqualsVariant": "condition_request_attribute_equals_variant",
     "ConditionRequestAttributeEqualsVariantParam": "condition_request_attribute_equals_variant",
     "ConditionView": "condition_view",
+    "Confidence": "confidence",
+    "ConfidenceLiteral": "confidence",
+    "ConfidenceAssessment": "confidence_assessment",
+    "ConfigAppliedState": "config_applied_state",
+    "ConfigAppliedStateLiteral": "config_applied_state",
+    "ConfigAppliedView": "config_applied_view",
     "ConfigurationModel": "configuration_model",
     "ConfigurationModelLiteral": "configuration_model",
     "ConnectorDescriptorResponse": "connector_descriptor_response",
@@ -2588,6 +3001,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CountRefRequest": "count_ref_request",
     "CountRefRequestParam": "count_ref_request",
     "CountSecretsResponse": "count_secrets_response",
+    "CoverageAttempt": "coverage_attempt",
+    "CoverageStatus": "coverage_status",
+    "CoverageStatusLiteral": "coverage_status",
+    "CoverageUnit": "coverage_unit",
     "CrdOwner": "crd_owner",
     "CrdOwnerGitopsVariant": "crd_owner_gitops_variant",
     "CrdOwnerPipelineVariant": "crd_owner_pipeline_variant",
@@ -2731,6 +3148,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreatePostgresqlDataContainerRequestBodyParam": "create_postgresql_data_container_request_body",
     "CreatePropertyDefinitionRequest": "create_property_definition_request",
     "CreatePropertyDefinitionRequestParam": "create_property_definition_request",
+    "CreateRedTeamScheduleRequest": "create_red_team_schedule_request",
+    "CreateRedTeamScheduleRequestParam": "create_red_team_schedule_request",
     "CreateRefRequest": "create_ref_request",
     "CreateRefRequestParam": "create_ref_request",
     "CreateRegistryProjectRequestBody": "create_registry_project_request_body",
@@ -2770,6 +3189,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateVirtualMachineCrdRequestBodyParam": "create_virtual_machine_crd_request_body",
     "CreateVirtualMachineUserCrdRequestBody": "create_virtual_machine_user_crd_request_body",
     "CreateVirtualMachineUserCrdRequestBodyParam": "create_virtual_machine_user_crd_request_body",
+    "CreateVolumeBackupRequest": "create_volume_backup_request",
+    "CreateVolumeBackupRequestParam": "create_volume_backup_request",
+    "CreateVolumeCrdRequestBody": "create_volume_crd_request_body",
+    "CreateVolumeCrdRequestBodyParam": "create_volume_crd_request_body",
+    "CreateVolumeRestoreRequest": "create_volume_restore_request",
+    "CreateVolumeRestoreRequestParam": "create_volume_restore_request",
     "CreateWorkstationTemplateRequest": "create_workstation_template_request",
     "CreateWorkstationTemplateRequestParam": "create_workstation_template_request",
     "CredentialLocation": "credential_location",
@@ -2860,6 +3285,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DeclaredNetwork": "declared_network",
     "DedupingStrategy": "deduping_strategy",
     "DedupingStrategyParam": "deduping_strategy",
+    "DefaultRetentionInput": "default_retention_input",
+    "DefaultRetentionInputParam": "default_retention_input",
     "DeleteDirectoryResponse": "delete_directory_response",
     "DeletePrefixResult": "delete_prefix_result",
     "DeletePreviewDownstream": "delete_preview_downstream",
@@ -2880,6 +3307,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationTranscriptEntry": "dev_workstation_transcript_entry",
     "DiscardRequest": "discard_request",
     "DiscardRequestParam": "discard_request",
+    "DocumentKind": "document_kind",
+    "DocumentKindLiteral": "document_kind",
     "DomainVerificationResponse": "domain_verification_response",
     "DomainVerificationStateDto": "domain_verification_state_dto",
     "DomainVerificationStateDtoLiteral": "domain_verification_state_dto",
@@ -2907,6 +3336,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnableSqlEngineRequest": "enable_sql_engine_request",
     "EnableSqlEngineRequestParam": "enable_sql_engine_request",
     "EnableSqlEngineResponse": "enable_sql_engine_response",
+    "EncryptionAtRest": "encryption_at_rest",
+    "EncryptionAtRestLiteral": "encryption_at_rest",
     "EnforcementStatus": "enforcement_status",
     "EnforcementStatusLiteral": "enforcement_status",
     "Engine": "engine",
@@ -2916,10 +3347,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnvVarSpecResponse": "env_var_spec_response",
     "EnvironmentMapNode": "environment_map_node",
     "EnvironmentMapResponse": "environment_map_response",
+    "EvidenceItem": "evidence_item",
+    "ExcludedBlock": "excluded_block",
     "ExecuteActionRequest": "execute_action_request",
     "ExecuteActionRequestParam": "execute_action_request",
     "ExecuteRequest": "execute_request",
     "ExecuteRequestParam": "execute_request",
+    "Execution": "execution",
     "ExposedTableRef": "exposed_table_ref",
     "ExposedTableRefParam": "exposed_table_ref",
     "ExposureMode": "exposure_mode",
@@ -2973,6 +3407,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FlowDirectionLiteral": "flow_direction",
     "FlowVerdict": "flow_verdict",
     "FlowVerdictLiteral": "flow_verdict",
+    "ForgeAlignmentResponse": "forge_alignment_response",
     "ForgejoRepoEntry": "forgejo_repo_entry",
     "ForgejoRunnerResponse": "forgejo_runner_response",
     "ForgejoRunnerStatusResponse": "forgejo_runner_status_response",
@@ -3055,6 +3490,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "HfRabbitMqCrdSpecResponse": "hf_rabbit_mq_crd_spec_response",
     "HfRabbitMqResponse": "hf_rabbit_mq_response",
     "HfTable": "hf_table",
+    "HfVolumeAttachmentState": "hf_volume_attachment_state",
+    "HfVolumeAttachmentStateLiteral": "hf_volume_attachment_state",
+    "HfVolumePhase": "hf_volume_phase",
+    "HfVolumePhaseLiteral": "hf_volume_phase",
     "HistogramBucketDto": "histogram_bucket_dto",
     "IcebergColumnDefinition": "iceberg_column_definition",
     "IcebergColumnDefinitionParam": "iceberg_column_definition",
@@ -3146,6 +3585,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LabelTypeStaticVariantParam": "label_type_static_variant",
     "LaunchNextflowRunRequestBody": "launch_nextflow_run_request_body",
     "LaunchNextflowRunRequestBodyParam": "launch_nextflow_run_request_body",
+    "LifecycleExpirationInput": "lifecycle_expiration_input",
+    "LifecycleExpirationInputParam": "lifecycle_expiration_input",
+    "LifecycleFilterInput": "lifecycle_filter_input",
+    "LifecycleFilterInputParam": "lifecycle_filter_input",
+    "LifecycleRuleAudit": "lifecycle_rule_audit",
+    "LifecycleRuleInput": "lifecycle_rule_input",
+    "LifecycleRuleInputParam": "lifecycle_rule_input",
+    "LifecycleRuleStatusInput": "lifecycle_rule_status_input",
+    "LifecycleRuleStatusInputLiteral": "lifecycle_rule_status_input",
+    "LifecycleTransitionInput": "lifecycle_transition_input",
+    "LifecycleTransitionInputParam": "lifecycle_transition_input",
     "LiftAgentVerdictBody": "lift_agent_verdict_body",
     "LiftAgentVerdictBodyParam": "lift_agent_verdict_body",
     "LinkForgejoCredentialRequest": "link_forgejo_credential_request",
@@ -3166,6 +3616,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ListTableClassificationsResponse": "list_table_classifications_response",
     "ListUserAttributesResponse": "list_user_attributes_response",
     "LiveAuditLog": "live_audit_log",
+    "LocalCheck": "local_check",
     "LogEntryDto": "log_entry_dto",
     "LogLevel": "log_level",
     "LogLevelLiteral": "log_level",
@@ -3274,6 +3725,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "NextflowTaskQuotaRequestParam": "nextflow_task_quota_request",
     "NodeTier": "node_tier",
     "NodeTierLiteral": "node_tier",
+    "NoncurrentVersionExpirationInput": "noncurrent_version_expiration_input",
+    "NoncurrentVersionExpirationInputParam": "noncurrent_version_expiration_input",
+    "NoncurrentVersionTransitionInput": "noncurrent_version_transition_input",
+    "NoncurrentVersionTransitionInputParam": "noncurrent_version_transition_input",
     "NormalizedMessage": "normalized_message",
     "NotificationChannelDto": "notification_channel_dto",
     "NoulCriteria": "noul_criteria",
@@ -3281,6 +3736,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpaDecisionLog": "opa_decision_log",
     "ObjectDeleteFailure": "object_delete_failure",
     "ObjectInstance": "object_instance",
+    "ObjectLockInput": "object_lock_input",
+    "ObjectLockInputParam": "object_lock_input",
+    "ObjectLockModeInput": "object_lock_mode_input",
+    "ObjectLockModeInputLiteral": "object_lock_mode_input",
     "ObjectStorageOwnerKeyRevealedLog": "object_storage_owner_key_revealed_log",
     "ObjectStorageReplicatedLog": "object_storage_replicated_log",
     "ObjectStorageUsageCollectedLog": "object_storage_usage_collected_log",
@@ -3303,6 +3762,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpenDataDatasetResponse": "open_data_dataset_response",
     "OpenDataSourceConfig": "open_data_source_config",
     "OpenDataSourceConfigParam": "open_data_source_config",
+    "OptionAvailability": "option_availability",
     "Org": "org",
     "OrgCvePolicyView": "org_cve_policy_view",
     "OrgFeature": "org_feature",
@@ -3365,6 +3825,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PatchOrgStorageRequestParam": "patch_org_storage_request",
     "PatchVirtualMachineCrdRequestBody": "patch_virtual_machine_crd_request_body",
     "PatchVirtualMachineCrdRequestBodyParam": "patch_virtual_machine_crd_request_body",
+    "PatchVolumeCrdRequestBody": "patch_volume_crd_request_body",
+    "PatchVolumeCrdRequestBodyParam": "patch_volume_crd_request_body",
     "PendingPermission": "pending_permission",
     "PendingQuestion": "pending_question",
     "PermissionAction": "permission_action",
@@ -3414,6 +3876,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PolicyModeLiteral": "policy_mode",
     "PolicyPreset": "policy_preset",
     "PolicyPresetLiteral": "policy_preset",
+    "PortForwardEndReason": "port_forward_end_reason",
+    "PortForwardEndReasonLiteral": "port_forward_end_reason",
+    "PortForwardLog": "port_forward_log",
+    "PortForwardPhase": "port_forward_phase",
+    "PortForwardPhaseLiteral": "port_forward_phase",
+    "PortForwardPrincipalKind": "port_forward_principal_kind",
+    "PortForwardPrincipalKindLiteral": "port_forward_principal_kind",
     "PortProtocol": "port_protocol",
     "PortProtocolLiteral": "port_protocol",
     "PostMessageRequest": "post_message_request",
@@ -3442,6 +3911,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PreviewPostureLiteral": "preview_posture",
     "PrincipalUsage": "principal_usage",
     "PrincipalUsageTimePoint": "principal_usage_time_point",
+    "PriorStatus": "prior_status",
+    "PriorStatusLiteral": "prior_status",
     "PropertyDefinition": "property_definition",
     "ProposedLinkType": "proposed_link_type",
     "ProposedLinkTypeParam": "proposed_link_type",
@@ -3472,6 +3943,75 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "QuotaUsageItemResponse": "quota_usage_item_response",
     "RabbitMqPlugin": "rabbit_mq_plugin",
     "RabbitMqPluginLiteral": "rabbit_mq_plugin",
+    "RedTeamCondition": "red_team_condition",
+    "RedTeamCoverageCounts": "red_team_coverage_counts",
+    "RedTeamCoverageSummaryResponse": "red_team_coverage_summary_response",
+    "RedTeamCoverageUnitResponse": "red_team_coverage_unit_response",
+    "RedTeamDocumentResponse": "red_team_document_response",
+    "RedTeamEnvironmentOverview": "red_team_environment_overview",
+    "RedTeamExportedRun": "red_team_exported_run",
+    "RedTeamFinding": "red_team_finding",
+    "RedTeamFindingConfirmedVariant": "red_team_finding_confirmed_variant",
+    "RedTeamFindingHandedOffLog": "red_team_finding_handed_off_log",
+    "RedTeamFindingNeedsValidationVariant": "red_team_finding_needs_validation_variant",
+    "RedTeamFindingRejectedVariant": "red_team_finding_rejected_variant",
+    "RedTeamFindingResponse": "red_team_finding_response",
+    "RedTeamFindingTriagedLog": "red_team_finding_triaged_log",
+    "RedTeamFindingsExport": "red_team_findings_export",
+    "RedTeamFindingsExportedLog": "red_team_findings_exported_log",
+    "RedTeamHandoffPromptResponse": "red_team_handoff_prompt_response",
+    "RedTeamIdentityDetailResponse": "red_team_identity_detail_response",
+    "RedTeamIdentityResponse": "red_team_identity_response",
+    "RedTeamIncompleteReason": "red_team_incomplete_reason",
+    "RedTeamIncompleteReasonLiteral": "red_team_incomplete_reason",
+    "RedTeamLineage": "red_team_lineage",
+    "RedTeamLineageLiteral": "red_team_lineage",
+    "RedTeamOrganizationOverview": "red_team_organization_overview",
+    "RedTeamOwnerValidationRequest": "red_team_owner_validation_request",
+    "RedTeamOwnerValidationRequestParam": "red_team_owner_validation_request",
+    "RedTeamPrincipalKind": "red_team_principal_kind",
+    "RedTeamPrincipalKindLiteral": "red_team_principal_kind",
+    "RedTeamPriorContext": "red_team_prior_context",
+    "RedTeamPriorContextLiteral": "red_team_prior_context",
+    "RedTeamProfile": "red_team_profile",
+    "RedTeamProfileLiteral": "red_team_profile",
+    "RedTeamRepositoryRegisteredLog": "red_team_repository_registered_log",
+    "RedTeamRepositoryResponse": "red_team_repository_response",
+    "RedTeamRepositoryTrendResponse": "red_team_repository_trend_response",
+    "RedTeamRunCancelledLog": "red_team_run_cancelled_log",
+    "RedTeamRunFailure": "red_team_run_failure",
+    "RedTeamRunFailureLiteral": "red_team_run_failure",
+    "RedTeamRunProgressResponse": "red_team_run_progress_response",
+    "RedTeamRunRequestedLog": "red_team_run_requested_log",
+    "RedTeamRunResponse": "red_team_run_response",
+    "RedTeamRunState": "red_team_run_state",
+    "RedTeamRunStateLiteral": "red_team_run_state",
+    "RedTeamRunSummary": "red_team_run_summary",
+    "RedTeamRunTrigger": "red_team_run_trigger",
+    "RedTeamRunTriggerLiteral": "red_team_run_trigger",
+    "RedTeamScheduleDisabledLog": "red_team_schedule_disabled_log",
+    "RedTeamScheduleRefusal": "red_team_schedule_refusal",
+    "RedTeamScheduleRefusalLiteral": "red_team_schedule_refusal",
+    "RedTeamScheduleResponse": "red_team_schedule_response",
+    "RedTeamScmProvider": "red_team_scm_provider",
+    "RedTeamScmProviderLiteral": "red_team_scm_provider",
+    "RedTeamSettingsChangedLog": "red_team_settings_changed_log",
+    "RedTeamSettingsResponse": "red_team_settings_response",
+    "RedTeamSeverity": "red_team_severity",
+    "RedTeamSeverityLiteral": "red_team_severity",
+    "RedTeamSeverityCounts": "red_team_severity_counts",
+    "RedTeamTrendPoint": "red_team_trend_point",
+    "RedTeamTriageActorKind": "red_team_triage_actor_kind",
+    "RedTeamTriageActorKindLiteral": "red_team_triage_actor_kind",
+    "RedTeamTriageEventKind": "red_team_triage_event_kind",
+    "RedTeamTriageEventKindLiteral": "red_team_triage_event_kind",
+    "RedTeamTriageEventResponse": "red_team_triage_event_response",
+    "RedTeamTriageRequest": "red_team_triage_request",
+    "RedTeamTriageRequestParam": "red_team_triage_request",
+    "RedTeamTriageState": "red_team_triage_state",
+    "RedTeamTriageStateLiteral": "red_team_triage_state",
+    "RedTeamValidationErrorsResponse": "red_team_validation_errors_response",
+    "RedTeamVerdictCounts": "red_team_verdict_counts",
     "Ref": "ref",
     "RefStatus": "ref_status",
     "RefStatusLiteral": "ref_status",
@@ -3483,10 +4023,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RefusalReasonLiteral": "refusal_reason",
     "RegisterInvitationRequest": "register_invitation_request",
     "RegisterInvitationRequestParam": "register_invitation_request",
+    "RegisterRedTeamRepositoryRequest": "register_red_team_repository_request",
+    "RegisterRedTeamRepositoryRequestParam": "register_red_team_repository_request",
     "RegistryProjectResponse": "registry_project_response",
     "RegistryProjectUsageResponse": "registry_project_usage_response",
     "RegistryResponse": "registry_response",
     "RegistryUsageResponse": "registry_usage_response",
+    "Remediation": "remediation",
     "RenameTerminalRequest": "rename_terminal_request",
     "RenameTerminalRequestParam": "rename_terminal_request",
     "ReplaceWorkstationScmCredentialRequest": "replace_workstation_scm_credential_request",
@@ -3529,6 +4072,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RestoreFromBackupParam": "restore_from_backup",
     "RestrictionEvaluationResult": "restriction_evaluation_result",
     "ResultsPage": "results_page",
+    "RetentionAudit": "retention_audit",
     "RevokeSessionsResponse": "revoke_sessions_response",
     "RevokedS3Key": "revoked_s3_key",
     "RightsizingDirection": "rightsizing_direction",
@@ -3539,6 +4083,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Role": "role",
     "RuleConditions": "rule_conditions",
     "RuleConditionsParam": "rule_conditions",
+    "RuleId": "rule_id",
+    "RuleIdLiteral": "rule_id",
     "RuleMatch": "rule_match",
     "RuleOrigin": "rule_origin",
     "RuleOriginLiteral": "rule_origin",
@@ -3572,10 +4118,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RuntimeSecurityAlertLog": "runtime_security_alert_log",
     "S3GatewayAccessSummaryLog": "s3_gateway_access_summary_log",
     "S3GatewayDecisionLog": "s3_gateway_decision_log",
+    "S3GatewayDelegatedLog": "s3_gateway_delegated_log",
     "S3GatewayGateDeniedLog": "s3_gateway_gate_denied_log",
     "S3GatewaySessionIssuedLog": "s3_gateway_session_issued_log",
     "S3KeyListEntry": "s3_key_list_entry",
     "S3SessionCredentials": "s3_session_credentials",
+    "S3VersionedKey": "s3_versioned_key",
     "SamlMetadata": "saml_metadata",
     "SamlNameIdFormat": "saml_name_id_format",
     "SamlNameIdFormatLiteral": "saml_name_id_format",
@@ -3618,6 +4166,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ScmTokenVerification": "scm_token_verification",
     "ScopedBucketRequest": "scoped_bucket_request",
     "ScopedBucketRequestParam": "scoped_bucket_request",
+    "ScoredReason": "scored_reason",
     "SearchMode": "search_mode",
     "SearchModeLiteral": "search_mode",
     "SecretManagerRef": "secret_manager_ref",
@@ -3661,6 +4210,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ServiceAccount": "service_account",
     "ServiceAccountAttributesResponse": "service_account_attributes_response",
     "ServiceAccountCrdConfig": "service_account_crd_config",
+    "ServiceAccountCredentialsAction": "service_account_credentials_action",
+    "ServiceAccountCredentialsActionLiteral": "service_account_credentials_action",
+    "ServiceAccountCredentialsIssuedLog": "service_account_credentials_issued_log",
+    "ServiceLinkAuditEndpoint": "service_link_audit_endpoint",
+    "ServiceLinkAuditLog": "service_link_audit_log",
     "ServiceLinkKind": "service_link_kind",
     "ServiceLinkKindLiteral": "service_link_kind",
     "ServiceLinkPort": "service_link_port",
@@ -3676,6 +4230,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetApiKeyRateLimitsRequestParam": "set_api_key_rate_limits_request",
     "SetBindingsBody": "set_bindings_body",
     "SetBindingsBodyParam": "set_bindings_body",
+    "SetBucketLifecycleRequest": "set_bucket_lifecycle_request",
+    "SetBucketLifecycleRequestParam": "set_bucket_lifecycle_request",
+    "SetBucketObjectLockRequest": "set_bucket_object_lock_request",
+    "SetBucketObjectLockRequestParam": "set_bucket_object_lock_request",
+    "SetBucketVersioningRequest": "set_bucket_versioning_request",
+    "SetBucketVersioningRequestParam": "set_bucket_versioning_request",
     "SetKeyBudgetBody": "set_key_budget_body",
     "SetKeyBudgetBodyParam": "set_key_budget_body",
     "SetManagedPostgresqlExtensionsRequestBody": "set_managed_postgresql_extensions_request_body",
@@ -3696,6 +4256,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetupOutcomeLiteral": "setup_outcome",
     "Severity": "severity",
     "SeverityLiteral": "severity",
+    "SeverityAssessment": "severity_assessment",
     "Sha256HashDedupingStrategy": "sha256_hash_deduping_strategy",
     "Sha256HashDedupingStrategyParam": "sha256_hash_deduping_strategy",
     "SharePointSourceConfig": "share_point_source_config",
@@ -3729,12 +4290,15 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SqlCopilotRequestParam": "sql_copilot_request",
     "SqlCopilotResponse": "sql_copilot_response",
     "StartHealthScanResponse": "start_health_scan_response",
+    "StartRedTeamRunRequest": "start_red_team_run_request",
+    "StartRedTeamRunRequestParam": "start_red_team_run_request",
     "StorageLimitCell": "storage_limit_cell",
     "StorageLimitMatrix": "storage_limit_matrix",
     "StorageLimitScope": "storage_limit_scope",
     "StorageLimitScopeLiteral": "storage_limit_scope",
     "StorageLimits": "storage_limits",
     "StorageZoneView": "storage_zone_view",
+    "StoredValidationError": "stored_validation_error",
     "SupportTicketEventResponse": "support_ticket_event_response",
     "SupportTicketMessageResponse": "support_ticket_message_response",
     "SupportTicketResponse": "support_ticket_response",
@@ -3804,6 +4368,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ToolPermissionParam": "tool_permission",
     "TopDimension": "top_dimension",
     "TopDimensionLiteral": "top_dimension",
+    "TraceKind": "trace_kind",
+    "TraceKindLiteral": "trace_kind",
+    "TraceStep": "trace_step",
     "TransferDashboardRequest": "transfer_dashboard_request",
     "TransferDashboardRequestParam": "transfer_dashboard_request",
     "TrinoCatalog": "trino_catalog",
@@ -3890,6 +4457,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdatePipelineRequestParam": "update_pipeline_request",
     "UpdatePropertyDefinitionRequest": "update_property_definition_request",
     "UpdatePropertyDefinitionRequestParam": "update_property_definition_request",
+    "UpdateRedTeamScheduleRequest": "update_red_team_schedule_request",
+    "UpdateRedTeamScheduleRequestParam": "update_red_team_schedule_request",
+    "UpdateRedTeamSettingsRequest": "update_red_team_settings_request",
+    "UpdateRedTeamSettingsRequestParam": "update_red_team_settings_request",
     "UpdateRefRequest": "update_ref_request",
     "UpdateRefRequestParam": "update_ref_request",
     "UpdateRoleRequestBody": "update_role_request_body",
@@ -3926,9 +4497,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UserContextResponse": "user_context_response",
     "UserDenialCount": "user_denial_count",
     "UserWithRoles": "user_with_roles",
+    "ValidationPlan": "validation_plan",
     "Value": "value",
     "ValueFormat": "value_format",
     "ValueFormatLiteral": "value_format",
+    "Verdict": "verdict",
+    "VerdictLiteral": "verdict",
     "VerdictEvidence": "verdict_evidence",
     "VerdictEvidenceCatalogueSweepVariant": "verdict_evidence_catalogue_sweep_variant",
     "VerdictEvidenceLoopingAgentVariant": "verdict_evidence_looping_agent_variant",
@@ -3942,32 +4516,69 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VersionsResponse": "versions_response",
     "VettedBaseResponse": "vetted_base_response",
     "VirtualMachineConsoleSessionLog": "virtual_machine_console_session_log",
+    "VirtualMachineDiskDto": "virtual_machine_disk_dto",
+    "VirtualMachineDiskState": "virtual_machine_disk_state",
+    "VirtualMachineDiskStateLiteral": "virtual_machine_disk_state",
     "VirtualMachineImageCatalog": "virtual_machine_image_catalog",
     "VirtualMachineImageCatalogImage": "virtual_machine_image_catalog_image",
     "VirtualMachineImageCatalogSource": "virtual_machine_image_catalog_source",
     "VirtualMachineNetworkResponse": "virtual_machine_network_response",
     "VirtualMachinePortDto": "virtual_machine_port_dto",
+    "VirtualMachinePortDtoParam": "virtual_machine_port_dto",
     "VirtualMachinePortProtocol": "virtual_machine_port_protocol",
     "VirtualMachinePortProtocolLiteral": "virtual_machine_port_protocol",
     "VirtualMachineResponse": "virtual_machine_response",
     "VirtualMachineServiceState": "virtual_machine_service_state",
     "VirtualMachineServiceStateLiteral": "virtual_machine_service_state",
+    "VirtualMachineUsageDto": "virtual_machine_usage_dto",
     "VirtualMachineUserResponse": "virtual_machine_user_response",
     "VirtualMachineUsersPage": "virtual_machine_users_page",
     "VirtualMachinesPage": "virtual_machines_page",
+    "VirtualMachinesUsageResponse": "virtual_machines_usage_response",
     "VmImageKind": "vm_image_kind",
     "VmImageKindLiteral": "vm_image_kind",
     "VolumeAccessMode": "volume_access_mode",
     "VolumeAccessModeLiteral": "volume_access_mode",
+    "VolumeAttachmentDto": "volume_attachment_dto",
     "VolumeBackendDefault": "volume_backend_default",
     "VolumeBackendListing": "volume_backend_listing",
     "VolumeBackendView": "volume_backend_view",
+    "VolumeBackupActionLog": "volume_backup_action_log",
+    "VolumeBackupCoverageResponse": "volume_backup_coverage_response",
+    "VolumeBackupCoverageState": "volume_backup_coverage_state",
+    "VolumeBackupCoverageStateLiteral": "volume_backup_coverage_state",
+    "VolumeBackupInput": "volume_backup_input",
+    "VolumeBackupInputParam": "volume_backup_input",
+    "VolumeBackupLocationKind": "volume_backup_location_kind",
+    "VolumeBackupLocationKindLiteral": "volume_backup_location_kind",
+    "VolumeBackupPointOrigin": "volume_backup_point_origin",
+    "VolumeBackupPointOriginLiteral": "volume_backup_point_origin",
+    "VolumeBackupPointPhase": "volume_backup_point_phase",
+    "VolumeBackupPointPhaseLiteral": "volume_backup_point_phase",
+    "VolumeBackupResponse": "volume_backup_response",
+    "VolumeBackupSourceKind": "volume_backup_source_kind",
+    "VolumeBackupSourceKindLiteral": "volume_backup_source_kind",
+    "VolumeBackupUncoveredReason": "volume_backup_uncovered_reason",
+    "VolumeBackupUncoveredReasonLiteral": "volume_backup_uncovered_reason",
+    "VolumeBackupWorkspaceAccessedLog": "volume_backup_workspace_accessed_log",
     "VolumeDefaultLevel": "volume_default_level",
     "VolumeDefaultLevelLiteral": "volume_default_level",
+    "VolumeFillDto": "volume_fill_dto",
+    "VolumeLifecycleAction": "volume_lifecycle_action",
+    "VolumeLifecycleActionLiteral": "volume_lifecycle_action",
+    "VolumeLifecycleLog": "volume_lifecycle_log",
     "VolumeMode": "volume_mode",
     "VolumeModeLiteral": "volume_mode",
     "VolumeProduct": "volume_product",
     "VolumeProductLiteral": "volume_product",
+    "VolumeResponse": "volume_response",
+    "VolumeRestoreMode": "volume_restore_mode",
+    "VolumeRestoreModeLiteral": "volume_restore_mode",
+    "VolumeRestorePhase": "volume_restore_phase",
+    "VolumeRestorePhaseLiteral": "volume_restore_phase",
+    "VolumeRestoreResponse": "volume_restore_response",
+    "VolumesPage": "volumes_page",
+    "VolumesUsageResponse": "volumes_usage_response",
     "VulnerabilityCounts": "vulnerability_counts",
     "WarningSeverity": "warning_severity",
     "WarningSeverityLiteral": "warning_severity",
@@ -4012,6 +4623,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WriteFileRequest": "write_file_request",
     "WriteFileRequestParam": "write_file_request",
     "WriteFileResponse": "write_file_response",
+    "ZoneBucketOptions": "zone_bucket_options",
 }
 
 
@@ -4032,6 +4644,8 @@ __all__ = [
     "UNSET",
     "Unset",
     "UnknownVariant",
+    "AbortIncompleteMultipartUploadInput",
+    "AbortIncompleteMultipartUploadInputParam",
     "AbortManagedPostgresqlImportUploadRequestBody",
     "AbortManagedPostgresqlImportUploadRequestBodyParam",
     "AbortMultipartUploadRequest",
@@ -4213,6 +4827,10 @@ __all__ = [
     "AtlasVisibility",
     "AtlasVisibilityLiteral",
     "AtlasWorkspace",
+    "AttachVirtualMachineDiskRequestBody",
+    "AttachVirtualMachineDiskRequestBodyParam",
+    "AttemptStatus",
+    "AttemptStatusLiteral",
     "AuditActor",
     "AuditActorKind",
     "AuditActorKindLiteral",
@@ -4222,6 +4840,9 @@ __all__ = [
     "AuditLogEventAiAgentMatrixReloginRequestedVariant",
     "AuditLogEventAuthzBreakGlassUsedVariant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant",
+    "AuditLogEventBucketCreatedVariant",
+    "AuditLogEventBucketLifecycleUpdatedVariant",
+    "AuditLogEventBucketObjectLockUpdatedVariant",
     "AuditLogEventConsoleAuthzDecisionVariant",
     "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
@@ -4230,17 +4851,33 @@ __all__ = [
     "AuditLogEventObjectStorageReplicatedVariant",
     "AuditLogEventObjectStorageUsageCollectedVariant",
     "AuditLogEventPlatformAdminActionVariant",
+    "AuditLogEventPortForwardVariant",
+    "AuditLogEventRedTeamFindingHandedOffVariant",
+    "AuditLogEventRedTeamFindingTriagedVariant",
+    "AuditLogEventRedTeamFindingsExportedVariant",
+    "AuditLogEventRedTeamRepositoryRegisteredVariant",
+    "AuditLogEventRedTeamRunCancelledVariant",
+    "AuditLogEventRedTeamRunRequestedVariant",
+    "AuditLogEventRedTeamScheduleDisabledVariant",
+    "AuditLogEventRedTeamSettingsChangedVariant",
     "AuditLogEventRuntimeSecurityAlertVariant",
     "AuditLogEventS3GatewayAccessSummaryVariant",
     "AuditLogEventS3GatewayDecisionVariant",
+    "AuditLogEventS3GatewayDelegatedVariant",
     "AuditLogEventS3GatewayGateDeniedVariant",
     "AuditLogEventS3GatewaySessionIssuedVariant",
     "AuditLogEventScmCredentialChangedVariant",
     "AuditLogEventSecurityDecisionVariant",
+    "AuditLogEventServiceAccountCredentialsIssuedVariant",
+    "AuditLogEventServiceLinkCreatedVariant",
+    "AuditLogEventServiceLinkDeletedVariant",
     "AuditLogEventTrinoQueryCompletedVariant",
     "AuditLogEventType",
     "AuditLogEventTypeLiteral",
     "AuditLogEventVirtualMachineConsoleSessionVariant",
+    "AuditLogEventVolumeBackupActionVariant",
+    "AuditLogEventVolumeBackupWorkspaceAccessedVariant",
+    "AuditLogEventVolumeLifecycleVariant",
     "AuditLogEventWorkstationAgentRequestVariant",
     "AuditLogEventWorkstationFileAccessVariant",
     "AuditLogEventWorkstationPreviewSessionVariant",
@@ -4276,6 +4913,7 @@ __all__ = [
     "BackupTargetSourceRequestExternalVariantParam",
     "BackupTargetSourceRequestInternalVariant",
     "BackupTargetSourceRequestInternalVariantParam",
+    "BackupTargetVolumePointsResponse",
     "BifrostEventDto",
     "BifrostEventStatus",
     "BifrostEventStatusLiteral",
@@ -4291,14 +4929,36 @@ __all__ = [
     "BifrostTopRowDto",
     "BranchList",
     "BucketArchiveOperation",
+    "BucketCreatedLog",
     "BucketCredentials",
     "BucketField",
     "BucketFieldLiteral",
+    "BucketLifecycleResponse",
+    "BucketLifecycleUpdatedLog",
     "BucketObject",
     "BucketObjectListing",
+    "BucketObjectLockResponse",
+    "BucketObjectLockStatus",
+    "BucketObjectLockStatusLiteral",
+    "BucketObjectLockUpdatedLog",
+    "BucketObjectVersion",
+    "BucketObjectVersionListing",
+    "BucketOptionUnavailable",
+    "BucketOptionUnavailableLiteral",
     "BucketRefSpecResponse",
+    "BucketTagInput",
+    "BucketTagInputParam",
+    "BucketTagsView",
+    "BucketVersioningRequestStatus",
+    "BucketVersioningRequestStatusLiteral",
+    "BucketVersioningResponse",
+    "BucketVersioningSetting",
+    "BucketVersioningSettingLiteral",
+    "BucketVersioningStatus",
+    "BucketVersioningStatusLiteral",
     "BudgetAuthor",
     "BudgetAuthorLiteral",
+    "CanonicalRefs",
     "CapacityUsageItemResponse",
     "CatalogExposureResponse",
     "CatalogExposureTableEntry",
@@ -4324,6 +4984,8 @@ __all__ = [
     "ChartType",
     "ChartTypeLiteral",
     "CheckImageSourceResponse",
+    "CheckMethod",
+    "CheckMethodLiteral",
     "CheckNameAvailabilityResponseData",
     "CheckOrganizationNameAvailabilityResponseData",
     "CheckoutRequest",
@@ -4334,6 +4996,7 @@ __all__ = [
     "CliVersionResponse",
     "CloneIcebergTableRequestBody",
     "CloneIcebergTableRequestBodyParam",
+    "CodeChange",
     "CommitRequest",
     "CommitRequestParam",
     "CommitResponse",
@@ -4353,11 +5016,19 @@ __all__ = [
     "ComputeEngineInputLiteral",
     "Condition",
     "ConditionParam",
+    "ConditionKind",
+    "ConditionKindLiteral",
     "ConditionPrincipalAttributeEqualsVariant",
     "ConditionPrincipalAttributeEqualsVariantParam",
     "ConditionRequestAttributeEqualsVariant",
     "ConditionRequestAttributeEqualsVariantParam",
     "ConditionView",
+    "Confidence",
+    "ConfidenceLiteral",
+    "ConfidenceAssessment",
+    "ConfigAppliedState",
+    "ConfigAppliedStateLiteral",
+    "ConfigAppliedView",
     "ConfigurationModel",
     "ConfigurationModelLiteral",
     "ConnectorDescriptorResponse",
@@ -4408,6 +5079,10 @@ __all__ = [
     "CountRefRequest",
     "CountRefRequestParam",
     "CountSecretsResponse",
+    "CoverageAttempt",
+    "CoverageStatus",
+    "CoverageStatusLiteral",
+    "CoverageUnit",
     "CrdOwner",
     "CrdOwnerGitopsVariant",
     "CrdOwnerPipelineVariant",
@@ -4551,6 +5226,8 @@ __all__ = [
     "CreatePostgresqlDataContainerRequestBodyParam",
     "CreatePropertyDefinitionRequest",
     "CreatePropertyDefinitionRequestParam",
+    "CreateRedTeamScheduleRequest",
+    "CreateRedTeamScheduleRequestParam",
     "CreateRefRequest",
     "CreateRefRequestParam",
     "CreateRegistryProjectRequestBody",
@@ -4590,6 +5267,12 @@ __all__ = [
     "CreateVirtualMachineCrdRequestBodyParam",
     "CreateVirtualMachineUserCrdRequestBody",
     "CreateVirtualMachineUserCrdRequestBodyParam",
+    "CreateVolumeBackupRequest",
+    "CreateVolumeBackupRequestParam",
+    "CreateVolumeCrdRequestBody",
+    "CreateVolumeCrdRequestBodyParam",
+    "CreateVolumeRestoreRequest",
+    "CreateVolumeRestoreRequestParam",
     "CreateWorkstationTemplateRequest",
     "CreateWorkstationTemplateRequestParam",
     "CredentialLocation",
@@ -4680,6 +5363,8 @@ __all__ = [
     "DeclaredNetwork",
     "DedupingStrategy",
     "DedupingStrategyParam",
+    "DefaultRetentionInput",
+    "DefaultRetentionInputParam",
     "DeleteDirectoryResponse",
     "DeletePrefixResult",
     "DeletePreviewDownstream",
@@ -4700,6 +5385,8 @@ __all__ = [
     "DevWorkstationTranscriptEntry",
     "DiscardRequest",
     "DiscardRequestParam",
+    "DocumentKind",
+    "DocumentKindLiteral",
     "DomainVerificationResponse",
     "DomainVerificationStateDto",
     "DomainVerificationStateDtoLiteral",
@@ -4727,6 +5414,8 @@ __all__ = [
     "EnableSqlEngineRequest",
     "EnableSqlEngineRequestParam",
     "EnableSqlEngineResponse",
+    "EncryptionAtRest",
+    "EncryptionAtRestLiteral",
     "EnforcementStatus",
     "EnforcementStatusLiteral",
     "Engine",
@@ -4736,10 +5425,13 @@ __all__ = [
     "EnvVarSpecResponse",
     "EnvironmentMapNode",
     "EnvironmentMapResponse",
+    "EvidenceItem",
+    "ExcludedBlock",
     "ExecuteActionRequest",
     "ExecuteActionRequestParam",
     "ExecuteRequest",
     "ExecuteRequestParam",
+    "Execution",
     "ExposedTableRef",
     "ExposedTableRefParam",
     "ExposureMode",
@@ -4793,6 +5485,7 @@ __all__ = [
     "FlowDirectionLiteral",
     "FlowVerdict",
     "FlowVerdictLiteral",
+    "ForgeAlignmentResponse",
     "ForgejoRepoEntry",
     "ForgejoRunnerResponse",
     "ForgejoRunnerStatusResponse",
@@ -4875,6 +5568,10 @@ __all__ = [
     "HfRabbitMqCrdSpecResponse",
     "HfRabbitMqResponse",
     "HfTable",
+    "HfVolumeAttachmentState",
+    "HfVolumeAttachmentStateLiteral",
+    "HfVolumePhase",
+    "HfVolumePhaseLiteral",
     "HistogramBucketDto",
     "IcebergColumnDefinition",
     "IcebergColumnDefinitionParam",
@@ -4966,6 +5663,17 @@ __all__ = [
     "LabelTypeStaticVariantParam",
     "LaunchNextflowRunRequestBody",
     "LaunchNextflowRunRequestBodyParam",
+    "LifecycleExpirationInput",
+    "LifecycleExpirationInputParam",
+    "LifecycleFilterInput",
+    "LifecycleFilterInputParam",
+    "LifecycleRuleAudit",
+    "LifecycleRuleInput",
+    "LifecycleRuleInputParam",
+    "LifecycleRuleStatusInput",
+    "LifecycleRuleStatusInputLiteral",
+    "LifecycleTransitionInput",
+    "LifecycleTransitionInputParam",
     "LiftAgentVerdictBody",
     "LiftAgentVerdictBodyParam",
     "LinkForgejoCredentialRequest",
@@ -4986,6 +5694,7 @@ __all__ = [
     "ListTableClassificationsResponse",
     "ListUserAttributesResponse",
     "LiveAuditLog",
+    "LocalCheck",
     "LogEntryDto",
     "LogLevel",
     "LogLevelLiteral",
@@ -5094,6 +5803,10 @@ __all__ = [
     "NextflowTaskQuotaRequestParam",
     "NodeTier",
     "NodeTierLiteral",
+    "NoncurrentVersionExpirationInput",
+    "NoncurrentVersionExpirationInputParam",
+    "NoncurrentVersionTransitionInput",
+    "NoncurrentVersionTransitionInputParam",
     "NormalizedMessage",
     "NotificationChannelDto",
     "NoulCriteria",
@@ -5101,6 +5814,10 @@ __all__ = [
     "OpaDecisionLog",
     "ObjectDeleteFailure",
     "ObjectInstance",
+    "ObjectLockInput",
+    "ObjectLockInputParam",
+    "ObjectLockModeInput",
+    "ObjectLockModeInputLiteral",
     "ObjectStorageOwnerKeyRevealedLog",
     "ObjectStorageReplicatedLog",
     "ObjectStorageUsageCollectedLog",
@@ -5123,6 +5840,7 @@ __all__ = [
     "OpenDataDatasetResponse",
     "OpenDataSourceConfig",
     "OpenDataSourceConfigParam",
+    "OptionAvailability",
     "Org",
     "OrgCvePolicyView",
     "OrgFeature",
@@ -5185,6 +5903,8 @@ __all__ = [
     "PatchOrgStorageRequestParam",
     "PatchVirtualMachineCrdRequestBody",
     "PatchVirtualMachineCrdRequestBodyParam",
+    "PatchVolumeCrdRequestBody",
+    "PatchVolumeCrdRequestBodyParam",
     "PendingPermission",
     "PendingQuestion",
     "PermissionAction",
@@ -5234,6 +5954,13 @@ __all__ = [
     "PolicyModeLiteral",
     "PolicyPreset",
     "PolicyPresetLiteral",
+    "PortForwardEndReason",
+    "PortForwardEndReasonLiteral",
+    "PortForwardLog",
+    "PortForwardPhase",
+    "PortForwardPhaseLiteral",
+    "PortForwardPrincipalKind",
+    "PortForwardPrincipalKindLiteral",
     "PortProtocol",
     "PortProtocolLiteral",
     "PostMessageRequest",
@@ -5262,6 +5989,8 @@ __all__ = [
     "PreviewPostureLiteral",
     "PrincipalUsage",
     "PrincipalUsageTimePoint",
+    "PriorStatus",
+    "PriorStatusLiteral",
     "PropertyDefinition",
     "ProposedLinkType",
     "ProposedLinkTypeParam",
@@ -5292,6 +6021,75 @@ __all__ = [
     "QuotaUsageItemResponse",
     "RabbitMqPlugin",
     "RabbitMqPluginLiteral",
+    "RedTeamCondition",
+    "RedTeamCoverageCounts",
+    "RedTeamCoverageSummaryResponse",
+    "RedTeamCoverageUnitResponse",
+    "RedTeamDocumentResponse",
+    "RedTeamEnvironmentOverview",
+    "RedTeamExportedRun",
+    "RedTeamFinding",
+    "RedTeamFindingConfirmedVariant",
+    "RedTeamFindingHandedOffLog",
+    "RedTeamFindingNeedsValidationVariant",
+    "RedTeamFindingRejectedVariant",
+    "RedTeamFindingResponse",
+    "RedTeamFindingTriagedLog",
+    "RedTeamFindingsExport",
+    "RedTeamFindingsExportedLog",
+    "RedTeamHandoffPromptResponse",
+    "RedTeamIdentityDetailResponse",
+    "RedTeamIdentityResponse",
+    "RedTeamIncompleteReason",
+    "RedTeamIncompleteReasonLiteral",
+    "RedTeamLineage",
+    "RedTeamLineageLiteral",
+    "RedTeamOrganizationOverview",
+    "RedTeamOwnerValidationRequest",
+    "RedTeamOwnerValidationRequestParam",
+    "RedTeamPrincipalKind",
+    "RedTeamPrincipalKindLiteral",
+    "RedTeamPriorContext",
+    "RedTeamPriorContextLiteral",
+    "RedTeamProfile",
+    "RedTeamProfileLiteral",
+    "RedTeamRepositoryRegisteredLog",
+    "RedTeamRepositoryResponse",
+    "RedTeamRepositoryTrendResponse",
+    "RedTeamRunCancelledLog",
+    "RedTeamRunFailure",
+    "RedTeamRunFailureLiteral",
+    "RedTeamRunProgressResponse",
+    "RedTeamRunRequestedLog",
+    "RedTeamRunResponse",
+    "RedTeamRunState",
+    "RedTeamRunStateLiteral",
+    "RedTeamRunSummary",
+    "RedTeamRunTrigger",
+    "RedTeamRunTriggerLiteral",
+    "RedTeamScheduleDisabledLog",
+    "RedTeamScheduleRefusal",
+    "RedTeamScheduleRefusalLiteral",
+    "RedTeamScheduleResponse",
+    "RedTeamScmProvider",
+    "RedTeamScmProviderLiteral",
+    "RedTeamSettingsChangedLog",
+    "RedTeamSettingsResponse",
+    "RedTeamSeverity",
+    "RedTeamSeverityLiteral",
+    "RedTeamSeverityCounts",
+    "RedTeamTrendPoint",
+    "RedTeamTriageActorKind",
+    "RedTeamTriageActorKindLiteral",
+    "RedTeamTriageEventKind",
+    "RedTeamTriageEventKindLiteral",
+    "RedTeamTriageEventResponse",
+    "RedTeamTriageRequest",
+    "RedTeamTriageRequestParam",
+    "RedTeamTriageState",
+    "RedTeamTriageStateLiteral",
+    "RedTeamValidationErrorsResponse",
+    "RedTeamVerdictCounts",
     "Ref",
     "RefStatus",
     "RefStatusLiteral",
@@ -5303,10 +6101,13 @@ __all__ = [
     "RefusalReasonLiteral",
     "RegisterInvitationRequest",
     "RegisterInvitationRequestParam",
+    "RegisterRedTeamRepositoryRequest",
+    "RegisterRedTeamRepositoryRequestParam",
     "RegistryProjectResponse",
     "RegistryProjectUsageResponse",
     "RegistryResponse",
     "RegistryUsageResponse",
+    "Remediation",
     "RenameTerminalRequest",
     "RenameTerminalRequestParam",
     "ReplaceWorkstationScmCredentialRequest",
@@ -5349,6 +6150,7 @@ __all__ = [
     "RestoreFromBackupParam",
     "RestrictionEvaluationResult",
     "ResultsPage",
+    "RetentionAudit",
     "RevokeSessionsResponse",
     "RevokedS3Key",
     "RightsizingDirection",
@@ -5359,6 +6161,8 @@ __all__ = [
     "Role",
     "RuleConditions",
     "RuleConditionsParam",
+    "RuleId",
+    "RuleIdLiteral",
     "RuleMatch",
     "RuleOrigin",
     "RuleOriginLiteral",
@@ -5392,10 +6196,12 @@ __all__ = [
     "RuntimeSecurityAlertLog",
     "S3GatewayAccessSummaryLog",
     "S3GatewayDecisionLog",
+    "S3GatewayDelegatedLog",
     "S3GatewayGateDeniedLog",
     "S3GatewaySessionIssuedLog",
     "S3KeyListEntry",
     "S3SessionCredentials",
+    "S3VersionedKey",
     "SamlMetadata",
     "SamlNameIdFormat",
     "SamlNameIdFormatLiteral",
@@ -5438,6 +6244,7 @@ __all__ = [
     "ScmTokenVerification",
     "ScopedBucketRequest",
     "ScopedBucketRequestParam",
+    "ScoredReason",
     "SearchMode",
     "SearchModeLiteral",
     "SecretManagerRef",
@@ -5481,6 +6288,11 @@ __all__ = [
     "ServiceAccount",
     "ServiceAccountAttributesResponse",
     "ServiceAccountCrdConfig",
+    "ServiceAccountCredentialsAction",
+    "ServiceAccountCredentialsActionLiteral",
+    "ServiceAccountCredentialsIssuedLog",
+    "ServiceLinkAuditEndpoint",
+    "ServiceLinkAuditLog",
     "ServiceLinkKind",
     "ServiceLinkKindLiteral",
     "ServiceLinkPort",
@@ -5496,6 +6308,12 @@ __all__ = [
     "SetApiKeyRateLimitsRequestParam",
     "SetBindingsBody",
     "SetBindingsBodyParam",
+    "SetBucketLifecycleRequest",
+    "SetBucketLifecycleRequestParam",
+    "SetBucketObjectLockRequest",
+    "SetBucketObjectLockRequestParam",
+    "SetBucketVersioningRequest",
+    "SetBucketVersioningRequestParam",
     "SetKeyBudgetBody",
     "SetKeyBudgetBodyParam",
     "SetManagedPostgresqlExtensionsRequestBody",
@@ -5516,6 +6334,7 @@ __all__ = [
     "SetupOutcomeLiteral",
     "Severity",
     "SeverityLiteral",
+    "SeverityAssessment",
     "Sha256HashDedupingStrategy",
     "Sha256HashDedupingStrategyParam",
     "SharePointSourceConfig",
@@ -5549,12 +6368,15 @@ __all__ = [
     "SqlCopilotRequestParam",
     "SqlCopilotResponse",
     "StartHealthScanResponse",
+    "StartRedTeamRunRequest",
+    "StartRedTeamRunRequestParam",
     "StorageLimitCell",
     "StorageLimitMatrix",
     "StorageLimitScope",
     "StorageLimitScopeLiteral",
     "StorageLimits",
     "StorageZoneView",
+    "StoredValidationError",
     "SupportTicketEventResponse",
     "SupportTicketMessageResponse",
     "SupportTicketResponse",
@@ -5624,6 +6446,9 @@ __all__ = [
     "ToolPermissionParam",
     "TopDimension",
     "TopDimensionLiteral",
+    "TraceKind",
+    "TraceKindLiteral",
+    "TraceStep",
     "TransferDashboardRequest",
     "TransferDashboardRequestParam",
     "TrinoCatalog",
@@ -5710,6 +6535,10 @@ __all__ = [
     "UpdatePipelineRequestParam",
     "UpdatePropertyDefinitionRequest",
     "UpdatePropertyDefinitionRequestParam",
+    "UpdateRedTeamScheduleRequest",
+    "UpdateRedTeamScheduleRequestParam",
+    "UpdateRedTeamSettingsRequest",
+    "UpdateRedTeamSettingsRequestParam",
     "UpdateRefRequest",
     "UpdateRefRequestParam",
     "UpdateRoleRequestBody",
@@ -5746,9 +6575,12 @@ __all__ = [
     "UserContextResponse",
     "UserDenialCount",
     "UserWithRoles",
+    "ValidationPlan",
     "Value",
     "ValueFormat",
     "ValueFormatLiteral",
+    "Verdict",
+    "VerdictLiteral",
     "VerdictEvidence",
     "VerdictEvidenceCatalogueSweepVariant",
     "VerdictEvidenceLoopingAgentVariant",
@@ -5762,32 +6594,69 @@ __all__ = [
     "VersionsResponse",
     "VettedBaseResponse",
     "VirtualMachineConsoleSessionLog",
+    "VirtualMachineDiskDto",
+    "VirtualMachineDiskState",
+    "VirtualMachineDiskStateLiteral",
     "VirtualMachineImageCatalog",
     "VirtualMachineImageCatalogImage",
     "VirtualMachineImageCatalogSource",
     "VirtualMachineNetworkResponse",
     "VirtualMachinePortDto",
+    "VirtualMachinePortDtoParam",
     "VirtualMachinePortProtocol",
     "VirtualMachinePortProtocolLiteral",
     "VirtualMachineResponse",
     "VirtualMachineServiceState",
     "VirtualMachineServiceStateLiteral",
+    "VirtualMachineUsageDto",
     "VirtualMachineUserResponse",
     "VirtualMachineUsersPage",
     "VirtualMachinesPage",
+    "VirtualMachinesUsageResponse",
     "VmImageKind",
     "VmImageKindLiteral",
     "VolumeAccessMode",
     "VolumeAccessModeLiteral",
+    "VolumeAttachmentDto",
     "VolumeBackendDefault",
     "VolumeBackendListing",
     "VolumeBackendView",
+    "VolumeBackupActionLog",
+    "VolumeBackupCoverageResponse",
+    "VolumeBackupCoverageState",
+    "VolumeBackupCoverageStateLiteral",
+    "VolumeBackupInput",
+    "VolumeBackupInputParam",
+    "VolumeBackupLocationKind",
+    "VolumeBackupLocationKindLiteral",
+    "VolumeBackupPointOrigin",
+    "VolumeBackupPointOriginLiteral",
+    "VolumeBackupPointPhase",
+    "VolumeBackupPointPhaseLiteral",
+    "VolumeBackupResponse",
+    "VolumeBackupSourceKind",
+    "VolumeBackupSourceKindLiteral",
+    "VolumeBackupUncoveredReason",
+    "VolumeBackupUncoveredReasonLiteral",
+    "VolumeBackupWorkspaceAccessedLog",
     "VolumeDefaultLevel",
     "VolumeDefaultLevelLiteral",
+    "VolumeFillDto",
+    "VolumeLifecycleAction",
+    "VolumeLifecycleActionLiteral",
+    "VolumeLifecycleLog",
     "VolumeMode",
     "VolumeModeLiteral",
     "VolumeProduct",
     "VolumeProductLiteral",
+    "VolumeResponse",
+    "VolumeRestoreMode",
+    "VolumeRestoreModeLiteral",
+    "VolumeRestorePhase",
+    "VolumeRestorePhaseLiteral",
+    "VolumeRestoreResponse",
+    "VolumesPage",
+    "VolumesUsageResponse",
     "VulnerabilityCounts",
     "WarningSeverity",
     "WarningSeverityLiteral",
@@ -5832,4 +6701,5 @@ __all__ = [
     "WriteFileRequest",
     "WriteFileRequestParam",
     "WriteFileResponse",
+    "ZoneBucketOptions",
 ]

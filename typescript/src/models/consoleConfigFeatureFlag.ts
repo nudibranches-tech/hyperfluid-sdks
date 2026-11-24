@@ -31,6 +31,7 @@ export const ConsoleConfigFeatureFlag = {
   SourceControlEnabled: "source_control_enabled",
   AiGatewayEnabled: "ai_gateway_enabled",
   RabbitmqEnabled: "rabbitmq_enabled",
+  RedTeamEnabled: "red_team_enabled",
 } as const;
 export type ConsoleConfigFeatureFlag =
   (typeof ConsoleConfigFeatureFlag)[keyof typeof ConsoleConfigFeatureFlag];

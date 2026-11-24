@@ -20,9 +20,21 @@ type BucketsObjectsListOptions struct {
 	ContinuationToken *string
 }
 
+// BucketsObjectsDownloadOptions carries the optional query and header parameters of
+// [BucketsObjects.Download]. Leave a field nil to omit it.
+type BucketsObjectsDownloadOptions struct {
+	// One version of the object rather than the current one.
+	VersionID *string
+}
+
 // BucketsObjects groups the buckets objects operations of the Hyperfluid API.
 type BucketsObjects struct {
 	client *Client
+}
+
+// Versions returns the versions API.
+func (a *BucketsObjects) Versions() *BucketsObjectsVersions {
+	return &BucketsObjectsVersions{client: a.client}
 }
 
 // List sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects.
@@ -67,7 +79,7 @@ func (a *BucketsObjects) Delete(ctx context.Context, harborID uuid.UUID, bucketN
 //
 // It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
 // and close it.
-func (a *BucketsObjects) Download(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) (*BinaryResponse, error) {
+func (a *BucketsObjects) Download(ctx context.Context, harborID uuid.UUID, bucketName string, key string, options *BucketsObjectsDownloadOptions, opts ...RequestOption) (*BinaryResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.SetPathParam("bucket_name", bucketName)
@@ -76,6 +88,9 @@ func (a *BucketsObjects) Download(ctx context.Context, harborID uuid.UUID, bucke
 		"404": errorSchema[APIErrorBody],
 	}
 	req.SetQueryParam("key", key)
+	if options != nil && options.VersionID != nil {
+		req.SetQueryParam("version_id", *options.VersionID)
+	}
 	return a.client.executeBinary(ctx, req)
 }
 

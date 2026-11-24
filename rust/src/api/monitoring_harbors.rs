@@ -34,6 +34,36 @@ impl MonitoringHarborsRetrieveContainerAppsUsageOptions {
     }
 }
 
+/// Query and header parameters of [`MonitoringHarbors::retrieve_virtual_machines_usage`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
+    /// The `range` query parameter.
+    pub range: Option<MetricsRange>,
+}
+
+impl MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { range: None }
+    }
+
+    /// Sets the `range` query parameter.
+    #[must_use]
+    pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
+        self.range = Some(range.into());
+        self
+    }
+
+    /// Sets the `range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
+        self.range = range;
+        self
+    }
+}
+
 /// The monitoring harbors API, from
 /// [`Monitoring::harbors`](crate::api::Monitoring::harbors).
 #[derive(Clone)]
@@ -95,6 +125,53 @@ impl MonitoringHarbors {
             .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("range", range)
             .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// CPU and memory of every virtual machine of an environment.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    pub fn retrieve_virtual_machines_usage(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<MonitoringHarborsRetrieveVirtualMachinesUsageOptions>>,
+    ) -> crate::api::Call<crate::models::VirtualMachinesUsageResponse> {
+        let MonitoringHarborsRetrieveVirtualMachinesUsageOptions { range } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_optional_query_param("range", range)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Current fill of every volume of an environment.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
+    pub fn retrieve_volumes_usage(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::VolumesUsageResponse> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_options(&self.options)
         .json(&self.cfg)
     }
 }

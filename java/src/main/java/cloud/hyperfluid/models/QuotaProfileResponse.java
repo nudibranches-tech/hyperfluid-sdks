@@ -80,6 +80,9 @@ public final class QuotaProfileResponse {
     @JsonProperty("max_ram_gb")
     private Integer maxRamGb;
 
+    @JsonProperty("max_red_team_runs_monthly")
+    private Integer maxRedTeamRunsMonthly;
+
     @JsonProperty("max_service_accounts")
     private Integer maxServiceAccounts;
 
@@ -126,6 +129,7 @@ public final class QuotaProfileResponse {
         this.maxPipelineRunsMonthly = builder.maxPipelineRunsMonthly;
         this.maxPipelines = builder.maxPipelines;
         this.maxRamGb = builder.maxRamGb;
+        this.maxRedTeamRunsMonthly = builder.maxRedTeamRunsMonthly;
         this.maxServiceAccounts = builder.maxServiceAccounts;
         this.maxStorageGb = builder.maxStorageGb;
         this.maxUsers = builder.maxUsers;
@@ -170,6 +174,7 @@ public final class QuotaProfileResponse {
         builder.maxPipelineRunsMonthly = maxPipelineRunsMonthly;
         builder.maxPipelines = maxPipelines;
         builder.maxRamGb = maxRamGb;
+        builder.maxRedTeamRunsMonthly = maxRedTeamRunsMonthly;
         builder.maxServiceAccounts = maxServiceAccounts;
         builder.maxStorageGb = maxStorageGb;
         builder.maxUsers = maxUsers;
@@ -337,6 +342,15 @@ public final class QuotaProfileResponse {
     }
 
     /**
+     * The {@code max_red_team_runs_monthly} property.
+     *
+     * @return the value, never null
+     */
+    public Integer maxRedTeamRunsMonthly() {
+        return Utils.required(maxRedTeamRunsMonthly, "max_red_team_runs_monthly");
+    }
+
+    /**
      * The {@code max_service_accounts} property.
      *
      * @return the value, never null
@@ -453,6 +467,7 @@ public final class QuotaProfileResponse {
                 && Objects.equals(maxPipelineRunsMonthly, that.maxPipelineRunsMonthly)
                 && Objects.equals(maxPipelines, that.maxPipelines)
                 && Objects.equals(maxRamGb, that.maxRamGb)
+                && Objects.equals(maxRedTeamRunsMonthly, that.maxRedTeamRunsMonthly)
                 && Objects.equals(maxServiceAccounts, that.maxServiceAccounts)
                 && Objects.equals(maxStorageGb, that.maxStorageGb)
                 && Objects.equals(maxUsers, that.maxUsers)
@@ -484,6 +499,7 @@ public final class QuotaProfileResponse {
                 maxPipelineRunsMonthly,
                 maxPipelines,
                 maxRamGb,
+                maxRedTeamRunsMonthly,
                 maxServiceAccounts,
                 maxStorageGb,
                 maxUsers,
@@ -532,6 +548,8 @@ public final class QuotaProfileResponse {
                 + maxPipelines
                 + ", maxRamGb="
                 + maxRamGb
+                + ", maxRedTeamRunsMonthly="
+                + maxRedTeamRunsMonthly
                 + ", maxServiceAccounts="
                 + maxServiceAccounts
                 + ", maxStorageGb="
@@ -572,6 +590,7 @@ public final class QuotaProfileResponse {
         private Integer maxPipelineRunsMonthly;
         private Integer maxPipelines;
         private Integer maxRamGb;
+        private Integer maxRedTeamRunsMonthly;
         private Integer maxServiceAccounts;
         private Integer maxStorageGb;
         private Integer maxUsers;
@@ -774,6 +793,17 @@ public final class QuotaProfileResponse {
         }
 
         /**
+         * The {@code max_red_team_runs_monthly} property.
+         *
+         * @param maxRedTeamRunsMonthly the value
+         * @return this builder
+         */
+        public Builder maxRedTeamRunsMonthly(Integer maxRedTeamRunsMonthly) {
+            this.maxRedTeamRunsMonthly = maxRedTeamRunsMonthly;
+            return this;
+        }
+
+        /**
          * The {@code max_service_accounts} property.
          *
          * @param maxServiceAccounts the value
@@ -918,6 +948,7 @@ public final class QuotaProfileResponse {
             Utils.checkRequired(maxPipelineRunsMonthly, "max_pipeline_runs_monthly");
             Utils.checkRequired(maxPipelines, "max_pipelines");
             Utils.checkRequired(maxRamGb, "max_ram_gb");
+            Utils.checkRequired(maxRedTeamRunsMonthly, "max_red_team_runs_monthly");
             Utils.checkRequired(maxServiceAccounts, "max_service_accounts");
             Utils.checkRequired(maxStorageGb, "max_storage_gb");
             Utils.checkRequired(maxUsers, "max_users");

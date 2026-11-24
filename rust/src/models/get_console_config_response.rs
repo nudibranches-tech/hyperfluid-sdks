@@ -64,6 +64,17 @@ pub struct GetConsoleConfigResponse {
 
     pub sapience_api_url: String,
 
+    /// Public base URL of the port-forward relay (ADR-0062), e.g.
+    /// `"https://console.example.com"`: `hfctl port-forward` opens
+    /// `<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port
+    /// forwarding is unavailable (the body is then unchanged); a client
+    /// that finds none uses the console origin.
+    pub tunnel_base_url: Option<String>,
+
+    /// The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+    /// page. Absent means `false`.
+    pub volume_backups_enabled: Option<bool>,
+
     pub volume_storage_catalogue: Option<CatalogueMode>,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -105,6 +116,8 @@ impl GetConsoleConfigResponse {
             oidc_expected_audiences,
             preview_host_suffix: None,
             sapience_api_url: sapience_api_url.into(),
+            tunnel_base_url: None,
+            volume_backups_enabled: None,
             volume_storage_catalogue: None,
             extra: serde_json::Map::new(),
         }
@@ -130,7 +143,9 @@ impl crate::models::codec::Decode for GetConsoleConfigResponse {
         let field_13 = fields.required("oidc_expected_audiences")?;
         let field_14 = fields.optional("preview_host_suffix")?;
         let field_15 = fields.required("sapience_api_url")?;
-        let field_16 = fields.optional("volume_storage_catalogue")?;
+        let field_16 = fields.optional("tunnel_base_url")?;
+        let field_17 = fields.optional("volume_backups_enabled")?;
+        let field_18 = fields.optional("volume_storage_catalogue")?;
         let rest = fields.rest()?;
         Ok(Self {
             app_version: field_0,
@@ -149,7 +164,9 @@ impl crate::models::codec::Decode for GetConsoleConfigResponse {
             oidc_expected_audiences: field_13,
             preview_host_suffix: field_14,
             sapience_api_url: field_15,
-            volume_storage_catalogue: field_16,
+            tunnel_base_url: field_16,
+            volume_backups_enabled: field_17,
+            volume_storage_catalogue: field_18,
             extra: rest,
         })
     }
@@ -179,6 +196,12 @@ impl crate::models::codec::Encode for GetConsoleConfigResponse {
         out.put("oidc_expected_audiences", &self.oidc_expected_audiences)?;
         crate::models::codec::put_some(out, "preview_host_suffix", &self.preview_host_suffix)?;
         out.put("sapience_api_url", &self.sapience_api_url)?;
+        crate::models::codec::put_some(out, "tunnel_base_url", &self.tunnel_base_url)?;
+        crate::models::codec::put_some(
+            out,
+            "volume_backups_enabled",
+            &self.volume_backups_enabled,
+        )?;
         crate::models::codec::put_some(
             out,
             "volume_storage_catalogue",

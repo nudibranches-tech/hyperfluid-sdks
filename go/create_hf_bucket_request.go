@@ -6,9 +6,16 @@ import "encoding/json"
 
 // CreateHfBucketRequest is the CreateHFBucketRequest object of the Hyperfluid API.
 type CreateHfBucketRequest struct {
+	// Lifecycle rules. Omitted or empty writes nothing. Needs
+	// `bucket:update`, plus `bucket:protection_update` for a rule that
+	// deletes previous versions or expires anything on a locked bucket.
+	Lifecycle []LifecycleRuleInput `json:"lifecycle,omitempty"`
+
 	// On an `s3`-driver zone this is the suffix only: the console prepends
 	// the organization's prefix (ADR-0048 D6) before anything is created.
 	Name string `json:"name"`
+
+	ObjectLock *ObjectLockInput `json:"object_lock,omitempty"`
 
 	// Per-bucket quota in GB, at least 1. Omit it to take the organization's
 	// default per-bucket quota on the zone. A quota above the ceiling of the
@@ -20,6 +27,14 @@ type CreateHfBucketRequest struct {
 	// the zone's resolved backend perimeter is `Outside` the customer's
 	// certified perimeter. `None` means "unset / low default".
 	Sensitivity *string `json:"sensitivity,omitempty"`
+
+	// Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`.
+	Tags []BucketTagInput `json:"tags,omitempty"`
+
+	// `true` turns object versioning on from the first write; omitted or
+	// `false` writes nothing. Needs `bucket:protection_update` on the
+	// bucket. Versioning cannot be removed later, only suspended.
+	Versioning *bool `json:"versioning,omitempty"`
 
 	// Storage zone the bucket lands in; omit for the primary. A non-default
 	// value must be a zone the org has enabled.
@@ -40,7 +55,7 @@ func (v *CreateHfBucketRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "name", "quota_gb", "sensitivity", "zone_id")
+	v.ExtraFields = extraFields(fields, "lifecycle", "name", "object_lock", "quota_gb", "sensitivity", "tags", "versioning", "zone_id")
 	return nil
 }
 

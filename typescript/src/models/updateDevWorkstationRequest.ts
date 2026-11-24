@@ -1,6 +1,10 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodeString } from "../decode.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 /**
  * Partial update of a workstation's inference settings. Every field is
  * optional; only present fields are applied to the CR `spec.inference`.
@@ -23,6 +27,7 @@ export interface UpdateDevWorkstationRequest {
    * API key. When present, replaces the workstation's key secret reference.
    */
   openrouterKeySecretId?: string | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `UpdateDevWorkstationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -34,6 +39,7 @@ export const UpdateDevWorkstationRequestSerializer = {
         "inference_model",
         "inference_provider",
         "openrouter_key_secret_id",
+        "volume_backup",
       ]),
       inferenceModel:
         json["inference_model"] != null
@@ -51,6 +57,13 @@ export const UpdateDevWorkstationRequestSerializer = {
               "openrouter_key_secret_id"
             )
           : json["openrouter_key_secret_id"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -60,10 +73,15 @@ export const UpdateDevWorkstationRequestSerializer = {
         "inferenceModel",
         "inferenceProvider",
         "openrouterKeySecretId",
+        "volumeBackup",
       ]),
       inference_model: value.inferenceModel,
       inference_provider: value.inferenceProvider,
       openrouter_key_secret_id: value.openrouterKeySecretId,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

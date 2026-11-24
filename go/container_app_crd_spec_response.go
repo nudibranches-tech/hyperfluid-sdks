@@ -145,6 +145,14 @@ type ContainerAppCrdSpecResponse struct {
 	// check.
 	TagIsFloating bool `json:"tag_is_floating"`
 
+	// Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or
+	// always for the source-control forge.
+	VolumeBackupEnabled *bool `json:"volume_backup_enabled,omitempty"`
+
+	// The backup target (its name) the app's volume points go to, `null` for the platform's
+	// placement. Never set for the source-control forge.
+	VolumeBackupTarget *string `json:"volume_backup_target,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -160,7 +168,7 @@ func (v *ContainerAppCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

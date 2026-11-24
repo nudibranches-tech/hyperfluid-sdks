@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .effective_volume_backend import EffectiveVolumeBackend
+    from .volume_backup_coverage_response import VolumeBackupCoverageResponse
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -25,6 +26,8 @@ class ContainerAppVolumeUsageDto(BaseModel):
 
     size: str
     """Requested size, the K8s quantity the app was created with (e.g. `10Gi`)."""
+
+    backup: VolumeBackupCoverageResponse | None = None
 
     capacity_bytes: int | None = None
     """The filesystem's capacity in bytes — a little under `size`, the

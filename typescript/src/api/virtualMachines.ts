@@ -20,6 +20,7 @@ import {
   type VirtualMachinesPage,
   VirtualMachinesPageSerializer,
 } from "../models/virtualMachinesPage.js";
+import { VirtualMachinesDisks } from "./virtualMachinesDisks.js";
 import type { APIPromise } from "../apiPromise.js";
 import { PagePromise } from "../pagination.js";
 import {
@@ -43,8 +44,15 @@ export interface VirtualMachinesListOptions {
 
 /** The virtual machines operations, reached through the client's `virtualMachines`. */
 export class VirtualMachines {
+  private _disks?: VirtualMachinesDisks;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The disks operations. */
+  public get disks(): VirtualMachinesDisks {
+    this._disks ??= new VirtualMachinesDisks(this.requestCtx);
+    return this._disks;
+  }
 
   /**
    * `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines`.

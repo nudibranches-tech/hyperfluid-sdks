@@ -221,7 +221,14 @@ public final class ServiceLinks {
                         .build();
         return client.call("POST", url)
                 .json(createServiceLinkRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "422",
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returning(ServiceLinkResponse.class);
     }
@@ -284,7 +291,7 @@ public final class ServiceLinks {
                         .addPathSegment(Utils.pathSegment("name", name))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500", "503")
                 .options(requestOptions)
                 .returningNothing();
     }

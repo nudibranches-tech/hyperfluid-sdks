@@ -13,7 +13,7 @@ class AlertingSettingsChannelsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"slack_webhook","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}]',
+            '[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"email","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}]',
         )
         call(
             client.alerting_settings.channels.list,
@@ -30,7 +30,7 @@ class AlertingSettingsChannelsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"slack_webhook","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"email","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.alerting_settings.channels.create,
@@ -48,7 +48,7 @@ class AlertingSettingsChannelsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"slack_webhook","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+            '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"email","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.alerting_settings.channels.update,

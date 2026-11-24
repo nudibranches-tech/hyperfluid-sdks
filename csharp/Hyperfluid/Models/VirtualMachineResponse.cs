@@ -40,6 +40,13 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("disk")]
     public required string Disk { get; init; }
 
+    /// <summary>
+    /// The volumes attached as extra disks, in the order the operator reports
+    /// them. Always present: a VM with no data disk has an empty list.
+    /// </summary>
+    [JsonPropertyName("disks")]
+    public required IReadOnlyList<VirtualMachineDiskDto> Disks { get; init; }
+
     /// <summary>The <c>harbor_id</c> property.</summary>
     [JsonPropertyName("harbor_id")]
     public required Guid HarborId { get; init; }
@@ -91,6 +98,26 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
 
+    /// <summary>
+    /// Whether the owner turned port forwarding on for this VM
+    /// (<c>spec.portForward</c>, ADR-0062), as the operator last reported it.
+    /// Tunnels open only while the platform's rules allow them too. Absent
+    /// (an older console) reads as off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
+
+    /// <summary>
+    /// Whether the platform allows port forwarding for this VM's organization:
+    /// the effective <c>virtual_machines_port_forward</c> security rule, which folds
+    /// in the platform-wide <c>port_forward</c> rule and the availability. Off means
+    /// a platform administrator must allow it before the owner's flag
+    /// (<c>port_forward</c>) can take effect. Read-only, never accepted as input.
+    /// An older console does not send it.
+    /// </summary>
+    [JsonPropertyName("port_forward_allowed")]
+    public bool? PortForwardAllowed { get; init; }
+
     /// <summary>The <c>running</c> property.</summary>
     [JsonPropertyName("running")]
     public required bool Running { get; init; }
@@ -130,6 +157,7 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Disk, other.Disk)
+        && global::Hyperfluid.Equality.Equal(Disks, other.Disks)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(ImageKey, other.ImageKey)
@@ -142,6 +170,8 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
+        && global::Hyperfluid.Equality.Equal(PortForwardAllowed, other.PortForwardAllowed)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
@@ -160,6 +190,7 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Disk));
+        hash.Add(global::Hyperfluid.Equality.Hash(Disks));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageKey));
@@ -172,6 +203,8 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForwardAllowed));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));

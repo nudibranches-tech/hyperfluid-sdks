@@ -19,6 +19,8 @@ public final class BucketsObjectsAsync {
     private final BucketsObjects sync;
     private final WithRawResponse withRawResponse;
 
+    private final BucketsObjectsVersionsAsync versions;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -27,6 +29,8 @@ public final class BucketsObjectsAsync {
     public BucketsObjectsAsync(BucketsObjects sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.versions = new BucketsObjectsVersionsAsync(sync.versions());
     }
 
     /**
@@ -36,6 +40,15 @@ public final class BucketsObjectsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code versions} operations.
+     *
+     * @return the operations
+     */
+    public BucketsObjectsVersionsAsync versions() {
+        return versions;
     }
 
     /**
@@ -133,7 +146,29 @@ public final class BucketsObjectsAsync {
      */
     public CompletableFuture<BinaryResponse> download(
             final UUID harborId, final String bucketName, final String key) {
-        return download(harborId, bucketName, key, RequestOptions.none());
+        return download(
+                harborId,
+                bucketName,
+                key,
+                BucketsObjectsDownloadOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param key the {@code key} required parameter
+     * @param options the optional parameters
+     * @return the response body, streamed as it arrives: close it, once received
+     */
+    public CompletableFuture<BinaryResponse> download(
+            final UUID harborId,
+            final String bucketName,
+            final String key,
+            final BucketsObjectsDownloadOptions options) {
+        return download(harborId, bucketName, key, options, RequestOptions.none());
     }
 
     /**
@@ -150,7 +185,28 @@ public final class BucketsObjectsAsync {
             final String bucketName,
             final String key,
             final RequestOptions requestOptions) {
-        return sync.exchangeDownload(harborId, bucketName, key, requestOptions).sendAsync();
+        return download(
+                harborId, bucketName, key, BucketsObjectsDownloadOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param key the {@code key} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, streamed as it arrives: close it, once received
+     */
+    public CompletableFuture<BinaryResponse> download(
+            final UUID harborId,
+            final String bucketName,
+            final String key,
+            final BucketsObjectsDownloadOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDownload(harborId, bucketName, key, options, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -219,6 +275,15 @@ public final class BucketsObjectsAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code versions} operations.
+         *
+         * @return the operations
+         */
+        public BucketsObjectsVersionsAsync.WithRawResponse versions() {
+            return BucketsObjectsAsync.this.versions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
@@ -318,7 +383,29 @@ public final class BucketsObjectsAsync {
          */
         public CompletableFuture<ApiResponse<BinaryResponse>> download(
                 final UUID harborId, final String bucketName, final String key) {
-            return download(harborId, bucketName, key, RequestOptions.none());
+            return download(
+                    harborId,
+                    bucketName,
+                    key,
+                    BucketsObjectsDownloadOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param key the {@code key} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BinaryResponse>> download(
+                final UUID harborId,
+                final String bucketName,
+                final String key,
+                final BucketsObjectsDownloadOptions options) {
+            return download(harborId, bucketName, key, options, RequestOptions.none());
         }
 
         /**
@@ -335,7 +422,32 @@ public final class BucketsObjectsAsync {
                 final String bucketName,
                 final String key,
                 final RequestOptions requestOptions) {
-            return sync.exchangeDownload(harborId, bucketName, key, requestOptions).sendRawAsync();
+            return download(
+                    harborId,
+                    bucketName,
+                    key,
+                    BucketsObjectsDownloadOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param key the {@code key} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BinaryResponse>> download(
+                final UUID harborId,
+                final String bucketName,
+                final String key,
+                final BucketsObjectsDownloadOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDownload(harborId, bucketName, key, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

@@ -84,6 +84,10 @@ public final class CreateDevWorkstationRequest {
     @JsonProperty("repo_url")
     private String repoUrl;
 
+    @JsonProperty("restore_workspace_from")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> restoreWorkspaceFrom = JsonField.missing();
+
     @JsonProperty("scm_secret_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> scmSecretId = JsonField.missing();
@@ -102,6 +106,10 @@ public final class CreateDevWorkstationRequest {
     @JsonProperty("template_version")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> templateVersion = JsonField.missing();
+
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -123,11 +131,13 @@ public final class CreateDevWorkstationRequest {
         this.repoProvider = builder.repoProvider;
         this.repoRef = builder.repoRef;
         this.repoUrl = builder.repoUrl;
+        this.restoreWorkspaceFrom = builder.restoreWorkspaceFrom;
         this.scmSecretId = builder.scmSecretId;
         this.serviceAccountId = builder.serviceAccountId;
         this.skillRegistries = Utils.copyList(builder.skillRegistries);
         this.templateRef = builder.templateRef;
         this.templateVersion = builder.templateVersion;
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -162,11 +172,13 @@ public final class CreateDevWorkstationRequest {
         builder.repoProvider = repoProvider;
         builder.repoRef = repoRef;
         builder.repoUrl = repoUrl;
+        builder.restoreWorkspaceFrom = restoreWorkspaceFrom;
         builder.scmSecretId = scmSecretId;
         builder.serviceAccountId = serviceAccountId;
         builder.skillRegistries = Utils.mutableList(skillRegistries);
         builder.templateRef = templateRef;
         builder.templateVersion = templateVersion;
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -331,6 +343,19 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
+     * A restore point (<code>GET /volume-backups</code>) of a workspace to start the new
+     * workstation's <code>/workspace</code> volume from (ADR-0063 D9). The restore is started
+     * before the workstation and holds the volume until it is done. The caller must own the point,
+     * or hold <code>volume_backup:manage_workspaces</code> (audited), and hold <code>
+     * volume_backup:restore</code>. <code>409</code> when the point is not complete.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> restoreWorkspaceFrom() {
+        return restoreWorkspaceFrom.asOptional();
+    }
+
+    /**
      * Id of a Passe Partout secret of type <code>scm_credential</code> holding the git token.
      * Required for <code>github</code> and <code>gitlab</code>, where it also carries the instance
      * URL that identifies a self-managed GitLab; omit for an in-cluster <code>forgejo</code>
@@ -392,6 +417,15 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -434,11 +468,13 @@ public final class CreateDevWorkstationRequest {
                 && Objects.equals(repoProvider, that.repoProvider)
                 && Objects.equals(repoRef, that.repoRef)
                 && Objects.equals(repoUrl, that.repoUrl)
+                && Objects.equals(restoreWorkspaceFrom, that.restoreWorkspaceFrom)
                 && Objects.equals(scmSecretId, that.scmSecretId)
                 && Objects.equals(serviceAccountId, that.serviceAccountId)
                 && Objects.equals(skillRegistries, that.skillRegistries)
                 && Objects.equals(templateRef, that.templateRef)
                 && Objects.equals(templateVersion, that.templateVersion)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -460,11 +496,13 @@ public final class CreateDevWorkstationRequest {
                 repoProvider,
                 repoRef,
                 repoUrl,
+                restoreWorkspaceFrom,
                 scmSecretId,
                 serviceAccountId,
                 skillRegistries,
                 templateRef,
                 templateVersion,
+                volumeBackup,
                 additionalProperties);
     }
 
@@ -501,6 +539,8 @@ public final class CreateDevWorkstationRequest {
                 + repoRef
                 + ", repoUrl="
                 + repoUrl
+                + ", restoreWorkspaceFrom="
+                + restoreWorkspaceFrom
                 + ", scmSecretId="
                 + scmSecretId
                 + ", serviceAccountId="
@@ -511,6 +551,8 @@ public final class CreateDevWorkstationRequest {
                 + templateRef
                 + ", templateVersion="
                 + templateVersion
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -533,11 +575,13 @@ public final class CreateDevWorkstationRequest {
         private JsonField<String> repoProvider = JsonField.missing();
         private JsonField<String> repoRef = JsonField.missing();
         private String repoUrl;
+        private JsonField<String> restoreWorkspaceFrom = JsonField.missing();
         private JsonField<UUID> scmSecretId = JsonField.missing();
         private JsonField<UUID> serviceAccountId = JsonField.missing();
         private List<SkillRegistryRefDto> skillRegistries;
         private JsonField<String> templateRef = JsonField.missing();
         private JsonField<String> templateVersion = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -791,6 +835,21 @@ public final class CreateDevWorkstationRequest {
         }
 
         /**
+         * A restore point (<code>GET /volume-backups</code>) of a workspace to start the new
+         * workstation's <code>/workspace</code> volume from (ADR-0063 D9). The restore is started
+         * before the workstation and holds the volume until it is done. The caller must own the
+         * point, or hold <code>volume_backup:manage_workspaces</code> (audited), and hold <code>
+         * volume_backup:restore</code>. <code>409</code> when the point is not complete.
+         *
+         * @param restoreWorkspaceFrom the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder restoreWorkspaceFrom(String restoreWorkspaceFrom) {
+            this.restoreWorkspaceFrom = JsonField.ofNullable(restoreWorkspaceFrom);
+            return this;
+        }
+
+        /**
          * Id of a Passe Partout secret of type <code>scm_credential</code> holding the git token.
          * Required for <code>github</code> and <code>gitlab</code>, where it also carries the
          * instance URL that identifies a self-managed GitLab; omit for an in-cluster <code>forgejo
@@ -873,6 +932,17 @@ public final class CreateDevWorkstationRequest {
          */
         public Builder templateVersion(String templateVersion) {
             this.templateVersion = JsonField.ofNullable(templateVersion);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

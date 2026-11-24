@@ -26,4 +26,6 @@ class EnvironmentMapNode(BaseModel):
     """The resource's slug (matches the operator's pod selector)."""
 
     id: UUID | None = None
-    """The resource's console id, so the UI can deep-link to its detail page."""
+    """The resource's console id, so the UI can deep-link to its detail page.
+    `null` for a workstation the caller does not own: its name is public to
+    the environment (the link's own name carries it), the page is not."""

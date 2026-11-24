@@ -61,6 +61,17 @@ type GetConsoleConfigResponse struct {
 
 	SapienceAPIURL string `json:"sapience_api_url"`
 
+	// Public base URL of the port-forward relay (ADR-0062), e.g.
+	// `"https://console.example.com"`: `hfctl port-forward` opens
+	// `<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port
+	// forwarding is unavailable (the body is then unchanged); a client
+	// that finds none uses the console origin.
+	TunnelBaseURL *string `json:"tunnel_base_url,omitempty"`
+
+	// The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+	// page. Absent means `false`.
+	VolumeBackupsEnabled *bool `json:"volume_backups_enabled,omitempty"`
+
 	VolumeStorageCatalogue *CatalogueMode `json:"volume_storage_catalogue,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -78,7 +89,7 @@ func (v *GetConsoleConfigResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url", "volume_storage_catalogue")
+	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url", "tunnel_base_url", "volume_backups_enabled", "volume_storage_catalogue")
 	return nil
 }
 

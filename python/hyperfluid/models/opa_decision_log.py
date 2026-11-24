@@ -23,6 +23,8 @@ class OpaDecisionLog(BaseModel):
 
     bundles: dict[str, t.Any] | None = None
 
+    delegated: dict[str, t.Any] | None = None
+
     erased: list[str] | None = None
 
     gate: dict[str, t.Any] | None = None

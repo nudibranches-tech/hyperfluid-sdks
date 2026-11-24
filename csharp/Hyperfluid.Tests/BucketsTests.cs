@@ -41,7 +41,7 @@ public class BucketsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"created_at\":\"sample\",\"freeze_writes\":false,\"harbor_name\":\"sample\",\"name\":\"sample\",\"quota_is_default\":true,\"ready\":false,\"region\":\"sample\",\"s3_gateway_enabled\":false,\"zone_id\":\"sample\"}"
+            "{\"config_applied\":{\"state\":\"pending\"},\"created_at\":\"sample\",\"freeze_writes\":false,\"harbor_name\":\"sample\",\"name\":\"sample\",\"quota_is_default\":true,\"ready\":false,\"region\":\"sample\",\"s3_gateway_enabled\":true,\"tags\":{\"managed\":true},\"zone_id\":\"sample\"}"
         );
         await mock.Client.Buckets.RetrieveAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name");
         Assert.Equal(
@@ -200,6 +200,140 @@ public class BucketsTests
         );
         Assert.Equal(
             new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task RetrieveLifecycle()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"available\":false,\"pending\":true,\"platform_abort_incomplete_multipart_days\":-2147483648,\"rules\":[{\"status\":\"disabled\"}],\"transition_classes\":[\"sample\"],\"transition_minimum_object_size\":\"sample\"}"
+        );
+        await mock.Client.Buckets.RetrieveLifecycleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name"
+        );
+        Assert.Equal(
+            new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateLifecycle()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"available\":false,\"pending\":true,\"platform_abort_incomplete_multipart_days\":-2147483648,\"rules\":[{\"status\":\"disabled\"}],\"transition_classes\":[\"sample\"],\"transition_minimum_object_size\":\"sample\"}"
+        );
+        await mock.Client.Buckets.UpdateLifecycleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+            PerseidMock.Decode<global::Hyperfluid.Models.SetBucketLifecycleRequest>(
+                "{\"rules\":[{\"status\":\"enabled\"}]}"
+            )
+        );
+        Assert.Equal(
+            new[] { "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task DeleteLifecycle()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"available\":false,\"pending\":true,\"platform_abort_incomplete_multipart_days\":-2147483648,\"rules\":[{\"status\":\"disabled\"}],\"transition_classes\":[\"sample\"],\"transition_minimum_object_size\":\"sample\"}"
+        );
+        await mock.Client.Buckets.DeleteLifecycleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name"
+        );
+        Assert.Equal(
+            new[] { "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/lifecycle" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task RetrieveObjectLock()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"available\":false,\"managed\":false,\"pending\":true,\"status\":\"not_enabled\"}"
+        );
+        await mock.Client.Buckets.RetrieveObjectLockAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name"
+        );
+        Assert.Equal(
+            new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateObjectLock()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"available\":false,\"managed\":false,\"pending\":true,\"status\":\"not_enabled\"}"
+        );
+        await mock.Client.Buckets.UpdateObjectLockAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+            PerseidMock.Decode<global::Hyperfluid.Models.SetBucketObjectLockRequest>("{}")
+        );
+        Assert.Equal(
+            new[] { "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/object-lock" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task DeleteTags()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Buckets.DeleteTagsAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name");
+        Assert.Equal(
+            new[] { "DELETE /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/tags" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task RetrieveVersioning()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"available\":false,\"status\":\"unversioned\"}");
+        await mock.Client.Buckets.RetrieveVersioningAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name"
+        );
+        Assert.Equal(
+            new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateVersioning()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"available\":false,\"status\":\"unversioned\"}");
+        await mock.Client.Buckets.UpdateVersioningAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "bucket_name",
+            PerseidMock.Decode<global::Hyperfluid.Models.SetBucketVersioningRequest>("{\"status\":\"suspended\"}")
+        );
+        Assert.Equal(
+            new[] { "PUT /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/versioning" },
             mock.Requests
         );
     }

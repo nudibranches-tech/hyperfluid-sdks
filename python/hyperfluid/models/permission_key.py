@@ -46,12 +46,17 @@ class PermissionKey(StrEnum):
     BUCKET_READ = "bucket:read"
     BUCKET_UPDATE = "bucket:update"
     BUCKET_DELETE = "bucket:delete"
+    BUCKET_PROTECTION_UPDATE = "bucket:protection_update"
+    BUCKET_OBJECT_LOCK_UPDATE = "bucket:object_lock_update"
     BUCKET_CREDENTIALS_READ = "bucket:credentials_read"
     BUCKET_READ_OBJECTS = "bucket:read_objects"
     BUCKET_LIST_OBJECTS = "bucket:list_objects"
     BUCKET_WRITE_OBJECTS = "bucket:write_objects"
     BUCKET_DELETE_OBJECTS = "bucket:delete_objects"
+    BUCKET_DELETE_OBJECT_VERSIONS = "bucket:delete_object_versions"
     BUCKET_WRITE_OBJECT_TAGS = "bucket:write_object_tags"
+    BUCKET_WRITE_OBJECT_RETENTION = "bucket:write_object_retention"
+    BUCKET_WRITE_OBJECT_LEGAL_HOLD = "bucket:write_object_legal_hold"
     ORG_STORAGE_READ = "org_storage:read"
     ORG_STORAGE_UPDATE = "org_storage:update"
     BACKUP_TARGET_CREATE = "backup_target:create"
@@ -73,6 +78,10 @@ class PermissionKey(StrEnum):
     MANAGED_POSTGRESQL_BACKUP_CREATE = "managed_postgresql_backup:create"
     MANAGED_POSTGRESQL_BACKUP_READ = "managed_postgresql_backup:read"
     MANAGED_POSTGRESQL_BACKUP_DELETE = "managed_postgresql_backup:delete"
+    VOLUME_BACKUP_READ = "volume_backup:read"
+    VOLUME_BACKUP_CREATE = "volume_backup:create"
+    VOLUME_BACKUP_RESTORE = "volume_backup:restore"
+    VOLUME_BACKUP_MANAGE_WORKSPACES = "volume_backup:manage_workspaces"
     MANAGED_POSTGRESQL_IMPORT_CREATE = "managed_postgresql_import:create"
     MANAGED_POSTGRESQL_IMPORT_READ = "managed_postgresql_import:read"
     MANAGED_POSTGRESQL_IMPORT_DELETE = "managed_postgresql_import:delete"
@@ -81,10 +90,16 @@ class PermissionKey(StrEnum):
     VIRTUAL_MACHINE_UPDATE = "virtual_machine:update"
     VIRTUAL_MACHINE_DELETE = "virtual_machine:delete"
     VIRTUAL_MACHINE_CONSOLE = "virtual_machine:console"
+    VIRTUAL_MACHINE_PORT_FORWARD = "virtual_machine:port_forward"
     VIRTUAL_MACHINE_USER_CREATE = "virtual_machine_user:create"
     VIRTUAL_MACHINE_USER_READ = "virtual_machine_user:read"
     VIRTUAL_MACHINE_USER_UPDATE = "virtual_machine_user:update"
     VIRTUAL_MACHINE_USER_DELETE = "virtual_machine_user:delete"
+    VOLUME_CREATE = "volume:create"
+    VOLUME_READ = "volume:read"
+    VOLUME_UPDATE = "volume:update"
+    VOLUME_ATTACH = "volume:attach"
+    VOLUME_DELETE = "volume:delete"
     AIRFLOW_CREATE = "airflow:create"
     AIRFLOW_READ = "airflow:read"
     AIRFLOW_UPDATE = "airflow:update"
@@ -203,6 +218,11 @@ class PermissionKey(StrEnum):
     ONTOLOGY_EXECUTE = "ontology:execute"
     WORKLOAD_SECURITY_READ = "workload_security:read"
     WORKLOAD_SECURITY_SCAN = "workload_security:scan"
+    RED_TEAM_READ = "red_team:read"
+    RED_TEAM_RUN = "red_team:run"
+    RED_TEAM_FINDINGS_READ = "red_team:findings_read"
+    RED_TEAM_TRIAGE = "red_team:triage"
+    RED_TEAM_MANAGE = "red_team:manage"
     SQL_ENGINE_TABLE_DESCRIBE = "sql_engine_table:describe"
     SQL_ENGINE_TABLE_SELECT = "sql_engine_table:select"
     SQL_ENGINE_TABLE_INSERT = "sql_engine_table:insert"
@@ -254,12 +274,17 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "bucket:read",
     "bucket:update",
     "bucket:delete",
+    "bucket:protection_update",
+    "bucket:object_lock_update",
     "bucket:credentials_read",
     "bucket:read_objects",
     "bucket:list_objects",
     "bucket:write_objects",
     "bucket:delete_objects",
+    "bucket:delete_object_versions",
     "bucket:write_object_tags",
+    "bucket:write_object_retention",
+    "bucket:write_object_legal_hold",
     "org_storage:read",
     "org_storage:update",
     "backup_target:create",
@@ -281,6 +306,10 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "managed_postgresql_backup:create",
     "managed_postgresql_backup:read",
     "managed_postgresql_backup:delete",
+    "volume_backup:read",
+    "volume_backup:create",
+    "volume_backup:restore",
+    "volume_backup:manage_workspaces",
     "managed_postgresql_import:create",
     "managed_postgresql_import:read",
     "managed_postgresql_import:delete",
@@ -289,10 +318,16 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "virtual_machine:update",
     "virtual_machine:delete",
     "virtual_machine:console",
+    "virtual_machine:port_forward",
     "virtual_machine_user:create",
     "virtual_machine_user:read",
     "virtual_machine_user:update",
     "virtual_machine_user:delete",
+    "volume:create",
+    "volume:read",
+    "volume:update",
+    "volume:attach",
+    "volume:delete",
     "airflow:create",
     "airflow:read",
     "airflow:update",
@@ -411,6 +446,11 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "ontology:execute",
     "workload_security:read",
     "workload_security:scan",
+    "red_team:read",
+    "red_team:run",
+    "red_team:findings_read",
+    "red_team:triage",
+    "red_team:manage",
     "sql_engine_table:describe",
     "sql_engine_table:select",
     "sql_engine_table:insert",

@@ -129,7 +129,20 @@ public final class DevWorkstationsAsync {
      * @return the response body, once received
      */
     public CompletableFuture<Void> deleteDevWorkstation(final UUID id) {
-        return deleteDevWorkstation(id, RequestOptions.none());
+        return deleteDevWorkstation(
+                id, DevWorkstationsDeleteDevWorkstationOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/dev/workstations/{id}}.
+     *
+     * @param id the {@code id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteDevWorkstation(
+            final UUID id, final DevWorkstationsDeleteDevWorkstationOptions options) {
+        return deleteDevWorkstation(id, options, RequestOptions.none());
     }
 
     /**
@@ -141,7 +154,23 @@ public final class DevWorkstationsAsync {
      */
     public CompletableFuture<Void> deleteDevWorkstation(
             final UUID id, final RequestOptions requestOptions) {
-        return sync.exchangeDeleteDevWorkstation(id, requestOptions).sendAsync();
+        return deleteDevWorkstation(
+                id, DevWorkstationsDeleteDevWorkstationOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/dev/workstations/{id}}.
+     *
+     * @param id the {@code id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteDevWorkstation(
+            final UUID id,
+            final DevWorkstationsDeleteDevWorkstationOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDeleteDevWorkstation(id, options, requestOptions).sendAsync();
     }
 
     /**
@@ -388,7 +417,20 @@ public final class DevWorkstationsAsync {
          * @return the status, headers and body, once received
          */
         public CompletableFuture<ApiResponse<Void>> deleteDevWorkstation(final UUID id) {
-            return deleteDevWorkstation(id, RequestOptions.none());
+            return deleteDevWorkstation(
+                    id, DevWorkstationsDeleteDevWorkstationOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/dev/workstations/{id}}.
+         *
+         * @param id the {@code id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteDevWorkstation(
+                final UUID id, final DevWorkstationsDeleteDevWorkstationOptions options) {
+            return deleteDevWorkstation(id, options, RequestOptions.none());
         }
 
         /**
@@ -400,7 +442,23 @@ public final class DevWorkstationsAsync {
          */
         public CompletableFuture<ApiResponse<Void>> deleteDevWorkstation(
                 final UUID id, final RequestOptions requestOptions) {
-            return sync.exchangeDeleteDevWorkstation(id, requestOptions).sendRawAsync();
+            return deleteDevWorkstation(
+                    id, DevWorkstationsDeleteDevWorkstationOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/dev/workstations/{id}}.
+         *
+         * @param id the {@code id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteDevWorkstation(
+                final UUID id,
+                final DevWorkstationsDeleteDevWorkstationOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDeleteDevWorkstation(id, options, requestOptions).sendRawAsync();
         }
 
         /**

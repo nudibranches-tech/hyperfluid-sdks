@@ -23,6 +23,13 @@ type PersistenceInput struct {
 	// or end with a hyphen).
 	Name string `json:"name"`
 
+	// A restore point (`GET /volume-backups`) of an app's volume to create this volume from.
+	// The restore is started before the app and holds the volume until it is done, so the app
+	// starts on the restored data. Needs `volume_backup:restore`; `400` when the volume is
+	// smaller than the point (`restore_size_bytes`) or `perReplica`, `409` when the point is
+	// not complete. Not stored in the app.
+	RestoreFrom *string `json:"restore_from,omitempty"`
+
 	// K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`.
 	Size string `json:"size"`
 
@@ -55,7 +62,7 @@ func (v *PersistenceInput) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "access", "mount_path", "name", "size", "storage_class", "volume_backend")
+	v.ExtraFields = extraFields(fields, "access", "mount_path", "name", "restore_from", "size", "storage_class", "volume_backend")
 	return nil
 }
 

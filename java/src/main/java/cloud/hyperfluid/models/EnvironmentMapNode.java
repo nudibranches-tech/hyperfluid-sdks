@@ -92,7 +92,9 @@ public final class EnvironmentMapNode {
     }
 
     /**
-     * The resource's console id, so the UI can deep-link to its detail page.
+     * The resource's console id, so the UI can deep-link to its detail page. <code>null</code> for
+     * a workstation the caller does not own: its name is public to the environment (the link's own
+     * name carries it), the page is not.
      *
      * @return the value, empty when unset or null
      */
@@ -197,7 +199,9 @@ public final class EnvironmentMapNode {
         }
 
         /**
-         * The resource's console id, so the UI can deep-link to its detail page.
+         * The resource's console id, so the UI can deep-link to its detail page. <code>null</code>
+         * for a workstation the caller does not own: its name is public to the environment (the
+         * link's own name carries it), the page is not.
          *
          * @param id the value, null to send an explicit {@code null}
          * @return this builder

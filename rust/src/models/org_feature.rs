@@ -41,6 +41,7 @@ pub enum OrgFeature {
     SourceControlEnabled,
     AiGatewayEnabled,
     RabbitmqEnabled,
+    RedTeamEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -77,6 +78,7 @@ impl OrgFeature {
             Self::SourceControlEnabled => "source_control_enabled",
             Self::AiGatewayEnabled => "ai_gateway_enabled",
             Self::RabbitmqEnabled => "rabbitmq_enabled",
+            Self::RedTeamEnabled => "red_team_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -112,6 +114,7 @@ impl From<&str> for OrgFeature {
             "source_control_enabled" => Self::SourceControlEnabled,
             "ai_gateway_enabled" => Self::AiGatewayEnabled,
             "rabbitmq_enabled" => Self::RabbitmqEnabled,
+            "red_team_enabled" => Self::RedTeamEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

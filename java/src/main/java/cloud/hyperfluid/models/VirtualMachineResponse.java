@@ -50,6 +50,9 @@ public final class VirtualMachineResponse {
     @JsonProperty("disk")
     private String disk;
 
+    @JsonProperty("disks")
+    private List<VirtualMachineDiskDto> disks;
+
     @JsonProperty("harbor_id")
     private UUID harborId;
 
@@ -90,6 +93,12 @@ public final class VirtualMachineResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> phase = JsonField.missing();
 
+    @JsonProperty("port_forward")
+    private Boolean portForward;
+
+    @JsonProperty("port_forward_allowed")
+    private Boolean portForwardAllowed;
+
     @JsonProperty("running")
     private Boolean running;
 
@@ -121,6 +130,7 @@ public final class VirtualMachineResponse {
         this.createdAt = builder.createdAt;
         this.description = builder.description;
         this.disk = builder.disk;
+        this.disks = Utils.copyList(builder.disks);
         this.harborId = builder.harborId;
         this.id = builder.id;
         this.imageKey = builder.imageKey;
@@ -133,6 +143,8 @@ public final class VirtualMachineResponse {
         this.network = builder.network;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
+        this.portForward = builder.portForward;
+        this.portForwardAllowed = builder.portForwardAllowed;
         this.running = builder.running;
         this.slug = builder.slug;
         this.tags = Utils.copyList(builder.tags);
@@ -164,6 +176,7 @@ public final class VirtualMachineResponse {
         builder.createdAt = createdAt;
         builder.description = description;
         builder.disk = disk;
+        builder.disks = Utils.mutableList(disks);
         builder.harborId = harborId;
         builder.id = id;
         builder.imageKey = imageKey;
@@ -176,6 +189,8 @@ public final class VirtualMachineResponse {
         builder.network = network;
         builder.organizationId = organizationId;
         builder.phase = phase;
+        builder.portForward = portForward;
+        builder.portForwardAllowed = portForwardAllowed;
         builder.running = running;
         builder.slug = slug;
         builder.tags = Utils.mutableList(tags);
@@ -240,6 +255,16 @@ public final class VirtualMachineResponse {
      */
     public String disk() {
         return Utils.required(disk, "disk");
+    }
+
+    /**
+     * The volumes attached as extra disks, in the order the operator reports them. Always present:
+     * a VM with no data disk has an empty list.
+     *
+     * @return the value, never null
+     */
+    public List<VirtualMachineDiskDto> disks() {
+        return Utils.required(disks, "disks");
     }
 
     /**
@@ -351,6 +376,30 @@ public final class VirtualMachineResponse {
     }
 
     /**
+     * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>,
+     * ADR-0062), as the operator last reported it. Tunnels open only while the platform's rules
+     * allow them too. Absent (an older console) reads as off.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForward() {
+        return Optional.ofNullable(portForward);
+    }
+
+    /**
+     * Whether the platform allows port forwarding for this VM's organization: the effective <code>
+     * virtual_machines_port_forward</code> security rule, which folds in the platform-wide <code>
+     * port_forward</code> rule and the availability. Off means a platform administrator must allow
+     * it before the owner's flag (<code>port_forward</code>) can take effect. Read-only, never
+     * accepted as input. An older console does not send it.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForwardAllowed() {
+        return Optional.ofNullable(portForwardAllowed);
+    }
+
+    /**
      * The {@code running} property.
      *
      * @return the value, never null
@@ -438,6 +487,7 @@ public final class VirtualMachineResponse {
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(description, that.description)
                 && Objects.equals(disk, that.disk)
+                && Objects.equals(disks, that.disks)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
                 && Objects.equals(imageKey, that.imageKey)
@@ -450,6 +500,8 @@ public final class VirtualMachineResponse {
                 && Objects.equals(network, that.network)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
+                && Objects.equals(portForward, that.portForward)
+                && Objects.equals(portForwardAllowed, that.portForwardAllowed)
                 && Objects.equals(running, that.running)
                 && Objects.equals(slug, that.slug)
                 && Objects.equals(tags, that.tags)
@@ -468,6 +520,7 @@ public final class VirtualMachineResponse {
                 createdAt,
                 description,
                 disk,
+                disks,
                 harborId,
                 id,
                 imageKey,
@@ -480,6 +533,8 @@ public final class VirtualMachineResponse {
                 network,
                 organizationId,
                 phase,
+                portForward,
+                portForwardAllowed,
                 running,
                 slug,
                 tags,
@@ -504,6 +559,8 @@ public final class VirtualMachineResponse {
                 + description
                 + ", disk="
                 + disk
+                + ", disks="
+                + disks
                 + ", harborId="
                 + harborId
                 + ", id="
@@ -528,6 +585,10 @@ public final class VirtualMachineResponse {
                 + organizationId
                 + ", phase="
                 + phase
+                + ", portForward="
+                + portForward
+                + ", portForwardAllowed="
+                + portForwardAllowed
                 + ", running="
                 + running
                 + ", slug="
@@ -553,6 +614,7 @@ public final class VirtualMachineResponse {
         private OffsetDateTime createdAt;
         private JsonField<String> description = JsonField.missing();
         private String disk;
+        private List<VirtualMachineDiskDto> disks;
         private UUID harborId;
         private UUID id;
         private String imageKey;
@@ -565,6 +627,8 @@ public final class VirtualMachineResponse {
         private VirtualMachineNetworkResponse network;
         private UUID organizationId;
         private JsonField<String> phase = JsonField.missing();
+        private Boolean portForward;
+        private Boolean portForwardAllowed;
         private Boolean running;
         private String slug;
         private List<String> tags;
@@ -640,6 +704,32 @@ public final class VirtualMachineResponse {
          */
         public Builder disk(String disk) {
             this.disk = disk;
+            return this;
+        }
+
+        /**
+         * The volumes attached as extra disks, in the order the operator reports them. Always
+         * present: a VM with no data disk has an empty list.
+         *
+         * @param disks the value
+         * @return this builder
+         */
+        public Builder disks(List<VirtualMachineDiskDto> disks) {
+            this.disks = Utils.mutableList(disks);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code disks}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDisksItem(VirtualMachineDiskDto item) {
+            if (this.disks == null) {
+                this.disks = new ArrayList<>();
+            }
+            this.disks.add(item);
             return this;
         }
 
@@ -776,6 +866,34 @@ public final class VirtualMachineResponse {
         }
 
         /**
+         * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>,
+         * ADR-0062), as the operator last reported it. Tunnels open only while the platform's rules
+         * allow them too. Absent (an older console) reads as off.
+         *
+         * @param portForward the value
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = portForward;
+            return this;
+        }
+
+        /**
+         * Whether the platform allows port forwarding for this VM's organization: the effective
+         * <code>virtual_machines_port_forward</code> security rule, which folds in the
+         * platform-wide <code>port_forward</code> rule and the availability. Off means a platform
+         * administrator must allow it before the owner's flag (<code>port_forward</code>) can take
+         * effect. Read-only, never accepted as input. An older console does not send it.
+         *
+         * @param portForwardAllowed the value
+         * @return this builder
+         */
+        public Builder portForwardAllowed(Boolean portForwardAllowed) {
+            this.portForwardAllowed = portForwardAllowed;
+            return this;
+        }
+
+        /**
          * The {@code running} property.
          *
          * @param running the value
@@ -899,6 +1017,7 @@ public final class VirtualMachineResponse {
             Utils.checkRequired(cpu, "cpu");
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(disk, "disk");
+            Utils.checkRequired(disks, "disks");
             Utils.checkRequired(harborId, "harbor_id");
             Utils.checkRequired(id, "id");
             Utils.checkRequired(imageKey, "image_key");

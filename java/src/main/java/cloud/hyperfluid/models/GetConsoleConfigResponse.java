@@ -80,6 +80,13 @@ public final class GetConsoleConfigResponse {
     @JsonProperty("sapience_api_url")
     private String sapienceApiUrl;
 
+    @JsonProperty("tunnel_base_url")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> tunnelBaseUrl = JsonField.missing();
+
+    @JsonProperty("volume_backups_enabled")
+    private Boolean volumeBackupsEnabled;
+
     @JsonProperty("volume_storage_catalogue")
     private CatalogueMode volumeStorageCatalogue;
 
@@ -104,6 +111,8 @@ public final class GetConsoleConfigResponse {
         this.oidcExpectedAudiences = Utils.copyList(builder.oidcExpectedAudiences);
         this.previewHostSuffix = builder.previewHostSuffix;
         this.sapienceApiUrl = builder.sapienceApiUrl;
+        this.tunnelBaseUrl = builder.tunnelBaseUrl;
+        this.volumeBackupsEnabled = builder.volumeBackupsEnabled;
         this.volumeStorageCatalogue = builder.volumeStorageCatalogue;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -140,6 +149,8 @@ public final class GetConsoleConfigResponse {
         builder.oidcExpectedAudiences = Utils.mutableList(oidcExpectedAudiences);
         builder.previewHostSuffix = previewHostSuffix;
         builder.sapienceApiUrl = sapienceApiUrl;
+        builder.tunnelBaseUrl = tunnelBaseUrl;
+        builder.volumeBackupsEnabled = volumeBackupsEnabled;
         builder.volumeStorageCatalogue = volumeStorageCatalogue;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -306,6 +317,29 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
+     * Public base URL of the port-forward relay (ADR-0062), e.g. <code>
+     * "https://console.example.com"</code>: <code>hfctl port-forward</code> opens <code>
+     * &lt;tunnel_base_url&gt;/tunnel/v1/...</code> on it, as <code>wss://</code>. Absent when port
+     * forwarding is unavailable (the body is then unchanged); a client that finds none uses the
+     * console origin.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> tunnelBaseUrl() {
+        return tunnelBaseUrl.asOptional();
+    }
+
+    /**
+     * The volume backup engine runs (ADR-0063): the console shows the environment's Backups page.
+     * Absent means <code>false</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> volumeBackupsEnabled() {
+        return Optional.ofNullable(volumeBackupsEnabled);
+    }
+
+    /**
      * The {@code volume_storage_catalogue} property.
      *
      * @return the value, empty when unset
@@ -358,6 +392,8 @@ public final class GetConsoleConfigResponse {
                 && Objects.equals(oidcExpectedAudiences, that.oidcExpectedAudiences)
                 && Objects.equals(previewHostSuffix, that.previewHostSuffix)
                 && Objects.equals(sapienceApiUrl, that.sapienceApiUrl)
+                && Objects.equals(tunnelBaseUrl, that.tunnelBaseUrl)
+                && Objects.equals(volumeBackupsEnabled, that.volumeBackupsEnabled)
                 && Objects.equals(volumeStorageCatalogue, that.volumeStorageCatalogue)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -381,6 +417,8 @@ public final class GetConsoleConfigResponse {
                 oidcExpectedAudiences,
                 previewHostSuffix,
                 sapienceApiUrl,
+                tunnelBaseUrl,
+                volumeBackupsEnabled,
                 volumeStorageCatalogue,
                 additionalProperties);
     }
@@ -420,6 +458,10 @@ public final class GetConsoleConfigResponse {
                 + previewHostSuffix
                 + ", sapienceApiUrl="
                 + sapienceApiUrl
+                + ", tunnelBaseUrl="
+                + tunnelBaseUrl
+                + ", volumeBackupsEnabled="
+                + volumeBackupsEnabled
                 + ", volumeStorageCatalogue="
                 + volumeStorageCatalogue
                 + ", additionalProperties="
@@ -445,6 +487,8 @@ public final class GetConsoleConfigResponse {
         private List<String> oidcExpectedAudiences;
         private JsonField<String> previewHostSuffix = JsonField.missing();
         private String sapienceApiUrl;
+        private JsonField<String> tunnelBaseUrl = JsonField.missing();
+        private Boolean volumeBackupsEnabled;
         private CatalogueMode volumeStorageCatalogue;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -681,6 +725,33 @@ public final class GetConsoleConfigResponse {
          */
         public Builder sapienceApiUrl(String sapienceApiUrl) {
             this.sapienceApiUrl = sapienceApiUrl;
+            return this;
+        }
+
+        /**
+         * Public base URL of the port-forward relay (ADR-0062), e.g. <code>
+         * "https://console.example.com"</code>: <code>hfctl port-forward</code> opens <code>
+         * &lt;tunnel_base_url&gt;/tunnel/v1/...</code> on it, as <code>wss://</code>. Absent when
+         * port forwarding is unavailable (the body is then unchanged); a client that finds none
+         * uses the console origin.
+         *
+         * @param tunnelBaseUrl the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder tunnelBaseUrl(String tunnelBaseUrl) {
+            this.tunnelBaseUrl = JsonField.ofNullable(tunnelBaseUrl);
+            return this;
+        }
+
+        /**
+         * The volume backup engine runs (ADR-0063): the console shows the environment's Backups
+         * page. Absent means <code>false</code>.
+         *
+         * @param volumeBackupsEnabled the value
+         * @return this builder
+         */
+        public Builder volumeBackupsEnabled(Boolean volumeBackupsEnabled) {
+            this.volumeBackupsEnabled = volumeBackupsEnabled;
             return this;
         }
 

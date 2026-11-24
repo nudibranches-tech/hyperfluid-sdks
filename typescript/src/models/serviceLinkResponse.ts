@@ -27,6 +27,13 @@ export interface ServiceLinkResponse {
   /** Aggregate readiness from the CRD status conditions. */
   ready: boolean;
   target: ServiceRef;
+  /**
+   * The virtual machine ports the link was created to open, by name. Set on
+   * the create response only: the list and the environment map are served
+   * from the read model, which projects the resolved `ports` below and not
+   * the request.
+   */
+  targetPortNames: string[];
 }
 
 /** Converts `ServiceLinkResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -41,6 +48,7 @@ export const ServiceLinkResponseSerializer = {
         "ports",
         "ready",
         "target",
+        "target_port_names",
       ]),
       consumer: ServiceRefSerializer.parse(
         json["consumer"],
@@ -53,6 +61,12 @@ export const ServiceLinkResponseSerializer = {
       ),
       ready: decodeBoolean(json["ready"], path, "ready"),
       target: ServiceRefSerializer.parse(json["target"], decodePath(path, "target")),
+      targetPortNames: decodeList(
+        json["target_port_names"],
+        path,
+        "target_port_names",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 
@@ -65,6 +79,7 @@ export const ServiceLinkResponseSerializer = {
         "ports",
         "ready",
         "target",
+        "targetPortNames",
       ]),
       consumer: ServiceRefSerializer.serialize(value.consumer),
       harbor: HarborRefSerializer.serialize(value.harbor),
@@ -72,6 +87,7 @@ export const ServiceLinkResponseSerializer = {
       ports: value.ports.map((item: any) => ServiceLinkPortSerializer.serialize(item)),
       ready: value.ready,
       target: ServiceRefSerializer.serialize(value.target),
+      target_port_names: value.targetPortNames,
     };
   },
 };

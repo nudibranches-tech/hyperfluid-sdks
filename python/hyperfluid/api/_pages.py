@@ -38,6 +38,8 @@ from ..models import (
     VirtualMachinesPage,
     VirtualMachineUserResponse,
     VirtualMachineUsersPage,
+    VolumeResponse,
+    VolumesPage,
 )
 from ._pagination import AsyncPage, SyncPage
 
@@ -78,6 +80,8 @@ __all__ = [
     "VirtualMachineUsersListOrganizationVirtualMachineUsersPage",
     "AsyncVirtualMachinesListPage",
     "VirtualMachinesListPage",
+    "AsyncVolumesListPage",
+    "VolumesListPage",
 ]
 
 
@@ -305,3 +309,11 @@ class AsyncVirtualMachinesListPage(
     AsyncPage[VirtualMachineResponse, VirtualMachinesPage], VirtualMachinesPage
 ):
     """A page of :class:`VirtualMachineResponse`, and the :class:`VirtualMachinesPage` response of its request."""
+
+
+class VolumesListPage(SyncPage[VolumeResponse, VolumesPage], VolumesPage):
+    """A page of :class:`VolumeResponse`, and the :class:`VolumesPage` response of its request."""
+
+
+class AsyncVolumesListPage(AsyncPage[VolumeResponse, VolumesPage], VolumesPage):
+    """A page of :class:`VolumeResponse`, and the :class:`VolumesPage` response of its request."""

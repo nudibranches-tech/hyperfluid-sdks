@@ -18,6 +18,9 @@ public interface IBucketsObjectsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IBucketsObjectsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>versions</c> operations.</summary>
+    IBucketsObjectsVersionsApi Versions { get; }
+
     /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
@@ -107,6 +110,9 @@ public interface IBucketsObjectsApi
 /// <summary>The <c>buckets.objects</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IBucketsObjectsApiWithRawResponse
 {
+    /// <summary>The <c>versions</c> operations, returning the status and headers of the response with its body.</summary>
+    IBucketsObjectsVersionsApiWithRawResponse Versions { get; }
+
     /// <summary><see cref="IBucketsObjectsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
@@ -186,12 +192,18 @@ public sealed partial class BucketsObjectsApi : IBucketsObjectsApi
     internal BucketsObjectsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Versions = new(transport);
     }
 
     /// <inheritdoc cref="IBucketsObjectsApi.WithRawResponse"/>
     public BucketsObjectsApiWithRawResponse WithRawResponse { get; }
 
     IBucketsObjectsApiWithRawResponse IBucketsObjectsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IBucketsObjectsApi.Versions"/>
+    public BucketsObjectsVersionsApi Versions { get; }
+
+    IBucketsObjectsVersionsApi IBucketsObjectsApi.Versions => Versions;
 
     /// <inheritdoc/>
     public async Task<BucketObjectListing> ListAsync(
@@ -266,7 +278,13 @@ public sealed class BucketsObjectsApiWithRawResponse : IBucketsObjectsApiWithRaw
     internal BucketsObjectsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Versions = new(transport);
     }
+
+    /// <inheritdoc cref="IBucketsObjectsApiWithRawResponse.Versions"/>
+    public BucketsObjectsVersionsApiWithRawResponse Versions { get; }
+
+    IBucketsObjectsVersionsApiWithRawResponse IBucketsObjectsApiWithRawResponse.Versions => Versions;
 
     /// <inheritdoc/>
     public Task<ApiResponse<BucketObjectListing>> ListAsync(
@@ -370,6 +388,7 @@ public sealed class BucketsObjectsApiWithRawResponse : IBucketsObjectsApiWithRaw
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("key", options.Key);
+        request.AddQuery("version_id", options.VersionId);
         return _transport.SendBinaryAsync(request, requestOptions, cancellationToken);
     }
 

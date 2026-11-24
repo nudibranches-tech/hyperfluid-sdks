@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
   decodeDateTime,
   decodeInteger,
   decodeList,
@@ -53,6 +54,16 @@ export interface DevWorkstationResponse {
    */
   scmSecretId?: string | null | undefined;
   status: DevWorkstationStatusResponse;
+  /**
+   * Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
+   * detail GET and the PATCH only; `null` in list responses.
+   */
+  volumeBackupEnabled?: boolean | null | undefined;
+  /**
+   * The backup target (its name) the workspace points go to, `null` for the platform's
+   * placement. Populated like `volume_backup_enabled`.
+   */
+  volumeBackupTarget?: string | null | undefined;
 }
 
 /** Converts `DevWorkstationResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -74,6 +85,8 @@ export const DevWorkstationResponseSerializer = {
         "repositories",
         "scm_secret_id",
         "status",
+        "volume_backup_enabled",
+        "volume_backup_target",
       ]),
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
@@ -108,6 +121,14 @@ export const DevWorkstationResponseSerializer = {
         json["status"],
         decodePath(path, "status")
       ),
+      volumeBackupEnabled:
+        json["volume_backup_enabled"] != null
+          ? decodeBoolean(json["volume_backup_enabled"], path, "volume_backup_enabled")
+          : json["volume_backup_enabled"],
+      volumeBackupTarget:
+        json["volume_backup_target"] != null
+          ? decodeString(json["volume_backup_target"], path, "volume_backup_target")
+          : json["volume_backup_target"],
     };
   },
 
@@ -127,6 +148,8 @@ export const DevWorkstationResponseSerializer = {
         "repositories",
         "scmSecretId",
         "status",
+        "volumeBackupEnabled",
+        "volumeBackupTarget",
       ]),
       created_at: value.createdAt,
       harbor_id: value.harborId,
@@ -143,6 +166,8 @@ export const DevWorkstationResponseSerializer = {
       ),
       scm_secret_id: value.scmSecretId,
       status: DevWorkstationStatusResponseSerializer.serialize(value.status),
+      volume_backup_enabled: value.volumeBackupEnabled,
+      volume_backup_target: value.volumeBackupTarget,
     };
   },
 };

@@ -50,6 +50,9 @@ import java.util.Objects;
             value = AuditLogEvent.S3GatewayAccessSummary.class,
             name = "s3_gateway_access_summary"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.S3GatewayDelegated.class,
+            name = "s3_gateway_delegated"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.AuthzOrganizationPolicyRevoked.class,
             name = "authz_organization_policy_revoked"),
     @JsonSubTypes.Type(
@@ -99,7 +102,55 @@ import java.util.Objects;
             name = "scm_credential_changed"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.AiAgentMatrixReloginRequested.class,
-            name = "ai_agent_matrix_relogin_requested")
+            name = "ai_agent_matrix_relogin_requested"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.VolumeBackupWorkspaceAccessed.class,
+            name = "volume_backup_workspace_accessed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.VolumeBackupAction.class,
+            name = "volume_backup_action"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ServiceLinkCreated.class,
+            name = "service_link_created"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ServiceLinkDeleted.class,
+            name = "service_link_deleted"),
+    @JsonSubTypes.Type(value = AuditLogEvent.VolumeLifecycle.class, name = "volume_lifecycle"),
+    @JsonSubTypes.Type(value = AuditLogEvent.PortForward.class, name = "port_forward"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ServiceAccountCredentialsIssued.class,
+            name = "service_account_credentials_issued"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamRepositoryRegistered.class,
+            name = "red_team_repository_registered"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamRunRequested.class,
+            name = "red_team_run_requested"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamRunCancelled.class,
+            name = "red_team_run_cancelled"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamFindingTriaged.class,
+            name = "red_team_finding_triaged"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamFindingsExported.class,
+            name = "red_team_findings_exported"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamFindingHandedOff.class,
+            name = "red_team_finding_handed_off"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamSettingsChanged.class,
+            name = "red_team_settings_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.RedTeamScheduleDisabled.class,
+            name = "red_team_schedule_disabled"),
+    @JsonSubTypes.Type(value = AuditLogEvent.BucketCreated.class, name = "bucket_created"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.BucketObjectLockUpdated.class,
+            name = "bucket_object_lock_updated"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.BucketLifecycleUpdated.class,
+            name = "bucket_lifecycle_updated")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -271,6 +322,28 @@ public abstract class AuditLogEvent {
             return (S3GatewayAccessSummary) this;
         }
         throw new IllegalStateException("not the s3_gateway_access_summary variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code s3_gateway_delegated} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isS3GatewayDelegated() {
+        return this instanceof S3GatewayDelegated;
+    }
+
+    /**
+     * This value as the {@code s3_gateway_delegated} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final S3GatewayDelegated asS3GatewayDelegated() {
+        if (this instanceof S3GatewayDelegated) {
+            return (S3GatewayDelegated) this;
+        }
+        throw new IllegalStateException("not the s3_gateway_delegated variant: " + type());
     }
 
     /**
@@ -654,6 +727,405 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code volume_backup_workspace_accessed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVolumeBackupWorkspaceAccessed() {
+        return this instanceof VolumeBackupWorkspaceAccessed;
+    }
+
+    /**
+     * This value as the {@code volume_backup_workspace_accessed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VolumeBackupWorkspaceAccessed asVolumeBackupWorkspaceAccessed() {
+        if (this instanceof VolumeBackupWorkspaceAccessed) {
+            return (VolumeBackupWorkspaceAccessed) this;
+        }
+        throw new IllegalStateException(
+                "not the volume_backup_workspace_accessed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code volume_backup_action} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVolumeBackupAction() {
+        return this instanceof VolumeBackupAction;
+    }
+
+    /**
+     * This value as the {@code volume_backup_action} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VolumeBackupAction asVolumeBackupAction() {
+        if (this instanceof VolumeBackupAction) {
+            return (VolumeBackupAction) this;
+        }
+        throw new IllegalStateException("not the volume_backup_action variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code service_link_created} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isServiceLinkCreated() {
+        return this instanceof ServiceLinkCreated;
+    }
+
+    /**
+     * This value as the {@code service_link_created} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ServiceLinkCreated asServiceLinkCreated() {
+        if (this instanceof ServiceLinkCreated) {
+            return (ServiceLinkCreated) this;
+        }
+        throw new IllegalStateException("not the service_link_created variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code service_link_deleted} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isServiceLinkDeleted() {
+        return this instanceof ServiceLinkDeleted;
+    }
+
+    /**
+     * This value as the {@code service_link_deleted} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ServiceLinkDeleted asServiceLinkDeleted() {
+        if (this instanceof ServiceLinkDeleted) {
+            return (ServiceLinkDeleted) this;
+        }
+        throw new IllegalStateException("not the service_link_deleted variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code volume_lifecycle} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVolumeLifecycle() {
+        return this instanceof VolumeLifecycle;
+    }
+
+    /**
+     * This value as the {@code volume_lifecycle} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VolumeLifecycle asVolumeLifecycle() {
+        if (this instanceof VolumeLifecycle) {
+            return (VolumeLifecycle) this;
+        }
+        throw new IllegalStateException("not the volume_lifecycle variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code port_forward} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isPortForward() {
+        return this instanceof PortForward;
+    }
+
+    /**
+     * This value as the {@code port_forward} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final PortForward asPortForward() {
+        if (this instanceof PortForward) {
+            return (PortForward) this;
+        }
+        throw new IllegalStateException("not the port_forward variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code service_account_credentials_issued} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isServiceAccountCredentialsIssued() {
+        return this instanceof ServiceAccountCredentialsIssued;
+    }
+
+    /**
+     * This value as the {@code service_account_credentials_issued} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ServiceAccountCredentialsIssued asServiceAccountCredentialsIssued() {
+        if (this instanceof ServiceAccountCredentialsIssued) {
+            return (ServiceAccountCredentialsIssued) this;
+        }
+        throw new IllegalStateException(
+                "not the service_account_credentials_issued variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_repository_registered} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamRepositoryRegistered() {
+        return this instanceof RedTeamRepositoryRegistered;
+    }
+
+    /**
+     * This value as the {@code red_team_repository_registered} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamRepositoryRegistered asRedTeamRepositoryRegistered() {
+        if (this instanceof RedTeamRepositoryRegistered) {
+            return (RedTeamRepositoryRegistered) this;
+        }
+        throw new IllegalStateException(
+                "not the red_team_repository_registered variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_run_requested} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamRunRequested() {
+        return this instanceof RedTeamRunRequested;
+    }
+
+    /**
+     * This value as the {@code red_team_run_requested} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamRunRequested asRedTeamRunRequested() {
+        if (this instanceof RedTeamRunRequested) {
+            return (RedTeamRunRequested) this;
+        }
+        throw new IllegalStateException("not the red_team_run_requested variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_run_cancelled} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamRunCancelled() {
+        return this instanceof RedTeamRunCancelled;
+    }
+
+    /**
+     * This value as the {@code red_team_run_cancelled} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamRunCancelled asRedTeamRunCancelled() {
+        if (this instanceof RedTeamRunCancelled) {
+            return (RedTeamRunCancelled) this;
+        }
+        throw new IllegalStateException("not the red_team_run_cancelled variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_finding_triaged} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamFindingTriaged() {
+        return this instanceof RedTeamFindingTriaged;
+    }
+
+    /**
+     * This value as the {@code red_team_finding_triaged} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamFindingTriaged asRedTeamFindingTriaged() {
+        if (this instanceof RedTeamFindingTriaged) {
+            return (RedTeamFindingTriaged) this;
+        }
+        throw new IllegalStateException("not the red_team_finding_triaged variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_findings_exported} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamFindingsExported() {
+        return this instanceof RedTeamFindingsExported;
+    }
+
+    /**
+     * This value as the {@code red_team_findings_exported} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamFindingsExported asRedTeamFindingsExported() {
+        if (this instanceof RedTeamFindingsExported) {
+            return (RedTeamFindingsExported) this;
+        }
+        throw new IllegalStateException("not the red_team_findings_exported variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_finding_handed_off} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamFindingHandedOff() {
+        return this instanceof RedTeamFindingHandedOff;
+    }
+
+    /**
+     * This value as the {@code red_team_finding_handed_off} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamFindingHandedOff asRedTeamFindingHandedOff() {
+        if (this instanceof RedTeamFindingHandedOff) {
+            return (RedTeamFindingHandedOff) this;
+        }
+        throw new IllegalStateException("not the red_team_finding_handed_off variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_settings_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamSettingsChanged() {
+        return this instanceof RedTeamSettingsChanged;
+    }
+
+    /**
+     * This value as the {@code red_team_settings_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamSettingsChanged asRedTeamSettingsChanged() {
+        if (this instanceof RedTeamSettingsChanged) {
+            return (RedTeamSettingsChanged) this;
+        }
+        throw new IllegalStateException("not the red_team_settings_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code red_team_schedule_disabled} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRedTeamScheduleDisabled() {
+        return this instanceof RedTeamScheduleDisabled;
+    }
+
+    /**
+     * This value as the {@code red_team_schedule_disabled} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RedTeamScheduleDisabled asRedTeamScheduleDisabled() {
+        if (this instanceof RedTeamScheduleDisabled) {
+            return (RedTeamScheduleDisabled) this;
+        }
+        throw new IllegalStateException("not the red_team_schedule_disabled variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code bucket_created} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isBucketCreated() {
+        return this instanceof BucketCreated;
+    }
+
+    /**
+     * This value as the {@code bucket_created} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final BucketCreated asBucketCreated() {
+        if (this instanceof BucketCreated) {
+            return (BucketCreated) this;
+        }
+        throw new IllegalStateException("not the bucket_created variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code bucket_object_lock_updated} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isBucketObjectLockUpdated() {
+        return this instanceof BucketObjectLockUpdated;
+    }
+
+    /**
+     * This value as the {@code bucket_object_lock_updated} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final BucketObjectLockUpdated asBucketObjectLockUpdated() {
+        if (this instanceof BucketObjectLockUpdated) {
+            return (BucketObjectLockUpdated) this;
+        }
+        throw new IllegalStateException("not the bucket_object_lock_updated variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code bucket_lifecycle_updated} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isBucketLifecycleUpdated() {
+        return this instanceof BucketLifecycleUpdated;
+    }
+
+    /**
+     * This value as the {@code bucket_lifecycle_updated} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final BucketLifecycleUpdated asBucketLifecycleUpdated() {
+        if (this instanceof BucketLifecycleUpdated) {
+            return (BucketLifecycleUpdated) this;
+        }
+        throw new IllegalStateException("not the bucket_lifecycle_updated variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -745,6 +1217,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitS3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant value);
+
+        /**
+         * Visits the {@code s3_gateway_delegated} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitS3GatewayDelegated(AuditLogEventS3GatewayDelegatedVariant value);
 
         /**
          * Visits the {@code authz_organization_policy_revoked} variant.
@@ -885,6 +1365,152 @@ public abstract class AuditLogEvent {
          */
         R visitAiAgentMatrixReloginRequested(
                 AuditLogEventAiAgentMatrixReloginRequestedVariant value);
+
+        /**
+         * Visits the {@code volume_backup_workspace_accessed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVolumeBackupWorkspaceAccessed(
+                AuditLogEventVolumeBackupWorkspaceAccessedVariant value);
+
+        /**
+         * Visits the {@code volume_backup_action} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVolumeBackupAction(AuditLogEventVolumeBackupActionVariant value);
+
+        /**
+         * Visits the {@code service_link_created} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitServiceLinkCreated(AuditLogEventServiceLinkCreatedVariant value);
+
+        /**
+         * Visits the {@code service_link_deleted} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitServiceLinkDeleted(AuditLogEventServiceLinkDeletedVariant value);
+
+        /**
+         * Visits the {@code volume_lifecycle} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVolumeLifecycle(AuditLogEventVolumeLifecycleVariant value);
+
+        /**
+         * Visits the {@code port_forward} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitPortForward(AuditLogEventPortForwardVariant value);
+
+        /**
+         * Visits the {@code service_account_credentials_issued} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitServiceAccountCredentialsIssued(
+                AuditLogEventServiceAccountCredentialsIssuedVariant value);
+
+        /**
+         * Visits the {@code red_team_repository_registered} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamRepositoryRegistered(AuditLogEventRedTeamRepositoryRegisteredVariant value);
+
+        /**
+         * Visits the {@code red_team_run_requested} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamRunRequested(AuditLogEventRedTeamRunRequestedVariant value);
+
+        /**
+         * Visits the {@code red_team_run_cancelled} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamRunCancelled(AuditLogEventRedTeamRunCancelledVariant value);
+
+        /**
+         * Visits the {@code red_team_finding_triaged} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamFindingTriaged(AuditLogEventRedTeamFindingTriagedVariant value);
+
+        /**
+         * Visits the {@code red_team_findings_exported} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamFindingsExported(AuditLogEventRedTeamFindingsExportedVariant value);
+
+        /**
+         * Visits the {@code red_team_finding_handed_off} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamFindingHandedOff(AuditLogEventRedTeamFindingHandedOffVariant value);
+
+        /**
+         * Visits the {@code red_team_settings_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamSettingsChanged(AuditLogEventRedTeamSettingsChangedVariant value);
+
+        /**
+         * Visits the {@code red_team_schedule_disabled} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRedTeamScheduleDisabled(AuditLogEventRedTeamScheduleDisabledVariant value);
+
+        /**
+         * Visits the {@code bucket_created} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitBucketCreated(AuditLogEventBucketCreatedVariant value);
+
+        /**
+         * Visits the {@code bucket_object_lock_updated} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitBucketObjectLockUpdated(AuditLogEventBucketObjectLockUpdatedVariant value);
+
+        /**
+         * Visits the {@code bucket_lifecycle_updated} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitBucketLifecycleUpdated(AuditLogEventBucketLifecycleUpdatedVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -1414,6 +2040,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitS3GatewayAccessSummary(data);
+        }
+    }
+
+    /** The {@code s3_gateway_delegated} variant. */
+    @JsonTypeName("s3_gateway_delegated")
+    public static final class S3GatewayDelegated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventS3GatewayDelegatedVariant data;
+
+        private S3GatewayDelegated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public S3GatewayDelegated(AuditLogEventS3GatewayDelegatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static S3GatewayDelegated of(AuditLogEventS3GatewayDelegatedVariant data) {
+            return new S3GatewayDelegated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "s3_gateway_delegated";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventS3GatewayDelegatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            S3GatewayDelegated that = (S3GatewayDelegated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "S3GatewayDelegated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitS3GatewayDelegated(data);
         }
     }
 
@@ -2633,6 +3330,1289 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitAiAgentMatrixReloginRequested(data);
+        }
+    }
+
+    /** The {@code volume_backup_workspace_accessed} variant. */
+    @JsonTypeName("volume_backup_workspace_accessed")
+    public static final class VolumeBackupWorkspaceAccessed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVolumeBackupWorkspaceAccessedVariant data;
+
+        private VolumeBackupWorkspaceAccessed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VolumeBackupWorkspaceAccessed(
+                AuditLogEventVolumeBackupWorkspaceAccessedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VolumeBackupWorkspaceAccessed of(
+                AuditLogEventVolumeBackupWorkspaceAccessedVariant data) {
+            return new VolumeBackupWorkspaceAccessed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "volume_backup_workspace_accessed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVolumeBackupWorkspaceAccessedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VolumeBackupWorkspaceAccessed that = (VolumeBackupWorkspaceAccessed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VolumeBackupWorkspaceAccessed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVolumeBackupWorkspaceAccessed(data);
+        }
+    }
+
+    /** The {@code volume_backup_action} variant. */
+    @JsonTypeName("volume_backup_action")
+    public static final class VolumeBackupAction extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVolumeBackupActionVariant data;
+
+        private VolumeBackupAction() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VolumeBackupAction(AuditLogEventVolumeBackupActionVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VolumeBackupAction of(AuditLogEventVolumeBackupActionVariant data) {
+            return new VolumeBackupAction(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "volume_backup_action";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVolumeBackupActionVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VolumeBackupAction that = (VolumeBackupAction) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VolumeBackupAction{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVolumeBackupAction(data);
+        }
+    }
+
+    /** The {@code service_link_created} variant. */
+    @JsonTypeName("service_link_created")
+    public static final class ServiceLinkCreated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventServiceLinkCreatedVariant data;
+
+        private ServiceLinkCreated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ServiceLinkCreated(AuditLogEventServiceLinkCreatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ServiceLinkCreated of(AuditLogEventServiceLinkCreatedVariant data) {
+            return new ServiceLinkCreated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "service_link_created";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventServiceLinkCreatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ServiceLinkCreated that = (ServiceLinkCreated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ServiceLinkCreated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitServiceLinkCreated(data);
+        }
+    }
+
+    /** The {@code service_link_deleted} variant. */
+    @JsonTypeName("service_link_deleted")
+    public static final class ServiceLinkDeleted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventServiceLinkDeletedVariant data;
+
+        private ServiceLinkDeleted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ServiceLinkDeleted(AuditLogEventServiceLinkDeletedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ServiceLinkDeleted of(AuditLogEventServiceLinkDeletedVariant data) {
+            return new ServiceLinkDeleted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "service_link_deleted";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventServiceLinkDeletedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ServiceLinkDeleted that = (ServiceLinkDeleted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ServiceLinkDeleted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitServiceLinkDeleted(data);
+        }
+    }
+
+    /** The {@code volume_lifecycle} variant. */
+    @JsonTypeName("volume_lifecycle")
+    public static final class VolumeLifecycle extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVolumeLifecycleVariant data;
+
+        private VolumeLifecycle() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VolumeLifecycle(AuditLogEventVolumeLifecycleVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VolumeLifecycle of(AuditLogEventVolumeLifecycleVariant data) {
+            return new VolumeLifecycle(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "volume_lifecycle";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVolumeLifecycleVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VolumeLifecycle that = (VolumeLifecycle) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VolumeLifecycle{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVolumeLifecycle(data);
+        }
+    }
+
+    /** The {@code port_forward} variant. */
+    @JsonTypeName("port_forward")
+    public static final class PortForward extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventPortForwardVariant data;
+
+        private PortForward() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public PortForward(AuditLogEventPortForwardVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static PortForward of(AuditLogEventPortForwardVariant data) {
+            return new PortForward(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "port_forward";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventPortForwardVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            PortForward that = (PortForward) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "PortForward{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitPortForward(data);
+        }
+    }
+
+    /** The {@code service_account_credentials_issued} variant. */
+    @JsonTypeName("service_account_credentials_issued")
+    public static final class ServiceAccountCredentialsIssued extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventServiceAccountCredentialsIssuedVariant data;
+
+        private ServiceAccountCredentialsIssued() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ServiceAccountCredentialsIssued(
+                AuditLogEventServiceAccountCredentialsIssuedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ServiceAccountCredentialsIssued of(
+                AuditLogEventServiceAccountCredentialsIssuedVariant data) {
+            return new ServiceAccountCredentialsIssued(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "service_account_credentials_issued";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventServiceAccountCredentialsIssuedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ServiceAccountCredentialsIssued that = (ServiceAccountCredentialsIssued) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ServiceAccountCredentialsIssued{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitServiceAccountCredentialsIssued(data);
+        }
+    }
+
+    /** The {@code red_team_repository_registered} variant. */
+    @JsonTypeName("red_team_repository_registered")
+    public static final class RedTeamRepositoryRegistered extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamRepositoryRegisteredVariant data;
+
+        private RedTeamRepositoryRegistered() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamRepositoryRegistered(AuditLogEventRedTeamRepositoryRegisteredVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamRepositoryRegistered of(
+                AuditLogEventRedTeamRepositoryRegisteredVariant data) {
+            return new RedTeamRepositoryRegistered(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_repository_registered";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamRepositoryRegisteredVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamRepositoryRegistered that = (RedTeamRepositoryRegistered) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamRepositoryRegistered{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamRepositoryRegistered(data);
+        }
+    }
+
+    /** The {@code red_team_run_requested} variant. */
+    @JsonTypeName("red_team_run_requested")
+    public static final class RedTeamRunRequested extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamRunRequestedVariant data;
+
+        private RedTeamRunRequested() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamRunRequested(AuditLogEventRedTeamRunRequestedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamRunRequested of(AuditLogEventRedTeamRunRequestedVariant data) {
+            return new RedTeamRunRequested(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_run_requested";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamRunRequestedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamRunRequested that = (RedTeamRunRequested) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamRunRequested{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamRunRequested(data);
+        }
+    }
+
+    /** The {@code red_team_run_cancelled} variant. */
+    @JsonTypeName("red_team_run_cancelled")
+    public static final class RedTeamRunCancelled extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamRunCancelledVariant data;
+
+        private RedTeamRunCancelled() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamRunCancelled(AuditLogEventRedTeamRunCancelledVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamRunCancelled of(AuditLogEventRedTeamRunCancelledVariant data) {
+            return new RedTeamRunCancelled(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_run_cancelled";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamRunCancelledVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamRunCancelled that = (RedTeamRunCancelled) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamRunCancelled{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamRunCancelled(data);
+        }
+    }
+
+    /** The {@code red_team_finding_triaged} variant. */
+    @JsonTypeName("red_team_finding_triaged")
+    public static final class RedTeamFindingTriaged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamFindingTriagedVariant data;
+
+        private RedTeamFindingTriaged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamFindingTriaged(AuditLogEventRedTeamFindingTriagedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamFindingTriaged of(AuditLogEventRedTeamFindingTriagedVariant data) {
+            return new RedTeamFindingTriaged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_finding_triaged";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamFindingTriagedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamFindingTriaged that = (RedTeamFindingTriaged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamFindingTriaged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamFindingTriaged(data);
+        }
+    }
+
+    /** The {@code red_team_findings_exported} variant. */
+    @JsonTypeName("red_team_findings_exported")
+    public static final class RedTeamFindingsExported extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamFindingsExportedVariant data;
+
+        private RedTeamFindingsExported() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamFindingsExported(AuditLogEventRedTeamFindingsExportedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamFindingsExported of(AuditLogEventRedTeamFindingsExportedVariant data) {
+            return new RedTeamFindingsExported(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_findings_exported";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamFindingsExportedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamFindingsExported that = (RedTeamFindingsExported) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamFindingsExported{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamFindingsExported(data);
+        }
+    }
+
+    /** The {@code red_team_finding_handed_off} variant. */
+    @JsonTypeName("red_team_finding_handed_off")
+    public static final class RedTeamFindingHandedOff extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamFindingHandedOffVariant data;
+
+        private RedTeamFindingHandedOff() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamFindingHandedOff(AuditLogEventRedTeamFindingHandedOffVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamFindingHandedOff of(AuditLogEventRedTeamFindingHandedOffVariant data) {
+            return new RedTeamFindingHandedOff(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_finding_handed_off";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamFindingHandedOffVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamFindingHandedOff that = (RedTeamFindingHandedOff) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamFindingHandedOff{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamFindingHandedOff(data);
+        }
+    }
+
+    /** The {@code red_team_settings_changed} variant. */
+    @JsonTypeName("red_team_settings_changed")
+    public static final class RedTeamSettingsChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamSettingsChangedVariant data;
+
+        private RedTeamSettingsChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamSettingsChanged(AuditLogEventRedTeamSettingsChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamSettingsChanged of(AuditLogEventRedTeamSettingsChangedVariant data) {
+            return new RedTeamSettingsChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_settings_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamSettingsChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamSettingsChanged that = (RedTeamSettingsChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamSettingsChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamSettingsChanged(data);
+        }
+    }
+
+    /** The {@code red_team_schedule_disabled} variant. */
+    @JsonTypeName("red_team_schedule_disabled")
+    public static final class RedTeamScheduleDisabled extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventRedTeamScheduleDisabledVariant data;
+
+        private RedTeamScheduleDisabled() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RedTeamScheduleDisabled(AuditLogEventRedTeamScheduleDisabledVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RedTeamScheduleDisabled of(AuditLogEventRedTeamScheduleDisabledVariant data) {
+            return new RedTeamScheduleDisabled(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "red_team_schedule_disabled";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventRedTeamScheduleDisabledVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RedTeamScheduleDisabled that = (RedTeamScheduleDisabled) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RedTeamScheduleDisabled{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRedTeamScheduleDisabled(data);
+        }
+    }
+
+    /** The {@code bucket_created} variant. */
+    @JsonTypeName("bucket_created")
+    public static final class BucketCreated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventBucketCreatedVariant data;
+
+        private BucketCreated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public BucketCreated(AuditLogEventBucketCreatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static BucketCreated of(AuditLogEventBucketCreatedVariant data) {
+            return new BucketCreated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "bucket_created";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventBucketCreatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            BucketCreated that = (BucketCreated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "BucketCreated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitBucketCreated(data);
+        }
+    }
+
+    /** The {@code bucket_object_lock_updated} variant. */
+    @JsonTypeName("bucket_object_lock_updated")
+    public static final class BucketObjectLockUpdated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventBucketObjectLockUpdatedVariant data;
+
+        private BucketObjectLockUpdated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public BucketObjectLockUpdated(AuditLogEventBucketObjectLockUpdatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static BucketObjectLockUpdated of(AuditLogEventBucketObjectLockUpdatedVariant data) {
+            return new BucketObjectLockUpdated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "bucket_object_lock_updated";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventBucketObjectLockUpdatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            BucketObjectLockUpdated that = (BucketObjectLockUpdated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "BucketObjectLockUpdated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitBucketObjectLockUpdated(data);
+        }
+    }
+
+    /** The {@code bucket_lifecycle_updated} variant. */
+    @JsonTypeName("bucket_lifecycle_updated")
+    public static final class BucketLifecycleUpdated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventBucketLifecycleUpdatedVariant data;
+
+        private BucketLifecycleUpdated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public BucketLifecycleUpdated(AuditLogEventBucketLifecycleUpdatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static BucketLifecycleUpdated of(AuditLogEventBucketLifecycleUpdatedVariant data) {
+            return new BucketLifecycleUpdated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "bucket_lifecycle_updated";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventBucketLifecycleUpdatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            BucketLifecycleUpdated that = (BucketLifecycleUpdated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "BucketLifecycleUpdated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitBucketLifecycleUpdated(data);
         }
     }
 

@@ -12,6 +12,7 @@ from ..models import (
     BackupTargetCrdSpecResponse,
     BackupTargetResponse,
     BackupTargetSourceRequest,
+    BackupTargetVolumePointsResponse,
     CreateBackupTargetCrdRequestBody,
     PatchBackupTargetCrdRequestBody,
 )
@@ -203,6 +204,42 @@ class AsyncBackupTargets(ApiBaseAsync):
             )
         )
 
+    async def list_volume_points(
+        self,
+        organization_id: UUID,
+        backup_target_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BackupTargetVolumePointsResponse:
+        """`GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "backup_target_id": encode_path_param(
+                        "backup_target_id", backup_target_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BackupTargetVolumePointsResponse)
+
     async def list(
         self,
         organization_id: UUID,
@@ -307,6 +344,9 @@ class AsyncBackupTargetsWithRawResponse:
         self.retrieve_crd = async_to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
+        self.list_volume_points = async_to_raw_response_wrapper(
+            resource.list_volume_points
+        )
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
 
@@ -482,6 +522,42 @@ class BackupTargets(ApiBaseSync):
             )
         )
 
+    def list_volume_points(
+        self,
+        organization_id: UUID,
+        backup_target_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BackupTargetVolumePointsResponse:
+        """`GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "backup_target_id": encode_path_param(
+                        "backup_target_id", backup_target_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BackupTargetVolumePointsResponse)
+
     def list(
         self,
         organization_id: UUID,
@@ -586,5 +662,6 @@ class BackupTargetsWithRawResponse:
         self.retrieve_crd = to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)
+        self.list_volume_points = to_raw_response_wrapper(resource.list_volume_points)
         self.list = to_raw_response_wrapper(resource.list)
         self.create_crd = to_raw_response_wrapper(resource.create_crd)

@@ -16,6 +16,7 @@ export const VolumeProduct = {
   DevWorkstation: "DevWorkstation",
   DevWorkstationOci: "DevWorkstationOci",
   CiRunner: "CiRunner",
+  VirtualMachineVolume: "VirtualMachineVolume",
 } as const;
 export type VolumeProduct = (typeof VolumeProduct)[keyof typeof VolumeProduct];
 

@@ -67,6 +67,24 @@ async fn update_crd() {
 }
 
 #[tokio::test]
+async fn list_volume_points() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"restorable_points":-2147483648}"#,
+    );
+    client
+        .backup_targets()
+        .list_volume_points(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/3fa85f64-5717-4562-b3fc-2c963f66afa6/volume-points"]);
+}
+
+#[tokio::test]
 async fn list() {
     let (client, requests) = mock(
         200,

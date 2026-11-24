@@ -49,10 +49,29 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public required string Memory { get; init; }
 
     /// <summary>
-    /// VM name, used as the CRD metadata.name. Must be a valid DNS label.
+    /// VM name, used as the CRD metadata.name and, with a <c>vm-</c> prefix, as the
+    /// name of its in-environment Service. Must be a DNS label of at most 60
+    /// characters.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
+
+    /// <summary>
+    /// The ports the guest serves. Only declared ports are reachable from the
+    /// rest of the environment, and the VM gets a stable address
+    /// (<c>vm-&lt;name&gt;</c>). Absent or empty declares none: the VM is closed to its
+    /// environment until ports are declared.
+    /// </summary>
+    [JsonPropertyName("network_ports")]
+    public IReadOnlyList<VirtualMachinePortDto>? NetworkPorts { get; init; }
+
+    /// <summary>
+    /// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+    /// into the spec, which reads as off. <c>true</c> is refused with 403
+    /// <c>PORT_FORWARD_DISABLED</c> while the platform keeps port forwarding off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
 
     /// <summary>
     /// Whether the VM should be running after creation.
@@ -89,6 +108,8 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         && global::Hyperfluid.Equality.Equal(ImageSourceRef, other.ImageSourceRef)
         && global::Hyperfluid.Equality.Equal(Memory, other.Memory)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(NetworkPorts, other.NetworkPorts)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(UserDataSecretName, other.UserDataSecretName)
@@ -105,6 +126,8 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(ImageSourceRef));
         hash.Add(global::Hyperfluid.Equality.Hash(Memory));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(NetworkPorts));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(UserDataSecretName));

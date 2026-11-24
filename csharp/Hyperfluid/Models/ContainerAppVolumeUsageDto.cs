@@ -14,6 +14,10 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record ContainerAppVolumeUsageDto
 {
+    /// <summary>The <c>backup</c> property.</summary>
+    [JsonPropertyName("backup")]
+    public VolumeBackupCoverageResponse? Backup { get; init; }
+
     /// <summary>
     /// The filesystem's capacity in bytes — a little under <c>size</c>, the
     /// filesystem keeps its own overhead. <c>null</c> without a recent sample.
@@ -94,6 +98,7 @@ public sealed partial record ContainerAppVolumeUsageDto
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ContainerAppVolumeUsageDto? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Backup, other.Backup)
         && global::Hyperfluid.Equality.Equal(CapacityBytes, other.CapacityBytes)
         && global::Hyperfluid.Equality.Equal(ClaimName, other.ClaimName)
         && global::Hyperfluid.Equality.Equal(EffectiveStorageClass, other.EffectiveStorageClass)
@@ -111,6 +116,7 @@ public sealed partial record ContainerAppVolumeUsageDto
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Backup));
         hash.Add(global::Hyperfluid.Equality.Hash(CapacityBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(ClaimName));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveStorageClass));

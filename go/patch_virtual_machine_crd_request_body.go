@@ -9,6 +9,17 @@ type PatchVirtualMachineCrdRequestBody struct {
 	// Optional description (DB-only, not stored in CRD).
 	Description *Nullable[string] `json:"description,omitempty"`
 
+	// The ports the guest serves, replacing the declared ones. Only declared
+	// ports are reachable from the rest of the environment. Absent leaves the
+	// declaration untouched; an empty list closes every port. Takes effect
+	// within seconds, without a restart.
+	NetworkPorts *Nullable[[]VirtualMachinePortDto] `json:"network_ports,omitempty"`
+
+	// Turn port forwarding on (`true`) or off (`false`) for this VM
+	// (ADR-0062). Absent leaves it untouched. `true` is refused with 403
+	// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+	PortForward *Nullable[bool] `json:"port_forward,omitempty"`
+
 	// Set to `true` to detach the installation media of a VM installed from
 	// an installer image. Takes effect at the next restart.
 	RemoveInstallMedia *Nullable[bool] `json:"remove_install_media,omitempty"`
@@ -34,7 +45,7 @@ func (v *PatchVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "remove_install_media", "running", "tags")
+	v.ExtraFields = extraFields(fields, "description", "network_ports", "port_forward", "remove_install_media", "running", "tags")
 	return nil
 }
 

@@ -36,6 +36,10 @@ import { type PersistenceInput, PersistenceInputSerializer } from "./persistence
 import { type ResourceMode, ResourceModeSerializer } from "./resourceMode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 import { type SecretRefInput, SecretRefInputSerializer } from "./secretRefInput.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 
 export interface CreateContainerAppCrdRequestBody {
   /**
@@ -140,6 +144,7 @@ export interface CreateContainerAppCrdRequestBody {
   slug?: string | null | undefined;
   /** Tags shown on the app: at most 20, none blank, each at most 64 characters. */
   tags?: string[] | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `CreateContainerAppCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -177,6 +182,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "secret_refs",
         "slug",
         "tags",
+        "volume_backup",
       ]),
       alertOnSyncFailure:
         json["alert_on_sync_failure"] != null
@@ -350,6 +356,13 @@ export const CreateContainerAppCrdRequestBodySerializer = {
               decodeString(item, p, i)
             )
           : undefined,
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -385,6 +398,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "secretRefs",
         "slug",
         "tags",
+        "volumeBackup",
       ]),
       alert_on_sync_failure: value.alertOnSyncFailure,
       args: value.args,
@@ -462,6 +476,10 @@ export const CreateContainerAppCrdRequestBodySerializer = {
           : undefined,
       slug: value.slug,
       tags: value.tags,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

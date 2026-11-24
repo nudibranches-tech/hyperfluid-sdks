@@ -32,3 +32,9 @@ class ServiceLinkResponse(BaseModel):
     """Aggregate readiness from the CRD status conditions."""
 
     target: ServiceRef
+
+    target_port_names: list[str]
+    """The virtual machine ports the link was created to open, by name. Set on
+    the create response only: the list and the environment map are served
+    from the read model, which projects the resolved `ports` below and not
+    the request."""

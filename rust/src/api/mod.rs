@@ -65,6 +65,7 @@ mod bifrost;
 mod buckets;
 mod buckets_archive_operations;
 mod buckets_objects;
+mod buckets_objects_versions;
 mod changelogs;
 mod check_name_availability;
 mod ci_runners;
@@ -208,6 +209,14 @@ mod pipelines_stats_api;
 mod postgresql_create_postgresql_data_container;
 mod postgresql_get_postgresql_data_container;
 mod quotas;
+mod red_team;
+mod red_team_findings;
+mod red_team_repositories;
+mod red_team_runs;
+mod red_team_runs_coverage;
+mod red_team_runs_findings;
+mod red_team_schedules;
+mod red_team_settings;
 mod redeem_invitation;
 mod register_invitation;
 mod registries;
@@ -250,7 +259,10 @@ mod user_attributes;
 mod verify_signup_request;
 mod virtual_machine_users;
 mod virtual_machines;
+mod virtual_machines_disks;
 mod volume_backends;
+mod volume_backups;
+mod volumes;
 mod workload_security;
 mod workload_security_cve_policies;
 mod workload_security_cve_policies_rules;
@@ -313,6 +325,10 @@ pub use self::{
         BucketsObjects, BucketsObjectsDeleteOptions, BucketsObjectsDeletePrefixOptions,
         BucketsObjectsDownloadOptions, BucketsObjectsListOptions, BucketsObjectsUploadOptions,
     },
+    buckets_objects_versions::{
+        BucketsObjectsVersions, BucketsObjectsVersionsDeleteOptions,
+        BucketsObjectsVersionsListOptions, BucketsObjectsVersionsRestoreOptions,
+    },
     changelogs::Changelogs,
     check_name_availability::CheckNameAvailability,
     ci_runners::CiRunners,
@@ -324,7 +340,7 @@ pub use self::{
         ContainerApps, ContainerAppsCheckCustomDomainAvailabilityOptions,
         ContainerAppsRetrievePlatformUrlOptions,
     },
-    container_apps_crd::ContainerAppsCrd,
+    container_apps_crd::{ContainerAppsCrd, ContainerAppsCrdDeleteOptions},
     container_apps_git_source::ContainerAppsGitSource,
     container_apps_git_source_container_apps::ContainerAppsGitSourceContainerApps,
     container_apps_git_source_container_apps_image_source::{
@@ -349,7 +365,7 @@ pub use self::{
     data_docks_catalog::DataDocksCatalog,
     decisions::Decisions,
     decline_invitation::DeclineInvitation,
-    dev_workstations::DevWorkstations,
+    dev_workstations::{DevWorkstations, DevWorkstationsDeleteDevWorkstationOptions},
     dev_workstations_agent_chat::DevWorkstationsAgentChat,
     dev_workstations_agent_chat_files::{
         DevWorkstationsAgentChatFiles, DevWorkstationsAgentChatFilesFindOptions,
@@ -494,7 +510,10 @@ pub use self::{
         MonitoringDevWorkstations, MonitoringDevWorkstationsListLogsOptions,
         MonitoringDevWorkstationsListMetricsOptions,
     },
-    monitoring_harbors::{MonitoringHarbors, MonitoringHarborsRetrieveContainerAppsUsageOptions},
+    monitoring_harbors::{
+        MonitoringHarbors, MonitoringHarborsRetrieveContainerAppsUsageOptions,
+        MonitoringHarborsRetrieveVirtualMachinesUsageOptions,
+    },
     monitoring_harbors_github_runners::{
         MonitoringHarborsGithubRunners, MonitoringHarborsGithubRunnersListEgressFlowsOptions,
         MonitoringHarborsGithubRunnersListLogsOptions,
@@ -561,6 +580,16 @@ pub use self::{
     postgresql_create_postgresql_data_container::PostgresqlCreatePostgresqlDataContainer,
     postgresql_get_postgresql_data_container::PostgresqlGetPostgresqlDataContainer,
     quotas::Quotas,
+    red_team::RedTeam,
+    red_team_findings::{RedTeamFindings, RedTeamFindingsListOptions},
+    red_team_repositories::{RedTeamRepositories, RedTeamRepositoriesRetrieveTrendOptions},
+    red_team_runs::{RedTeamRuns, RedTeamRunsListOptions},
+    red_team_runs_coverage::RedTeamRunsCoverage,
+    red_team_runs_findings::{
+        RedTeamRunsFindings, RedTeamRunsFindingsRetrieveHandoffPromptOptions,
+    },
+    red_team_schedules::RedTeamSchedules,
+    red_team_settings::RedTeamSettings,
     redeem_invitation::RedeemInvitation,
     register_invitation::RegisterInvitation,
     registries::Registries,
@@ -622,7 +651,15 @@ pub use self::{
         VirtualMachineUsers, VirtualMachineUsersListOrganizationVirtualMachineUsersOptions,
     },
     virtual_machines::{VirtualMachines, VirtualMachinesListOptions},
+    virtual_machines_disks::VirtualMachinesDisks,
     volume_backends::{VolumeBackends, VolumeBackendsListOptions},
+    volume_backups::{
+        VolumeBackups, VolumeBackupsListOptions,
+        VolumeBackupsListOrganizationHarborVolumeBackupCoverageOptions,
+        VolumeBackupsListOrganizationHarborVolumeRestoresOptions,
+        VolumeBackupsRetrieveOrganizationHarborVolumeBackupAlignmentOptions,
+    },
+    volumes::{Volumes, VolumesListOptions},
     workload_security::{WorkloadSecurity, WorkloadSecurityListRestartsOptions},
     workload_security_cve_policies::{
         WorkloadSecurityCvePolicies, WorkloadSecurityCvePoliciesListEnforcementsOptions,
@@ -824,6 +861,14 @@ pub(crate) mod pages {
         models::VirtualMachinesPage,
         models::VirtualMachineResponse,
     > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static VOLUMES_LIST: Fields<models::VolumesPage, models::VolumeResponse> = Fields {
         items: |page| Some(&page.data),
         items_mut: |page| Some(&mut page.data),
         next_cursor: None,

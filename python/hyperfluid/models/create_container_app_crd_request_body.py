@@ -23,6 +23,7 @@ if t.TYPE_CHECKING:
     from .resource_mode import ResourceMode, ResourceModeLiteral
     from .resource_tier import ResourceTier, ResourceTierLiteral
     from .secret_ref_input import SecretRefInput, SecretRefInputParam
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -140,6 +141,8 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     tags: list[str] | None = None
     """Tags shown on the app: at most 20, none blank, each at most 64 characters."""
 
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
+
 
 class _CreateContainerAppCrdRequestBodyParamRequired(t.TypedDict):
     enabled: bool
@@ -252,3 +255,5 @@ class CreateContainerAppCrdRequestBodyParam(
 
     tags: list[str]
     """Tags shown on the app: at most 20, none blank, each at most 64 characters."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

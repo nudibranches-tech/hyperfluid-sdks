@@ -72,6 +72,14 @@ public final class DevWorkstationResponse {
     @JsonProperty("status")
     private DevWorkstationStatusResponse status;
 
+    @JsonProperty("volume_backup_enabled")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> volumeBackupEnabled = JsonField.missing();
+
+    @JsonProperty("volume_backup_target")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackupTarget = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private DevWorkstationResponse() {}
@@ -90,6 +98,8 @@ public final class DevWorkstationResponse {
         this.repositories = Utils.copyList(builder.repositories);
         this.scmSecretId = builder.scmSecretId;
         this.status = builder.status;
+        this.volumeBackupEnabled = builder.volumeBackupEnabled;
+        this.volumeBackupTarget = builder.volumeBackupTarget;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -122,6 +132,8 @@ public final class DevWorkstationResponse {
         builder.repositories = Utils.mutableList(repositories);
         builder.scmSecretId = scmSecretId;
         builder.status = status;
+        builder.volumeBackupEnabled = volumeBackupEnabled;
+        builder.volumeBackupTarget = volumeBackupTarget;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -253,6 +265,26 @@ public final class DevWorkstationResponse {
     }
 
     /**
+     * Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the detail
+     * GET and the PATCH only; <code>null</code> in list responses.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> volumeBackupEnabled() {
+        return volumeBackupEnabled.asOptional();
+    }
+
+    /**
+     * The backup target (its name) the workspace points go to, <code>null</code> for the platform's
+     * placement. Populated like <code>volume_backup_enabled</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackupTarget() {
+        return volumeBackupTarget.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -293,6 +325,8 @@ public final class DevWorkstationResponse {
                 && Objects.equals(repositories, that.repositories)
                 && Objects.equals(scmSecretId, that.scmSecretId)
                 && Objects.equals(status, that.status)
+                && Objects.equals(volumeBackupEnabled, that.volumeBackupEnabled)
+                && Objects.equals(volumeBackupTarget, that.volumeBackupTarget)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -312,6 +346,8 @@ public final class DevWorkstationResponse {
                 repositories,
                 scmSecretId,
                 status,
+                volumeBackupEnabled,
+                volumeBackupTarget,
                 additionalProperties);
     }
 
@@ -344,6 +380,10 @@ public final class DevWorkstationResponse {
                 + scmSecretId
                 + ", status="
                 + status
+                + ", volumeBackupEnabled="
+                + volumeBackupEnabled
+                + ", volumeBackupTarget="
+                + volumeBackupTarget
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -364,6 +404,8 @@ public final class DevWorkstationResponse {
         private List<WorkstationRepositoryResponse> repositories;
         private JsonField<UUID> scmSecretId = JsonField.missing();
         private DevWorkstationStatusResponse status;
+        private JsonField<Boolean> volumeBackupEnabled = JsonField.missing();
+        private JsonField<String> volumeBackupTarget = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -545,6 +587,30 @@ public final class DevWorkstationResponse {
          */
         public Builder status(DevWorkstationStatusResponse status) {
             this.status = status;
+            return this;
+        }
+
+        /**
+         * Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the
+         * detail GET and the PATCH only; <code>null</code> in list responses.
+         *
+         * @param volumeBackupEnabled the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupEnabled(Boolean volumeBackupEnabled) {
+            this.volumeBackupEnabled = JsonField.ofNullable(volumeBackupEnabled);
+            return this;
+        }
+
+        /**
+         * The backup target (its name) the workspace points go to, <code>null</code> for the
+         * platform's placement. Populated like <code>volume_backup_enabled</code>.
+         *
+         * @param volumeBackupTarget the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupTarget(String volumeBackupTarget) {
+            this.volumeBackupTarget = JsonField.ofNullable(volumeBackupTarget);
             return this;
         }
 

@@ -24,8 +24,21 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// Guest memory, e.g. "4Gi".
 	Memory string `json:"memory"`
 
-	// VM name, used as the CRD metadata.name. Must be a valid DNS label.
+	// VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the
+	// name of its in-environment Service. Must be a DNS label of at most 60
+	// characters.
 	Name string `json:"name"`
+
+	// The ports the guest serves. Only declared ports are reachable from the
+	// rest of the environment, and the VM gets a stable address
+	// (`vm-<name>`). Absent or empty declares none: the VM is closed to its
+	// environment until ports are declared.
+	NetworkPorts []VirtualMachinePortDto `json:"network_ports,omitempty"`
+
+	// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
+	// into the spec, which reads as off. `true` is refused with 403
+	// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+	PortForward *bool `json:"port_forward,omitempty"`
 
 	// Whether the VM should be running after creation.
 	Running *bool `json:"running,omitempty"`
@@ -52,7 +65,7 @@ func (v *CreateVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "cpu", "description", "disk", "image_key", "image_source_ref", "memory", "name", "running", "tags", "user_data_secret_name")
+	v.ExtraFields = extraFields(fields, "cpu", "description", "disk", "image_key", "image_source_ref", "memory", "name", "network_ports", "port_forward", "running", "tags", "user_data_secret_name")
 	return nil
 }
 

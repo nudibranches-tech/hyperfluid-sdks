@@ -7,6 +7,8 @@ pub struct OpaDecisionLog {
 
     pub decision_id: String,
 
+    pub delegated: Option<std::collections::HashMap<String, serde_json::Value>>,
+
     pub erased: Option<Vec<String>>,
 
     pub gate: Option<std::collections::HashMap<String, serde_json::Value>>,
@@ -58,6 +60,7 @@ impl OpaDecisionLog {
         Self {
             bundles: None,
             decision_id: decision_id.into(),
+            delegated: None,
             erased: None,
             gate: None,
             gateway: None,
@@ -85,44 +88,46 @@ impl crate::models::codec::Decode for OpaDecisionLog {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("bundles")?;
         let field_1 = fields.required("decision_id")?;
-        let field_2 = fields.optional("erased")?;
-        let field_3 = fields.optional("gate")?;
-        let field_4 = fields.optional("gateway")?;
-        let field_5 = fields.optional("input")?;
-        let field_6 = fields.required("labels")?;
-        let field_7 = fields.optional("masked")?;
-        let field_8 = fields.optional("metrics")?;
-        let field_9 = fields.optional("nd_builtin_cache")?;
-        let field_10 = fields.required("path")?;
-        let field_11 = fields.optional("query")?;
-        let field_12 = fields.optional("req_id")?;
-        let field_13 = fields.optional("request_context")?;
-        let field_14 = fields.required("requested_by")?;
-        let field_15 = fields.optional("result")?;
-        let field_16 = fields.optional("span_id")?;
-        let field_17 = fields.required("timestamp")?;
-        let field_18 = fields.optional("trace_id")?;
+        let field_2 = fields.optional("delegated")?;
+        let field_3 = fields.optional("erased")?;
+        let field_4 = fields.optional("gate")?;
+        let field_5 = fields.optional("gateway")?;
+        let field_6 = fields.optional("input")?;
+        let field_7 = fields.required("labels")?;
+        let field_8 = fields.optional("masked")?;
+        let field_9 = fields.optional("metrics")?;
+        let field_10 = fields.optional("nd_builtin_cache")?;
+        let field_11 = fields.required("path")?;
+        let field_12 = fields.optional("query")?;
+        let field_13 = fields.optional("req_id")?;
+        let field_14 = fields.optional("request_context")?;
+        let field_15 = fields.required("requested_by")?;
+        let field_16 = fields.optional("result")?;
+        let field_17 = fields.optional("span_id")?;
+        let field_18 = fields.required("timestamp")?;
+        let field_19 = fields.optional("trace_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             bundles: field_0,
             decision_id: field_1,
-            erased: field_2,
-            gate: field_3,
-            gateway: field_4,
-            input: field_5,
-            labels: field_6,
-            masked: field_7,
-            metrics: field_8,
-            nd_builtin_cache: field_9,
-            path: field_10,
-            query: field_11,
-            req_id: field_12,
-            request_context: field_13,
-            requested_by: field_14,
-            result: field_15,
-            span_id: field_16,
-            timestamp: field_17,
-            trace_id: field_18,
+            delegated: field_2,
+            erased: field_3,
+            gate: field_4,
+            gateway: field_5,
+            input: field_6,
+            labels: field_7,
+            masked: field_8,
+            metrics: field_9,
+            nd_builtin_cache: field_10,
+            path: field_11,
+            query: field_12,
+            req_id: field_13,
+            request_context: field_14,
+            requested_by: field_15,
+            result: field_16,
+            span_id: field_17,
+            timestamp: field_18,
+            trace_id: field_19,
             extra: rest,
         })
     }
@@ -135,6 +140,7 @@ impl crate::models::codec::Encode for OpaDecisionLog {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "bundles", &self.bundles)?;
         out.put("decision_id", &self.decision_id)?;
+        crate::models::codec::put_some(out, "delegated", &self.delegated)?;
         crate::models::codec::put_some(out, "erased", &self.erased)?;
         crate::models::codec::put_some(out, "gate", &self.gate)?;
         crate::models::codec::put_some(out, "gateway", &self.gateway)?;

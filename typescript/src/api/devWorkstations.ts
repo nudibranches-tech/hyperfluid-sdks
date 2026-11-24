@@ -37,6 +37,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `deleteDevWorkstation`. */
+export interface DevWorkstationsDeleteDevWorkstationOptions {
+  /**
+   * Delete the workstation without taking the final restore point of its workspace
+   * (ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`.
+   */
+  skipFinalBackup?: boolean | undefined;
+}
+
 /** The dev workstations operations, reached through the client's `devWorkstations`. */
 export class DevWorkstations {
   private _terminals?: DevWorkstationsTerminals;
@@ -100,11 +109,13 @@ export class DevWorkstations {
   /** `DELETE /api/dev/workstations/{id}`. */
   public deleteDevWorkstation(
     id: string,
+    options?: DevWorkstationsDeleteDevWorkstationOptions,
     requestOptions?: RequestOptions
   ): APIPromise<void> {
     const request = new HyperfluidRequest("DELETE", "/api/dev/workstations/{id}");
 
     request.setStyledPathParam("id", id, "simple", false);
+    request.setQueryParam("skip_final_backup", options?.skipFinalBackup);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 

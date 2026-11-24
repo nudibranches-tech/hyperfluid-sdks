@@ -7,13 +7,30 @@ import { decodeString } from "../decode.js";
  * (a sellable entitlement under a Helm kill switch, with plan defaults), a
  * security policy is posture: it tightens or relaxes how a product behaves,
  * is set by platform admins only, and resolves as
- * `org override ?? platform default ?? built-in default`.
+ * `org override ?? platform default ?? built-in default` for an
+ * [`Organization`](SecurityPolicyScope::Organization)-scoped rule, or
+ * `platform default ?? built-in default` for a
+ * [`Platform`](SecurityPolicyScope::Platform)-scoped one. A `Bool` rule is then
+ * folded with what it [`requires`](SecurityPolicy::requires) and with whether
+ * its path is [available](SecurityPolicy::is_available): it is effective only
+ * when all of them allow it.
  */
 export const SecurityPolicy = {
   ContainerAppsGitAutoSync: "container_apps_git_auto_sync",
   ContainerAppsCommandOverride: "container_apps_command_override",
   InvitationLinks: "invitation_links",
   DevWorkstationsServiceLinkConsumer: "dev_workstations_service_link_consumer",
+  PortForward: "port_forward",
+  VirtualMachinesPortForward: "virtual_machines_port_forward",
+  RedTeamAllowedModels: "red_team_allowed_models",
+  RedTeamMaxProfile: "red_team_max_profile",
+  RedTeamBranchRuns: "red_team_branch_runs",
+  RedTeamScheduledRuns: "red_team_scheduled_runs",
+  RedTeamServiceAccountRuns: "red_team_service_account_runs",
+  RedTeamPublicRepositories: "red_team_public_repositories",
+  RedTeamFindingsExport: "red_team_findings_export",
+  RedTeamFixHandoff: "red_team_fix_handoff",
+  VolumeBackupsRequired: "volume_backups_required",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

@@ -29,6 +29,11 @@ type VirtualMachines struct {
 	client *Client
 }
 
+// Disks returns the disks API.
+func (a *VirtualMachines) Disks() *VirtualMachinesDisks {
+	return &VirtualMachinesDisks{client: a.client}
+}
+
 // fetchList sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines and decodes the response, for [VirtualMachines.List].
 func (a *VirtualMachines) fetchList(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *VirtualMachinesListOptions, opts ...RequestOption) (*VirtualMachinesPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines", opts)
@@ -134,6 +139,7 @@ func (a *VirtualMachines) CreateCrd(ctx context.Context, organizationID uuid.UUI
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createVirtualMachineCrdRequestBody)
@@ -187,6 +193,7 @@ func (a *VirtualMachines) DeleteCrd(ctx context.Context, organizationID uuid.UUI
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }
@@ -201,6 +208,7 @@ func (a *VirtualMachines) UpdateCrd(ctx context.Context, organizationID uuid.UUI
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(patchVirtualMachineCrdRequestBody)

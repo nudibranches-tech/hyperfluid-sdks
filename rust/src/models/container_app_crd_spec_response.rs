@@ -153,6 +153,14 @@ pub struct ContainerAppCrdSpecResponse {
     /// check.
     pub tag_is_floating: bool,
 
+    /// Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or
+    /// always for the source-control forge.
+    pub volume_backup_enabled: Option<bool>,
+
+    /// The backup target (its name) the app's volume points go to, `null` for the platform's
+    /// placement. Never set for the source-control forge.
+    pub volume_backup_target: Option<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -217,6 +225,8 @@ impl ContainerAppCrdSpecResponse {
             rightsizing: None,
             secret_refs,
             tag_is_floating,
+            volume_backup_enabled: None,
+            volume_backup_target: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -263,6 +273,8 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
         let field_35 = fields.optional("rightsizing")?;
         let field_36 = fields.required("secret_refs")?;
         let field_37 = fields.required("tag_is_floating")?;
+        let field_38 = fields.optional("volume_backup_enabled")?;
+        let field_39 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -303,6 +315,8 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
             rightsizing: field_35,
             secret_refs: field_36,
             tag_is_floating: field_37,
+            volume_backup_enabled: field_38,
+            volume_backup_target: field_39,
             extra: rest,
         })
     }
@@ -355,6 +369,8 @@ impl crate::models::codec::Encode for ContainerAppCrdSpecResponse {
         crate::models::codec::put_some(out, "rightsizing", &self.rightsizing)?;
         out.put("secret_refs", &self.secret_refs)?;
         out.put("tag_is_floating", &self.tag_is_floating)?;
+        crate::models::codec::put_some(out, "volume_backup_enabled", &self.volume_backup_enabled)?;
+        crate::models::codec::put_some(out, "volume_backup_target", &self.volume_backup_target)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

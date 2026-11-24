@@ -23,6 +23,8 @@ public final class BucketsObjects {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final BucketsObjectsVersions versions;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -31,6 +33,8 @@ public final class BucketsObjects {
     public BucketsObjects(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.versions = new BucketsObjectsVersions(client);
     }
 
     /**
@@ -40,6 +44,15 @@ public final class BucketsObjects {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code versions} operations.
+     *
+     * @return the operations
+     */
+    public BucketsObjectsVersions versions() {
+        return versions;
     }
 
     /**
@@ -195,7 +208,29 @@ public final class BucketsObjects {
      * @return the response body, streamed as it arrives: close it
      */
     public BinaryResponse download(final UUID harborId, final String bucketName, final String key) {
-        return download(harborId, bucketName, key, RequestOptions.none());
+        return download(
+                harborId,
+                bucketName,
+                key,
+                BucketsObjectsDownloadOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param key the {@code key} required parameter
+     * @param options the optional parameters
+     * @return the response body, streamed as it arrives: close it
+     */
+    public BinaryResponse download(
+            final UUID harborId,
+            final String bucketName,
+            final String key,
+            final BucketsObjectsDownloadOptions options) {
+        return download(harborId, bucketName, key, options, RequestOptions.none());
     }
 
     /**
@@ -212,17 +247,39 @@ public final class BucketsObjects {
             final String bucketName,
             final String key,
             final RequestOptions requestOptions) {
-        return exchangeDownload(harborId, bucketName, key, requestOptions).send();
+        return download(
+                harborId, bucketName, key, BucketsObjectsDownloadOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param bucketName the {@code bucket_name} path parameter
+     * @param key the {@code key} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, streamed as it arrives: close it
+     */
+    public BinaryResponse download(
+            final UUID harborId,
+            final String bucketName,
+            final String key,
+            final BucketsObjectsDownloadOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeDownload(harborId, bucketName, key, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<BinaryResponse> exchangeDownload(
             final UUID harborId,
             final String bucketName,
             final String key,
+            final BucketsObjectsDownloadOptions options,
             final RequestOptions requestOptions) {
         Objects.requireNonNull(harborId, "harbor_id");
         Objects.requireNonNull(bucketName, "bucket_name");
         Objects.requireNonNull(key, "key");
+        Objects.requireNonNull(options, "options");
         HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/harbors")
@@ -235,6 +292,10 @@ public final class BucketsObjects {
                         .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
                         .addPathSegments("objects/download");
         url.addQueryParameter("key", key);
+        String value2 = options.versionId().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("version_id", value2);
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
                 .options(requestOptions)
@@ -362,6 +423,15 @@ public final class BucketsObjects {
         private WithRawResponse() {}
 
         /**
+         * The {@code versions} operations.
+         *
+         * @return the operations
+         */
+        public BucketsObjectsVersions.WithRawResponse versions() {
+            return BucketsObjects.this.versions.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
          *
          * @param harborId the {@code harbor_id} path parameter
@@ -462,7 +532,29 @@ public final class BucketsObjects {
          */
         public ApiResponse<BinaryResponse> download(
                 final UUID harborId, final String bucketName, final String key) {
-            return download(harborId, bucketName, key, RequestOptions.none());
+            return download(
+                    harborId,
+                    bucketName,
+                    key,
+                    BucketsObjectsDownloadOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param key the {@code key} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<BinaryResponse> download(
+                final UUID harborId,
+                final String bucketName,
+                final String key,
+                final BucketsObjectsDownloadOptions options) {
+            return download(harborId, bucketName, key, options, RequestOptions.none());
         }
 
         /**
@@ -479,8 +571,32 @@ public final class BucketsObjects {
                 final String bucketName,
                 final String key,
                 final RequestOptions requestOptions) {
+            return download(
+                    harborId,
+                    bucketName,
+                    key,
+                    BucketsObjectsDownloadOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param bucketName the {@code bucket_name} path parameter
+         * @param key the {@code key} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BinaryResponse> download(
+                final UUID harborId,
+                final String bucketName,
+                final String key,
+                final BucketsObjectsDownloadOptions options,
+                final RequestOptions requestOptions) {
             return BucketsObjects.this
-                    .exchangeDownload(harborId, bucketName, key, requestOptions)
+                    .exchangeDownload(harborId, bucketName, key, options, requestOptions)
                     .sendRaw();
         }
 

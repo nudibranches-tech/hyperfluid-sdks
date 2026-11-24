@@ -13,8 +13,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -27,8 +29,16 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateHfBucketRequest {
+    @JsonProperty("lifecycle")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<LifecycleRuleInput>> lifecycle = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
+
+    @JsonProperty("object_lock")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ObjectLockInput> objectLock = JsonField.missing();
 
     @JsonProperty("quota_gb")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -37,6 +47,14 @@ public final class CreateHfBucketRequest {
     @JsonProperty("sensitivity")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> sensitivity = JsonField.missing();
+
+    @JsonProperty("tags")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<BucketTagInput>> tags = JsonField.missing();
+
+    @JsonProperty("versioning")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> versioning = JsonField.missing();
 
     @JsonProperty("zone_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -47,9 +65,13 @@ public final class CreateHfBucketRequest {
     private CreateHfBucketRequest() {}
 
     private CreateHfBucketRequest(Builder builder) {
+        this.lifecycle = builder.lifecycle.map(Utils::copyList);
         this.name = builder.name;
+        this.objectLock = builder.objectLock;
         this.quotaGb = builder.quotaGb;
         this.sensitivity = builder.sensitivity;
+        this.tags = builder.tags.map(Utils::copyList);
+        this.versioning = builder.versioning;
         this.zoneId = builder.zoneId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -70,12 +92,27 @@ public final class CreateHfBucketRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.lifecycle = lifecycle.map(Utils::mutableList);
         builder.name = name;
+        builder.objectLock = objectLock;
         builder.quotaGb = quotaGb;
         builder.sensitivity = sensitivity;
+        builder.tags = tags.map(Utils::mutableList);
+        builder.versioning = versioning;
         builder.zoneId = zoneId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Lifecycle rules. Omitted or empty writes nothing. Needs <code>bucket:update</code>, plus
+     * <code>bucket:protection_update</code> for a rule that deletes previous versions or expires
+     * anything on a locked bucket.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<LifecycleRuleInput>> lifecycle() {
+        return lifecycle.asOptional();
     }
 
     /**
@@ -86,6 +123,15 @@ public final class CreateHfBucketRequest {
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * The {@code object_lock} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ObjectLockInput> objectLock() {
+        return objectLock.asOptional();
     }
 
     /**
@@ -108,6 +154,26 @@ public final class CreateHfBucketRequest {
      */
     public Optional<String> sensitivity() {
         return sensitivity.asOptional();
+    }
+
+    /**
+     * Bucket tags. Omitted or empty writes nothing. Needs <code>bucket:update</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<BucketTagInput>> tags() {
+        return tags.asOptional();
+    }
+
+    /**
+     * <code>true</code> turns object versioning on from the first write; omitted or <code>false
+     * </code> writes nothing. Needs <code>bucket:protection_update</code> on the bucket. Versioning
+     * cannot be removed later, only suspended.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> versioning() {
+        return versioning.asOptional();
     }
 
     /**
@@ -148,27 +214,48 @@ public final class CreateHfBucketRequest {
             return false;
         }
         CreateHfBucketRequest that = (CreateHfBucketRequest) o;
-        return Objects.equals(name, that.name)
+        return Objects.equals(lifecycle, that.lifecycle)
+                && Objects.equals(name, that.name)
+                && Objects.equals(objectLock, that.objectLock)
                 && Objects.equals(quotaGb, that.quotaGb)
                 && Objects.equals(sensitivity, that.sensitivity)
+                && Objects.equals(tags, that.tags)
+                && Objects.equals(versioning, that.versioning)
                 && Objects.equals(zoneId, that.zoneId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, quotaGb, sensitivity, zoneId, additionalProperties);
+        return Objects.hash(
+                lifecycle,
+                name,
+                objectLock,
+                quotaGb,
+                sensitivity,
+                tags,
+                versioning,
+                zoneId,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateHfBucketRequest{"
-                + "name="
+                + "lifecycle="
+                + lifecycle
+                + ", name="
                 + name
+                + ", objectLock="
+                + objectLock
                 + ", quotaGb="
                 + quotaGb
                 + ", sensitivity="
                 + sensitivity
+                + ", tags="
+                + tags
+                + ", versioning="
+                + versioning
                 + ", zoneId="
                 + zoneId
                 + ", additionalProperties="
@@ -178,13 +265,46 @@ public final class CreateHfBucketRequest {
 
     /** Builds {@link CreateHfBucketRequest}. */
     public static final class Builder {
+        private JsonField<List<LifecycleRuleInput>> lifecycle = JsonField.missing();
         private String name;
+        private JsonField<ObjectLockInput> objectLock = JsonField.missing();
         private JsonField<Integer> quotaGb = JsonField.missing();
         private JsonField<String> sensitivity = JsonField.missing();
+        private JsonField<List<BucketTagInput>> tags = JsonField.missing();
+        private JsonField<Boolean> versioning = JsonField.missing();
         private JsonField<String> zoneId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Lifecycle rules. Omitted or empty writes nothing. Needs <code>bucket:update</code>, plus
+         * <code>bucket:protection_update</code> for a rule that deletes previous versions or
+         * expires anything on a locked bucket.
+         *
+         * @param lifecycle the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder lifecycle(List<LifecycleRuleInput> lifecycle) {
+            this.lifecycle = JsonField.ofNullable(Utils.mutableList(lifecycle));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code lifecycle}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addLifecycleItem(LifecycleRuleInput item) {
+            List<LifecycleRuleInput> items = this.lifecycle.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.lifecycle = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
 
         /**
          * On an <code>s3</code>-driver zone this is the suffix only: the console prepends the
@@ -195,6 +315,17 @@ public final class CreateHfBucketRequest {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * The {@code object_lock} property.
+         *
+         * @param objectLock the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder objectLock(ObjectLockInput objectLock) {
+            this.objectLock = JsonField.ofNullable(objectLock);
             return this;
         }
 
@@ -221,6 +352,46 @@ public final class CreateHfBucketRequest {
          */
         public Builder sensitivity(String sensitivity) {
             this.sensitivity = JsonField.ofNullable(sensitivity);
+            return this;
+        }
+
+        /**
+         * Bucket tags. Omitted or empty writes nothing. Needs <code>bucket:update</code>.
+         *
+         * @param tags the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder tags(List<BucketTagInput> tags) {
+            this.tags = JsonField.ofNullable(Utils.mutableList(tags));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTagsItem(BucketTagInput item) {
+            List<BucketTagInput> items = this.tags.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.tags = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * <code>true</code> turns object versioning on from the first write; omitted or <code>false
+         * </code> writes nothing. Needs <code>bucket:protection_update</code> on the bucket.
+         * Versioning cannot be removed later, only suspended.
+         *
+         * @param versioning the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder versioning(Boolean versioning) {
+            this.versioning = JsonField.ofNullable(versioning);
             return this;
         }
 

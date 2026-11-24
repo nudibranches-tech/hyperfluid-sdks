@@ -38,6 +38,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>s3_gateway_access_summary</c></summary>
     public static AuditLogEventType S3GatewayAccessSummary { get; } = new("s3_gateway_access_summary");
 
+    /// <summary><c>s3_gateway_delegated</c></summary>
+    public static AuditLogEventType S3GatewayDelegated { get; } = new("s3_gateway_delegated");
+
     /// <summary><c>platform_admin_action</c></summary>
     public static AuditLogEventType PlatformAdminAction { get; } = new("platform_admin_action");
 
@@ -83,6 +86,61 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>ai_agent_matrix_relogin_requested</c></summary>
     public static AuditLogEventType AiAgentMatrixReloginRequested { get; } = new("ai_agent_matrix_relogin_requested");
 
+    /// <summary><c>volume_backup_workspace_accessed</c></summary>
+    public static AuditLogEventType VolumeBackupWorkspaceAccessed { get; } = new("volume_backup_workspace_accessed");
+
+    /// <summary><c>volume_backup_action</c></summary>
+    public static AuditLogEventType VolumeBackupAction { get; } = new("volume_backup_action");
+
+    /// <summary><c>service_link_created</c></summary>
+    public static AuditLogEventType ServiceLinkCreated { get; } = new("service_link_created");
+
+    /// <summary><c>service_link_deleted</c></summary>
+    public static AuditLogEventType ServiceLinkDeleted { get; } = new("service_link_deleted");
+
+    /// <summary><c>volume_lifecycle</c></summary>
+    public static AuditLogEventType VolumeLifecycle { get; } = new("volume_lifecycle");
+
+    /// <summary><c>port_forward</c></summary>
+    public static AuditLogEventType PortForward { get; } = new("port_forward");
+
+    /// <summary><c>service_account_credentials_issued</c></summary>
+    public static AuditLogEventType ServiceAccountCredentialsIssued { get; } =
+        new("service_account_credentials_issued");
+
+    /// <summary><c>red_team_repository_registered</c></summary>
+    public static AuditLogEventType RedTeamRepositoryRegistered { get; } = new("red_team_repository_registered");
+
+    /// <summary><c>red_team_run_requested</c></summary>
+    public static AuditLogEventType RedTeamRunRequested { get; } = new("red_team_run_requested");
+
+    /// <summary><c>red_team_run_cancelled</c></summary>
+    public static AuditLogEventType RedTeamRunCancelled { get; } = new("red_team_run_cancelled");
+
+    /// <summary><c>red_team_finding_triaged</c></summary>
+    public static AuditLogEventType RedTeamFindingTriaged { get; } = new("red_team_finding_triaged");
+
+    /// <summary><c>red_team_findings_exported</c></summary>
+    public static AuditLogEventType RedTeamFindingsExported { get; } = new("red_team_findings_exported");
+
+    /// <summary><c>red_team_finding_handed_off</c></summary>
+    public static AuditLogEventType RedTeamFindingHandedOff { get; } = new("red_team_finding_handed_off");
+
+    /// <summary><c>red_team_settings_changed</c></summary>
+    public static AuditLogEventType RedTeamSettingsChanged { get; } = new("red_team_settings_changed");
+
+    /// <summary><c>red_team_schedule_disabled</c></summary>
+    public static AuditLogEventType RedTeamScheduleDisabled { get; } = new("red_team_schedule_disabled");
+
+    /// <summary><c>bucket_created</c></summary>
+    public static AuditLogEventType BucketCreated { get; } = new("bucket_created");
+
+    /// <summary><c>bucket_object_lock_updated</c></summary>
+    public static AuditLogEventType BucketObjectLockUpdated { get; } = new("bucket_object_lock_updated");
+
+    /// <summary><c>bucket_lifecycle_updated</c></summary>
+    public static AuditLogEventType BucketLifecycleUpdated { get; } = new("bucket_lifecycle_updated");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -95,6 +153,7 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "s3_gateway_session_issued"
                 or "s3_gateway_gate_denied"
                 or "s3_gateway_access_summary"
+                or "s3_gateway_delegated"
                 or "platform_admin_action"
                 or "runtime_security_alert"
                 or "trino_query_completed"
@@ -109,7 +168,25 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "object_storage_usage_collected"
                 or "object_storage_replicated"
                 or "scm_credential_changed"
-                or "ai_agent_matrix_relogin_requested";
+                or "ai_agent_matrix_relogin_requested"
+                or "volume_backup_workspace_accessed"
+                or "volume_backup_action"
+                or "service_link_created"
+                or "service_link_deleted"
+                or "volume_lifecycle"
+                or "port_forward"
+                or "service_account_credentials_issued"
+                or "red_team_repository_registered"
+                or "red_team_run_requested"
+                or "red_team_run_cancelled"
+                or "red_team_finding_triaged"
+                or "red_team_findings_exported"
+                or "red_team_finding_handed_off"
+                or "red_team_settings_changed"
+                or "red_team_schedule_disabled"
+                or "bucket_created"
+                or "bucket_object_lock_updated"
+                or "bucket_lifecycle_updated";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -140,6 +217,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>s3_gateway_access_summary</c></summary>
         public const string S3GatewayAccessSummary = "s3_gateway_access_summary";
+
+        /// <summary><c>s3_gateway_delegated</c></summary>
+        public const string S3GatewayDelegated = "s3_gateway_delegated";
 
         /// <summary><c>platform_admin_action</c></summary>
         public const string PlatformAdminAction = "platform_admin_action";
@@ -185,6 +265,60 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>ai_agent_matrix_relogin_requested</c></summary>
         public const string AiAgentMatrixReloginRequested = "ai_agent_matrix_relogin_requested";
+
+        /// <summary><c>volume_backup_workspace_accessed</c></summary>
+        public const string VolumeBackupWorkspaceAccessed = "volume_backup_workspace_accessed";
+
+        /// <summary><c>volume_backup_action</c></summary>
+        public const string VolumeBackupAction = "volume_backup_action";
+
+        /// <summary><c>service_link_created</c></summary>
+        public const string ServiceLinkCreated = "service_link_created";
+
+        /// <summary><c>service_link_deleted</c></summary>
+        public const string ServiceLinkDeleted = "service_link_deleted";
+
+        /// <summary><c>volume_lifecycle</c></summary>
+        public const string VolumeLifecycle = "volume_lifecycle";
+
+        /// <summary><c>port_forward</c></summary>
+        public const string PortForward = "port_forward";
+
+        /// <summary><c>service_account_credentials_issued</c></summary>
+        public const string ServiceAccountCredentialsIssued = "service_account_credentials_issued";
+
+        /// <summary><c>red_team_repository_registered</c></summary>
+        public const string RedTeamRepositoryRegistered = "red_team_repository_registered";
+
+        /// <summary><c>red_team_run_requested</c></summary>
+        public const string RedTeamRunRequested = "red_team_run_requested";
+
+        /// <summary><c>red_team_run_cancelled</c></summary>
+        public const string RedTeamRunCancelled = "red_team_run_cancelled";
+
+        /// <summary><c>red_team_finding_triaged</c></summary>
+        public const string RedTeamFindingTriaged = "red_team_finding_triaged";
+
+        /// <summary><c>red_team_findings_exported</c></summary>
+        public const string RedTeamFindingsExported = "red_team_findings_exported";
+
+        /// <summary><c>red_team_finding_handed_off</c></summary>
+        public const string RedTeamFindingHandedOff = "red_team_finding_handed_off";
+
+        /// <summary><c>red_team_settings_changed</c></summary>
+        public const string RedTeamSettingsChanged = "red_team_settings_changed";
+
+        /// <summary><c>red_team_schedule_disabled</c></summary>
+        public const string RedTeamScheduleDisabled = "red_team_schedule_disabled";
+
+        /// <summary><c>bucket_created</c></summary>
+        public const string BucketCreated = "bucket_created";
+
+        /// <summary><c>bucket_object_lock_updated</c></summary>
+        public const string BucketObjectLockUpdated = "bucket_object_lock_updated";
+
+        /// <summary><c>bucket_lifecycle_updated</c></summary>
+        public const string BucketLifecycleUpdated = "bucket_lifecycle_updated";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

@@ -11,6 +11,8 @@ pub struct EnvironmentMapNode {
     pub exposed: bool,
 
     /// The resource's console id, so the UI can deep-link to its detail page.
+    /// `null` for a workstation the caller does not own: its name is public to
+    /// the environment (the link's own name carries it), the page is not.
     pub id: Option<uuid::Uuid>,
 
     pub kind: ServiceLinkKind,

@@ -31,6 +31,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ContainerAppVolumeUsageDto {
+    @JsonProperty("backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupCoverageResponse> backup = JsonField.missing();
+
     @JsonProperty("capacity_bytes")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> capacityBytes = JsonField.missing();
@@ -76,6 +80,7 @@ public final class ContainerAppVolumeUsageDto {
     private ContainerAppVolumeUsageDto() {}
 
     private ContainerAppVolumeUsageDto(Builder builder) {
+        this.backup = builder.backup;
         this.capacityBytes = builder.capacityBytes;
         this.claimName = builder.claimName;
         this.effectiveStorageClass = builder.effectiveStorageClass;
@@ -106,6 +111,7 @@ public final class ContainerAppVolumeUsageDto {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.backup = backup;
         builder.capacityBytes = capacityBytes;
         builder.claimName = claimName;
         builder.effectiveStorageClass = effectiveStorageClass;
@@ -119,6 +125,15 @@ public final class ContainerAppVolumeUsageDto {
         builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupCoverageResponse> backup() {
+        return backup.asOptional();
     }
 
     /**
@@ -255,7 +270,8 @@ public final class ContainerAppVolumeUsageDto {
             return false;
         }
         ContainerAppVolumeUsageDto that = (ContainerAppVolumeUsageDto) o;
-        return Objects.equals(capacityBytes, that.capacityBytes)
+        return Objects.equals(backup, that.backup)
+                && Objects.equals(capacityBytes, that.capacityBytes)
                 && Objects.equals(claimName, that.claimName)
                 && Objects.equals(effectiveStorageClass, that.effectiveStorageClass)
                 && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
@@ -272,6 +288,7 @@ public final class ContainerAppVolumeUsageDto {
     @Override
     public int hashCode() {
         return Objects.hash(
+                backup,
                 capacityBytes,
                 claimName,
                 effectiveStorageClass,
@@ -289,7 +306,9 @@ public final class ContainerAppVolumeUsageDto {
     @Override
     public String toString() {
         return "ContainerAppVolumeUsageDto{"
-                + "capacityBytes="
+                + "backup="
+                + backup
+                + ", capacityBytes="
                 + capacityBytes
                 + ", claimName="
                 + claimName
@@ -318,6 +337,7 @@ public final class ContainerAppVolumeUsageDto {
 
     /** Builds {@link ContainerAppVolumeUsageDto}. */
     public static final class Builder {
+        private JsonField<VolumeBackupCoverageResponse> backup = JsonField.missing();
         private JsonField<Long> capacityBytes = JsonField.missing();
         private String claimName;
         private JsonField<String> effectiveStorageClass = JsonField.missing();
@@ -332,6 +352,17 @@ public final class ContainerAppVolumeUsageDto {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code backup} property.
+         *
+         * @param backup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder backup(VolumeBackupCoverageResponse backup) {
+            this.backup = JsonField.ofNullable(backup);
+            return this;
+        }
 
         /**
          * The filesystem's capacity in bytes — a little under <code>size</code>, the filesystem

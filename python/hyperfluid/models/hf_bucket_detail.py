@@ -7,12 +7,16 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .bucket_tags_view import BucketTagsView
+    from .config_applied_view import ConfigAppliedView
     from .resource_origin import ResourceOrigin
 
 
 @dataclasses.dataclass(kw_only=True)
 class HfBucketDetail(BaseModel):
     """The `HFBucketDetail` object."""
+
+    config_applied: ConfigAppliedView
 
     created_at: str
 
@@ -42,8 +46,16 @@ class HfBucketDetail(BaseModel):
     session endpoint enforces, so the console cannot offer a credential the
     server would refuse — nor hide one it would grant."""
 
+    tags: BucketTagsView
+
     zone_id: str
     """Storage zone the bucket lives in (`"default"` for the primary)."""
+
+    backup_lock_metadata_not_preserved: bool | None = None
+    """The bucket is under Object Lock and the platform backs up its backend
+    (`Managed` coverage), but that copy keeps neither the retention, the
+    legal holds nor the previous versions: a restore would not be locked
+    as the bucket is. False for a bucket the platform does not back up."""
 
     bucket_name: str | None = None
     """Tenant-prefixed bucket name materialized by the operator on RGW

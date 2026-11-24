@@ -60,7 +60,7 @@ impl HarborsCrd {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn delete(&self, organization_id: uuid::Uuid, harbor_slug: &str) -> crate::api::Call<()> {
         crate::request::Request::new(
             http::Method::DELETE,
