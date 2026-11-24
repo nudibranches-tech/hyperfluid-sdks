@@ -1467,7 +1467,37 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden; or `restore_workspace_from` without `volume_backup:restore`, or naming another user's workspace point",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A `restore_workspace_from` point that is not in the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A `restore_workspace_from` point that is not complete, or whose volume another restore still holds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The environment started its daily limit of restores (`restore_workspace_from`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1553,14 +1583,23 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "skip_final_backup",
+            "in": "query",
+            "description": "Delete the workstation without taking the final restore point of its workspace\n(ADR-0063 D9). The workspace is lost with the workstation. Audited. Defaults to `false`.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
           "204": {
-            "description": "Workstation deleted"
+            "description": "Workstation deleted. With `skip_final_backup`, its workspace gets no final restore point."
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden; or `skip_final_backup` on a backed-up workstation while the `volume_backups_required` security rule is on",
             "content": {
               "application/json": {
                 "schema": {
@@ -1629,7 +1668,7 @@
         },
         "responses": {
           "200": {
-            "description": "Inference settings updated",
+            "description": "Inference or backup settings updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -1649,7 +1688,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden; or turning the workspace backups off while the `volume_backups_required` security rule is on",
             "content": {
               "application/json": {
                 "schema": {
@@ -11190,7 +11229,7 @@
             }
           },
           "400": {
-            "description": "Invalid bucket name or quota",
+            "description": "Invalid bucket name or quota, or an invalid option (`invalid tags`, `invalid lifecycle`, `invalid object lock`); the apiserver's own validation refusals land here too",
             "content": {
               "application/json": {
                 "schema": {
@@ -11200,7 +11239,7 @@
             }
           },
           "403": {
-            "description": "No grant of the organization covers the zone's storage backend for this environment, an organization admin disabled the zone for this environment, the quota is above the grant's ceiling, or sensitivity High on a backend Outside the perimeter",
+            "description": "No grant of the organization covers the zone's storage backend for this environment, an organization admin disabled the zone for this environment, the quota is above the grant's ceiling, sensitivity High on a backend Outside the perimeter, the organization's storage is frozen (`writes_refused`), or the caller may not set an option on the bucket (`protection_forbidden`, `tag_forbidden`, `lifecycle_forbidden`, `object_lock_forbidden`, `create_forbidden`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11220,7 +11259,7 @@
             }
           },
           "409": {
-            "description": "Bucket already exists, or the storage zone has no backend",
+            "description": "Bucket already exists, the storage zone has no backend, an option is not available on the zone (`versioning_unavailable`, `tags_unavailable`, `lifecycle_unavailable`, `object_lock_unavailable`, `unknown_storage_class`), or a locked bucket would have no finite quota (`object_lock_requires_quota`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11230,7 +11269,7 @@
             }
           },
           "503": {
-            "description": "The storage zone's backend exists but is not Ready",
+            "description": "The storage zone's backend exists but is not Ready, or the storage platform is not upgraded yet to keep an option (nothing is created)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11329,7 +11368,7 @@
             "description": "Bucket deleted"
           },
           "403": {
-            "description": "System-created resource cannot be deleted, or the organization's grant on the bucket's storage backend is revoked (revocation keeps data)",
+            "description": "System-created resource cannot be deleted, the bucket is frozen (unfreeze it first), or the organization's grant on the bucket's storage backend is revoked (revocation keeps data)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11340,6 +11379,36 @@
           },
           "404": {
             "description": "Harbor or bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`object_lock_retained`: the bucket is under Object Lock and still holds retained versions or versions under legal hold; nothing was deleted and its grants are intact. A bucket under Object Lock, or whose lock is not known yet, is deleted through the storage backend's own delete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The bucket's grants could not be revoked; nothing was deleted, retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The operator did not answer the deletion of a bucket under Object Lock in time",
             "content": {
               "application/json": {
                 "schema": {
@@ -11395,8 +11464,18 @@
               }
             }
           },
+          "400": {
+            "description": "A negative quota, or no quota (0) on a bucket under Object Lock",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "The quota is above the ceiling of the organization's grant on the bucket's storage backend, no grant covers it, or sensitivity High on a backend Outside the perimeter",
+            "description": "The quota is above the ceiling of the organization's grant on the bucket's storage backend, no grant covers it, sensitivity High on a backend Outside the perimeter, or a quota change on a bucket under Object Lock without bucket:object_lock_update (`object_lock_forbidden`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12093,6 +12172,398 @@
         }
       }
     },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/lifecycle": {
+      "get": {
+        "tags": [
+          "Buckets"
+        ],
+        "operationId": "get_bucket_lifecycle",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The bucket's lifecycle rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketLifecycleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Replaces the bucket's lifecycle rules. A rule that deletes previous\nversions, or expires anything on a locked bucket, also needs\n`bucket:protection_update`. The answer comes once the backend holds the\nrules.",
+        "operationId": "set_bucket_lifecycle",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetBucketLifecycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Rules applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketLifecycleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`invalid lifecycle: …` (the message names the rule)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`lifecycle_forbidden` (a rule needs bucket:protection_update), or the bucket's writes are refused (`writes_refused`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`lifecycle_unavailable` on this zone, `unknown_storage_class`, or the bucket is still being created or is being deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The change was not applied in time and was withdrawn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Removes every lifecycle rule of the bucket. Allowed while the\norganization's storage is frozen: removing a rule only keeps data. With\nthe zone's lifecycle unavailable or the rules refused, the setting is\nremoved altogether, so the bucket's other changes stop waiting on it.",
+        "operationId": "delete_bucket_lifecycle",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rules removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketLifecycleResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The bucket's writes are refused (a frozen bucket, a revoked grant)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The bucket is still being created or is being deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The change was not applied in time and was withdrawn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/object-lock": {
+      "get": {
+        "tags": [
+          "Buckets"
+        ],
+        "operationId": "get_bucket_object_lock",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The bucket's Object Lock",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketObjectLockResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Sets or clears the default retention of a locked bucket. The lock itself\ncannot be removed: there is no DELETE.",
+        "operationId": "set_bucket_object_lock",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetBucketObjectLockRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Retention applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketObjectLockResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The retention is out of bounds, or the bucket's lock is not managed by Hyperfluid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed (bucket:object_lock_update), or the bucket's writes are refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The bucket is not under Object Lock, Object Lock is not available on its zone now, or the bucket is being created or deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The change was not applied in time and was withdrawn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects": {
       "get": {
         "tags": [
@@ -12267,6 +12738,16 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "query",
+            "description": "One version of the object rather than the current one.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
             }
           }
         ],
@@ -12450,6 +12931,467 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions": {
+      "get": {
+        "tags": [
+          "Buckets"
+        ],
+        "operationId": "list_bucket_object_versions",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "delimiter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "key_marker",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "version_id_marker",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketObjectVersionListing"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed to list this prefix",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Object versions are not available on this bucket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Deletes one version for good, or removes a delete marker (which makes the\nversion under it current again). Nothing brings a deleted version back.",
+        "operationId": "delete_bucket_object_version",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Version deleted"
+          },
+          "403": {
+            "description": "Not allowed to delete object versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions/restore": {
+      "post": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Makes an old version the current one again by copying it onto its key: the\nhistory keeps every version, the restored one included. Objects over 5 GiB\ncannot be restored this way (the single-request copy limit).",
+        "operationId": "restore_bucket_object_version",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Version restored as the current one"
+          },
+          "403": {
+            "description": "Not allowed to read the version or to write the object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket or version not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/tags": {
+      "delete": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Removes the bucket's tags. With the zone's tagging available the tag set\nis emptied; with it unavailable (a create-time tag set the zone refused)\nthe setting is removed altogether, so the bucket's other changes stop\nwaiting on it.",
+        "operationId": "delete_bucket_tags",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Tags removed"
+          },
+          "403": {
+            "description": "Not allowed (bucket:update), or the bucket's writes are refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Tagging is not available on this bucket and it holds no tag setting, or the bucket is being created or deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The change was not applied in time and was withdrawn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/versioning": {
+      "get": {
+        "tags": [
+          "Buckets"
+        ],
+        "operationId": "get_bucket_versioning",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The bucket's versioning",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketVersioningResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Buckets"
+        ],
+        "summary": "Enables or suspends versioning, or (`unset`) removes a versioning setting\nthe backend never held. The answer comes once the storage backend holds\nthe new state, so the returned status is the applied one.",
+        "operationId": "set_bucket_versioning",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetBucketVersioningRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Versioning applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BucketVersioningResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed, or the bucket's writes are refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Versioning is not available on this bucket, the bucket is being created or deleted, or `unset` on a bucket whose backend already holds versioning (`versioning_applied`) or that is under Object Lock (`object_lock_requires_versioning`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The change was not applied in time and was withdrawn",
             "content": {
               "application/json": {
                 "schema": {
@@ -20817,6 +21759,76 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/volume-points": {
+      "get": {
+        "tags": [
+          "BackupTargets"
+        ],
+        "operationId": "get_backup_target_volume_points",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "backup_target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Volume restore points kept on the backup target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackupTargetVolumePointsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Backup target not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/compute-docks/{compute_dock_id}/ssh/sign": {
       "post": {
         "tags": [
@@ -21537,14 +22549,23 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "skip_final_backup",
+            "in": "query",
+            "description": "Delete the app without taking the final restore point of its volumes (ADR-0063 D9).\nThe volumes are lost with the app. Audited. Defaults to `false`.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
           "204": {
-            "description": "Container app CRD deleted successfully"
+            "description": "Container app CRD deleted successfully. With `skip_final_backup`, its volumes get no final restore point."
           },
           "403": {
-            "description": "System-created resource cannot be deleted",
+            "description": "System-created resource cannot be deleted; or `skip_final_backup` on a backed-up app while the `volume_backups_required` security rule is on",
             "content": {
               "application/json": {
                 "schema": {
@@ -21645,7 +22666,7 @@
             }
           },
           "409": {
-            "description": "Conflict: live resourceVersion differs from the supplied precondition, a custom domain is already claimed by another container app, or image fields were sent while a Git source is attached",
+            "description": "Conflict: live resourceVersion differs from the supplied precondition, a custom domain is already claimed by another container app, image fields were sent while a Git source is attached, or `enabled: true` was sent while a restore is replacing one of the app's volumes (the message starts with the stable code `RestoreInProgress:`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -22351,6 +23372,16 @@
           },
           "404": {
             "description": "Organization not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`object_lock_retained`: the organization holds buckets under Object Lock, or whose lock is not known yet; the message names them",
             "content": {
               "application/json": {
                 "schema": {
@@ -24923,7 +25954,7 @@
             }
           },
           "409": {
-            "description": "The harbor is the organization's last one",
+            "description": "`object_lock_retained`: the environment holds buckets under Object Lock, or whose lock is not known yet; the message names them",
             "content": {
               "application/json": {
                 "schema": {
@@ -25986,7 +27017,7 @@
             "description": "Container app CRD created successfully"
           },
           "400": {
-            "description": "Invalid request",
+            "description": "Invalid request; or a `restore_from` volume that is smaller than its restore point, has one copy per replica, or names a point of another kind of consumer",
             "content": {
               "application/json": {
                 "schema": {
@@ -25996,7 +27027,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment; or `restore_from` without `volume_backup:restore`, naming another user's workstation point, naming a point of another app the caller may not update (`container_app:update` on it), or naming a point of the source control forge or of an app installed from a template",
             "content": {
               "application/json": {
                 "schema": {
@@ -26006,7 +27037,7 @@
             }
           },
           "404": {
-            "description": "Organization or harbor not found",
+            "description": "Organization or harbor not found, or a `restore_from` point that is not in the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -26016,7 +27047,7 @@
             }
           },
           "409": {
-            "description": "A custom domain is already claimed by another container app",
+            "description": "A custom domain is already claimed by another container app; or a `restore_from` point that is not complete, or whose volume another restore still holds",
             "content": {
               "application/json": {
                 "schema": {
@@ -26026,7 +27057,17 @@
             }
           },
           "422": {
-            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or the slug is reserved (`hfvol` and slugs starting with `hfvol-` belong to volumes, code `reserved_name` on `slug`, or on `name` when the slug is derived from it)",
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The environment started its daily limit of restores (`restore_from`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -32496,6 +33537,723 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backup-alignment": {
+      "get": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "Which of the source control forge's restore points its database can come back to: the\ndatabase's archive window, the points inside it and the newest of them, the one to propose.",
+        "operationId": "get_volume_backup_alignment",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "consumer_name",
+            "in": "query",
+            "description": "The forge's app.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The forge's points its database can come back to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForgeAlignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The app is not the source control forge",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment, the app or its database not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backup-coverage": {
+      "get": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "The backup state of the environment's live volumes: coverage, last success, next run and\npoint count. Filter by app or workstation for its Backups tab.",
+        "operationId": "list_volume_backup_coverage",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "source_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VolumeBackupSourceKind"
+            }
+          },
+          {
+            "name": "source_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per backed-up or refused volume",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VolumeBackupCoverageResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backups": {
+      "get": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "The environment's restore points, newest first, deleted apps' and workstations' included.",
+        "description": "History groups by volume name: a volume deleted and re-created under the same name keeps its\nearlier points. Another user's workstation points appear only to a caller holding\n`volume_backup:manage_workspaces`, and that read is audited.",
+        "operationId": "list_volume_backups",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "source_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VolumeBackupSourceKind"
+            }
+          },
+          {
+            "name": "source_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "claim_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore points, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VolumeBackupResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "Back up a volume now. `202`: the operator takes the point; poll it until it is no longer\n`in_flight`. `409` while a point of the volume is in flight or the volume is not backed up.\nA workstation's volume needs its owner, or `volume_backup:manage_workspaces` (audited).",
+        "operationId": "create_volume_backup",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVolumeBackupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "The point is requested",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeBackupResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:create, or another user's workstation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment, or a volume the engine does not back up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A point of this volume is in flight, or its backups are off or paused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backups/{name}": {
+      "get": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "One restore point. Another user's workstation point is `403` without\n`volume_backup:manage_workspaces`; with it, the read is audited.",
+        "operationId": "get_volume_backup",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The restore point",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeBackupResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:read, or another user's workstation point",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such point in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-restores": {
+      "get": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "The environment's restores, newest first: running, finished and failed ones.",
+        "description": "A workstation's restore is the user's who asked; another user's appears only to a caller\nholding `volume_backup:manage_workspaces`, and that read is audited.",
+        "operationId": "list_volume_restores",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "consumer_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VolumeBackupSourceKind"
+            }
+          },
+          {
+            "name": "consumer_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restores, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VolumeRestoreResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "Restores a restore point. `202`: the operator does the work; poll the restore until it is\nno longer `in_flight`.",
+        "description": "`InPlace` replaces the volume of the stopped app the point was taken from (`409` while it\nruns). With `align_database`, the source control forge's volume and database come back to\nthe point's time together; the restore stops and restarts the forge itself, and needs\n`app_instance:update` on its `AppInstance` (`409` when the database's archive does not reach\nthe point, naming the newest point it reaches). `NewClaim` creates a new volume: a new persistence entry of an app (`volume_name`), a\nnew app, or a new workstation. It also needs `container_app:update` on an existing app, and\nthe create permission of a new app or workstation. A workstation's point is its owner's, or\n`volume_backup:manage_workspaces`' (audited). An app's point restored into another app also\nneeds `container_app:update` on the source app, and the points of the source control forge\nand of template-installed apps only go back to their own app. `409` for a point that is not complete, a\nvolume another restore still holds, or a volume name already in use; `429` past the\nenvironment's daily limit of restores.",
+        "operationId": "create_volume_restore",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVolumeRestoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "The restore is requested",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeRestoreResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request cannot work: wrong kind of consumer, a workstation restored in place, a volume with a copy per replica, a missing or invalid volume_name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:restore, the permission on the app or workstation, another user's workstation point, the point of another app without container_app:update on it, or a point of the source control forge or of a template-installed app restored into another app",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment, or no such restore point in it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The point is not complete, the app is running, the volume is held by another restore or already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The environment started its daily limit of restores",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-restores/{name}": {
+      "get": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "One restore. Another user's workstation restore is `403` without\n`volume_backup:manage_workspaces`; with it, the read is audited.",
+        "operationId": "get_volume_restore",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The restore",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeRestoreResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing volume_backup:read, or another user's workstation restore",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such restore in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Volume backups"
+        ],
+        "summary": "Releases the hold of a failed restore: \"start with an empty volume\". Only a restore that\nfailed after the old volume was deleted, and kept the volume held, can be released (`409`\notherwise); the operator then lets the app create the volume empty. The release is audited.",
+        "operationId": "delete_volume_restore",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The hold is released"
+          },
+          "403": {
+            "description": "Missing volume_backup:restore, or another user's workstation restore",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such restore in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The restore is not a failed one that kept its volume held",
             "content": {
               "application/json": {
                 "schema": {
@@ -40078,6 +41836,156 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "CPU and memory of every virtual machine of an environment.",
+        "operationId": "get_virtual_machines_usage",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/MetricsRange"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage of every virtual machine of the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachinesUsageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/volumes/usage": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "Current fill of every volume of an environment.",
+        "operationId": "get_volumes_usage",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fill of every volume of the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumesUsageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -57884,6 +59792,17 @@
   },
   "components": {
     "schemas": {
+      "AbortIncompleteMultipartUploadInput": {
+        "type": "object",
+        "description": "\"Clean up unfinished uploads\".",
+        "properties": {
+          "days_after_initiation": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      },
       "AbortManagedPostgresqlImportUploadRequestBody": {
         "type": "object",
         "required": [
@@ -62133,6 +64052,25 @@
           },
           {
             "type": "object",
+            "description": "A bucket operation the S3 gateway delegated to the platform's control backend.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/S3GatewayDelegatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "s3_gateway_delegated"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A guardrail (`organization_policy`) was removed by cascade-GC when its\nresource subtree was deleted. Audited because dropping a deny-unless\nguardrail *widens* access.",
             "required": [
               "data",
@@ -62456,6 +64394,44 @@
           },
           {
             "type": "object",
+            "description": "A principal reached the restore points of another user's workstation through\n`volume_backup:manage_workspaces` (ADR-0063 D11). Recorded on every such use.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/VolumeBackupWorkspaceAccessedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "volume_backup_workspace_accessed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A principal released a restore's hold on a volume (\"start with an empty volume\") or\ndeleted an app or workstation without its final restore point (ADR-0063 D9, D11).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/VolumeBackupActionLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "volume_backup_action"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A principal opened a path between two services of an environment by\ncreating a ServiceLink through the console (ADR-0061 D-Z). The decision\nlog alone cannot tell a create from a delete, nor who the grant named.",
             "required": [
               "data",
@@ -62698,6 +64674,63 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A bucket was created through the console's REST door or s0's\ndelegated `CreateBucket`, with the options it was created with\n(versioning, tag keys, lifecycle rule ids, Object Lock). Written once\nthe creation succeeded; never for one rolled back.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/BucketCreatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "bucket_created"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A locked bucket's default retention was set, changed or cleared,\nthrough the console or s0's delegated `PutObjectLockConfiguration`.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/BucketObjectLockUpdatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "bucket_object_lock_updated"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A bucket's lifecycle rules were replaced or removed, through the\nconsole or s0's delegated lifecycle operations: rules can delete data,\nso every change is on the record.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/BucketLifecycleUpdatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "bucket_lifecycle_updated"
+                ]
+              }
+            }
           }
         ]
       },
@@ -62713,6 +64746,7 @@
           "s3_gateway_session_issued",
           "s3_gateway_gate_denied",
           "s3_gateway_access_summary",
+          "s3_gateway_delegated",
           "platform_admin_action",
           "runtime_security_alert",
           "trino_query_completed",
@@ -62728,6 +64762,8 @@
           "object_storage_replicated",
           "scm_credential_changed",
           "ai_agent_matrix_relogin_requested",
+          "volume_backup_workspace_accessed",
+          "volume_backup_action",
           "service_link_created",
           "service_link_deleted",
           "volume_lifecycle",
@@ -62740,7 +64776,10 @@
           "red_team_findings_exported",
           "red_team_finding_handed_off",
           "red_team_settings_changed",
-          "red_team_schedule_disabled"
+          "red_team_schedule_disabled",
+          "bucket_created",
+          "bucket_object_lock_updated",
+          "bucket_lifecycle_updated"
         ]
       },
       "AuditLogFreshness": {
@@ -63458,6 +65497,20 @@
         ],
         "description": "Where the backup target writes to."
       },
+      "BackupTargetVolumePointsResponse": {
+        "type": "object",
+        "required": [
+          "restorable_points"
+        ],
+        "properties": {
+          "restorable_points": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Completed volume restore points kept on this target, of every app and workstation of the\nenvironment. Deleting the target makes them unrestorable from Hyperfluid; they stay in the\nbucket.",
+            "minimum": 0
+          }
+        }
+      },
       "BifrostEventDto": {
         "type": "object",
         "required": [
@@ -63927,6 +65980,88 @@
           }
         }
       },
+      "BucketCreatedLog": {
+        "type": "object",
+        "description": "Audit payload of a bucket creation: who created it, where, and with what.\nTag keys are recorded, never their values.",
+        "required": [
+          "actor",
+          "origin",
+          "resource_id",
+          "harbor",
+          "bucket",
+          "zone_id",
+          "versioning_enabled",
+          "object_lock"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "description": "`user:<user id>` or `sa:<client id>`."
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "harbor": {
+            "type": "string"
+          },
+          "lifecycle_rule_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "object_lock": {
+            "type": "boolean"
+          },
+          "object_lock_mode": {
+            "type": "string",
+            "description": "`GOVERNANCE` or `COMPLIANCE`, when a default retention was set.",
+            "nullable": true
+          },
+          "object_lock_retention_days": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "object_lock_retention_years": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "description": "`console` (REST) or `s3` (s0's delegated `CreateBucket`)."
+          },
+          "quota_gb": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "What every grant on the bucket names: `<environment slug>/<object\nname>`; named `resource_id` so the audit-log API's filter reaches it."
+          },
+          "sensitivity": {
+            "type": "string",
+            "nullable": true
+          },
+          "tag_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "versioning_enabled": {
+            "type": "boolean"
+          },
+          "zone_id": {
+            "type": "string"
+          }
+        }
+      },
       "BucketCredentials": {
         "type": "object",
         "required": [
@@ -63958,6 +66093,91 @@
           "secretAccessKey",
           "region"
         ]
+      },
+      "BucketLifecycleResponse": {
+        "type": "object",
+        "description": "A bucket's lifecycle rules, the platform's own abort rule hidden.",
+        "required": [
+          "rules",
+          "pending",
+          "available",
+          "transition_classes",
+          "transition_minimum_object_size",
+          "platform_abort_incomplete_multipart_days"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether the rules can be changed on this bucket."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "The backend does not hold `rules` yet: they are being applied, or\nthe storage refused them."
+          },
+          "platform_abort_incomplete_multipart_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Hyperfluid aborts unfinished uploads after this many days on every\nbucket; a user rule cannot ask for longer.",
+            "minimum": 0
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleRuleInput"
+            },
+            "description": "The rules asked for, when Hyperfluid manages the bucket's lifecycle:\nheld by the backend, still being applied, or refused (`pending` says\nwhether the backend holds them; the bucket's `config_applied` tells a\nrefusal). On a bucket whose rules were set outside Hyperfluid, the\nrules the backend holds."
+          },
+          "transition_classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The storage classes a transition may name on the bucket's zone.\nEmpty: the zone offers no transition."
+          },
+          "transition_minimum_object_size": {
+            "type": "string",
+            "description": "The minimum object size a transition applies to, fixed by the\nplatform."
+          },
+          "unavailable_reason": {
+            "$ref": "#/components/schemas/BucketOptionUnavailable",
+            "nullable": true
+          }
+        }
+      },
+      "BucketLifecycleUpdatedLog": {
+        "type": "object",
+        "description": "Audit payload of a lifecycle change: the rules before and after.",
+        "required": [
+          "actor",
+          "origin",
+          "resource_id"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "description": "`user:<user id>` or `sa:<client id>`."
+          },
+          "current": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleRuleAudit"
+            }
+          },
+          "origin": {
+            "type": "string",
+            "description": "`console` (REST) or `s3` (delegated)."
+          },
+          "previous": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleRuleAudit"
+            }
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "`<environment slug>/<object name>`."
+          }
+        }
       },
       "BucketObject": {
         "type": "object",
@@ -64021,6 +66241,172 @@
           }
         }
       },
+      "BucketObjectLockResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "pending",
+          "managed",
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether the default retention can be changed now."
+          },
+          "default_retention": {
+            "$ref": "#/components/schemas/DefaultRetentionInput",
+            "nullable": true
+          },
+          "managed": {
+            "type": "boolean",
+            "description": "Whether Hyperfluid manages this bucket's lock (it was created locked\nthrough Hyperfluid); a lock set outside Hyperfluid is shown, not\nchanged."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "The retention asked for differs from what the backend holds yet."
+          },
+          "status": {
+            "$ref": "#/components/schemas/BucketObjectLockStatus"
+          },
+          "unavailable_reason": {
+            "$ref": "#/components/schemas/BucketOptionUnavailable",
+            "nullable": true
+          }
+        }
+      },
+      "BucketObjectLockStatus": {
+        "type": "string",
+        "description": "Whether the bucket is under Object Lock.",
+        "enum": [
+          "enabled",
+          "not_enabled",
+          "unknown"
+        ]
+      },
+      "BucketObjectLockUpdatedLog": {
+        "type": "object",
+        "description": "Audit payload of a default retention change on a locked bucket.",
+        "required": [
+          "actor",
+          "origin",
+          "resource_id"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "description": "`user:<user id>` or `sa:<client id>`."
+          },
+          "current": {
+            "$ref": "#/components/schemas/RetentionAudit",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "description": "`console` (REST) or `s3` (delegated)."
+          },
+          "previous": {
+            "$ref": "#/components/schemas/RetentionAudit",
+            "nullable": true
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "`<environment slug>/<object name>`."
+          }
+        }
+      },
+      "BucketObjectVersion": {
+        "type": "object",
+        "description": "One version of an object, or the delete marker a delete left in its place.",
+        "required": [
+          "key",
+          "version_id",
+          "is_latest",
+          "is_delete_marker",
+          "last_modified"
+        ],
+        "properties": {
+          "etag": {
+            "type": "string",
+            "nullable": true
+          },
+          "is_delete_marker": {
+            "type": "boolean"
+          },
+          "is_latest": {
+            "type": "boolean",
+            "description": "Whether this is what a plain read of the key answers. A latest delete\nmarker means the key reads as deleted."
+          },
+          "key": {
+            "type": "string"
+          },
+          "last_modified": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Absent on a delete marker.",
+            "nullable": true
+          },
+          "version_id": {
+            "type": "string",
+            "description": "`null` names the version written before versioning was enabled."
+          }
+        }
+      },
+      "BucketObjectVersionListing": {
+        "type": "object",
+        "required": [
+          "prefix",
+          "versions",
+          "common_prefixes",
+          "is_truncated"
+        ],
+        "properties": {
+          "common_prefixes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Folder-like prefixes returned when listing with `delimiter=/`."
+          },
+          "is_truncated": {
+            "type": "boolean"
+          },
+          "next_key_marker": {
+            "type": "string",
+            "description": "Pass both markers back to read the next page.",
+            "nullable": true
+          },
+          "next_version_id_marker": {
+            "type": "string",
+            "nullable": true
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BucketObjectVersion"
+            },
+            "description": "By key, newest first within a key."
+          }
+        }
+      },
+      "BucketOptionUnavailable": {
+        "type": "string",
+        "description": "Why an option cannot be set on a bucket of a zone: one enum for every\noption, shared by the zone listing, the create refusals and the bucket\ndoors (the versioning door's answer included).",
+        "enum": [
+          "backend_unsupported",
+          "gateway_release",
+          "capabilities_unknown",
+          "requires_versioning",
+          "not_proven_on_driver",
+          "audit_disabled"
+        ]
+      },
       "BucketRefSpecResponse": {
         "type": "object",
         "description": "An env var whose value is one fact about an `HFBucket` of the harbor,\nresolved by the operator (`valueFrom.bucket`). Listed apart from\n`secret_refs` so the UI never renders it as a secret-manager entry with an\nempty name.",
@@ -64041,6 +66427,109 @@
             "$ref": "#/components/schemas/BucketField"
           }
         }
+      },
+      "BucketTagInput": {
+        "type": "object",
+        "description": "One bucket tag.",
+        "required": [
+          "key",
+          "value"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "BucketTagsView": {
+        "type": "object",
+        "description": "A bucket's tags. `wanted` is never substituted for `applied`: a tag the\nspec asks for and the backend does not hold yet is shown as such.",
+        "required": [
+          "managed"
+        ],
+        "properties": {
+          "applied": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BucketTagInput"
+            },
+            "description": "The tags the backend holds, as the operator last read them back, the\nplatform's ownership tag left out. Absent: not read back yet, or the\nbackend cannot say.",
+            "nullable": true
+          },
+          "managed": {
+            "type": "boolean",
+            "description": "Whether Hyperfluid manages the bucket's tags (the spec holds them)."
+          },
+          "wanted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BucketTagInput"
+            },
+            "description": "The tags the bucket's spec asks for. Absent: Hyperfluid does not\nmanage the bucket's tags (any it holds were set outside Hyperfluid).",
+            "nullable": true
+          }
+        }
+      },
+      "BucketVersioningRequestStatus": {
+        "type": "string",
+        "description": "What a versioning write asks for. `unset` is the escape door of a\nversioning the backend never held (a create-time setting the zone\nrefused): it removes the setting, and is refused once the backend holds\nversioning or the bucket is under Object Lock.",
+        "enum": [
+          "enabled",
+          "suspended",
+          "unset"
+        ]
+      },
+      "BucketVersioningResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether versioning can be changed on this bucket."
+          },
+          "noncurrent_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Bytes held by versions that are no longer the current one, as of the\nlast usage sweep. Absent while no recent reading exists.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "pending": {
+            "$ref": "#/components/schemas/BucketVersioningSetting",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/BucketVersioningStatus"
+          },
+          "unavailable_reason": {
+            "$ref": "#/components/schemas/BucketOptionUnavailable",
+            "nullable": true
+          }
+        }
+      },
+      "BucketVersioningSetting": {
+        "type": "string",
+        "description": "What a bucket's versioning may be set to. It cannot go back to\n`unversioned`: an S3 bucket's versioning is suspended, never removed.",
+        "enum": [
+          "enabled",
+          "suspended"
+        ]
+      },
+      "BucketVersioningStatus": {
+        "type": "string",
+        "description": "What the backend holds for the bucket.",
+        "enum": [
+          "unversioned",
+          "enabled",
+          "suspended",
+          "unknown"
+        ]
       },
       "BudgetAuthor": {
         "type": "string",
@@ -64509,11 +66998,12 @@
       },
       "ChannelKind": {
         "type": "string",
-        "description": "Delivery kinds, all three delivered end to end. The two webhook kinds share\none transport (an HTTPS POST to a capability URL) and differ only in payload\nshape, so they differ here only by the host their URL must be on.",
+        "description": "Delivery kinds, all delivered end to end. The webhook kinds share one\ntransport (an HTTPS POST to a capability URL) and differ only in payload\nshape, so they differ here only by the hosts their URL must be on.",
         "enum": [
           "email",
           "slack_webhook",
-          "discord_webhook"
+          "discord_webhook",
+          "teams_webhook"
         ]
       },
       "ChartEncodings": {
@@ -65283,6 +67773,36 @@
         },
         "additionalProperties": false
       },
+      "ConfigAppliedState": {
+        "type": "string",
+        "description": "Where a bucket's settings stand on its backend.",
+        "enum": [
+          "applied",
+          "pending",
+          "refused"
+        ]
+      },
+      "ConfigAppliedView": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "The operator's message, in its own words.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "The operator's reason code (`CapabilityMissing`, `VersioningNotOpen`,\n`InvalidConfig`, `UnknownStorageClass`, `ObjectLockNotOpen`,\n`ObjectLockNotEnabledAtCreation`, `<Kind>NotApplied`, `QuotaNotApplied`,\n`BackendNotReady`...). Absent when nothing names one.",
+            "nullable": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/ConfigAppliedState"
+          }
+        }
+      },
       "Configuration": {
         "type": "string",
         "enum": [
@@ -65643,6 +68163,15 @@
           "tag_is_floating": {
             "type": "boolean",
             "description": "Whether `image_tag` is a floating tag (`latest`, or a bare major or\nmajor.minor tag like `15`/`15.0`) that the upstream image can re-push\nunder the same name. A tag like that never really pins a build: later\npatches, security fixes included, can land under it silently.\nComputed on the server, so clients never need their own copy of this\ncheck."
+          },
+          "volume_backup_enabled": {
+            "type": "boolean",
+            "description": "Whether the app's volumes are backed up (ADR-0063 D2): its `volumeBackup` choice, or\nalways for the source-control forge."
+          },
+          "volume_backup_target": {
+            "type": "string",
+            "description": "The backup target (its name) the app's volume points go to, `null` for the platform's\nplacement. Never set for the source-control forge.",
+            "nullable": true
           }
         }
       },
@@ -66042,6 +68571,10 @@
           "size"
         ],
         "properties": {
+          "backup": {
+            "$ref": "#/components/schemas/VolumeBackupCoverageResponse",
+            "nullable": true
+          },
           "capacity_bytes": {
             "type": "integer",
             "format": "int64",
@@ -67629,6 +70162,10 @@
               "type": "string"
             },
             "description": "Tags shown on the app: at most 20, none blank, each at most 64 characters."
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
+            "nullable": true
           }
         }
       },
@@ -67979,6 +70516,11 @@
           "repo_url": {
             "type": "string"
           },
+          "restore_workspace_from": {
+            "type": "string",
+            "description": "A restore point (`GET /volume-backups`) of a workspace to start the new workstation's\n`/workspace` volume from (ADR-0063 D9). The restore is started before the workstation\nand holds the volume until it is done. The caller must own the point, or hold\n`volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409`\nwhen the point is not complete.",
+            "nullable": true
+          },
           "scm_secret_id": {
             "type": "string",
             "format": "uuid",
@@ -68006,6 +70548,10 @@
           "template_version": {
             "type": "string",
             "description": "Template version to pin. When set alongside `template_ref`, the resolve\nstep checks that the template's version matches this value. When absent,\nthe current version is used and recorded.",
+            "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
             "nullable": true
           }
         }
@@ -68375,9 +70921,21 @@
           "name"
         ],
         "properties": {
+          "lifecycle": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleRuleInput"
+            },
+            "description": "Lifecycle rules. Omitted or empty writes nothing. Needs\n`bucket:update`, plus `bucket:protection_update` for a rule that\ndeletes previous versions or expires anything on a locked bucket.",
+            "nullable": true
+          },
           "name": {
             "type": "string",
             "description": "On an `s3`-driver zone this is the suffix only: the console prepends\nthe organization's prefix (ADR-0048 D6) before anything is created."
+          },
+          "object_lock": {
+            "$ref": "#/components/schemas/ObjectLockInput",
+            "nullable": true
           },
           "quota_gb": {
             "type": "integer",
@@ -68389,6 +70947,19 @@
           "sensitivity": {
             "type": "string",
             "description": "Data classification (ADR-0048 D3, decision 13). `High` is refused when\nthe zone's resolved backend perimeter is `Outside` the customer's\ncertified perimeter. `None` means \"unset / low default\".",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BucketTagInput"
+            },
+            "description": "Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`.",
+            "nullable": true
+          },
+          "versioning": {
+            "type": "boolean",
+            "description": "`true` turns object versioning on from the first write; omitted or\n`false` writes nothing. Needs `bucket:protection_update` on the\nbucket. Versioning cannot be removed later, only suspended.",
             "nullable": true
           },
           "zone_id": {
@@ -70300,6 +72871,19 @@
           }
         }
       },
+      "CreateVolumeBackupRequest": {
+        "type": "object",
+        "description": "`POST /volume-backups`.",
+        "required": [
+          "claim_name"
+        ],
+        "properties": {
+          "claim_name": {
+            "type": "string",
+            "description": "The volume to back up now."
+          }
+        }
+      },
       "CreateVolumeCrdRequestBody": {
         "type": "object",
         "required": [
@@ -70325,6 +72909,46 @@
           "volume_backend": {
             "type": "string",
             "description": "The volume backend to place the volume on. Absent lets the platform\nchoose (the environment, organization or platform default).",
+            "nullable": true
+          }
+        }
+      },
+      "CreateVolumeRestoreRequest": {
+        "type": "object",
+        "description": "`POST /volume-restores`.",
+        "required": [
+          "backup_name",
+          "mode",
+          "consumer_kind",
+          "consumer_name"
+        ],
+        "properties": {
+          "align_database": {
+            "type": "boolean",
+            "description": "The platform forge only, `InPlace`: its database comes back to the point's time with the\nvolume. The forge is stopped by the restore and started again after it."
+          },
+          "backup_name": {
+            "type": "string",
+            "description": "The restore point to bring back."
+          },
+          "consumer_kind": {
+            "$ref": "#/components/schemas/VolumeBackupSourceKind"
+          },
+          "consumer_name": {
+            "type": "string",
+            "description": "The app or workstation. `InPlace`: the app the point was taken from."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/VolumeRestoreMode"
+          },
+          "safety_backup": {
+            "type": "boolean",
+            "description": "`InPlace` only: `false` skips the point taken before the volume is replaced. Omitted,\nit is taken.",
+            "nullable": true
+          },
+          "volume_name": {
+            "type": "string",
+            "description": "An app's `NewClaim`: the name of the new persistence entry, whose volume is\n`<app>-<volume_name>`. Ignored otherwise.",
             "nullable": true
           }
         }
@@ -72254,6 +74878,30 @@
           }
         ]
       },
+      "DefaultRetentionInput": {
+        "type": "object",
+        "description": "A bucket's default retention: a mode and exactly one of `days` (1 to\n3650) or `years` (1 to 10).",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ObjectLockModeInput"
+          },
+          "years": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
+      },
       "DeleteDirectoryResponse": {
         "type": "object",
         "required": [
@@ -72664,6 +75312,16 @@
           },
           "status": {
             "$ref": "#/components/schemas/DevWorkstationStatusResponse"
+          },
+          "volume_backup_enabled": {
+            "type": "boolean",
+            "description": "Whether the workspace is backed up (ADR-0063 D2), from the live CR. Populated on the\ndetail GET and the PATCH only; `null` in list responses.",
+            "nullable": true
+          },
+          "volume_backup_target": {
+            "type": "string",
+            "description": "The backup target (its name) the workspace points go to, `null` for the platform's\nplacement. Populated like `volume_backup_enabled`.",
+            "nullable": true
           }
         }
       },
@@ -73313,6 +75971,15 @@
             "nullable": true
           }
         }
+      },
+      "EncryptionAtRest": {
+        "type": "string",
+        "description": "What Hyperfluid does about encryption at rest on a zone's new buckets. It\nsays what the platform adds, never what the disks do.",
+        "enum": [
+          "platform_sse_s3",
+          "not_added_by_platform",
+          "provider_managed"
+        ]
       },
       "EnforcementStatus": {
         "type": "string",
@@ -74409,6 +77076,43 @@
           "dropped"
         ]
       },
+      "ForgeAlignmentResponse": {
+        "type": "object",
+        "description": "`GET /volume-backup-alignment`: which of the forge's points its database can come back to.",
+        "required": [
+          "database_name",
+          "covered"
+        ],
+        "properties": {
+          "covered": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The completed points of the forge's volume whose time the archive reaches."
+          },
+          "database_name": {
+            "type": "string"
+          },
+          "proposed": {
+            "type": "string",
+            "description": "The newest of them.",
+            "nullable": true
+          },
+          "window_end": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The latest: now while archiving is healthy, else the last base backup.",
+            "nullable": true
+          },
+          "window_start": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The earliest instant the database's archive replays to; `null` when it holds nothing.",
+            "nullable": true
+          }
+        }
+      },
       "ForgejoRepoEntry": {
         "type": "object",
         "description": "A repository in the org's in-cluster Forgejo.",
@@ -74792,6 +77496,10 @@
             "type": "string",
             "description": "Public base URL of the port-forward relay (ADR-0062), e.g.\n`\"https://console.example.com\"`: `hfctl port-forward` opens\n`<tunnel_base_url>/tunnel/v1/...` on it, as `wss://`. Absent when port\nforwarding is unavailable (the body is then unchanged); a client\nthat finds none uses the console origin.",
             "nullable": true
+          },
+          "volume_backups_enabled": {
+            "type": "boolean",
+            "description": "The volume backup engine runs (ADR-0063): the console shows the environment's Backups\npage. Absent means `false`."
           },
           "volume_storage_catalogue": {
             "$ref": "#/components/schemas/CatalogueMode"
@@ -75770,13 +78478,22 @@
           "quota_is_default",
           "region",
           "freeze_writes",
-          "s3_gateway_enabled"
+          "s3_gateway_enabled",
+          "tags",
+          "config_applied"
         ],
         "properties": {
+          "backup_lock_metadata_not_preserved": {
+            "type": "boolean",
+            "description": "The bucket is under Object Lock and the platform backs up its backend\n(`Managed` coverage), but that copy keeps neither the retention, the\nlegal holds nor the previous versions: a restore would not be locked\nas the bucket is. False for a bucket the platform does not back up."
+          },
           "bucket_name": {
             "type": "string",
             "description": "Tenant-prefixed bucket name materialized by the operator on RGW\n(i.e. `.status.bucket_name`). Equals `name` for non-prefixed\ndeployments; surfaced separately so the UI can show what the\nunderlying object store actually sees. `None` while the operator\nhas not yet stamped the status field.",
             "nullable": true
+          },
+          "config_applied": {
+            "$ref": "#/components/schemas/ConfigAppliedView"
           },
           "created_at": {
             "type": "string"
@@ -75859,6 +78576,9 @@
           "status_message": {
             "type": "string",
             "nullable": true
+          },
+          "tags": {
+            "$ref": "#/components/schemas/BucketTagsView"
           },
           "zone_id": {
             "type": "string",
@@ -79078,6 +81798,150 @@
           }
         }
       },
+      "LifecycleExpirationInput": {
+        "type": "object",
+        "description": "\"Expire current versions\" (after `days`, or on `date` at midnight UTC),\nor \"remove expired delete markers\": one of them per rule.",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "RFC 3339, midnight UTC.",
+            "nullable": true
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "expired_object_delete_marker": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
+      },
+      "LifecycleFilterInput": {
+        "type": "object",
+        "description": "Which objects a rule applies to. Absent, or with nothing set, the whole\nbucket.",
+        "properties": {
+          "object_size_greater_than": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "object_size_less_than": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "prefix": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BucketTagInput"
+            }
+          }
+        }
+      },
+      "LifecycleRuleAudit": {
+        "type": "object",
+        "description": "One lifecycle rule as the audit records it: its id and what it does.",
+        "required": [
+          "id",
+          "enabled",
+          "actions"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`expiration`, `expired_object_delete_marker`, `transition`,\n`noncurrent_version_expiration`, `noncurrent_version_transition`,\n`abort_incomplete_multipart_upload`."
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "LifecycleRuleInput": {
+        "type": "object",
+        "description": "One lifecycle rule. Without an `id`, the console gives it one that\ndepends only on the rule.",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "abort_incomplete_multipart_upload": {
+            "$ref": "#/components/schemas/AbortIncompleteMultipartUploadInput",
+            "nullable": true
+          },
+          "expiration": {
+            "$ref": "#/components/schemas/LifecycleExpirationInput",
+            "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/LifecycleFilterInput",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "noncurrent_version_expiration": {
+            "$ref": "#/components/schemas/NoncurrentVersionExpirationInput",
+            "nullable": true
+          },
+          "noncurrent_version_transitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoncurrentVersionTransitionInput"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/LifecycleRuleStatusInput"
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleTransitionInput"
+            }
+          }
+        }
+      },
+      "LifecycleRuleStatusInput": {
+        "type": "string",
+        "description": "Whether a lifecycle rule runs.",
+        "enum": [
+          "enabled",
+          "disabled"
+        ]
+      },
+      "LifecycleTransitionInput": {
+        "type": "object",
+        "description": "\"Move current versions\" to another storage class of the zone.",
+        "required": [
+          "storage_class"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "RFC 3339, midnight UTC.",
+            "nullable": true
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "storage_class": {
+            "type": "string"
+          }
+        }
+      },
       "LiftAgentVerdictBody": {
         "type": "object",
         "required": [
@@ -82020,6 +84884,44 @@
           "xlarge"
         ]
       },
+      "NoncurrentVersionExpirationInput": {
+        "type": "object",
+        "description": "\"Delete previous versions\", optionally keeping the newest ones.",
+        "properties": {
+          "newer_noncurrent_versions": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "noncurrent_days": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      },
+      "NoncurrentVersionTransitionInput": {
+        "type": "object",
+        "description": "\"Move previous versions\" to another storage class of the zone.",
+        "required": [
+          "storage_class"
+        ],
+        "properties": {
+          "newer_noncurrent_versions": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "noncurrent_days": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "storage_class": {
+            "type": "string"
+          }
+        }
+      },
       "NormalizedMessage": {
         "type": "object",
         "description": "A chat message in the stable shape the React panel renders. The BFF\nnormalizes opencode's `{ info, parts }` envelope into this so the frontend\nnever has to know opencode's wire schema (and so an opencode upgrade can't\nsilently reshape the chat). `content` stays for a quick text-only render;\n`parts` carries the full ordered agentic stream.",
@@ -82156,6 +85058,10 @@
           "decision_id": {
             "type": "string"
           },
+          "delegated": {
+            "type": "object",
+            "nullable": true
+          },
           "erased": {
             "type": "array",
             "items": {
@@ -82268,6 +85174,24 @@
             "nullable": true
           }
         }
+      },
+      "ObjectLockInput": {
+        "type": "object",
+        "description": "Object Lock at creation. Present: the bucket is created locked, forever,\nwith versioning enabled.",
+        "properties": {
+          "default_retention": {
+            "$ref": "#/components/schemas/DefaultRetentionInput",
+            "nullable": true
+          }
+        }
+      },
+      "ObjectLockModeInput": {
+        "type": "string",
+        "description": "The two retention modes.",
+        "enum": [
+          "governance",
+          "compliance"
+        ]
       },
       "ObjectStorageOwnerKeyRevealedLog": {
         "type": "object",
@@ -82933,6 +85857,22 @@
           },
           "table": {
             "type": "string"
+          }
+        }
+      },
+      "OptionAvailability": {
+        "type": "object",
+        "description": "Whether an option can be set on a bucket of a zone, and why not.",
+        "required": [
+          "available"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "unavailable_reason": {
+            "$ref": "#/components/schemas/BucketOptionUnavailable",
+            "nullable": true
           }
         }
       },
@@ -84101,6 +87041,10 @@
               "$ref": "#/components/schemas/SecretRefInput"
             },
             "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
+            "nullable": true
           }
         }
       },
@@ -84634,12 +87578,17 @@
           "bucket:read",
           "bucket:update",
           "bucket:delete",
+          "bucket:protection_update",
+          "bucket:object_lock_update",
           "bucket:credentials_read",
           "bucket:read_objects",
           "bucket:list_objects",
           "bucket:write_objects",
           "bucket:delete_objects",
+          "bucket:delete_object_versions",
           "bucket:write_object_tags",
+          "bucket:write_object_retention",
+          "bucket:write_object_legal_hold",
           "org_storage:read",
           "org_storage:update",
           "backup_target:create",
@@ -84661,6 +87610,10 @@
           "managed_postgresql_backup:create",
           "managed_postgresql_backup:read",
           "managed_postgresql_backup:delete",
+          "volume_backup:read",
+          "volume_backup:create",
+          "volume_backup:restore",
+          "volume_backup:manage_workspaces",
           "managed_postgresql_import:create",
           "managed_postgresql_import:read",
           "managed_postgresql_import:delete",
@@ -84900,6 +87853,11 @@
           "name": {
             "type": "string",
             "description": "Logical name within the `ContainerApp`. Must be a DNS-1123 label\nfragment (lowercase letters, digits, hyphens; 1-50 chars; cannot start\nor end with a hyphen)."
+          },
+          "restore_from": {
+            "type": "string",
+            "description": "A restore point (`GET /volume-backups`) of an app's volume to create this volume from.\nThe restore is started before the app and holds the volume until it is done, so the app\nstarts on the restored data. Needs `volume_backup:restore`; `400` when the volume is\nsmaller than the point (`restore_size_bytes`) or `perReplica`, `409` when the point is\nnot complete. Not stored in the app.",
+            "nullable": true
           },
           "size": {
             "type": "string",
@@ -89762,6 +92720,30 @@
           }
         }
       },
+      "RetentionAudit": {
+        "type": "object",
+        "description": "A default retention as the audit records it: `GOVERNANCE` or\n`COMPLIANCE`, and its period.",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "mode": {
+            "type": "string"
+          },
+          "years": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
+      },
       "RevokeSessionsResponse": {
         "type": "object",
         "required": [
@@ -90518,6 +93500,13 @@
               "type": "string"
             }
           },
+          "denied_versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/S3VersionedKey"
+            },
+            "description": "The subset of `versions` a multi-delete's policy refused."
+          },
           "object": {
             "type": "string",
             "nullable": true
@@ -90539,12 +93528,106 @@
           "reason": {
             "type": "string"
           },
+          "requested_retention": {
+            "type": "object",
+            "description": "The Object Lock state the request asked for (`mode`, `retain_until`,\n`retain_days`, `legal_hold`), as s0 put it in the input: present on a\nretention or legal-hold request and on a write carrying the inline\nlock headers, so the record names the hold or the period.",
+            "nullable": true
+          },
           "span_id": {
             "type": "string",
             "nullable": true
           },
           "subject": {
             "type": "string"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "trace_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/S3VersionedKey"
+            },
+            "description": "The (key, version) pairs a versioned delete named."
+          }
+        }
+      },
+      "S3GatewayDelegatedLog": {
+        "type": "object",
+        "description": "A request the S3 gateway delegated to the platform's control backend (bucket creation and\nconfiguration) instead of evaluating policy and proxying it. The platform's control backend, not\nthe gateway's policy, decides it, so there is no policy input; this records what was asked and what the control backend\nanswered. `decision_id` is the gateway's request id, the `x-s0-request-id` the control\nbackend logs.",
+        "required": [
+          "decision_id",
+          "operation",
+          "bucket",
+          "tenant",
+          "subject",
+          "outcome",
+          "allow",
+          "reason",
+          "backend_id",
+          "backend_kind",
+          "organization_id"
+        ],
+        "properties": {
+          "allow": {
+            "type": "boolean",
+            "description": "The control backend's authorisation answer. False for `denied`, for a request it never\nanswered and for an unreadable record."
+          },
+          "backend_id": {
+            "type": "string"
+          },
+          "backend_kind": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "control_error": {
+            "type": "string",
+            "description": "The S3 error code the control backend answered, when it was an error.",
+            "nullable": true
+          },
+          "control_status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The HTTP status the control backend answered; absent when it never did.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "decision_id": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string",
+            "description": "The s3s operation, e.g. `PutBucketCors`."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`allowed` | `error` | `denied`, the gateway's own classification of the request."
+          },
+          "placement_wait": {
+            "type": "string",
+            "description": "The gateway's note on whether it waited for a new bucket to appear in its bundle\n(CreateBucket) or to leave it (DeleteBucket), present on those two.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string"
+          },
+          "span_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "description": "The caller as the gateway authenticated it, e.g. `sa:alice`."
           },
           "tenant": {
             "type": "string"
@@ -90766,6 +93849,22 @@
             "type": "string"
           },
           "tenant": {
+            "type": "string"
+          }
+        }
+      },
+      "S3VersionedKey": {
+        "type": "object",
+        "description": "An object version a versioned delete named, as the gateway records it.",
+        "required": [
+          "key",
+          "version_id"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "version_id": {
             "type": "string"
           }
         }
@@ -91924,7 +95023,8 @@
           "red_team_service_account_runs",
           "red_team_public_repositories",
           "red_team_findings_export",
-          "red_team_fix_handoff"
+          "red_team_fix_handoff",
+          "volume_backups_required"
         ]
       },
       "SecurityPolicyValue": {
@@ -92592,6 +95692,41 @@
               "format": "uuid"
             },
             "description": "Channels that receive this signal. Empty = every enabled channel. An\nalert rule that names its own channels ignores these."
+          }
+        }
+      },
+      "SetBucketLifecycleRequest": {
+        "type": "object",
+        "required": [
+          "rules"
+        ],
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LifecycleRuleInput"
+            },
+            "description": "The whole new set of rules (S3 semantics: it replaces the old one)."
+          }
+        }
+      },
+      "SetBucketObjectLockRequest": {
+        "type": "object",
+        "properties": {
+          "default_retention": {
+            "$ref": "#/components/schemas/DefaultRetentionInput",
+            "nullable": true
+          }
+        }
+      },
+      "SetBucketVersioningRequest": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/BucketVersioningRequestStatus"
           }
         }
       },
@@ -93762,6 +96897,10 @@
           "grant_primary"
         ],
         "properties": {
+          "bucket_options": {
+            "$ref": "#/components/schemas/ZoneBucketOptions",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
@@ -95958,6 +99097,10 @@
             "format": "uuid",
             "description": "Id of a Passe Partout secret of type `plaintext` holding the OpenRouter\nAPI key. When present, replaces the workstation's key secret reference.",
             "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
+            "nullable": true
           }
         }
       },
@@ -97726,6 +100869,34 @@
           "ApplyFailed"
         ]
       },
+      "VirtualMachineUsageDto": {
+        "type": "object",
+        "required": [
+          "name",
+          "cpu_millicores",
+          "memory_mib"
+        ],
+        "properties": {
+          "cpu_millicores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricPointDto"
+            },
+            "description": "CPU in use by the guest, in millicores (1000 = one vCPU busy)."
+          },
+          "memory_mib": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricPointDto"
+            },
+            "description": "Memory the host holds for the guest (its QEMU working set), in MiB:\nthe guest memory it has touched, which only grows towards the VM's\nmemory until the VM restarts."
+          },
+          "name": {
+            "type": "string",
+            "description": "The VM's name, as the VM list shows it."
+          }
+        }
+      },
       "VirtualMachineUserResponse": {
         "type": "object",
         "required": [
@@ -97847,6 +101018,32 @@
             "type": "integer",
             "format": "int64",
             "description": "Rows matching the filters across every page."
+          }
+        }
+      },
+      "VirtualMachinesUsageResponse": {
+        "type": "object",
+        "description": "Usage of every virtual machine of an environment over a range.",
+        "required": [
+          "harbor_id",
+          "range",
+          "virtual_machines"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "range": {
+            "type": "string",
+            "description": "Wire form of the range (`\"24h\"`, …)."
+          },
+          "virtual_machines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineUsageDto"
+            },
+            "description": "One entry per VM that ran during the range, by name. A VM stopped all\nalong, or whose metrics are not collected yet, is absent."
           }
         }
       },
@@ -97982,6 +101179,308 @@
           }
         }
       },
+      "VolumeBackupActionLog": {
+        "type": "object",
+        "description": "Audit payload for a volume backup action that gives up data: a restore's hold released, or an\napp or workstation deleted without its final point. The actor is the enclosing request's\n`oauth_id`.",
+        "required": [
+          "action",
+          "harbor_id",
+          "resource_kind",
+          "resource_name"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "`release_restore_hold` or `skip_final_backup`."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resource_kind": {
+            "type": "string",
+            "description": "`VolumeRestore`, `ContainerApp` or `DevWorkstation`."
+          },
+          "resource_name": {
+            "type": "string"
+          }
+        }
+      },
+      "VolumeBackupCoverageResponse": {
+        "type": "object",
+        "description": "Backup state of one volume.",
+        "required": [
+          "claim_name",
+          "source_kind",
+          "source_name",
+          "consecutive_failures",
+          "point_count",
+          "in_flight",
+          "workspace"
+        ],
+        "properties": {
+          "backup_target": {
+            "type": "string",
+            "description": "The backup target's name while the points go to the one the app or workstation picked.",
+            "nullable": true
+          },
+          "claim_name": {
+            "type": "string"
+          },
+          "consecutive_failures": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Scheduled runs that failed in a row.",
+            "minimum": 0
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/VolumeBackupCoverageState",
+            "nullable": true
+          },
+          "in_flight": {
+            "type": "boolean",
+            "description": "A point of this volume is being taken."
+          },
+          "last_success_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "location_kind": {
+            "$ref": "#/components/schemas/VolumeBackupLocationKind",
+            "nullable": true
+          },
+          "next_run_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "point_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Completed points of this volume name, deleted ones of earlier volumes included.",
+            "minimum": 0
+          },
+          "source_kind": {
+            "$ref": "#/components/schemas/VolumeBackupSourceKind"
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "uncovered_reason": {
+            "$ref": "#/components/schemas/VolumeBackupUncoveredReason",
+            "nullable": true
+          },
+          "workspace": {
+            "type": "boolean",
+            "description": "A workstation's volume: only its owner sees it."
+          }
+        }
+      },
+      "VolumeBackupCoverageState": {
+        "type": "string",
+        "enum": [
+          "Covered",
+          "Uncovered"
+        ]
+      },
+      "VolumeBackupInput": {
+        "type": "object",
+        "description": "Whether the volumes of an app or a workstation are backed up. At creation, omitting it\ncreates the resource without backups (with them while the `volume_backups_required` rule is\non); on an edit, omitting it leaves the choice unchanged.",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "backup_target_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A backup target of the same environment the points go to: ready, the organization's own\n(not the environment's default or the platform's), with TLS verified, and on port 443 or\n80 for an explicit endpoint. Omitted: the platform's placement. The whole choice is\nreplaced on an edit, so omitting it there moves the points back to the platform.",
+            "nullable": true
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "`true` backs the volumes up. `false` is refused while the organization's\n`volume_backups_required` security rule is on."
+          }
+        }
+      },
+      "VolumeBackupLocationKind": {
+        "type": "string",
+        "description": "Where points are kept: the environment's own object storage, the platform's external\nbackup target, or the backup target the app or workstation picked.",
+        "enum": [
+          "InCluster",
+          "External",
+          "Target"
+        ]
+      },
+      "VolumeBackupPointOrigin": {
+        "type": "string",
+        "description": "Why a restore point exists.",
+        "enum": [
+          "Scheduled",
+          "Manual",
+          "PreRestore",
+          "Final"
+        ]
+      },
+      "VolumeBackupPointPhase": {
+        "type": "string",
+        "enum": [
+          "Pending",
+          "Snapshotting",
+          "Uploading",
+          "Completed",
+          "Failed",
+          "Expired"
+        ]
+      },
+      "VolumeBackupResponse": {
+        "type": "object",
+        "description": "One restore point.",
+        "required": [
+          "name",
+          "claim_name",
+          "source_kind",
+          "source_name",
+          "origin",
+          "in_flight",
+          "workspace"
+        ],
+        "properties": {
+          "claim_name": {
+            "type": "string",
+            "description": "The volume (`PersistentVolumeClaim`) it was taken from. Points of a volume deleted and\nre-created under the same name share it."
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "description": "Why a failed point failed, in plain words.",
+            "nullable": true
+          },
+          "in_flight": {
+            "type": "boolean",
+            "description": "The point is not finished yet."
+          },
+          "location_kind": {
+            "$ref": "#/components/schemas/VolumeBackupLocationKind",
+            "nullable": true
+          },
+          "locked_until": {
+            "type": "string",
+            "format": "date-time",
+            "description": "External points cannot be deleted before this time.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The point's name, unique in its environment."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/VolumeBackupPointOrigin"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/VolumeBackupPointPhase",
+            "nullable": true
+          },
+          "restore_size_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Size of the volume a restore needs.",
+            "nullable": true
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Bytes the point holds.",
+            "nullable": true
+          },
+          "snapshot_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the volume was captured.",
+            "nullable": true
+          },
+          "source_kind": {
+            "$ref": "#/components/schemas/VolumeBackupSourceKind"
+          },
+          "source_name": {
+            "type": "string",
+            "description": "The app or workstation, which may no longer exist."
+          },
+          "workspace": {
+            "type": "boolean",
+            "description": "A workstation's point: only its owner sees it."
+          }
+        }
+      },
+      "VolumeBackupSourceKind": {
+        "type": "string",
+        "description": "What a volume belongs to.",
+        "enum": [
+          "ContainerApp",
+          "DevWorkstation"
+        ]
+      },
+      "VolumeBackupUncoveredReason": {
+        "type": "string",
+        "description": "Why a volume is not backed up, in the tenant's terms: every reason the platform has to fix\nis `PausedByPlatform`, so no operator detail (classes, repositories) leaks.",
+        "enum": [
+          "NotEnabled",
+          "DatabaseVolume",
+          "BlockVolume",
+          "PausedByPlatform",
+          "BackupTargetUnavailable"
+        ]
+      },
+      "VolumeBackupWorkspaceAccessedLog": {
+        "type": "object",
+        "description": "Audit payload for a use of `volume_backup:manage_workspaces`. The actor is the enclosing\nrequest's `oauth_id`; the owners are the workstation owners whose points were reached.",
+        "required": [
+          "action",
+          "harbor_id",
+          "workstations",
+          "owner_user_ids"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "`list`, `read` or `create`."
+          },
+          "backups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The restore points read or created, when the request named them."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner_user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "workstations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The workstations whose points were reached."
+          }
+        }
+      },
       "VolumeDefaultLevel": {
         "type": "string",
         "description": "The catalogue level a default comes from (ADR-0056 D5 levels 2-4). Levels\n5-6 (Helm fallback, cluster default) are reported as no default: the\nplatform chooses.",
@@ -97990,6 +101489,32 @@
           "Organization",
           "Platform"
         ]
+      },
+      "VolumeFillDto": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "capacity_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The filesystem's capacity in bytes, a little over the volume's size\n(the platform adds the file-system overhead).",
+            "minimum": 0,
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The volume's name, as the Volumes list shows it."
+          },
+          "used_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Bytes used on the volume's filesystem: the guest disk image's blocks,\nso roughly what the guest has written (space it frees inside is only\nreturned if it discards).",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
       },
       "VolumeLifecycleAction": {
         "type": "string",
@@ -98160,6 +101685,122 @@
           }
         }
       },
+      "VolumeRestoreMode": {
+        "type": "string",
+        "description": "How the volume comes back.",
+        "enum": [
+          "InPlace",
+          "NewClaim"
+        ]
+      },
+      "VolumeRestorePhase": {
+        "type": "string",
+        "enum": [
+          "Pending",
+          "SafetyBackup",
+          "Restoring",
+          "Database",
+          "Binding",
+          "Verifying",
+          "Completed",
+          "Failed"
+        ]
+      },
+      "VolumeRestoreResponse": {
+        "type": "object",
+        "description": "One restore.",
+        "required": [
+          "name",
+          "backup_name",
+          "claim_name",
+          "consumer_kind",
+          "consumer_name",
+          "mode",
+          "in_flight",
+          "hold_retained",
+          "workspace"
+        ],
+        "properties": {
+          "backup_name": {
+            "type": "string",
+            "description": "The restore point it brings back."
+          },
+          "claim_name": {
+            "type": "string",
+            "description": "The volume (`PersistentVolumeClaim`) it creates or replaces."
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "consumer_kind": {
+            "$ref": "#/components/schemas/VolumeBackupSourceKind"
+          },
+          "consumer_name": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "database_name": {
+            "type": "string",
+            "description": "The forge: its database, brought back with the volume.",
+            "nullable": true
+          },
+          "database_target": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The forge: the instant the volume and the database come back to.",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "description": "Why a failed restore failed, in plain words.",
+            "nullable": true
+          },
+          "hold_retained": {
+            "type": "boolean",
+            "description": "The restore failed after the old volume was deleted: the volume stays held, and\n`DELETE /volume-restores/{name}` releases it to start with an empty volume."
+          },
+          "in_flight": {
+            "type": "boolean",
+            "description": "The restore is not finished yet."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/VolumeRestoreMode"
+          },
+          "name": {
+            "type": "string",
+            "description": "The restore's name, unique in its environment."
+          },
+          "phase": {
+            "$ref": "#/components/schemas/VolumeRestorePhase",
+            "nullable": true
+          },
+          "safety_backup_name": {
+            "type": "string",
+            "description": "The point taken of the volume before an `InPlace` restore replaced it.",
+            "nullable": true
+          },
+          "verification": {
+            "type": "string",
+            "description": "The forge: what the check found when it did not pass.",
+            "nullable": true
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "The forge: whether `forgejo doctor` and `git fsck` passed; `null` until checked.",
+            "nullable": true
+          },
+          "workspace": {
+            "type": "boolean",
+            "description": "A workstation's restore: only the user who asked sees it."
+          }
+        }
+      },
       "VolumesPage": {
         "type": "object",
         "description": "One page of volumes, plus the total matching the same filters so the\nconsole can render a page count.",
@@ -98188,6 +101829,27 @@
             "type": "integer",
             "format": "int64",
             "description": "Rows matching the filters across every page."
+          }
+        }
+      },
+      "VolumesUsageResponse": {
+        "type": "object",
+        "description": "Current fill of every volume of an environment.",
+        "required": [
+          "harbor_id",
+          "volumes"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "volumes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VolumeFillDto"
+            },
+            "description": "One entry per volume the kubelet reported in the last minutes, by\nname. A volume that is absent has no recent figure (not attached, or\nits node serves no stats)."
           }
         }
       },
@@ -99235,6 +102897,42 @@
           }
         }
       },
+      "ZoneBucketOptions": {
+        "type": "object",
+        "description": "What the create page may offer on a bucket of one zone, decided by the\nsame gates as the REST create and the bucket doors.",
+        "required": [
+          "versioning",
+          "tags",
+          "lifecycle",
+          "lifecycle_transition_classes",
+          "object_lock",
+          "encryption_at_rest"
+        ],
+        "properties": {
+          "encryption_at_rest": {
+            "$ref": "#/components/schemas/EncryptionAtRest"
+          },
+          "lifecycle": {
+            "$ref": "#/components/schemas/OptionAvailability"
+          },
+          "lifecycle_transition_classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Transition targets the zone offers: its reported storage classes minus\n`STANDARD`. Empty: the editor hides transitions."
+          },
+          "object_lock": {
+            "$ref": "#/components/schemas/OptionAvailability"
+          },
+          "tags": {
+            "$ref": "#/components/schemas/OptionAvailability"
+          },
+          "versioning": {
+            "$ref": "#/components/schemas/OptionAvailability"
+          }
+        }
+      },
       "ApiErrorBody": {
         "type": "object",
         "properties": {
@@ -99527,6 +103225,10 @@
       "description": "Source-first security audits of registered repositories (ADR-0066)"
     },
     {
+      "name": "Buckets",
+      "description": "Buckets"
+    },
+    {
       "name": "Airflows",
       "description": "Airflow orchestration management"
     },
@@ -99657,6 +103359,10 @@
     {
       "name": "Volume backends",
       "description": "Volume backends an organization may place volumes on (ADR-0056)"
+    },
+    {
+      "name": "Volume backups",
+      "description": "Restore points of app and workstation volumes (ADR-0063)"
     }
   ]
 }
