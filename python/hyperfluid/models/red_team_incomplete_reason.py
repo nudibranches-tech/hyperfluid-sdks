@@ -14,6 +14,7 @@ class RedTeamIncompleteReason(StrEnum):
     AGENT_DEADLINE = "agent_deadline"
     ENGINE_EXITED = "engine_exited"
     PARENT_ENDED_WITHOUT_TERMINAL_STATE = "parent_ended_without_terminal_state"
+    COVERAGE_INVALID = "coverage_invalid"
     OTHER = "other"
 
 
@@ -22,6 +23,7 @@ RedTeamIncompleteReasonLiteral: t.TypeAlias = t.Literal[
     "agent_deadline",
     "engine_exited",
     "parent_ended_without_terminal_state",
+    "coverage_invalid",
     "other",
 ]
 """The values of :class:`RedTeamIncompleteReason`, which arguments take as plain strings too."""

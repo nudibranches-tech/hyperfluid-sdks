@@ -259,6 +259,15 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_managed_postgresql_import_created_variant import (
         AuditLogEventManagedPostgresqlImportCreatedVariant,
     )
+    from .audit_log_event_matrix_bot_relogin_requested_variant import (
+        AuditLogEventMatrixBotReloginRequestedVariant,
+    )
+    from .audit_log_event_network_edge_cut_variant import (
+        AuditLogEventNetworkEdgeCutVariant,
+    )
+    from .audit_log_event_network_edge_restored_variant import (
+        AuditLogEventNetworkEdgeRestoredVariant,
+    )
     from .audit_log_event_object_storage_owner_key_revealed_variant import (
         AuditLogEventObjectStorageOwnerKeyRevealedVariant,
     )
@@ -270,6 +279,9 @@ if _t.TYPE_CHECKING:
     )
     from .audit_log_event_platform_admin_action_variant import (
         AuditLogEventPlatformAdminActionVariant,
+    )
+    from .audit_log_event_platform_uplink_event_variant import (
+        AuditLogEventPlatformUplinkEventVariant,
     )
     from .audit_log_event_port_forward_variant import AuditLogEventPortForwardVariant
     from .audit_log_event_red_team_finding_handed_off_variant import (
@@ -475,6 +487,8 @@ if _t.TYPE_CHECKING:
         CloneIcebergTableRequestBodyParam,
     )
     from .code_change import CodeChange
+    from .collector_state import CollectorState, CollectorStateLiteral
+    from .collector_status import CollectorStatus
     from .commit_request import CommitRequest, CommitRequestParam
     from .commit_response import CommitResponse
     from .comparator import Comparator, ComparatorLiteral
@@ -839,6 +853,10 @@ if _t.TYPE_CHECKING:
         CreateRegistryProjectRequestBody,
         CreateRegistryProjectRequestBodyParam,
     )
+    from .create_registry_proxy_request_body import (
+        CreateRegistryProxyRequestBody,
+        CreateRegistryProxyRequestBodyParam,
+    )
     from .create_role_request_body import (
         CreateRoleRequestBody,
         CreateRoleRequestBodyParam,
@@ -937,6 +955,7 @@ if _t.TYPE_CHECKING:
     )
     from .custom_metrics_query_response import CustomMetricsQueryResponse
     from .custom_resource_input import CustomResourceInput, CustomResourceInputParam
+    from .cut_owner import CutOwner, CutOwnerLiteral
     from .cve_action import CveAction, CveActionLiteral
     from .cve_enforcement import CveEnforcement
     from .cve_platform_policy import CvePlatformPolicy
@@ -987,7 +1006,9 @@ if _t.TYPE_CHECKING:
         DecisionServingConfigParam,
     )
     from .decision_surface import DecisionSurface, DecisionSurfaceLiteral
+    from .declared_by import DeclaredBy
     from .declared_extension import DeclaredExtension
+    from .declared_kind import DeclaredKind, DeclaredKindLiteral
     from .declared_link import DeclaredLink
     from .declared_network import DeclaredNetwork
     from .deduping_strategy import DedupingStrategy, DedupingStrategyParam
@@ -1014,6 +1035,12 @@ if _t.TYPE_CHECKING:
     from .dev_workstation_setup_report_response import DevWorkstationSetupReportResponse
     from .dev_workstation_status_response import DevWorkstationStatusResponse
     from .dev_workstation_transcript_entry import DevWorkstationTranscriptEntry
+    from .digest_signature import DigestSignature
+    from .digest_signatures_request import (
+        DigestSignaturesRequest,
+        DigestSignaturesRequestParam,
+    )
+    from .digest_signatures_response import DigestSignaturesResponse
     from .discard_request import DiscardRequest, DiscardRequestParam
     from .document_kind import DocumentKind, DocumentKindLiteral
     from .domain_verification_response import DomainVerificationResponse
@@ -1033,6 +1060,9 @@ if _t.TYPE_CHECKING:
         DynamicLabelPlaceholderParam,
     )
     from .earlier_recovery_window import EarlierRecoveryWindow
+    from .edge_action_body import EdgeActionBody, EdgeActionBodyParam
+    from .edge_action_response import EdgeActionResponse
+    from .edge_cut import EdgeCut
     from .effect import Effect, EffectLiteral
     from .effective_data_access_response import EffectiveDataAccessResponse
     from .effective_security_settings_response import EffectiveSecuritySettingsResponse
@@ -1428,6 +1458,16 @@ if _t.TYPE_CHECKING:
     from .matched_finding import MatchedFinding
     from .matching_tag import MatchingTag
     from .matrix_auto_join_dto import MatrixAutoJoinDto, MatrixAutoJoinDtoLiteral
+    from .matrix_bot_body import MatrixBotBody, MatrixBotBodyParam
+    from .matrix_bot_dto import MatrixBotDto
+    from .matrix_bot_phase import MatrixBotPhase, MatrixBotPhaseLiteral
+    from .matrix_bot_preset import MatrixBotPreset, MatrixBotPresetLiteral
+    from .matrix_bot_relogin_requested_log import MatrixBotReloginRequestedLog
+    from .matrix_bot_room_dto import MatrixBotRoomDto
+    from .matrix_bot_room_state import MatrixBotRoomState, MatrixBotRoomStateLiteral
+    from .matrix_bot_status_dto import MatrixBotStatusDto
+    from .matrix_channel_body import MatrixChannelBody, MatrixChannelBodyParam
+    from .matrix_channel_dto import MatrixChannelDto
     from .matrix_preset_dto import MatrixPresetDto, MatrixPresetDtoLiteral
     from .matrix_unencrypted_rooms_dto import (
         MatrixUnencryptedRoomsDto,
@@ -1451,6 +1491,10 @@ if _t.TYPE_CHECKING:
     from .metric_point_dto import MetricPointDto
     from .metric_series_dto import MetricSeriesDto
     from .metrics_range import MetricsRange, MetricsRangeLiteral
+    from .mirror_body import MirrorBody, MirrorBodyParam
+    from .mirror_image_body import MirrorImageBody, MirrorImageBodyParam
+    from .mirror_run_response import MirrorRunResponse
+    from .mirror_state_response import MirrorStateResponse
     from .model_catalog_response import ModelCatalogResponse
     from .model_config import ModelConfig
     from .model_option import ModelOption
@@ -1468,10 +1512,18 @@ if _t.TYPE_CHECKING:
     )
     from .multipart_part_url import MultipartPartUrl
     from .network_condition import NetworkCondition, NetworkConditionLiteral
+    from .network_direction import NetworkDirection, NetworkDirectionLiteral
+    from .network_edge import NetworkEdge
+    from .network_edge_audit_log import NetworkEdgeAuditLog
     from .network_isolation_view import (
         NetworkIsolationView,
         NetworkIsolationViewLiteral,
     )
+    from .network_map_response import NetworkMapResponse
+    from .network_node import NetworkNode
+    from .network_node_kind import NetworkNodeKind, NetworkNodeKindLiteral
+    from .network_protocol import NetworkProtocol, NetworkProtocolLiteral
+    from .network_verdict import NetworkVerdict, NetworkVerdictLiteral
     from .nextflow_crd_response import NextflowCrdResponse
     from .nextflow_crd_status_response import NextflowCrdStatusResponse
     from .nextflow_defaults_response import NextflowDefaultsResponse
@@ -1676,6 +1728,15 @@ if _t.TYPE_CHECKING:
     from .pitr_request import PitrRequest, PitrRequestParam
     from .platform import Platform
     from .platform_admin_action_log import PlatformAdminActionLog
+    from .platform_uplink_action import (
+        PlatformUplinkAction,
+        PlatformUplinkActionLiteral,
+    )
+    from .platform_uplink_actor_kind import (
+        PlatformUplinkActorKind,
+        PlatformUplinkActorKindLiteral,
+    )
+    from .platform_uplink_event_log import PlatformUplinkEventLog
     from .policy_mode import PolicyMode, PolicyModeLiteral
     from .policy_preset import PolicyPreset, PolicyPresetLiteral
     from .port_forward_end_reason import (
@@ -1748,6 +1809,7 @@ if _t.TYPE_CHECKING:
     from .quota_status import QuotaStatus, QuotaStatusLiteral
     from .quota_usage_item_response import QuotaUsageItemResponse
     from .rabbit_mq_plugin import RabbitMqPlugin, RabbitMqPluginLiteral
+    from .red_team_activity_event_response import RedTeamActivityEventResponse
     from .red_team_condition import RedTeamCondition
     from .red_team_coverage_counts import RedTeamCoverageCounts
     from .red_team_coverage_summary_response import RedTeamCoverageSummaryResponse
@@ -1788,6 +1850,7 @@ if _t.TYPE_CHECKING:
     from .red_team_repository_registered_log import RedTeamRepositoryRegisteredLog
     from .red_team_repository_response import RedTeamRepositoryResponse
     from .red_team_repository_trend_response import RedTeamRepositoryTrendResponse
+    from .red_team_run_activity_response import RedTeamRunActivityResponse
     from .red_team_run_cancelled_log import RedTeamRunCancelledLog
     from .red_team_run_failure import RedTeamRunFailure, RedTeamRunFailureLiteral
     from .red_team_run_progress_response import RedTeamRunProgressResponse
@@ -1840,6 +1903,10 @@ if _t.TYPE_CHECKING:
     )
     from .registry_project_response import RegistryProjectResponse
     from .registry_project_usage_response import RegistryProjectUsageResponse
+    from .registry_proxies_response import RegistryProxiesResponse
+    from .registry_proxy_image_response import RegistryProxyImageResponse
+    from .registry_proxy_images_response import RegistryProxyImagesResponse
+    from .registry_proxy_response import RegistryProxyResponse
     from .registry_response import RegistryResponse
     from .registry_usage_response import RegistryUsageResponse
     from .remediation import Remediation
@@ -2769,10 +2836,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
+    "AuditLogEventMatrixBotReloginRequestedVariant": "audit_log_event_matrix_bot_relogin_requested_variant",
+    "AuditLogEventNetworkEdgeCutVariant": "audit_log_event_network_edge_cut_variant",
+    "AuditLogEventNetworkEdgeRestoredVariant": "audit_log_event_network_edge_restored_variant",
     "AuditLogEventObjectStorageOwnerKeyRevealedVariant": "audit_log_event_object_storage_owner_key_revealed_variant",
     "AuditLogEventObjectStorageReplicatedVariant": "audit_log_event_object_storage_replicated_variant",
     "AuditLogEventObjectStorageUsageCollectedVariant": "audit_log_event_object_storage_usage_collected_variant",
     "AuditLogEventPlatformAdminActionVariant": "audit_log_event_platform_admin_action_variant",
+    "AuditLogEventPlatformUplinkEventVariant": "audit_log_event_platform_uplink_event_variant",
     "AuditLogEventPortForwardVariant": "audit_log_event_port_forward_variant",
     "AuditLogEventRedTeamFindingHandedOffVariant": "audit_log_event_red_team_finding_handed_off_variant",
     "AuditLogEventRedTeamFindingTriagedVariant": "audit_log_event_red_team_finding_triaged_variant",
@@ -2919,6 +2990,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CloneIcebergTableRequestBody": "clone_iceberg_table_request_body",
     "CloneIcebergTableRequestBodyParam": "clone_iceberg_table_request_body",
     "CodeChange": "code_change",
+    "CollectorState": "collector_state",
+    "CollectorStateLiteral": "collector_state",
+    "CollectorStatus": "collector_status",
     "CommitRequest": "commit_request",
     "CommitRequestParam": "commit_request",
     "CommitResponse": "commit_response",
@@ -3154,6 +3228,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateRefRequestParam": "create_ref_request",
     "CreateRegistryProjectRequestBody": "create_registry_project_request_body",
     "CreateRegistryProjectRequestBodyParam": "create_registry_project_request_body",
+    "CreateRegistryProxyRequestBody": "create_registry_proxy_request_body",
+    "CreateRegistryProxyRequestBodyParam": "create_registry_proxy_request_body",
     "CreateRoleRequestBody": "create_role_request_body",
     "CreateRoleRequestBodyParam": "create_role_request_body",
     "CreateS3CopyPipelineRequest": "create_s3_copy_pipeline_request",
@@ -3222,6 +3298,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CustomMetricsQueryResponse": "custom_metrics_query_response",
     "CustomResourceInput": "custom_resource_input",
     "CustomResourceInputParam": "custom_resource_input",
+    "CutOwner": "cut_owner",
+    "CutOwnerLiteral": "cut_owner",
     "CveAction": "cve_action",
     "CveActionLiteral": "cve_action",
     "CveEnforcement": "cve_enforcement",
@@ -3280,7 +3358,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DecisionServingConfigParam": "decision_serving_config",
     "DecisionSurface": "decision_surface",
     "DecisionSurfaceLiteral": "decision_surface",
+    "DeclaredBy": "declared_by",
     "DeclaredExtension": "declared_extension",
+    "DeclaredKind": "declared_kind",
+    "DeclaredKindLiteral": "declared_kind",
     "DeclaredLink": "declared_link",
     "DeclaredNetwork": "declared_network",
     "DedupingStrategy": "deduping_strategy",
@@ -3305,6 +3386,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationSetupReportResponse": "dev_workstation_setup_report_response",
     "DevWorkstationStatusResponse": "dev_workstation_status_response",
     "DevWorkstationTranscriptEntry": "dev_workstation_transcript_entry",
+    "DigestSignature": "digest_signature",
+    "DigestSignaturesRequest": "digest_signatures_request",
+    "DigestSignaturesRequestParam": "digest_signatures_request",
+    "DigestSignaturesResponse": "digest_signatures_response",
     "DiscardRequest": "discard_request",
     "DiscardRequestParam": "discard_request",
     "DocumentKind": "document_kind",
@@ -3320,6 +3405,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DynamicLabelPlaceholder": "dynamic_label_placeholder",
     "DynamicLabelPlaceholderParam": "dynamic_label_placeholder",
     "EarlierRecoveryWindow": "earlier_recovery_window",
+    "EdgeActionBody": "edge_action_body",
+    "EdgeActionBodyParam": "edge_action_body",
+    "EdgeActionResponse": "edge_action_response",
+    "EdgeCut": "edge_cut",
     "Effect": "effect",
     "EffectLiteral": "effect",
     "EffectiveDataAccessResponse": "effective_data_access_response",
@@ -3654,6 +3743,21 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MatchingTag": "matching_tag",
     "MatrixAutoJoinDto": "matrix_auto_join_dto",
     "MatrixAutoJoinDtoLiteral": "matrix_auto_join_dto",
+    "MatrixBotBody": "matrix_bot_body",
+    "MatrixBotBodyParam": "matrix_bot_body",
+    "MatrixBotDto": "matrix_bot_dto",
+    "MatrixBotPhase": "matrix_bot_phase",
+    "MatrixBotPhaseLiteral": "matrix_bot_phase",
+    "MatrixBotPreset": "matrix_bot_preset",
+    "MatrixBotPresetLiteral": "matrix_bot_preset",
+    "MatrixBotReloginRequestedLog": "matrix_bot_relogin_requested_log",
+    "MatrixBotRoomDto": "matrix_bot_room_dto",
+    "MatrixBotRoomState": "matrix_bot_room_state",
+    "MatrixBotRoomStateLiteral": "matrix_bot_room_state",
+    "MatrixBotStatusDto": "matrix_bot_status_dto",
+    "MatrixChannelBody": "matrix_channel_body",
+    "MatrixChannelBodyParam": "matrix_channel_body",
+    "MatrixChannelDto": "matrix_channel_dto",
     "MatrixPresetDto": "matrix_preset_dto",
     "MatrixPresetDtoLiteral": "matrix_preset_dto",
     "MatrixUnencryptedRoomsDto": "matrix_unencrypted_rooms_dto",
@@ -3679,6 +3783,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MetricSeriesDto": "metric_series_dto",
     "MetricsRange": "metrics_range",
     "MetricsRangeLiteral": "metrics_range",
+    "MirrorBody": "mirror_body",
+    "MirrorBodyParam": "mirror_body",
+    "MirrorImageBody": "mirror_image_body",
+    "MirrorImageBodyParam": "mirror_image_body",
+    "MirrorRunResponse": "mirror_run_response",
+    "MirrorStateResponse": "mirror_state_response",
     "ModelCatalogResponse": "model_catalog_response",
     "ModelConfig": "model_config",
     "ModelOption": "model_option",
@@ -3699,8 +3809,20 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MultipartPartUrl": "multipart_part_url",
     "NetworkCondition": "network_condition",
     "NetworkConditionLiteral": "network_condition",
+    "NetworkDirection": "network_direction",
+    "NetworkDirectionLiteral": "network_direction",
+    "NetworkEdge": "network_edge",
+    "NetworkEdgeAuditLog": "network_edge_audit_log",
     "NetworkIsolationView": "network_isolation_view",
     "NetworkIsolationViewLiteral": "network_isolation_view",
+    "NetworkMapResponse": "network_map_response",
+    "NetworkNode": "network_node",
+    "NetworkNodeKind": "network_node_kind",
+    "NetworkNodeKindLiteral": "network_node_kind",
+    "NetworkProtocol": "network_protocol",
+    "NetworkProtocolLiteral": "network_protocol",
+    "NetworkVerdict": "network_verdict",
+    "NetworkVerdictLiteral": "network_verdict",
     "NextflowCrdResponse": "nextflow_crd_response",
     "NextflowCrdStatusResponse": "nextflow_crd_status_response",
     "NextflowDefaultsResponse": "nextflow_defaults_response",
@@ -3872,6 +3994,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PitrRequestParam": "pitr_request",
     "Platform": "platform",
     "PlatformAdminActionLog": "platform_admin_action_log",
+    "PlatformUplinkAction": "platform_uplink_action",
+    "PlatformUplinkActionLiteral": "platform_uplink_action",
+    "PlatformUplinkActorKind": "platform_uplink_actor_kind",
+    "PlatformUplinkActorKindLiteral": "platform_uplink_actor_kind",
+    "PlatformUplinkEventLog": "platform_uplink_event_log",
     "PolicyMode": "policy_mode",
     "PolicyModeLiteral": "policy_mode",
     "PolicyPreset": "policy_preset",
@@ -3943,6 +4070,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "QuotaUsageItemResponse": "quota_usage_item_response",
     "RabbitMqPlugin": "rabbit_mq_plugin",
     "RabbitMqPluginLiteral": "rabbit_mq_plugin",
+    "RedTeamActivityEventResponse": "red_team_activity_event_response",
     "RedTeamCondition": "red_team_condition",
     "RedTeamCoverageCounts": "red_team_coverage_counts",
     "RedTeamCoverageSummaryResponse": "red_team_coverage_summary_response",
@@ -3978,6 +4106,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RedTeamRepositoryRegisteredLog": "red_team_repository_registered_log",
     "RedTeamRepositoryResponse": "red_team_repository_response",
     "RedTeamRepositoryTrendResponse": "red_team_repository_trend_response",
+    "RedTeamRunActivityResponse": "red_team_run_activity_response",
     "RedTeamRunCancelledLog": "red_team_run_cancelled_log",
     "RedTeamRunFailure": "red_team_run_failure",
     "RedTeamRunFailureLiteral": "red_team_run_failure",
@@ -4027,6 +4156,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegisterRedTeamRepositoryRequestParam": "register_red_team_repository_request",
     "RegistryProjectResponse": "registry_project_response",
     "RegistryProjectUsageResponse": "registry_project_usage_response",
+    "RegistryProxiesResponse": "registry_proxies_response",
+    "RegistryProxyImageResponse": "registry_proxy_image_response",
+    "RegistryProxyImagesResponse": "registry_proxy_images_response",
+    "RegistryProxyResponse": "registry_proxy_response",
     "RegistryResponse": "registry_response",
     "RegistryUsageResponse": "registry_usage_response",
     "Remediation": "remediation",
@@ -4847,10 +4980,14 @@ __all__ = [
     "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant",
+    "AuditLogEventMatrixBotReloginRequestedVariant",
+    "AuditLogEventNetworkEdgeCutVariant",
+    "AuditLogEventNetworkEdgeRestoredVariant",
     "AuditLogEventObjectStorageOwnerKeyRevealedVariant",
     "AuditLogEventObjectStorageReplicatedVariant",
     "AuditLogEventObjectStorageUsageCollectedVariant",
     "AuditLogEventPlatformAdminActionVariant",
+    "AuditLogEventPlatformUplinkEventVariant",
     "AuditLogEventPortForwardVariant",
     "AuditLogEventRedTeamFindingHandedOffVariant",
     "AuditLogEventRedTeamFindingTriagedVariant",
@@ -4997,6 +5134,9 @@ __all__ = [
     "CloneIcebergTableRequestBody",
     "CloneIcebergTableRequestBodyParam",
     "CodeChange",
+    "CollectorState",
+    "CollectorStateLiteral",
+    "CollectorStatus",
     "CommitRequest",
     "CommitRequestParam",
     "CommitResponse",
@@ -5232,6 +5372,8 @@ __all__ = [
     "CreateRefRequestParam",
     "CreateRegistryProjectRequestBody",
     "CreateRegistryProjectRequestBodyParam",
+    "CreateRegistryProxyRequestBody",
+    "CreateRegistryProxyRequestBodyParam",
     "CreateRoleRequestBody",
     "CreateRoleRequestBodyParam",
     "CreateS3CopyPipelineRequest",
@@ -5300,6 +5442,8 @@ __all__ = [
     "CustomMetricsQueryResponse",
     "CustomResourceInput",
     "CustomResourceInputParam",
+    "CutOwner",
+    "CutOwnerLiteral",
     "CveAction",
     "CveActionLiteral",
     "CveEnforcement",
@@ -5358,7 +5502,10 @@ __all__ = [
     "DecisionServingConfigParam",
     "DecisionSurface",
     "DecisionSurfaceLiteral",
+    "DeclaredBy",
     "DeclaredExtension",
+    "DeclaredKind",
+    "DeclaredKindLiteral",
     "DeclaredLink",
     "DeclaredNetwork",
     "DedupingStrategy",
@@ -5383,6 +5530,10 @@ __all__ = [
     "DevWorkstationSetupReportResponse",
     "DevWorkstationStatusResponse",
     "DevWorkstationTranscriptEntry",
+    "DigestSignature",
+    "DigestSignaturesRequest",
+    "DigestSignaturesRequestParam",
+    "DigestSignaturesResponse",
     "DiscardRequest",
     "DiscardRequestParam",
     "DocumentKind",
@@ -5398,6 +5549,10 @@ __all__ = [
     "DynamicLabelPlaceholder",
     "DynamicLabelPlaceholderParam",
     "EarlierRecoveryWindow",
+    "EdgeActionBody",
+    "EdgeActionBodyParam",
+    "EdgeActionResponse",
+    "EdgeCut",
     "Effect",
     "EffectLiteral",
     "EffectiveDataAccessResponse",
@@ -5732,6 +5887,21 @@ __all__ = [
     "MatchingTag",
     "MatrixAutoJoinDto",
     "MatrixAutoJoinDtoLiteral",
+    "MatrixBotBody",
+    "MatrixBotBodyParam",
+    "MatrixBotDto",
+    "MatrixBotPhase",
+    "MatrixBotPhaseLiteral",
+    "MatrixBotPreset",
+    "MatrixBotPresetLiteral",
+    "MatrixBotReloginRequestedLog",
+    "MatrixBotRoomDto",
+    "MatrixBotRoomState",
+    "MatrixBotRoomStateLiteral",
+    "MatrixBotStatusDto",
+    "MatrixChannelBody",
+    "MatrixChannelBodyParam",
+    "MatrixChannelDto",
     "MatrixPresetDto",
     "MatrixPresetDtoLiteral",
     "MatrixUnencryptedRoomsDto",
@@ -5757,6 +5927,12 @@ __all__ = [
     "MetricSeriesDto",
     "MetricsRange",
     "MetricsRangeLiteral",
+    "MirrorBody",
+    "MirrorBodyParam",
+    "MirrorImageBody",
+    "MirrorImageBodyParam",
+    "MirrorRunResponse",
+    "MirrorStateResponse",
     "ModelCatalogResponse",
     "ModelConfig",
     "ModelOption",
@@ -5777,8 +5953,20 @@ __all__ = [
     "MultipartPartUrl",
     "NetworkCondition",
     "NetworkConditionLiteral",
+    "NetworkDirection",
+    "NetworkDirectionLiteral",
+    "NetworkEdge",
+    "NetworkEdgeAuditLog",
     "NetworkIsolationView",
     "NetworkIsolationViewLiteral",
+    "NetworkMapResponse",
+    "NetworkNode",
+    "NetworkNodeKind",
+    "NetworkNodeKindLiteral",
+    "NetworkProtocol",
+    "NetworkProtocolLiteral",
+    "NetworkVerdict",
+    "NetworkVerdictLiteral",
     "NextflowCrdResponse",
     "NextflowCrdStatusResponse",
     "NextflowDefaultsResponse",
@@ -5950,6 +6138,11 @@ __all__ = [
     "PitrRequestParam",
     "Platform",
     "PlatformAdminActionLog",
+    "PlatformUplinkAction",
+    "PlatformUplinkActionLiteral",
+    "PlatformUplinkActorKind",
+    "PlatformUplinkActorKindLiteral",
+    "PlatformUplinkEventLog",
     "PolicyMode",
     "PolicyModeLiteral",
     "PolicyPreset",
@@ -6021,6 +6214,7 @@ __all__ = [
     "QuotaUsageItemResponse",
     "RabbitMqPlugin",
     "RabbitMqPluginLiteral",
+    "RedTeamActivityEventResponse",
     "RedTeamCondition",
     "RedTeamCoverageCounts",
     "RedTeamCoverageSummaryResponse",
@@ -6056,6 +6250,7 @@ __all__ = [
     "RedTeamRepositoryRegisteredLog",
     "RedTeamRepositoryResponse",
     "RedTeamRepositoryTrendResponse",
+    "RedTeamRunActivityResponse",
     "RedTeamRunCancelledLog",
     "RedTeamRunFailure",
     "RedTeamRunFailureLiteral",
@@ -6105,6 +6300,10 @@ __all__ = [
     "RegisterRedTeamRepositoryRequestParam",
     "RegistryProjectResponse",
     "RegistryProjectUsageResponse",
+    "RegistryProxiesResponse",
+    "RegistryProxyImageResponse",
+    "RegistryProxyImagesResponse",
+    "RegistryProxyResponse",
     "RegistryResponse",
     "RegistryUsageResponse",
     "Remediation",

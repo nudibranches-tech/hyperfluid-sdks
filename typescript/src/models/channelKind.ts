@@ -10,6 +10,7 @@ export const ChannelKind = {
   SlackWebhook: "slack_webhook",
   DiscordWebhook: "discord_webhook",
   TeamsWebhook: "teams_webhook",
+  Matrix: "matrix",
 } as const;
 export type ChannelKind = (typeof ChannelKind)[keyof typeof ChannelKind];
 

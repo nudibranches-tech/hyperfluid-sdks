@@ -67,6 +67,8 @@ type AuditLogEvent struct {
 	ScmCredentialChanged *AuditLogEventScmCredentialChangedVariant `json:"-"`
 	// AiAgentMatrixReloginRequested is set when Type is AuditLogEventAiAgentMatrixReloginRequested.
 	AiAgentMatrixReloginRequested *AuditLogEventAiAgentMatrixReloginRequestedVariant `json:"-"`
+	// MatrixBotReloginRequested is set when Type is AuditLogEventMatrixBotReloginRequested.
+	MatrixBotReloginRequested *AuditLogEventMatrixBotReloginRequestedVariant `json:"-"`
 	// VolumeBackupWorkspaceAccessed is set when Type is AuditLogEventVolumeBackupWorkspaceAccessed.
 	VolumeBackupWorkspaceAccessed *AuditLogEventVolumeBackupWorkspaceAccessedVariant `json:"-"`
 	// VolumeBackupAction is set when Type is AuditLogEventVolumeBackupAction.
@@ -75,10 +77,16 @@ type AuditLogEvent struct {
 	ServiceLinkCreated *AuditLogEventServiceLinkCreatedVariant `json:"-"`
 	// ServiceLinkDeleted is set when Type is AuditLogEventServiceLinkDeleted.
 	ServiceLinkDeleted *AuditLogEventServiceLinkDeletedVariant `json:"-"`
+	// NetworkEdgeCut is set when Type is AuditLogEventNetworkEdgeCut.
+	NetworkEdgeCut *AuditLogEventNetworkEdgeCutVariant `json:"-"`
+	// NetworkEdgeRestored is set when Type is AuditLogEventNetworkEdgeRestored.
+	NetworkEdgeRestored *AuditLogEventNetworkEdgeRestoredVariant `json:"-"`
 	// VolumeLifecycle is set when Type is AuditLogEventVolumeLifecycle.
 	VolumeLifecycle *AuditLogEventVolumeLifecycleVariant `json:"-"`
 	// PortForward is set when Type is AuditLogEventPortForward.
 	PortForward *AuditLogEventPortForwardVariant `json:"-"`
+	// PlatformUplinkEvent is set when Type is AuditLogEventPlatformUplinkEvent.
+	PlatformUplinkEvent *AuditLogEventPlatformUplinkEventVariant `json:"-"`
 	// ServiceAccountCredentialsIssued is set when Type is AuditLogEventServiceAccountCredentialsIssued.
 	ServiceAccountCredentialsIssued *AuditLogEventServiceAccountCredentialsIssuedVariant `json:"-"`
 	// RedTeamRepositoryRegistered is set when Type is AuditLogEventRedTeamRepositoryRegistered.
@@ -142,12 +150,16 @@ const (
 	AuditLogEventObjectStorageReplicated         AuditLogEventDiscriminator = "object_storage_replicated"
 	AuditLogEventScmCredentialChanged            AuditLogEventDiscriminator = "scm_credential_changed"
 	AuditLogEventAiAgentMatrixReloginRequested   AuditLogEventDiscriminator = "ai_agent_matrix_relogin_requested"
+	AuditLogEventMatrixBotReloginRequested       AuditLogEventDiscriminator = "matrix_bot_relogin_requested"
 	AuditLogEventVolumeBackupWorkspaceAccessed   AuditLogEventDiscriminator = "volume_backup_workspace_accessed"
 	AuditLogEventVolumeBackupAction              AuditLogEventDiscriminator = "volume_backup_action"
 	AuditLogEventServiceLinkCreated              AuditLogEventDiscriminator = "service_link_created"
 	AuditLogEventServiceLinkDeleted              AuditLogEventDiscriminator = "service_link_deleted"
+	AuditLogEventNetworkEdgeCut                  AuditLogEventDiscriminator = "network_edge_cut"
+	AuditLogEventNetworkEdgeRestored             AuditLogEventDiscriminator = "network_edge_restored"
 	AuditLogEventVolumeLifecycle                 AuditLogEventDiscriminator = "volume_lifecycle"
 	AuditLogEventPortForward                     AuditLogEventDiscriminator = "port_forward"
+	AuditLogEventPlatformUplinkEvent             AuditLogEventDiscriminator = "platform_uplink_event"
 	AuditLogEventServiceAccountCredentialsIssued AuditLogEventDiscriminator = "service_account_credentials_issued"
 	AuditLogEventRedTeamRepositoryRegistered     AuditLogEventDiscriminator = "red_team_repository_registered"
 	AuditLogEventRedTeamRunRequested             AuditLogEventDiscriminator = "red_team_run_requested"
@@ -287,6 +299,11 @@ func NewAuditLogEventAiAgentMatrixReloginRequested(value AuditLogEventAiAgentMat
 	return AuditLogEvent{Type: AuditLogEventAiAgentMatrixReloginRequested, AiAgentMatrixReloginRequested: &value}
 }
 
+// NewAuditLogEventMatrixBotReloginRequested builds a AuditLogEvent holding the matrix_bot_relogin_requested variant.
+func NewAuditLogEventMatrixBotReloginRequested(value AuditLogEventMatrixBotReloginRequestedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventMatrixBotReloginRequested, MatrixBotReloginRequested: &value}
+}
+
 // NewAuditLogEventVolumeBackupWorkspaceAccessed builds a AuditLogEvent holding the volume_backup_workspace_accessed variant.
 func NewAuditLogEventVolumeBackupWorkspaceAccessed(value AuditLogEventVolumeBackupWorkspaceAccessedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventVolumeBackupWorkspaceAccessed, VolumeBackupWorkspaceAccessed: &value}
@@ -307,6 +324,16 @@ func NewAuditLogEventServiceLinkDeleted(value AuditLogEventServiceLinkDeletedVar
 	return AuditLogEvent{Type: AuditLogEventServiceLinkDeleted, ServiceLinkDeleted: &value}
 }
 
+// NewAuditLogEventNetworkEdgeCut builds a AuditLogEvent holding the network_edge_cut variant.
+func NewAuditLogEventNetworkEdgeCut(value AuditLogEventNetworkEdgeCutVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventNetworkEdgeCut, NetworkEdgeCut: &value}
+}
+
+// NewAuditLogEventNetworkEdgeRestored builds a AuditLogEvent holding the network_edge_restored variant.
+func NewAuditLogEventNetworkEdgeRestored(value AuditLogEventNetworkEdgeRestoredVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventNetworkEdgeRestored, NetworkEdgeRestored: &value}
+}
+
 // NewAuditLogEventVolumeLifecycle builds a AuditLogEvent holding the volume_lifecycle variant.
 func NewAuditLogEventVolumeLifecycle(value AuditLogEventVolumeLifecycleVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventVolumeLifecycle, VolumeLifecycle: &value}
@@ -315,6 +342,11 @@ func NewAuditLogEventVolumeLifecycle(value AuditLogEventVolumeLifecycleVariant) 
 // NewAuditLogEventPortForward builds a AuditLogEvent holding the port_forward variant.
 func NewAuditLogEventPortForward(value AuditLogEventPortForwardVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventPortForward, PortForward: &value}
+}
+
+// NewAuditLogEventPlatformUplinkEvent builds a AuditLogEvent holding the platform_uplink_event variant.
+func NewAuditLogEventPlatformUplinkEvent(value AuditLogEventPlatformUplinkEventVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventPlatformUplinkEvent, PlatformUplinkEvent: &value}
 }
 
 // NewAuditLogEventServiceAccountCredentialsIssued builds a AuditLogEvent holding the service_account_credentials_issued variant.
@@ -383,7 +415,7 @@ func NewAuditLogEventBucketLifecycleUpdated(value AuditLogEventBucketLifecycleUp
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventVolumeLifecycle, AuditLogEventPortForward, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated:
 		return true
 	}
 	return false
@@ -527,6 +559,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "ai_agent_matrix_relogin_requested", u.AiAgentMatrixReloginRequested)
+	case AuditLogEventMatrixBotReloginRequested:
+		if u.MatrixBotReloginRequested == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "matrix_bot_relogin_requested", u.MatrixBotReloginRequested)
 	case AuditLogEventVolumeBackupWorkspaceAccessed:
 		if u.VolumeBackupWorkspaceAccessed == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -547,6 +584,16 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "service_link_deleted", u.ServiceLinkDeleted)
+	case AuditLogEventNetworkEdgeCut:
+		if u.NetworkEdgeCut == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "network_edge_cut", u.NetworkEdgeCut)
+	case AuditLogEventNetworkEdgeRestored:
+		if u.NetworkEdgeRestored == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "network_edge_restored", u.NetworkEdgeRestored)
 	case AuditLogEventVolumeLifecycle:
 		if u.VolumeLifecycle == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -557,6 +604,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "port_forward", u.PortForward)
+	case AuditLogEventPlatformUplinkEvent:
+		if u.PlatformUplinkEvent == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "platform_uplink_event", u.PlatformUplinkEvent)
 	case AuditLogEventServiceAccountCredentialsIssued:
 		if u.ServiceAccountCredentialsIssued == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -719,6 +771,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventAiAgentMatrixReloginRequested:
 		u.AiAgentMatrixReloginRequested = new(AuditLogEventAiAgentMatrixReloginRequestedVariant)
 		return json.Unmarshal(data, u.AiAgentMatrixReloginRequested)
+	case AuditLogEventMatrixBotReloginRequested:
+		u.MatrixBotReloginRequested = new(AuditLogEventMatrixBotReloginRequestedVariant)
+		return json.Unmarshal(data, u.MatrixBotReloginRequested)
 	case AuditLogEventVolumeBackupWorkspaceAccessed:
 		u.VolumeBackupWorkspaceAccessed = new(AuditLogEventVolumeBackupWorkspaceAccessedVariant)
 		return json.Unmarshal(data, u.VolumeBackupWorkspaceAccessed)
@@ -731,12 +786,21 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventServiceLinkDeleted:
 		u.ServiceLinkDeleted = new(AuditLogEventServiceLinkDeletedVariant)
 		return json.Unmarshal(data, u.ServiceLinkDeleted)
+	case AuditLogEventNetworkEdgeCut:
+		u.NetworkEdgeCut = new(AuditLogEventNetworkEdgeCutVariant)
+		return json.Unmarshal(data, u.NetworkEdgeCut)
+	case AuditLogEventNetworkEdgeRestored:
+		u.NetworkEdgeRestored = new(AuditLogEventNetworkEdgeRestoredVariant)
+		return json.Unmarshal(data, u.NetworkEdgeRestored)
 	case AuditLogEventVolumeLifecycle:
 		u.VolumeLifecycle = new(AuditLogEventVolumeLifecycleVariant)
 		return json.Unmarshal(data, u.VolumeLifecycle)
 	case AuditLogEventPortForward:
 		u.PortForward = new(AuditLogEventPortForwardVariant)
 		return json.Unmarshal(data, u.PortForward)
+	case AuditLogEventPlatformUplinkEvent:
+		u.PlatformUplinkEvent = new(AuditLogEventPlatformUplinkEventVariant)
+		return json.Unmarshal(data, u.PlatformUplinkEvent)
 	case AuditLogEventServiceAccountCredentialsIssued:
 		u.ServiceAccountCredentialsIssued = new(AuditLogEventServiceAccountCredentialsIssuedVariant)
 		return json.Unmarshal(data, u.ServiceAccountCredentialsIssued)

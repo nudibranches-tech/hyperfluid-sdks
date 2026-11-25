@@ -58,7 +58,7 @@ impl AlertingSettingsChannels {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
     pub fn create(
         &self,
         organization_id: uuid::Uuid,

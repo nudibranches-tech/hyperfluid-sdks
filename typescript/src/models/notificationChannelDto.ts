@@ -9,12 +9,14 @@ import {
   decodeString,
 } from "../decode.js";
 import { type ChannelKind, ChannelKindSerializer } from "./channelKind.js";
+import { type MatrixChannelDto, MatrixChannelDtoSerializer } from "./matrixChannelDto.js";
 
 export interface NotificationChannelDto {
   createdAt: Date;
   enabled: boolean;
   id: string;
   kind: ChannelKind | (string & {});
+  matrix?: MatrixChannelDto | null | undefined;
   name: string;
   /** Email channels only. Empty means "the organization's admins". */
   recipients: string[];
@@ -36,6 +38,7 @@ export const NotificationChannelDtoSerializer = {
         "enabled",
         "id",
         "kind",
+        "matrix",
         "name",
         "recipients",
         "updated_at",
@@ -45,6 +48,10 @@ export const NotificationChannelDtoSerializer = {
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       id: decodeString(json["id"], path, "id"),
       kind: ChannelKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      matrix:
+        json["matrix"] != null
+          ? MatrixChannelDtoSerializer.parse(json["matrix"], decodePath(path, "matrix"))
+          : json["matrix"],
       name: decodeString(json["name"], path, "name"),
       recipients: decodeList(
         json["recipients"],
@@ -67,6 +74,7 @@ export const NotificationChannelDtoSerializer = {
         "enabled",
         "id",
         "kind",
+        "matrix",
         "name",
         "recipients",
         "updatedAt",
@@ -76,6 +84,10 @@ export const NotificationChannelDtoSerializer = {
       enabled: value.enabled,
       id: value.id,
       kind: ChannelKindSerializer.serialize(value.kind),
+      matrix:
+        value.matrix != null
+          ? MatrixChannelDtoSerializer.serialize(value.matrix)
+          : value.matrix,
       name: value.name,
       recipients: value.recipients,
       updated_at: value.updatedAt,

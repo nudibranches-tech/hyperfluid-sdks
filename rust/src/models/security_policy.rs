@@ -34,6 +34,11 @@ pub enum SecurityPolicy {
     RedTeamFindingsExport,
     RedTeamFixHandoff,
     VolumeBackupsRequired,
+    DatabasesInternetExposure,
+    SignedImagesOnly,
+    CrdDocs,
+    AllowedImages,
+    AllowedImagesOrgAdditions,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -58,6 +63,11 @@ impl SecurityPolicy {
             Self::RedTeamFindingsExport => "red_team_findings_export",
             Self::RedTeamFixHandoff => "red_team_fix_handoff",
             Self::VolumeBackupsRequired => "volume_backups_required",
+            Self::DatabasesInternetExposure => "databases_internet_exposure",
+            Self::SignedImagesOnly => "signed_images_only",
+            Self::CrdDocs => "crd_docs",
+            Self::AllowedImages => "allowed_images",
+            Self::AllowedImagesOrgAdditions => "allowed_images_org_additions",
             Self::Unknown(value) => value,
         }
     }
@@ -81,6 +91,11 @@ impl From<&str> for SecurityPolicy {
             "red_team_findings_export" => Self::RedTeamFindingsExport,
             "red_team_fix_handoff" => Self::RedTeamFixHandoff,
             "volume_backups_required" => Self::VolumeBackupsRequired,
+            "databases_internet_exposure" => Self::DatabasesInternetExposure,
+            "signed_images_only" => Self::SignedImagesOnly,
+            "crd_docs" => Self::CrdDocs,
+            "allowed_images" => Self::AllowedImages,
+            "allowed_images_org_additions" => Self::AllowedImagesOrgAdditions,
             other => Self::Unknown(other.to_owned()),
         }
     }

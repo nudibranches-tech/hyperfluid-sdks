@@ -78,6 +78,7 @@ func (a *ServiceLinks) Delete(ctx context.Context, organizationID uuid.UUID, har
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 		"503": errorSchema[APIErrorBody],
 	}

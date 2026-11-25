@@ -35,6 +35,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class RedTeamRunResponse {
+    @JsonProperty("activity")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<RedTeamRunActivityResponse> activity = JsonField.missing();
+
     @JsonProperty("agents_spent")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> agentsSpent = JsonField.missing();
@@ -153,6 +157,7 @@ public final class RedTeamRunResponse {
     private RedTeamRunResponse() {}
 
     private RedTeamRunResponse(Builder builder) {
+        this.activity = builder.activity;
         this.agentsSpent = builder.agentsSpent;
         this.budgetRequested = builder.budgetRequested;
         this.budgetResolved = builder.budgetResolved;
@@ -204,6 +209,7 @@ public final class RedTeamRunResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.activity = activity;
         builder.agentsSpent = agentsSpent;
         builder.budgetRequested = budgetRequested;
         builder.budgetResolved = budgetResolved;
@@ -238,6 +244,15 @@ public final class RedTeamRunResponse {
         builder.trigger = trigger;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code activity} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<RedTeamRunActivityResponse> activity() {
+        return activity.asOptional();
     }
 
     /**
@@ -557,7 +572,8 @@ public final class RedTeamRunResponse {
             return false;
         }
         RedTeamRunResponse that = (RedTeamRunResponse) o;
-        return Objects.equals(agentsSpent, that.agentsSpent)
+        return Objects.equals(activity, that.activity)
+                && Objects.equals(agentsSpent, that.agentsSpent)
                 && Objects.equals(budgetRequested, that.budgetRequested)
                 && Objects.equals(budgetResolved, that.budgetResolved)
                 && Objects.equals(createdAt, that.createdAt)
@@ -595,6 +611,7 @@ public final class RedTeamRunResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                activity,
                 agentsSpent,
                 budgetRequested,
                 budgetResolved,
@@ -633,7 +650,9 @@ public final class RedTeamRunResponse {
     @Override
     public String toString() {
         return "RedTeamRunResponse{"
-                + "agentsSpent="
+                + "activity="
+                + activity
+                + ", agentsSpent="
                 + agentsSpent
                 + ", budgetRequested="
                 + budgetRequested
@@ -704,6 +723,7 @@ public final class RedTeamRunResponse {
 
     /** Builds {@link RedTeamRunResponse}. */
     public static final class Builder {
+        private JsonField<RedTeamRunActivityResponse> activity = JsonField.missing();
         private JsonField<Integer> agentsSpent = JsonField.missing();
         private JsonField<Integer> budgetRequested = JsonField.missing();
         private JsonField<Integer> budgetResolved = JsonField.missing();
@@ -739,6 +759,17 @@ public final class RedTeamRunResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code activity} property.
+         *
+         * @param activity the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder activity(RedTeamRunActivityResponse activity) {
+            this.activity = JsonField.ofNullable(activity);
+            return this;
+        }
 
         /**
          * The {@code agents_spent} property.

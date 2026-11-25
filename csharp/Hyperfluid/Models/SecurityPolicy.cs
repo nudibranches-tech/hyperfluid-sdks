@@ -70,6 +70,21 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>volume_backups_required</c></summary>
     public static SecurityPolicy VolumeBackupsRequired { get; } = new("volume_backups_required");
 
+    /// <summary><c>databases_internet_exposure</c></summary>
+    public static SecurityPolicy DatabasesInternetExposure { get; } = new("databases_internet_exposure");
+
+    /// <summary><c>signed_images_only</c></summary>
+    public static SecurityPolicy SignedImagesOnly { get; } = new("signed_images_only");
+
+    /// <summary><c>crd_docs</c></summary>
+    public static SecurityPolicy CrdDocs { get; } = new("crd_docs");
+
+    /// <summary><c>allowed_images</c></summary>
+    public static SecurityPolicy AllowedImages { get; } = new("allowed_images");
+
+    /// <summary><c>allowed_images_org_additions</c></summary>
+    public static SecurityPolicy AllowedImagesOrgAdditions { get; } = new("allowed_images_org_additions");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -87,7 +102,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "red_team_public_repositories"
                 or "red_team_findings_export"
                 or "red_team_fix_handoff"
-                or "volume_backups_required";
+                or "volume_backups_required"
+                or "databases_internet_exposure"
+                or "signed_images_only"
+                or "crd_docs"
+                or "allowed_images"
+                or "allowed_images_org_additions";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -136,6 +156,21 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>volume_backups_required</c></summary>
         public const string VolumeBackupsRequired = "volume_backups_required";
+
+        /// <summary><c>databases_internet_exposure</c></summary>
+        public const string DatabasesInternetExposure = "databases_internet_exposure";
+
+        /// <summary><c>signed_images_only</c></summary>
+        public const string SignedImagesOnly = "signed_images_only";
+
+        /// <summary><c>crd_docs</c></summary>
+        public const string CrdDocs = "crd_docs";
+
+        /// <summary><c>allowed_images</c></summary>
+        public const string AllowedImages = "allowed_images";
+
+        /// <summary><c>allowed_images_org_additions</c></summary>
+        public const string AllowedImagesOrgAdditions = "allowed_images_org_additions";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

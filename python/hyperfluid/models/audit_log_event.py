@@ -32,6 +32,13 @@ from .audit_log_event_data_dock_opa_evaluation_variant import (
 from .audit_log_event_managed_postgresql_import_created_variant import (
     AuditLogEventManagedPostgresqlImportCreatedVariant,
 )
+from .audit_log_event_matrix_bot_relogin_requested_variant import (
+    AuditLogEventMatrixBotReloginRequestedVariant,
+)
+from .audit_log_event_network_edge_cut_variant import AuditLogEventNetworkEdgeCutVariant
+from .audit_log_event_network_edge_restored_variant import (
+    AuditLogEventNetworkEdgeRestoredVariant,
+)
 from .audit_log_event_object_storage_owner_key_revealed_variant import (
     AuditLogEventObjectStorageOwnerKeyRevealedVariant,
 )
@@ -43,6 +50,9 @@ from .audit_log_event_object_storage_usage_collected_variant import (
 )
 from .audit_log_event_platform_admin_action_variant import (
     AuditLogEventPlatformAdminActionVariant,
+)
+from .audit_log_event_platform_uplink_event_variant import (
+    AuditLogEventPlatformUplinkEventVariant,
 )
 from .audit_log_event_port_forward_variant import AuditLogEventPortForwardVariant
 from .audit_log_event_red_team_finding_handed_off_variant import (
@@ -156,12 +166,16 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventObjectStorageReplicatedVariant
     | AuditLogEventScmCredentialChangedVariant
     | AuditLogEventAiAgentMatrixReloginRequestedVariant
+    | AuditLogEventMatrixBotReloginRequestedVariant
     | AuditLogEventVolumeBackupWorkspaceAccessedVariant
     | AuditLogEventVolumeBackupActionVariant
     | AuditLogEventServiceLinkCreatedVariant
     | AuditLogEventServiceLinkDeletedVariant
+    | AuditLogEventNetworkEdgeCutVariant
+    | AuditLogEventNetworkEdgeRestoredVariant
     | AuditLogEventVolumeLifecycleVariant
     | AuditLogEventPortForwardVariant
+    | AuditLogEventPlatformUplinkEventVariant
     | AuditLogEventServiceAccountCredentialsIssuedVariant
     | AuditLogEventRedTeamRepositoryRegisteredVariant
     | AuditLogEventRedTeamRunRequestedVariant
@@ -203,12 +217,16 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "object_storage_replicated": AuditLogEventObjectStorageReplicatedVariant,
             "scm_credential_changed": AuditLogEventScmCredentialChangedVariant,
             "ai_agent_matrix_relogin_requested": AuditLogEventAiAgentMatrixReloginRequestedVariant,
+            "matrix_bot_relogin_requested": AuditLogEventMatrixBotReloginRequestedVariant,
             "volume_backup_workspace_accessed": AuditLogEventVolumeBackupWorkspaceAccessedVariant,
             "volume_backup_action": AuditLogEventVolumeBackupActionVariant,
             "service_link_created": AuditLogEventServiceLinkCreatedVariant,
             "service_link_deleted": AuditLogEventServiceLinkDeletedVariant,
+            "network_edge_cut": AuditLogEventNetworkEdgeCutVariant,
+            "network_edge_restored": AuditLogEventNetworkEdgeRestoredVariant,
             "volume_lifecycle": AuditLogEventVolumeLifecycleVariant,
             "port_forward": AuditLogEventPortForwardVariant,
+            "platform_uplink_event": AuditLogEventPlatformUplinkEventVariant,
             "service_account_credentials_issued": AuditLogEventServiceAccountCredentialsIssuedVariant,
             "red_team_repository_registered": AuditLogEventRedTeamRepositoryRegisteredVariant,
             "red_team_run_requested": AuditLogEventRedTeamRunRequestedVariant,

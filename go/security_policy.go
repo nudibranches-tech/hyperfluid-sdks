@@ -45,6 +45,11 @@ const (
 	SecurityPolicyRedTeamFindingsExport              SecurityPolicy = "red_team_findings_export"
 	SecurityPolicyRedTeamFixHandoff                  SecurityPolicy = "red_team_fix_handoff"
 	SecurityPolicyVolumeBackupsRequired              SecurityPolicy = "volume_backups_required"
+	SecurityPolicyDatabasesInternetExposure          SecurityPolicy = "databases_internet_exposure"
+	SecurityPolicySignedImagesOnly                   SecurityPolicy = "signed_images_only"
+	SecurityPolicyCrdDocs                            SecurityPolicy = "crd_docs"
+	SecurityPolicyAllowedImages                      SecurityPolicy = "allowed_images"
+	SecurityPolicyAllowedImagesOrgAdditions          SecurityPolicy = "allowed_images_org_additions"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -64,6 +69,11 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyRedTeamFindingsExport,
 	SecurityPolicyRedTeamFixHandoff,
 	SecurityPolicyVolumeBackupsRequired,
+	SecurityPolicyDatabasesInternetExposure,
+	SecurityPolicySignedImagesOnly,
+	SecurityPolicyCrdDocs,
+	SecurityPolicyAllowedImages,
+	SecurityPolicyAllowedImagesOrgAdditions,
 }
 
 // String returns the wire representation of the value.

@@ -21,6 +21,9 @@ public interface IRegistryViewsApi
     /// <summary>The <c>projects</c> operations.</summary>
     IRegistryViewsProjectsApi Projects { get; }
 
+    /// <summary>The <c>proxies</c> operations.</summary>
+    IRegistryViewsProxiesApi Proxies { get; }
+
     /// <summary>
     /// List the repositories under the harbor's registry, **filtered by the caller's
     /// Hyperfluid org role**.
@@ -113,6 +116,9 @@ public interface IRegistryViewsApiWithRawResponse
     /// <summary>The <c>projects</c> operations, returning the status and headers of the response with its body.</summary>
     IRegistryViewsProjectsApiWithRawResponse Projects { get; }
 
+    /// <summary>The <c>proxies</c> operations, returning the status and headers of the response with its body.</summary>
+    IRegistryViewsProxiesApiWithRawResponse Proxies { get; }
+
     /// <summary><see cref="IRegistryViewsApi.RetrieveOrganizationHarborRegistryCatalogAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -169,6 +175,7 @@ public sealed partial class RegistryViewsApi : IRegistryViewsApi
     {
         WithRawResponse = new(transport);
         Projects = new(transport);
+        Proxies = new(transport);
     }
 
     /// <inheritdoc cref="IRegistryViewsApi.WithRawResponse"/>
@@ -180,6 +187,11 @@ public sealed partial class RegistryViewsApi : IRegistryViewsApi
     public RegistryViewsProjectsApi Projects { get; }
 
     IRegistryViewsProjectsApi IRegistryViewsApi.Projects => Projects;
+
+    /// <inheritdoc cref="IRegistryViewsApi.Proxies"/>
+    public RegistryViewsProxiesApi Proxies { get; }
+
+    IRegistryViewsProxiesApi IRegistryViewsApi.Proxies => Proxies;
 
     /// <inheritdoc/>
     public async Task<CatalogResponse> RetrieveOrganizationHarborRegistryCatalogAsync(
@@ -241,12 +253,18 @@ public sealed class RegistryViewsApiWithRawResponse : IRegistryViewsApiWithRawRe
     {
         _transport = transport;
         Projects = new(transport);
+        Proxies = new(transport);
     }
 
     /// <inheritdoc cref="IRegistryViewsApiWithRawResponse.Projects"/>
     public RegistryViewsProjectsApiWithRawResponse Projects { get; }
 
     IRegistryViewsProjectsApiWithRawResponse IRegistryViewsApiWithRawResponse.Projects => Projects;
+
+    /// <inheritdoc cref="IRegistryViewsApiWithRawResponse.Proxies"/>
+    public RegistryViewsProxiesApiWithRawResponse Proxies { get; }
+
+    IRegistryViewsProxiesApiWithRawResponse IRegistryViewsApiWithRawResponse.Proxies => Proxies;
 
     /// <inheritdoc/>
     public Task<ApiResponse<CatalogResponse>> RetrieveOrganizationHarborRegistryCatalogAsync(

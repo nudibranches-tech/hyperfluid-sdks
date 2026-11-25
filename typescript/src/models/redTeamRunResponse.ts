@@ -24,6 +24,10 @@ import {
 } from "./redTeamPriorContext.js";
 import { type RedTeamProfile, RedTeamProfileSerializer } from "./redTeamProfile.js";
 import {
+  type RedTeamRunActivityResponse,
+  RedTeamRunActivityResponseSerializer,
+} from "./redTeamRunActivityResponse.js";
+import {
   type RedTeamRunFailure,
   RedTeamRunFailureSerializer,
 } from "./redTeamRunFailure.js";
@@ -42,6 +46,7 @@ import {
 } from "./redTeamRunTrigger.js";
 /** One run, as `red_team:read` sees it. */
 export interface RedTeamRunResponse {
+  activity?: RedTeamRunActivityResponse | null | undefined;
   agentsSpent?: number | null | undefined;
   budgetRequested?: number | null | undefined;
   budgetResolved?: number | null | undefined;
@@ -88,6 +93,7 @@ export const RedTeamRunResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "activity",
         "agents_spent",
         "budget_requested",
         "budget_resolved",
@@ -121,6 +127,13 @@ export const RedTeamRunResponseSerializer = {
         "summary",
         "trigger",
       ]),
+      activity:
+        json["activity"] != null
+          ? RedTeamRunActivityResponseSerializer.parse(
+              json["activity"],
+              decodePath(path, "activity")
+            )
+          : json["activity"],
       agentsSpent:
         json["agents_spent"] != null
           ? decodeInteger(json["agents_spent"], path, "agents_spent")
@@ -239,6 +252,7 @@ export const RedTeamRunResponseSerializer = {
   serialize(value: RedTeamRunResponse): any {
     return {
       ...extraProperties(value, [
+        "activity",
         "agentsSpent",
         "budgetRequested",
         "budgetResolved",
@@ -272,6 +286,10 @@ export const RedTeamRunResponseSerializer = {
         "summary",
         "trigger",
       ]),
+      activity:
+        value.activity != null
+          ? RedTeamRunActivityResponseSerializer.serialize(value.activity)
+          : value.activity,
       agents_spent: value.agentsSpent,
       budget_requested: value.budgetRequested,
       budget_resolved: value.budgetResolved,

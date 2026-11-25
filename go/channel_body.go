@@ -10,6 +10,8 @@ type ChannelBody struct {
 
 	Kind ChannelKind `json:"kind"`
 
+	Matrix *MatrixChannelBody `json:"matrix,omitempty"`
+
 	Name string `json:"name"`
 
 	Recipients []string `json:"recipients,omitempty"`
@@ -34,7 +36,7 @@ func (v *ChannelBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "enabled", "kind", "name", "recipients", "url")
+	v.ExtraFields = extraFields(fields, "enabled", "kind", "matrix", "name", "recipients", "url")
 	return nil
 }
 

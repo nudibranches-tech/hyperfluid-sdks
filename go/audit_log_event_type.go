@@ -35,12 +35,16 @@ const (
 	AuditLogEventTypeObjectStorageReplicated         AuditLogEventType = "object_storage_replicated"
 	AuditLogEventTypeScmCredentialChanged            AuditLogEventType = "scm_credential_changed"
 	AuditLogEventTypeAiAgentMatrixReloginRequested   AuditLogEventType = "ai_agent_matrix_relogin_requested"
+	AuditLogEventTypeMatrixBotReloginRequested       AuditLogEventType = "matrix_bot_relogin_requested"
 	AuditLogEventTypeVolumeBackupWorkspaceAccessed   AuditLogEventType = "volume_backup_workspace_accessed"
 	AuditLogEventTypeVolumeBackupAction              AuditLogEventType = "volume_backup_action"
 	AuditLogEventTypeServiceLinkCreated              AuditLogEventType = "service_link_created"
 	AuditLogEventTypeServiceLinkDeleted              AuditLogEventType = "service_link_deleted"
+	AuditLogEventTypeNetworkEdgeCut                  AuditLogEventType = "network_edge_cut"
+	AuditLogEventTypeNetworkEdgeRestored             AuditLogEventType = "network_edge_restored"
 	AuditLogEventTypeVolumeLifecycle                 AuditLogEventType = "volume_lifecycle"
 	AuditLogEventTypePortForward                     AuditLogEventType = "port_forward"
+	AuditLogEventTypePlatformUplinkEvent             AuditLogEventType = "platform_uplink_event"
 	AuditLogEventTypeServiceAccountCredentialsIssued AuditLogEventType = "service_account_credentials_issued"
 	AuditLogEventTypeRedTeamRepositoryRegistered     AuditLogEventType = "red_team_repository_registered"
 	AuditLogEventTypeRedTeamRunRequested             AuditLogEventType = "red_team_run_requested"
@@ -82,12 +86,16 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeObjectStorageReplicated,
 	AuditLogEventTypeScmCredentialChanged,
 	AuditLogEventTypeAiAgentMatrixReloginRequested,
+	AuditLogEventTypeMatrixBotReloginRequested,
 	AuditLogEventTypeVolumeBackupWorkspaceAccessed,
 	AuditLogEventTypeVolumeBackupAction,
 	AuditLogEventTypeServiceLinkCreated,
 	AuditLogEventTypeServiceLinkDeleted,
+	AuditLogEventTypeNetworkEdgeCut,
+	AuditLogEventTypeNetworkEdgeRestored,
 	AuditLogEventTypeVolumeLifecycle,
 	AuditLogEventTypePortForward,
+	AuditLogEventTypePlatformUplinkEvent,
 	AuditLogEventTypeServiceAccountCredentialsIssued,
 	AuditLogEventTypeRedTeamRepositoryRegistered,
 	AuditLogEventTypeRedTeamRunRequested,

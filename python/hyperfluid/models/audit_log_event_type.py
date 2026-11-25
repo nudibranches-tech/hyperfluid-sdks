@@ -32,12 +32,16 @@ class AuditLogEventType(StrEnum):
     OBJECT_STORAGE_REPLICATED = "object_storage_replicated"
     SCM_CREDENTIAL_CHANGED = "scm_credential_changed"
     AI_AGENT_MATRIX_RELOGIN_REQUESTED = "ai_agent_matrix_relogin_requested"
+    MATRIX_BOT_RELOGIN_REQUESTED = "matrix_bot_relogin_requested"
     VOLUME_BACKUP_WORKSPACE_ACCESSED = "volume_backup_workspace_accessed"
     VOLUME_BACKUP_ACTION = "volume_backup_action"
     SERVICE_LINK_CREATED = "service_link_created"
     SERVICE_LINK_DELETED = "service_link_deleted"
+    NETWORK_EDGE_CUT = "network_edge_cut"
+    NETWORK_EDGE_RESTORED = "network_edge_restored"
     VOLUME_LIFECYCLE = "volume_lifecycle"
     PORT_FORWARD = "port_forward"
+    PLATFORM_UPLINK_EVENT = "platform_uplink_event"
     SERVICE_ACCOUNT_CREDENTIALS_ISSUED = "service_account_credentials_issued"
     RED_TEAM_REPOSITORY_REGISTERED = "red_team_repository_registered"
     RED_TEAM_RUN_REQUESTED = "red_team_run_requested"
@@ -78,12 +82,16 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "object_storage_replicated",
     "scm_credential_changed",
     "ai_agent_matrix_relogin_requested",
+    "matrix_bot_relogin_requested",
     "volume_backup_workspace_accessed",
     "volume_backup_action",
     "service_link_created",
     "service_link_deleted",
+    "network_edge_cut",
+    "network_edge_restored",
     "volume_lifecycle",
     "port_forward",
+    "platform_uplink_event",
     "service_account_credentials_issued",
     "red_team_repository_registered",
     "red_team_run_requested",

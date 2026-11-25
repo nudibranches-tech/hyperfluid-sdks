@@ -1,5 +1,5 @@
 // this file is @generated
-use super::channel_kind::ChannelKind;
+use super::{channel_kind::ChannelKind, matrix_channel_dto::MatrixChannelDto};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -11,6 +11,8 @@ pub struct NotificationChannelDto {
     pub id: uuid::Uuid,
 
     pub kind: ChannelKind,
+
+    pub matrix: Option<MatrixChannelDto>,
 
     pub name: String,
 
@@ -44,6 +46,7 @@ impl NotificationChannelDto {
             enabled,
             id,
             kind: kind.into(),
+            matrix: None,
             name: name.into(),
             recipients,
             updated_at,
@@ -60,20 +63,22 @@ impl crate::models::codec::Decode for NotificationChannelDto {
         let field_1 = fields.required("enabled")?;
         let field_2 = fields.required("id")?;
         let field_3 = fields.required("kind")?;
-        let field_4 = fields.required("name")?;
-        let field_5 = fields.required("recipients")?;
-        let field_6 = fields.required("updated_at")?;
-        let field_7 = fields.optional("url_masked")?;
+        let field_4 = fields.optional("matrix")?;
+        let field_5 = fields.required("name")?;
+        let field_6 = fields.required("recipients")?;
+        let field_7 = fields.required("updated_at")?;
+        let field_8 = fields.optional("url_masked")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
             enabled: field_1,
             id: field_2,
             kind: field_3,
-            name: field_4,
-            recipients: field_5,
-            updated_at: field_6,
-            url_masked: field_7,
+            matrix: field_4,
+            name: field_5,
+            recipients: field_6,
+            updated_at: field_7,
+            url_masked: field_8,
             extra: rest,
         })
     }
@@ -88,6 +93,7 @@ impl crate::models::codec::Encode for NotificationChannelDto {
         out.put("enabled", &self.enabled)?;
         out.put("id", &self.id)?;
         out.put("kind", &self.kind)?;
+        crate::models::codec::put_some(out, "matrix", &self.matrix)?;
         out.put("name", &self.name)?;
         out.put("recipients", &self.recipients)?;
         out.put("updated_at", &self.updated_at)?;

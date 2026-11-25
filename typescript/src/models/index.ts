@@ -291,6 +291,12 @@ export type { AuditLogEventDataDockOpaEvaluationVariant } from "./auditLogEventD
 export { AuditLogEventDataDockOpaEvaluationVariantSerializer } from "./auditLogEventDataDockOpaEvaluationVariant.js";
 export type { AuditLogEventManagedPostgresqlImportCreatedVariant } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
 export { AuditLogEventManagedPostgresqlImportCreatedVariantSerializer } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
+export type { AuditLogEventMatrixBotReloginRequestedVariant } from "./auditLogEventMatrixBotReloginRequestedVariant.js";
+export { AuditLogEventMatrixBotReloginRequestedVariantSerializer } from "./auditLogEventMatrixBotReloginRequestedVariant.js";
+export type { AuditLogEventNetworkEdgeCutVariant } from "./auditLogEventNetworkEdgeCutVariant.js";
+export { AuditLogEventNetworkEdgeCutVariantSerializer } from "./auditLogEventNetworkEdgeCutVariant.js";
+export type { AuditLogEventNetworkEdgeRestoredVariant } from "./auditLogEventNetworkEdgeRestoredVariant.js";
+export { AuditLogEventNetworkEdgeRestoredVariantSerializer } from "./auditLogEventNetworkEdgeRestoredVariant.js";
 export type { AuditLogEventObjectStorageOwnerKeyRevealedVariant } from "./auditLogEventObjectStorageOwnerKeyRevealedVariant.js";
 export { AuditLogEventObjectStorageOwnerKeyRevealedVariantSerializer } from "./auditLogEventObjectStorageOwnerKeyRevealedVariant.js";
 export type { AuditLogEventObjectStorageReplicatedVariant } from "./auditLogEventObjectStorageReplicatedVariant.js";
@@ -299,6 +305,8 @@ export type { AuditLogEventObjectStorageUsageCollectedVariant } from "./auditLog
 export { AuditLogEventObjectStorageUsageCollectedVariantSerializer } from "./auditLogEventObjectStorageUsageCollectedVariant.js";
 export type { AuditLogEventPlatformAdminActionVariant } from "./auditLogEventPlatformAdminActionVariant.js";
 export { AuditLogEventPlatformAdminActionVariantSerializer } from "./auditLogEventPlatformAdminActionVariant.js";
+export type { AuditLogEventPlatformUplinkEventVariant } from "./auditLogEventPlatformUplinkEventVariant.js";
+export { AuditLogEventPlatformUplinkEventVariantSerializer } from "./auditLogEventPlatformUplinkEventVariant.js";
 export type { AuditLogEventPortForwardVariant } from "./auditLogEventPortForwardVariant.js";
 export { AuditLogEventPortForwardVariantSerializer } from "./auditLogEventPortForwardVariant.js";
 export type { AuditLogEventRedTeamFindingHandedOffVariant } from "./auditLogEventRedTeamFindingHandedOffVariant.js";
@@ -531,6 +539,9 @@ export type { CloneIcebergTableRequestBody } from "./cloneIcebergTableRequestBod
 export { CloneIcebergTableRequestBodySerializer } from "./cloneIcebergTableRequestBody.js";
 export type { CodeChange } from "./codeChange.js";
 export { CodeChangeSerializer } from "./codeChange.js";
+export { CollectorState, CollectorStateSerializer } from "./collectorState.js";
+export type { CollectorStatus } from "./collectorStatus.js";
+export { CollectorStatusSerializer } from "./collectorStatus.js";
 export type { CommitRequest } from "./commitRequest.js";
 export { CommitRequestSerializer } from "./commitRequest.js";
 export type { CommitResponse } from "./commitResponse.js";
@@ -814,6 +825,8 @@ export type { CreateRefRequest } from "./createRefRequest.js";
 export { CreateRefRequestSerializer } from "./createRefRequest.js";
 export type { CreateRegistryProjectRequestBody } from "./createRegistryProjectRequestBody.js";
 export { CreateRegistryProjectRequestBodySerializer } from "./createRegistryProjectRequestBody.js";
+export type { CreateRegistryProxyRequestBody } from "./createRegistryProxyRequestBody.js";
+export { CreateRegistryProxyRequestBodySerializer } from "./createRegistryProxyRequestBody.js";
 export type { CreateRoleRequestBody } from "./createRoleRequestBody.js";
 export { CreateRoleRequestBodySerializer } from "./createRoleRequestBody.js";
 export type { CreateS3CopyPipelineRequest } from "./createS3CopyPipelineRequest.js";
@@ -906,6 +919,7 @@ export type { CustomMetricsQueryResponse } from "./customMetricsQueryResponse.js
 export { CustomMetricsQueryResponseSerializer } from "./customMetricsQueryResponse.js";
 export type { CustomResourceInput } from "./customResourceInput.js";
 export { CustomResourceInputSerializer } from "./customResourceInput.js";
+export { CutOwner, CutOwnerSerializer } from "./cutOwner.js";
 export { CveAction, CveActionSerializer } from "./cveAction.js";
 export type { CveEnforcement } from "./cveEnforcement.js";
 export { CveEnforcementSerializer } from "./cveEnforcement.js";
@@ -980,8 +994,11 @@ export { DecisionRunner, DecisionRunnerSerializer } from "./decisionRunner.js";
 export type { DecisionServingConfig } from "./decisionServingConfig.js";
 export { DecisionServingConfigSerializer } from "./decisionServingConfig.js";
 export { DecisionSurface, DecisionSurfaceSerializer } from "./decisionSurface.js";
+export type { DeclaredBy } from "./declaredBy.js";
+export { DeclaredBySerializer } from "./declaredBy.js";
 export type { DeclaredExtension } from "./declaredExtension.js";
 export { DeclaredExtensionSerializer } from "./declaredExtension.js";
+export { DeclaredKind, DeclaredKindSerializer } from "./declaredKind.js";
 export type { DeclaredLink } from "./declaredLink.js";
 export { DeclaredLinkSerializer } from "./declaredLink.js";
 export type { DeclaredNetwork } from "./declaredNetwork.js";
@@ -1022,6 +1039,12 @@ export type { DevWorkstationStatusResponse } from "./devWorkstationStatusRespons
 export { DevWorkstationStatusResponseSerializer } from "./devWorkstationStatusResponse.js";
 export type { DevWorkstationTranscriptEntry } from "./devWorkstationTranscriptEntry.js";
 export { DevWorkstationTranscriptEntrySerializer } from "./devWorkstationTranscriptEntry.js";
+export type { DigestSignature } from "./digestSignature.js";
+export { DigestSignatureSerializer } from "./digestSignature.js";
+export type { DigestSignaturesRequest } from "./digestSignaturesRequest.js";
+export { DigestSignaturesRequestSerializer } from "./digestSignaturesRequest.js";
+export type { DigestSignaturesResponse } from "./digestSignaturesResponse.js";
+export { DigestSignaturesResponseSerializer } from "./digestSignaturesResponse.js";
 export type { DiscardRequest } from "./discardRequest.js";
 export { DiscardRequestSerializer } from "./discardRequest.js";
 export { DocumentKind, DocumentKindSerializer } from "./documentKind.js";
@@ -1043,6 +1066,12 @@ export type { DynamicLabelPlaceholder } from "./dynamicLabelPlaceholder.js";
 export { DynamicLabelPlaceholderSerializer } from "./dynamicLabelPlaceholder.js";
 export type { EarlierRecoveryWindow } from "./earlierRecoveryWindow.js";
 export { EarlierRecoveryWindowSerializer } from "./earlierRecoveryWindow.js";
+export type { EdgeActionBody } from "./edgeActionBody.js";
+export { EdgeActionBodySerializer } from "./edgeActionBody.js";
+export type { EdgeActionResponse } from "./edgeActionResponse.js";
+export { EdgeActionResponseSerializer } from "./edgeActionResponse.js";
+export type { EdgeCut } from "./edgeCut.js";
+export { EdgeCutSerializer } from "./edgeCut.js";
 export { Effect, EffectSerializer } from "./effect.js";
 export type { EffectiveDataAccessResponse } from "./effectiveDataAccessResponse.js";
 export { EffectiveDataAccessResponseSerializer } from "./effectiveDataAccessResponse.js";
@@ -1533,6 +1562,26 @@ export { MatchedFindingSerializer } from "./matchedFinding.js";
 export type { MatchingTag } from "./matchingTag.js";
 export { MatchingTagSerializer } from "./matchingTag.js";
 export { MatrixAutoJoinDto, MatrixAutoJoinDtoSerializer } from "./matrixAutoJoinDto.js";
+export type { MatrixBotBody } from "./matrixBotBody.js";
+export { MatrixBotBodySerializer } from "./matrixBotBody.js";
+export type { MatrixBotDto } from "./matrixBotDto.js";
+export { MatrixBotDtoSerializer } from "./matrixBotDto.js";
+export { MatrixBotPhase, MatrixBotPhaseSerializer } from "./matrixBotPhase.js";
+export { MatrixBotPreset, MatrixBotPresetSerializer } from "./matrixBotPreset.js";
+export type { MatrixBotReloginRequestedLog } from "./matrixBotReloginRequestedLog.js";
+export { MatrixBotReloginRequestedLogSerializer } from "./matrixBotReloginRequestedLog.js";
+export type { MatrixBotRoomDto } from "./matrixBotRoomDto.js";
+export { MatrixBotRoomDtoSerializer } from "./matrixBotRoomDto.js";
+export {
+  MatrixBotRoomState,
+  MatrixBotRoomStateSerializer,
+} from "./matrixBotRoomState.js";
+export type { MatrixBotStatusDto } from "./matrixBotStatusDto.js";
+export { MatrixBotStatusDtoSerializer } from "./matrixBotStatusDto.js";
+export type { MatrixChannelBody } from "./matrixChannelBody.js";
+export { MatrixChannelBodySerializer } from "./matrixChannelBody.js";
+export type { MatrixChannelDto } from "./matrixChannelDto.js";
+export { MatrixChannelDtoSerializer } from "./matrixChannelDto.js";
 export { MatrixPresetDto, MatrixPresetDtoSerializer } from "./matrixPresetDto.js";
 export {
   MatrixUnencryptedRoomsDto,
@@ -1564,6 +1613,14 @@ export { MetricPointDtoSerializer } from "./metricPointDto.js";
 export type { MetricSeriesDto } from "./metricSeriesDto.js";
 export { MetricSeriesDtoSerializer } from "./metricSeriesDto.js";
 export { MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
+export type { MirrorBody } from "./mirrorBody.js";
+export { MirrorBodySerializer } from "./mirrorBody.js";
+export type { MirrorImageBody } from "./mirrorImageBody.js";
+export { MirrorImageBodySerializer } from "./mirrorImageBody.js";
+export type { MirrorRunResponse } from "./mirrorRunResponse.js";
+export { MirrorRunResponseSerializer } from "./mirrorRunResponse.js";
+export type { MirrorStateResponse } from "./mirrorStateResponse.js";
+export { MirrorStateResponseSerializer } from "./mirrorStateResponse.js";
 export type { ModelCatalogResponse } from "./modelCatalogResponse.js";
 export { ModelCatalogResponseSerializer } from "./modelCatalogResponse.js";
 export type { ModelConfig } from "./modelConfig.js";
@@ -1587,10 +1644,22 @@ export { MoveWorkstationPathRequestSerializer } from "./moveWorkstationPathReque
 export type { MultipartPartUrl } from "./multipartPartUrl.js";
 export { MultipartPartUrlSerializer } from "./multipartPartUrl.js";
 export { NetworkCondition, NetworkConditionSerializer } from "./networkCondition.js";
+export { NetworkDirection, NetworkDirectionSerializer } from "./networkDirection.js";
+export type { NetworkEdge } from "./networkEdge.js";
+export { NetworkEdgeSerializer } from "./networkEdge.js";
+export type { NetworkEdgeAuditLog } from "./networkEdgeAuditLog.js";
+export { NetworkEdgeAuditLogSerializer } from "./networkEdgeAuditLog.js";
 export {
   NetworkIsolationView,
   NetworkIsolationViewSerializer,
 } from "./networkIsolationView.js";
+export type { NetworkMapResponse } from "./networkMapResponse.js";
+export { NetworkMapResponseSerializer } from "./networkMapResponse.js";
+export type { NetworkNode } from "./networkNode.js";
+export { NetworkNodeSerializer } from "./networkNode.js";
+export { NetworkNodeKind, NetworkNodeKindSerializer } from "./networkNodeKind.js";
+export { NetworkProtocol, NetworkProtocolSerializer } from "./networkProtocol.js";
+export { NetworkVerdict, NetworkVerdictSerializer } from "./networkVerdict.js";
 export type { NextflowCrdResponse } from "./nextflowCrdResponse.js";
 export { NextflowCrdResponseSerializer } from "./nextflowCrdResponse.js";
 export type { NextflowCrdStatusResponse } from "./nextflowCrdStatusResponse.js";
@@ -1821,6 +1890,16 @@ export type { Platform } from "./platform.js";
 export { PlatformSerializer } from "./platform.js";
 export type { PlatformAdminActionLog } from "./platformAdminActionLog.js";
 export { PlatformAdminActionLogSerializer } from "./platformAdminActionLog.js";
+export {
+  PlatformUplinkAction,
+  PlatformUplinkActionSerializer,
+} from "./platformUplinkAction.js";
+export {
+  PlatformUplinkActorKind,
+  PlatformUplinkActorKindSerializer,
+} from "./platformUplinkActorKind.js";
+export type { PlatformUplinkEventLog } from "./platformUplinkEventLog.js";
+export { PlatformUplinkEventLogSerializer } from "./platformUplinkEventLog.js";
 export { PolicyMode, PolicyModeSerializer } from "./policyMode.js";
 export { PolicyPreset, PolicyPresetSerializer } from "./policyPreset.js";
 export {
@@ -1912,6 +1991,8 @@ export { QuotaStatus, QuotaStatusSerializer } from "./quotaStatus.js";
 export type { QuotaUsageItemResponse } from "./quotaUsageItemResponse.js";
 export { QuotaUsageItemResponseSerializer } from "./quotaUsageItemResponse.js";
 export { RabbitMqPlugin, RabbitMqPluginSerializer } from "./rabbitMqPlugin.js";
+export type { RedTeamActivityEventResponse } from "./redTeamActivityEventResponse.js";
+export { RedTeamActivityEventResponseSerializer } from "./redTeamActivityEventResponse.js";
 export type { RedTeamCondition } from "./redTeamCondition.js";
 export { RedTeamConditionSerializer } from "./redTeamCondition.js";
 export type { RedTeamCoverageCounts } from "./redTeamCoverageCounts.js";
@@ -1974,6 +2055,8 @@ export type { RedTeamRepositoryResponse } from "./redTeamRepositoryResponse.js";
 export { RedTeamRepositoryResponseSerializer } from "./redTeamRepositoryResponse.js";
 export type { RedTeamRepositoryTrendResponse } from "./redTeamRepositoryTrendResponse.js";
 export { RedTeamRepositoryTrendResponseSerializer } from "./redTeamRepositoryTrendResponse.js";
+export type { RedTeamRunActivityResponse } from "./redTeamRunActivityResponse.js";
+export { RedTeamRunActivityResponseSerializer } from "./redTeamRunActivityResponse.js";
 export type { RedTeamRunCancelledLog } from "./redTeamRunCancelledLog.js";
 export { RedTeamRunCancelledLogSerializer } from "./redTeamRunCancelledLog.js";
 export { RedTeamRunFailure, RedTeamRunFailureSerializer } from "./redTeamRunFailure.js";
@@ -2046,6 +2129,14 @@ export type { RegistryProjectResponse } from "./registryProjectResponse.js";
 export { RegistryProjectResponseSerializer } from "./registryProjectResponse.js";
 export type { RegistryProjectUsageResponse } from "./registryProjectUsageResponse.js";
 export { RegistryProjectUsageResponseSerializer } from "./registryProjectUsageResponse.js";
+export type { RegistryProxiesResponse } from "./registryProxiesResponse.js";
+export { RegistryProxiesResponseSerializer } from "./registryProxiesResponse.js";
+export type { RegistryProxyImageResponse } from "./registryProxyImageResponse.js";
+export { RegistryProxyImageResponseSerializer } from "./registryProxyImageResponse.js";
+export type { RegistryProxyImagesResponse } from "./registryProxyImagesResponse.js";
+export { RegistryProxyImagesResponseSerializer } from "./registryProxyImagesResponse.js";
+export type { RegistryProxyResponse } from "./registryProxyResponse.js";
+export { RegistryProxyResponseSerializer } from "./registryProxyResponse.js";
 export type { RegistryResponse } from "./registryResponse.js";
 export { RegistryResponseSerializer } from "./registryResponse.js";
 export type { RegistryUsageResponse } from "./registryUsageResponse.js";

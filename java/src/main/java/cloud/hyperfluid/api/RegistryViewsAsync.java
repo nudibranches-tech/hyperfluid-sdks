@@ -20,6 +20,8 @@ public final class RegistryViewsAsync {
 
     private final RegistryViewsProjectsAsync projects;
 
+    private final RegistryViewsProxiesAsync proxies;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -30,6 +32,8 @@ public final class RegistryViewsAsync {
         this.withRawResponse = new WithRawResponse();
 
         this.projects = new RegistryViewsProjectsAsync(sync.projects());
+
+        this.proxies = new RegistryViewsProxiesAsync(sync.proxies());
     }
 
     /**
@@ -48,6 +52,15 @@ public final class RegistryViewsAsync {
      */
     public RegistryViewsProjectsAsync projects() {
         return projects;
+    }
+
+    /**
+     * The {@code proxies} operations.
+     *
+     * @return the operations
+     */
+    public RegistryViewsProxiesAsync proxies() {
+        return proxies;
     }
 
     /**
@@ -196,6 +209,15 @@ public final class RegistryViewsAsync {
          */
         public RegistryViewsProjectsAsync.WithRawResponse projects() {
             return RegistryViewsAsync.this.projects.withRawResponse();
+        }
+
+        /**
+         * The {@code proxies} operations.
+         *
+         * @return the operations
+         */
+        public RegistryViewsProxiesAsync.WithRawResponse proxies() {
+            return RegistryViewsAsync.this.proxies.withRawResponse();
         }
 
         /**

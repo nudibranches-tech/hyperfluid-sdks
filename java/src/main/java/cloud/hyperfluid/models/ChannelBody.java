@@ -35,6 +35,10 @@ public final class ChannelBody {
     @JsonProperty("kind")
     private ChannelKind kind;
 
+    @JsonProperty("matrix")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<MatrixChannelBody> matrix = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
 
@@ -52,6 +56,7 @@ public final class ChannelBody {
     private ChannelBody(Builder builder) {
         this.enabled = builder.enabled;
         this.kind = builder.kind;
+        this.matrix = builder.matrix;
         this.name = builder.name;
         this.recipients = Utils.copyList(builder.recipients);
         this.url = builder.url;
@@ -76,6 +81,7 @@ public final class ChannelBody {
         Builder builder = new Builder();
         builder.enabled = enabled;
         builder.kind = kind;
+        builder.matrix = matrix;
         builder.name = name;
         builder.recipients = Utils.mutableList(recipients);
         builder.url = url;
@@ -99,6 +105,15 @@ public final class ChannelBody {
      */
     public ChannelKind kind() {
         return Utils.required(kind, "kind");
+    }
+
+    /**
+     * The {@code matrix} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<MatrixChannelBody> matrix() {
+        return matrix.asOptional();
     }
 
     /**
@@ -159,6 +174,7 @@ public final class ChannelBody {
         ChannelBody that = (ChannelBody) o;
         return Objects.equals(enabled, that.enabled)
                 && Objects.equals(kind, that.kind)
+                && Objects.equals(matrix, that.matrix)
                 && Objects.equals(name, that.name)
                 && Objects.equals(recipients, that.recipients)
                 && Objects.equals(url, that.url)
@@ -167,7 +183,7 @@ public final class ChannelBody {
 
     @Override
     public int hashCode() {
-        return Objects.hash(enabled, kind, name, recipients, url, additionalProperties);
+        return Objects.hash(enabled, kind, matrix, name, recipients, url, additionalProperties);
     }
 
     @Override
@@ -177,6 +193,8 @@ public final class ChannelBody {
                 + enabled
                 + ", kind="
                 + kind
+                + ", matrix="
+                + matrix
                 + ", name="
                 + name
                 + ", recipients="
@@ -192,6 +210,7 @@ public final class ChannelBody {
     public static final class Builder {
         private Boolean enabled;
         private ChannelKind kind;
+        private JsonField<MatrixChannelBody> matrix = JsonField.missing();
         private String name;
         private List<String> recipients;
         private JsonField<String> url = JsonField.missing();
@@ -218,6 +237,17 @@ public final class ChannelBody {
          */
         public Builder kind(ChannelKind kind) {
             this.kind = kind;
+            return this;
+        }
+
+        /**
+         * The {@code matrix} property.
+         *
+         * @param matrix the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder matrix(MatrixChannelBody matrix) {
+            this.matrix = JsonField.ofNullable(matrix);
             return this;
         }
 

@@ -86,6 +86,11 @@ func (c *Client) AlertRules() *AlertRules {
 	return &AlertRules{client: c}
 }
 
+// AlertingMatrixBots returns the alerting matrix bots API.
+func (c *Client) AlertingMatrixBots() *AlertingMatrixBots {
+	return &AlertingMatrixBots{client: c}
+}
+
 // AlertingSettings returns the alerting settings API.
 func (c *Client) AlertingSettings() *AlertingSettings {
 	return &AlertingSettings{client: c}
@@ -476,6 +481,11 @@ func (c *Client) IdentityProviders() *IdentityProviders {
 	return &IdentityProviders{client: c}
 }
 
+// ImageTrust returns the image trust API.
+func (c *Client) ImageTrust() *ImageTrust {
+	return &ImageTrust{client: c}
+}
+
 // KafkaServices returns the kafka services API.
 func (c *Client) KafkaServices() *KafkaServices {
 	return &KafkaServices{client: c}
@@ -534,6 +544,11 @@ func (c *Client) ModelServing() *ModelServing {
 // Monitoring returns the monitoring API.
 func (c *Client) Monitoring() *Monitoring {
 	return &Monitoring{client: c}
+}
+
+// NetworkMap returns the network map API.
+func (c *Client) NetworkMap() *NetworkMap {
+	return &NetworkMap{client: c}
 }
 
 // Nextflow returns the nextflow API.

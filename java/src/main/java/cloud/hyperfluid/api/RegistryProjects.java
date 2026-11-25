@@ -168,7 +168,13 @@ public final class RegistryProjects {
                         .build();
         return client.call("POST", url)
                 .json(createRegistryProjectRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "500")
                 .options(requestOptions)
                 .returning(RegistryProjectResponse.class);
     }

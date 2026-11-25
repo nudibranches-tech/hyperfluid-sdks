@@ -134,7 +134,7 @@ public final class AlertingSettingsChannels {
                         .build();
         return client.call("POST", url)
                 .json(channelBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
                 .options(requestOptions)
                 .returning(NotificationChannelDto.class);
     }

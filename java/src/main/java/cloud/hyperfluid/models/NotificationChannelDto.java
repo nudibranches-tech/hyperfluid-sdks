@@ -43,6 +43,10 @@ public final class NotificationChannelDto {
     @JsonProperty("kind")
     private ChannelKind kind;
 
+    @JsonProperty("matrix")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<MatrixChannelDto> matrix = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
 
@@ -65,6 +69,7 @@ public final class NotificationChannelDto {
         this.enabled = builder.enabled;
         this.id = builder.id;
         this.kind = builder.kind;
+        this.matrix = builder.matrix;
         this.name = builder.name;
         this.recipients = Utils.copyList(builder.recipients);
         this.updatedAt = builder.updatedAt;
@@ -92,6 +97,7 @@ public final class NotificationChannelDto {
         builder.enabled = enabled;
         builder.id = id;
         builder.kind = kind;
+        builder.matrix = matrix;
         builder.name = name;
         builder.recipients = Utils.mutableList(recipients);
         builder.updatedAt = updatedAt;
@@ -134,6 +140,15 @@ public final class NotificationChannelDto {
      */
     public ChannelKind kind() {
         return Utils.required(kind, "kind");
+    }
+
+    /**
+     * The {@code matrix} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<MatrixChannelDto> matrix() {
+        return matrix.asOptional();
     }
 
     /**
@@ -204,6 +219,7 @@ public final class NotificationChannelDto {
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(id, that.id)
                 && Objects.equals(kind, that.kind)
+                && Objects.equals(matrix, that.matrix)
                 && Objects.equals(name, that.name)
                 && Objects.equals(recipients, that.recipients)
                 && Objects.equals(updatedAt, that.updatedAt)
@@ -218,6 +234,7 @@ public final class NotificationChannelDto {
                 enabled,
                 id,
                 kind,
+                matrix,
                 name,
                 recipients,
                 updatedAt,
@@ -236,6 +253,8 @@ public final class NotificationChannelDto {
                 + id
                 + ", kind="
                 + kind
+                + ", matrix="
+                + matrix
                 + ", name="
                 + name
                 + ", recipients="
@@ -255,6 +274,7 @@ public final class NotificationChannelDto {
         private Boolean enabled;
         private UUID id;
         private ChannelKind kind;
+        private JsonField<MatrixChannelDto> matrix = JsonField.missing();
         private String name;
         private List<String> recipients;
         private OffsetDateTime updatedAt;
@@ -304,6 +324,17 @@ public final class NotificationChannelDto {
          */
         public Builder kind(ChannelKind kind) {
             this.kind = kind;
+            return this;
+        }
+
+        /**
+         * The {@code matrix} property.
+         *
+         * @param matrix the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder matrix(MatrixChannelDto matrix) {
+            this.matrix = JsonField.ofNullable(matrix);
             return this;
         }
 

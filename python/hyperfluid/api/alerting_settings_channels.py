@@ -12,6 +12,7 @@ from ..models import (
     ChannelBody,
     ChannelKind,
     ChannelKindLiteral,
+    MatrixChannelBody,
     NotificationChannelDto,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -26,7 +27,9 @@ from .common import (
 )
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        MatrixChannelBodyParam,
+    )
 
 
 class AsyncAlertingSettingsChannels(ApiBaseAsync):
@@ -76,6 +79,7 @@ class AsyncAlertingSettingsChannels(ApiBaseAsync):
         kind: ChannelKind | ChannelKindLiteral,
         name: str,
         enabled: bool | None = None,
+        matrix: MatrixChannelBody | MatrixChannelBodyParam | None | Unset = UNSET,
         recipients: builtins.list[str] | None = None,
         url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -100,6 +104,7 @@ class AsyncAlertingSettingsChannels(ApiBaseAsync):
                     ChannelBody(
                         enabled=enabled,
                         kind=kind,
+                        matrix=matrix,
                         name=name,
                         recipients=recipients,
                         url=url,
@@ -126,6 +131,7 @@ class AsyncAlertingSettingsChannels(ApiBaseAsync):
         kind: ChannelKind | ChannelKindLiteral,
         name: str,
         enabled: bool | None = None,
+        matrix: MatrixChannelBody | MatrixChannelBodyParam | None | Unset = UNSET,
         recipients: builtins.list[str] | None = None,
         url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -153,6 +159,7 @@ class AsyncAlertingSettingsChannels(ApiBaseAsync):
                     ChannelBody(
                         enabled=enabled,
                         kind=kind,
+                        matrix=matrix,
                         name=name,
                         recipients=recipients,
                         url=url,
@@ -300,6 +307,7 @@ class AlertingSettingsChannels(ApiBaseSync):
         kind: ChannelKind | ChannelKindLiteral,
         name: str,
         enabled: bool | None = None,
+        matrix: MatrixChannelBody | MatrixChannelBodyParam | None | Unset = UNSET,
         recipients: builtins.list[str] | None = None,
         url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -324,6 +332,7 @@ class AlertingSettingsChannels(ApiBaseSync):
                     ChannelBody(
                         enabled=enabled,
                         kind=kind,
+                        matrix=matrix,
                         name=name,
                         recipients=recipients,
                         url=url,
@@ -350,6 +359,7 @@ class AlertingSettingsChannels(ApiBaseSync):
         kind: ChannelKind | ChannelKindLiteral,
         name: str,
         enabled: bool | None = None,
+        matrix: MatrixChannelBody | MatrixChannelBodyParam | None | Unset = UNSET,
         recipients: builtins.list[str] | None = None,
         url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -377,6 +387,7 @@ class AlertingSettingsChannels(ApiBaseSync):
                     ChannelBody(
                         enabled=enabled,
                         kind=kind,
+                        matrix=matrix,
                         name=name,
                         recipients=recipients,
                         url=url,

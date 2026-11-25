@@ -48,6 +48,7 @@ mod airflows;
 mod airflows_pods;
 mod alert_rules;
 mod alert_rules_rules;
+mod alerting_matrix_bots;
 mod alerting_settings;
 mod alerting_settings_bindings;
 mod alerting_settings_channels;
@@ -154,6 +155,7 @@ mod iceberg_health_scan_api;
 mod iceberg_optimize;
 mod iceberg_optimize_runs;
 mod identity_providers;
+mod image_trust;
 mod kafka_services;
 mod kafka_topics;
 mod list_identity_providers;
@@ -184,6 +186,8 @@ mod monitoring_hf_rabbitmqs;
 mod monitoring_kafka_services;
 mod monitoring_managed_postgresqls;
 mod monitoring_model_servings;
+mod network_map;
+mod network_map_edges;
 mod nextflow;
 mod nextflow_runs;
 mod nextflow_runs_tasks;
@@ -224,6 +228,7 @@ mod registry_projects;
 mod registry_views;
 mod registry_views_projects;
 mod registry_views_projects_images;
+mod registry_views_proxies;
 mod resend_invitation;
 mod revoke_invitation;
 mod s3_long_lived_keys;
@@ -286,6 +291,7 @@ pub use self::{
     airflows_pods::{AirflowsPods, AirflowsPodsListLogsOptions},
     alert_rules::AlertRules,
     alert_rules_rules::AlertRulesRules,
+    alerting_matrix_bots::AlertingMatrixBots,
     alerting_settings::{AlertingSettings, AlertingSettingsListOrganizationAlertingEventsOptions},
     alerting_settings_bindings::AlertingSettingsBindings,
     alerting_settings_channels::AlertingSettingsChannels,
@@ -456,6 +462,7 @@ pub use self::{
     iceberg_optimize::{IcebergOptimize, IcebergOptimizeListDataContainerOptimizeHistoryOptions},
     iceberg_optimize_runs::{IcebergOptimizeRuns, IcebergOptimizeRunsListLogsOptions},
     identity_providers::IdentityProviders,
+    image_trust::ImageTrust,
     kafka_services::{KafkaServices, KafkaServicesListOptions},
     kafka_topics::{KafkaTopics, KafkaTopicsListKafkaServiceTopicsOptions},
     list_identity_providers::ListIdentityProviders,
@@ -539,6 +546,8 @@ pub use self::{
         MonitoringModelServings, MonitoringModelServingsListLogsOptions,
         MonitoringModelServingsListMetricsOptions,
     },
+    network_map::{NetworkMap, NetworkMapRetrieveOptions},
+    network_map_edges::NetworkMapEdges,
     nextflow::Nextflow,
     nextflow_runs::{NextflowRuns, NextflowRunsListLogsOptions},
     nextflow_runs_tasks::{NextflowRunsTasks, NextflowRunsTasksListLogsOptions},
@@ -600,6 +609,7 @@ pub use self::{
         RegistryViewsProjectsImages, RegistryViewsProjectsImagesRetrieveScanOptions,
         RegistryViewsProjectsImagesScanOptions,
     },
+    registry_views_proxies::RegistryViewsProxies,
     resend_invitation::ResendInvitation,
     revoke_invitation::RevokeInvitation,
     s3_long_lived_keys::S3LongLivedKeys,

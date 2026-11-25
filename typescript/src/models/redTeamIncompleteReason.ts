@@ -11,6 +11,7 @@ export const RedTeamIncompleteReason = {
   AgentDeadline: "agent_deadline",
   EngineExited: "engine_exited",
   ParentEndedWithoutTerminalState: "parent_ended_without_terminal_state",
+  CoverageInvalid: "coverage_invalid",
   Other: "other",
 } as const;
 export type RedTeamIncompleteReason =

@@ -34,12 +34,16 @@ public final class ChannelKind implements ToQueryParam {
     public static final ChannelKind TEAMS_WEBHOOK =
             new ChannelKind("teams_webhook", Value.TEAMS_WEBHOOK);
 
+    /** The value {@code "matrix"}. */
+    public static final ChannelKind MATRIX = new ChannelKind("matrix", Value.MATRIX);
+
     private static final Map<String, ChannelKind> constants =
             Map.ofEntries(
                     Map.entry("email", EMAIL),
                     Map.entry("slack_webhook", SLACK_WEBHOOK),
                     Map.entry("discord_webhook", DISCORD_WEBHOOK),
-                    Map.entry("teams_webhook", TEAMS_WEBHOOK));
+                    Map.entry("teams_webhook", TEAMS_WEBHOOK),
+                    Map.entry("matrix", MATRIX));
 
     private final String value;
     private final Value variant;
@@ -133,7 +137,9 @@ public final class ChannelKind implements ToQueryParam {
         /** The {@code DISCORD_WEBHOOK} constant. */
         DISCORD_WEBHOOK,
         /** The {@code TEAMS_WEBHOOK} constant. */
-        TEAMS_WEBHOOK
+        TEAMS_WEBHOOK,
+        /** The {@code MATRIX} constant. */
+        MATRIX
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -146,6 +152,8 @@ public final class ChannelKind implements ToQueryParam {
         DISCORD_WEBHOOK,
         /** The {@code TEAMS_WEBHOOK} constant. */
         TEAMS_WEBHOOK,
+        /** The {@code MATRIX} constant. */
+        MATRIX,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

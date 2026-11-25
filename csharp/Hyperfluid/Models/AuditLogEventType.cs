@@ -86,6 +86,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>ai_agent_matrix_relogin_requested</c></summary>
     public static AuditLogEventType AiAgentMatrixReloginRequested { get; } = new("ai_agent_matrix_relogin_requested");
 
+    /// <summary><c>matrix_bot_relogin_requested</c></summary>
+    public static AuditLogEventType MatrixBotReloginRequested { get; } = new("matrix_bot_relogin_requested");
+
     /// <summary><c>volume_backup_workspace_accessed</c></summary>
     public static AuditLogEventType VolumeBackupWorkspaceAccessed { get; } = new("volume_backup_workspace_accessed");
 
@@ -98,11 +101,20 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>service_link_deleted</c></summary>
     public static AuditLogEventType ServiceLinkDeleted { get; } = new("service_link_deleted");
 
+    /// <summary><c>network_edge_cut</c></summary>
+    public static AuditLogEventType NetworkEdgeCut { get; } = new("network_edge_cut");
+
+    /// <summary><c>network_edge_restored</c></summary>
+    public static AuditLogEventType NetworkEdgeRestored { get; } = new("network_edge_restored");
+
     /// <summary><c>volume_lifecycle</c></summary>
     public static AuditLogEventType VolumeLifecycle { get; } = new("volume_lifecycle");
 
     /// <summary><c>port_forward</c></summary>
     public static AuditLogEventType PortForward { get; } = new("port_forward");
+
+    /// <summary><c>platform_uplink_event</c></summary>
+    public static AuditLogEventType PlatformUplinkEvent { get; } = new("platform_uplink_event");
 
     /// <summary><c>service_account_credentials_issued</c></summary>
     public static AuditLogEventType ServiceAccountCredentialsIssued { get; } =
@@ -169,12 +181,16 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "object_storage_replicated"
                 or "scm_credential_changed"
                 or "ai_agent_matrix_relogin_requested"
+                or "matrix_bot_relogin_requested"
                 or "volume_backup_workspace_accessed"
                 or "volume_backup_action"
                 or "service_link_created"
                 or "service_link_deleted"
+                or "network_edge_cut"
+                or "network_edge_restored"
                 or "volume_lifecycle"
                 or "port_forward"
+                or "platform_uplink_event"
                 or "service_account_credentials_issued"
                 or "red_team_repository_registered"
                 or "red_team_run_requested"
@@ -266,6 +282,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>ai_agent_matrix_relogin_requested</c></summary>
         public const string AiAgentMatrixReloginRequested = "ai_agent_matrix_relogin_requested";
 
+        /// <summary><c>matrix_bot_relogin_requested</c></summary>
+        public const string MatrixBotReloginRequested = "matrix_bot_relogin_requested";
+
         /// <summary><c>volume_backup_workspace_accessed</c></summary>
         public const string VolumeBackupWorkspaceAccessed = "volume_backup_workspace_accessed";
 
@@ -278,11 +297,20 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>service_link_deleted</c></summary>
         public const string ServiceLinkDeleted = "service_link_deleted";
 
+        /// <summary><c>network_edge_cut</c></summary>
+        public const string NetworkEdgeCut = "network_edge_cut";
+
+        /// <summary><c>network_edge_restored</c></summary>
+        public const string NetworkEdgeRestored = "network_edge_restored";
+
         /// <summary><c>volume_lifecycle</c></summary>
         public const string VolumeLifecycle = "volume_lifecycle";
 
         /// <summary><c>port_forward</c></summary>
         public const string PortForward = "port_forward";
+
+        /// <summary><c>platform_uplink_event</c></summary>
+        public const string PlatformUplinkEvent = "platform_uplink_event";
 
         /// <summary><c>service_account_credentials_issued</c></summary>
         public const string ServiceAccountCredentialsIssued = "service_account_credentials_issued";

@@ -104,6 +104,9 @@ import java.util.Objects;
             value = AuditLogEvent.AiAgentMatrixReloginRequested.class,
             name = "ai_agent_matrix_relogin_requested"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.MatrixBotReloginRequested.class,
+            name = "matrix_bot_relogin_requested"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.VolumeBackupWorkspaceAccessed.class,
             name = "volume_backup_workspace_accessed"),
     @JsonSubTypes.Type(
@@ -115,8 +118,15 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.ServiceLinkDeleted.class,
             name = "service_link_deleted"),
+    @JsonSubTypes.Type(value = AuditLogEvent.NetworkEdgeCut.class, name = "network_edge_cut"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.NetworkEdgeRestored.class,
+            name = "network_edge_restored"),
     @JsonSubTypes.Type(value = AuditLogEvent.VolumeLifecycle.class, name = "volume_lifecycle"),
     @JsonSubTypes.Type(value = AuditLogEvent.PortForward.class, name = "port_forward"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.PlatformUplinkEvent.class,
+            name = "platform_uplink_event"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.ServiceAccountCredentialsIssued.class,
             name = "service_account_credentials_issued"),
@@ -727,6 +737,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code matrix_bot_relogin_requested} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isMatrixBotReloginRequested() {
+        return this instanceof MatrixBotReloginRequested;
+    }
+
+    /**
+     * This value as the {@code matrix_bot_relogin_requested} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final MatrixBotReloginRequested asMatrixBotReloginRequested() {
+        if (this instanceof MatrixBotReloginRequested) {
+            return (MatrixBotReloginRequested) this;
+        }
+        throw new IllegalStateException("not the matrix_bot_relogin_requested variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code volume_backup_workspace_accessed} variant.
      *
      * @return whether it is
@@ -816,6 +848,50 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code network_edge_cut} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isNetworkEdgeCut() {
+        return this instanceof NetworkEdgeCut;
+    }
+
+    /**
+     * This value as the {@code network_edge_cut} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final NetworkEdgeCut asNetworkEdgeCut() {
+        if (this instanceof NetworkEdgeCut) {
+            return (NetworkEdgeCut) this;
+        }
+        throw new IllegalStateException("not the network_edge_cut variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code network_edge_restored} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isNetworkEdgeRestored() {
+        return this instanceof NetworkEdgeRestored;
+    }
+
+    /**
+     * This value as the {@code network_edge_restored} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final NetworkEdgeRestored asNetworkEdgeRestored() {
+        if (this instanceof NetworkEdgeRestored) {
+            return (NetworkEdgeRestored) this;
+        }
+        throw new IllegalStateException("not the network_edge_restored variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code volume_lifecycle} variant.
      *
      * @return whether it is
@@ -857,6 +933,28 @@ public abstract class AuditLogEvent {
             return (PortForward) this;
         }
         throw new IllegalStateException("not the port_forward variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code platform_uplink_event} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isPlatformUplinkEvent() {
+        return this instanceof PlatformUplinkEvent;
+    }
+
+    /**
+     * This value as the {@code platform_uplink_event} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final PlatformUplinkEvent asPlatformUplinkEvent() {
+        if (this instanceof PlatformUplinkEvent) {
+            return (PlatformUplinkEvent) this;
+        }
+        throw new IllegalStateException("not the platform_uplink_event variant: " + type());
     }
 
     /**
@@ -1367,6 +1465,14 @@ public abstract class AuditLogEvent {
                 AuditLogEventAiAgentMatrixReloginRequestedVariant value);
 
         /**
+         * Visits the {@code matrix_bot_relogin_requested} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitMatrixBotReloginRequested(AuditLogEventMatrixBotReloginRequestedVariant value);
+
+        /**
          * Visits the {@code volume_backup_workspace_accessed} variant.
          *
          * @param value the variant
@@ -1400,6 +1506,22 @@ public abstract class AuditLogEvent {
         R visitServiceLinkDeleted(AuditLogEventServiceLinkDeletedVariant value);
 
         /**
+         * Visits the {@code network_edge_cut} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitNetworkEdgeCut(AuditLogEventNetworkEdgeCutVariant value);
+
+        /**
+         * Visits the {@code network_edge_restored} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitNetworkEdgeRestored(AuditLogEventNetworkEdgeRestoredVariant value);
+
+        /**
          * Visits the {@code volume_lifecycle} variant.
          *
          * @param value the variant
@@ -1414,6 +1536,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitPortForward(AuditLogEventPortForwardVariant value);
+
+        /**
+         * Visits the {@code platform_uplink_event} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitPlatformUplinkEvent(AuditLogEventPlatformUplinkEventVariant value);
 
         /**
          * Visits the {@code service_account_credentials_issued} variant.
@@ -3333,6 +3463,78 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code matrix_bot_relogin_requested} variant. */
+    @JsonTypeName("matrix_bot_relogin_requested")
+    public static final class MatrixBotReloginRequested extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventMatrixBotReloginRequestedVariant data;
+
+        private MatrixBotReloginRequested() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public MatrixBotReloginRequested(AuditLogEventMatrixBotReloginRequestedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static MatrixBotReloginRequested of(
+                AuditLogEventMatrixBotReloginRequestedVariant data) {
+            return new MatrixBotReloginRequested(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "matrix_bot_relogin_requested";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventMatrixBotReloginRequestedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            MatrixBotReloginRequested that = (MatrixBotReloginRequested) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "MatrixBotReloginRequested{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitMatrixBotReloginRequested(data);
+        }
+    }
+
     /** The {@code volume_backup_workspace_accessed} variant. */
     @JsonTypeName("volume_backup_workspace_accessed")
     public static final class VolumeBackupWorkspaceAccessed extends AuditLogEvent {
@@ -3619,6 +3821,148 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code network_edge_cut} variant. */
+    @JsonTypeName("network_edge_cut")
+    public static final class NetworkEdgeCut extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventNetworkEdgeCutVariant data;
+
+        private NetworkEdgeCut() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public NetworkEdgeCut(AuditLogEventNetworkEdgeCutVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static NetworkEdgeCut of(AuditLogEventNetworkEdgeCutVariant data) {
+            return new NetworkEdgeCut(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "network_edge_cut";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventNetworkEdgeCutVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            NetworkEdgeCut that = (NetworkEdgeCut) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "NetworkEdgeCut{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitNetworkEdgeCut(data);
+        }
+    }
+
+    /** The {@code network_edge_restored} variant. */
+    @JsonTypeName("network_edge_restored")
+    public static final class NetworkEdgeRestored extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventNetworkEdgeRestoredVariant data;
+
+        private NetworkEdgeRestored() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public NetworkEdgeRestored(AuditLogEventNetworkEdgeRestoredVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static NetworkEdgeRestored of(AuditLogEventNetworkEdgeRestoredVariant data) {
+            return new NetworkEdgeRestored(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "network_edge_restored";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventNetworkEdgeRestoredVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            NetworkEdgeRestored that = (NetworkEdgeRestored) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "NetworkEdgeRestored{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitNetworkEdgeRestored(data);
+        }
+    }
+
     /** The {@code volume_lifecycle} variant. */
     @JsonTypeName("volume_lifecycle")
     public static final class VolumeLifecycle extends AuditLogEvent {
@@ -3758,6 +4102,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitPortForward(data);
+        }
+    }
+
+    /** The {@code platform_uplink_event} variant. */
+    @JsonTypeName("platform_uplink_event")
+    public static final class PlatformUplinkEvent extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventPlatformUplinkEventVariant data;
+
+        private PlatformUplinkEvent() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public PlatformUplinkEvent(AuditLogEventPlatformUplinkEventVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static PlatformUplinkEvent of(AuditLogEventPlatformUplinkEventVariant data) {
+            return new PlatformUplinkEvent(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "platform_uplink_event";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventPlatformUplinkEventVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            PlatformUplinkEvent that = (PlatformUplinkEvent) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "PlatformUplinkEvent{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitPlatformUplinkEvent(data);
         }
     }
 

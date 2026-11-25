@@ -20,6 +20,8 @@ type NotificationChannelDto struct {
 
 	Kind ChannelKind `json:"kind"`
 
+	Matrix *MatrixChannelDto `json:"matrix,omitempty"`
+
 	Name string `json:"name"`
 
 	// Email channels only. Empty means "the organization's admins".
@@ -47,7 +49,7 @@ func (v *NotificationChannelDto) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "enabled", "id", "kind", "name", "recipients", "updated_at", "url_masked")
+	v.ExtraFields = extraFields(fields, "created_at", "enabled", "id", "kind", "matrix", "name", "recipients", "updated_at", "url_masked")
 	return nil
 }
 

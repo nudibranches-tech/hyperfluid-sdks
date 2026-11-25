@@ -13,6 +13,7 @@ pub enum ChannelKind {
     SlackWebhook,
     DiscordWebhook,
     TeamsWebhook,
+    Matrix,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -26,6 +27,7 @@ impl ChannelKind {
             Self::SlackWebhook => "slack_webhook",
             Self::DiscordWebhook => "discord_webhook",
             Self::TeamsWebhook => "teams_webhook",
+            Self::Matrix => "matrix",
             Self::Unknown(value) => value,
         }
     }
@@ -38,6 +40,7 @@ impl From<&str> for ChannelKind {
             "slack_webhook" => Self::SlackWebhook,
             "discord_webhook" => Self::DiscordWebhook,
             "teams_webhook" => Self::TeamsWebhook,
+            "matrix" => Self::Matrix,
             other => Self::Unknown(other.to_owned()),
         }
     }

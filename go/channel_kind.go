@@ -18,6 +18,7 @@ const (
 	ChannelKindSlackWebhook   ChannelKind = "slack_webhook"
 	ChannelKindDiscordWebhook ChannelKind = "discord_webhook"
 	ChannelKindTeamsWebhook   ChannelKind = "teams_webhook"
+	ChannelKindMatrix         ChannelKind = "matrix"
 )
 
 // AllChannelKindValues lists every ChannelKind value known to this SDK version.
@@ -26,6 +27,7 @@ var AllChannelKindValues = []ChannelKind{
 	ChannelKindSlackWebhook,
 	ChannelKindDiscordWebhook,
 	ChannelKindTeamsWebhook,
+	ChannelKindMatrix,
 }
 
 // String returns the wire representation of the value.

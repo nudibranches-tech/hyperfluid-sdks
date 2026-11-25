@@ -42,6 +42,12 @@ impl RegistryViews {
         super::RegistryViewsProjects::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The proxies API, with the options of this one.
+    #[must_use]
+    pub fn proxies(&self) -> super::RegistryViewsProxies {
+        super::RegistryViewsProxies::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// List the repositories under the harbor's registry, **filtered by the caller's
     /// Hyperfluid org role**.
     ///
