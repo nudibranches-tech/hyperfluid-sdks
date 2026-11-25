@@ -20536,6 +20536,26 @@
               }
             }
           },
+          "400": {
+            "description": "invalid channel, or a Matrix room alias the bot could not resolve",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "the Matrix bot is not in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "409": {
             "description": "name already used",
             "content": {
@@ -20721,7 +20741,7 @@
             "description": "Test message accepted by at least one recipient"
           },
           "400": {
-            "description": "Nothing could be delivered — the message says why",
+            "description": "Nothing could be delivered — the message says why (a Matrix channel: room not configured, bot not invited or the room unencrypted, bot not connected)",
             "content": {
               "application/json": {
                 "schema": {
@@ -20786,6 +20806,398 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/alerting/matrix-bots": {
+      "get": {
+        "tags": [
+          "Alerting Matrix bots"
+        ],
+        "operationId": "list_alert_matrix_bots",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MatrixBotDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Alerting Matrix bots"
+        ],
+        "operationId": "create_alert_matrix_bot",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatrixBotBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The bot, with its notifier created; its status follows the operator",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatrixBotDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid MXID, preset or homeserver, or a secret that is not plaintext",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks secret:access on one of the two secrets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A secret is not in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Name already used, or the organization's bot limit is reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/alerting/matrix-bots/{bot_id}": {
+      "get": {
+        "tags": [
+          "Alerting Matrix bots"
+        ],
+        "operationId": "get_alert_matrix_bot",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatrixBotDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no such bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Alerting Matrix bots"
+        ],
+        "operationId": "update_alert_matrix_bot",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatrixBotBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatrixBotDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks secret:access on one of the two secrets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no such bot, or a secret is not in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "name already used",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Alerting Matrix bots"
+        ],
+        "operationId": "delete_alert_matrix_bot",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted; the operator logs the bot out and removes its notifier"
+          },
+          "404": {
+            "description": "no such bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Channels still post through the bot; the message names them",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/alerting/matrix-bots/{bot_id}/relogin": {
+      "post": {
+        "tags": [
+          "Alerting Matrix bots"
+        ],
+        "operationId": "relogin_alert_matrix_bot",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Re-login requested: the operator mounts the password and recovery key for one login",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatrixBotDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks secret:access on one of the two secrets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no such bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The bot has not logged in yet, does not need to, or a request is already being served",
             "content": {
               "application/json": {
                 "schema": {
@@ -22565,7 +22977,7 @@
             "description": "Container app CRD deleted successfully. With `skip_final_backup`, its volumes get no final restore point."
           },
           "403": {
-            "description": "System-created resource cannot be deleted; or `skip_final_backup` on a backed-up app while the `volume_backups_required` security rule is on",
+            "description": "System-created resource cannot be deleted; or `skip_final_backup` on a backed-up app while the `volume_backups_required` security rule is on; or the app, or a service link naming it, carries a network cut made by a platform administrator",
             "content": {
               "application/json": {
                 "schema": {
@@ -28897,7 +29309,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
+            "description": "Organization capacity quota exceeded, the volume backend is not granted to the environment, or `expose_to_internet` is refused by the organization's `databases_internet_exposure` security rule (code `DATABASES_INTERNET_EXPOSURE_FORBIDDEN`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -29008,6 +29420,358 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map": {
+      "get": {
+        "tags": [
+          "Network map"
+        ],
+        "summary": "The network map of an environment: what talks to what, in both directions,\nforwarded and dropped, with the external network at the edge of it.",
+        "description": "With `resource_kind` and `resource_name`, only the edges of that resource.\n`collector` says whether the map can be trusted to be complete: an empty map\nwith an `unavailable` or `disabled` collector is an unobserved network, not\na quiet one.",
+        "operationId": "get_network_map",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "since_secs",
+            "in": "query",
+            "description": "Edges seen within this many seconds. Default 30 days; from 60 seconds to\nthe retention (90 days), anything else is a 400.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/NetworkDirection",
+              "nullable": true
+            }
+          },
+          {
+            "name": "verdict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/NetworkVerdict",
+              "nullable": true
+            }
+          },
+          {
+            "name": "external_only",
+            "in": "query",
+            "description": "Only the edges with an external peer at one end.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "nullable": true
+            }
+          },
+          {
+            "name": "resource_kind",
+            "in": "query",
+            "description": "Only the edges of this resource (with `resource_name`): its kind, as the\nnodes name it (`ContainerApp`, `ManagedPostgreSQL`, `HfVirtualMachine`…).",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "resource_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The network map",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkMapResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A filter is not valid, or `since_secs` is outside 60 seconds to the retention (90 days)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found, or the resource is not one the caller may read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut": {
+      "post": {
+        "tags": [
+          "Network map"
+        ],
+        "summary": "Cut an edge: revoke the access it represents.",
+        "description": "Writes the cut on the Hyperfluid object that declares the access (a\n`ContainerApp`'s public ingress or internet egress, a `ServiceLink`); the\noperator reconciles it. Needs the write permission on that resource.",
+        "operationId": "cut_edge",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EdgeActionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The edge is cut",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeActionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No reason, or nothing declares the edge so there is nothing to cut",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not change the resource, or a platform administrator already cut it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment or edge not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already cut, or the declaration changed meanwhile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The cut stands but could not be recorded in the audit log",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore": {
+      "post": {
+        "tags": [
+          "Network map"
+        ],
+        "summary": "Restore a cut edge: bring the access back.",
+        "description": "A cut a platform administrator made cannot be restored by the organization.",
+        "operationId": "restore_edge",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EdgeActionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The edge is restored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeActionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No reason",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not change the resource, or a platform administrator cut it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment or edge not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The edge is not cut, or the declaration changed meanwhile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The restore could not be recorded in the audit log and was undone",
             "content": {
               "application/json": {
                 "schema": {
@@ -32062,6 +32826,16 @@
               }
             }
           },
+          "400": {
+            "description": "Reserved project name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden",
             "content": {
@@ -32709,6 +33483,327 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies": {
+      "get": {
+        "tags": [
+          "RegistryViews"
+        ],
+        "summary": "List the harbor's registry proxies with their state. Member role.",
+        "operationId": "list_registry_proxies",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The registry proxies of the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistryProxiesResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or caller has no org role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "RegistryViews"
+        ],
+        "summary": "Declare a registry proxy: writes the `RegistryProxy` CR, which the operator\nreconciles. Editor role.",
+        "operationId": "create_registry_proxy",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRegistryProxyRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Proxy declared; the operator is reconciling it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistryProxyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid upstream, credentials, outbound proxy or mirror",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or caller lacks the editor role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A proxy of this name already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}": {
+      "delete": {
+        "tags": [
+          "RegistryViews"
+        ],
+        "summary": "Remove a registry proxy: deletes the CR, the operator's children go with it.\nWhat it cached is no longer reachable: its tags leave the admission index,\nthe traceability record stays until the registry is deleted. Editor role.",
+        "operationId": "delete_registry_proxy",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "upstream",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Proxy removed"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or caller lacks the editor role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}/images": {
+      "get": {
+        "tags": [
+          "RegistryViews"
+        ],
+        "summary": "The images a proxy cached, most recently synced first, with their upstream\nreference, digest, sync times and scan state. Member role.",
+        "operationId": "list_registry_proxy_images",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "upstream",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cached images of the proxy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistryProxyImagesResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or caller has no org role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/usage": {
       "get": {
         "tags": [
@@ -33000,8 +34095,28 @@
           "204": {
             "description": "Service link deleted (recorded in the audit log)"
           },
+          "403": {
+            "description": "The link carries a network cut made by a platform administrator: it cannot be deleted until one restores it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Service link not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The link changed while it was being deleted, retry",
             "content": {
               "application/json": {
                 "schema": {
@@ -33022,16 +34137,6 @@
           },
           "503": {
             "description": "The link was deleted but the deletion could not be recorded in the audit log",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -37546,7 +38651,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or `expose_to_internet: true` is refused by the organization's `databases_internet_exposure` security rule (code `DATABASES_INTERNET_EXPOSURE_FORBIDDEN`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54209,6 +55314,69 @@
         }
       }
     },
+    "/api/v1/orgs/{organization_id}/image-trust/digests": {
+      "post": {
+        "tags": [
+          "Image Trust"
+        ],
+        "summary": "Whether each digest is signed by a signer trusted for the organization,\nand by whom.",
+        "operationId": "digest_signatures_handler",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DigestSignaturesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigestSignaturesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "More than 200 digests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/orgs/{organization_id}/ontology/action-types": {
       "get": {
         "tags": [
@@ -64394,6 +65562,25 @@
           },
           {
             "type": "object",
+            "description": "A user asked for an alert Matrix bot to log in again (ADR-0069 §7): the\noperator then mounts the bot's password and recovery key in its notifier\nfor a bounded time. Best-effort after the write, like the agent's. Names\nthe bot and the secrets, never a value.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/MatrixBotReloginRequestedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "matrix_bot_relogin_requested"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A principal reached the restore points of another user's workstation through\n`volume_backup:manage_workspaces` (ADR-0063 D11). Recorded on every such use.",
             "required": [
               "data",
@@ -64470,6 +65657,44 @@
           },
           {
             "type": "object",
+            "description": "A principal cut an edge of the network map (#5723): the declaration that\nallowed the path now revokes it.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/NetworkEdgeAuditLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "network_edge_cut"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A principal restored a cut edge of the network map.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/NetworkEdgeAuditLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "network_edge_restored"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A tenant volume was created, resized, attached to or detached from a\nvirtual machine, or deleted (ADR-0060 D-K). The decision log records\nwho called which route; this records what happened to the data.",
             "required": [
               "data",
@@ -64502,6 +65727,25 @@
                 "type": "string",
                 "enum": [
                   "port_forward"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A platform-level record of the platform uplink (ADR-0071): an admin\nchanged an uplink, or the uplink acted. Carries no organization.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/PlatformUplinkEventLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "platform_uplink_event"
                 ]
               }
             }
@@ -64762,12 +66006,16 @@
           "object_storage_replicated",
           "scm_credential_changed",
           "ai_agent_matrix_relogin_requested",
+          "matrix_bot_relogin_requested",
           "volume_backup_workspace_accessed",
           "volume_backup_action",
           "service_link_created",
           "service_link_deleted",
+          "network_edge_cut",
+          "network_edge_restored",
           "volume_lifecycle",
           "port_forward",
+          "platform_uplink_event",
           "service_account_credentials_issued",
           "red_team_repository_registered",
           "red_team_run_requested",
@@ -66980,6 +68228,10 @@
           "kind": {
             "$ref": "#/components/schemas/ChannelKind"
           },
+          "matrix": {
+            "$ref": "#/components/schemas/MatrixChannelBody",
+            "nullable": true
+          },
           "name": {
             "type": "string"
           },
@@ -67003,7 +68255,8 @@
           "email",
           "slack_webhook",
           "discord_webhook",
-          "teams_webhook"
+          "teams_webhook",
+          "matrix"
         ]
       },
       "ChartEncodings": {
@@ -67321,6 +68574,54 @@
           }
         },
         "additionalProperties": false
+      },
+      "CollectorState": {
+        "type": "string",
+        "description": "Whether the map can be trusted to be complete.",
+        "enum": [
+          "healthy",
+          "disabled",
+          "pending",
+          "unavailable",
+          "stale"
+        ]
+      },
+      "CollectorStatus": {
+        "type": "object",
+        "required": [
+          "state",
+          "lost_events",
+          "refused_edges",
+          "uncovered_secs"
+        ],
+        "properties": {
+          "last_success_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lost_events": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Events the relay reported lost in the last pass: the counts are a floor.",
+            "minimum": 0
+          },
+          "refused_edges": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Edges the last pass could not keep because it reached its bound.",
+            "minimum": 0
+          },
+          "state": {
+            "$ref": "#/components/schemas/CollectorState"
+          },
+          "uncovered_secs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds at the start of the last pass's window that a node's Hubble\nring buffer had already overwritten: traffic of those seconds on that\nnode is missing. Any of these three above 0 means the map may be\nincomplete.",
+            "minimum": 0
+          }
+        }
       },
       "CommitRequest": {
         "type": "object",
@@ -72240,6 +73541,41 @@
           }
         }
       },
+      "CreateRegistryProxyRequestBody": {
+        "type": "object",
+        "required": [
+          "name",
+          "remote_url"
+        ],
+        "properties": {
+          "credentials_secret": {
+            "type": "string",
+            "description": "Name of a secret of the organization's secret manager holding the\nupstream credentials: a `json` secret `{\"username\": …, \"password\": …}`.\nThe caller must be allowed to read it, and the upstream must be\n`https://`. Absent: anonymous pulls.",
+            "nullable": true
+          },
+          "mirror": {
+            "$ref": "#/components/schemas/MirrorBody",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Slug of the upstream within this registry (`dockerhub`, `ghcr`): the\nproxy is served under `…/proxy-<name>/`. Lowercase DNS label, at most 32\ncharacters, immutable."
+          },
+          "outbound_no_proxy": {
+            "type": "string",
+            "nullable": true
+          },
+          "outbound_proxy_url": {
+            "type": "string",
+            "description": "The site's outbound HTTP proxy, `http(s)://host:port`, no credentials.",
+            "nullable": true
+          },
+          "remote_url": {
+            "type": "string",
+            "description": "`https://` URL of the upstream registry API (`https://registry-1.docker.io`)."
+          }
+        }
+      },
       "CreateRoleRequestBody": {
         "type": "object",
         "required": [
@@ -73548,6 +74884,14 @@
           }
         }
       },
+      "CutOwner": {
+        "type": "string",
+        "description": "Who cut the path, and so who may restore it.",
+        "enum": [
+          "organization",
+          "platform"
+        ]
+      },
       "CveAction": {
         "type": "string",
         "description": "What a matching rule does, from the mildest to the most disruptive.",
@@ -74771,6 +76115,28 @@
           "chat-logprobs"
         ]
       },
+      "DeclaredBy": {
+        "type": "object",
+        "description": "The declared object that allows an edge: what removing makes it stop.",
+        "required": [
+          "kind",
+          "name"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/DeclaredKind"
+          },
+          "name": {
+            "type": "string",
+            "description": "The service link's name, or the exposed resource's name."
+          },
+          "resource_kind": {
+            "type": "string",
+            "description": "For a public endpoint, the resource that exposes it.",
+            "nullable": true
+          }
+        }
+      },
       "DeclaredExtension": {
         "type": "object",
         "description": "What the tenant declared for one extension.",
@@ -74787,6 +76153,14 @@
             "nullable": true
           }
         }
+      },
+      "DeclaredKind": {
+        "type": "string",
+        "enum": [
+          "service_link",
+          "public_endpoint",
+          "internet_egress"
+        ]
       },
       "DeclaredLink": {
         "type": "object",
@@ -75425,6 +76799,58 @@
           }
         }
       },
+      "DigestSignature": {
+        "type": "object",
+        "description": "The status of one digest, for the registry and workload views.",
+        "required": [
+          "digest",
+          "signed",
+          "signers"
+        ],
+        "properties": {
+          "digest": {
+            "type": "string"
+          },
+          "signed": {
+            "type": "boolean"
+          },
+          "signers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DigestSignaturesRequest": {
+        "type": "object",
+        "required": [
+          "digests"
+        ],
+        "properties": {
+          "digests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Image manifest digests (`sha256:…`), at most 200."
+          }
+        }
+      },
+      "DigestSignaturesResponse": {
+        "type": "object",
+        "required": [
+          "signatures"
+        ],
+        "properties": {
+          "signatures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DigestSignature"
+            }
+          }
+        }
+      },
       "DiscardRequest": {
         "type": "object",
         "required": [
@@ -75665,6 +77091,66 @@
           "start": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "EdgeActionBody": {
+        "type": "object",
+        "description": "Why the edge is cut or restored. Required: every change is accountable.",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1
+          }
+        }
+      },
+      "EdgeActionResponse": {
+        "type": "object",
+        "required": [
+          "edge_id"
+        ],
+        "properties": {
+          "cut": {
+            "$ref": "#/components/schemas/EdgeCut",
+            "nullable": true
+          },
+          "edge_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "EdgeCut": {
+        "type": "object",
+        "description": "A cut declaration (#5723): the object the cut was written to, who owns the\ncut, and why. The cut is what the operator reconciles into a closed path.",
+        "required": [
+          "declaration",
+          "owner",
+          "reason",
+          "cut_at"
+        ],
+        "properties": {
+          "cut_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cut_by": {
+            "type": "string",
+            "description": "Who cut it, for a cut the organization owns. A platform cut does not\nname the administrator to the organization.",
+            "nullable": true
+          },
+          "declaration": {
+            "$ref": "#/components/schemas/DeclaredBy"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CutOwner"
+          },
+          "reason": {
+            "type": "string"
           }
         }
       },
@@ -83479,6 +84965,269 @@
           "never"
         ]
       },
+      "MatrixBotBody": {
+        "type": "object",
+        "required": [
+          "name",
+          "preset",
+          "user_id",
+          "password_secret_id",
+          "recovery_key_secret_id"
+        ],
+        "properties": {
+          "allow_unencrypted_rooms": {
+            "type": "boolean",
+            "description": "Whether the bot may post into a room that is not end-to-end encrypted. Off unless set."
+          },
+          "homeserver_url": {
+            "type": "string",
+            "description": "Generic preset only (`https://…`); refused with Tchap, whose homeserver follows from\nthe MXID.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "password_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Plaintext secret holding the bot account's password."
+          },
+          "preset": {
+            "$ref": "#/components/schemas/MatrixBotPreset"
+          },
+          "recovery_key_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Plaintext secret holding the recovery key the account showed at setup."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The bot's MXID, e.g. `@bot-alerts:agent.dinum.tchap.gouv.fr`."
+          }
+        }
+      },
+      "MatrixBotDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "preset",
+          "user_id",
+          "password_secret_id",
+          "recovery_key_secret_id",
+          "allow_unencrypted_rooms",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "allow_unencrypted_rooms": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "homeserver_url": {
+            "type": "string",
+            "description": "Generic preset only.",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "password_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "preset": {
+            "$ref": "#/components/schemas/MatrixBotPreset"
+          },
+          "recovery_key_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MatrixBotStatusDto"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "The bot's MXID."
+          }
+        }
+      },
+      "MatrixBotPhase": {
+        "type": "string",
+        "description": "Where a bot's notifier stands.",
+        "enum": [
+          "pending",
+          "connecting",
+          "connected",
+          "needs_login",
+          "degraded",
+          "disabled",
+          "unknown"
+        ]
+      },
+      "MatrixBotPreset": {
+        "type": "string",
+        "description": "The Matrix account kind: which homeserver rules apply to the bot.",
+        "enum": [
+          "tchap",
+          "generic"
+        ]
+      },
+      "MatrixBotReloginRequestedLog": {
+        "type": "object",
+        "description": "Audit payload for a Matrix re-login request on an organization's alert bot\n(ADR-0069). The actor is the enclosing request's `oauth_id`.",
+        "required": [
+          "bot_id",
+          "bot",
+          "secret_ids"
+        ],
+        "properties": {
+          "bot": {
+            "type": "string",
+            "description": "The bot's display name."
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "secret_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The secrets the notifier is given again: the bot's password and its\nrecovery key."
+          }
+        }
+      },
+      "MatrixBotRoomDto": {
+        "type": "object",
+        "required": [
+          "room_id",
+          "state"
+        ],
+        "properties": {
+          "room_id": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/MatrixBotRoomState"
+          }
+        }
+      },
+      "MatrixBotRoomState": {
+        "type": "string",
+        "description": "Where the bot stands in one of its rooms.",
+        "enum": [
+          "joined",
+          "invited",
+          "missing",
+          "cannot_post",
+          "unknown"
+        ]
+      },
+      "MatrixBotStatusDto": {
+        "type": "object",
+        "description": "What the operator reports about the bot's notifier, read live from its custom resource.",
+        "required": [
+          "phase",
+          "rooms",
+          "relogin_required",
+          "relogin_pending"
+        ],
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "The Matrix device the bot lives on, once its first login completed.",
+            "nullable": true
+          },
+          "last_event_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "What the phase is about; names the action when a re-login is needed.",
+            "nullable": true
+          },
+          "phase": {
+            "$ref": "#/components/schemas/MatrixBotPhase"
+          },
+          "relogin_pending": {
+            "type": "boolean",
+            "description": "A re-login request is being served."
+          },
+          "relogin_required": {
+            "type": "boolean",
+            "description": "The session ended: `POST …/relogin` makes the bot log in again."
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatrixBotRoomDto"
+            },
+            "description": "The rooms the bot's channels name, and where the bot stands in each."
+          }
+        }
+      },
+      "MatrixChannelBody": {
+        "type": "object",
+        "description": "The bot and room a Matrix channel write names. `room` is a room id (`!…`) or an alias\n(`#…`): an alias is resolved through the bot, and only the id is stored.",
+        "required": [
+          "bot_id",
+          "room"
+        ],
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "room": {
+            "type": "string"
+          }
+        }
+      },
+      "MatrixChannelDto": {
+        "type": "object",
+        "description": "The bot and room of a Matrix channel.",
+        "required": [
+          "bot_id",
+          "room_id"
+        ],
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bot_name": {
+            "type": "string",
+            "description": "The bot's display name, `None` for a bot that no longer exists.",
+            "nullable": true
+          },
+          "room_id": {
+            "type": "string",
+            "description": "The room id the alerts are posted to."
+          },
+          "room_label": {
+            "type": "string",
+            "description": "The alias the room was named by, when it was, for display.",
+            "nullable": true
+          }
+        }
+      },
       "MatrixPresetDto": {
         "type": "string",
         "description": "`tchap` (hosts derived from the MXID; decrypted messages stay in the cluster\nunless `allow_external_inference`) or `generic` (any homeserver: `homeserver_url`\nand an allowlist are required).",
@@ -83818,6 +85567,94 @@
           "7d",
           "30d"
         ]
+      },
+      "MirrorBody": {
+        "type": "object",
+        "description": "The pre-sync of pinned images.",
+        "required": [
+          "images"
+        ],
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MirrorImageBody"
+            }
+          },
+          "schedule": {
+            "type": "string",
+            "description": "5-field cron expression (UTC). Absent: the platform's default cadence.",
+            "nullable": true
+          }
+        }
+      },
+      "MirrorImageBody": {
+        "type": "object",
+        "description": "One image to keep warm in a proxy's cache.",
+        "required": [
+          "repository",
+          "reference"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Tag or digest to pre-sync (`16`, `sha256:...`)."
+          },
+          "repository": {
+            "type": "string",
+            "description": "Repository path on the upstream (`library/postgres`)."
+          }
+        }
+      },
+      "MirrorRunResponse": {
+        "type": "object",
+        "description": "Last run of a proxy's mirror warm-up.",
+        "required": [
+          "last_run_at",
+          "images_ok",
+          "images_failed"
+        ],
+        "properties": {
+          "images_failed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "images_ok": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "last_error": {
+            "type": "string",
+            "description": "First failure of the run; absent when every image synced.",
+            "nullable": true
+          },
+          "last_run_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MirrorStateResponse": {
+        "type": "object",
+        "required": [
+          "images"
+        ],
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MirrorImageBody"
+            }
+          },
+          "last_run": {
+            "$ref": "#/components/schemas/MirrorRunResponse",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          }
+        }
       },
       "ModelCatalogResponse": {
         "type": "object",
@@ -84196,12 +86033,291 @@
           "internet_any"
         ]
       },
+      "NetworkDirection": {
+        "type": "string",
+        "enum": [
+          "ingress",
+          "egress",
+          "internal"
+        ]
+      },
+      "NetworkEdge": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "destination",
+          "direction",
+          "protocol",
+          "verdict",
+          "flow_count",
+          "first_seen",
+          "last_seen",
+          "cuttable"
+        ],
+        "properties": {
+          "cut": {
+            "$ref": "#/components/schemas/EdgeCut",
+            "nullable": true
+          },
+          "cuttable": {
+            "type": "boolean",
+            "description": "The edge can be cut: a declaration allows it and nothing cuts it yet.\nWhether the caller may do it is decided when they try."
+          },
+          "declared_by": {
+            "$ref": "#/components/schemas/DeclaredBy",
+            "nullable": true
+          },
+          "destination": {
+            "type": "string",
+            "description": "A [`NetworkNode::id`]."
+          },
+          "direction": {
+            "$ref": "#/components/schemas/NetworkDirection"
+          },
+          "entry_point": {
+            "type": "string",
+            "description": "For traffic entering a resource that has a public endpoint: the\nhostname or address it is reached at from outside.",
+            "nullable": true
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "flow_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Flow events folded into this edge since it was first seen.",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The destination port; `None` for ICMP.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/NetworkProtocol"
+          },
+          "source": {
+            "type": "string",
+            "description": "A [`NetworkNode::id`]."
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/NetworkVerdict"
+          }
+        }
+      },
+      "NetworkEdgeAuditLog": {
+        "type": "object",
+        "description": "Audit payload for an edge of the network map that was cut or restored\n(#5723), by an organization member from the console or a platform\nadministrator from the cockpit.",
+        "required": [
+          "resource_id",
+          "harbor_id",
+          "harbor",
+          "edge_id",
+          "declaration_kind",
+          "declaration_name",
+          "source",
+          "destination",
+          "protocol",
+          "owner",
+          "actor",
+          "reason"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "description": "The principal: `user:<uuid>`, `service_account:<uuid>` or\n`platform_admin:<subject>`."
+          },
+          "declaration_kind": {
+            "type": "string",
+            "description": "The declaration the cut was written to: `service_link`,\n`public_ingress` or `internet_egress`."
+          },
+          "declaration_name": {
+            "type": "string",
+            "description": "The object that carries it: the service link, or the `ContainerApp`."
+          },
+          "destination": {
+            "type": "string"
+          },
+          "edge_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The stored edge the caller acted on."
+          },
+          "harbor": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "type": "string",
+            "description": "`organization` or `platform`: whose lock the cut is."
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The destination port, `None` for a protocol without one.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why, as the caller wrote it."
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "`<harbor_slug>/<declaring object name>`, named `resource_id` so the\naudit-log API's `event->'data'->>'resource_id'` filter reaches this event."
+          },
+          "source": {
+            "type": "string",
+            "description": "The edge's peers, as the map keys them."
+          }
+        }
+      },
       "NetworkIsolationView": {
         "type": "string",
         "description": "East-west posture of a harbor, surfaced to the UI so the topology page can\nframe ServiceLinks as enforced (`strict`) or additive (`lenient`). Mirrors\n`HarborSpec::network_isolation` on the Harbor CRD.",
         "enum": [
           "lenient",
           "strict"
+        ]
+      },
+      "NetworkMapResponse": {
+        "type": "object",
+        "required": [
+          "collector",
+          "since",
+          "nodes",
+          "edges",
+          "truncated"
+        ],
+        "properties": {
+          "collector": {
+            "$ref": "#/components/schemas/CollectorStatus"
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetworkEdge"
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NetworkNode"
+            }
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Edges last seen at or after this instant."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More edges matched than the response carries; narrow the filters."
+          }
+        }
+      },
+      "NetworkNode": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "anonymous"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "External peers: the IP, the CIDR Cilium matched it to, and the DNS name\nit was seen resolving to.",
+            "nullable": true
+          },
+          "anonymous": {
+            "type": "boolean",
+            "description": "A peer of another organization, or one the caller may not see, drawn\nwithout identity."
+          },
+          "cidr": {
+            "type": "string",
+            "nullable": true
+          },
+          "fqdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Stable within the response; the `source` and `destination` of the edges."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/NetworkNodeKind"
+          },
+          "label": {
+            "type": "string",
+            "description": "What to draw: the resource's name, the address (or DNS name) of an\nexternal peer, the component's name."
+          },
+          "resource_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The console id of the resource, for its detail page. `None` for a kind\nthe console has no detail page for.",
+            "nullable": true
+          },
+          "resource_kind": {
+            "type": "string",
+            "description": "The resource's kind, as the service links name it (`ContainerApp`,\n`ManagedPostgreSQL`, `HfVirtualMachine`…).",
+            "nullable": true
+          },
+          "resource_name": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "NetworkNodeKind": {
+        "type": "string",
+        "enum": [
+          "resource",
+          "external",
+          "gateway",
+          "platform",
+          "restricted"
+        ]
+      },
+      "NetworkProtocol": {
+        "type": "string",
+        "enum": [
+          "TCP",
+          "UDP",
+          "SCTP",
+          "ICMP",
+          "OTHER"
+        ]
+      },
+      "NetworkVerdict": {
+        "type": "string",
+        "enum": [
+          "forwarded",
+          "dropped"
         ]
       },
       "NextflowCrdResponse": {
@@ -85009,6 +87125,10 @@
           },
           "kind": {
             "$ref": "#/components/schemas/ChannelKind"
+          },
+          "matrix": {
+            "$ref": "#/components/schemas/MatrixChannelDto",
+            "nullable": true
           },
           "name": {
             "type": "string"
@@ -88496,6 +90616,145 @@
           }
         }
       },
+      "PlatformUplinkAction": {
+        "type": "string",
+        "description": "What a [`PlatformUplinkEventLog`] records. Closed: each writer accepts\none subset ([`Self::subset`]) and refuses the others.",
+        "enum": [
+          "uplink_read",
+          "created",
+          "updated",
+          "paused",
+          "resumed",
+          "deleted",
+          "key_rotation_requested",
+          "key_promotion_requested",
+          "spec_observed",
+          "key_created",
+          "key_staged",
+          "key_rotation_ignored_pending",
+          "key_promoted",
+          "key_promotion_rolled_back",
+          "key_promotion_ignored",
+          "key_deleted",
+          "connected",
+          "disconnected",
+          "rejected",
+          "paired",
+          "classes_accepted",
+          "resync_received",
+          "protocol_violation",
+          "day_sent",
+          "quotas_sent",
+          "organizations_sent",
+          "capacity_sent"
+        ]
+      },
+      "PlatformUplinkActorKind": {
+        "type": "string",
+        "description": "Who wrote a [`PlatformUplinkEventLog`].",
+        "enum": [
+          "platform_admin",
+          "uplink",
+          "console"
+        ]
+      },
+      "PlatformUplinkEventLog": {
+        "type": "object",
+        "description": "Audit payload of the platform uplink (ADR-0071). Rows carry no\norganization and the nil `oauth_id`: the actor is here.",
+        "required": [
+          "uplink",
+          "actor_kind",
+          "actor",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/PlatformUplinkAction"
+          },
+          "actor": {
+            "type": "string",
+            "description": "The admin's email (fallback: subject), or the uplink's ServiceAccount\nusername as the token review reported it."
+          },
+          "actor_kind": {
+            "$ref": "#/components/schemas/PlatformUplinkActorKind"
+          },
+          "close_code": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "data_class": {
+            "type": "string",
+            "description": "The class of an `uplink_read` or `day_sent` record.",
+            "nullable": true
+          },
+          "data_classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "endpoint_host": {
+            "type": "string",
+            "nullable": true
+          },
+          "generation": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "key_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "line_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "organization_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "organization_scope": {
+            "type": "string",
+            "nullable": true
+          },
+          "part_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "`UplinkFailure::as_str()`.",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "uplink": {
+            "type": "string"
+          },
+          "uplink_uid": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "PolicyMode": {
         "type": "string",
         "enum": [
@@ -89967,6 +92226,32 @@
           "mqtt"
         ]
       },
+      "RedTeamActivityEventResponse": {
+        "type": "object",
+        "description": "One tool call of an audit agent. Tokens only: an agent label of the\nrunner's (`coordinator`, `agent-<n>`), a tool, and what it worked on (a path\nin the audited repository, or under `out/`, `prior/`, `skill/`; a search\npattern; the kind of agent a `task` delegated to). Never the model's prose.\nRender it as text.",
+        "required": [
+          "at",
+          "agent",
+          "tool"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "tool": {
+            "type": "string",
+            "description": "`read`, `grep`, `glob`, `list`, `task`, `write`, `edit`, `todowrite`\nor `hf_validate`."
+          }
+        }
+      },
       "RedTeamCondition": {
         "type": "object",
         "required": [
@@ -90728,6 +93013,7 @@
           "agent_deadline",
           "engine_exited",
           "parent_ended_without_terminal_state",
+          "coverage_invalid",
           "other"
         ]
       },
@@ -90908,6 +93194,35 @@
           }
         }
       },
+      "RedTeamRunActivityResponse": {
+        "type": "object",
+        "description": "What a running audit's agents did lately, newest last.",
+        "required": [
+          "agents",
+          "files_read",
+          "events"
+        ],
+        "properties": {
+          "agents": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Agents seen so far, the coordinator included.",
+            "minimum": 0
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RedTeamActivityEventResponse"
+            }
+          },
+          "files_read": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Distinct files read so far.",
+            "minimum": 0
+          }
+        }
+      },
       "RedTeamRunCancelledLog": {
         "type": "object",
         "description": "Audit payload for a cancelled Red Team run.",
@@ -91045,6 +93360,10 @@
           "created_at"
         ],
         "properties": {
+          "activity": {
+            "$ref": "#/components/schemas/RedTeamRunActivityResponse",
+            "nullable": true
+          },
           "agents_spent": {
             "type": "integer",
             "format": "int32",
@@ -91955,6 +94274,132 @@
             "format": "int64",
             "description": "Total number of tags across this project's repositories.",
             "minimum": 0
+          }
+        }
+      },
+      "RegistryProxiesResponse": {
+        "type": "object",
+        "required": [
+          "proxies"
+        ],
+        "properties": {
+          "proxies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistryProxyResponse"
+            }
+          }
+        }
+      },
+      "RegistryProxyImageResponse": {
+        "type": "object",
+        "description": "One manifest a proxy cached, with where it came from.",
+        "required": [
+          "repository",
+          "digest",
+          "upstream_reference",
+          "pull_reference",
+          "source",
+          "first_synced_at",
+          "last_synced_at"
+        ],
+        "properties": {
+          "digest": {
+            "type": "string"
+          },
+          "first_synced_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_synced_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pull_reference": {
+            "type": "string",
+            "description": "The reference that pulls it through the platform registry."
+          },
+          "repository": {
+            "type": "string",
+            "description": "Repository path on the upstream (`library/nginx`)."
+          },
+          "scan": {
+            "$ref": "#/components/schemas/ScanSummary",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "description": "`pull` (a client pulled it) or `mirror` (the warm-up fetched it)."
+          },
+          "tag": {
+            "type": "string",
+            "description": "Last tag it was reached by; absent when only ever pulled by digest.",
+            "nullable": true
+          },
+          "upstream_reference": {
+            "type": "string",
+            "description": "Where it comes from: `docker.io/library/nginx:1.27`."
+          }
+        }
+      },
+      "RegistryProxyImagesResponse": {
+        "type": "object",
+        "required": [
+          "images"
+        ],
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistryProxyImageResponse"
+            }
+          }
+        }
+      },
+      "RegistryProxyResponse": {
+        "type": "object",
+        "required": [
+          "name",
+          "remote_url",
+          "ready"
+        ],
+        "properties": {
+          "credentials_secret": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "Why the proxy is not ready, or the last reconcile message.",
+            "nullable": true
+          },
+          "mirror": {
+            "$ref": "#/components/schemas/MirrorStateResponse",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The upstream slug, the key of every proxy route."
+          },
+          "outbound_proxy_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "pull_prefix": {
+            "type": "string",
+            "description": "The reference prefix clients pull through, once reconciled:\n`<org>.rg.<base>/<harbor>/proxy-<name>/`.",
+            "nullable": true
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "reference_host": {
+            "type": "string",
+            "description": "Host the upstream's images are named with (`docker.io`), once reconciled.",
+            "nullable": true
+          },
+          "remote_url": {
+            "type": "string"
           }
         }
       },
@@ -95024,7 +97469,12 @@
           "red_team_public_repositories",
           "red_team_findings_export",
           "red_team_fix_handoff",
-          "volume_backups_required"
+          "volume_backups_required",
+          "databases_internet_exposure",
+          "signed_images_only",
+          "crd_docs",
+          "allowed_images",
+          "allowed_images_org_additions"
         ]
       },
       "SecurityPolicyValue": {
@@ -103009,6 +105459,10 @@
       "description": "Security policies the platform applies to the organization"
     },
     {
+      "name": "Image Trust",
+      "description": "Signature status of images"
+    },
+    {
       "name": "AI Agents",
       "description": "User-defined autonomous AI agents"
     },
@@ -103123,6 +105577,10 @@
     {
       "name": "Alert rules",
       "description": "Panel-driven alert rules (ADR-0029)"
+    },
+    {
+      "name": "Alerting Matrix bots",
+      "description": "Matrix and Tchap bots an organization's alert channels post through"
     },
     {
       "name": "Agent verdicts",
@@ -103363,6 +105821,10 @@
     {
       "name": "Volume backups",
       "description": "Restore points of app and workstation volumes (ADR-0063)"
+    },
+    {
+      "name": "Network map",
+      "description": "Observed network traffic of an environment's workloads, in both directions, mapped to the external network"
     }
   ]
 }
