@@ -6,6 +6,7 @@ import { AiAgents } from "./api/aiAgents.js";
 import { AirflowConnections } from "./api/airflowConnections.js";
 import { Airflows } from "./api/airflows.js";
 import { AlertRules } from "./api/alertRules.js";
+import { AlertingMatrixBots } from "./api/alertingMatrixBots.js";
 import { AlertingSettings } from "./api/alertingSettings.js";
 import { ApiKeys } from "./api/apiKeys.js";
 import { AppInstances } from "./api/appInstances.js";
@@ -84,6 +85,7 @@ import { IcebergGetTables } from "./api/icebergGetTables.js";
 import { IcebergHealth } from "./api/icebergHealth.js";
 import { IcebergOptimize } from "./api/icebergOptimize.js";
 import { IdentityProviders } from "./api/identityProviders.js";
+import { ImageTrust } from "./api/imageTrust.js";
 import { KafkaServices } from "./api/kafkaServices.js";
 import { KafkaTopics } from "./api/kafkaTopics.js";
 import { ListIdentityProviders } from "./api/listIdentityProviders.js";
@@ -96,6 +98,7 @@ import { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
 import { ModelCatalog } from "./api/modelCatalog.js";
 import { ModelServing } from "./api/modelServing.js";
 import { Monitoring } from "./api/monitoring.js";
+import { NetworkMap } from "./api/networkMap.js";
 import { Nextflow } from "./api/nextflow.js";
 import { Ontology } from "./api/ontology.js";
 import { OpenData } from "./api/openData.js";
@@ -214,6 +217,7 @@ export { AirflowsPods } from "./api/airflowsPods.js";
 export type { AirflowsPodsListLogsOptions } from "./api/airflowsPods.js";
 export { AlertRules } from "./api/alertRules.js";
 export { AlertRulesRules } from "./api/alertRulesRules.js";
+export { AlertingMatrixBots } from "./api/alertingMatrixBots.js";
 export { AlertingSettings } from "./api/alertingSettings.js";
 export type { AlertingSettingsListOrganizationAlertingEventsOptions } from "./api/alertingSettings.js";
 export { AlertingSettingsBindings } from "./api/alertingSettingsBindings.js";
@@ -386,6 +390,7 @@ export type { IcebergOptimizeListDataContainerOptimizeHistoryOptions } from "./a
 export { IcebergOptimizeRuns } from "./api/icebergOptimizeRuns.js";
 export type { IcebergOptimizeRunsListLogsOptions } from "./api/icebergOptimizeRuns.js";
 export { IdentityProviders } from "./api/identityProviders.js";
+export { ImageTrust } from "./api/imageTrust.js";
 export { KafkaServices } from "./api/kafkaServices.js";
 export type { KafkaServicesListOptions } from "./api/kafkaServices.js";
 export { KafkaTopics } from "./api/kafkaTopics.js";
@@ -458,6 +463,9 @@ export type { MonitoringManagedPostgresqlsListMetricsOptions } from "./api/monit
 export { MonitoringModelServings } from "./api/monitoringModelServings.js";
 export type { MonitoringModelServingsListLogsOptions } from "./api/monitoringModelServings.js";
 export type { MonitoringModelServingsListMetricsOptions } from "./api/monitoringModelServings.js";
+export { NetworkMap } from "./api/networkMap.js";
+export type { NetworkMapRetrieveOptions } from "./api/networkMap.js";
+export { NetworkMapEdges } from "./api/networkMapEdges.js";
 export { Nextflow } from "./api/nextflow.js";
 export { NextflowRuns } from "./api/nextflowRuns.js";
 export type { NextflowRunsListLogsOptions } from "./api/nextflowRuns.js";
@@ -524,6 +532,7 @@ export { RegistryViewsProjects } from "./api/registryViewsProjects.js";
 export { RegistryViewsProjectsImages } from "./api/registryViewsProjectsImages.js";
 export type { RegistryViewsProjectsImagesRetrieveScanOptions } from "./api/registryViewsProjectsImages.js";
 export type { RegistryViewsProjectsImagesScanOptions } from "./api/registryViewsProjectsImages.js";
+export { RegistryViewsProxies } from "./api/registryViewsProxies.js";
 export { ResendInvitation } from "./api/resendInvitation.js";
 export { RevokeInvitation } from "./api/revokeInvitation.js";
 export { S3LongLivedKeys } from "./api/s3LongLivedKeys.js";
@@ -678,6 +687,7 @@ export class Hyperfluid {
   private _airflowConnections?: AirflowConnections;
   private _airflows?: Airflows;
   private _alertRules?: AlertRules;
+  private _alertingMatrixBots?: AlertingMatrixBots;
   private _alertingSettings?: AlertingSettings;
   private _apiKeys?: ApiKeys;
   private _appInstances?: AppInstances;
@@ -756,6 +766,7 @@ export class Hyperfluid {
   private _icebergHealth?: IcebergHealth;
   private _icebergOptimize?: IcebergOptimize;
   private _identityProviders?: IdentityProviders;
+  private _imageTrust?: ImageTrust;
   private _kafkaServices?: KafkaServices;
   private _kafkaTopics?: KafkaTopics;
   private _listIdentityProviders?: ListIdentityProviders;
@@ -768,6 +779,7 @@ export class Hyperfluid {
   private _modelCatalog?: ModelCatalog;
   private _modelServing?: ModelServing;
   private _monitoring?: Monitoring;
+  private _networkMap?: NetworkMap;
   private _nextflow?: Nextflow;
   private _ontology?: Ontology;
   private _openData?: OpenData;
@@ -896,6 +908,12 @@ export class Hyperfluid {
   public get alertRules(): AlertRules {
     this._alertRules ??= new AlertRules(this.requestCtx);
     return this._alertRules;
+  }
+
+  /** The alerting matrix bots API. */
+  public get alertingMatrixBots(): AlertingMatrixBots {
+    this._alertingMatrixBots ??= new AlertingMatrixBots(this.requestCtx);
+    return this._alertingMatrixBots;
   }
 
   /** The alerting settings API. */
@@ -1388,6 +1406,12 @@ export class Hyperfluid {
     return this._identityProviders;
   }
 
+  /** The image trust API. */
+  public get imageTrust(): ImageTrust {
+    this._imageTrust ??= new ImageTrust(this.requestCtx);
+    return this._imageTrust;
+  }
+
   /** The kafka services API. */
   public get kafkaServices(): KafkaServices {
     this._kafkaServices ??= new KafkaServices(this.requestCtx);
@@ -1458,6 +1482,12 @@ export class Hyperfluid {
   public get monitoring(): Monitoring {
     this._monitoring ??= new Monitoring(this.requestCtx);
     return this._monitoring;
+  }
+
+  /** The network map API. */
+  public get networkMap(): NetworkMap {
+    this._networkMap ??= new NetworkMap(this.requestCtx);
+    return this._networkMap;
   }
 
   /** The nextflow API. */

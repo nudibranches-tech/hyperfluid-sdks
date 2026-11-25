@@ -24,6 +24,8 @@ public final class RegistryViews {
 
     private final RegistryViewsProjects projects;
 
+    private final RegistryViewsProxies proxies;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -34,6 +36,8 @@ public final class RegistryViews {
         this.withRawResponse = new WithRawResponse();
 
         this.projects = new RegistryViewsProjects(client);
+
+        this.proxies = new RegistryViewsProxies(client);
     }
 
     /**
@@ -52,6 +56,15 @@ public final class RegistryViews {
      */
     public RegistryViewsProjects projects() {
         return projects;
+    }
+
+    /**
+     * The {@code proxies} operations.
+     *
+     * @return the operations
+     */
+    public RegistryViewsProxies proxies() {
+        return proxies;
     }
 
     /**
@@ -317,6 +330,15 @@ public final class RegistryViews {
          */
         public RegistryViewsProjects.WithRawResponse projects() {
             return RegistryViews.this.projects.withRawResponse();
+        }
+
+        /**
+         * The {@code proxies} operations.
+         *
+         * @return the operations
+         */
+        public RegistryViewsProxies.WithRawResponse proxies() {
+            return RegistryViews.this.proxies.withRawResponse();
         }
 
         /**

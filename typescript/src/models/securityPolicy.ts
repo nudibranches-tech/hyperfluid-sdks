@@ -31,6 +31,11 @@ export const SecurityPolicy = {
   RedTeamFindingsExport: "red_team_findings_export",
   RedTeamFixHandoff: "red_team_fix_handoff",
   VolumeBackupsRequired: "volume_backups_required",
+  DatabasesInternetExposure: "databases_internet_exposure",
+  SignedImagesOnly: "signed_images_only",
+  CrdDocs: "crd_docs",
+  AllowedImages: "allowed_images",
+  AllowedImagesOrgAdditions: "allowed_images_org_additions",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

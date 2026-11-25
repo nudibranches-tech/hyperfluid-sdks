@@ -34,6 +34,11 @@ class SecurityPolicy(StrEnum):
     RED_TEAM_FINDINGS_EXPORT = "red_team_findings_export"
     RED_TEAM_FIX_HANDOFF = "red_team_fix_handoff"
     VOLUME_BACKUPS_REQUIRED = "volume_backups_required"
+    DATABASES_INTERNET_EXPOSURE = "databases_internet_exposure"
+    SIGNED_IMAGES_ONLY = "signed_images_only"
+    CRD_DOCS = "crd_docs"
+    ALLOWED_IMAGES = "allowed_images"
+    ALLOWED_IMAGES_ORG_ADDITIONS = "allowed_images_org_additions"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -52,5 +57,10 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "red_team_findings_export",
     "red_team_fix_handoff",
     "volume_backups_required",
+    "databases_internet_exposure",
+    "signed_images_only",
+    "crd_docs",
+    "allowed_images",
+    "allowed_images_org_additions",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

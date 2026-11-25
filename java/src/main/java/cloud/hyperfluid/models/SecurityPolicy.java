@@ -92,6 +92,25 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy VOLUME_BACKUPS_REQUIRED =
             new SecurityPolicy("volume_backups_required", Value.VOLUME_BACKUPS_REQUIRED);
 
+    /** The value {@code "databases_internet_exposure"}. */
+    public static final SecurityPolicy DATABASES_INTERNET_EXPOSURE =
+            new SecurityPolicy("databases_internet_exposure", Value.DATABASES_INTERNET_EXPOSURE);
+
+    /** The value {@code "signed_images_only"}. */
+    public static final SecurityPolicy SIGNED_IMAGES_ONLY =
+            new SecurityPolicy("signed_images_only", Value.SIGNED_IMAGES_ONLY);
+
+    /** The value {@code "crd_docs"}. */
+    public static final SecurityPolicy CRD_DOCS = new SecurityPolicy("crd_docs", Value.CRD_DOCS);
+
+    /** The value {@code "allowed_images"}. */
+    public static final SecurityPolicy ALLOWED_IMAGES =
+            new SecurityPolicy("allowed_images", Value.ALLOWED_IMAGES);
+
+    /** The value {@code "allowed_images_org_additions"}. */
+    public static final SecurityPolicy ALLOWED_IMAGES_ORG_ADDITIONS =
+            new SecurityPolicy("allowed_images_org_additions", Value.ALLOWED_IMAGES_ORG_ADDITIONS);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
@@ -110,7 +129,12 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("red_team_public_repositories", RED_TEAM_PUBLIC_REPOSITORIES),
                     Map.entry("red_team_findings_export", RED_TEAM_FINDINGS_EXPORT),
                     Map.entry("red_team_fix_handoff", RED_TEAM_FIX_HANDOFF),
-                    Map.entry("volume_backups_required", VOLUME_BACKUPS_REQUIRED));
+                    Map.entry("volume_backups_required", VOLUME_BACKUPS_REQUIRED),
+                    Map.entry("databases_internet_exposure", DATABASES_INTERNET_EXPOSURE),
+                    Map.entry("signed_images_only", SIGNED_IMAGES_ONLY),
+                    Map.entry("crd_docs", CRD_DOCS),
+                    Map.entry("allowed_images", ALLOWED_IMAGES),
+                    Map.entry("allowed_images_org_additions", ALLOWED_IMAGES_ORG_ADDITIONS));
 
     private final String value;
     private final Value variant;
@@ -226,7 +250,17 @@ public final class SecurityPolicy implements ToQueryParam {
         /** The {@code RED_TEAM_FIX_HANDOFF} constant. */
         RED_TEAM_FIX_HANDOFF,
         /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
-        VOLUME_BACKUPS_REQUIRED
+        VOLUME_BACKUPS_REQUIRED,
+        /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
+        DATABASES_INTERNET_EXPOSURE,
+        /** The {@code SIGNED_IMAGES_ONLY} constant. */
+        SIGNED_IMAGES_ONLY,
+        /** The {@code CRD_DOCS} constant. */
+        CRD_DOCS,
+        /** The {@code ALLOWED_IMAGES} constant. */
+        ALLOWED_IMAGES,
+        /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
+        ALLOWED_IMAGES_ORG_ADDITIONS
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -261,6 +295,16 @@ public final class SecurityPolicy implements ToQueryParam {
         RED_TEAM_FIX_HANDOFF,
         /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
         VOLUME_BACKUPS_REQUIRED,
+        /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
+        DATABASES_INTERNET_EXPOSURE,
+        /** The {@code SIGNED_IMAGES_ONLY} constant. */
+        SIGNED_IMAGES_ONLY,
+        /** The {@code CRD_DOCS} constant. */
+        CRD_DOCS,
+        /** The {@code ALLOWED_IMAGES} constant. */
+        ALLOWED_IMAGES,
+        /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
+        ALLOWED_IMAGES_ORG_ADDITIONS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

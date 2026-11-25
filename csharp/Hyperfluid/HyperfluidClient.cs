@@ -33,6 +33,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>alert_rules</c> operations.</summary>
     IAlertRulesApi AlertRules { get; }
 
+    /// <summary>The <c>alerting_matrix_bots</c> operations.</summary>
+    IAlertingMatrixBotsApi AlertingMatrixBots { get; }
+
     /// <summary>The <c>alerting_settings</c> operations.</summary>
     IAlertingSettingsApi AlertingSettings { get; }
 
@@ -267,6 +270,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>identity_providers</c> operations.</summary>
     IIdentityProvidersApi IdentityProviders { get; }
 
+    /// <summary>The <c>image_trust</c> operations.</summary>
+    IImageTrustApi ImageTrust { get; }
+
     /// <summary>The <c>kafka_services</c> operations.</summary>
     IKafkaServicesApi KafkaServices { get; }
 
@@ -302,6 +308,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>monitoring</c> operations.</summary>
     IMonitoringApi Monitoring { get; }
+
+    /// <summary>The <c>network_map</c> operations.</summary>
+    INetworkMapApi NetworkMap { get; }
 
     /// <summary>The <c>nextflow</c> operations.</summary>
     INextflowApi Nextflow { get; }
@@ -490,6 +499,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
         AlertRules = new(_transport);
+        AlertingMatrixBots = new(_transport);
         AlertingSettings = new(_transport);
         ApiKeys = new(_transport);
         AppInstances = new(_transport);
@@ -568,6 +578,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         IcebergHealth = new(_transport);
         IcebergOptimize = new(_transport);
         IdentityProviders = new(_transport);
+        ImageTrust = new(_transport);
         KafkaServices = new(_transport);
         KafkaTopics = new(_transport);
         ListIdentityProviders = new(_transport);
@@ -580,6 +591,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ModelCatalog = new(_transport);
         ModelServing = new(_transport);
         Monitoring = new(_transport);
+        NetworkMap = new(_transport);
         Nextflow = new(_transport);
         Ontology = new(_transport);
         OpenData = new(_transport);
@@ -651,6 +663,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
         AlertRules = new(_transport);
+        AlertingMatrixBots = new(_transport);
         AlertingSettings = new(_transport);
         ApiKeys = new(_transport);
         AppInstances = new(_transport);
@@ -729,6 +742,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         IcebergHealth = new(_transport);
         IcebergOptimize = new(_transport);
         IdentityProviders = new(_transport);
+        ImageTrust = new(_transport);
         KafkaServices = new(_transport);
         KafkaTopics = new(_transport);
         ListIdentityProviders = new(_transport);
@@ -741,6 +755,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ModelCatalog = new(_transport);
         ModelServing = new(_transport);
         Monitoring = new(_transport);
+        NetworkMap = new(_transport);
         Nextflow = new(_transport);
         Ontology = new(_transport);
         OpenData = new(_transport);
@@ -839,6 +854,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public AlertRulesApi AlertRules { get; }
 
     IAlertRulesApi IHyperfluidClient.AlertRules => AlertRules;
+
+    /// <summary>The <c>alerting_matrix_bots</c> operations.</summary>
+    public AlertingMatrixBotsApi AlertingMatrixBots { get; }
+
+    IAlertingMatrixBotsApi IHyperfluidClient.AlertingMatrixBots => AlertingMatrixBots;
 
     /// <summary>The <c>alerting_settings</c> operations.</summary>
     public AlertingSettingsApi AlertingSettings { get; }
@@ -1236,6 +1256,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IIdentityProvidersApi IHyperfluidClient.IdentityProviders => IdentityProviders;
 
+    /// <summary>The <c>image_trust</c> operations.</summary>
+    public ImageTrustApi ImageTrust { get; }
+
+    IImageTrustApi IHyperfluidClient.ImageTrust => ImageTrust;
+
     /// <summary>The <c>kafka_services</c> operations.</summary>
     public KafkaServicesApi KafkaServices { get; }
 
@@ -1295,6 +1320,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public MonitoringApi Monitoring { get; }
 
     IMonitoringApi IHyperfluidClient.Monitoring => Monitoring;
+
+    /// <summary>The <c>network_map</c> operations.</summary>
+    public NetworkMapApi NetworkMap { get; }
+
+    INetworkMapApi IHyperfluidClient.NetworkMap => NetworkMap;
 
     /// <summary>The <c>nextflow</c> operations.</summary>
     public NextflowApi Nextflow { get; }

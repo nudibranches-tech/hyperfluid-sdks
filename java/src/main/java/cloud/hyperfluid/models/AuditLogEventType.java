@@ -121,6 +121,11 @@ public final class AuditLogEventType implements ToQueryParam {
             new AuditLogEventType(
                     "ai_agent_matrix_relogin_requested", Value.AI_AGENT_MATRIX_RELOGIN_REQUESTED);
 
+    /** The value {@code "matrix_bot_relogin_requested"}. */
+    public static final AuditLogEventType MATRIX_BOT_RELOGIN_REQUESTED =
+            new AuditLogEventType(
+                    "matrix_bot_relogin_requested", Value.MATRIX_BOT_RELOGIN_REQUESTED);
+
     /** The value {@code "volume_backup_workspace_accessed"}. */
     public static final AuditLogEventType VOLUME_BACKUP_WORKSPACE_ACCESSED =
             new AuditLogEventType(
@@ -138,6 +143,14 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType SERVICE_LINK_DELETED =
             new AuditLogEventType("service_link_deleted", Value.SERVICE_LINK_DELETED);
 
+    /** The value {@code "network_edge_cut"}. */
+    public static final AuditLogEventType NETWORK_EDGE_CUT =
+            new AuditLogEventType("network_edge_cut", Value.NETWORK_EDGE_CUT);
+
+    /** The value {@code "network_edge_restored"}. */
+    public static final AuditLogEventType NETWORK_EDGE_RESTORED =
+            new AuditLogEventType("network_edge_restored", Value.NETWORK_EDGE_RESTORED);
+
     /** The value {@code "volume_lifecycle"}. */
     public static final AuditLogEventType VOLUME_LIFECYCLE =
             new AuditLogEventType("volume_lifecycle", Value.VOLUME_LIFECYCLE);
@@ -145,6 +158,10 @@ public final class AuditLogEventType implements ToQueryParam {
     /** The value {@code "port_forward"}. */
     public static final AuditLogEventType PORT_FORWARD =
             new AuditLogEventType("port_forward", Value.PORT_FORWARD);
+
+    /** The value {@code "platform_uplink_event"}. */
+    public static final AuditLogEventType PLATFORM_UPLINK_EVENT =
+            new AuditLogEventType("platform_uplink_event", Value.PLATFORM_UPLINK_EVENT);
 
     /** The value {@code "service_account_credentials_issued"}. */
     public static final AuditLogEventType SERVICE_ACCOUNT_CREDENTIALS_ISSUED =
@@ -227,12 +244,16 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("scm_credential_changed", SCM_CREDENTIAL_CHANGED),
                     Map.entry(
                             "ai_agent_matrix_relogin_requested", AI_AGENT_MATRIX_RELOGIN_REQUESTED),
+                    Map.entry("matrix_bot_relogin_requested", MATRIX_BOT_RELOGIN_REQUESTED),
                     Map.entry("volume_backup_workspace_accessed", VOLUME_BACKUP_WORKSPACE_ACCESSED),
                     Map.entry("volume_backup_action", VOLUME_BACKUP_ACTION),
                     Map.entry("service_link_created", SERVICE_LINK_CREATED),
                     Map.entry("service_link_deleted", SERVICE_LINK_DELETED),
+                    Map.entry("network_edge_cut", NETWORK_EDGE_CUT),
+                    Map.entry("network_edge_restored", NETWORK_EDGE_RESTORED),
                     Map.entry("volume_lifecycle", VOLUME_LIFECYCLE),
                     Map.entry("port_forward", PORT_FORWARD),
+                    Map.entry("platform_uplink_event", PLATFORM_UPLINK_EVENT),
                     Map.entry(
                             "service_account_credentials_issued",
                             SERVICE_ACCOUNT_CREDENTIALS_ISSUED),
@@ -384,6 +405,8 @@ public final class AuditLogEventType implements ToQueryParam {
         SCM_CREDENTIAL_CHANGED,
         /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
         AI_AGENT_MATRIX_RELOGIN_REQUESTED,
+        /** The {@code MATRIX_BOT_RELOGIN_REQUESTED} constant. */
+        MATRIX_BOT_RELOGIN_REQUESTED,
         /** The {@code VOLUME_BACKUP_WORKSPACE_ACCESSED} constant. */
         VOLUME_BACKUP_WORKSPACE_ACCESSED,
         /** The {@code VOLUME_BACKUP_ACTION} constant. */
@@ -392,10 +415,16 @@ public final class AuditLogEventType implements ToQueryParam {
         SERVICE_LINK_CREATED,
         /** The {@code SERVICE_LINK_DELETED} constant. */
         SERVICE_LINK_DELETED,
+        /** The {@code NETWORK_EDGE_CUT} constant. */
+        NETWORK_EDGE_CUT,
+        /** The {@code NETWORK_EDGE_RESTORED} constant. */
+        NETWORK_EDGE_RESTORED,
         /** The {@code VOLUME_LIFECYCLE} constant. */
         VOLUME_LIFECYCLE,
         /** The {@code PORT_FORWARD} constant. */
         PORT_FORWARD,
+        /** The {@code PLATFORM_UPLINK_EVENT} constant. */
+        PLATFORM_UPLINK_EVENT,
         /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
         SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
         /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
@@ -474,6 +503,8 @@ public final class AuditLogEventType implements ToQueryParam {
         SCM_CREDENTIAL_CHANGED,
         /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
         AI_AGENT_MATRIX_RELOGIN_REQUESTED,
+        /** The {@code MATRIX_BOT_RELOGIN_REQUESTED} constant. */
+        MATRIX_BOT_RELOGIN_REQUESTED,
         /** The {@code VOLUME_BACKUP_WORKSPACE_ACCESSED} constant. */
         VOLUME_BACKUP_WORKSPACE_ACCESSED,
         /** The {@code VOLUME_BACKUP_ACTION} constant. */
@@ -482,10 +513,16 @@ public final class AuditLogEventType implements ToQueryParam {
         SERVICE_LINK_CREATED,
         /** The {@code SERVICE_LINK_DELETED} constant. */
         SERVICE_LINK_DELETED,
+        /** The {@code NETWORK_EDGE_CUT} constant. */
+        NETWORK_EDGE_CUT,
+        /** The {@code NETWORK_EDGE_RESTORED} constant. */
+        NETWORK_EDGE_RESTORED,
         /** The {@code VOLUME_LIFECYCLE} constant. */
         VOLUME_LIFECYCLE,
         /** The {@code PORT_FORWARD} constant. */
         PORT_FORWARD,
+        /** The {@code PLATFORM_UPLINK_EVENT} constant. */
+        PLATFORM_UPLINK_EVENT,
         /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
         SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
         /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */

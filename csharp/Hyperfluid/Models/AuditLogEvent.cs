@@ -353,6 +353,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventAiAgentMatrixReloginRequestedVariant value) =>
         new AiAgentMatrixReloginRequested(value);
 
+    /// <summary>The <c>matrix_bot_relogin_requested</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record MatrixBotReloginRequested(AuditLogEventMatrixBotReloginRequestedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "matrix_bot_relogin_requested";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="MatrixBotReloginRequested"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventMatrixBotReloginRequestedVariant value) =>
+        new MatrixBotReloginRequested(value);
+
     /// <summary>The <c>volume_backup_workspace_accessed</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record VolumeBackupWorkspaceAccessed(AuditLogEventVolumeBackupWorkspaceAccessedVariant Value)
@@ -406,6 +419,32 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventServiceLinkDeletedVariant value) =>
         new ServiceLinkDeleted(value);
 
+    /// <summary>The <c>network_edge_cut</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record NetworkEdgeCut(AuditLogEventNetworkEdgeCutVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "network_edge_cut";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="NetworkEdgeCut"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventNetworkEdgeCutVariant value) =>
+        new NetworkEdgeCut(value);
+
+    /// <summary>The <c>network_edge_restored</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record NetworkEdgeRestored(AuditLogEventNetworkEdgeRestoredVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "network_edge_restored";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="NetworkEdgeRestored"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventNetworkEdgeRestoredVariant value) =>
+        new NetworkEdgeRestored(value);
+
     /// <summary>The <c>volume_lifecycle</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record VolumeLifecycle(AuditLogEventVolumeLifecycleVariant Value) : AuditLogEvent
@@ -430,6 +469,19 @@ public abstract partial record AuditLogEvent
     /// <summary>Wraps <paramref name="value"/> in <see cref="PortForward"/>.</summary>
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventPortForwardVariant value) => new PortForward(value);
+
+    /// <summary>The <c>platform_uplink_event</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record PlatformUplinkEvent(AuditLogEventPlatformUplinkEventVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "platform_uplink_event";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="PlatformUplinkEvent"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventPlatformUplinkEventVariant value) =>
+        new PlatformUplinkEvent(value);
 
     /// <summary>The <c>service_account_credentials_issued</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -691,6 +743,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "ai_agent_matrix_relogin_requested" => new AuditLogEvent.AiAgentMatrixReloginRequested(
                 Json.Deserialize<AuditLogEventAiAgentMatrixReloginRequestedVariant>(root, options)
             ),
+            "matrix_bot_relogin_requested" => new AuditLogEvent.MatrixBotReloginRequested(
+                Json.Deserialize<AuditLogEventMatrixBotReloginRequestedVariant>(root, options)
+            ),
             "volume_backup_workspace_accessed" => new AuditLogEvent.VolumeBackupWorkspaceAccessed(
                 Json.Deserialize<AuditLogEventVolumeBackupWorkspaceAccessedVariant>(root, options)
             ),
@@ -703,11 +758,20 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "service_link_deleted" => new AuditLogEvent.ServiceLinkDeleted(
                 Json.Deserialize<AuditLogEventServiceLinkDeletedVariant>(root, options)
             ),
+            "network_edge_cut" => new AuditLogEvent.NetworkEdgeCut(
+                Json.Deserialize<AuditLogEventNetworkEdgeCutVariant>(root, options)
+            ),
+            "network_edge_restored" => new AuditLogEvent.NetworkEdgeRestored(
+                Json.Deserialize<AuditLogEventNetworkEdgeRestoredVariant>(root, options)
+            ),
             "volume_lifecycle" => new AuditLogEvent.VolumeLifecycle(
                 Json.Deserialize<AuditLogEventVolumeLifecycleVariant>(root, options)
             ),
             "port_forward" => new AuditLogEvent.PortForward(
                 Json.Deserialize<AuditLogEventPortForwardVariant>(root, options)
+            ),
+            "platform_uplink_event" => new AuditLogEvent.PlatformUplinkEvent(
+                Json.Deserialize<AuditLogEventPlatformUplinkEventVariant>(root, options)
             ),
             "service_account_credentials_issued" => new AuditLogEvent.ServiceAccountCredentialsIssued(
                 Json.Deserialize<AuditLogEventServiceAccountCredentialsIssuedVariant>(root, options)
@@ -834,6 +898,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.AiAgentMatrixReloginRequested variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.MatrixBotReloginRequested variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.VolumeBackupWorkspaceAccessed variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
@@ -846,10 +913,19 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.ServiceLinkDeleted variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.NetworkEdgeCut variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.NetworkEdgeRestored variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.VolumeLifecycle variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.PortForward variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.PlatformUplinkEvent variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.ServiceAccountCredentialsIssued variant:

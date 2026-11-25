@@ -14,6 +14,7 @@ pub enum RedTeamIncompleteReason {
     AgentDeadline,
     EngineExited,
     ParentEndedWithoutTerminalState,
+    CoverageInvalid,
     Other,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
@@ -28,6 +29,7 @@ impl RedTeamIncompleteReason {
             Self::AgentDeadline => "agent_deadline",
             Self::EngineExited => "engine_exited",
             Self::ParentEndedWithoutTerminalState => "parent_ended_without_terminal_state",
+            Self::CoverageInvalid => "coverage_invalid",
             Self::Other => "other",
             Self::Unknown(value) => value,
         }
@@ -41,6 +43,7 @@ impl From<&str> for RedTeamIncompleteReason {
             "agent_deadline" => Self::AgentDeadline,
             "engine_exited" => Self::EngineExited,
             "parent_ended_without_terminal_state" => Self::ParentEndedWithoutTerminalState,
+            "coverage_invalid" => Self::CoverageInvalid,
             "other" => Self::Other,
             other => Self::Unknown(other.to_owned()),
         }

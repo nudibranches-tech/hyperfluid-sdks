@@ -37,6 +37,7 @@ func (a *RegistryProjects) CreateOrganizationHarborRegistryProject(ctx context.C
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],

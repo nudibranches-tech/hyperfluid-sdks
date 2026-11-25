@@ -2,7 +2,8 @@
 use super::{
     red_team_incomplete_reason::RedTeamIncompleteReason, red_team_lineage::RedTeamLineage,
     red_team_principal_kind::RedTeamPrincipalKind, red_team_prior_context::RedTeamPriorContext,
-    red_team_profile::RedTeamProfile, red_team_run_failure::RedTeamRunFailure,
+    red_team_profile::RedTeamProfile, red_team_run_activity_response::RedTeamRunActivityResponse,
+    red_team_run_failure::RedTeamRunFailure,
     red_team_run_progress_response::RedTeamRunProgressResponse,
     red_team_run_state::RedTeamRunState, red_team_run_summary::RedTeamRunSummary,
     red_team_run_trigger::RedTeamRunTrigger,
@@ -12,6 +13,8 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct RedTeamRunResponse {
+    pub activity: Option<RedTeamRunActivityResponse>,
+
     pub agents_spent: Option<i32>,
 
     pub budget_requested: Option<i32>,
@@ -105,6 +108,7 @@ impl RedTeamRunResponse {
         trigger: impl Into<RedTeamRunTrigger>,
     ) -> Self {
         Self {
+            activity: None,
             agents_spent: None,
             budget_requested: None,
             budget_resolved: None,
@@ -145,72 +149,74 @@ impl RedTeamRunResponse {
 impl crate::models::codec::Decode for RedTeamRunResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("agents_spent")?;
-        let field_1 = fields.optional("budget_requested")?;
-        let field_2 = fields.optional("budget_resolved")?;
-        let field_3 = fields.required("created_at")?;
-        let field_4 = fields.required("deadline_at")?;
-        let field_5 = fields.optional("failure_reason")?;
-        let field_6 = fields.optional("finished_at")?;
-        let field_7 = fields.required("harbor_id")?;
-        let field_8 = fields.required("id")?;
-        let field_9 = fields.optional("image_resolved")?;
-        let field_10 = fields.optional("incomplete_reason")?;
-        let field_11 = fields.required("key_revoked")?;
-        let field_12 = fields.required("lineage")?;
-        let field_13 = fields.optional("model_requested")?;
-        let field_14 = fields.optional("model_resolved")?;
-        let field_15 = fields.required("organization_id")?;
-        let field_16 = fields.required("prior_context")?;
-        let field_17 = fields.required("profile")?;
-        let field_18 = fields.optional("progress")?;
-        let field_19 = fields.optional("ref")?;
-        let field_20 = fields.required("repository_id")?;
-        let field_21 = fields.required("requested_by")?;
-        let field_22 = fields.required("requested_by_kind")?;
-        let field_23 = fields.optional("scope_diff_base")?;
-        let field_24 = fields.required("scope_paths")?;
-        let field_25 = fields.optional("skill_commit")?;
-        let field_26 = fields.optional("skill_commit_mismatch")?;
-        let field_27 = fields.optional("source_commit")?;
-        let field_28 = fields.optional("started_at")?;
-        let field_29 = fields.required("status")?;
-        let field_30 = fields.optional("summary")?;
-        let field_31 = fields.required("trigger")?;
+        let field_0 = fields.optional("activity")?;
+        let field_1 = fields.optional("agents_spent")?;
+        let field_2 = fields.optional("budget_requested")?;
+        let field_3 = fields.optional("budget_resolved")?;
+        let field_4 = fields.required("created_at")?;
+        let field_5 = fields.required("deadline_at")?;
+        let field_6 = fields.optional("failure_reason")?;
+        let field_7 = fields.optional("finished_at")?;
+        let field_8 = fields.required("harbor_id")?;
+        let field_9 = fields.required("id")?;
+        let field_10 = fields.optional("image_resolved")?;
+        let field_11 = fields.optional("incomplete_reason")?;
+        let field_12 = fields.required("key_revoked")?;
+        let field_13 = fields.required("lineage")?;
+        let field_14 = fields.optional("model_requested")?;
+        let field_15 = fields.optional("model_resolved")?;
+        let field_16 = fields.required("organization_id")?;
+        let field_17 = fields.required("prior_context")?;
+        let field_18 = fields.required("profile")?;
+        let field_19 = fields.optional("progress")?;
+        let field_20 = fields.optional("ref")?;
+        let field_21 = fields.required("repository_id")?;
+        let field_22 = fields.required("requested_by")?;
+        let field_23 = fields.required("requested_by_kind")?;
+        let field_24 = fields.optional("scope_diff_base")?;
+        let field_25 = fields.required("scope_paths")?;
+        let field_26 = fields.optional("skill_commit")?;
+        let field_27 = fields.optional("skill_commit_mismatch")?;
+        let field_28 = fields.optional("source_commit")?;
+        let field_29 = fields.optional("started_at")?;
+        let field_30 = fields.required("status")?;
+        let field_31 = fields.optional("summary")?;
+        let field_32 = fields.required("trigger")?;
         let rest = fields.rest()?;
         Ok(Self {
-            agents_spent: field_0,
-            budget_requested: field_1,
-            budget_resolved: field_2,
-            created_at: field_3,
-            deadline_at: field_4,
-            failure_reason: field_5,
-            finished_at: field_6,
-            harbor_id: field_7,
-            id: field_8,
-            image_resolved: field_9,
-            incomplete_reason: field_10,
-            key_revoked: field_11,
-            lineage: field_12,
-            model_requested: field_13,
-            model_resolved: field_14,
-            organization_id: field_15,
-            prior_context: field_16,
-            profile: field_17,
-            progress: field_18,
-            r#ref: field_19,
-            repository_id: field_20,
-            requested_by: field_21,
-            requested_by_kind: field_22,
-            scope_diff_base: field_23,
-            scope_paths: field_24,
-            skill_commit: field_25,
-            skill_commit_mismatch: field_26,
-            source_commit: field_27,
-            started_at: field_28,
-            status: field_29,
-            summary: field_30,
-            trigger: field_31,
+            activity: field_0,
+            agents_spent: field_1,
+            budget_requested: field_2,
+            budget_resolved: field_3,
+            created_at: field_4,
+            deadline_at: field_5,
+            failure_reason: field_6,
+            finished_at: field_7,
+            harbor_id: field_8,
+            id: field_9,
+            image_resolved: field_10,
+            incomplete_reason: field_11,
+            key_revoked: field_12,
+            lineage: field_13,
+            model_requested: field_14,
+            model_resolved: field_15,
+            organization_id: field_16,
+            prior_context: field_17,
+            profile: field_18,
+            progress: field_19,
+            r#ref: field_20,
+            repository_id: field_21,
+            requested_by: field_22,
+            requested_by_kind: field_23,
+            scope_diff_base: field_24,
+            scope_paths: field_25,
+            skill_commit: field_26,
+            skill_commit_mismatch: field_27,
+            source_commit: field_28,
+            started_at: field_29,
+            status: field_30,
+            summary: field_31,
+            trigger: field_32,
             extra: rest,
         })
     }
@@ -221,6 +227,7 @@ impl crate::models::codec::Encode for RedTeamRunResponse {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "activity", &self.activity)?;
         crate::models::codec::put_some(out, "agents_spent", &self.agents_spent)?;
         crate::models::codec::put_some(out, "budget_requested", &self.budget_requested)?;
         crate::models::codec::put_some(out, "budget_resolved", &self.budget_resolved)?;

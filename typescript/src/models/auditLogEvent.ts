@@ -41,6 +41,18 @@ import {
   AuditLogEventManagedPostgresqlImportCreatedVariantSerializer,
 } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
 import {
+  type AuditLogEventMatrixBotReloginRequestedVariant,
+  AuditLogEventMatrixBotReloginRequestedVariantSerializer,
+} from "./auditLogEventMatrixBotReloginRequestedVariant.js";
+import {
+  type AuditLogEventNetworkEdgeCutVariant,
+  AuditLogEventNetworkEdgeCutVariantSerializer,
+} from "./auditLogEventNetworkEdgeCutVariant.js";
+import {
+  type AuditLogEventNetworkEdgeRestoredVariant,
+  AuditLogEventNetworkEdgeRestoredVariantSerializer,
+} from "./auditLogEventNetworkEdgeRestoredVariant.js";
+import {
   type AuditLogEventObjectStorageOwnerKeyRevealedVariant,
   AuditLogEventObjectStorageOwnerKeyRevealedVariantSerializer,
 } from "./auditLogEventObjectStorageOwnerKeyRevealedVariant.js";
@@ -56,6 +68,10 @@ import {
   type AuditLogEventPlatformAdminActionVariant,
   AuditLogEventPlatformAdminActionVariantSerializer,
 } from "./auditLogEventPlatformAdminActionVariant.js";
+import {
+  type AuditLogEventPlatformUplinkEventVariant,
+  AuditLogEventPlatformUplinkEventVariantSerializer,
+} from "./auditLogEventPlatformUplinkEventVariant.js";
 import {
   type AuditLogEventPortForwardVariant,
   AuditLogEventPortForwardVariantSerializer,
@@ -273,6 +289,10 @@ export interface AuditLogEventAiAgentMatrixReloginRequested
   extends AuditLogEventAiAgentMatrixReloginRequestedVariant {
   type: "ai_agent_matrix_relogin_requested";
 }
+export interface AuditLogEventMatrixBotReloginRequested
+  extends AuditLogEventMatrixBotReloginRequestedVariant {
+  type: "matrix_bot_relogin_requested";
+}
 export interface AuditLogEventVolumeBackupWorkspaceAccessed
   extends AuditLogEventVolumeBackupWorkspaceAccessedVariant {
   type: "volume_backup_workspace_accessed";
@@ -289,12 +309,23 @@ export interface AuditLogEventServiceLinkDeleted
   extends AuditLogEventServiceLinkDeletedVariant {
   type: "service_link_deleted";
 }
+export interface AuditLogEventNetworkEdgeCut extends AuditLogEventNetworkEdgeCutVariant {
+  type: "network_edge_cut";
+}
+export interface AuditLogEventNetworkEdgeRestored
+  extends AuditLogEventNetworkEdgeRestoredVariant {
+  type: "network_edge_restored";
+}
 export interface AuditLogEventVolumeLifecycle
   extends AuditLogEventVolumeLifecycleVariant {
   type: "volume_lifecycle";
 }
 export interface AuditLogEventPortForward extends AuditLogEventPortForwardVariant {
   type: "port_forward";
+}
+export interface AuditLogEventPlatformUplinkEvent
+  extends AuditLogEventPlatformUplinkEventVariant {
+  type: "platform_uplink_event";
 }
 export interface AuditLogEventServiceAccountCredentialsIssued
   extends AuditLogEventServiceAccountCredentialsIssuedVariant {
@@ -370,12 +401,16 @@ export type AuditLogEvent =
   | AuditLogEventObjectStorageReplicated
   | AuditLogEventScmCredentialChanged
   | AuditLogEventAiAgentMatrixReloginRequested
+  | AuditLogEventMatrixBotReloginRequested
   | AuditLogEventVolumeBackupWorkspaceAccessed
   | AuditLogEventVolumeBackupAction
   | AuditLogEventServiceLinkCreated
   | AuditLogEventServiceLinkDeleted
+  | AuditLogEventNetworkEdgeCut
+  | AuditLogEventNetworkEdgeRestored
   | AuditLogEventVolumeLifecycle
   | AuditLogEventPortForward
+  | AuditLogEventPlatformUplinkEvent
   | AuditLogEventServiceAccountCredentialsIssued
   | AuditLogEventRedTeamRepositoryRegistered
   | AuditLogEventRedTeamRunRequested
@@ -531,6 +566,11 @@ export const AuditLogEventSerializer = {
           ),
           type: "ai_agent_matrix_relogin_requested",
         };
+      case "matrix_bot_relogin_requested":
+        return {
+          ...AuditLogEventMatrixBotReloginRequestedVariantSerializer.parse(json, path),
+          type: "matrix_bot_relogin_requested",
+        };
       case "volume_backup_workspace_accessed":
         return {
           ...AuditLogEventVolumeBackupWorkspaceAccessedVariantSerializer.parse(
@@ -554,6 +594,16 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventServiceLinkDeletedVariantSerializer.parse(json, path),
           type: "service_link_deleted",
         };
+      case "network_edge_cut":
+        return {
+          ...AuditLogEventNetworkEdgeCutVariantSerializer.parse(json, path),
+          type: "network_edge_cut",
+        };
+      case "network_edge_restored":
+        return {
+          ...AuditLogEventNetworkEdgeRestoredVariantSerializer.parse(json, path),
+          type: "network_edge_restored",
+        };
       case "volume_lifecycle":
         return {
           ...AuditLogEventVolumeLifecycleVariantSerializer.parse(json, path),
@@ -563,6 +613,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventPortForwardVariantSerializer.parse(json, path),
           type: "port_forward",
+        };
+      case "platform_uplink_event":
+        return {
+          ...AuditLogEventPlatformUplinkEventVariantSerializer.parse(json, path),
+          type: "platform_uplink_event",
         };
       case "service_account_credentials_issued":
         return {
@@ -764,6 +819,11 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer.serialize(value),
           type: "ai_agent_matrix_relogin_requested",
         };
+      case "matrix_bot_relogin_requested":
+        return {
+          ...AuditLogEventMatrixBotReloginRequestedVariantSerializer.serialize(value),
+          type: "matrix_bot_relogin_requested",
+        };
       case "volume_backup_workspace_accessed":
         return {
           ...AuditLogEventVolumeBackupWorkspaceAccessedVariantSerializer.serialize(value),
@@ -784,6 +844,16 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventServiceLinkDeletedVariantSerializer.serialize(value),
           type: "service_link_deleted",
         };
+      case "network_edge_cut":
+        return {
+          ...AuditLogEventNetworkEdgeCutVariantSerializer.serialize(value),
+          type: "network_edge_cut",
+        };
+      case "network_edge_restored":
+        return {
+          ...AuditLogEventNetworkEdgeRestoredVariantSerializer.serialize(value),
+          type: "network_edge_restored",
+        };
       case "volume_lifecycle":
         return {
           ...AuditLogEventVolumeLifecycleVariantSerializer.serialize(value),
@@ -793,6 +863,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventPortForwardVariantSerializer.serialize(value),
           type: "port_forward",
+        };
+      case "platform_uplink_event":
+        return {
+          ...AuditLogEventPlatformUplinkEventVariantSerializer.serialize(value),
+          type: "platform_uplink_event",
         };
       case "service_account_credentials_issued":
         return {

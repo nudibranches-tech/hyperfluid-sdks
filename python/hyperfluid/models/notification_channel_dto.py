@@ -10,6 +10,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .channel_kind import ChannelKind
+    from .matrix_channel_dto import MatrixChannelDto
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -30,6 +31,8 @@ class NotificationChannelDto(BaseModel):
     """Email channels only. Empty means "the organization's admins"."""
 
     updated_at: datetime
+
+    matrix: MatrixChannelDto | None = None
 
     url_masked: str | None = None
     """Webhook channels only, and deliberately truncated — the full URL is a

@@ -19,6 +19,11 @@ func (a *RegistryViews) Projects() *RegistryViewsProjects {
 	return &RegistryViewsProjects{client: a.client}
 }
 
+// Proxies returns the proxies API.
+func (a *RegistryViews) Proxies() *RegistryViewsProxies {
+	return &RegistryViewsProxies{client: a.client}
+}
+
 // RetrieveOrganizationHarborRegistryCatalog sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/catalog.
 //
 // List the repositories under the harbor's registry, filtered by the caller's

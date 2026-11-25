@@ -27,6 +27,9 @@ public readonly partial record struct RedTeamIncompleteReason(string Value) : IS
     public static RedTeamIncompleteReason ParentEndedWithoutTerminalState { get; } =
         new("parent_ended_without_terminal_state");
 
+    /// <summary><c>coverage_invalid</c></summary>
+    public static RedTeamIncompleteReason CoverageInvalid { get; } = new("coverage_invalid");
+
     /// <summary><c>other</c></summary>
     public static RedTeamIncompleteReason Other { get; } = new("other");
 
@@ -37,6 +40,7 @@ public readonly partial record struct RedTeamIncompleteReason(string Value) : IS
                 or "agent_deadline"
                 or "engine_exited"
                 or "parent_ended_without_terminal_state"
+                or "coverage_invalid"
                 or "other";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
@@ -53,6 +57,9 @@ public readonly partial record struct RedTeamIncompleteReason(string Value) : IS
 
         /// <summary><c>parent_ended_without_terminal_state</c></summary>
         public const string ParentEndedWithoutTerminalState = "parent_ended_without_terminal_state";
+
+        /// <summary><c>coverage_invalid</c></summary>
+        public const string CoverageInvalid = "coverage_invalid";
 
         /// <summary><c>other</c></summary>
         public const string Other = "other";

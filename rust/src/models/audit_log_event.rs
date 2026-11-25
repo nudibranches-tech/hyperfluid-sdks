@@ -12,10 +12,14 @@ use super::{
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
+    audit_log_event_matrix_bot_relogin_requested_variant::AuditLogEventMatrixBotReloginRequestedVariant,
+    audit_log_event_network_edge_cut_variant::AuditLogEventNetworkEdgeCutVariant,
+    audit_log_event_network_edge_restored_variant::AuditLogEventNetworkEdgeRestoredVariant,
     audit_log_event_object_storage_owner_key_revealed_variant::AuditLogEventObjectStorageOwnerKeyRevealedVariant,
     audit_log_event_object_storage_replicated_variant::AuditLogEventObjectStorageReplicatedVariant,
     audit_log_event_object_storage_usage_collected_variant::AuditLogEventObjectStorageUsageCollectedVariant,
     audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
+    audit_log_event_platform_uplink_event_variant::AuditLogEventPlatformUplinkEventVariant,
     audit_log_event_port_forward_variant::AuditLogEventPortForwardVariant,
     audit_log_event_red_team_finding_handed_off_variant::AuditLogEventRedTeamFindingHandedOffVariant,
     audit_log_event_red_team_finding_triaged_variant::AuditLogEventRedTeamFindingTriagedVariant,
@@ -77,12 +81,16 @@ pub enum AuditLogEvent {
     ObjectStorageReplicated(AuditLogEventObjectStorageReplicatedVariant),
     ScmCredentialChanged(AuditLogEventScmCredentialChangedVariant),
     AiAgentMatrixReloginRequested(AuditLogEventAiAgentMatrixReloginRequestedVariant),
+    MatrixBotReloginRequested(AuditLogEventMatrixBotReloginRequestedVariant),
     VolumeBackupWorkspaceAccessed(AuditLogEventVolumeBackupWorkspaceAccessedVariant),
     VolumeBackupAction(AuditLogEventVolumeBackupActionVariant),
     ServiceLinkCreated(AuditLogEventServiceLinkCreatedVariant),
     ServiceLinkDeleted(AuditLogEventServiceLinkDeletedVariant),
+    NetworkEdgeCut(AuditLogEventNetworkEdgeCutVariant),
+    NetworkEdgeRestored(AuditLogEventNetworkEdgeRestoredVariant),
     VolumeLifecycle(AuditLogEventVolumeLifecycleVariant),
     PortForward(AuditLogEventPortForwardVariant),
+    PlatformUplinkEvent(AuditLogEventPlatformUplinkEventVariant),
     ServiceAccountCredentialsIssued(AuditLogEventServiceAccountCredentialsIssuedVariant),
     RedTeamRepositoryRegistered(AuditLogEventRedTeamRepositoryRegisteredVariant),
     RedTeamRunRequested(AuditLogEventRedTeamRunRequestedVariant),
@@ -129,12 +137,16 @@ impl AuditLogEvent {
             Self::ObjectStorageReplicated(_) => Some("object_storage_replicated"),
             Self::ScmCredentialChanged(_) => Some("scm_credential_changed"),
             Self::AiAgentMatrixReloginRequested(_) => Some("ai_agent_matrix_relogin_requested"),
+            Self::MatrixBotReloginRequested(_) => Some("matrix_bot_relogin_requested"),
             Self::VolumeBackupWorkspaceAccessed(_) => Some("volume_backup_workspace_accessed"),
             Self::VolumeBackupAction(_) => Some("volume_backup_action"),
             Self::ServiceLinkCreated(_) => Some("service_link_created"),
             Self::ServiceLinkDeleted(_) => Some("service_link_deleted"),
+            Self::NetworkEdgeCut(_) => Some("network_edge_cut"),
+            Self::NetworkEdgeRestored(_) => Some("network_edge_restored"),
             Self::VolumeLifecycle(_) => Some("volume_lifecycle"),
             Self::PortForward(_) => Some("port_forward"),
+            Self::PlatformUplinkEvent(_) => Some("platform_uplink_event"),
             Self::ServiceAccountCredentialsIssued(_) => Some("service_account_credentials_issued"),
             Self::RedTeamRepositoryRegistered(_) => Some("red_team_repository_registered"),
             Self::RedTeamRunRequested(_) => Some("red_team_run_requested"),
@@ -302,6 +314,12 @@ impl From<AuditLogEventAiAgentMatrixReloginRequestedVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventMatrixBotReloginRequestedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventMatrixBotReloginRequestedVariant) -> Self {
+        Self::MatrixBotReloginRequested(value)
+    }
+}
+
 impl From<AuditLogEventVolumeBackupWorkspaceAccessedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventVolumeBackupWorkspaceAccessedVariant) -> Self {
         Self::VolumeBackupWorkspaceAccessed(value)
@@ -326,6 +344,18 @@ impl From<AuditLogEventServiceLinkDeletedVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventNetworkEdgeCutVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventNetworkEdgeCutVariant) -> Self {
+        Self::NetworkEdgeCut(value)
+    }
+}
+
+impl From<AuditLogEventNetworkEdgeRestoredVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventNetworkEdgeRestoredVariant) -> Self {
+        Self::NetworkEdgeRestored(value)
+    }
+}
+
 impl From<AuditLogEventVolumeLifecycleVariant> for AuditLogEvent {
     fn from(value: AuditLogEventVolumeLifecycleVariant) -> Self {
         Self::VolumeLifecycle(value)
@@ -335,6 +365,12 @@ impl From<AuditLogEventVolumeLifecycleVariant> for AuditLogEvent {
 impl From<AuditLogEventPortForwardVariant> for AuditLogEvent {
     fn from(value: AuditLogEventPortForwardVariant) -> Self {
         Self::PortForward(value)
+    }
+}
+
+impl From<AuditLogEventPlatformUplinkEventVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventPlatformUplinkEventVariant) -> Self {
+        Self::PlatformUplinkEvent(value)
     }
 }
 
@@ -506,6 +542,9 @@ impl Serialize for AuditLogEvent {
                 "ai_agent_matrix_relogin_requested",
                 value,
             ),
+            Self::MatrixBotReloginRequested(value) => {
+                codec::internally_tagged(serializer, "type", "matrix_bot_relogin_requested", value)
+            }
             Self::VolumeBackupWorkspaceAccessed(value) => codec::internally_tagged(
                 serializer,
                 "type",
@@ -521,11 +560,20 @@ impl Serialize for AuditLogEvent {
             Self::ServiceLinkDeleted(value) => {
                 codec::internally_tagged(serializer, "type", "service_link_deleted", value)
             }
+            Self::NetworkEdgeCut(value) => {
+                codec::internally_tagged(serializer, "type", "network_edge_cut", value)
+            }
+            Self::NetworkEdgeRestored(value) => {
+                codec::internally_tagged(serializer, "type", "network_edge_restored", value)
+            }
             Self::VolumeLifecycle(value) => {
                 codec::internally_tagged(serializer, "type", "volume_lifecycle", value)
             }
             Self::PortForward(value) => {
                 codec::internally_tagged(serializer, "type", "port_forward", value)
+            }
+            Self::PlatformUplinkEvent(value) => {
+                codec::internally_tagged(serializer, "type", "platform_uplink_event", value)
             }
             Self::ServiceAccountCredentialsIssued(value) => codec::internally_tagged(
                 serializer,
@@ -621,14 +669,20 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "ai_agent_matrix_relogin_requested" => {
                 Self::AiAgentMatrixReloginRequested(codec::from_value(value)?)
             }
+            "matrix_bot_relogin_requested" => {
+                Self::MatrixBotReloginRequested(codec::from_value(value)?)
+            }
             "volume_backup_workspace_accessed" => {
                 Self::VolumeBackupWorkspaceAccessed(codec::from_value(value)?)
             }
             "volume_backup_action" => Self::VolumeBackupAction(codec::from_value(value)?),
             "service_link_created" => Self::ServiceLinkCreated(codec::from_value(value)?),
             "service_link_deleted" => Self::ServiceLinkDeleted(codec::from_value(value)?),
+            "network_edge_cut" => Self::NetworkEdgeCut(codec::from_value(value)?),
+            "network_edge_restored" => Self::NetworkEdgeRestored(codec::from_value(value)?),
             "volume_lifecycle" => Self::VolumeLifecycle(codec::from_value(value)?),
             "port_forward" => Self::PortForward(codec::from_value(value)?),
+            "platform_uplink_event" => Self::PlatformUplinkEvent(codec::from_value(value)?),
             "service_account_credentials_issued" => {
                 Self::ServiceAccountCredentialsIssued(codec::from_value(value)?)
             }

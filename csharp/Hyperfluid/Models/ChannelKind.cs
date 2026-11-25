@@ -25,8 +25,11 @@ public readonly partial record struct ChannelKind(string Value) : IStringEnum<Ch
     /// <summary><c>teams_webhook</c></summary>
     public static ChannelKind TeamsWebhook { get; } = new("teams_webhook");
 
+    /// <summary><c>matrix</c></summary>
+    public static ChannelKind Matrix { get; } = new("matrix");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "email" or "slack_webhook" or "discord_webhook" or "teams_webhook";
+    public bool IsKnown => Value is "email" or "slack_webhook" or "discord_webhook" or "teams_webhook" or "matrix";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -42,6 +45,9 @@ public readonly partial record struct ChannelKind(string Value) : IStringEnum<Ch
 
         /// <summary><c>teams_webhook</c></summary>
         public const string TeamsWebhook = "teams_webhook";
+
+        /// <summary><c>matrix</c></summary>
+        public const string Matrix = "matrix";
     }
 
     static ChannelKind IStringEnum<ChannelKind>.FromValue(string value) => new(value);

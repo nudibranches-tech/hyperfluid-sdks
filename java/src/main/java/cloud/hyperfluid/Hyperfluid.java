@@ -8,6 +8,7 @@ import cloud.hyperfluid.api.AiAgents;
 import cloud.hyperfluid.api.AirflowConnections;
 import cloud.hyperfluid.api.Airflows;
 import cloud.hyperfluid.api.AlertRules;
+import cloud.hyperfluid.api.AlertingMatrixBots;
 import cloud.hyperfluid.api.AlertingSettings;
 import cloud.hyperfluid.api.ApiKeys;
 import cloud.hyperfluid.api.AppInstances;
@@ -86,6 +87,7 @@ import cloud.hyperfluid.api.IcebergGetTables;
 import cloud.hyperfluid.api.IcebergHealth;
 import cloud.hyperfluid.api.IcebergOptimize;
 import cloud.hyperfluid.api.IdentityProviders;
+import cloud.hyperfluid.api.ImageTrust;
 import cloud.hyperfluid.api.KafkaServices;
 import cloud.hyperfluid.api.KafkaTopics;
 import cloud.hyperfluid.api.ListIdentityProviders;
@@ -98,6 +100,7 @@ import cloud.hyperfluid.api.ManagedPostgresqlImports;
 import cloud.hyperfluid.api.ModelCatalog;
 import cloud.hyperfluid.api.ModelServing;
 import cloud.hyperfluid.api.Monitoring;
+import cloud.hyperfluid.api.NetworkMap;
 import cloud.hyperfluid.api.Nextflow;
 import cloud.hyperfluid.api.Ontology;
 import cloud.hyperfluid.api.OpenData;
@@ -188,6 +191,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final AirflowConnections airflowConnections;
     private final Airflows airflows;
     private final AlertRules alertRules;
+    private final AlertingMatrixBots alertingMatrixBots;
     private final AlertingSettings alertingSettings;
     private final ApiKeys apiKeys;
     private final AppInstances appInstances;
@@ -268,6 +272,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final IcebergHealth icebergHealth;
     private final IcebergOptimize icebergOptimize;
     private final IdentityProviders identityProviders;
+    private final ImageTrust imageTrust;
     private final KafkaServices kafkaServices;
     private final KafkaTopics kafkaTopics;
     private final ListIdentityProviders listIdentityProviders;
@@ -280,6 +285,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final ModelCatalog modelCatalog;
     private final ModelServing modelServing;
     private final Monitoring monitoring;
+    private final NetworkMap networkMap;
     private final Nextflow nextflow;
     private final Ontology ontology;
     private final OpenData openData;
@@ -395,6 +401,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.airflowConnections = new AirflowConnections(httpClient);
         this.airflows = new Airflows(httpClient);
         this.alertRules = new AlertRules(httpClient);
+        this.alertingMatrixBots = new AlertingMatrixBots(httpClient);
         this.alertingSettings = new AlertingSettings(httpClient);
         this.apiKeys = new ApiKeys(httpClient);
         this.appInstances = new AppInstances(httpClient);
@@ -475,6 +482,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.icebergHealth = new IcebergHealth(httpClient);
         this.icebergOptimize = new IcebergOptimize(httpClient);
         this.identityProviders = new IdentityProviders(httpClient);
+        this.imageTrust = new ImageTrust(httpClient);
         this.kafkaServices = new KafkaServices(httpClient);
         this.kafkaTopics = new KafkaTopics(httpClient);
         this.listIdentityProviders = new ListIdentityProviders(httpClient);
@@ -487,6 +495,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.modelCatalog = new ModelCatalog(httpClient);
         this.modelServing = new ModelServing(httpClient);
         this.monitoring = new Monitoring(httpClient);
+        this.networkMap = new NetworkMap(httpClient);
         this.nextflow = new Nextflow(httpClient);
         this.ontology = new Ontology(httpClient);
         this.openData = new OpenData(httpClient);
@@ -646,6 +655,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public AlertRules alertRules() {
         return alertRules;
+    }
+
+    /**
+     * The {@code alerting_matrix_bots} operations.
+     *
+     * @return the operations
+     */
+    public AlertingMatrixBots alertingMatrixBots() {
+        return alertingMatrixBots;
     }
 
     /**
@@ -1355,6 +1373,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code image_trust} operations.
+     *
+     * @return the operations
+     */
+    public ImageTrust imageTrust() {
+        return imageTrust;
+    }
+
+    /**
      * The {@code kafka_services} operations.
      *
      * @return the operations
@@ -1460,6 +1487,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public Monitoring monitoring() {
         return monitoring;
+    }
+
+    /**
+     * The {@code network_map} operations.
+     *
+     * @return the operations
+     */
+    public NetworkMap networkMap() {
+        return networkMap;
     }
 
     /**
@@ -1986,6 +2022,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public AlertRules.WithRawResponse alertRules() {
             return alertRules.withRawResponse();
+        }
+
+        /**
+         * The {@code alerting_matrix_bots} operations.
+         *
+         * @return the operations
+         */
+        public AlertingMatrixBots.WithRawResponse alertingMatrixBots() {
+            return alertingMatrixBots.withRawResponse();
         }
 
         /**
@@ -2698,6 +2743,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code image_trust} operations.
+         *
+         * @return the operations
+         */
+        public ImageTrust.WithRawResponse imageTrust() {
+            return imageTrust.withRawResponse();
+        }
+
+        /**
          * The {@code kafka_services} operations.
          *
          * @return the operations
@@ -2803,6 +2857,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public Monitoring.WithRawResponse monitoring() {
             return monitoring.withRawResponse();
+        }
+
+        /**
+         * The {@code network_map} operations.
+         *
+         * @return the operations
+         */
+        public NetworkMap.WithRawResponse networkMap() {
+            return networkMap.withRawResponse();
         }
 
         /**

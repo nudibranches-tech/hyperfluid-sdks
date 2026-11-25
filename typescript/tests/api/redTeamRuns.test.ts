@@ -8,7 +8,7 @@ test("red_team.runs.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"created_at":"2024-03-15T10:30:45.123+02:00","deadline_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_revoked":true,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"none","profile":"deep","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"00000000-0000-0000-0000-000000000000","requested_by_kind":"user","scope_paths":["sample"],"status":"running","trigger":"schedule"}]',
+    body: '[{"created_at":"2023-12-31T23:59:59.999-05:30","deadline_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_revoked":false,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"full","profile":"quick","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","requested_by_kind":"user","scope_paths":["sample"],"status":"incomplete","trigger":"manual"}]',
   });
   await client.redTeam.runs.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -23,7 +23,7 @@ test("red_team.runs.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","deadline_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_revoked":true,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"none","profile":"deep","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"00000000-0000-0000-0000-000000000000","requested_by_kind":"user","scope_paths":["sample"],"status":"running","trigger":"schedule"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","deadline_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_revoked":false,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"full","profile":"quick","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","requested_by_kind":"user","scope_paths":["sample"],"status":"incomplete","trigger":"manual"}',
   });
   await client.redTeam.runs.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -43,7 +43,7 @@ test("red_team.runs.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","deadline_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_revoked":true,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"none","profile":"deep","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"00000000-0000-0000-0000-000000000000","requested_by_kind":"user","scope_paths":["sample"],"status":"running","trigger":"schedule"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","deadline_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_revoked":false,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"full","profile":"quick","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","requested_by_kind":"user","scope_paths":["sample"],"status":"incomplete","trigger":"manual"}',
   });
   await client.redTeam.runs.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -59,7 +59,7 @@ test("red_team.runs.cancel", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","deadline_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","key_revoked":true,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"none","profile":"deep","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"00000000-0000-0000-0000-000000000000","requested_by_kind":"user","scope_paths":["sample"],"status":"running","trigger":"schedule"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","deadline_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_revoked":false,"lineage":"ad_hoc","organization_id":"00000000-0000-0000-0000-000000000000","prior_context":"full","profile":"quick","repository_id":"00000000-0000-0000-0000-000000000000","requested_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","requested_by_kind":"user","scope_paths":["sample"],"status":"incomplete","trigger":"manual"}',
   });
   await client.redTeam.runs.cancel(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

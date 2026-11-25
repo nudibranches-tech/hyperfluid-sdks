@@ -8,6 +8,7 @@ import cloud.hyperfluid.api.AiAgentsAsync;
 import cloud.hyperfluid.api.AirflowConnectionsAsync;
 import cloud.hyperfluid.api.AirflowsAsync;
 import cloud.hyperfluid.api.AlertRulesAsync;
+import cloud.hyperfluid.api.AlertingMatrixBotsAsync;
 import cloud.hyperfluid.api.AlertingSettingsAsync;
 import cloud.hyperfluid.api.ApiKeysAsync;
 import cloud.hyperfluid.api.AppInstancesAsync;
@@ -86,6 +87,7 @@ import cloud.hyperfluid.api.IcebergGetTablesAsync;
 import cloud.hyperfluid.api.IcebergHealthAsync;
 import cloud.hyperfluid.api.IcebergOptimizeAsync;
 import cloud.hyperfluid.api.IdentityProvidersAsync;
+import cloud.hyperfluid.api.ImageTrustAsync;
 import cloud.hyperfluid.api.KafkaServicesAsync;
 import cloud.hyperfluid.api.KafkaTopicsAsync;
 import cloud.hyperfluid.api.ListIdentityProvidersAsync;
@@ -98,6 +100,7 @@ import cloud.hyperfluid.api.ManagedPostgresqlImportsAsync;
 import cloud.hyperfluid.api.ModelCatalogAsync;
 import cloud.hyperfluid.api.ModelServingAsync;
 import cloud.hyperfluid.api.MonitoringAsync;
+import cloud.hyperfluid.api.NetworkMapAsync;
 import cloud.hyperfluid.api.NextflowAsync;
 import cloud.hyperfluid.api.OntologyAsync;
 import cloud.hyperfluid.api.OpenDataAsync;
@@ -165,6 +168,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final AirflowConnectionsAsync airflowConnections;
     private final AirflowsAsync airflows;
     private final AlertRulesAsync alertRules;
+    private final AlertingMatrixBotsAsync alertingMatrixBots;
     private final AlertingSettingsAsync alertingSettings;
     private final ApiKeysAsync apiKeys;
     private final AppInstancesAsync appInstances;
@@ -245,6 +249,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final IcebergHealthAsync icebergHealth;
     private final IcebergOptimizeAsync icebergOptimize;
     private final IdentityProvidersAsync identityProviders;
+    private final ImageTrustAsync imageTrust;
     private final KafkaServicesAsync kafkaServices;
     private final KafkaTopicsAsync kafkaTopics;
     private final ListIdentityProvidersAsync listIdentityProviders;
@@ -257,6 +262,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final ModelCatalogAsync modelCatalog;
     private final ModelServingAsync modelServing;
     private final MonitoringAsync monitoring;
+    private final NetworkMapAsync networkMap;
     private final NextflowAsync nextflow;
     private final OntologyAsync ontology;
     private final OpenDataAsync openData;
@@ -319,6 +325,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.airflowConnections = new AirflowConnectionsAsync(sync.airflowConnections());
         this.airflows = new AirflowsAsync(sync.airflows());
         this.alertRules = new AlertRulesAsync(sync.alertRules());
+        this.alertingMatrixBots = new AlertingMatrixBotsAsync(sync.alertingMatrixBots());
         this.alertingSettings = new AlertingSettingsAsync(sync.alertingSettings());
         this.apiKeys = new ApiKeysAsync(sync.apiKeys());
         this.appInstances = new AppInstancesAsync(sync.appInstances());
@@ -419,6 +426,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.icebergHealth = new IcebergHealthAsync(sync.icebergHealth());
         this.icebergOptimize = new IcebergOptimizeAsync(sync.icebergOptimize());
         this.identityProviders = new IdentityProvidersAsync(sync.identityProviders());
+        this.imageTrust = new ImageTrustAsync(sync.imageTrust());
         this.kafkaServices = new KafkaServicesAsync(sync.kafkaServices());
         this.kafkaTopics = new KafkaTopicsAsync(sync.kafkaTopics());
         this.listIdentityProviders = new ListIdentityProvidersAsync(sync.listIdentityProviders());
@@ -434,6 +442,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.modelCatalog = new ModelCatalogAsync(sync.modelCatalog());
         this.modelServing = new ModelServingAsync(sync.modelServing());
         this.monitoring = new MonitoringAsync(sync.monitoring());
+        this.networkMap = new NetworkMapAsync(sync.networkMap());
         this.nextflow = new NextflowAsync(sync.nextflow());
         this.ontology = new OntologyAsync(sync.ontology());
         this.openData = new OpenDataAsync(sync.openData());
@@ -576,6 +585,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public AlertRulesAsync alertRules() {
         return alertRules;
+    }
+
+    /**
+     * The {@code alerting_matrix_bots} operations.
+     *
+     * @return the operations
+     */
+    public AlertingMatrixBotsAsync alertingMatrixBots() {
+        return alertingMatrixBots;
     }
 
     /**
@@ -1285,6 +1303,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code image_trust} operations.
+     *
+     * @return the operations
+     */
+    public ImageTrustAsync imageTrust() {
+        return imageTrust;
+    }
+
+    /**
      * The {@code kafka_services} operations.
      *
      * @return the operations
@@ -1390,6 +1417,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public MonitoringAsync monitoring() {
         return monitoring;
+    }
+
+    /**
+     * The {@code network_map} operations.
+     *
+     * @return the operations
+     */
+    public NetworkMapAsync networkMap() {
+        return networkMap;
     }
 
     /**
@@ -1922,6 +1958,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public AlertRulesAsync.WithRawResponse alertRules() {
             return alertRules.withRawResponse();
+        }
+
+        /**
+         * The {@code alerting_matrix_bots} operations.
+         *
+         * @return the operations
+         */
+        public AlertingMatrixBotsAsync.WithRawResponse alertingMatrixBots() {
+            return alertingMatrixBots.withRawResponse();
         }
 
         /**
@@ -2637,6 +2682,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code image_trust} operations.
+         *
+         * @return the operations
+         */
+        public ImageTrustAsync.WithRawResponse imageTrust() {
+            return imageTrust.withRawResponse();
+        }
+
+        /**
          * The {@code kafka_services} operations.
          *
          * @return the operations
@@ -2742,6 +2796,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public MonitoringAsync.WithRawResponse monitoring() {
             return monitoring.withRawResponse();
+        }
+
+        /**
+         * The {@code network_map} operations.
+         *
+         * @return the operations
+         */
+        public NetworkMapAsync.WithRawResponse networkMap() {
+            return networkMap.withRawResponse();
         }
 
         /**

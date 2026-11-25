@@ -13,6 +13,8 @@ import (
 //
 // One run, as `red_team:read` sees it.
 type RedTeamRunResponse struct {
+	Activity *RedTeamRunActivityResponse `json:"activity,omitempty"`
+
 	AgentsSpent *int32 `json:"agents_spent,omitempty"`
 
 	BudgetRequested *int32 `json:"budget_requested,omitempty"`
@@ -100,7 +102,7 @@ func (v *RedTeamRunResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "agents_spent", "budget_requested", "budget_resolved", "created_at", "deadline_at", "failure_reason", "finished_at", "harbor_id", "id", "image_resolved", "incomplete_reason", "key_revoked", "lineage", "model_requested", "model_resolved", "organization_id", "prior_context", "profile", "progress", "ref", "repository_id", "requested_by", "requested_by_kind", "scope_diff_base", "scope_paths", "skill_commit", "skill_commit_mismatch", "source_commit", "started_at", "status", "summary", "trigger")
+	v.ExtraFields = extraFields(fields, "activity", "agents_spent", "budget_requested", "budget_resolved", "created_at", "deadline_at", "failure_reason", "finished_at", "harbor_id", "id", "image_resolved", "incomplete_reason", "key_revoked", "lineage", "model_requested", "model_resolved", "organization_id", "prior_context", "profile", "progress", "ref", "repository_id", "requested_by", "requested_by_kind", "scope_diff_base", "scope_paths", "skill_commit", "skill_commit_mismatch", "source_commit", "started_at", "status", "summary", "trigger")
 	return nil
 }
 

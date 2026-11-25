@@ -29,6 +29,12 @@ from .registry_views_projects import (
     RegistryViewsProjects,
     RegistryViewsProjectsWithRawResponse,
 )
+from .registry_views_proxies import (
+    AsyncRegistryViewsProxies,
+    AsyncRegistryViewsProxiesWithRawResponse,
+    RegistryViewsProxies,
+    RegistryViewsProxiesWithRawResponse,
+)
 
 
 class AsyncRegistryViews(ApiBaseAsync):
@@ -43,6 +49,11 @@ class AsyncRegistryViews(ApiBaseAsync):
     def projects(self) -> AsyncRegistryViewsProjects:
         """The projects API."""
         return AsyncRegistryViewsProjects(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def proxies(self) -> AsyncRegistryViewsProxies:
+        """The proxies API."""
+        return AsyncRegistryViewsProxies(self._cfg, self._httpx_client)
 
     async def retrieve_organization_harbor_registry_catalog(
         self,
@@ -230,6 +241,11 @@ class AsyncRegistryViewsWithRawResponse:
         """The projects API."""
         return AsyncRegistryViewsProjectsWithRawResponse(self._resource.projects)
 
+    @property
+    def proxies(self) -> AsyncRegistryViewsProxiesWithRawResponse:
+        """The proxies API."""
+        return AsyncRegistryViewsProxiesWithRawResponse(self._resource.proxies)
+
 
 class RegistryViews(ApiBaseSync):
     """Registry views API."""
@@ -243,6 +259,11 @@ class RegistryViews(ApiBaseSync):
     def projects(self) -> RegistryViewsProjects:
         """The projects API."""
         return RegistryViewsProjects(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def proxies(self) -> RegistryViewsProxies:
+        """The proxies API."""
+        return RegistryViewsProxies(self._cfg, self._httpx_client)
 
     def retrieve_organization_harbor_registry_catalog(
         self,
@@ -425,3 +446,8 @@ class RegistryViewsWithRawResponse:
     def projects(self) -> RegistryViewsProjectsWithRawResponse:
         """The projects API."""
         return RegistryViewsProjectsWithRawResponse(self._resource.projects)
+
+    @property
+    def proxies(self) -> RegistryViewsProxiesWithRawResponse:
+        """The proxies API."""
+        return RegistryViewsProxiesWithRawResponse(self._resource.proxies)

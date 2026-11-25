@@ -14,6 +14,7 @@ if t.TYPE_CHECKING:
     from .red_team_principal_kind import RedTeamPrincipalKind
     from .red_team_prior_context import RedTeamPriorContext
     from .red_team_profile import RedTeamProfile
+    from .red_team_run_activity_response import RedTeamRunActivityResponse
     from .red_team_run_failure import RedTeamRunFailure
     from .red_team_run_progress_response import RedTeamRunProgressResponse
     from .red_team_run_state import RedTeamRunState
@@ -56,6 +57,8 @@ class RedTeamRunResponse(BaseModel):
     status: RedTeamRunState
 
     trigger: RedTeamRunTrigger
+
+    activity: RedTeamRunActivityResponse | None = None
 
     agents_spent: int | None = None
 

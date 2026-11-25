@@ -129,6 +129,12 @@ impl Hyperfluid {
         super::AlertRules::new(self.cfg.clone())
     }
 
+    /// The alerting matrix bots API.
+    #[must_use]
+    pub fn alerting_matrix_bots(&self) -> super::AlertingMatrixBots {
+        super::AlertingMatrixBots::new(self.cfg.clone())
+    }
+
     /// The alerting settings API.
     #[must_use]
     pub fn alerting_settings(&self) -> super::AlertingSettings {
@@ -607,6 +613,12 @@ impl Hyperfluid {
         super::IdentityProviders::new(self.cfg.clone())
     }
 
+    /// The image trust API.
+    #[must_use]
+    pub fn image_trust(&self) -> super::ImageTrust {
+        super::ImageTrust::new(self.cfg.clone())
+    }
+
     /// The kafka services API.
     #[must_use]
     pub fn kafka_services(&self) -> super::KafkaServices {
@@ -677,6 +689,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn monitoring(&self) -> super::Monitoring {
         super::Monitoring::new(self.cfg.clone())
+    }
+
+    /// The network map API.
+    #[must_use]
+    pub fn network_map(&self) -> super::NetworkMap {
+        super::NetworkMap::new(self.cfg.clone())
     }
 
     /// The nextflow API.

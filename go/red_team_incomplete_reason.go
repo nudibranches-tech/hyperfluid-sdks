@@ -19,6 +19,7 @@ const (
 	RedTeamIncompleteReasonAgentDeadline                   RedTeamIncompleteReason = "agent_deadline"
 	RedTeamIncompleteReasonEngineExited                    RedTeamIncompleteReason = "engine_exited"
 	RedTeamIncompleteReasonParentEndedWithoutTerminalState RedTeamIncompleteReason = "parent_ended_without_terminal_state"
+	RedTeamIncompleteReasonCoverageInvalid                 RedTeamIncompleteReason = "coverage_invalid"
 	RedTeamIncompleteReasonOther                           RedTeamIncompleteReason = "other"
 )
 
@@ -28,6 +29,7 @@ var AllRedTeamIncompleteReasonValues = []RedTeamIncompleteReason{
 	RedTeamIncompleteReasonAgentDeadline,
 	RedTeamIncompleteReasonEngineExited,
 	RedTeamIncompleteReasonParentEndedWithoutTerminalState,
+	RedTeamIncompleteReasonCoverageInvalid,
 	RedTeamIncompleteReasonOther,
 }
 

@@ -13,9 +13,10 @@ class ChannelKind(StrEnum):
     SLACK_WEBHOOK = "slack_webhook"
     DISCORD_WEBHOOK = "discord_webhook"
     TEAMS_WEBHOOK = "teams_webhook"
+    MATRIX = "matrix"
 
 
 ChannelKindLiteral: t.TypeAlias = t.Literal[
-    "email", "slack_webhook", "discord_webhook", "teams_webhook"
+    "email", "slack_webhook", "discord_webhook", "teams_webhook", "matrix"
 ]
 """The values of :class:`ChannelKind`, which arguments take as plain strings too."""

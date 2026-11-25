@@ -8,6 +8,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .channel_kind import ChannelKind, ChannelKindLiteral
+    from .matrix_channel_body import MatrixChannelBody, MatrixChannelBodyParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -19,6 +20,8 @@ class ChannelBody(BaseModel):
     name: str
 
     enabled: bool | None = None
+
+    matrix: MatrixChannelBody | MatrixChannelBodyParam | None | Unset = UNSET
 
     recipients: list[str] | None = None
 
@@ -38,6 +41,8 @@ class ChannelBodyParam(_ChannelBodyParamRequired, total=False):
     """The JSON of :class:`ChannelBody` as a dict, keyed by its JSON names: methods take either."""
 
     enabled: bool
+
+    matrix: MatrixChannelBody | MatrixChannelBodyParam | None
 
     recipients: list[str]
 

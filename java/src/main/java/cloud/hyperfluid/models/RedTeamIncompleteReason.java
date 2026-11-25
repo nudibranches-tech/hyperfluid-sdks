@@ -37,6 +37,10 @@ public final class RedTeamIncompleteReason implements ToQueryParam {
                     "parent_ended_without_terminal_state",
                     Value.PARENT_ENDED_WITHOUT_TERMINAL_STATE);
 
+    /** The value {@code "coverage_invalid"}. */
+    public static final RedTeamIncompleteReason COVERAGE_INVALID =
+            new RedTeamIncompleteReason("coverage_invalid", Value.COVERAGE_INVALID);
+
     /** The value {@code "other"}. */
     public static final RedTeamIncompleteReason OTHER =
             new RedTeamIncompleteReason("other", Value.OTHER);
@@ -49,6 +53,7 @@ public final class RedTeamIncompleteReason implements ToQueryParam {
                     Map.entry(
                             "parent_ended_without_terminal_state",
                             PARENT_ENDED_WITHOUT_TERMINAL_STATE),
+                    Map.entry("coverage_invalid", COVERAGE_INVALID),
                     Map.entry("other", OTHER));
 
     private final String value;
@@ -145,6 +150,8 @@ public final class RedTeamIncompleteReason implements ToQueryParam {
         ENGINE_EXITED,
         /** The {@code PARENT_ENDED_WITHOUT_TERMINAL_STATE} constant. */
         PARENT_ENDED_WITHOUT_TERMINAL_STATE,
+        /** The {@code COVERAGE_INVALID} constant. */
+        COVERAGE_INVALID,
         /** The {@code OTHER} constant. */
         OTHER
     }
@@ -159,6 +166,8 @@ public final class RedTeamIncompleteReason implements ToQueryParam {
         ENGINE_EXITED,
         /** The {@code PARENT_ENDED_WITHOUT_TERMINAL_STATE} constant. */
         PARENT_ENDED_WITHOUT_TERMINAL_STATE,
+        /** The {@code COVERAGE_INVALID} constant. */
+        COVERAGE_INVALID,
         /** The {@code OTHER} constant. */
         OTHER,
         /** A value this version of the SDK does not know. */

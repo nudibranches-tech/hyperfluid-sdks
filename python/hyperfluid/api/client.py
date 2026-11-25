@@ -59,6 +59,12 @@ if t.TYPE_CHECKING:
         AsyncAlertRules,
         AsyncAlertRulesWithRawResponse,
     )
+    from .alerting_matrix_bots import (
+        AlertingMatrixBots,
+        AlertingMatrixBotsWithRawResponse,
+        AsyncAlertingMatrixBots,
+        AsyncAlertingMatrixBotsWithRawResponse,
+    )
     from .alerting_settings import (
         AlertingSettings,
         AlertingSettingsWithRawResponse,
@@ -527,6 +533,12 @@ if t.TYPE_CHECKING:
         IdentityProviders,
         IdentityProvidersWithRawResponse,
     )
+    from .image_trust import (
+        AsyncImageTrust,
+        AsyncImageTrustWithRawResponse,
+        ImageTrust,
+        ImageTrustWithRawResponse,
+    )
     from .kafka_services import (
         AsyncKafkaServices,
         AsyncKafkaServicesWithRawResponse,
@@ -598,6 +610,12 @@ if t.TYPE_CHECKING:
         AsyncMonitoringWithRawResponse,
         Monitoring,
         MonitoringWithRawResponse,
+    )
+    from .network_map import (
+        AsyncNetworkMap,
+        AsyncNetworkMapWithRawResponse,
+        NetworkMap,
+        NetworkMapWithRawResponse,
     )
     from .nextflow import (
         AsyncNextflow,
@@ -1102,6 +1120,13 @@ class Hyperfluid:
         from .alert_rules import AlertRules
 
         return AlertRules(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def alerting_matrix_bots(self) -> AlertingMatrixBots:
+        """The alerting matrix bots API."""
+        from .alerting_matrix_bots import AlertingMatrixBots
+
+        return AlertingMatrixBots(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def alerting_settings(self) -> AlertingSettings:
@@ -1666,6 +1691,13 @@ class Hyperfluid:
         return IdentityProviders(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def image_trust(self) -> ImageTrust:
+        """The image trust API."""
+        from .image_trust import ImageTrust
+
+        return ImageTrust(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> KafkaServices:
         """The kafka services API."""
         from .kafka_services import KafkaServices
@@ -1748,6 +1780,13 @@ class Hyperfluid:
         from .monitoring import Monitoring
 
         return Monitoring(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def network_map(self) -> NetworkMap:
+        """The network map API."""
+        from .network_map import NetworkMap
+
+        return NetworkMap(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def nextflow(self) -> Nextflow:
@@ -2169,6 +2208,13 @@ class HyperfluidWithRawResponse:
         from .alert_rules import AlertRulesWithRawResponse
 
         return AlertRulesWithRawResponse(self._client.alert_rules)
+
+    @property
+    def alerting_matrix_bots(self) -> AlertingMatrixBotsWithRawResponse:
+        """The alerting matrix bots API."""
+        from .alerting_matrix_bots import AlertingMatrixBotsWithRawResponse
+
+        return AlertingMatrixBotsWithRawResponse(self._client.alerting_matrix_bots)
 
     @property
     def alerting_settings(self) -> AlertingSettingsWithRawResponse:
@@ -2811,6 +2857,13 @@ class HyperfluidWithRawResponse:
         return IdentityProvidersWithRawResponse(self._client.identity_providers)
 
     @property
+    def image_trust(self) -> ImageTrustWithRawResponse:
+        """The image trust API."""
+        from .image_trust import ImageTrustWithRawResponse
+
+        return ImageTrustWithRawResponse(self._client.image_trust)
+
+    @property
     def kafka_services(self) -> KafkaServicesWithRawResponse:
         """The kafka services API."""
         from .kafka_services import KafkaServicesWithRawResponse
@@ -2901,6 +2954,13 @@ class HyperfluidWithRawResponse:
         from .monitoring import MonitoringWithRawResponse
 
         return MonitoringWithRawResponse(self._client.monitoring)
+
+    @property
+    def network_map(self) -> NetworkMapWithRawResponse:
+        """The network map API."""
+        from .network_map import NetworkMapWithRawResponse
+
+        return NetworkMapWithRawResponse(self._client.network_map)
 
     @property
     def nextflow(self) -> NextflowWithRawResponse:
@@ -3452,6 +3512,13 @@ class AsyncHyperfluid:
         from .alert_rules import AsyncAlertRules
 
         return AsyncAlertRules(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def alerting_matrix_bots(self) -> AsyncAlertingMatrixBots:
+        """The alerting matrix bots API."""
+        from .alerting_matrix_bots import AsyncAlertingMatrixBots
+
+        return AsyncAlertingMatrixBots(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def alerting_settings(self) -> AsyncAlertingSettings:
@@ -4024,6 +4091,13 @@ class AsyncHyperfluid:
         return AsyncIdentityProviders(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def image_trust(self) -> AsyncImageTrust:
+        """The image trust API."""
+        from .image_trust import AsyncImageTrust
+
+        return AsyncImageTrust(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> AsyncKafkaServices:
         """The kafka services API."""
         from .kafka_services import AsyncKafkaServices
@@ -4106,6 +4180,13 @@ class AsyncHyperfluid:
         from .monitoring import AsyncMonitoring
 
         return AsyncMonitoring(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def network_map(self) -> AsyncNetworkMap:
+        """The network map API."""
+        from .network_map import AsyncNetworkMap
+
+        return AsyncNetworkMap(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def nextflow(self) -> AsyncNextflow:
@@ -4529,6 +4610,13 @@ class AsyncHyperfluidWithRawResponse:
         from .alert_rules import AsyncAlertRulesWithRawResponse
 
         return AsyncAlertRulesWithRawResponse(self._client.alert_rules)
+
+    @property
+    def alerting_matrix_bots(self) -> AsyncAlertingMatrixBotsWithRawResponse:
+        """The alerting matrix bots API."""
+        from .alerting_matrix_bots import AsyncAlertingMatrixBotsWithRawResponse
+
+        return AsyncAlertingMatrixBotsWithRawResponse(self._client.alerting_matrix_bots)
 
     @property
     def alerting_settings(self) -> AsyncAlertingSettingsWithRawResponse:
@@ -5199,6 +5287,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncIdentityProvidersWithRawResponse(self._client.identity_providers)
 
     @property
+    def image_trust(self) -> AsyncImageTrustWithRawResponse:
+        """The image trust API."""
+        from .image_trust import AsyncImageTrustWithRawResponse
+
+        return AsyncImageTrustWithRawResponse(self._client.image_trust)
+
+    @property
     def kafka_services(self) -> AsyncKafkaServicesWithRawResponse:
         """The kafka services API."""
         from .kafka_services import AsyncKafkaServicesWithRawResponse
@@ -5301,6 +5396,13 @@ class AsyncHyperfluidWithRawResponse:
         from .monitoring import AsyncMonitoringWithRawResponse
 
         return AsyncMonitoringWithRawResponse(self._client.monitoring)
+
+    @property
+    def network_map(self) -> AsyncNetworkMapWithRawResponse:
+        """The network map API."""
+        from .network_map import AsyncNetworkMapWithRawResponse
+
+        return AsyncNetworkMapWithRawResponse(self._client.network_map)
 
     @property
     def nextflow(self) -> AsyncNextflowWithRawResponse:

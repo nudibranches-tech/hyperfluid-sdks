@@ -13,6 +13,7 @@ import {
   RegistryUsageResponseSerializer,
 } from "../models/registryUsageResponse.js";
 import { RegistryViewsProjects } from "./registryViewsProjects.js";
+import { RegistryViewsProxies } from "./registryViewsProxies.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -23,6 +24,7 @@ import {
 /** The registry views operations, reached through the client's `registryViews`. */
 export class RegistryViews {
   private _projects?: RegistryViewsProjects;
+  private _proxies?: RegistryViewsProxies;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
@@ -30,6 +32,12 @@ export class RegistryViews {
   public get projects(): RegistryViewsProjects {
     this._projects ??= new RegistryViewsProjects(this.requestCtx);
     return this._projects;
+  }
+
+  /** The proxies operations. */
+  public get proxies(): RegistryViewsProxies {
+    this._proxies ??= new RegistryViewsProxies(this.requestCtx);
+    return this._proxies;
   }
 
   /**

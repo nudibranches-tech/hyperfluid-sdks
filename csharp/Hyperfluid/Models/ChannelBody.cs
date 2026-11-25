@@ -20,6 +20,10 @@ public sealed partial record ChannelBody
     [JsonPropertyName("kind")]
     public required ChannelKind Kind { get; init; }
 
+    /// <summary>The <c>matrix</c> property.</summary>
+    [JsonPropertyName("matrix")]
+    public MatrixChannelBody? Matrix { get; init; }
+
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -47,6 +51,7 @@ public sealed partial record ChannelBody
         other is not null
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
+        && global::Hyperfluid.Equality.Equal(Matrix, other.Matrix)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Recipients, other.Recipients)
         && global::Hyperfluid.Equality.Equal(Url, other.Url)
@@ -58,6 +63,7 @@ public sealed partial record ChannelBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
+        hash.Add(global::Hyperfluid.Equality.Hash(Matrix));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Recipients));
         hash.Add(global::Hyperfluid.Equality.Hash(Url));

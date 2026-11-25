@@ -14,6 +14,10 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record RedTeamRunResponse
 {
+    /// <summary>The <c>activity</c> property.</summary>
+    [JsonPropertyName("activity")]
+    public RedTeamRunActivityResponse? Activity { get; init; }
+
     /// <summary>The <c>agents_spent</c> property.</summary>
     [JsonPropertyName("agents_spent")]
     public int? AgentsSpent { get; init; }
@@ -158,6 +162,7 @@ public sealed partial record RedTeamRunResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(RedTeamRunResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Activity, other.Activity)
         && global::Hyperfluid.Equality.Equal(AgentsSpent, other.AgentsSpent)
         && global::Hyperfluid.Equality.Equal(BudgetRequested, other.BudgetRequested)
         && global::Hyperfluid.Equality.Equal(BudgetResolved, other.BudgetResolved)
@@ -196,6 +201,7 @@ public sealed partial record RedTeamRunResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Activity));
         hash.Add(global::Hyperfluid.Equality.Hash(AgentsSpent));
         hash.Add(global::Hyperfluid.Equality.Hash(BudgetRequested));
         hash.Add(global::Hyperfluid.Equality.Hash(BudgetResolved));

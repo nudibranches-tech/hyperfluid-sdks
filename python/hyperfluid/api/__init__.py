@@ -107,6 +107,7 @@ if _t.TYPE_CHECKING:
     from .airflows_pods import AirflowsPods, AsyncAirflowsPods
     from .alert_rules import AlertRules, AsyncAlertRules
     from .alert_rules_rules import AlertRulesRules, AsyncAlertRulesRules
+    from .alerting_matrix_bots import AlertingMatrixBots, AsyncAlertingMatrixBots
     from .alerting_settings import AlertingSettings, AsyncAlertingSettings
     from .alerting_settings_bindings import (
         AlertingSettingsBindings,
@@ -333,6 +334,7 @@ if _t.TYPE_CHECKING:
     from .iceberg_optimize import AsyncIcebergOptimize, IcebergOptimize
     from .iceberg_optimize_runs import AsyncIcebergOptimizeRuns, IcebergOptimizeRuns
     from .identity_providers import AsyncIdentityProviders, IdentityProviders
+    from .image_trust import AsyncImageTrust, ImageTrust
     from .kafka_services import AsyncKafkaServices, KafkaServices
     from .kafka_topics import AsyncKafkaTopics, KafkaTopics
     from .list_identity_providers import (
@@ -417,6 +419,8 @@ if _t.TYPE_CHECKING:
         AsyncMonitoringModelServings,
         MonitoringModelServings,
     )
+    from .network_map import AsyncNetworkMap, NetworkMap
+    from .network_map_edges import AsyncNetworkMapEdges, NetworkMapEdges
     from .nextflow import AsyncNextflow, Nextflow
     from .nextflow_runs import AsyncNextflowRuns, NextflowRuns
     from .nextflow_runs_tasks import AsyncNextflowRunsTasks, NextflowRunsTasks
@@ -475,6 +479,7 @@ if _t.TYPE_CHECKING:
         AsyncRegistryViewsProjectsImages,
         RegistryViewsProjectsImages,
     )
+    from .registry_views_proxies import AsyncRegistryViewsProxies, RegistryViewsProxies
     from .resend_invitation import AsyncResendInvitation, ResendInvitation
     from .revoke_invitation import AsyncRevokeInvitation, RevokeInvitation
     from .s3_long_lived_keys import AsyncS3LongLivedKeys, S3LongLivedKeys
@@ -589,6 +594,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AlertRules": "alert_rules",
     "AsyncAlertRulesRules": "alert_rules_rules",
     "AlertRulesRules": "alert_rules_rules",
+    "AsyncAlertingMatrixBots": "alerting_matrix_bots",
+    "AlertingMatrixBots": "alerting_matrix_bots",
     "AsyncAlertingSettings": "alerting_settings",
     "AlertingSettings": "alerting_settings",
     "AsyncAlertingSettingsBindings": "alerting_settings_bindings",
@@ -801,6 +808,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "IcebergOptimizeRuns": "iceberg_optimize_runs",
     "AsyncIdentityProviders": "identity_providers",
     "IdentityProviders": "identity_providers",
+    "AsyncImageTrust": "image_trust",
+    "ImageTrust": "image_trust",
     "AsyncKafkaServices": "kafka_services",
     "KafkaServices": "kafka_services",
     "AsyncKafkaTopics": "kafka_topics",
@@ -861,6 +870,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MonitoringManagedPostgresqls": "monitoring_managed_postgresqls",
     "AsyncMonitoringModelServings": "monitoring_model_servings",
     "MonitoringModelServings": "monitoring_model_servings",
+    "AsyncNetworkMap": "network_map",
+    "NetworkMap": "network_map",
+    "AsyncNetworkMapEdges": "network_map_edges",
+    "NetworkMapEdges": "network_map_edges",
     "AsyncNextflow": "nextflow",
     "Nextflow": "nextflow",
     "AsyncNextflowRuns": "nextflow_runs",
@@ -941,6 +954,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegistryViewsProjects": "registry_views_projects",
     "AsyncRegistryViewsProjectsImages": "registry_views_projects_images",
     "RegistryViewsProjectsImages": "registry_views_projects_images",
+    "AsyncRegistryViewsProxies": "registry_views_proxies",
+    "RegistryViewsProxies": "registry_views_proxies",
     "AsyncResendInvitation": "resend_invitation",
     "ResendInvitation": "resend_invitation",
     "AsyncRevokeInvitation": "revoke_invitation",
@@ -1145,6 +1160,8 @@ __all__ = [
     "AlertRules",
     "AsyncAlertRulesRules",
     "AlertRulesRules",
+    "AsyncAlertingMatrixBots",
+    "AlertingMatrixBots",
     "AsyncAlertingSettings",
     "AlertingSettings",
     "AsyncAlertingSettingsBindings",
@@ -1357,6 +1374,8 @@ __all__ = [
     "IcebergOptimizeRuns",
     "AsyncIdentityProviders",
     "IdentityProviders",
+    "AsyncImageTrust",
+    "ImageTrust",
     "AsyncKafkaServices",
     "KafkaServices",
     "AsyncKafkaTopics",
@@ -1417,6 +1436,10 @@ __all__ = [
     "MonitoringManagedPostgresqls",
     "AsyncMonitoringModelServings",
     "MonitoringModelServings",
+    "AsyncNetworkMap",
+    "NetworkMap",
+    "AsyncNetworkMapEdges",
+    "NetworkMapEdges",
     "AsyncNextflow",
     "Nextflow",
     "AsyncNextflowRuns",
@@ -1497,6 +1520,8 @@ __all__ = [
     "RegistryViewsProjects",
     "AsyncRegistryViewsProjectsImages",
     "RegistryViewsProjectsImages",
+    "AsyncRegistryViewsProxies",
+    "RegistryViewsProxies",
     "AsyncResendInvitation",
     "ResendInvitation",
     "AsyncRevokeInvitation",
