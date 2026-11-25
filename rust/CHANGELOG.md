@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.6.0...rust/v0.7.0) (2026-11-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#41](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/41))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #26, subschema #31, subschema #32, subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #26, subschema #31, subschema #32, subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #26, subschema #31, subschema #32, subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#26](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/26), subschema [#31](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/31), subschema [#32](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/32), subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([88e20a9](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/88e20a935edad20437c3614dfc2b30855a412268))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#26](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/26), subschema [#31](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/31), subschema [#32](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/32), subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([88e20a9](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/88e20a935edad20437c3614dfc2b30855a412268))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#26](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/26), subschema [#31](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/31), subschema [#32](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/32), subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([88e20a9](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/88e20a935edad20437c3614dfc2b30855a412268))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/alerting/matrix-bots/{bot_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/proxies/{upstream}`, `GET /api/v1/organizations/{organization_id}/alerting/matrix-bots`, `GET /api/v1/organizations/{organization_id}/alerting/matrix-bots/{bot_id}`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map` and 9 more ([88e20a9](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/88e20a935edad20437c3614dfc2b30855a412268))
+* **api:** update `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/service-links/{name}`, `GET /api/v1/audit-logs`, `GET /api/v1/organizations/{organization_id}/alerting/channels`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}` and 8 more ([88e20a9](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/88e20a935edad20437c3614dfc2b30855a412268))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#41](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/41)) ([88e20a9](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/88e20a935edad20437c3614dfc2b30855a412268))
+
 ## [0.6.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.5.0...rust/v0.6.0) (2026-11-24)
 
 
