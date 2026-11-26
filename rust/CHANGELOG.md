@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.7.0...rust/v0.8.0) (2026-11-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#43](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/43))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #11, subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #11, subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #11, subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#11](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/11), subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3d3f3cd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3d3f3cd9405ee806c2e6516f0db533d4b8f21e3b))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#11](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/11), subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3d3f3cd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3d3f3cd9405ee806c2e6516f0db533d4b8f21e3b))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#11](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/11), subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3d3f3cd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3d3f3cd9405ee806c2e6516f0db533d4b8f21e3b))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/config`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backup-coverage`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backups`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/volume-backups/{name}` and 12 more ([3d3f3cd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3d3f3cd9405ee806c2e6516f0db533d4b8f21e3b))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#43](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/43)) ([3d3f3cd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3d3f3cd9405ee806c2e6516f0db533d4b8f21e3b))
+
 ## [0.7.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.6.0...rust/v0.7.0) (2026-11-25)
 
 
