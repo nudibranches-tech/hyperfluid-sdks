@@ -17,8 +17,18 @@ public readonly partial record struct VolumeBackupSourceKind(string Value) : ISt
     /// <summary><c>DevWorkstation</c></summary>
     public static VolumeBackupSourceKind DevWorkstation { get; } = new("DevWorkstation");
 
+    /// <summary><c>ComputeDock</c></summary>
+    public static VolumeBackupSourceKind ComputeDock { get; } = new("ComputeDock");
+
+    /// <summary><c>HfVirtualMachine</c></summary>
+    public static VolumeBackupSourceKind HfVirtualMachine { get; } = new("HfVirtualMachine");
+
+    /// <summary><c>HfVolume</c></summary>
+    public static VolumeBackupSourceKind HfVolume { get; } = new("HfVolume");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "ContainerApp" or "DevWorkstation";
+    public bool IsKnown =>
+        Value is "ContainerApp" or "DevWorkstation" or "ComputeDock" or "HfVirtualMachine" or "HfVolume";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -28,6 +38,15 @@ public readonly partial record struct VolumeBackupSourceKind(string Value) : ISt
 
         /// <summary><c>DevWorkstation</c></summary>
         public const string DevWorkstation = "DevWorkstation";
+
+        /// <summary><c>ComputeDock</c></summary>
+        public const string ComputeDock = "ComputeDock";
+
+        /// <summary><c>HfVirtualMachine</c></summary>
+        public const string HfVirtualMachine = "HfVirtualMachine";
+
+        /// <summary><c>HfVolume</c></summary>
+        public const string HfVolume = "HfVolume";
     }
 
     static VolumeBackupSourceKind IStringEnum<VolumeBackupSourceKind>.FromValue(string value) => new(value);

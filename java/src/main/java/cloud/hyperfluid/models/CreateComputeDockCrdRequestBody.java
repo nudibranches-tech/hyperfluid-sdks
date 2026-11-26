@@ -85,6 +85,10 @@ public final class CreateComputeDockCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> volumeBackend = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateComputeDockCrdRequestBody() {}
@@ -107,6 +111,7 @@ public final class CreateComputeDockCrdRequestBody {
         this.tags = Utils.copyList(builder.tags);
         this.version = builder.version;
         this.volumeBackend = builder.volumeBackend;
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -143,6 +148,7 @@ public final class CreateComputeDockCrdRequestBody {
         builder.tags = Utils.mutableList(tags);
         builder.version = version;
         builder.volumeBackend = volumeBackend;
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -314,6 +320,15 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -358,6 +373,7 @@ public final class CreateComputeDockCrdRequestBody {
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(version, that.version)
                 && Objects.equals(volumeBackend, that.volumeBackend)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -381,6 +397,7 @@ public final class CreateComputeDockCrdRequestBody {
                 tags,
                 version,
                 volumeBackend,
+                volumeBackup,
                 additionalProperties);
     }
 
@@ -421,6 +438,8 @@ public final class CreateComputeDockCrdRequestBody {
                 + version
                 + ", volumeBackend="
                 + volumeBackend
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -445,6 +464,7 @@ public final class CreateComputeDockCrdRequestBody {
         private List<String> tags;
         private JsonField<String> version = JsonField.missing();
         private JsonField<String> volumeBackend = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -675,6 +695,17 @@ public final class CreateComputeDockCrdRequestBody {
          */
         public Builder volumeBackend(String volumeBackend) {
             this.volumeBackend = JsonField.ofNullable(volumeBackend);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

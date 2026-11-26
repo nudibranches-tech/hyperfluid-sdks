@@ -35,7 +35,7 @@ public class VolumeBackupsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Final\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}]"
+            "[{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Stopped\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}]"
         );
         await mock.Client.VolumeBackups.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -56,7 +56,7 @@ public class VolumeBackupsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Final\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}"
+            "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Stopped\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}"
         );
         await mock.Client.VolumeBackups.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -78,7 +78,7 @@ public class VolumeBackupsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Final\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}"
+            "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Stopped\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}"
         );
         await mock.Client.VolumeBackups.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -100,7 +100,7 @@ public class VolumeBackupsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"ContainerApp\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}]"
+            "[{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}]"
         );
         await mock.Client.VolumeBackups.ListOrganizationHarborVolumeRestoresAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -121,13 +121,13 @@ public class VolumeBackupsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"ContainerApp\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}"
+            "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}"
         );
         await mock.Client.VolumeBackups.CreateOrganizationHarborVolumeRestoreAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateVolumeRestoreRequest>(
-                "{\"backup_name\":\"sample\",\"consumer_kind\":\"DevWorkstation\",\"consumer_name\":\"sample\",\"mode\":\"NewClaim\"}"
+                "{\"backup_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"mode\":\"NewClaim\"}"
             )
         );
         Assert.Equal(
@@ -145,7 +145,7 @@ public class VolumeBackupsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"ContainerApp\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}"
+            "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}"
         );
         await mock.Client.VolumeBackups.RetrieveOrganizationHarborVolumeRestoreAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

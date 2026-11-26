@@ -92,6 +92,10 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     [JsonPropertyName("user_data_secret_name")]
     public string? UserDataSecretName { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    public VolumeBackupInput? VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -113,6 +117,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(UserDataSecretName, other.UserDataSecretName)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -131,6 +136,7 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(UserDataSecretName));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

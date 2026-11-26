@@ -1,5 +1,7 @@
 // this file is @generated
-use super::virtual_machine_port_dto::VirtualMachinePortDto;
+use super::{
+    virtual_machine_port_dto::VirtualMachinePortDto, volume_backup_input::VolumeBackupInput,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateVirtualMachineCrdRequestBody {
@@ -47,6 +49,8 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// once at first boot, so it cannot be changed afterwards.
     pub user_data_secret_name: Option<Option<String>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -75,6 +79,7 @@ impl CreateVirtualMachineCrdRequestBody {
             running: None,
             tags: None,
             user_data_secret_name: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -148,6 +153,20 @@ impl CreateVirtualMachineCrdRequestBody {
         self.user_data_secret_name = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
@@ -165,6 +184,7 @@ impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
         let field_9 = fields.optional("running")?;
         let field_10 = fields.optional("tags")?;
         let field_11 = fields.nullable("user_data_secret_name")?;
+        let field_12 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             cpu: field_0,
@@ -179,6 +199,7 @@ impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
             running: field_9,
             tags: field_10,
             user_data_secret_name: field_11,
+            volume_backup: field_12,
             extra: rest,
         })
     }
@@ -201,6 +222,7 @@ impl crate::models::codec::Encode for CreateVirtualMachineCrdRequestBody {
         crate::models::codec::put_some(out, "running", &self.running)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "user_data_secret_name", &self.user_data_secret_name)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

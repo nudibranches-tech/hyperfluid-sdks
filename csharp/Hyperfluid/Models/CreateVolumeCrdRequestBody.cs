@@ -39,6 +39,10 @@ public sealed partial record CreateVolumeCrdRequestBody
     [JsonPropertyName("volume_backend")]
     public string? VolumeBackend { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    public VolumeBackupInput? VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -52,6 +56,7 @@ public sealed partial record CreateVolumeCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(SizeGib, other.SizeGib)
         && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -62,6 +67,7 @@ public sealed partial record CreateVolumeCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(SizeGib));
         hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

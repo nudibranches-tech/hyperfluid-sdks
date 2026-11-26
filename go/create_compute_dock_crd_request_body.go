@@ -69,6 +69,8 @@ type CreateComputeDockCrdRequestBody struct {
 	// `ReadWriteMany`.
 	VolumeBackend *string `json:"volume_backend,omitempty"`
 
+	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -84,7 +86,7 @@ func (v *CreateComputeDockCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend", "description", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "name", "oci_jobs", "partitions", "rest_api_enabled", "rest_api_replicas", "tags", "version", "volume_backend")
+	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend", "description", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "name", "oci_jobs", "partitions", "rest_api_enabled", "rest_api_replicas", "tags", "version", "volume_backend", "volume_backup")
 	return nil
 }
 

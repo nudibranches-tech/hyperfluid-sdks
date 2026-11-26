@@ -10,6 +10,7 @@ if t.TYPE_CHECKING:
     from .auto_suspend_input import AutoSuspendInput, AutoSuspendInputParam
     from .compute_engine_input import ComputeEngineInput, ComputeEngineInputLiteral
     from .partition_input import PartitionInput, PartitionInputParam
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -78,6 +79,8 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     exclusive with `home_storage_class`; `403` when the backend is not
     granted to the environment, `422` when it is not ready or is not
     `ReadWriteMany`."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
 
 class _CreateComputeDockCrdRequestBodyParamRequired(t.TypedDict):
@@ -149,3 +152,5 @@ class CreateComputeDockCrdRequestBodyParam(
     exclusive with `home_storage_class`; `403` when the backend is not
     granted to the environment, `422` when it is not ready or is not
     `ReadWriteMany`."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

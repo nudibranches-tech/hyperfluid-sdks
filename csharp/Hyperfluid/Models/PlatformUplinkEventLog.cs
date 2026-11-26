@@ -20,11 +20,18 @@ public sealed partial record PlatformUplinkEventLog
     public required PlatformUplinkAction Action { get; init; }
 
     /// <summary>
-    /// The admin's email (fallback: subject), or the uplink's ServiceAccount
-    /// username as the token review reported it.
+    /// The platform admin's validated token subject (<c>sub</c>), or the uplink's
+    /// ServiceAccount username as the token review reported it.
     /// </summary>
     [JsonPropertyName("actor")]
     public required string Actor { get; init; }
+
+    /// <summary>
+    /// The platform admin's email when the token carries one: informational,
+    /// the IdP lets the user change it. Never set for an uplink or the console.
+    /// </summary>
+    [JsonPropertyName("actor_email")]
+    public string? ActorEmail { get; init; }
 
     /// <summary>The <c>actor_kind</c> property.</summary>
     [JsonPropertyName("actor_kind")]
@@ -105,6 +112,7 @@ public sealed partial record PlatformUplinkEventLog
         other is not null
         && global::Hyperfluid.Equality.Equal(Action, other.Action)
         && global::Hyperfluid.Equality.Equal(Actor, other.Actor)
+        && global::Hyperfluid.Equality.Equal(ActorEmail, other.ActorEmail)
         && global::Hyperfluid.Equality.Equal(ActorKind, other.ActorKind)
         && global::Hyperfluid.Equality.Equal(CloseCode, other.CloseCode)
         && global::Hyperfluid.Equality.Equal(DataClass, other.DataClass)
@@ -129,6 +137,7 @@ public sealed partial record PlatformUplinkEventLog
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Action));
         hash.Add(global::Hyperfluid.Equality.Hash(Actor));
+        hash.Add(global::Hyperfluid.Equality.Hash(ActorEmail));
         hash.Add(global::Hyperfluid.Equality.Hash(ActorKind));
         hash.Add(global::Hyperfluid.Equality.Hash(CloseCode));
         hash.Add(global::Hyperfluid.Equality.Hash(DataClass));

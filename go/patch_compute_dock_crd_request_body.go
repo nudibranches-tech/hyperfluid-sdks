@@ -33,6 +33,8 @@ type PatchComputeDockCrdRequestBody struct {
 	// Replace the Slinky image tag. `None` leaves it as-is.
 	Version *Nullable[string] `json:"version,omitempty"`
 
+	VolumeBackup *Nullable[VolumeBackupInput] `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -48,7 +50,7 @@ func (v *PatchComputeDockCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "auto_suspend", "description", "enabled", "home_size", "partitions", "tags", "version")
+	v.ExtraFields = extraFields(fields, "auto_suspend", "description", "enabled", "home_size", "partitions", "tags", "version", "volume_backup")
 	return nil
 }
 

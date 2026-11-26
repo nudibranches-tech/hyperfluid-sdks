@@ -16,6 +16,8 @@ const (
 	VolumeBackupPointOriginManual     VolumeBackupPointOrigin = "Manual"
 	VolumeBackupPointOriginPreRestore VolumeBackupPointOrigin = "PreRestore"
 	VolumeBackupPointOriginFinal      VolumeBackupPointOrigin = "Final"
+	VolumeBackupPointOriginPreUpdate  VolumeBackupPointOrigin = "PreUpdate"
+	VolumeBackupPointOriginStopped    VolumeBackupPointOrigin = "Stopped"
 )
 
 // AllVolumeBackupPointOriginValues lists every VolumeBackupPointOrigin value known to this SDK version.
@@ -24,6 +26,8 @@ var AllVolumeBackupPointOriginValues = []VolumeBackupPointOrigin{
 	VolumeBackupPointOriginManual,
 	VolumeBackupPointOriginPreRestore,
 	VolumeBackupPointOriginFinal,
+	VolumeBackupPointOriginPreUpdate,
+	VolumeBackupPointOriginStopped,
 }
 
 // String returns the wire representation of the value.

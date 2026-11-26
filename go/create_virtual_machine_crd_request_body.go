@@ -50,6 +50,8 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// once at first boot, so it cannot be changed afterwards.
 	UserDataSecretName *string `json:"user_data_secret_name,omitempty"`
 
+	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -65,7 +67,7 @@ func (v *CreateVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "cpu", "description", "disk", "image_key", "image_source_ref", "memory", "name", "network_ports", "port_forward", "running", "tags", "user_data_secret_name")
+	v.ExtraFields = extraFields(fields, "cpu", "description", "disk", "image_key", "image_source_ref", "memory", "name", "network_ports", "port_forward", "running", "tags", "user_data_secret_name", "volume_backup")
 	return nil
 }
 

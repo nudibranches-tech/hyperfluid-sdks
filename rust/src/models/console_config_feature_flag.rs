@@ -36,6 +36,7 @@ pub enum ConsoleConfigFeatureFlag {
     AiGatewayEnabled,
     RabbitmqEnabled,
     RedTeamEnabled,
+    ShowSignupPage,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -75,6 +76,7 @@ impl ConsoleConfigFeatureFlag {
             Self::AiGatewayEnabled => "ai_gateway_enabled",
             Self::RabbitmqEnabled => "rabbitmq_enabled",
             Self::RedTeamEnabled => "red_team_enabled",
+            Self::ShowSignupPage => "show_signup_page",
             Self::Unknown(value) => value,
         }
     }
@@ -113,6 +115,7 @@ impl From<&str> for ConsoleConfigFeatureFlag {
             "ai_gateway_enabled" => Self::AiGatewayEnabled,
             "rabbitmq_enabled" => Self::RabbitmqEnabled,
             "red_team_enabled" => Self::RedTeamEnabled,
+            "show_signup_page" => Self::ShowSignupPage,
             other => Self::Unknown(other.to_owned()),
         }
     }

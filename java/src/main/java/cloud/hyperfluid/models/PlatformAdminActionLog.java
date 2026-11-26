@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,14 +17,18 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
- * Audit payload for a cockpit mutation. <code>actor</code> is the platform admin's email (fallback:
- * Keycloak sub); <code>action</code> is a stable machine key (<code>quota_profile_assigned</code>,
- * <code>custom_limits_updated</code>, <code>feature_override_set</code>, <code>
- * feature_override_cleared</code>); <code>details</code> carries the action-specific payload as
- * string key/values (new plan slug, the limits written, the flag…) — stringly-typed so the event
- * enum keeps its <code>Eq</code> derive.
+ * Audit payload for a cockpit mutation. <code>actor</code> is the platform admin's validated token
+ * subject (<code>sub</code>); the email, when the token carries one, is beside it in <code>
+ * actor_email</code>. Rows written before <code>actor_email</code> existed hold the email (or the
+ * subject) in <code>actor</code> and no <code>actor_email</code>, and so do the rows of the
+ * internal CVE policy routes until #5896; <code>action</code> is a stable machine key (<code>
+ * quota_profile_assigned</code>, <code>custom_limits_updated</code>, <code>feature_override_set
+ * </code>, <code>feature_override_cleared</code>); <code>details</code> carries the action-specific
+ * payload as string key/values (new plan slug, the limits written, the flag…) — stringly-typed so
+ * the event enum keeps its <code>Eq</code> derive.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -40,6 +45,10 @@ public final class PlatformAdminActionLog {
     @JsonProperty("actor")
     private String actor;
 
+    @JsonProperty("actor_email")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> actorEmail = JsonField.missing();
+
     @JsonProperty("details")
     private Map<String, Object> details;
 
@@ -50,6 +59,7 @@ public final class PlatformAdminActionLog {
     private PlatformAdminActionLog(Builder builder) {
         this.action = builder.action;
         this.actor = builder.actor;
+        this.actorEmail = builder.actorEmail;
         this.details = Utils.copyMap(builder.details);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -72,6 +82,7 @@ public final class PlatformAdminActionLog {
         Builder builder = new Builder();
         builder.action = action;
         builder.actor = actor;
+        builder.actorEmail = actorEmail;
         builder.details = Utils.mutableMap(details);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -93,6 +104,16 @@ public final class PlatformAdminActionLog {
      */
     public String actor() {
         return Utils.required(actor, "actor");
+    }
+
+    /**
+     * The platform admin's email when the token carries one: informational, the IdP lets the user
+     * change it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> actorEmail() {
+        return actorEmail.asOptional();
     }
 
     /**
@@ -134,13 +155,14 @@ public final class PlatformAdminActionLog {
         PlatformAdminActionLog that = (PlatformAdminActionLog) o;
         return Objects.equals(action, that.action)
                 && Objects.equals(actor, that.actor)
+                && Objects.equals(actorEmail, that.actorEmail)
                 && Objects.equals(details, that.details)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(action, actor, details, additionalProperties);
+        return Objects.hash(action, actor, actorEmail, details, additionalProperties);
     }
 
     @Override
@@ -150,6 +172,8 @@ public final class PlatformAdminActionLog {
                 + action
                 + ", actor="
                 + actor
+                + ", actorEmail="
+                + actorEmail
                 + ", details="
                 + details
                 + ", additionalProperties="
@@ -161,6 +185,7 @@ public final class PlatformAdminActionLog {
     public static final class Builder {
         private String action;
         private String actor;
+        private JsonField<String> actorEmail = JsonField.missing();
         private Map<String, Object> details;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -185,6 +210,18 @@ public final class PlatformAdminActionLog {
          */
         public Builder actor(String actor) {
             this.actor = actor;
+            return this;
+        }
+
+        /**
+         * The platform admin's email when the token carries one: informational, the IdP lets the
+         * user change it.
+         *
+         * @param actorEmail the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder actorEmail(String actorEmail) {
+            this.actorEmail = JsonField.ofNullable(actorEmail);
             return this;
         }
 

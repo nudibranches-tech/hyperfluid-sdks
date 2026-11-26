@@ -23,8 +23,14 @@ public readonly partial record struct VolumeBackupPointOrigin(string Value) : IS
     /// <summary><c>Final</c></summary>
     public static VolumeBackupPointOrigin Final { get; } = new("Final");
 
+    /// <summary><c>PreUpdate</c></summary>
+    public static VolumeBackupPointOrigin PreUpdate { get; } = new("PreUpdate");
+
+    /// <summary><c>Stopped</c></summary>
+    public static VolumeBackupPointOrigin Stopped { get; } = new("Stopped");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "Scheduled" or "Manual" or "PreRestore" or "Final";
+    public bool IsKnown => Value is "Scheduled" or "Manual" or "PreRestore" or "Final" or "PreUpdate" or "Stopped";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -40,6 +46,12 @@ public readonly partial record struct VolumeBackupPointOrigin(string Value) : IS
 
         /// <summary><c>Final</c></summary>
         public const string Final = "Final";
+
+        /// <summary><c>PreUpdate</c></summary>
+        public const string PreUpdate = "PreUpdate";
+
+        /// <summary><c>Stopped</c></summary>
+        public const string Stopped = "Stopped";
     }
 
     static VolumeBackupPointOrigin IStringEnum<VolumeBackupPointOrigin>.FromValue(string value) => new(value);

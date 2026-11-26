@@ -21,6 +21,8 @@ type CreateVolumeCrdRequestBody struct {
 	// choose (the environment, organization or platform default).
 	VolumeBackend *string `json:"volume_backend,omitempty"`
 
+	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -36,7 +38,7 @@ func (v *CreateVolumeCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "name", "size_gib", "volume_backend")
+	v.ExtraFields = extraFields(fields, "description", "name", "size_gib", "volume_backend", "volume_backup")
 	return nil
 }
 

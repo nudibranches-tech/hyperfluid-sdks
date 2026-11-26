@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{
     auto_suspend_input::AutoSuspendInput, compute_engine_input::ComputeEngineInput,
-    partition_input::PartitionInput,
+    partition_input::PartitionInput, volume_backup_input::VolumeBackupInput,
 };
 
 #[derive(Clone, Debug, PartialEq)]
@@ -69,6 +69,8 @@ pub struct CreateComputeDockCrdRequestBody {
     /// `ReadWriteMany`.
     pub volume_backend: Option<Option<String>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -95,6 +97,7 @@ impl CreateComputeDockCrdRequestBody {
             tags: None,
             version: None,
             volume_backend: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -238,6 +241,20 @@ impl CreateComputeDockCrdRequestBody {
         self.volume_backend = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateComputeDockCrdRequestBody {
@@ -260,6 +277,7 @@ impl crate::models::codec::Decode for CreateComputeDockCrdRequestBody {
         let field_14 = fields.optional("tags")?;
         let field_15 = fields.nullable("version")?;
         let field_16 = fields.nullable("volume_backend")?;
+        let field_17 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             accounting_enabled: field_0,
@@ -279,6 +297,7 @@ impl crate::models::codec::Decode for CreateComputeDockCrdRequestBody {
             tags: field_14,
             version: field_15,
             volume_backend: field_16,
+            volume_backup: field_17,
             extra: rest,
         })
     }
@@ -306,6 +325,7 @@ impl crate::models::codec::Encode for CreateComputeDockCrdRequestBody {
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "version", &self.version)?;
         crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

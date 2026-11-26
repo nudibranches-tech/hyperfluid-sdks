@@ -9,6 +9,9 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum VolumeBackupSourceKind {
     ContainerApp,
     DevWorkstation,
+    ComputeDock,
+    HfVirtualMachine,
+    HfVolume,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -20,6 +23,9 @@ impl VolumeBackupSourceKind {
         match self {
             Self::ContainerApp => "ContainerApp",
             Self::DevWorkstation => "DevWorkstation",
+            Self::ComputeDock => "ComputeDock",
+            Self::HfVirtualMachine => "HfVirtualMachine",
+            Self::HfVolume => "HfVolume",
             Self::Unknown(value) => value,
         }
     }
@@ -30,6 +36,9 @@ impl From<&str> for VolumeBackupSourceKind {
         match value {
             "ContainerApp" => Self::ContainerApp,
             "DevWorkstation" => Self::DevWorkstation,
+            "ComputeDock" => Self::ComputeDock,
+            "HfVirtualMachine" => Self::HfVirtualMachine,
+            "HfVolume" => Self::HfVolume,
             other => Self::Unknown(other.to_owned()),
         }
     }

@@ -57,6 +57,10 @@ public final class PatchComputeDockCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> version = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private PatchComputeDockCrdRequestBody() {}
@@ -69,6 +73,7 @@ public final class PatchComputeDockCrdRequestBody {
         this.partitions = builder.partitions.map(Utils::copyList);
         this.tags = builder.tags.map(Utils::copyList);
         this.version = builder.version;
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -95,6 +100,7 @@ public final class PatchComputeDockCrdRequestBody {
         builder.partitions = partitions.map(Utils::mutableList);
         builder.tags = tags.map(Utils::mutableList);
         builder.version = version;
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -171,6 +177,15 @@ public final class PatchComputeDockCrdRequestBody {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -205,6 +220,7 @@ public final class PatchComputeDockCrdRequestBody {
                 && Objects.equals(partitions, that.partitions)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(version, that.version)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -218,6 +234,7 @@ public final class PatchComputeDockCrdRequestBody {
                 partitions,
                 tags,
                 version,
+                volumeBackup,
                 additionalProperties);
     }
 
@@ -238,6 +255,8 @@ public final class PatchComputeDockCrdRequestBody {
                 + tags
                 + ", version="
                 + version
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -252,6 +271,7 @@ public final class PatchComputeDockCrdRequestBody {
         private JsonField<List<PartitionInput>> partitions = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
         private JsonField<String> version = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -370,6 +390,17 @@ public final class PatchComputeDockCrdRequestBody {
          */
         public Builder version(String version) {
             this.version = JsonField.ofNullable(version);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

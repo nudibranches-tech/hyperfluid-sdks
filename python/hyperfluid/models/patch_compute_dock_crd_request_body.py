@@ -9,6 +9,7 @@ from ..serialization import UNSET, BaseModel, Unset
 if t.TYPE_CHECKING:
     from .auto_suspend_input import AutoSuspendInput, AutoSuspendInputParam
     from .partition_input import PartitionInput, PartitionInputParam
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -42,6 +43,8 @@ class PatchComputeDockCrdRequestBody(BaseModel):
     version: str | None | Unset = UNSET
     """Replace the Slinky image tag. `None` leaves it as-is."""
 
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
+
 
 class PatchComputeDockCrdRequestBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`PatchComputeDockCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
@@ -72,3 +75,5 @@ class PatchComputeDockCrdRequestBodyParam(t.TypedDict, total=False):
 
     version: str | None
     """Replace the Slinky image tag. `None` leaves it as-is."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

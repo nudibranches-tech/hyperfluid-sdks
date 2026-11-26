@@ -11,6 +11,7 @@ if t.TYPE_CHECKING:
         VirtualMachinePortDto,
         VirtualMachinePortDtoParam,
     )
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -63,6 +64,8 @@ class CreateVirtualMachineCrdRequestBody(BaseModel):
     """Name of a secret-manager entry holding cloud-init user-data. Consumed
     once at first boot, so it cannot be changed afterwards."""
 
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
+
 
 class _CreateVirtualMachineCrdRequestBodyParamRequired(t.TypedDict):
     cpu: str
@@ -114,3 +117,5 @@ class CreateVirtualMachineCrdRequestBodyParam(
     user_data_secret_name: str | None
     """Name of a secret-manager entry holding cloud-init user-data. Consumed
     once at first boot, so it cannot be changed afterwards."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

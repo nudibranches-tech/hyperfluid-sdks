@@ -11,7 +11,10 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Audit payload for a cockpit mutation. <c>actor</c> is the platform admin's
-/// email (fallback: Keycloak sub); <c>action</c> is a stable machine key
+/// validated token subject (<c>sub</c>); the email, when the token carries one, is
+/// beside it in <c>actor_email</c>. Rows written before <c>actor_email</c> existed hold
+/// the email (or the subject) in <c>actor</c> and no <c>actor_email</c>, and so do the rows of the
+/// internal CVE policy routes until #5896; <c>action</c> is a stable machine key
 /// (<c>quota_profile_assigned</c>, <c>custom_limits_updated</c>, <c>feature_override_set</c>,
 /// <c>feature_override_cleared</c>); <c>details</c> carries the action-specific payload
 /// as string key/values (new plan slug, the limits written, the flag…) —
@@ -26,6 +29,13 @@ public sealed partial record PlatformAdminActionLog
     /// <summary>The <c>actor</c> property.</summary>
     [JsonPropertyName("actor")]
     public required string Actor { get; init; }
+
+    /// <summary>
+    /// The platform admin's email when the token carries one: informational,
+    /// the IdP lets the user change it.
+    /// </summary>
+    [JsonPropertyName("actor_email")]
+    public string? ActorEmail { get; init; }
 
     /// <summary>The <c>details</c> property.</summary>
     [JsonPropertyName("details")]
@@ -42,6 +52,7 @@ public sealed partial record PlatformAdminActionLog
         other is not null
         && global::Hyperfluid.Equality.Equal(Action, other.Action)
         && global::Hyperfluid.Equality.Equal(Actor, other.Actor)
+        && global::Hyperfluid.Equality.Equal(ActorEmail, other.ActorEmail)
         && global::Hyperfluid.Equality.Equal(Details, other.Details)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -51,6 +62,7 @@ public sealed partial record PlatformAdminActionLog
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Action));
         hash.Add(global::Hyperfluid.Equality.Hash(Actor));
+        hash.Add(global::Hyperfluid.Equality.Hash(ActorEmail));
         hash.Add(global::Hyperfluid.Equality.Hash(Details));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

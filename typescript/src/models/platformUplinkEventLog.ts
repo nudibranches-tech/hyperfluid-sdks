@@ -22,10 +22,15 @@ import {
 export interface PlatformUplinkEventLog {
   action: PlatformUplinkAction | (string & {});
   /**
-   * The admin's email (fallback: subject), or the uplink's ServiceAccount
-   * username as the token review reported it.
+   * The platform admin's validated token subject (`sub`), or the uplink's
+   * ServiceAccount username as the token review reported it.
    */
   actor: string;
+  /**
+   * The platform admin's email when the token carries one: informational,
+   * the IdP lets the user change it. Never set for an uplink or the console.
+   */
+  actorEmail?: string | null | undefined;
   actorKind: PlatformUplinkActorKind | (string & {});
   closeCode?: number | null | undefined;
   /** The class of an `uplink_read` or `day_sent` record. */
@@ -54,6 +59,7 @@ export const PlatformUplinkEventLogSerializer = {
       ...extraProperties(json, [
         "action",
         "actor",
+        "actor_email",
         "actor_kind",
         "close_code",
         "data_class",
@@ -76,6 +82,10 @@ export const PlatformUplinkEventLogSerializer = {
         decodePath(path, "action")
       ),
       actor: decodeString(json["actor"], path, "actor"),
+      actorEmail:
+        json["actor_email"] != null
+          ? decodeString(json["actor_email"], path, "actor_email")
+          : json["actor_email"],
       actorKind: PlatformUplinkActorKindSerializer.parse(
         json["actor_kind"],
         decodePath(path, "actor_kind")
@@ -147,6 +157,7 @@ export const PlatformUplinkEventLogSerializer = {
       ...extraProperties(value, [
         "action",
         "actor",
+        "actorEmail",
         "actorKind",
         "closeCode",
         "dataClass",
@@ -166,6 +177,7 @@ export const PlatformUplinkEventLogSerializer = {
       ]),
       action: PlatformUplinkActionSerializer.serialize(value.action),
       actor: value.actor,
+      actor_email: value.actorEmail,
       actor_kind: PlatformUplinkActorKindSerializer.serialize(value.actorKind),
       close_code: value.closeCode,
       data_class: value.dataClass,

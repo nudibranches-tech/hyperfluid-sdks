@@ -1,4 +1,5 @@
 // this file is @generated
+use super::volume_backup_input::VolumeBackupInput;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateVolumeCrdRequestBody {
@@ -17,6 +18,8 @@ pub struct CreateVolumeCrdRequestBody {
     /// choose (the environment, organization or platform default).
     pub volume_backend: Option<Option<String>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -30,6 +33,7 @@ impl CreateVolumeCrdRequestBody {
             name: name.into(),
             size_gib,
             volume_backend: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -61,6 +65,20 @@ impl CreateVolumeCrdRequestBody {
         self.volume_backend = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateVolumeCrdRequestBody {
@@ -70,12 +88,14 @@ impl crate::models::codec::Decode for CreateVolumeCrdRequestBody {
         let field_1 = fields.required("name")?;
         let field_2 = fields.required("size_gib")?;
         let field_3 = fields.nullable("volume_backend")?;
+        let field_4 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
             name: field_1,
             size_gib: field_2,
             volume_backend: field_3,
+            volume_backup: field_4,
             extra: rest,
         })
     }
@@ -90,6 +110,7 @@ impl crate::models::codec::Encode for CreateVolumeCrdRequestBody {
         out.put("name", &self.name)?;
         out.put("size_gib", &self.size_gib)?;
         crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

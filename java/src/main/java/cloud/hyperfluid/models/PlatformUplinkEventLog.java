@@ -41,6 +41,10 @@ public final class PlatformUplinkEventLog {
     @JsonProperty("actor")
     private String actor;
 
+    @JsonProperty("actor_email")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> actorEmail = JsonField.missing();
+
     @JsonProperty("actor_kind")
     private PlatformUplinkActorKind actorKind;
 
@@ -109,6 +113,7 @@ public final class PlatformUplinkEventLog {
     private PlatformUplinkEventLog(Builder builder) {
         this.action = builder.action;
         this.actor = builder.actor;
+        this.actorEmail = builder.actorEmail;
         this.actorKind = builder.actorKind;
         this.closeCode = builder.closeCode;
         this.dataClass = builder.dataClass;
@@ -146,6 +151,7 @@ public final class PlatformUplinkEventLog {
         Builder builder = new Builder();
         builder.action = action;
         builder.actor = actor;
+        builder.actorEmail = actorEmail;
         builder.actorKind = actorKind;
         builder.closeCode = closeCode;
         builder.dataClass = dataClass;
@@ -176,13 +182,23 @@ public final class PlatformUplinkEventLog {
     }
 
     /**
-     * The admin's email (fallback: subject), or the uplink's ServiceAccount username as the token
-     * review reported it.
+     * The platform admin's validated token subject (<code>sub</code>), or the uplink's
+     * ServiceAccount username as the token review reported it.
      *
      * @return the value, never null
      */
     public String actor() {
         return Utils.required(actor, "actor");
+    }
+
+    /**
+     * The platform admin's email when the token carries one: informational, the IdP lets the user
+     * change it. Never set for an uplink or the console.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> actorEmail() {
+        return actorEmail.asOptional();
     }
 
     /**
@@ -359,6 +375,7 @@ public final class PlatformUplinkEventLog {
         PlatformUplinkEventLog that = (PlatformUplinkEventLog) o;
         return Objects.equals(action, that.action)
                 && Objects.equals(actor, that.actor)
+                && Objects.equals(actorEmail, that.actorEmail)
                 && Objects.equals(actorKind, that.actorKind)
                 && Objects.equals(closeCode, that.closeCode)
                 && Objects.equals(dataClass, that.dataClass)
@@ -383,6 +400,7 @@ public final class PlatformUplinkEventLog {
         return Objects.hash(
                 action,
                 actor,
+                actorEmail,
                 actorKind,
                 closeCode,
                 dataClass,
@@ -409,6 +427,8 @@ public final class PlatformUplinkEventLog {
                 + action
                 + ", actor="
                 + actor
+                + ", actorEmail="
+                + actorEmail
                 + ", actorKind="
                 + actorKind
                 + ", closeCode="
@@ -450,6 +470,7 @@ public final class PlatformUplinkEventLog {
     public static final class Builder {
         private PlatformUplinkAction action;
         private String actor;
+        private JsonField<String> actorEmail = JsonField.missing();
         private PlatformUplinkActorKind actorKind;
         private JsonField<Integer> closeCode = JsonField.missing();
         private JsonField<String> dataClass = JsonField.missing();
@@ -482,14 +503,26 @@ public final class PlatformUplinkEventLog {
         }
 
         /**
-         * The admin's email (fallback: subject), or the uplink's ServiceAccount username as the
-         * token review reported it.
+         * The platform admin's validated token subject (<code>sub</code>), or the uplink's
+         * ServiceAccount username as the token review reported it.
          *
          * @param actor the value
          * @return this builder
          */
         public Builder actor(String actor) {
             this.actor = actor;
+            return this;
+        }
+
+        /**
+         * The platform admin's email when the token carries one: informational, the IdP lets the
+         * user change it. Never set for an uplink or the console.
+         *
+         * @param actorEmail the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder actorEmail(String actorEmail) {
+            this.actorEmail = JsonField.ofNullable(actorEmail);
             return this;
         }
 
