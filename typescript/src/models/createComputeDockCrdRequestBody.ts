@@ -14,6 +14,10 @@ import {
   ComputeEngineInputSerializer,
 } from "./computeEngineInput.js";
 import { type PartitionInput, PartitionInputSerializer } from "./partitionInput.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 
 export interface CreateComputeDockCrdRequestBody {
   /**
@@ -74,6 +78,7 @@ export interface CreateComputeDockCrdRequestBody {
    * `ReadWriteMany`.
    */
   volumeBackend?: string | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `CreateComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -99,6 +104,7 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         "tags",
         "version",
         "volume_backend",
+        "volume_backup",
       ]),
       accountingEnabled:
         json["accounting_enabled"] != null
@@ -173,6 +179,13 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         json["volume_backend"] != null
           ? decodeString(json["volume_backend"], path, "volume_backend")
           : json["volume_backend"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -196,6 +209,7 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         "tags",
         "version",
         "volumeBackend",
+        "volumeBackup",
       ]),
       accounting_enabled: value.accountingEnabled,
       auto_suspend:
@@ -222,6 +236,10 @@ export const CreateComputeDockCrdRequestBodySerializer = {
       tags: value.tags,
       version: value.version,
       volume_backend: value.volumeBackend,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

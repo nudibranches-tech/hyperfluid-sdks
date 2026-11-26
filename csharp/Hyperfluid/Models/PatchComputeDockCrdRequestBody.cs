@@ -74,6 +74,12 @@ public sealed partial record PatchComputeDockCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Version { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<VolumeBackupInput?>))]
+    public MaybeUnset<VolumeBackupInput?> VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -90,6 +96,7 @@ public sealed partial record PatchComputeDockCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Partitions, other.Partitions)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(Version, other.Version)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -103,6 +110,7 @@ public sealed partial record PatchComputeDockCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Partitions));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(Version));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

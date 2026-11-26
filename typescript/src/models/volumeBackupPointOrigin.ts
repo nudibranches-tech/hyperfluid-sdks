@@ -6,6 +6,8 @@ export const VolumeBackupPointOrigin = {
   Manual: "Manual",
   PreRestore: "PreRestore",
   Final: "Final",
+  PreUpdate: "PreUpdate",
+  Stopped: "Stopped",
 } as const;
 export type VolumeBackupPointOrigin =
   (typeof VolumeBackupPointOrigin)[keyof typeof VolumeBackupPointOrigin];

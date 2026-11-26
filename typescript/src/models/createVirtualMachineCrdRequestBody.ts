@@ -11,6 +11,10 @@ import {
   type VirtualMachinePortDto,
   VirtualMachinePortDtoSerializer,
 } from "./virtualMachinePortDto.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 
 export interface CreateVirtualMachineCrdRequestBody {
   /** Number of vCPUs, e.g. "2". */
@@ -53,6 +57,7 @@ export interface CreateVirtualMachineCrdRequestBody {
    * once at first boot, so it cannot be changed afterwards.
    */
   userDataSecretName?: string | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `CreateVirtualMachineCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -73,6 +78,7 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
         "running",
         "tags",
         "user_data_secret_name",
+        "volume_backup",
       ]),
       cpu: decodeString(json["cpu"], path, "cpu"),
       description:
@@ -112,6 +118,13 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
         json["user_data_secret_name"] != null
           ? decodeString(json["user_data_secret_name"], path, "user_data_secret_name")
           : json["user_data_secret_name"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -130,6 +143,7 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
         "running",
         "tags",
         "userDataSecretName",
+        "volumeBackup",
       ]),
       cpu: value.cpu,
       description: value.description,
@@ -148,6 +162,10 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
       running: value.running,
       tags: value.tags,
       user_data_secret_name: value.userDataSecretName,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

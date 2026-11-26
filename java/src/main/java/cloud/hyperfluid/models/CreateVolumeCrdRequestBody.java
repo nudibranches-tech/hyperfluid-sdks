@@ -41,6 +41,10 @@ public final class CreateVolumeCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> volumeBackend = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateVolumeCrdRequestBody() {}
@@ -50,6 +54,7 @@ public final class CreateVolumeCrdRequestBody {
         this.name = builder.name;
         this.sizeGib = builder.sizeGib;
         this.volumeBackend = builder.volumeBackend;
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -73,6 +78,7 @@ public final class CreateVolumeCrdRequestBody {
         builder.name = name;
         builder.sizeGib = sizeGib;
         builder.volumeBackend = volumeBackend;
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -117,6 +123,15 @@ public final class CreateVolumeCrdRequestBody {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -148,12 +163,14 @@ public final class CreateVolumeCrdRequestBody {
                 && Objects.equals(name, that.name)
                 && Objects.equals(sizeGib, that.sizeGib)
                 && Objects.equals(volumeBackend, that.volumeBackend)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(description, name, sizeGib, volumeBackend, additionalProperties);
+        return Objects.hash(
+                description, name, sizeGib, volumeBackend, volumeBackup, additionalProperties);
     }
 
     @Override
@@ -167,6 +184,8 @@ public final class CreateVolumeCrdRequestBody {
                 + sizeGib
                 + ", volumeBackend="
                 + volumeBackend
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -178,6 +197,7 @@ public final class CreateVolumeCrdRequestBody {
         private String name;
         private Integer sizeGib;
         private JsonField<String> volumeBackend = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -226,6 +246,17 @@ public final class CreateVolumeCrdRequestBody {
          */
         public Builder volumeBackend(String volumeBackend) {
             this.volumeBackend = JsonField.ofNullable(volumeBackend);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

@@ -20,6 +20,7 @@ from ..models import (
     PatchComputeDockCrdResponse,
     SignComputeDockSshKeyRequest,
     SignComputeDockSshKeyResponse,
+    VolumeBackupInput,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -36,6 +37,7 @@ if t.TYPE_CHECKING:
     from ..models import (
         AutoSuspendInputParam,
         PartitionInputParam,
+        VolumeBackupInputParam,
     )
 
 
@@ -213,6 +215,10 @@ class AsyncComputeDocks(ApiBaseAsync):
         | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         version: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -248,6 +254,7 @@ class AsyncComputeDocks(ApiBaseAsync):
                         partitions=partitions,
                         tags=tags,
                         version=version,
+                        volume_backup=volume_backup,
                     ),
                     PatchComputeDockCrdRequestBody,
                 ),
@@ -321,6 +328,10 @@ class AsyncComputeDocks(ApiBaseAsync):
         tags: builtins.list[str] | None = None,
         version: str | None | Unset = UNSET,
         volume_backend: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -375,6 +386,7 @@ class AsyncComputeDocks(ApiBaseAsync):
                         tags=tags,
                         version=version,
                         volume_backend=volume_backend,
+                        volume_backup=volume_backup,
                     ),
                     CreateComputeDockCrdRequestBody,
                 ),
@@ -578,6 +590,10 @@ class ComputeDocks(ApiBaseSync):
         | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         version: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -613,6 +629,7 @@ class ComputeDocks(ApiBaseSync):
                         partitions=partitions,
                         tags=tags,
                         version=version,
+                        volume_backup=volume_backup,
                     ),
                     PatchComputeDockCrdRequestBody,
                 ),
@@ -686,6 +703,10 @@ class ComputeDocks(ApiBaseSync):
         tags: builtins.list[str] | None = None,
         version: str | None | Unset = UNSET,
         volume_backend: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -740,6 +761,7 @@ class ComputeDocks(ApiBaseSync):
                         tags=tags,
                         version=version,
                         volume_backend=volume_backend,
+                        volume_backup=volume_backup,
                     ),
                     CreateComputeDockCrdRequestBody,
                 ),

@@ -33,7 +33,7 @@ class VolumeBackupsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Final\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}]");
+                        "[{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Stopped\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}]");
         mock.client
                 .volumeBackups()
                 .list(
@@ -51,7 +51,7 @@ class VolumeBackupsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Final\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}");
+                        "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Stopped\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}");
         mock.client
                 .volumeBackups()
                 .create(
@@ -72,7 +72,7 @@ class VolumeBackupsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Final\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}");
+                        "{\"claim_name\":\"sample\",\"in_flight\":false,\"name\":\"sample\",\"origin\":\"Stopped\",\"source_kind\":\"DevWorkstation\",\"source_name\":\"sample\",\"workspace\":false}");
         mock.client
                 .volumeBackups()
                 .retrieve(
@@ -91,7 +91,7 @@ class VolumeBackupsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"ContainerApp\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}]");
+                        "[{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}]");
         mock.client
                 .volumeBackups()
                 .listOrganizationHarborVolumeRestores(
@@ -109,7 +109,7 @@ class VolumeBackupsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"ContainerApp\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}");
+                        "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}");
         mock.client
                 .volumeBackups()
                 .createOrganizationHarborVolumeRestore(
@@ -117,7 +117,7 @@ class VolumeBackupsTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateVolumeRestoreRequest.class,
-                                "{\"backup_name\":\"sample\",\"consumer_kind\":\"DevWorkstation\",\"consumer_name\":\"sample\",\"mode\":\"NewClaim\"}"));
+                                "{\"backup_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"mode\":\"NewClaim\"}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/volume-restores"),
@@ -130,7 +130,7 @@ class VolumeBackupsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"ContainerApp\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}");
+                        "{\"backup_name\":\"sample\",\"claim_name\":\"sample\",\"consumer_kind\":\"HfVolume\",\"consumer_name\":\"sample\",\"hold_retained\":true,\"in_flight\":false,\"mode\":\"InPlace\",\"name\":\"sample\",\"workspace\":true}");
         mock.client
                 .volumeBackups()
                 .retrieveOrganizationHarborVolumeRestore(

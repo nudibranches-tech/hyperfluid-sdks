@@ -11,6 +11,8 @@ pub enum VolumeBackupPointOrigin {
     Manual,
     PreRestore,
     Final,
+    PreUpdate,
+    Stopped,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -24,6 +26,8 @@ impl VolumeBackupPointOrigin {
             Self::Manual => "Manual",
             Self::PreRestore => "PreRestore",
             Self::Final => "Final",
+            Self::PreUpdate => "PreUpdate",
+            Self::Stopped => "Stopped",
             Self::Unknown(value) => value,
         }
     }
@@ -36,6 +40,8 @@ impl From<&str> for VolumeBackupPointOrigin {
             "Manual" => Self::Manual,
             "PreRestore" => Self::PreRestore,
             "Final" => Self::Final,
+            "PreUpdate" => Self::PreUpdate,
+            "Stopped" => Self::Stopped,
             other => Self::Unknown(other.to_owned()),
         }
     }

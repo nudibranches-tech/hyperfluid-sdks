@@ -1,5 +1,8 @@
 // this file is @generated
-use super::{auto_suspend_input::AutoSuspendInput, partition_input::PartitionInput};
+use super::{
+    auto_suspend_input::AutoSuspendInput, partition_input::PartitionInput,
+    volume_backup_input::VolumeBackupInput,
+};
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchComputeDockCrdRequestBody {
@@ -30,6 +33,8 @@ pub struct PatchComputeDockCrdRequestBody {
     /// Replace the Slinky image tag. `None` leaves it as-is.
     pub version: Option<Option<String>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -46,6 +51,7 @@ impl PatchComputeDockCrdRequestBody {
             partitions: None,
             tags: None,
             version: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -147,6 +153,20 @@ impl PatchComputeDockCrdRequestBody {
         self.version = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for PatchComputeDockCrdRequestBody {
@@ -159,6 +179,7 @@ impl crate::models::codec::Decode for PatchComputeDockCrdRequestBody {
         let field_4 = fields.nullable("partitions")?;
         let field_5 = fields.nullable("tags")?;
         let field_6 = fields.nullable("version")?;
+        let field_7 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             auto_suspend: field_0,
@@ -168,6 +189,7 @@ impl crate::models::codec::Decode for PatchComputeDockCrdRequestBody {
             partitions: field_4,
             tags: field_5,
             version: field_6,
+            volume_backup: field_7,
             extra: rest,
         })
     }
@@ -185,6 +207,7 @@ impl crate::models::codec::Encode for PatchComputeDockCrdRequestBody {
         crate::models::codec::put_some(out, "partitions", &self.partitions)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "version", &self.version)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

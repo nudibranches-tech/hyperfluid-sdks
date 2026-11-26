@@ -20,12 +20,16 @@ class PlatformUplinkEventLog(BaseModel):
     action: PlatformUplinkAction
 
     actor: str
-    """The admin's email (fallback: subject), or the uplink's ServiceAccount
-    username as the token review reported it."""
+    """The platform admin's validated token subject (`sub`), or the uplink's
+    ServiceAccount username as the token review reported it."""
 
     actor_kind: PlatformUplinkActorKind
 
     uplink: str
+
+    actor_email: str | None = None
+    """The platform admin's email when the token carries one: informational,
+    the IdP lets the user change it. Never set for an uplink or the console."""
 
     close_code: int | None = None
 

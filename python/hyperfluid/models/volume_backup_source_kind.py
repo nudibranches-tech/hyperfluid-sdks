@@ -9,7 +9,12 @@ class VolumeBackupSourceKind(StrEnum):
 
     CONTAINER_APP = "ContainerApp"
     DEV_WORKSTATION = "DevWorkstation"
+    COMPUTE_DOCK = "ComputeDock"
+    HF_VIRTUAL_MACHINE = "HfVirtualMachine"
+    HF_VOLUME = "HfVolume"
 
 
-VolumeBackupSourceKindLiteral: t.TypeAlias = t.Literal["ContainerApp", "DevWorkstation"]
+VolumeBackupSourceKindLiteral: t.TypeAlias = t.Literal[
+    "ContainerApp", "DevWorkstation", "ComputeDock", "HfVirtualMachine", "HfVolume"
+]
 """The values of :class:`VolumeBackupSourceKind`, which arguments take as plain strings too."""

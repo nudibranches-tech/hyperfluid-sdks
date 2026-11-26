@@ -16,6 +16,7 @@ from ..models import (
     VirtualMachinePortDto,
     VirtualMachineResponse,
     VirtualMachinesPage,
+    VolumeBackupInput,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._pages import (
@@ -46,6 +47,7 @@ from .virtual_machines_disks import (
 if t.TYPE_CHECKING:
     from ..models import (
         VirtualMachinePortDtoParam,
+        VolumeBackupInputParam,
     )
 
 
@@ -141,6 +143,10 @@ class AsyncVirtualMachines(ApiBaseAsync):
         running: bool | None = None,
         tags: builtins.list[str] | None = None,
         user_data_secret_name: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -187,6 +193,7 @@ class AsyncVirtualMachines(ApiBaseAsync):
                         running=running,
                         tags=tags,
                         user_data_secret_name=user_data_secret_name,
+                        volume_backup=volume_backup,
                     ),
                     CreateVirtualMachineCrdRequestBody,
                 ),
@@ -481,6 +488,10 @@ class VirtualMachines(ApiBaseSync):
         running: bool | None = None,
         tags: builtins.list[str] | None = None,
         user_data_secret_name: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -527,6 +538,7 @@ class VirtualMachines(ApiBaseSync):
                         running=running,
                         tags=tags,
                         user_data_secret_name=user_data_secret_name,
+                        volume_backup=volume_backup,
                     ),
                     CreateVirtualMachineCrdRequestBody,
                 ),

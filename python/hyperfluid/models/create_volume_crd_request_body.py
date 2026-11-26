@@ -6,6 +6,9 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
+
 
 @dataclasses.dataclass(kw_only=True)
 class CreateVolumeCrdRequestBody(BaseModel):
@@ -25,6 +28,8 @@ class CreateVolumeCrdRequestBody(BaseModel):
     volume_backend: str | None | Unset = UNSET
     """The volume backend to place the volume on. Absent lets the platform
     choose (the environment, organization or platform default)."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
 
 
 class _CreateVolumeCrdRequestBodyParamRequired(t.TypedDict):
@@ -48,3 +53,5 @@ class CreateVolumeCrdRequestBodyParam(
     volume_backend: str | None
     """The volume backend to place the volume on. Absent lets the platform
     choose (the environment, organization or platform default)."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

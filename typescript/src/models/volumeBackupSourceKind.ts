@@ -4,6 +4,9 @@ import { decodeString } from "../decode.js";
 export const VolumeBackupSourceKind = {
   ContainerApp: "ContainerApp",
   DevWorkstation: "DevWorkstation",
+  ComputeDock: "ComputeDock",
+  HfVirtualMachine: "HfVirtualMachine",
+  HfVolume: "HfVolume",
 } as const;
 export type VolumeBackupSourceKind =
   (typeof VolumeBackupSourceKind)[keyof typeof VolumeBackupSourceKind];

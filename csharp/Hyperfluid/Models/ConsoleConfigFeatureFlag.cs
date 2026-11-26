@@ -101,6 +101,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>red_team_enabled</c></summary>
     public static ConsoleConfigFeatureFlag RedTeamEnabled { get; } = new("red_team_enabled");
 
+    /// <summary><c>show_signup_page</c></summary>
+    public static ConsoleConfigFeatureFlag ShowSignupPage { get; } = new("show_signup_page");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -133,7 +136,8 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "source_control_enabled"
                 or "ai_gateway_enabled"
                 or "rabbitmq_enabled"
-                or "red_team_enabled";
+                or "red_team_enabled"
+                or "show_signup_page";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -227,6 +231,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>red_team_enabled</c></summary>
         public const string RedTeamEnabled = "red_team_enabled";
+
+        /// <summary><c>show_signup_page</c></summary>
+        public const string ShowSignupPage = "show_signup_page";
     }
 
     static ConsoleConfigFeatureFlag IStringEnum<ConsoleConfigFeatureFlag>.FromValue(string value) => new(value);

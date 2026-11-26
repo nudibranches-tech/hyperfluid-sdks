@@ -9,6 +9,10 @@ import {
 } from "../decode.js";
 import { type AutoSuspendInput, AutoSuspendInputSerializer } from "./autoSuspendInput.js";
 import { type PartitionInput, PartitionInputSerializer } from "./partitionInput.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 
 export interface PatchComputeDockCrdRequestBody {
   autoSuspend?: AutoSuspendInput | null | undefined;
@@ -33,6 +37,7 @@ export interface PatchComputeDockCrdRequestBody {
   tags?: string[] | null | undefined;
   /** Replace the Slinky image tag. `None` leaves it as-is. */
   version?: string | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `PatchComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -48,6 +53,7 @@ export const PatchComputeDockCrdRequestBodySerializer = {
         "partitions",
         "tags",
         "version",
+        "volume_backup",
       ]),
       autoSuspend:
         json["auto_suspend"] != null
@@ -88,6 +94,13 @@ export const PatchComputeDockCrdRequestBodySerializer = {
         json["version"] != null
           ? decodeString(json["version"], path, "version")
           : json["version"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -101,6 +114,7 @@ export const PatchComputeDockCrdRequestBodySerializer = {
         "partitions",
         "tags",
         "version",
+        "volumeBackup",
       ]),
       auto_suspend:
         value.autoSuspend != null
@@ -115,6 +129,10 @@ export const PatchComputeDockCrdRequestBodySerializer = {
           : value.partitions,
       tags: value.tags,
       version: value.version,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

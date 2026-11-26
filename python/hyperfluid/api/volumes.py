@@ -10,6 +10,7 @@ from .. import models as _models
 from ..models import (
     CreateVolumeCrdRequestBody,
     PatchVolumeCrdRequestBody,
+    VolumeBackupInput,
     VolumeResponse,
     VolumesPage,
 )
@@ -34,7 +35,9 @@ from .common import (
 )
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        VolumeBackupInputParam,
+    )
 
 
 class AsyncVolumes(ApiBaseAsync):
@@ -112,6 +115,10 @@ class AsyncVolumes(ApiBaseAsync):
         size_gib: int,
         description: str | None | Unset = UNSET,
         volume_backend: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -142,6 +149,7 @@ class AsyncVolumes(ApiBaseAsync):
                         name=name,
                         size_gib=size_gib,
                         volume_backend=volume_backend,
+                        volume_backup=volume_backup,
                     ),
                     CreateVolumeCrdRequestBody,
                 ),
@@ -363,6 +371,10 @@ class Volumes(ApiBaseSync):
         size_gib: int,
         description: str | None | Unset = UNSET,
         volume_backend: str | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -393,6 +405,7 @@ class Volumes(ApiBaseSync):
                         name=name,
                         size_gib=size_gib,
                         volume_backend=volume_backend,
+                        volume_backup=volume_backup,
                     ),
                     CreateVolumeCrdRequestBody,
                 ),

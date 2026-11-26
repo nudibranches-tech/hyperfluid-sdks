@@ -25,7 +25,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}]"#,
+        r#"[{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}]"#,
     );
     client
         .volume_backups()
@@ -44,7 +44,7 @@ async fn create() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}"#,
+        r#"{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}"#,
     );
     client
         .volume_backups()
@@ -63,7 +63,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}"#,
+        r#"{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}"#,
     );
     client
         .volume_backups()
@@ -82,7 +82,7 @@ async fn list_organization_harbor_volume_restores() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}]"#,
+        r#"[{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}]"#,
     );
     client
         .volume_backups()
@@ -101,9 +101,9 @@ async fn create_organization_harbor_volume_restore() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}"#,
+        r#"{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}"#,
     );
-    client.volume_backups().create_organization_harbor_volume_restore("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), decode::<hyperfluid::models::CreateVolumeRestoreRequest>(r#"{"backup_name":"sample","consumer_kind":"DevWorkstation","consumer_name":"sample","mode":"NewClaim"}"#)).await.unwrap();
+    client.volume_backups().create_organization_harbor_volume_restore("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), decode::<hyperfluid::models::CreateVolumeRestoreRequest>(r#"{"backup_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","mode":"NewClaim"}"#)).await.unwrap();
     assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/volume-restores"]);
 }
 
@@ -112,7 +112,7 @@ async fn retrieve_organization_harbor_volume_restore() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}"#,
+        r#"{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}"#,
     );
     client
         .volume_backups()

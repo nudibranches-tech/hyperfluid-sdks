@@ -139,6 +139,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag RED_TEAM_ENABLED =
             new ConsoleConfigFeatureFlag("red_team_enabled", Value.RED_TEAM_ENABLED);
 
+    /** The value {@code "show_signup_page"}. */
+    public static final ConsoleConfigFeatureFlag SHOW_SIGNUP_PAGE =
+            new ConsoleConfigFeatureFlag("show_signup_page", Value.SHOW_SIGNUP_PAGE);
+
     private static final Map<String, ConsoleConfigFeatureFlag> constants =
             Map.ofEntries(
                     Map.entry("show_demo_banner", SHOW_DEMO_BANNER),
@@ -170,7 +174,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("source_control_enabled", SOURCE_CONTROL_ENABLED),
                     Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
                     Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED),
-                    Map.entry("red_team_enabled", RED_TEAM_ENABLED));
+                    Map.entry("red_team_enabled", RED_TEAM_ENABLED),
+                    Map.entry("show_signup_page", SHOW_SIGNUP_PAGE));
 
     private final String value;
     private final Value variant;
@@ -317,7 +322,9 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         /** The {@code RABBITMQ_ENABLED} constant. */
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
-        RED_TEAM_ENABLED
+        RED_TEAM_ENABLED,
+        /** The {@code SHOW_SIGNUP_PAGE} constant. */
+        SHOW_SIGNUP_PAGE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -382,6 +389,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code SHOW_SIGNUP_PAGE} constant. */
+        SHOW_SIGNUP_PAGE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

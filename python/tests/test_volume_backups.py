@@ -31,7 +31,7 @@ class VolumeBackupsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}]',
+            '[{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}]',
         )
         call(
             client.volume_backups.list,
@@ -49,7 +49,7 @@ class VolumeBackupsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
+            '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
         )
         call(
             client.volume_backups.create,
@@ -68,7 +68,7 @@ class VolumeBackupsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
+            '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
         )
         call(
             client.volume_backups.retrieve,
@@ -87,7 +87,7 @@ class VolumeBackupsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}]',
+            '[{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}]',
         )
         call(
             client.volume_backups.list_organization_harbor_volume_restores,
@@ -105,7 +105,7 @@ class VolumeBackupsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
+            '{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
         )
         call(
             client.volume_backups.create_organization_harbor_volume_restore,
@@ -113,7 +113,7 @@ class VolumeBackupsTest(unittest.TestCase):
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 CreateVolumeRestoreRequest,
-                '{"backup_name":"sample","consumer_kind":"DevWorkstation","consumer_name":"sample","mode":"NewClaim"}',
+                '{"backup_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","mode":"NewClaim"}',
             ),
         )
         self.assertEqual(
@@ -127,7 +127,7 @@ class VolumeBackupsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
+            '{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
         )
         call(
             client.volume_backups.retrieve_organization_harbor_volume_restore,

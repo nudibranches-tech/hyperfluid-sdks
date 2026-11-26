@@ -33,12 +33,22 @@ public final class VolumeBackupPointOrigin implements ToQueryParam {
     public static final VolumeBackupPointOrigin FINAL =
             new VolumeBackupPointOrigin("Final", Value.FINAL);
 
+    /** The value {@code "PreUpdate"}. */
+    public static final VolumeBackupPointOrigin PRE_UPDATE =
+            new VolumeBackupPointOrigin("PreUpdate", Value.PRE_UPDATE);
+
+    /** The value {@code "Stopped"}. */
+    public static final VolumeBackupPointOrigin STOPPED =
+            new VolumeBackupPointOrigin("Stopped", Value.STOPPED);
+
     private static final Map<String, VolumeBackupPointOrigin> constants =
             Map.ofEntries(
                     Map.entry("Scheduled", SCHEDULED),
                     Map.entry("Manual", MANUAL),
                     Map.entry("PreRestore", PRE_RESTORE),
-                    Map.entry("Final", FINAL));
+                    Map.entry("Final", FINAL),
+                    Map.entry("PreUpdate", PRE_UPDATE),
+                    Map.entry("Stopped", STOPPED));
 
     private final String value;
     private final Value variant;
@@ -133,7 +143,11 @@ public final class VolumeBackupPointOrigin implements ToQueryParam {
         /** The {@code PRE_RESTORE} constant. */
         PRE_RESTORE,
         /** The {@code FINAL} constant. */
-        FINAL
+        FINAL,
+        /** The {@code PRE_UPDATE} constant. */
+        PRE_UPDATE,
+        /** The {@code STOPPED} constant. */
+        STOPPED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -146,6 +160,10 @@ public final class VolumeBackupPointOrigin implements ToQueryParam {
         PRE_RESTORE,
         /** The {@code FINAL} constant. */
         FINAL,
+        /** The {@code PRE_UPDATE} constant. */
+        PRE_UPDATE,
+        /** The {@code STOPPED} constant. */
+        STOPPED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

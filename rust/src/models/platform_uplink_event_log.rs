@@ -11,9 +11,13 @@ use super::{
 pub struct PlatformUplinkEventLog {
     pub action: PlatformUplinkAction,
 
-    /// The admin's email (fallback: subject), or the uplink's ServiceAccount
-    /// username as the token review reported it.
+    /// The platform admin's validated token subject (`sub`), or the uplink's
+    /// ServiceAccount username as the token review reported it.
     pub actor: String,
+
+    /// The platform admin's email when the token carries one: informational,
+    /// the IdP lets the user change it. Never set for an uplink or the console.
+    pub actor_email: Option<String>,
 
     pub actor_kind: PlatformUplinkActorKind,
 
@@ -65,6 +69,7 @@ impl PlatformUplinkEventLog {
         Self {
             action: action.into(),
             actor: actor.into(),
+            actor_email: None,
             actor_kind: actor_kind.into(),
             close_code: None,
             data_class: None,
@@ -91,42 +96,44 @@ impl crate::models::codec::Decode for PlatformUplinkEventLog {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("action")?;
         let field_1 = fields.required("actor")?;
-        let field_2 = fields.required("actor_kind")?;
-        let field_3 = fields.optional("close_code")?;
-        let field_4 = fields.optional("data_class")?;
-        let field_5 = fields.optional("data_classes")?;
-        let field_6 = fields.optional("day")?;
-        let field_7 = fields.optional("endpoint_host")?;
-        let field_8 = fields.optional("generation")?;
-        let field_9 = fields.optional("key_id")?;
-        let field_10 = fields.optional("line_count")?;
-        let field_11 = fields.optional("organization_count")?;
-        let field_12 = fields.optional("organization_scope")?;
-        let field_13 = fields.optional("part_count")?;
-        let field_14 = fields.optional("reason")?;
-        let field_15 = fields.optional("revision")?;
-        let field_16 = fields.required("uplink")?;
-        let field_17 = fields.optional("uplink_uid")?;
+        let field_2 = fields.optional("actor_email")?;
+        let field_3 = fields.required("actor_kind")?;
+        let field_4 = fields.optional("close_code")?;
+        let field_5 = fields.optional("data_class")?;
+        let field_6 = fields.optional("data_classes")?;
+        let field_7 = fields.optional("day")?;
+        let field_8 = fields.optional("endpoint_host")?;
+        let field_9 = fields.optional("generation")?;
+        let field_10 = fields.optional("key_id")?;
+        let field_11 = fields.optional("line_count")?;
+        let field_12 = fields.optional("organization_count")?;
+        let field_13 = fields.optional("organization_scope")?;
+        let field_14 = fields.optional("part_count")?;
+        let field_15 = fields.optional("reason")?;
+        let field_16 = fields.optional("revision")?;
+        let field_17 = fields.required("uplink")?;
+        let field_18 = fields.optional("uplink_uid")?;
         let rest = fields.rest()?;
         Ok(Self {
             action: field_0,
             actor: field_1,
-            actor_kind: field_2,
-            close_code: field_3,
-            data_class: field_4,
-            data_classes: field_5,
-            day: field_6,
-            endpoint_host: field_7,
-            generation: field_8,
-            key_id: field_9,
-            line_count: field_10,
-            organization_count: field_11,
-            organization_scope: field_12,
-            part_count: field_13,
-            reason: field_14,
-            revision: field_15,
-            uplink: field_16,
-            uplink_uid: field_17,
+            actor_email: field_2,
+            actor_kind: field_3,
+            close_code: field_4,
+            data_class: field_5,
+            data_classes: field_6,
+            day: field_7,
+            endpoint_host: field_8,
+            generation: field_9,
+            key_id: field_10,
+            line_count: field_11,
+            organization_count: field_12,
+            organization_scope: field_13,
+            part_count: field_14,
+            reason: field_15,
+            revision: field_16,
+            uplink: field_17,
+            uplink_uid: field_18,
             extra: rest,
         })
     }
@@ -139,6 +146,7 @@ impl crate::models::codec::Encode for PlatformUplinkEventLog {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("action", &self.action)?;
         out.put("actor", &self.actor)?;
+        crate::models::codec::put_some(out, "actor_email", &self.actor_email)?;
         out.put("actor_kind", &self.actor_kind)?;
         crate::models::codec::put_some(out, "close_code", &self.close_code)?;
         crate::models::codec::put_some(out, "data_class", &self.data_class)?;

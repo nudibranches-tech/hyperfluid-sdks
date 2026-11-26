@@ -11,9 +11,13 @@ import "encoding/json"
 type PlatformUplinkEventLog struct {
 	Action PlatformUplinkAction `json:"action"`
 
-	// The admin's email (fallback: subject), or the uplink's ServiceAccount
-	// username as the token review reported it.
+	// The platform admin's validated token subject (`sub`), or the uplink's
+	// ServiceAccount username as the token review reported it.
 	Actor string `json:"actor"`
+
+	// The platform admin's email when the token carries one: informational,
+	// the IdP lets the user change it. Never set for an uplink or the console.
+	ActorEmail *string `json:"actor_email,omitempty"`
 
 	ActorKind PlatformUplinkActorKind `json:"actor_kind"`
 
@@ -64,7 +68,7 @@ func (v *PlatformUplinkEventLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "action", "actor", "actor_kind", "close_code", "data_class", "data_classes", "day", "endpoint_host", "generation", "key_id", "line_count", "organization_count", "organization_scope", "part_count", "reason", "revision", "uplink", "uplink_uid")
+	v.ExtraFields = extraFields(fields, "action", "actor", "actor_email", "actor_kind", "close_code", "data_class", "data_classes", "day", "endpoint_host", "generation", "key_id", "line_count", "organization_count", "organization_scope", "part_count", "reason", "revision", "uplink", "uplink_uid")
 	return nil
 }
 

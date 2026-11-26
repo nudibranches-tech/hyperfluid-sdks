@@ -27,7 +27,7 @@ test("volume_backups.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}]',
+    body: '[{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}]',
   });
   await client.volumeBackups.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -42,7 +42,7 @@ test("volume_backups.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
+    body: '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
   });
   await client.volumeBackups.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -58,7 +58,7 @@ test("volume_backups.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Final","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
+    body: '{"claim_name":"sample","in_flight":false,"name":"sample","origin":"Stopped","source_kind":"DevWorkstation","source_name":"sample","workspace":false}',
   });
   await client.volumeBackups.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -74,7 +74,7 @@ test("volume_backups.list_organization_harbor_volume_restores", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}]',
+    body: '[{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}]',
   });
   await client.volumeBackups.listOrganizationHarborVolumeRestores(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -89,14 +89,14 @@ test("volume_backups.create_organization_harbor_volume_restore", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
+    body: '{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
   });
   await client.volumeBackups.createOrganizationHarborVolumeRestore(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateVolumeRestoreRequestSerializer.parse(
       parseJson(
-        '{"backup_name":"sample","consumer_kind":"DevWorkstation","consumer_name":"sample","mode":"NewClaim"}'
+        '{"backup_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","mode":"NewClaim"}'
       )
     )
   );
@@ -109,7 +109,7 @@ test("volume_backups.retrieve_organization_harbor_volume_restore", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"backup_name":"sample","claim_name":"sample","consumer_kind":"ContainerApp","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
+    body: '{"backup_name":"sample","claim_name":"sample","consumer_kind":"HfVolume","consumer_name":"sample","hold_retained":true,"in_flight":false,"mode":"InPlace","name":"sample","workspace":true}',
   });
   await client.volumeBackups.retrieveOrganizationHarborVolumeRestore(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

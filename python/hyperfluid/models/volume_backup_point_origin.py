@@ -11,9 +11,11 @@ class VolumeBackupPointOrigin(StrEnum):
     MANUAL = "Manual"
     PRE_RESTORE = "PreRestore"
     FINAL = "Final"
+    PRE_UPDATE = "PreUpdate"
+    STOPPED = "Stopped"
 
 
 VolumeBackupPointOriginLiteral: t.TypeAlias = t.Literal[
-    "Scheduled", "Manual", "PreRestore", "Final"
+    "Scheduled", "Manual", "PreRestore", "Final", "PreUpdate", "Stopped"
 ]
 """The values of :class:`VolumeBackupPointOrigin`, which arguments take as plain strings too."""

@@ -12,14 +12,20 @@ type VolumeBackupSourceKind string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	VolumeBackupSourceKindContainerApp   VolumeBackupSourceKind = "ContainerApp"
-	VolumeBackupSourceKindDevWorkstation VolumeBackupSourceKind = "DevWorkstation"
+	VolumeBackupSourceKindContainerApp     VolumeBackupSourceKind = "ContainerApp"
+	VolumeBackupSourceKindDevWorkstation   VolumeBackupSourceKind = "DevWorkstation"
+	VolumeBackupSourceKindComputeDock      VolumeBackupSourceKind = "ComputeDock"
+	VolumeBackupSourceKindHfVirtualMachine VolumeBackupSourceKind = "HfVirtualMachine"
+	VolumeBackupSourceKindHfVolume         VolumeBackupSourceKind = "HfVolume"
 )
 
 // AllVolumeBackupSourceKindValues lists every VolumeBackupSourceKind value known to this SDK version.
 var AllVolumeBackupSourceKindValues = []VolumeBackupSourceKind{
 	VolumeBackupSourceKindContainerApp,
 	VolumeBackupSourceKindDevWorkstation,
+	VolumeBackupSourceKindComputeDock,
+	VolumeBackupSourceKindHfVirtualMachine,
+	VolumeBackupSourceKindHfVolume,
 }
 
 // String returns the wire representation of the value.
