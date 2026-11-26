@@ -22598,7 +22598,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or `volume_backup.enabled: false` while the `volume_backups_required` security rule is on",
             "content": {
               "application/json": {
                 "schema": {
@@ -27273,7 +27273,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
+            "description": "Organization capacity quota exceeded, the volume backend is not granted to the environment, or `volume_backup.enabled: false` while the `volume_backups_required` security rule is on",
             "content": {
               "application/json": {
                 "schema": {
@@ -34531,7 +34531,7 @@
             }
           },
           "403": {
-            "description": "A service account attached to a workstation or an agent cannot declare a virtual machine's ports, or `port_forward: true` while port forwarding is disabled (code `PORT_FORWARD_DISABLED`)",
+            "description": "A service account attached to a workstation or an agent cannot declare a virtual machine's ports, `port_forward: true` while port forwarding is disabled (code `PORT_FORWARD_DISABLED`), or `volume_backup.enabled: false` while the `volume_backups_required` security rule is on",
             "content": {
               "application/json": {
                 "schema": {
@@ -69243,7 +69243,8 @@
           "source_control_enabled",
           "ai_gateway_enabled",
           "rabbitmq_enabled",
-          "red_team_enabled"
+          "red_team_enabled",
+          "show_signup_page"
         ]
       },
       "ConsoleSessionPhase": {
@@ -71259,6 +71260,10 @@
           "volume_backend": {
             "type": "string",
             "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for\n`/home`, which needs `ReadWriteMany`. Absent, the platform resolves\nthe default when the dock is reconciled and nothing is stored. Mutually\nexclusive with `home_storage_class`; `403` when the backend is not\ngranted to the environment, `422` when it is not ready or is not\n`ReadWriteMany`.",
+            "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
             "nullable": true
           }
         }
@@ -74176,6 +74181,10 @@
             "type": "string",
             "description": "Name of a secret-manager entry holding cloud-init user-data. Consumed\nonce at first boot, so it cannot be changed afterwards.",
             "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
+            "nullable": true
           }
         }
       },
@@ -74245,6 +74254,10 @@
           "volume_backend": {
             "type": "string",
             "description": "The volume backend to place the volume on. Absent lets the platform\nchoose (the environment, organization or platform default).",
+            "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
             "nullable": true
           }
         }
@@ -88966,6 +88979,10 @@
             "type": "string",
             "description": "Replace the Slinky image tag. `None` leaves it as-is.",
             "nullable": true
+          },
+          "volume_backup": {
+            "$ref": "#/components/schemas/VolumeBackupInput",
+            "nullable": true
           }
         }
       },
@@ -90598,7 +90615,7 @@
       },
       "PlatformAdminActionLog": {
         "type": "object",
-        "description": "Audit payload for a cockpit mutation. `actor` is the platform admin's\nemail (fallback: Keycloak sub); `action` is a stable machine key\n(`quota_profile_assigned`, `custom_limits_updated`, `feature_override_set`,\n`feature_override_cleared`); `details` carries the action-specific payload\nas string key/values (new plan slug, the limits written, the flag…) —\nstringly-typed so the event enum keeps its `Eq` derive.",
+        "description": "Audit payload for a cockpit mutation. `actor` is the platform admin's\nvalidated token subject (`sub`); the email, when the token carries one, is\nbeside it in `actor_email`. Rows written before `actor_email` existed hold\nthe email (or the subject) in `actor` and no `actor_email`, and so do the rows of the\ninternal CVE policy routes until #5896; `action` is a stable machine key\n(`quota_profile_assigned`, `custom_limits_updated`, `feature_override_set`,\n`feature_override_cleared`); `details` carries the action-specific payload\nas string key/values (new plan slug, the limits written, the flag…) —\nstringly-typed so the event enum keeps its `Eq` derive.",
         "required": [
           "actor",
           "action",
@@ -90610,6 +90627,11 @@
           },
           "actor": {
             "type": "string"
+          },
+          "actor_email": {
+            "type": "string",
+            "description": "The platform admin's email when the token carries one: informational,\nthe IdP lets the user change it.",
+            "nullable": true
           },
           "details": {
             "type": "object"
@@ -90673,7 +90695,12 @@
           },
           "actor": {
             "type": "string",
-            "description": "The admin's email (fallback: subject), or the uplink's ServiceAccount\nusername as the token review reported it."
+            "description": "The platform admin's validated token subject (`sub`), or the uplink's\nServiceAccount username as the token review reported it."
+          },
+          "actor_email": {
+            "type": "string",
+            "description": "The platform admin's email when the token carries one: informational,\nthe IdP lets the user change it. Never set for an uplink or the console.",
+            "nullable": true
           },
           "actor_kind": {
             "$ref": "#/components/schemas/PlatformUplinkActorKind"
@@ -103769,7 +103796,9 @@
           "Scheduled",
           "Manual",
           "PreRestore",
-          "Final"
+          "Final",
+          "PreUpdate",
+          "Stopped"
         ]
       },
       "VolumeBackupPointPhase": {
@@ -103876,7 +103905,10 @@
         "description": "What a volume belongs to.",
         "enum": [
           "ContainerApp",
-          "DevWorkstation"
+          "DevWorkstation",
+          "ComputeDock",
+          "HfVirtualMachine",
+          "HfVolume"
         ]
       },
       "VolumeBackupUncoveredReason": {
