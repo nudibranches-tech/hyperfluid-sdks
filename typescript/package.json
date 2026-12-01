@@ -1,6 +1,6 @@
 {
   "name": "hyperfluid",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "description": "Hyperfluid API client",
   "license": "Apache-2.0",
   "repository": {
