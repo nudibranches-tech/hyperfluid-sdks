@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestNetworkMap_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"collector":{"lost_events":-9007199254740993,"refused_edges":9007199254740993,"state":"healthy","uncovered_secs":-9007199254740993},"edges":[{"cuttable":false,"destination":"sample","direction":"internal","first_seen":"2024-03-15T10:30:45.123+02:00","flow_count":9007199254740993,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","last_seen":"2024-03-15T10:30:45.123+02:00","protocol":"ICMP","source":"sample","verdict":"dropped"}],"nodes":[{"anonymous":false,"id":"sample","kind":"platform","label":"sample"}],"since":"2024-03-15T10:30:45.123+02:00","truncated":false}`)
+	client, requests := mock(200, "application/json", `{"collector":{"lost_events":-9007199254740993,"refused_edges":9007199254740993,"state":"healthy","uncovered_secs":-9007199254740993},"edges":[{"cuttable":true,"destination":"sample","direction":"ingress","first_seen":"2024-03-15T10:30:45.123+02:00","flow_count":9007199254740993,"id":"00000000-0000-0000-0000-000000000000","last_seen":"2023-12-31T23:59:59.999-05:30","protocol":"SCTP","source":"sample","verdict":"dropped"}],"nodes":[{"anonymous":false,"id":"sample","kind":"gateway","label":"sample"}],"since":"2024-03-15T10:30:45.123+02:00","truncated":false}`)
 	call(t, client.NetworkMap().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-map")
 }

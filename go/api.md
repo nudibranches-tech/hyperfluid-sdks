@@ -1659,6 +1659,7 @@ in the `hyperfluid` package.
 | --- | --- | --- |
 | `client.NetworkMap().Edges().Cut(ctx, organizationID uuid.UUID, harborID uuid.UUID, edgeID uuid.UUID, edgeActionBody EdgeActionBody) (*EdgeActionResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut` | [`EdgeActionResponse`](edge_action_response.go) |
 | `client.NetworkMap().Edges().Restore(ctx, organizationID uuid.UUID, harborID uuid.UUID, edgeID uuid.UUID, edgeActionBody EdgeActionBody) (*EdgeActionResponse, error)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore` | [`EdgeActionResponse`](edge_action_response.go) |
+| `client.NetworkMap().Edges().RetrieveTraffic(ctx, organizationID uuid.UUID, harborID uuid.UUID, edgeID uuid.UUID, options *NetworkMapEdgesRetrieveTrafficOptions) (*EdgeTrafficResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` | [`EdgeTrafficResponse`](edge_traffic_response.go) |
 
 ## Nextflow
 

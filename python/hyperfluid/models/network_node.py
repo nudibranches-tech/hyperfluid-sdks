@@ -9,6 +9,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .network_node_kind import NetworkNodeKind
+    from .platform_role import PlatformRole
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -34,9 +35,31 @@ class NetworkNode(BaseModel):
 
     cidr: str | None = None
 
+    component: str | None = None
+    """Platform nodes only: a stable key of the component (`metrics_scraper`,
+    `kubelet`…), for translation. Unknown values are possible in later
+    releases: fall back to `display_name`."""
+
+    display_name: str | None = None
+    """Platform nodes only: an English human name ("Metrics scraper"), for
+    clients without i18n."""
+
+    exposed: bool | None = None
+    """Resource nodes only: the resource has an internet-facing endpoint."""
+
     fqdn: str | None = None
 
     harbor_id: UUID | None = None
+
+    identity: str | None = None
+    """Platform nodes only: the raw identity as the lens subtitle shows it:
+    `reserved:host`, `<namespace>/<workload>`, `<namespace>/<Kind>/<name>`."""
+
+    replicas: int | None = None
+    """Platform nodes only: the distinct raw pod identities folded into this
+    node; `None` when there is one. Counts pods seen in the window, not live
+    replicas, and only rows stored under a pod name (before the write-time
+    normalisation): a row stored under its workload counts no pod."""
 
     resource_id: UUID | None = None
     """The console id of the resource, for its detail page. `None` for a kind
@@ -47,3 +70,5 @@ class NetworkNode(BaseModel):
     `ManagedPostgreSQL`, `HfVirtualMachine`…)."""
 
     resource_name: str | None = None
+
+    role: PlatformRole | None = None

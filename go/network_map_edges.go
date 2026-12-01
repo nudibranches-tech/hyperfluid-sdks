@@ -9,6 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
+// NetworkMapEdgesRetrieveTrafficOptions carries the optional query and header parameters of
+// [NetworkMapEdges.RetrieveTraffic]. Leave a field nil to omit it.
+type NetworkMapEdgesRetrieveTrafficOptions struct {
+	// The window, in seconds: 3600, 86400 (the default), 604800 or 2592000
+	// (30 days, the metrics retention). Anything else is a 400.
+	SinceSecs *int64
+}
+
 // NetworkMapEdges groups the network map edges operations of the Hyperfluid API.
 type NetworkMapEdges struct {
 	client *Client
@@ -56,6 +64,35 @@ func (a *NetworkMapEdges) Restore(ctx context.Context, organizationID uuid.UUID,
 	}
 	req.SetJSONBody(edgeActionBody)
 	var out EdgeActionResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveTraffic sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic.
+//
+// The traffic of one edge over a window: forwarded and dropped flows a second,
+// their totals, and why flows were dropped.
+//
+// `scope` says what the series count: `pair` when both ends are workloads,
+// `source_to_world` for an app's flows to the internet, and `unsupported` (an
+// empty series) when an end cannot be named to the caller. `available: false`
+// means the metrics store did not answer, which is not the same as no traffic.
+func (a *NetworkMapEdges) RetrieveTraffic(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, edgeID uuid.UUID, options *NetworkMapEdgesRetrieveTrafficOptions, opts ...RequestOption) (*EdgeTrafficResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("edge_id", edgeID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.SinceSecs != nil {
+		req.SetQueryParam("since_secs", formatInt(*options.SinceSecs))
+	}
+	var out EdgeTrafficResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

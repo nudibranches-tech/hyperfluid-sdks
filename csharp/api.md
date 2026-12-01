@@ -1652,6 +1652,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | --- | --- | --- |
 | `Task<EdgeActionResponse> client.NetworkMap.Edges.CutAsync(Guid organizationId, Guid harborId, Guid edgeId, EdgeActionBody edgeActionBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut` | [`EdgeActionResponse`](Hyperfluid/Models/EdgeActionResponse.cs) |
 | `Task<EdgeActionResponse> client.NetworkMap.Edges.RestoreAsync(Guid organizationId, Guid harborId, Guid edgeId, EdgeActionBody edgeActionBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore` | [`EdgeActionResponse`](Hyperfluid/Models/EdgeActionResponse.cs) |
+| `Task<EdgeTrafficResponse> client.NetworkMap.Edges.RetrieveTrafficAsync(Guid organizationId, Guid harborId, Guid edgeId, NetworkMapEdgesRetrieveTrafficOptions? options)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` | [`EdgeTrafficResponse`](Hyperfluid/Models/EdgeTrafficResponse.cs) |
 
 ## Nextflow
 

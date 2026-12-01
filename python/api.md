@@ -1646,7 +1646,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.network_map.retrieve(organization_id: UUID, harbor_id: UUID, *, since_secs=..., direction=..., verdict=..., external_only=..., resource_kind=..., resource_name=...) -> NetworkMapResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map` | [`NetworkMapResponse`](hyperfluid/models/network_map_response.py) |
+| `client.network_map.retrieve(organization_id: UUID, harbor_id: UUID, *, since_secs=..., direction=..., verdict=..., external_only=..., resource_kind=..., resource_name=..., include_declared=...) -> NetworkMapResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map` | [`NetworkMapResponse`](hyperfluid/models/network_map_response.py) |
 
 ### Network map edges
 
@@ -1656,6 +1656,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | --- | --- | --- |
 | `client.network_map.edges.cut(organization_id: UUID, harbor_id: UUID, edge_id: UUID, *, reason: str) -> EdgeActionResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut` | [`EdgeActionResponse`](hyperfluid/models/edge_action_response.py) |
 | `client.network_map.edges.restore(organization_id: UUID, harbor_id: UUID, edge_id: UUID, *, reason: str) -> EdgeActionResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore` | [`EdgeActionResponse`](hyperfluid/models/edge_action_response.py) |
+| `client.network_map.edges.retrieve_traffic(organization_id: UUID, harbor_id: UUID, edge_id: UUID, *, since_secs=...) -> EdgeTrafficResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` | [`EdgeTrafficResponse`](hyperfluid/models/edge_traffic_response.py) |
 
 ## Nextflow
 

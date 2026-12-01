@@ -185,6 +185,10 @@ public final class NetworkMap {
         if (value6 != null) {
             url.addQueryParameter("resource_name", value6);
         }
+        Boolean value7 = options.includeDeclared().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("include_declared", Utils.serializeQueryParam(value7));
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
                 .options(requestOptions)

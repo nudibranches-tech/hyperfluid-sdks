@@ -15,6 +15,7 @@ public final class NetworkMapRetrieveOptions {
     private final Boolean externalOnly;
     private final String resourceKind;
     private final String resourceName;
+    private final Boolean includeDeclared;
 
     private NetworkMapRetrieveOptions(Builder builder) {
         this.sinceSecs = builder.sinceSecs;
@@ -23,6 +24,7 @@ public final class NetworkMapRetrieveOptions {
         this.externalOnly = builder.externalOnly;
         this.resourceKind = builder.resourceKind;
         this.resourceName = builder.resourceName;
+        this.includeDeclared = builder.includeDeclared;
     }
 
     /**
@@ -56,6 +58,7 @@ public final class NetworkMapRetrieveOptions {
         builder.externalOnly = externalOnly;
         builder.resourceKind = resourceKind;
         builder.resourceName = resourceName;
+        builder.includeDeclared = includeDeclared;
         return builder;
     }
 
@@ -116,6 +119,18 @@ public final class NetworkMapRetrieveOptions {
         return Optional.ofNullable(resourceName);
     }
 
+    /**
+     * Adds the declared links that no observed edge matches, as edges with <code>observed: false
+     * </code>. Default <code>false</code>. Honoured only for a caller who holds <code>
+     * ServiceLinkRead</code> on the environment, and only without <code>verdict</code> or <code>
+     * external_only</code>, and with <code>direction</code> unset or <code>internal</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> includeDeclared() {
+        return Optional.ofNullable(includeDeclared);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -130,13 +145,20 @@ public final class NetworkMapRetrieveOptions {
                 && Objects.equals(verdict, that.verdict)
                 && Objects.equals(externalOnly, that.externalOnly)
                 && Objects.equals(resourceKind, that.resourceKind)
-                && Objects.equals(resourceName, that.resourceName);
+                && Objects.equals(resourceName, that.resourceName)
+                && Objects.equals(includeDeclared, that.includeDeclared);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                sinceSecs, direction, verdict, externalOnly, resourceKind, resourceName);
+                sinceSecs,
+                direction,
+                verdict,
+                externalOnly,
+                resourceKind,
+                resourceName,
+                includeDeclared);
     }
 
     @Override
@@ -154,6 +176,8 @@ public final class NetworkMapRetrieveOptions {
                 + resourceKind
                 + ", resourceName="
                 + resourceName
+                + ", includeDeclared="
+                + includeDeclared
                 + "}";
     }
 
@@ -165,6 +189,7 @@ public final class NetworkMapRetrieveOptions {
         private Boolean externalOnly;
         private String resourceKind;
         private String resourceName;
+        private Boolean includeDeclared;
 
         private Builder() {}
 
@@ -234,6 +259,21 @@ public final class NetworkMapRetrieveOptions {
          */
         public Builder resourceName(String resourceName) {
             this.resourceName = resourceName;
+            return this;
+        }
+
+        /**
+         * Adds the declared links that no observed edge matches, as edges with <code>
+         * observed: false</code>. Default <code>false</code>. Honoured only for a caller who holds
+         * <code>ServiceLinkRead</code> on the environment, and only without <code>verdict</code> or
+         * <code>external_only</code>, and with <code>direction</code> unset or <code>internal
+         * </code>.
+         *
+         * @param includeDeclared the value, null to leave it out
+         * @return this builder
+         */
+        public Builder includeDeclared(Boolean includeDeclared) {
+            this.includeDeclared = includeDeclared;
             return this;
         }
 

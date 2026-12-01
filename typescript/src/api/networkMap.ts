@@ -31,6 +31,13 @@ export interface NetworkMapRetrieveOptions {
    */
   resourceKind?: string | undefined;
   resourceName?: string | undefined;
+  /**
+   * Adds the declared links that no observed edge matches, as edges with
+   * `observed: false`. Default `false`. Honoured only for a caller who holds
+   * `ServiceLinkRead` on the environment, and only without `verdict` or
+   * `external_only`, and with `direction` unset or `internal`.
+   */
+  includeDeclared?: boolean | undefined;
 }
 
 /** The network map operations, reached through the client's `networkMap`. */
@@ -73,6 +80,7 @@ export class NetworkMap {
     request.setQueryParam("external_only", options?.externalOnly);
     request.setQueryParam("resource_kind", options?.resourceKind);
     request.setQueryParam("resource_name", options?.resourceName);
+    request.setQueryParam("include_declared", options?.includeDeclared);
     return request.send(
       this.requestCtx,
       NetworkMapResponseSerializer.parse,

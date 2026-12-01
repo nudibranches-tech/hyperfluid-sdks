@@ -1657,6 +1657,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | --- | --- | --- |
 | `EdgeActionResponse client.networkMap().edges().cut(UUID organizationId, UUID harborId, UUID edgeId, EdgeActionBody edgeActionBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut` | [`EdgeActionResponse`](src/main/java/cloud/hyperfluid/models/EdgeActionResponse.java) |
 | `EdgeActionResponse client.networkMap().edges().restore(UUID organizationId, UUID harborId, UUID edgeId, EdgeActionBody edgeActionBody)` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore` | [`EdgeActionResponse`](src/main/java/cloud/hyperfluid/models/EdgeActionResponse.java) |
+| `EdgeTrafficResponse client.networkMap().edges().retrieveTraffic(UUID organizationId, UUID harborId, UUID edgeId, [NetworkMapEdgesRetrieveTrafficOptions options])` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` | [`EdgeTrafficResponse`](src/main/java/cloud/hyperfluid/models/EdgeTrafficResponse.java) |
 
 ## Nextflow
 

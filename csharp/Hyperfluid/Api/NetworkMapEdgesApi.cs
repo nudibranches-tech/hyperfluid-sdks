@@ -71,6 +71,34 @@ public interface INetworkMapEdgesApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// The traffic of one edge over a window: forwarded and dropped flows a second,
+    /// their totals, and why flows were dropped.
+    /// </summary>
+    /// <remarks>
+    /// <c>scope</c> says what the series count: <c>pair</c> when both ends are workloads,
+    /// <c>source_to_world</c> for an app's flows to the internet, and <c>unsupported</c> (an
+    /// empty series) when an end cannot be named to the caller. <c>available: false</c>
+    /// means the metrics store did not answer, which is not the same as no traffic.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="edgeId">The <c>edge_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<EdgeTrafficResponse> RetrieveTrafficAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid edgeId,
+        NetworkMapEdgesRetrieveTrafficOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>network_map.edges</c> operations, returning the status and headers of the response with its body.</summary>
@@ -104,6 +132,22 @@ public interface INetworkMapEdgesApiWithRawResponse
         Guid harborId,
         Guid edgeId,
         EdgeActionBody edgeActionBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="INetworkMapEdgesApi.RetrieveTrafficAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="edgeId">The <c>edge_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<EdgeTrafficResponse>> RetrieveTrafficAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid edgeId,
+        NetworkMapEdgesRetrieveTrafficOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -150,6 +194,22 @@ public sealed partial class NetworkMapEdgesApi : INetworkMapEdgesApi
     {
         var response = await WithRawResponse
             .RestoreAsync(organizationId, harborId, edgeId, edgeActionBody, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<EdgeTrafficResponse> RetrieveTrafficAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid edgeId,
+        NetworkMapEdgesRetrieveTrafficOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveTrafficAsync(organizationId, harborId, edgeId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -270,6 +330,57 @@ public sealed class NetworkMapEdgesApiWithRawResponse : INetworkMapEdgesApiWithR
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.EdgeActionResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<EdgeTrafficResponse>> RetrieveTrafficAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid edgeId,
+        NetworkMapEdgesRetrieveTrafficOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var edgeIdSegment = ApiRequest.EncodePathParam(
+            "edge_id",
+            edgeId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/network-map/edges/{edgeIdSegment}/traffic",
+            "network_map_edges.retrieve_traffic"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("since_secs", options?.SinceSecs);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.EdgeTrafficResponse,
             requestOptions,
             cancellationToken
         );

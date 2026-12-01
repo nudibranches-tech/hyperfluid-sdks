@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.EdgeActionBody;
 import cloud.hyperfluid.models.EdgeActionResponse;
+import cloud.hyperfluid.models.EdgeTrafficResponse;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -123,6 +124,104 @@ public final class NetworkMapEdgesAsync {
                 .sendAsync();
     }
 
+    /**
+     * The traffic of one edge over a window: forwarded and dropped flows a second, their totals,
+     * and why flows were dropped. <code>scope</code> says what the series count: <code>pair</code>
+     * when both ends are workloads, <code>source_to_world</code> for an app's flows to the
+     * internet, and <code>unsupported</code> (an empty series) when an end cannot be named to the
+     * caller. <code>available: false</code> means the metrics store did not answer, which is not
+     * the same as no traffic.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param edgeId the {@code edge_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<EdgeTrafficResponse> retrieveTraffic(
+            final UUID organizationId, final UUID harborId, final UUID edgeId) {
+        return retrieveTraffic(
+                organizationId,
+                harborId,
+                edgeId,
+                NetworkMapEdgesRetrieveTrafficOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * The traffic of one edge over a window: forwarded and dropped flows a second, their totals,
+     * and why flows were dropped. <code>scope</code> says what the series count: <code>pair</code>
+     * when both ends are workloads, <code>source_to_world</code> for an app's flows to the
+     * internet, and <code>unsupported</code> (an empty series) when an end cannot be named to the
+     * caller. <code>available: false</code> means the metrics store did not answer, which is not
+     * the same as no traffic.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param edgeId the {@code edge_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<EdgeTrafficResponse> retrieveTraffic(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID edgeId,
+            final NetworkMapEdgesRetrieveTrafficOptions options) {
+        return retrieveTraffic(organizationId, harborId, edgeId, options, RequestOptions.none());
+    }
+
+    /**
+     * The traffic of one edge over a window: forwarded and dropped flows a second, their totals,
+     * and why flows were dropped. <code>scope</code> says what the series count: <code>pair</code>
+     * when both ends are workloads, <code>source_to_world</code> for an app's flows to the
+     * internet, and <code>unsupported</code> (an empty series) when an end cannot be named to the
+     * caller. <code>available: false</code> means the metrics store did not answer, which is not
+     * the same as no traffic.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param edgeId the {@code edge_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<EdgeTrafficResponse> retrieveTraffic(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID edgeId,
+            final RequestOptions requestOptions) {
+        return retrieveTraffic(
+                organizationId,
+                harborId,
+                edgeId,
+                NetworkMapEdgesRetrieveTrafficOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * The traffic of one edge over a window: forwarded and dropped flows a second, their totals,
+     * and why flows were dropped. <code>scope</code> says what the series count: <code>pair</code>
+     * when both ends are workloads, <code>source_to_world</code> for an app's flows to the
+     * internet, and <code>unsupported</code> (an empty series) when an end cannot be named to the
+     * caller. <code>available: false</code> means the metrics store did not answer, which is not
+     * the same as no traffic.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param edgeId the {@code edge_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<EdgeTrafficResponse> retrieveTraffic(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID edgeId,
+            final NetworkMapEdgesRetrieveTrafficOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveTraffic(
+                        organizationId, harborId, edgeId, options, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -212,6 +311,105 @@ public final class NetworkMapEdgesAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeRestore(
                             organizationId, harborId, edgeId, edgeActionBody, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * The traffic of one edge over a window: forwarded and dropped flows a second, their
+         * totals, and why flows were dropped. <code>scope</code> says what the series count: <code>
+         * pair</code> when both ends are workloads, <code>source_to_world</code> for an app's flows
+         * to the internet, and <code>unsupported</code> (an empty series) when an end cannot be
+         * named to the caller. <code>available: false</code> means the metrics store did not
+         * answer, which is not the same as no traffic.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param edgeId the {@code edge_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EdgeTrafficResponse>> retrieveTraffic(
+                final UUID organizationId, final UUID harborId, final UUID edgeId) {
+            return retrieveTraffic(
+                    organizationId,
+                    harborId,
+                    edgeId,
+                    NetworkMapEdgesRetrieveTrafficOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * The traffic of one edge over a window: forwarded and dropped flows a second, their
+         * totals, and why flows were dropped. <code>scope</code> says what the series count: <code>
+         * pair</code> when both ends are workloads, <code>source_to_world</code> for an app's flows
+         * to the internet, and <code>unsupported</code> (an empty series) when an end cannot be
+         * named to the caller. <code>available: false</code> means the metrics store did not
+         * answer, which is not the same as no traffic.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param edgeId the {@code edge_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EdgeTrafficResponse>> retrieveTraffic(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID edgeId,
+                final NetworkMapEdgesRetrieveTrafficOptions options) {
+            return retrieveTraffic(
+                    organizationId, harborId, edgeId, options, RequestOptions.none());
+        }
+
+        /**
+         * The traffic of one edge over a window: forwarded and dropped flows a second, their
+         * totals, and why flows were dropped. <code>scope</code> says what the series count: <code>
+         * pair</code> when both ends are workloads, <code>source_to_world</code> for an app's flows
+         * to the internet, and <code>unsupported</code> (an empty series) when an end cannot be
+         * named to the caller. <code>available: false</code> means the metrics store did not
+         * answer, which is not the same as no traffic.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param edgeId the {@code edge_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EdgeTrafficResponse>> retrieveTraffic(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID edgeId,
+                final RequestOptions requestOptions) {
+            return retrieveTraffic(
+                    organizationId,
+                    harborId,
+                    edgeId,
+                    NetworkMapEdgesRetrieveTrafficOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * The traffic of one edge over a window: forwarded and dropped flows a second, their
+         * totals, and why flows were dropped. <code>scope</code> says what the series count: <code>
+         * pair</code> when both ends are workloads, <code>source_to_world</code> for an app's flows
+         * to the internet, and <code>unsupported</code> (an empty series) when an end cannot be
+         * named to the caller. <code>available: false</code> means the metrics store did not
+         * answer, which is not the same as no traffic.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param edgeId the {@code edge_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EdgeTrafficResponse>> retrieveTraffic(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID edgeId,
+                final NetworkMapEdgesRetrieveTrafficOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveTraffic(
+                            organizationId, harborId, edgeId, options, requestOptions)
                     .sendRawAsync();
         }
     }

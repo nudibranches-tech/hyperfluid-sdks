@@ -22,6 +22,11 @@ pub struct NetworkMapRetrieveOptions {
     pub resource_kind: Option<String>,
     /// The `resource_name` query parameter.
     pub resource_name: Option<String>,
+    /// Adds the declared links that no observed edge matches, as edges with
+    /// `observed: false`. Default `false`. Honoured only for a caller who holds
+    /// `ServiceLinkRead` on the environment, and only without `verdict` or
+    /// `external_only`, and with `direction` unset or `internal`.
+    pub include_declared: Option<bool>,
 }
 
 impl NetworkMapRetrieveOptions {
@@ -35,6 +40,7 @@ impl NetworkMapRetrieveOptions {
             external_only: None,
             resource_kind: None,
             resource_name: None,
+            include_declared: None,
         }
     }
 
@@ -121,6 +127,20 @@ impl NetworkMapRetrieveOptions {
         self.resource_name = resource_name;
         self
     }
+
+    /// Sets the `include_declared` query parameter.
+    #[must_use]
+    pub fn include_declared(mut self, include_declared: impl Into<bool>) -> Self {
+        self.include_declared = Some(include_declared.into());
+        self
+    }
+
+    /// Sets the `include_declared` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_include_declared(mut self, include_declared: Option<bool>) -> Self {
+        self.include_declared = include_declared;
+        self
+    }
 }
 
 /// The network map API, from the client's
@@ -187,6 +207,7 @@ impl NetworkMap {
             external_only,
             resource_kind,
             resource_name,
+            include_declared,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -201,6 +222,7 @@ impl NetworkMap {
         .with_optional_query_param("external_only", external_only)
         .with_optional_query_param("resource_kind", resource_kind)
         .with_optional_query_param("resource_name", resource_name)
+        .with_optional_query_param("include_declared", include_declared)
         .with_options(&self.options)
         .json(&self.cfg)
     }

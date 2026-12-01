@@ -1658,6 +1658,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | --- | --- | --- |
 | `client.networkMap.edges.cut(organizationId: string, harborId: string, edgeId: string, edgeActionBody: EdgeActionBody): APIPromise<EdgeActionResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut` | [`EdgeActionResponse`](src/models/edgeActionResponse.ts) |
 | `client.networkMap.edges.restore(organizationId: string, harborId: string, edgeId: string, edgeActionBody: EdgeActionBody): APIPromise<EdgeActionResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore` | [`EdgeActionResponse`](src/models/edgeActionResponse.ts) |
+| `client.networkMap.edges.retrieveTraffic(organizationId: string, harborId: string, edgeId: string, options?: NetworkMapEdgesRetrieveTrafficOptions): APIPromise<EdgeTrafficResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` | [`EdgeTrafficResponse`](src/models/edgeTrafficResponse.ts) |
 
 ## Nextflow
 

@@ -20,6 +20,18 @@ type NetworkNode struct {
 
 	Cidr *string `json:"cidr,omitempty"`
 
+	// Platform nodes only: a stable key of the component (`metrics_scraper`,
+	// `kubelet`…), for translation. Unknown values are possible in later
+	// releases: fall back to `display_name`.
+	Component *string `json:"component,omitempty"`
+
+	// Platform nodes only: an English human name ("Metrics scraper"), for
+	// clients without i18n.
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// Resource nodes only: the resource has an internet-facing endpoint.
+	Exposed *bool `json:"exposed,omitempty"`
+
 	Fqdn *string `json:"fqdn,omitempty"`
 
 	HarborID *uuid.UUID `json:"harbor_id,omitempty"`
@@ -27,11 +39,21 @@ type NetworkNode struct {
 	// Stable within the response; the `source` and `destination` of the edges.
 	ID string `json:"id"`
 
+	// Platform nodes only: the raw identity as the lens subtitle shows it:
+	// `reserved:host`, `<namespace>/<workload>`, `<namespace>/<Kind>/<name>`.
+	Identity *string `json:"identity,omitempty"`
+
 	Kind NetworkNodeKind `json:"kind"`
 
 	// What to draw: the resource's name, the address (or DNS name) of an
 	// external peer, the component's name.
 	Label string `json:"label"`
+
+	// Platform nodes only: the distinct raw pod identities folded into this
+	// node; `None` when there is one. Counts pods seen in the window, not live
+	// replicas, and only rows stored under a pod name (before the write-time
+	// normalisation): a row stored under its workload counts no pod.
+	Replicas *int32 `json:"replicas,omitempty"`
 
 	// The console id of the resource, for its detail page. `None` for a kind
 	// the console has no detail page for.
@@ -42,6 +64,8 @@ type NetworkNode struct {
 	ResourceKind *string `json:"resource_kind,omitempty"`
 
 	ResourceName *string `json:"resource_name,omitempty"`
+
+	Role *PlatformRole `json:"role,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -58,7 +82,7 @@ func (v *NetworkNode) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "address", "anonymous", "cidr", "fqdn", "harbor_id", "id", "kind", "label", "resource_id", "resource_kind", "resource_name")
+	v.ExtraFields = extraFields(fields, "address", "anonymous", "cidr", "component", "display_name", "exposed", "fqdn", "harbor_id", "id", "identity", "kind", "label", "replicas", "resource_id", "resource_kind", "resource_name", "role")
 	return nil
 }
 

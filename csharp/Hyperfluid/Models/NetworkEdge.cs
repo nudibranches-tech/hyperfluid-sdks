@@ -12,6 +12,17 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>NetworkEdge</c> object.</summary>
 public sealed partial record NetworkEdge
 {
+    /// <summary>
+    /// <c>flow_count</c> over the edge's life, in seconds (at least 60). Hubble flow
+    /// events, not connections: the weight of a line, never a rate "now".
+    /// </summary>
+    [JsonPropertyName("avg_flows_per_sec")]
+    public double? AvgFlowsPerSec { get; init; }
+
+    /// <summary>The <c>class</c> property.</summary>
+    [JsonPropertyName("class")]
+    public EdgeClass? Class { get; init; }
+
     /// <summary>The <c>cut</c> property.</summary>
     [JsonPropertyName("cut")]
     public EdgeCut? Cut { get; init; }
@@ -58,9 +69,35 @@ public sealed partial record NetworkEdge
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
 
+    /// <summary>
+    /// Observed, and last seen more than 15 minutes before the collector's last
+    /// success. <c>false</c> when the collector has no success yet: a stale
+    /// collector never turns lines idle. A missing value means <c>false</c>.
+    /// </summary>
+    [JsonPropertyName("idle")]
+    public bool? Idle { get; init; }
+
     /// <summary>The <c>last_seen</c> property.</summary>
     [JsonPropertyName("last_seen")]
     public required DateTimeOffset LastSeen { get; init; }
+
+    /// <summary>The <c>link</c> property.</summary>
+    [JsonPropertyName("link")]
+    public EdgeLink? Link { get; init; }
+
+    /// <summary>
+    /// <c>false</c>: a declared link no observed edge matches (only with
+    /// <c>include_declared</c>). A missing value means <c>true</c>.
+    /// </summary>
+    [JsonPropertyName("observed")]
+    public bool? Observed { get; init; }
+
+    /// <summary>
+    /// <c>class == platform</c> only: whether the platform component's role explains
+    /// this flow. <c>None</c> for the other classes.
+    /// </summary>
+    [JsonPropertyName("platform_expected")]
+    public bool? PlatformExpected { get; init; }
 
     /// <summary>
     /// The destination port; <c>None</c> for ICMP.
@@ -91,6 +128,8 @@ public sealed partial record NetworkEdge
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(NetworkEdge? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AvgFlowsPerSec, other.AvgFlowsPerSec)
+        && global::Hyperfluid.Equality.Equal(Class, other.Class)
         && global::Hyperfluid.Equality.Equal(Cut, other.Cut)
         && global::Hyperfluid.Equality.Equal(Cuttable, other.Cuttable)
         && global::Hyperfluid.Equality.Equal(DeclaredBy, other.DeclaredBy)
@@ -100,7 +139,11 @@ public sealed partial record NetworkEdge
         && global::Hyperfluid.Equality.Equal(FirstSeen, other.FirstSeen)
         && global::Hyperfluid.Equality.Equal(FlowCount, other.FlowCount)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(Idle, other.Idle)
         && global::Hyperfluid.Equality.Equal(LastSeen, other.LastSeen)
+        && global::Hyperfluid.Equality.Equal(Link, other.Link)
+        && global::Hyperfluid.Equality.Equal(Observed, other.Observed)
+        && global::Hyperfluid.Equality.Equal(PlatformExpected, other.PlatformExpected)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
         && global::Hyperfluid.Equality.Equal(Protocol, other.Protocol)
         && global::Hyperfluid.Equality.Equal(Source, other.Source)
@@ -111,6 +154,8 @@ public sealed partial record NetworkEdge
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AvgFlowsPerSec));
+        hash.Add(global::Hyperfluid.Equality.Hash(Class));
         hash.Add(global::Hyperfluid.Equality.Hash(Cut));
         hash.Add(global::Hyperfluid.Equality.Hash(Cuttable));
         hash.Add(global::Hyperfluid.Equality.Hash(DeclaredBy));
@@ -120,7 +165,11 @@ public sealed partial record NetworkEdge
         hash.Add(global::Hyperfluid.Equality.Hash(FirstSeen));
         hash.Add(global::Hyperfluid.Equality.Hash(FlowCount));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(Idle));
         hash.Add(global::Hyperfluid.Equality.Hash(LastSeen));
+        hash.Add(global::Hyperfluid.Equality.Hash(Link));
+        hash.Add(global::Hyperfluid.Equality.Hash(Observed));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlatformExpected));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));
         hash.Add(global::Hyperfluid.Equality.Hash(Protocol));
         hash.Add(global::Hyperfluid.Equality.Hash(Source));
