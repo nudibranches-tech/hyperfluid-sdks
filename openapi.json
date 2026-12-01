@@ -22517,6 +22517,101 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/approval-rules": {
+      "get": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "How many approvers each kind of request needs in this organization.",
+        "description": "A rule never set reads as the built-in count of 1 with `is_default` set.",
+        "operationId": "list_approval_rules",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The approval rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRulesResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing organization:read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/approval-rules/preset": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Proposes the recommended approval preset: one `approval_rule_change` request\nper rule whose count differs. Each is decided like any other request.",
+        "operationId": "apply_approval_preset",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requests opened and the rules already at the preset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplyApprovalPresetResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing organization:update, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "NOT_ENOUGH_APPROVERS: a rule change needs as many other members as its current count",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}": {
       "get": {
         "tags": [
@@ -23716,7 +23811,7 @@
             }
           },
           "422": {
-            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve (`STORAGE_NOT_SERVING`, also on `persistence` for a new volume)",
             "content": {
               "application/json": {
                 "schema": {
@@ -28097,7 +28192,7 @@
             }
           },
           "422": {
-            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -29967,7 +30062,7 @@
             }
           },
           "422": {
-            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or the name is reserved (`vm` and names starting with `vm-` belong to virtual machines, code `reserved_name_prefix`; `hfvol` and names starting with `hfvol-` belong to volumes, code `reserved_name`)",
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue; or the name is reserved (`vm` and names starting with `vm-` belong to virtual machines, code `reserved_name_prefix`; `hfvol` and names starting with `hfvol-` belong to volumes, code `reserved_name`); or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or High Availability in a placement with one machine under the required spread level (`HA_NEEDS_TWO_MACHINES`, on `configuration`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -34999,6 +35094,77 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops": {
+      "get": {
+        "tags": [
+          "VirtualDesktops"
+        ],
+        "summary": "The virtual desktops the caller owns in one environment, with whether each\ncan be opened now.",
+        "operationId": "list_my_virtual_desktops",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The caller's desktops in the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMyVirtualDesktopsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have virtual desktops",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines": {
       "get": {
         "tags": [
@@ -35159,7 +35325,7 @@
             }
           },
           "403": {
-            "description": "A service account attached to a workstation or an agent cannot declare a virtual machine's ports, `port_forward: true` while port forwarding is disabled (code `PORT_FORWARD_DISABLED`), `volume_backup.enabled: false` while the `volume_backups_required` security rule is on, or `root_disk_volume_backend` is not granted to the environment (`VolumeBackendNotGranted`)",
+            "description": "A service account attached to a workstation or an agent cannot declare a virtual machine's ports, `port_forward: true` while port forwarding is disabled (code `PORT_FORWARD_DISABLED`), `volume_backup.enabled: false` while the `volume_backups_required` security rule is on, or `root_disk_volume_backend` is not granted to the environment (`VolumeBackendNotGranted`); a `desktop` asked by a service account (code `DESKTOP_HUMAN_ONLY`) or while the Virtual Desktops product is off for the organization",
             "content": {
               "application/json": {
                 "schema": {
@@ -35189,7 +35355,7 @@
             }
           },
           "422": {
-            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`); or `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines",
+            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -39309,7 +39475,70 @@
             }
           },
           "422": {
-            "description": "The volume's backend does not support volume expansion",
+            "description": "The volume's backend does not support volume expansion, or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that the data volume's storage does not serve (`STORAGE_NOT_SERVING`), or High Availability in a placement with one machine under the required spread level (`HA_NEEDS_TWO_MACHINES`, on `configuration`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd/restart": {
+      "post": {
+        "tags": [
+          "ManagedPostgreSQLs"
+        ],
+        "operationId": "restart_managed_postgresql_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Restart requested: the instances restart one at a time, and a placement edit waiting for it is applied"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Managed PostgreSQL not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -40421,7 +40650,7 @@
             }
           },
           "400": {
-            "description": "Unsupported runtime/type combination for a decision model (`unsupported_decision_runtime`, `decision_config_requires_decision_model`, `decision_runner_requires_vllm`)",
+            "description": "Unsupported runtime/type combination for a decision or transcription model (`unsupported_decision_runtime`, `unsupported_transcription_runtime`, `decision_config_requires_decision_model`, `decision_runner_requires_vllm`), or a malformed `cpu` (`invalid_cpu`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -40431,7 +40660,7 @@
             }
           },
           "403": {
-            "description": "Decision models are not enabled for this organization (`decision_models_not_enabled`), custom model deployment is not enabled for this organization (`model_serving_not_entitled`), or the model-serving count quota is exhausted",
+            "description": "Decision or transcription models are not enabled for this organization (`decision_models_not_enabled`, `transcription_models_not_enabled`), custom model deployment is not enabled for this organization (`model_serving_not_entitled`), or the model-serving count quota is exhausted",
             "content": {
               "application/json": {
                 "schema": {
@@ -40554,6 +40783,16 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The model serving exists but this version of the platform cannot read it",
             "content": {
               "application/json": {
                 "schema": {
@@ -40710,7 +40949,7 @@
             }
           },
           "409": {
-            "description": "Starting it would exceed the organization's GPU budget (`gpu_budget_exceeded`) or the cluster's free GPUs (`gpu_fleet_exhausted`)",
+            "description": "Starting it would exceed the organization's GPU budget (`gpu_budget_exceeded`) or the cluster's free GPUs (`gpu_fleet_exhausted`), or the model serving exists but this version of the platform cannot read it",
             "content": {
               "application/json": {
                 "schema": {
@@ -48766,6 +49005,226 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/placement-groups": {
+      "get": {
+        "tags": [
+          "Placement groups"
+        ],
+        "summary": "The placements the organization may choose.",
+        "description": "The shared pool is always first. Each option carries its machine and zone\ncounts, never a machine name. A create or an edit naming any other group\nis refused with 422 `PLACEMENT_GROUP_NOT_USABLE`.",
+        "operationId": "list_placement_groups",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor",
+            "in": "query",
+            "description": "Harbor id: its harbor-level defaults apply. Absent: the\norganization's (a grant is never narrowed per harbor).",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "product",
+            "in": "query",
+            "description": "Report this product's default and whether it takes a tenant choice.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/PlacementProduct",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usable placements and the default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementGroupListing"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The harbor is not one of the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The placement catalogue could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/placement-groups/defaults": {
+      "get": {
+        "tags": [
+          "Placement groups"
+        ],
+        "summary": "The defaults the organization has set itself, per product, at\norganization level and per harbor.",
+        "operationId": "list_placement_defaults",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization's placement defaults",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementDefaults"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The placement catalogue could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Placement groups"
+        ],
+        "summary": "Set, or clear, the organization's default placement for one product at\norganization level or in one harbor.",
+        "description": "The group must already be usable by the organization: a default never\ngives access. The default applies to the next workload created without a\nchoice; nothing running moves or restarts.",
+        "operationId": "set_placement_default",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPlacementDefaultRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "The default is set (or cleared)"
+          },
+          "404": {
+            "description": "The harbor is not one of the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A grant the platform's configuration declares holds this default (`PLACEMENT_DEFAULT_READ_ONLY`), or the grants changed meanwhile: retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The group is not usable by the organization (`PLACEMENT_GROUP_NOT_USABLE`), or the product takes no tenant default (`PLACEMENT_PRODUCT_NOT_SELECTABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The placement catalogue could not be read or written",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/groups": {
       "get": {
         "tags": [
@@ -48940,6 +49399,610 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Opens an access request.",
+        "description": "A request for a permission or a role, optionally limited in scope and in\ntime, for a product, for a higher limit, or for a change of an approval\nrule. A product or a limit is endorsed by the organization's admins, then\ndecided by the platform team. The caller can only ask for themselves. When an equal request is already open it is returned instead,\nwith `folded` set and status 200. A request nobody could approve is refused\nat once (`NOT_ENOUGH_APPROVERS`) instead of being left to expire.",
+        "operationId": "create_access_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "An equal request (same terms) was already open; it is returned with `folded` set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The request was opened",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scope, duration, key or text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing request:write, organization:update for an approval rule change, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "DIFFERENT_REQUEST_ALREADY_OPEN: a request for the same access is open with other terms (code in `fields`); cancel it to ask again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Refused (code on the field): NOT_ENOUGH_APPROVERS (fewer eligible approvers than the rule needs), ORG_WIDE_ROLE_CANNOT_EXPIRE, FEATURE_UNAVAILABLE, FEATURE_ALREADY_ENABLED, NO_SUBSCRIPTION or QUOTA_ALREADY_SUFFICIENT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TOO_MANY_OPEN_REQUESTS: 20 requests are already open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/mine": {
+      "get": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "The requests the caller opened.",
+        "operationId": "list_my_access_requests",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Only the requests in this state.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RequestState"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The caller's requests, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestListResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing request:read, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/to-review": {
+      "get": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "The open requests the caller could decide.",
+        "description": "Filtered by eligibility: only the requests whose grant the caller holds\nthemselves, and never their own.",
+        "operationId": "list_access_requests_to_review",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requests awaiting the caller's decision, oldest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestListResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing request:read, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/{request_id}": {
+      "get": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "One request, with its approvals.",
+        "description": "Visible to its requester, to a member who could decide it and to a member who\napproved it; anyone else gets 404.",
+        "operationId": "get_access_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing request:read, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such request, or not visible to the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/{request_id}/approve": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Approves a request.",
+        "description": "The caller must hold everything the request would grant (`NOT_ELIGIBLE_APPROVER`\notherwise) and cannot be the requester (`SELF_APPROVAL`). Each approver counts\nonce (`ALREADY_APPROVED`). Once the number of approvers the rule asks for is\nreached, the request is applied within seconds.",
+        "operationId": "approve_access_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideAccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The approval was recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Oversized comment, or a malformed request id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "NOT_ELIGIBLE_APPROVER, SELF_APPROVAL, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ALREADY_APPROVED, or REQUEST_STATE_CHANGED (code in `fields`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/{request_id}/cancel": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Withdraws a request. Only its requester can, and only before it is approved.",
+        "operationId": "cancel_access_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request is closed as cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller did not open the request, or is a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_STATE_CHANGED: it is no longer awaiting a decision (code in `fields`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/{request_id}/reject": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Rejects a request, or an approved one whose application failed.",
+        "operationId": "reject_access_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectAccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The request is closed as rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Empty or oversized reason",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "NOT_ELIGIBLE_APPROVER, SELF_APPROVAL, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_STATE_CHANGED (code in `fields`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/requests/{request_id}/retry": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Queues an approved request whose application failed to be applied again.",
+        "operationId": "retry_access_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request is approved again and will be applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "NOT_ELIGIBLE_APPROVER, SELF_APPROVAL, or a service-account caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_STATE_CHANGED: it did not fail to apply (code in `fields`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -49444,7 +50507,7 @@
           "LLM Credits"
         ],
         "summary": "Set a ceiling on one API key.",
-        "description": "Refused when it exceeds the organization's own ceiling for the same window:\na key that could out-spend its organization would make the platform's\nceiling a suggestion.",
+        "description": "Refused when it exceeds the organization's own ceiling for the same window:\na key that could out-spend its organization would make the platform's\nceiling a suggestion. A ceiling the platform set on the key is not the\norganization's to change: a higher one goes through an access request.",
         "operationId": "set_credit_budget",
         "parameters": [
           {
@@ -49489,7 +50552,7 @@
             }
           },
           "403": {
-            "description": "The organization does not have the AI Gateway",
+            "description": "The ceiling was set by the platform, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -54574,7 +55637,7 @@
             }
           },
           "422": {
-            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`)",
+            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54585,6 +55648,108 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions": {
+      "post": {
+        "tags": [
+          "VirtualDesktops"
+        ],
+        "summary": "Opens a session on the caller's own desktop.",
+        "description": "Every check runs first (README 1.8). The session is written and its\n`Authorized` audit row acknowledged before the 60-second token is signed;\nthe response carries the one-session guest password and is never cached.",
+        "operationId": "open_virtual_desktop_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "A session was opened: the token for the gateway, the guest account and its one-session password. Sent with `Cache-Control: no-store`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenVirtualDesktopSessionResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A service account (`DESKTOP_HUMAN_ONLY`), the feature is off, the caller does not own the desktop (`DESKTOP_NOT_OWNED`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not a desktop (`NOT_A_DESKTOP`), more permissive than the rules now allow (`DESKTOP_POSTURE_OUTDATED`), quarantined (`DESKTOP_QUARANTINED`), not ready (`DESKTOP_NOT_READY`), or its password is rotating (`DESKTOP_CREDENTIALS_ROTATING`, with `Retry-After`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The organization or the user has too many open sessions (`DESKTOP_SESSION_LIMIT`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The gateway is not available (`DESKTOP_GATEWAY_UNAVAILABLE`), or the session could not be recorded (`AUDIT_UNAVAILABLE`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54643,8 +55808,18 @@
               }
             }
           },
+          "400": {
+            "description": "The virtual machine is a desktop, the caller is not its owner and gave no `reason` of 1 to 500 characters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "The caller may not attach this volume (`volume:attach`)",
+            "description": "The caller may not attach this volume (`volume:attach`), or the virtual machine is a desktop and the caller is neither its owner nor holds `virtual_machine:desktop_break_glass` (`DESKTOP_BREAK_GLASS_REQUIRED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54674,7 +55849,7 @@
             }
           },
           "422": {
-            "description": "`serial`: `invalid_serial`, `duplicate_serial`; `volume_name`: `too_many_disks`, `hotplug_ports_exhausted` (a running virtual machine of 2 GiB or less already has 3 volumes)",
+            "description": "`serial`: `invalid_serial`, `duplicate_serial`; `volume_name`: `too_many_disks`, `hotplug_ports_exhausted` (a running virtual machine of 2 GiB or less already has 3 volumes), `STORAGE_NOT_SERVING` (the volume's backend does not serve the virtual machine's placement group, or the volume is bound inside machines that group does not have or inside a machine other than the one the virtual machine's disks live in)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54685,6 +55860,16 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The break-glass use of a desktop could not be recorded, so the disk was not changed (`AUDIT_UNAVAILABLE`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54729,6 +55914,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "reason",
+            "in": "query",
+            "description": "Why the disk of a desktop that is not yours is detached (1 to 500\ncharacters). Required when the virtual machine is a desktop and the\ncaller is not its owner, where the change is break-glass (ADR-0078,\nC-BG-1) and is audited with it; ignored otherwise.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
           }
         ],
         "responses": {
@@ -54742,8 +55937,18 @@
               }
             }
           },
+          "400": {
+            "description": "The virtual machine is a desktop, the caller is not its owner and gave no `reason` of 1 to 500 characters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "The caller may not detach this volume (`volume:attach`)",
+            "description": "The caller may not detach this volume (`volume:attach`), or the virtual machine is a desktop and the caller is neither its owner nor holds `virtual_machine:desktop_break_glass` (`DESKTOP_BREAK_GLASS_REQUIRED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54774,6 +55979,16 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The break-glass use of a desktop could not be recorded, so the disk was not changed (`AUDIT_UNAVAILABLE`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -54965,7 +56180,7 @@
             }
           },
           "422": {
-            "description": "Neither a generated password nor an SSH key was requested",
+            "description": "Neither a generated password nor an SSH key was requested, or the virtual machine is a desktop, whose guest accounts the platform manages (code `DESKTOP_GUEST_USERS_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -55117,6 +56332,16 @@
           },
           "404": {
             "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The virtual machine is a desktop, or the user is a desktop's own account: the platform manages them (code `DESKTOP_GUEST_USERS_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -62896,6 +64121,12 @@
             "type": "string",
             "description": "`\"allow\"` | `\"deny\"`."
           },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When set, the binding is temporary and ends at this instant.",
+            "nullable": true
+          },
           "grant_id": {
             "type": "string",
             "format": "uuid",
@@ -62947,6 +64178,12 @@
             "type": "string",
             "description": "The resource path the binding is scoped to (matches the query `scope_path`).",
             "nullable": true
+          },
+          "source_request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The access request (ADR-0077) that produced the binding, if any.",
+            "nullable": true
           }
         }
       },
@@ -62997,6 +64234,464 @@
           },
           "resource_id": {
             "type": "string"
+          }
+        }
+      },
+      "AccessRequestAppliedLog": {
+        "type": "object",
+        "description": "An approved request was applied.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "already_held"
+        ],
+        "properties": {
+          "already_held": {
+            "type": "boolean",
+            "description": "An equal permanent allow was already in place, so nothing was written."
+          },
+          "grant_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When a temporary grant ends; absent for a permanent one.",
+            "nullable": true
+          },
+          "grant_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The `grants` row written; absent when `already_held`.",
+            "nullable": true
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AccessRequestApplyFailedLog": {
+        "type": "object",
+        "description": "Applying an approved request failed.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "attempts",
+          "error"
+        ],
+        "properties": {
+          "attempts": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "error": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AccessRequestApprovalInvalidatedLog": {
+        "type": "object",
+        "description": "A recorded approval failed the eligibility re-check (the approver lost the\naccess they were approving with), so it was deleted and the request went\nback to `pending`.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "approver_id",
+          "stage"
+        ],
+        "properties": {
+          "approver_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stage": {
+            "type": "string",
+            "description": "`at_decision` or `at_apply`: which re-check caught it."
+          }
+        }
+      },
+      "AccessRequestApprovedLog": {
+        "type": "object",
+        "description": "One approver approved a request. `approvals` of `required_approvals` are in.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "approver_id",
+          "approvals",
+          "required_approvals"
+        ],
+        "properties": {
+          "approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "approver_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "`users.id` of the approver."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "AccessRequestCancelledLog": {
+        "type": "object",
+        "description": "The requester withdrew an open request.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "requester_id"
+        ],
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requester_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AccessRequestCreatedLog": {
+        "type": "object",
+        "description": "A member opened a request.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "requester_id",
+          "kind",
+          "rule_key",
+          "required_approvals",
+          "summary"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`permission`, `approval_rule_change`, ..."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requester_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "`users.id` of the requester."
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule_key": {
+            "type": "string",
+            "description": "The approval rule the request resolved at creation."
+          },
+          "summary": {
+            "type": "string",
+            "description": "A one-line description of what is asked, built from the payload."
+          }
+        }
+      },
+      "AccessRequestEscalatedLog": {
+        "type": "object",
+        "description": "An access request that a platform decision is needed for (a product, a\nquota, a key limit above the platform ceiling) collected the organization's\nendorsements and went to the platform team.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "endorsements",
+          "required_approvals"
+        ],
+        "properties": {
+          "endorsements": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Organization endorsements recorded when it escalated.",
+            "minimum": 0
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Endorsements the rule asked for.",
+            "minimum": 0
+          }
+        }
+      },
+      "AccessRequestExpiredLog": {
+        "type": "object",
+        "description": "An open request passed its deadline without a decision.",
+        "required": [
+          "organization_id",
+          "request_id"
+        ],
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AccessRequestListResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccessRequestResponse"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AccessRequestPlatformApprovedLog": {
+        "type": "object",
+        "description": "A platform admin approved an escalated request. The platform realm has no\n`users` row, so the decision is named by its `platform:<sub>` subject.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "decided_by"
+        ],
+        "properties": {
+          "decided_by": {
+            "type": "string",
+            "description": "`platform:<sub>`."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AccessRequestRejectedLog": {
+        "type": "object",
+        "description": "A request was rejected.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "decided_by"
+        ],
+        "properties": {
+          "decided_by": {
+            "type": "string",
+            "description": "`user:<users.id>`, `system` or `platform:<sub>`."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AccessRequestResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "kind",
+          "state",
+          "requester",
+          "payload",
+          "justification",
+          "rule_key",
+          "required_approvals",
+          "approvals",
+          "can_decide",
+          "can_cancel",
+          "decided_by_platform",
+          "needs_platform",
+          "expires_at",
+          "created_at",
+          "updated_at",
+          "folded"
+        ],
+        "properties": {
+          "approvals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalView"
+            }
+          },
+          "can_cancel": {
+            "type": "boolean",
+            "description": "The caller opened it and it still awaits a decision."
+          },
+          "can_decide": {
+            "type": "boolean",
+            "description": "The caller may approve, reject or retry it."
+          },
+          "closure": {
+            "$ref": "#/components/schemas/RequestClosure",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "decided_by_platform": {
+            "type": "boolean",
+            "description": "The platform team made the decision (approved or rejected it)."
+          },
+          "escalated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The organization's endorsements are in and the platform team decides\n(or decided) next; absent for a request that never went there.",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When an open request expires (14 days after it was opened)."
+          },
+          "folded": {
+            "type": "boolean",
+            "description": "An equal request was already open: this is that one."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "justification": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RequestKind"
+          },
+          "last_error": {
+            "type": "string",
+            "nullable": true
+          },
+          "needs_platform": {
+            "type": "boolean",
+            "description": "The platform team decides it after the organization's endorsements: a\nproduct or a quota always, an API key limit when it asks for more than\nthe platform's own ceiling."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/RequestPayload"
+          },
+          "rejection_reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "requester": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Distinct approvers the request needs (the count taken at creation; a\ndecision uses the stricter of it and the rule today).",
+            "minimum": 0
+          },
+          "result": {
+            "type": "object",
+            "description": "What applying it produced, e.g. `{\"grant_id\": ...}` or `{\"already_held\": true}`.",
+            "nullable": true
+          },
+          "rule_key": {
+            "$ref": "#/components/schemas/ApprovalRuleKey"
+          },
+          "state": {
+            "$ref": "#/components/schemas/RequestState"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AccessRequestRetriedLog": {
+        "type": "object",
+        "description": "An approver put a request that failed to apply back in the queue of the\napply job. The apply that follows is audited on its own.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "retried_by"
+        ],
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "retried_by": {
+            "type": "string",
+            "format": "uuid",
+            "description": "`users.id` of the approver who retried it."
           }
         }
       },
@@ -65978,12 +67673,18 @@
           "name",
           "key_prefix",
           "scopes",
-          "created_at"
+          "created_at",
+          "created_by"
         ],
         "properties": {
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "created_by": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Keycloak subject of the member who created the key. Only the\ncreator may ask for a higher limit on it (ADR-0077,\n`API_KEY_NOT_OWNED`), so the console compares it with the reader's."
           },
           "effective_max_llm_rpm": {
             "type": "integer",
@@ -66275,6 +67976,29 @@
           }
         }
       },
+      "ApplyApprovalPresetResponse": {
+        "type": "object",
+        "required": [
+          "requests",
+          "unchanged"
+        ],
+        "properties": {
+          "requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccessRequestResponse"
+            },
+            "description": "One `approval_rule_change` request per rule whose count differs from the preset."
+          },
+          "unchanged": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalRuleKey"
+            },
+            "description": "The rules already at the preset's count."
+          }
+        }
+      },
       "ApplyOntologyProposalRequest": {
         "type": "object",
         "description": "Body for `POST /ontology/apply` — the reviewed proposal plus the\ngrounding (data dock/catalog/schema) every object type it creates is\nstamped with.",
@@ -66297,6 +68021,139 @@
           },
           "schema": {
             "type": "string"
+          }
+        }
+      },
+      "ApprovalKind": {
+        "type": "string",
+        "description": "How an approval counts. A kind that escalates collects `Endorse` rows: the\norganization vouches for the request and the platform decides.",
+        "enum": [
+          "approve",
+          "endorse"
+        ]
+      },
+      "ApprovalRule": {
+        "type": "object",
+        "description": "A rule as an organization sees it.",
+        "required": [
+          "key",
+          "required_approvals",
+          "is_default"
+        ],
+        "properties": {
+          "is_default": {
+            "type": "boolean",
+            "description": "No row is stored for the key: the built-in count applies."
+          },
+          "key": {
+            "$ref": "#/components/schemas/ApprovalRuleKey"
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "ApprovalRuleChangeRequest": {
+        "type": "object",
+        "required": [
+          "key",
+          "required_approvals"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/ApprovalRuleKey"
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The new number of approvers, 1 or 2.",
+            "minimum": 0
+          }
+        }
+      },
+      "ApprovalRuleChangedLog": {
+        "type": "object",
+        "description": "An organization's approver count for one rule key changed.",
+        "required": [
+          "organization_id",
+          "request_id",
+          "rule_key",
+          "previous_required_approvals",
+          "required_approvals"
+        ],
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "previous_required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The `approval_rule_change` request that carried the change."
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "rule_key": {
+            "type": "string"
+          }
+        }
+      },
+      "ApprovalRuleKey": {
+        "type": "string",
+        "description": "The approval rule a request resolves to: how many distinct approvers it\nneeds. One key per family of request, so an organization can ask more of\nthe sensitive ones.",
+        "enum": [
+          "permission",
+          "permission_sensitive",
+          "feature",
+          "quota",
+          "llm_key_limit"
+        ]
+      },
+      "ApprovalRulesResponse": {
+        "type": "object",
+        "required": [
+          "rules"
+        ],
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalRule"
+            }
+          }
+        }
+      },
+      "ApprovalView": {
+        "type": "object",
+        "required": [
+          "approver",
+          "kind",
+          "created_at"
+        ],
+        "properties": {
+          "approver": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ApprovalKind"
           }
         }
       },
@@ -66997,6 +68854,11 @@
           "serial"
         ],
         "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why the disk of a desktop that is not yours is changed (1 to 500\ncharacters). Required when the virtual machine is a desktop and the\ncaller is not its owner, where the change is break-glass (ADR-0078,\nC-BG-1) and is audited with it; ignored otherwise.",
+            "nullable": true
+          },
           "serial": {
             "type": "string",
             "description": "What the guest finds the disk by, `/dev/disk/by-id/virtio-<serial>`:\n1 to 20 characters of letters, digits, `_`, `.`, `+` and `-`, unique on\nthe virtual machine. It belongs to the attachment, not to the volume."
@@ -68280,6 +70142,291 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A step of a virtual desktop session (ADR-0078): its authorization,\nits start and end on the gateway, or a break-glass use of the VNC\nconsole of someone else's desktop. Never carries a credential or a\ntoken.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/VirtualDesktopSessionLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "virtual_desktop_session"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A member opened an access request (ADR-0077).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestCreatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_created"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An eligible approver approved an access request; `approvals` of `required_approvals` are in.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestApprovedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_approved"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A recorded approval failed the eligibility re-check, was deleted, and the request went back to `pending`.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestApprovalInvalidatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_approval_invalidated"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An access request was rejected.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestRejectedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_rejected"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The requester withdrew an open access request.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestCancelledLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_cancelled"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An open access request passed its deadline without a decision.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestExpiredLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_expired"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An approved access request was applied (a grant written, or already held).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestAppliedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_applied"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Applying an approved access request failed.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestApplyFailedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_apply_failed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An approver put an access request that failed to apply back in the apply queue.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestRetriedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_retried"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An access request collected its organization endorsements and went to the platform team.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestEscalatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_escalated"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A platform admin approved an escalated access request.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/AccessRequestPlatformApprovedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "access_request_platform_approved"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An organization's approver count for a rule key changed, through an approved `approval_rule_change` request.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ApprovalRuleChangedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "approval_rule_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A temporary grant reached its end and was deleted.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/TemporaryGrantExpiredLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "temporary_grant_expired"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Access was granted directly, without a request, where the organization's rule requires two approvers.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/DirectAccessChangeBypassedRuleLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "direct_access_change_bypassed_rule"
+                ]
+              }
+            }
           }
         ]
       },
@@ -68339,7 +70486,22 @@
           "sftp_account_deleted",
           "sftp_account_updated",
           "sftp_key_added",
-          "sftp_key_revoked"
+          "sftp_key_revoked",
+          "virtual_desktop_session",
+          "access_request_created",
+          "access_request_approved",
+          "access_request_approval_invalidated",
+          "access_request_rejected",
+          "access_request_cancelled",
+          "access_request_expired",
+          "access_request_applied",
+          "access_request_apply_failed",
+          "access_request_retried",
+          "access_request_escalated",
+          "access_request_platform_approved",
+          "approval_rule_changed",
+          "temporary_grant_expired",
+          "direct_access_change_bypassed_rule"
         ]
       },
       "AuditLogFreshness": {
@@ -71585,6 +73747,8 @@
           "rabbitmq_enabled",
           "red_team_enabled",
           "sftp_enabled",
+          "virtual_desktops_enabled",
+          "transcription_models_enabled",
           "show_signup_page"
         ]
       },
@@ -71762,6 +73926,11 @@
             "items": {
               "$ref": "#/components/schemas/PersistenceResponse"
             }
+          },
+          "placement_group": {
+            "type": "string",
+            "description": "The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.\n`None`: the app takes the defaults (where it runs is in the app's\n`placement`).",
+            "nullable": true
           },
           "port": {
             "type": "integer",
@@ -72112,6 +74281,10 @@
           },
           "phase": {
             "type": "string",
+            "nullable": true
+          },
+          "placement": {
+            "$ref": "#/components/schemas/WorkloadPlacementView",
             "nullable": true
           },
           "ram_mib": {
@@ -73133,6 +75306,22 @@
           }
         }
       },
+      "CreateAccessRequestBody": {
+        "type": "object",
+        "required": [
+          "payload",
+          "justification"
+        ],
+        "properties": {
+          "justification": {
+            "type": "string",
+            "description": "Why the access is needed, 1 to 2000 characters. Shown to the approvers\nin the console; never copied into an email or the audit log."
+          },
+          "payload": {
+            "$ref": "#/components/schemas/RequestPayload"
+          }
+        }
+      },
       "CreateActionTypeRequest": {
         "type": "object",
         "required": [
@@ -73771,6 +75960,13 @@
               "$ref": "#/components/schemas/PersistenceInput"
             },
             "description": "Persistent volumes attached to the container. Each entry is reconciled\ninto a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8\nentries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are\nimmutable after creation in v1 — volume expansion is not yet supported."
+          },
+          "placement_group": {
+            "type": "string",
+            "description": "The placement group to run in (ADR-0070), `shared-pool` included: id\nfrom `GET .../placement-groups?product=ContainerApp`. Absent takes the\ndefaults, resolved by the platform when the app is created and never\nwritten into the app. A group that does not exist or that the\norganization may not use is refused with 422\n`PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not\nserving the group with 422 `STORAGE_NOT_SERVING`.",
+            "maxLength": 63,
+            "minLength": 1,
+            "nullable": true
           },
           "port": {
             "type": "integer",
@@ -75115,6 +77311,11 @@
             "$ref": "#/components/schemas/PitrRequest",
             "nullable": true
           },
+          "placement_group": {
+            "type": "string",
+            "description": "The placement group to run in (ADR-0070), `shared-pool` included: id\nfrom `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes\nthe defaults, resolved by the platform when the database is created and\nnever written into it. The instances and the connection pooler run\nthere; import and backup jobs run where the scheduler puts them. A\ngroup that does not exist or that the organization may not use is\nrefused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would\nland on storage not serving the group with 422 `STORAGE_NOT_SERVING`.",
+            "nullable": true
+          },
           "port_forward": {
             "type": "boolean",
             "description": "ADR-0062: lets principals holding `managed_postgresql:port_forward` on\nthis database open `hfctl port-forward` tunnels to its PostgreSQL port.\nAbsent is off, and the field stays absent in the resource: it is never\ndefaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the\nplatform administrator keeps the `managed_postgresql_port_forward`\nsecurity rule off.",
@@ -75239,6 +77440,11 @@
           "model_type"
         ],
         "properties": {
+          "cpu": {
+            "type": "string",
+            "description": "CPU request as a Kubernetes quantity (e.g. \"4\" or \"500m\"). Absent\nrequests 2 cores. A transcription model on CPU takes its thread count\nfrom it.",
+            "nullable": true
+          },
           "decision": {
             "$ref": "#/components/schemas/DecisionServingConfig",
             "nullable": true
@@ -76538,6 +78744,10 @@
             "description": "Optional description (DB-only).",
             "nullable": true
           },
+          "desktop": {
+            "$ref": "#/components/schemas/CreateVirtualMachineDesktopBody",
+            "nullable": true
+          },
           "disk": {
             "type": "string",
             "description": "Root disk size, e.g. \"40Gi\"."
@@ -76564,6 +78774,11 @@
               "$ref": "#/components/schemas/VirtualMachinePortDto"
             },
             "description": "The ports the guest serves. Only declared ports are reachable from the\nrest of the environment, and the VM gets a stable address\n(`vm-<name>`). Absent or empty declares none: the VM is closed to its\nenvironment until ports are declared.",
+            "nullable": true
+          },
+          "placement_group": {
+            "type": "string",
+            "description": "The placement group to run in (ADR-0070), `shared-pool` included.\nAbsent takes the defaults, resolved by the platform when the VM is\ncreated and never written into the VM. A group that does not exist or\nthat the organization may not use is refused with 422\n`PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on\nstorage not serving the group with 422 `STORAGE_NOT_SERVING`.",
             "nullable": true
           },
           "port_forward": {
@@ -76594,6 +78809,22 @@
           },
           "volume_backup": {
             "$ref": "#/components/schemas/VolumeBackupInput",
+            "nullable": true
+          }
+        }
+      },
+      "CreateVirtualMachineDesktopBody": {
+        "type": "object",
+        "description": "The channels a desktop is created with. Both are off unless the\norganization's matching security rule allows them and the caller asks.",
+        "properties": {
+          "clipboard": {
+            "type": "boolean",
+            "description": "Clipboard redirection between the browser and the desktop. Absent is\noff. `true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while the\n`virtual_desktops_clipboard` rule is off.",
+            "nullable": true
+          },
+          "file_transfer": {
+            "type": "boolean",
+            "description": "File transfer between the browser and the desktop. Absent is off.\n`true` is refused with 422 `DESKTOP_POLICY_FORBIDS` while the\n`virtual_desktops_file_transfer` rule is off.",
             "nullable": true
           }
         }
@@ -76847,6 +79078,12 @@
           "amount_micro_credits": {
             "type": "integer",
             "format": "int64"
+          },
+          "audio_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds of audio a transcription debit paid for (ADR-0075). `None` on\nevery other line.",
+            "nullable": true
           },
           "balance_after_micro_credits": {
             "type": "integer",
@@ -77174,6 +79411,30 @@
             "type": "string"
           }
         }
+      },
+      "CustomLimitField": {
+        "type": "string",
+        "enum": [
+          "max_harbors",
+          "max_data_docks",
+          "max_pipelines",
+          "max_model_servings",
+          "max_users",
+          "max_api_keys",
+          "max_service_accounts",
+          "max_kafka_services",
+          "max_nextflow_environments",
+          "max_storage_gb",
+          "max_vcpu",
+          "max_ram_gb",
+          "max_gpus",
+          "max_pipeline_runs_monthly",
+          "max_llm_tokens_monthly",
+          "max_llm_rpm",
+          "max_llm_tpm",
+          "max_api_calls_daily",
+          "max_red_team_runs_monthly"
+        ]
       },
       "CustomMetricNamesResponse": {
         "type": "object",
@@ -78459,6 +80720,16 @@
           }
         }
       },
+      "DecideAccessRequestBody": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string",
+            "description": "An optional note kept with the approval, at most 2000 characters.",
+            "nullable": true
+          }
+        }
+      },
       "DecideSensitivity": {
         "type": "object",
         "description": "When a columns-mode scan raises the table's sensitivity.\n\n`PartialEq` only, like the `f64` it holds; the executor's step arguments\nwrite their `Eq` by hand, which holds because [`validate_decide_questions`]\nrefuses a non-finite threshold.",
@@ -79283,6 +81554,63 @@
             "items": {
               "$ref": "#/components/schemas/DigestSignature"
             }
+          }
+        }
+      },
+      "DirectAccessChangeBypassedRuleLog": {
+        "type": "object",
+        "description": "Access was granted directly, without a request, where the organization's\nrule for it requires two approvers. The change stands; this is the record\nthat the rule was stepped around.",
+        "required": [
+          "organization_id",
+          "target_principal_type",
+          "target_principal_id",
+          "rule_key",
+          "required_approvals"
+        ],
+        "properties": {
+          "actor_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "`users.id` of the person who made the change; absent for a service account.",
+            "nullable": true
+          },
+          "grant_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "permission_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "required_approvals": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "rule_key": {
+            "type": "string"
+          },
+          "scope_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "target_principal_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target_principal_type": {
+            "type": "string"
           }
         }
       },
@@ -80420,6 +82748,19 @@
             "type": "string"
           }
         }
+      },
+      "FeatureRequest": {
+        "type": "object",
+        "description": "A product (an [`OrgFeature`]) the organization does not have yet.",
+        "required": [
+          "feature"
+        ],
+        "properties": {
+          "feature": {
+            "$ref": "#/components/schemas/OrgFeature"
+          }
+        },
+        "additionalProperties": false
       },
       "FileContent": {
         "type": "object",
@@ -82294,6 +84635,12 @@
             "type": "string",
             "description": "`\"allow\"` | `\"deny\"`."
           },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When set, the grant is temporary: every reader ignores it from this\ninstant on and a job deletes it afterwards. Only a plain, unconditional\nallow can expire (`grants_expiring_is_plain_allow`).",
+            "nullable": true
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -82329,6 +84676,12 @@
           "scope_path": {
             "type": "string",
             "description": "A path in the org's resource tree the grant is scoped to: exact, an\nancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`\n= org-wide. The enforcement key the OPA projection composes into an HRN.",
+            "nullable": true
+          },
+          "source_request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The access request (ADR-0077) that produced this grant, if any.",
             "nullable": true
           }
         }
@@ -86096,6 +88449,20 @@
           }
         }
       },
+      "ListMyVirtualDesktopsResponse": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualDesktopResponse"
+            }
+          }
+        }
+      },
       "ListQuotaProfilesResponse": {
         "type": "object",
         "required": [
@@ -86250,6 +88617,79 @@
             "description": "Newest first, capped by the request `limit`."
           }
         }
+      },
+      "LlmKeyLimit": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "A spend budget of the key over one window.",
+            "required": [
+              "window",
+              "credits",
+              "type"
+            ],
+            "properties": {
+              "credits": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Whole credits, as the budget is typed in the console."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "budget"
+                ]
+              },
+              "window": {
+                "$ref": "#/components/schemas/SpendWindow"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "One rate axis of the key: requests or tokens per minute.",
+            "required": [
+              "axis",
+              "value",
+              "type"
+            ],
+            "properties": {
+              "axis": {
+                "$ref": "#/components/schemas/RateAxis"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "rate"
+                ]
+              },
+              "value": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              }
+            }
+          }
+        ],
+        "description": "One limit of an API key, and the value asked for."
+      },
+      "LlmKeyLimitRequest": {
+        "type": "object",
+        "description": "A higher budget or rate for one of the requester's own API keys.",
+        "required": [
+          "api_key_id",
+          "limit"
+        ],
+        "properties": {
+          "api_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/LlmKeyLimit"
+          }
+        },
+        "additionalProperties": false
       },
       "LocalCheck": {
         "type": "object",
@@ -86645,6 +89085,11 @@
           },
           "memory_request": {
             "type": "string",
+            "nullable": true
+          },
+          "placement_group": {
+            "type": "string",
+            "description": "The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.\n`None`: the database takes the defaults (where it runs is in the\ninstance's `placement`).",
             "nullable": true
           },
           "platform_placed": {
@@ -87194,6 +89639,10 @@
           },
           "phase": {
             "type": "string",
+            "nullable": true
+          },
+          "placement": {
+            "$ref": "#/components/schemas/WorkloadPlacementView",
             "nullable": true
           },
           "read_endpoint": {
@@ -88150,7 +90599,7 @@
           },
           "image": {
             "type": "string",
-            "description": "Container image override (decision servings). Absent means the\nplatform default, resolved at reconcile time and never written here,\nso an image bump reaches existing servings.",
+            "description": "Container image override (decision and transcription servings). Absent means the\nplatform default, resolved at reconcile time and never written here,\nso an image bump reaches existing servings.",
             "nullable": true
           },
           "maxModelLen": {
@@ -88364,7 +90813,8 @@
           "generation",
           "embedding",
           "ocr",
-          "decision"
+          "decision",
+          "transcription"
         ]
       },
       "ModelUsage": {
@@ -88375,9 +90825,15 @@
           "input_tokens",
           "output_tokens",
           "request_count",
-          "decisions"
+          "decisions",
+          "audio_seconds"
         ],
         "properties": {
+          "audio_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds of audio this model transcribed in the window."
+          },
           "decisions": {
             "type": "integer",
             "format": "int64",
@@ -90279,6 +92735,63 @@
           }
         }
       },
+      "OpenVirtualDesktopSessionResponse": {
+        "type": "object",
+        "description": "What a browser needs to open a desktop: the one-session credential and a\n60-second token. Sent with `Cache-Control: no-store`; its `Debug` never\nprints the token or the password.",
+        "required": [
+          "session_id",
+          "gateway_url",
+          "token",
+          "destination",
+          "expires_at",
+          "session_expires_at",
+          "username",
+          "password",
+          "clipboard",
+          "file_transfer"
+        ],
+        "properties": {
+          "clipboard": {
+            "type": "boolean"
+          },
+          "destination": {
+            "type": "string",
+            "description": "`<ClusterIP>:3389`: informational, the gateway takes the destination\nfrom the token."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "file_transfer": {
+            "type": "boolean"
+          },
+          "gateway_url": {
+            "type": "string",
+            "description": "`wss://<host>/jet/rdp`, where the browser connects."
+          },
+          "password": {
+            "type": "string",
+            "description": "The one-session guest password (ADR-0078 D5)."
+          },
+          "session_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The latest instant the gateway keeps the session (`jet_ttl`)."
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token": {
+            "type": "string",
+            "description": "The association token. Valid for `token_ttl_secs` (60 s) plus the\ngateway's clock leeway."
+          },
+          "username": {
+            "type": "string",
+            "description": "The guest account to log in as."
+          }
+        }
+      },
       "OptimizeOperationResult": {
         "type": "object",
         "description": "One operation (compaction, expiry, orphan removal, analyze) on one table.",
@@ -90556,16 +93069,23 @@
           "ai_gateway_enabled",
           "rabbitmq_enabled",
           "red_team_enabled",
-          "sftp_enabled"
+          "sftp_enabled",
+          "virtual_desktops_enabled",
+          "transcription_models_enabled"
         ]
       },
       "OrgFeatureState": {
         "type": "object",
         "required": [
           "feature",
-          "enabled"
+          "enabled",
+          "available"
         ],
         "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether this deployment ships the product at all: its own Helm switch\nand every switch of what it requires, transitively, are on. A product\nthat is not `available` cannot be requested (`FEATURE_UNAVAILABLE`);\none that is `available` but not `enabled` can (ADR-0077)."
+          },
           "enabled": {
             "type": "boolean"
           },
@@ -91589,6 +94109,10 @@
             "description": "Persistent volumes attached to the container. PATCH semantics: `null`\n(omit) leaves existing entries alone; an empty array removes every\nentry from the spec; a non-empty array replaces the full list.\n\nNote: removing an entry does NOT delete the underlying PVC. The\noperator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`)\nlisting the now-unreferenced PVCs and leaves them intact so data is\nnever lost by accident. The only way to release the volumes is to\ndelete the `ContainerApp` itself, at which point owner-reference GC\nreleases the underlying PVs per the StorageClass `reclaimPolicy`.\n\n`size` and `storageClass` are immutable per entry —\nthe operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`)\nand refuses to apply the workload until the change is reverted. Adding\nor removing entries is allowed (subject to the orphan behavior above).",
             "nullable": true
           },
+          "placement": {
+            "$ref": "#/components/schemas/PlacementEditDto",
+            "nullable": true
+          },
           "port": {
             "type": "integer",
             "format": "int32",
@@ -91825,6 +94349,10 @@
             "$ref": "#/components/schemas/PitrRequest",
             "nullable": true
           },
+          "placement": {
+            "$ref": "#/components/schemas/PlacementEditDto",
+            "nullable": true
+          },
           "port_forward": {
             "type": "boolean",
             "description": "ADR-0062: `true` lets principals holding\n`managed_postgresql:port_forward` on this database open\n`hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it\noff (written to the resource as `false`). `None` leaves it unchanged.\n`true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform\nadministrator keeps the `managed_postgresql_port_forward` security rule\noff; `false` is always accepted.",
@@ -92025,6 +94553,10 @@
               "$ref": "#/components/schemas/VirtualMachinePortDto"
             },
             "description": "The ports the guest serves, replacing the declared ones. Only declared\nports are reachable from the rest of the environment. Absent leaves the\ndeclaration untouched; an empty list closes every port. Takes effect\nwithin seconds, without a restart.",
+            "nullable": true
+          },
+          "placement": {
+            "$ref": "#/components/schemas/PlacementEditDto",
             "nullable": true
           },
           "port_forward": {
@@ -92273,6 +94805,8 @@
           "virtual_machine:delete",
           "virtual_machine:console",
           "virtual_machine:port_forward",
+          "virtual_machine:desktop",
+          "virtual_machine:desktop_break_glass",
           "virtual_machine_user:create",
           "virtual_machine_user:read",
           "virtual_machine_user:update",
@@ -92376,6 +94910,8 @@
           "support:read",
           "support:read_all",
           "support:write",
+          "request:read",
+          "request:write",
           "docs:read",
           "docs:manage",
           "registry:pull",
@@ -92476,6 +95012,83 @@
           }
         }
       },
+      "PermissionRequest": {
+        "type": "object",
+        "required": [
+          "target"
+        ],
+        "properties": {
+          "duration_hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Hours the access lasts once applied, 1 to 720; absent means it does not\nexpire. An organization-wide role cannot expire.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "resource_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "resource_uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Pins the access to one resource, as the Access view of that resource does.",
+            "nullable": true
+          },
+          "scope_path": {
+            "type": "string",
+            "description": "Resource-tree path the access is limited to; absent means the whole\norganization.",
+            "nullable": true
+          },
+          "target": {
+            "$ref": "#/components/schemas/PermissionTarget"
+          }
+        }
+      },
+      "PermissionTarget": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "One catalog permission, by key (`secret:read`).",
+            "required": [
+              "key",
+              "type"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "permission"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A role of the organization: every permission of its bundle.",
+            "required": [
+              "role_id",
+              "type"
+            ],
+            "properties": {
+              "role_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "role"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "What a permission request asks for."
+      },
       "PersistenceAccess": {
         "type": "string",
         "description": "How the replicas of a `ContainerApp` reach one persistent volume.",
@@ -92552,6 +95165,26 @@
           "storage_class": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "PersonView": {
+        "type": "object",
+        "required": [
+          "user_id",
+          "display",
+          "email"
+        ],
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -93111,6 +95744,193 @@
             "description": "Keep a bounded recovery point objective.\n\n`false` does not stop WAL archiving — nothing can, while a backup target\nis attached, because a base backup is not consistent without it. It\ndrops the forced segment switch, so WAL ships only when a segment fills:\nthe database stays restorable to its backups and to whatever WAL\nhappened to fill, but an idle hour may not be recoverable. That trades\na guarantee for the 16 MiB PUT a forced switch costs every interval."
           }
         }
+      },
+      "PlacementDefaultItem": {
+        "type": "object",
+        "description": "One default of the organization.",
+        "required": [
+          "product",
+          "group",
+          "shared_pool",
+          "editable",
+          "effective"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The group's display name; null for the shared pool or a group that no\nlonger exists.",
+            "nullable": true
+          },
+          "editable": {
+            "type": "boolean",
+            "description": "False when the platform's configuration declares it: only the\nplatform administrator changes it."
+          },
+          "effective": {
+            "type": "boolean",
+            "description": "False when the organization may no longer use the group (revoked,\ndeleted): the resolver skips it and the next level applies."
+          },
+          "group": {
+            "type": "string",
+            "description": "The group (`shared-pool` for the shared pool)."
+          },
+          "harbor": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Harbor id; absent for the organization-level default.",
+            "nullable": true
+          },
+          "product": {
+            "$ref": "#/components/schemas/PlacementProduct"
+          },
+          "shared_pool": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PlacementDefaults": {
+        "type": "object",
+        "description": "The defaults an organization has set (D5), per product and level.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementDefaultItem"
+            },
+            "description": "Sorted by product, organization level first, then harbor."
+          }
+        }
+      },
+      "PlacementEditDto": {
+        "type": "object",
+        "description": "`placement` in a workload's patch body.",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The placement group to move to at the next restart; `shared-pool` for\nthe shared pool. `null` (or blank) goes back to the defaults.",
+            "nullable": true
+          }
+        }
+      },
+      "PlacementGroupDefault": {
+        "type": "object",
+        "description": "The default a new workload of a product gets, and the level it comes from.",
+        "required": [
+          "group",
+          "source"
+        ],
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The group id (`shared-pool` included)."
+          },
+          "source": {
+            "$ref": "#/components/schemas/PlacementSource"
+          }
+        }
+      },
+      "PlacementGroupListing": {
+        "type": "object",
+        "description": "The placements an organization may choose, for one harbor and product.",
+        "required": [
+          "items",
+          "choice_allowed",
+          "spread"
+        ],
+        "properties": {
+          "choice_allowed": {
+            "type": "boolean",
+            "description": "The asked product takes a tenant choice (D8: virtual machines do,\ndev workstations take their defaults only). `false` without a\nproduct. The console shows its picker only when this is `true` and\nthere is more than one option (D5)."
+          },
+          "default": {
+            "$ref": "#/components/schemas/PlacementGroupDefault",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementGroupOption"
+            },
+            "description": "The shared pool first, then the groups by id."
+          },
+          "product": {
+            "$ref": "#/components/schemas/PlacementProduct",
+            "nullable": true
+          },
+          "spread": {
+            "$ref": "#/components/schemas/SpreadLevel"
+          }
+        }
+      },
+      "PlacementGroupOption": {
+        "type": "object",
+        "description": "One placement a tenant may choose.",
+        "required": [
+          "id",
+          "shared_pool",
+          "machine_count",
+          "zone_count",
+          "is_default"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Written by the platform administrator, shown as is. `None` for the\nshared pool.",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Written by the platform administrator. `None` for the shared pool,\nwhose name the console takes from its translations.",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "description": "The id a create or an edit sends as `placement_group`; `shared-pool`\nfor the shared pool."
+          },
+          "is_default": {
+            "type": "boolean",
+            "description": "What a new workload of the asked product gets when the tenant chooses\nnothing. Always `false` without a product."
+          },
+          "machine_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Machines a workload placed there can land on (overlapping and closed\nmachines left out, D2, D14).",
+            "minimum": 0
+          },
+          "shared_pool": {
+            "type": "boolean",
+            "description": "Whether this option is the built-in shared pool (D7)."
+          },
+          "zone_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Distinct zones among those machines.",
+            "minimum": 0
+          }
+        }
+      },
+      "PlacementProduct": {
+        "type": "string",
+        "description": "A product whose workloads are placed. The wire form is the variant name\n(PascalCase, no `rename_all`), like `VolumeProduct`.",
+        "enum": [
+          "VirtualMachine",
+          "DevWorkstation",
+          "ContainerApp",
+          "ManagedPostgreSQL"
+        ]
+      },
+      "PlacementSource": {
+        "type": "string",
+        "description": "The level of the D5 chain that chose the group.",
+        "enum": [
+          "Explicit",
+          "HarborDefault",
+          "OrganizationDefault",
+          "PlatformDefault",
+          "NoDefault"
+        ]
       },
       "Platform": {
         "type": "object",
@@ -93928,9 +96748,15 @@
           "input_tokens",
           "output_tokens",
           "request_count",
-          "decisions"
+          "decisions",
+          "audio_seconds"
         ],
         "properties": {
+          "audio_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds of audio this principal sent in the window."
+          },
           "decisions": {
             "type": "integer",
             "format": "int64",
@@ -94704,6 +97530,25 @@
           }
         }
       },
+      "QuotaRequest": {
+        "type": "object",
+        "description": "A higher value for one limit of the organization's plan.",
+        "required": [
+          "field",
+          "requested"
+        ],
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/CustomLimitField"
+          },
+          "requested": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The value asked for, at least 1 and within the width of the field."
+          }
+        },
+        "additionalProperties": false
+      },
       "QuotaResourceType": {
         "type": "string",
         "enum": [
@@ -94766,6 +97611,14 @@
           "shovel",
           "federation",
           "mqtt"
+        ]
+      },
+      "RateAxis": {
+        "type": "string",
+        "description": "One of the two rate axes of a key: requests per minute or tokens per\nminute. A request for a higher limit names exactly one.",
+        "enum": [
+          "rpm",
+          "tpm"
         ]
       },
       "RedTeamActivityEventResponse": {
@@ -95819,7 +98672,8 @@
           "budget_exceeded",
           "bundle_missing",
           "bundle_too_large",
-          "bundle_rejected"
+          "bundle_rejected",
+          "organization_suspended"
         ]
       },
       "RedTeamRunProgressResponse": {
@@ -97059,6 +99913,18 @@
           }
         }
       },
+      "RejectAccessRequestBody": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why it is rejected, 1 to 2000 characters. Shown to the requester."
+          }
+        }
+      },
       "Remediation": {
         "type": "object",
         "required": [
@@ -97101,6 +99967,131 @@
             "format": "uuid"
           }
         }
+      },
+      "RequestClosure": {
+        "type": "string",
+        "enum": [
+          "rejected",
+          "cancelled",
+          "expired"
+        ]
+      },
+      "RequestKind": {
+        "type": "string",
+        "enum": [
+          "permission",
+          "feature",
+          "quota",
+          "llm_key_limit",
+          "approval_rule_change"
+        ]
+      },
+      "RequestPayload": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "payload",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "permission"
+                ]
+              },
+              "payload": {
+                "$ref": "#/components/schemas/PermissionRequest"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "payload",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "approval_rule_change"
+                ]
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ApprovalRuleChangeRequest"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "payload",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "feature"
+                ]
+              },
+              "payload": {
+                "$ref": "#/components/schemas/FeatureRequest"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "payload",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "quota"
+                ]
+              },
+              "payload": {
+                "$ref": "#/components/schemas/QuotaRequest"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "payload",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "llm_key_limit"
+                ]
+              },
+              "payload": {
+                "$ref": "#/components/schemas/LlmKeyLimitRequest"
+              }
+            }
+          }
+        ],
+        "description": "The typed body of a request."
+      },
+      "RequestState": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "partially_approved",
+          "escalated",
+          "approved",
+          "applied",
+          "apply_failed",
+          "closed"
+        ]
       },
       "RequestedSize": {
         "type": "string",
@@ -100030,6 +103021,9 @@
           "managed_postgresql_port_forward",
           "key_value_caches_port_forward",
           "red_team_allowed_models",
+          "virtual_desktops_clipboard",
+          "virtual_desktops_file_transfer",
+          "virtual_desktops_recording_required",
           "red_team_max_profile",
           "red_team_branch_runs",
           "red_team_scheduled_runs",
@@ -100806,6 +103800,30 @@
             "nullable": true
           }
         }
+      },
+      "SetPlacementDefaultRequest": {
+        "type": "object",
+        "description": "Body of `PUT .../placement-groups/defaults`: one product at one level.",
+        "required": [
+          "product"
+        ],
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "The group, or `shared-pool`. Null clears the default: the next level\n(organization, then platform) applies.",
+            "nullable": true
+          },
+          "harbor": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Harbor id: a harbor-level default. Absent: organization level.",
+            "nullable": true
+          },
+          "product": {
+            "$ref": "#/components/schemas/PlacementProduct"
+          }
+        },
+        "additionalProperties": false
       },
       "SetRolePermissionsRequestBody": {
         "type": "object",
@@ -101835,6 +104853,12 @@
             "description": "Flavor-only: whether the active target advertises tool calling.",
             "nullable": true
           },
+          "transcription_price_micro_credits_per_second": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Price of one second of transcribed audio in micro-credits, as the\ngateway bills it: the serving's own price, else the gateway default.\n`null` on every row that is not a transcription model, and on a\ntranscription row of a gateway that predates the field. `0` is a price:\nit means the model is free, not that none applies.",
+            "nullable": true
+          },
           "unservable_detail": {
             "type": "string",
             "description": "Free-text detail for an administrator, when the platform has something\nspecific to add beyond the code. `null` unless the gateway filled it in.",
@@ -102346,6 +105370,14 @@
           "daily",
           "weekly",
           "monthly"
+        ]
+      },
+      "SpreadLevel": {
+        "type": "string",
+        "description": "How strict spread is on this platform (D12). One setting for the whole\nplatform (chart `placement.spread`); the wire form is the variant name.",
+        "enum": [
+          "BestEffort",
+          "Required"
         ]
       },
       "SqlCopilotRepairContext": {
@@ -103504,6 +106536,57 @@
           },
           "type_name": {
             "type": "string"
+          }
+        }
+      },
+      "TemporaryGrantExpiredLog": {
+        "type": "object",
+        "description": "A temporary grant reached its end and was deleted. Enforcement stopped at\n`expired_at` whether or not this record exists: every reader ignores an\nexpired row.",
+        "required": [
+          "organization_id",
+          "grant_id",
+          "principal_type",
+          "principal_id",
+          "expired_at"
+        ],
+        "properties": {
+          "expired_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "grant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "permission_key": {
+            "type": "string",
+            "nullable": true
+          },
+          "principal_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "principal_type": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The request that produced the grant, when it still exists.",
+            "nullable": true
+          },
+          "role_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "scope_path": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -105937,9 +109020,15 @@
           "output_tokens",
           "total_tokens",
           "request_count",
-          "decisions"
+          "decisions",
+          "audio_seconds"
         ],
         "properties": {
+          "audio_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds of audio transcribed in the window."
+          },
           "decisions": {
             "type": "integer",
             "format": "int64",
@@ -106286,6 +109375,151 @@
           }
         }
       },
+      "VirtualDesktopEndReason": {
+        "type": "string",
+        "description": "Why a virtual desktop session ended.",
+        "enum": [
+          "gateway_ended",
+          "gateway_lost",
+          "never_started",
+          "concurrent_start",
+          "revoked"
+        ]
+      },
+      "VirtualDesktopResponse": {
+        "type": "object",
+        "description": "One of the caller's desktops.",
+        "required": [
+          "virtual_machine_id",
+          "name",
+          "harbor_id",
+          "ready",
+          "guest_username",
+          "clipboard",
+          "file_transfer",
+          "open_sessions"
+        ],
+        "properties": {
+          "clipboard": {
+            "type": "boolean"
+          },
+          "file_transfer": {
+            "type": "boolean"
+          },
+          "guest_username": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "not_ready_reason": {
+            "type": "string",
+            "description": "The `DesktopReady` reason while it is not ready.",
+            "nullable": true
+          },
+          "open_sessions": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Sessions open now.",
+            "minimum": 0
+          },
+          "phase": {
+            "type": "string",
+            "description": "The VM's phase, as the operator last reported it.",
+            "nullable": true
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether a session can be opened now."
+          },
+          "virtual_machine_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VirtualDesktopSessionLog": {
+        "type": "object",
+        "description": "Audit payload for one step of a virtual desktop session (ADR-0078). The\nactor is the enclosing request's `oauth_id`, or the console job's identity\nfor the steps it observes.\n\nIt never carries the guest password, a token or what the session shows.",
+        "required": [
+          "resource_id",
+          "virtual_machine_id",
+          "guest_username",
+          "phase",
+          "clipboard",
+          "file_transfer",
+          "recording"
+        ],
+        "properties": {
+          "break_glass_reason": {
+            "type": "string",
+            "description": "The reason the caller gave. `break_glass` only.",
+            "nullable": true
+          },
+          "clipboard": {
+            "type": "boolean",
+            "description": "The clipboard channel was allowed for this session."
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds the session ran. `ended` only.",
+            "nullable": true
+          },
+          "end_reason": {
+            "$ref": "#/components/schemas/VirtualDesktopEndReason",
+            "nullable": true
+          },
+          "file_transfer": {
+            "type": "boolean",
+            "description": "The file-transfer channel was allowed for this session."
+          },
+          "guest_username": {
+            "type": "string",
+            "description": "The guest account the session logs in as."
+          },
+          "phase": {
+            "$ref": "#/components/schemas/VirtualDesktopSessionPhase"
+          },
+          "recording": {
+            "type": "boolean",
+            "description": "The session is recorded. Always `false` in v1: no recorder exists."
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "`<harbor slug>/<virtual machine id>`, the VM's HRN path, named\n`resource_id` so the audit-log API's existing\n`event->'data'->>'resource_id'` filter reaches this event."
+          },
+          "revoke_check": {
+            "type": "string",
+            "description": "The refusal code that revoked the session (a mint refusal code, or\n`DESTINATION_MISMATCH`, `UNTRACKED`, `OWNER_NOT_MEMBER`,\n`GATEWAY_UNAVAILABLE`). `ended` with `revoked` only.",
+            "nullable": true
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The session id (the token's `jti`). Absent for `break_glass`, which is\nnot a desktop session.",
+            "nullable": true
+          },
+          "virtual_machine_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VirtualDesktopSessionPhase": {
+        "type": "string",
+        "description": "Which step of a virtual desktop session a [`VirtualDesktopSessionLog`]\nrecords.",
+        "enum": [
+          "authorized",
+          "started",
+          "ended",
+          "break_glass"
+        ]
+      },
       "VirtualMachineConsoleSessionLog": {
         "type": "object",
         "description": "Audit payload for a browser console session on a virtual machine. The\nactor is the enclosing request's `oauth_id`.\n\nThe console carries keyboard-and-screen control of the guest, so the ledger\nrecords who attached to which VM and for how long; the bytes relayed are\nnever captured.",
@@ -106322,6 +109556,48 @@
           "virtual_machine_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "VirtualMachineDesktopResponse": {
+        "type": "object",
+        "description": "The desktop block of a virtual machine response (ADR-0078).",
+        "required": [
+          "owner_user_id",
+          "owner_is_member",
+          "guest_username",
+          "clipboard",
+          "file_transfer",
+          "ready"
+        ],
+        "properties": {
+          "clipboard": {
+            "type": "boolean"
+          },
+          "file_transfer": {
+            "type": "boolean"
+          },
+          "guest_username": {
+            "type": "string",
+            "description": "The guest account the owner logs into."
+          },
+          "not_ready_reason": {
+            "type": "string",
+            "description": "The `DesktopReady` reason while it is not `True`; absent when ready or\nwhen the operator has not reported the condition yet.",
+            "nullable": true
+          },
+          "owner_is_member": {
+            "type": "boolean",
+            "description": "Whether the owner is still a member of the organization. A desktop whose\nowner left is stopped and its password rotated; nobody inherits it."
+          },
+          "owner_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The owner's OIDC `sub`: the only identity a session can be opened for."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether a session can be opened: the `DesktopReady` condition is `True`."
           }
         }
       },
@@ -106541,6 +109817,10 @@
             "type": "string",
             "nullable": true
           },
+          "desktop": {
+            "$ref": "#/components/schemas/VirtualMachineDesktopResponse",
+            "nullable": true
+          },
           "disk": {
             "type": "string"
           },
@@ -106594,6 +109874,10 @@
           },
           "phase": {
             "type": "string",
+            "nullable": true
+          },
+          "placement": {
+            "$ref": "#/components/schemas/WorkloadPlacementView",
             "nullable": true
           },
           "port_forward": {
@@ -107879,6 +111163,58 @@
           "Other"
         ]
       },
+      "WorkloadPlacementGroupRef": {
+        "type": "object",
+        "description": "One end of a placement: a group, named for the tenant.",
+        "required": [
+          "group",
+          "shared_pool",
+          "source"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The group's name, as the platform administrator wrote it. `None` for\nthe shared pool (the console names it from its translations) and for a\ngroup that no longer exists.",
+            "nullable": true
+          },
+          "group": {
+            "type": "string",
+            "description": "The group id; `shared-pool` for the shared pool."
+          },
+          "shared_pool": {
+            "type": "boolean",
+            "description": "Whether this is the built-in shared pool (D7)."
+          },
+          "source": {
+            "$ref": "#/components/schemas/PlacementSource"
+          }
+        }
+      },
+      "WorkloadPlacementView": {
+        "type": "object",
+        "description": "The placement of a workload.",
+        "required": [
+          "current",
+          "revoked"
+        ],
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/WorkloadPlacementGroupRef"
+          },
+          "pending": {
+            "$ref": "#/components/schemas/WorkloadPlacementGroupRef",
+            "nullable": true
+          },
+          "revoked": {
+            "type": "boolean",
+            "description": "The organization may no longer aim at the current group (its grant\nwas revoked, D4). The workload keeps running and healing; a new\nworkload cannot be placed there."
+          },
+          "spread": {
+            "$ref": "#/components/schemas/WorkloadSpreadView",
+            "nullable": true
+          }
+        }
+      },
       "WorkloadRef": {
         "type": "object",
         "description": "A `(namespace, kind, name)` identity for cross-referencing a workload\nwithout repeating its whole row.",
@@ -108023,6 +111359,48 @@
           "manual",
           "db_update"
         ]
+      },
+      "WorkloadSpreadView": {
+        "type": "object",
+        "description": "How the instances of a workload are spread over the machines of its\nplacement (ADR-0070 D12), as the operator observed it. Never names a\nmachine.",
+        "required": [
+          "instances",
+          "machines",
+          "share_machine",
+          "waiting"
+        ],
+        "properties": {
+          "instances": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Instances running on a machine.",
+            "minimum": 0
+          },
+          "level": {
+            "$ref": "#/components/schemas/SpreadLevel",
+            "nullable": true
+          },
+          "machines": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Distinct machines they run on.",
+            "minimum": 0
+          },
+          "pending_level": {
+            "$ref": "#/components/schemas/SpreadLevel",
+            "nullable": true
+          },
+          "share_machine": {
+            "type": "boolean",
+            "description": "Two instances or more share a machine: \"both instances run on the\nsame machine\"."
+          },
+          "waiting": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Instances waiting for a machine of their own (the required level).",
+            "minimum": 0
+          }
+        }
       },
       "WorkspaceMode": {
         "type": "string",
@@ -109087,6 +112465,10 @@
       "description": "Volumes: block storage attached to virtual machines"
     },
     {
+      "name": "VirtualDesktops",
+      "description": "Linux virtual desktops"
+    },
+    {
       "name": "BackupTargets",
       "description": "Backup target management"
     },
@@ -109167,8 +112549,16 @@
       "description": "Audit logs and security decision monitoring"
     },
     {
+      "name": "Access requests",
+      "description": "Ask for access, decide what others ask for, and set how many approvers each kind of request needs"
+    },
+    {
       "name": "Volume backends",
       "description": "Volume backends an organization may place volumes on (ADR-0056)"
+    },
+    {
+      "name": "Placement groups",
+      "description": "Where an organization's workloads may run (ADR-0070)"
     },
     {
       "name": "Volume backups",
