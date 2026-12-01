@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.13.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/typescript/v0.13.0...typescript/v0.13.1) (2026-12-01)
+
+
+### Features
+
+* **api:** add `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` ([0a65bc5](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/0a65bc57514749bc252cedb083b349fed16fcd94))
+* **api:** update `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map` ([0a65bc5](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/0a65bc57514749bc252cedb083b349fed16fcd94))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#47](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/47)) ([0a65bc5](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/0a65bc57514749bc252cedb083b349fed16fcd94))
+
 ## [0.13.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/typescript/v0.12.0...typescript/v0.13.0) (2026-12-01)
 
 
