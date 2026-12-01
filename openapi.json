@@ -30238,6 +30238,16 @@
               "type": "string",
               "nullable": true
             }
+          },
+          {
+            "name": "include_declared",
+            "in": "query",
+            "description": "Adds the declared links that no observed edge matches, as edges with\n`observed: false`. Default `false`. Honoured only for a caller who holds\n`ServiceLinkRead` on the environment, and only without `verdict` or\n`external_only`, and with `direction` unset or `internal`.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "nullable": true
+            }
           }
         ],
         "responses": {
@@ -30495,6 +30505,98 @@
           },
           "503": {
             "description": "The restore could not be recorded in the audit log and was undone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic": {
+      "get": {
+        "tags": [
+          "Network map"
+        ],
+        "summary": "The traffic of one edge over a window: forwarded and dropped flows a second,\ntheir totals, and why flows were dropped.",
+        "description": "`scope` says what the series count: `pair` when both ends are workloads,\n`source_to_world` for an app's flows to the internet, and `unsupported` (an\nempty series) when an end cannot be named to the caller. `available: false`\nmeans the metrics store did not answer, which is not the same as no traffic.",
+        "operationId": "get_edge_traffic",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "since_secs",
+            "in": "query",
+            "description": "The window, in seconds: 3600, 86400 (the default), 604800 or 2592000\n(30 days, the metrics retention). Anything else is a 400.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The traffic of the edge",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeTrafficResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`since_secs` is not one of 3600, 86400, 604800 or 2592000",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment or edge not found, or no end of the edge is a resource the caller may read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -81773,6 +81875,36 @@
           }
         }
       },
+      "DropReasonCount": {
+        "type": "object",
+        "description": "How many flows were dropped for one reason.",
+        "required": [
+          "reason",
+          "policy_denied",
+          "flows"
+        ],
+        "properties": {
+          "flows": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The end of the last window with a drop of this reason.",
+            "nullable": true
+          },
+          "policy_denied": {
+            "type": "boolean",
+            "description": "The reason is a policy denial: the drop a missing link causes."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Cilium's own value; the UI translates the ones it knows and shows the\nraw value otherwise."
+          }
+        }
+      },
       "DuplicateDashboardRequest": {
         "type": "object",
         "properties": {
@@ -81887,6 +82019,17 @@
           }
         }
       },
+      "EdgeClass": {
+        "type": "string",
+        "description": "The kind of traffic an edge carries, computed on the nodes the caller sees,\nso it never reveals what a hidden end is. Clients decode it tolerantly.",
+        "enum": [
+          "between_apps",
+          "public_entry",
+          "internet_egress",
+          "platform",
+          "restricted"
+        ]
+      },
       "EdgeCut": {
         "type": "object",
         "description": "A cut declaration (#5723): the object the cut was written to, who owns the\ncut, and why. The cut is what the operator reconciles into a closed path.",
@@ -81914,6 +82057,116 @@
           },
           "reason": {
             "type": "string"
+          }
+        }
+      },
+      "EdgeLink": {
+        "type": "object",
+        "description": "The service link behind an edge.",
+        "required": [
+          "ready",
+          "ports",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the console first registered the link. A dropped edge last seen\nbefore it predates the link."
+          },
+          "name": {
+            "type": "string",
+            "description": "`None` when an end of the link is hidden from the caller: the name would\nspell it.",
+            "nullable": true
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkPort"
+            },
+            "description": "The `(port, protocol)` pairs the link opens; empty until the operator\nresolved them."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "The operator reports the link ready."
+          }
+        }
+      },
+      "EdgeTrafficResponse": {
+        "type": "object",
+        "description": "The traffic of one edge over a window.",
+        "required": [
+          "available",
+          "scope",
+          "matched",
+          "from",
+          "to",
+          "step_secs",
+          "forwarded_per_sec",
+          "dropped_per_sec",
+          "drop_reasons_available",
+          "drop_reasons"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "`false` when the metrics store could not answer in time: nothing is\nknown, which is not the same as no traffic."
+          },
+          "drop_reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DropReasonCount"
+            }
+          },
+          "drop_reasons_available": {
+            "type": "boolean",
+            "description": "Whether the store says why flows were dropped (it does for a pair, not\nfor the flows to the world)."
+          },
+          "dropped_per_sec": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrafficPoint"
+            }
+          },
+          "dropped_total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "forwarded_per_sec": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrafficPoint"
+            },
+            "description": "Forwarded flows a second, each point a rate over `max(step, 120 s)`."
+          },
+          "forwarded_total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Forwarded flows over the whole window.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "matched": {
+            "type": "boolean",
+            "description": "At least one series matched the selectors. `false` with `available`: the\nworkload mapping missed, or nothing flowed."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/TrafficScope"
+          },
+          "step_secs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -88268,6 +88521,23 @@
           }
         }
       },
+      "LinkPort": {
+        "type": "object",
+        "required": [
+          "port",
+          "protocol"
+        ],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/NetworkProtocol"
+          }
+        }
+      },
       "LinkType": {
         "type": "object",
         "description": "A typed, directed relationship between two Object Types — the analogue of\na JOIN between their backing tables. Relationships are modelled\nexplicitly, never inferred.",
@@ -90963,6 +91233,14 @@
           "cuttable"
         ],
         "properties": {
+          "avg_flows_per_sec": {
+            "type": "number",
+            "format": "double",
+            "description": "`flow_count` over the edge's life, in seconds (at least 60). Hubble flow\nevents, not connections: the weight of a line, never a rate \"now\"."
+          },
+          "class": {
+            "$ref": "#/components/schemas/EdgeClass"
+          },
           "cut": {
             "$ref": "#/components/schemas/EdgeCut",
             "nullable": true
@@ -91001,9 +91279,26 @@
             "type": "string",
             "format": "uuid"
           },
+          "idle": {
+            "type": "boolean",
+            "description": "Observed, and last seen more than 15 minutes before the collector's last\nsuccess. `false` when the collector has no success yet: a stale\ncollector never turns lines idle. A missing value means `false`."
+          },
           "last_seen": {
             "type": "string",
             "format": "date-time"
+          },
+          "link": {
+            "$ref": "#/components/schemas/EdgeLink",
+            "nullable": true
+          },
+          "observed": {
+            "type": "boolean",
+            "description": "`false`: a declared link no observed edge matches (only with\n`include_declared`). A missing value means `true`."
+          },
+          "platform_expected": {
+            "type": "boolean",
+            "description": "`class == platform` only: whether the platform component's role explains\nthis flow. `None` for the other classes.",
+            "nullable": true
           },
           "port": {
             "type": "integer",
@@ -91163,6 +91458,21 @@
             "type": "string",
             "nullable": true
           },
+          "component": {
+            "type": "string",
+            "description": "Platform nodes only: a stable key of the component (`metrics_scraper`,\n`kubelet`…), for translation. Unknown values are possible in later\nreleases: fall back to `display_name`.",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Platform nodes only: an English human name (\"Metrics scraper\"), for\nclients without i18n.",
+            "nullable": true
+          },
+          "exposed": {
+            "type": "boolean",
+            "description": "Resource nodes only: the resource has an internet-facing endpoint.",
+            "nullable": true
+          },
           "fqdn": {
             "type": "string",
             "nullable": true
@@ -91176,12 +91486,24 @@
             "type": "string",
             "description": "Stable within the response; the `source` and `destination` of the edges."
           },
+          "identity": {
+            "type": "string",
+            "description": "Platform nodes only: the raw identity as the lens subtitle shows it:\n`reserved:host`, `<namespace>/<workload>`, `<namespace>/<Kind>/<name>`.",
+            "nullable": true
+          },
           "kind": {
             "$ref": "#/components/schemas/NetworkNodeKind"
           },
           "label": {
             "type": "string",
             "description": "What to draw: the resource's name, the address (or DNS name) of an\nexternal peer, the component's name."
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Platform nodes only: the distinct raw pod identities folded into this\nnode; `None` when there is one. Counts pods seen in the window, not live\nreplicas, and only rows stored under a pod name (before the write-time\nnormalisation): a row stored under its workload counts no pod.",
+            "minimum": 0,
+            "nullable": true
           },
           "resource_id": {
             "type": "string",
@@ -91196,6 +91518,10 @@
           },
           "resource_name": {
             "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "$ref": "#/components/schemas/PlatformRole",
             "nullable": true
           }
         }
@@ -95972,6 +96298,19 @@
             "type": "object"
           }
         }
+      },
+      "PlatformRole": {
+        "type": "string",
+        "description": "What a platform component does for the environment (ADR-0080). Clients\ndecode it tolerantly: a later release may add a value.",
+        "enum": [
+          "monitoring",
+          "health_check",
+          "database_operator",
+          "kubernetes_api",
+          "hyperfluid_core",
+          "dns",
+          "other"
+        ]
       },
       "PlatformUplinkAction": {
         "type": "string",
@@ -106996,6 +107335,34 @@
           }
         },
         "additionalProperties": false
+      },
+      "TrafficPoint": {
+        "type": "object",
+        "description": "One point of a series. `value: null` is a gap: no sample, which is not zero.",
+        "required": [
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        }
+      },
+      "TrafficScope": {
+        "type": "string",
+        "description": "What a traffic series of an edge counts.",
+        "enum": [
+          "pair",
+          "source_to_world",
+          "into_destination",
+          "unsupported"
+        ]
       },
       "TransferDashboardRequest": {
         "type": "object",
