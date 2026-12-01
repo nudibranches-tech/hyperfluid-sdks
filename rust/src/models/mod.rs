@@ -596,13 +596,17 @@ pub mod domain_verification_response;
 pub mod domain_verification_state_dto;
 pub mod downgrade_offer;
 pub mod download_service_account_response;
+pub mod drop_reason_count;
 pub mod duplicate_dashboard_request;
 pub mod dynamic_label;
 pub mod dynamic_label_placeholder;
 pub mod earlier_recovery_window;
 pub mod edge_action_body;
 pub mod edge_action_response;
+pub mod edge_class;
 pub mod edge_cut;
+pub mod edge_link;
+pub mod edge_traffic_response;
 pub mod effect;
 pub mod effective_data_access_response;
 pub mod effective_security_settings_response;
@@ -801,6 +805,7 @@ pub mod lifecycle_transition_input;
 pub mod lift_agent_verdict_body;
 pub mod link_forgejo_credential_request;
 pub mod link_forgejo_credential_response;
+pub mod link_port;
 pub mod link_type;
 pub mod list_audit_log_item;
 pub mod list_changelogs_response;
@@ -1041,6 +1046,7 @@ pub mod placement_product;
 pub mod placement_source;
 pub mod platform;
 pub mod platform_admin_action_log;
+pub mod platform_role;
 pub mod platform_uplink_action;
 pub mod platform_uplink_actor_kind;
 pub mod platform_uplink_event_log;
@@ -1431,6 +1437,8 @@ pub mod tool_permission;
 pub mod top_dimension;
 pub mod trace_kind;
 pub mod trace_step;
+pub mod traffic_point;
+pub mod traffic_scope;
 pub mod transfer_dashboard_request;
 pub mod trino_catalog;
 pub mod trino_connector_descriptor_response;
@@ -2045,10 +2053,11 @@ pub use self::{
     domain_verification_response::DomainVerificationResponse,
     domain_verification_state_dto::DomainVerificationStateDto, downgrade_offer::DowngradeOffer,
     download_service_account_response::DownloadServiceAccountResponse,
-    duplicate_dashboard_request::DuplicateDashboardRequest, dynamic_label::DynamicLabel,
-    dynamic_label_placeholder::DynamicLabelPlaceholder,
+    drop_reason_count::DropReasonCount, duplicate_dashboard_request::DuplicateDashboardRequest,
+    dynamic_label::DynamicLabel, dynamic_label_placeholder::DynamicLabelPlaceholder,
     earlier_recovery_window::EarlierRecoveryWindow, edge_action_body::EdgeActionBody,
-    edge_action_response::EdgeActionResponse, edge_cut::EdgeCut, effect::Effect,
+    edge_action_response::EdgeActionResponse, edge_class::EdgeClass, edge_cut::EdgeCut,
+    edge_link::EdgeLink, edge_traffic_response::EdgeTrafficResponse, effect::Effect,
     effective_data_access_response::EffectiveDataAccessResponse,
     effective_security_settings_response::EffectiveSecuritySettingsResponse,
     effective_volume_backend::EffectiveVolumeBackend,
@@ -2170,8 +2179,9 @@ pub use self::{
     lifecycle_transition_input::LifecycleTransitionInput,
     lift_agent_verdict_body::LiftAgentVerdictBody,
     link_forgejo_credential_request::LinkForgejoCredentialRequest,
-    link_forgejo_credential_response::LinkForgejoCredentialResponse, link_type::LinkType,
-    list_audit_log_item::ListAuditLogItem, list_changelogs_response::ListChangelogsResponse,
+    link_forgejo_credential_response::LinkForgejoCredentialResponse, link_port::LinkPort,
+    link_type::LinkType, list_audit_log_item::ListAuditLogItem,
+    list_changelogs_response::ListChangelogsResponse,
     list_connectors_response::ListConnectorsResponse,
     list_context_providers_response::ListContextProvidersResponse,
     list_contextual_restrictions_response::ListContextualRestrictionsResponse,
@@ -2331,7 +2341,7 @@ pub use self::{
     placement_edit_dto::PlacementEditDto, placement_group_default::PlacementGroupDefault,
     placement_group_listing::PlacementGroupListing, placement_group_option::PlacementGroupOption,
     placement_product::PlacementProduct, placement_source::PlacementSource, platform::Platform,
-    platform_admin_action_log::PlatformAdminActionLog,
+    platform_admin_action_log::PlatformAdminActionLog, platform_role::PlatformRole,
     platform_uplink_action::PlatformUplinkAction,
     platform_uplink_actor_kind::PlatformUplinkActorKind,
     platform_uplink_event_log::PlatformUplinkEventLog, policy_mode::PolicyMode,
@@ -2581,8 +2591,8 @@ pub use self::{
     ticket_category::TicketCategory, ticket_priority::TicketPriority, ticket_status::TicketStatus,
     timeseries_metric::TimeseriesMetric, tiny_query_limits_response::TinyQueryLimitsResponse,
     tool_permission::ToolPermission, top_dimension::TopDimension, trace_kind::TraceKind,
-    trace_step::TraceStep, transfer_dashboard_request::TransferDashboardRequest,
-    trino_catalog::TrinoCatalog,
+    trace_step::TraceStep, traffic_point::TrafficPoint, traffic_scope::TrafficScope,
+    transfer_dashboard_request::TransferDashboardRequest, trino_catalog::TrinoCatalog,
     trino_connector_descriptor_response::TrinoConnectorDescriptorResponse,
     trino_internal_config::TrinoInternalConfig,
     trino_internal_config_response::TrinoInternalConfigResponse, trino_metadata::TrinoMetadata,

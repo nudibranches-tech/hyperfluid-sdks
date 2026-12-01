@@ -28,6 +28,12 @@ type NetworkMapRetrieveOptions struct {
 	ResourceKind *string
 
 	ResourceName *string
+
+	// Adds the declared links that no observed edge matches, as edges with
+	// `observed: false`. Default `false`. Honoured only for a caller who holds
+	// `ServiceLinkRead` on the environment, and only without `verdict` or
+	// `external_only`, and with `direction` unset or `internal`.
+	IncludeDeclared *bool
 }
 
 // NetworkMap groups the network map operations of the Hyperfluid API.
@@ -75,6 +81,9 @@ func (a *NetworkMap) Retrieve(ctx context.Context, organizationID uuid.UUID, har
 	}
 	if options != nil && options.ResourceName != nil {
 		req.SetQueryParam("resource_name", *options.ResourceName)
+	}
+	if options != nil && options.IncludeDeclared != nil {
+		req.SetQueryParam("include_declared", formatBool(*options.IncludeDeclared))
 	}
 	var out NetworkMapResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

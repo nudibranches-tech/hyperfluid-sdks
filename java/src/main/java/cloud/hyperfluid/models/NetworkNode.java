@@ -39,6 +39,18 @@ public final class NetworkNode {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> cidr = JsonField.missing();
 
+    @JsonProperty("component")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> component = JsonField.missing();
+
+    @JsonProperty("display_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> displayName = JsonField.missing();
+
+    @JsonProperty("exposed")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> exposed = JsonField.missing();
+
     @JsonProperty("fqdn")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> fqdn = JsonField.missing();
@@ -50,11 +62,19 @@ public final class NetworkNode {
     @JsonProperty("id")
     private String id;
 
+    @JsonProperty("identity")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> identity = JsonField.missing();
+
     @JsonProperty("kind")
     private NetworkNodeKind kind;
 
     @JsonProperty("label")
     private String label;
+
+    @JsonProperty("replicas")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> replicas = JsonField.missing();
 
     @JsonProperty("resource_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -68,6 +88,10 @@ public final class NetworkNode {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> resourceName = JsonField.missing();
 
+    @JsonProperty("role")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PlatformRole> role = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private NetworkNode() {}
@@ -76,14 +100,20 @@ public final class NetworkNode {
         this.address = builder.address;
         this.anonymous = builder.anonymous;
         this.cidr = builder.cidr;
+        this.component = builder.component;
+        this.displayName = builder.displayName;
+        this.exposed = builder.exposed;
         this.fqdn = builder.fqdn;
         this.harborId = builder.harborId;
         this.id = builder.id;
+        this.identity = builder.identity;
         this.kind = builder.kind;
         this.label = builder.label;
+        this.replicas = builder.replicas;
         this.resourceId = builder.resourceId;
         this.resourceKind = builder.resourceKind;
         this.resourceName = builder.resourceName;
+        this.role = builder.role;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -106,14 +136,20 @@ public final class NetworkNode {
         builder.address = address;
         builder.anonymous = anonymous;
         builder.cidr = cidr;
+        builder.component = component;
+        builder.displayName = displayName;
+        builder.exposed = exposed;
         builder.fqdn = fqdn;
         builder.harborId = harborId;
         builder.id = id;
+        builder.identity = identity;
         builder.kind = kind;
         builder.label = label;
+        builder.replicas = replicas;
         builder.resourceId = resourceId;
         builder.resourceKind = resourceKind;
         builder.resourceName = resourceName;
+        builder.role = role;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -147,6 +183,35 @@ public final class NetworkNode {
     }
 
     /**
+     * Platform nodes only: a stable key of the component (<code>metrics_scraper</code>, <code>
+     * kubelet</code>…), for translation. Unknown values are possible in later releases: fall back
+     * to <code>display_name</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> component() {
+        return component.asOptional();
+    }
+
+    /**
+     * Platform nodes only: an English human name ("Metrics scraper"), for clients without i18n.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> displayName() {
+        return displayName.asOptional();
+    }
+
+    /**
+     * Resource nodes only: the resource has an internet-facing endpoint.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> exposed() {
+        return exposed.asOptional();
+    }
+
+    /**
      * The {@code fqdn} property.
      *
      * @return the value, empty when unset or null
@@ -175,6 +240,17 @@ public final class NetworkNode {
     }
 
     /**
+     * Platform nodes only: the raw identity as the lens subtitle shows it: <code>reserved:host
+     * </code>, <code>&lt;namespace&gt;/&lt;workload&gt;</code>, <code>
+     * &lt;namespace&gt;/&lt;Kind&gt;/&lt;name&gt;</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> identity() {
+        return identity.asOptional();
+    }
+
+    /**
      * The {@code kind} property.
      *
      * @return the value, never null
@@ -191,6 +267,18 @@ public final class NetworkNode {
      */
     public String label() {
         return Utils.required(label, "label");
+    }
+
+    /**
+     * Platform nodes only: the distinct raw pod identities folded into this node; <code>None</code>
+     * when there is one. Counts pods seen in the window, not live replicas, and only rows stored
+     * under a pod name (before the write-time normalisation): a row stored under its workload
+     * counts no pod.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> replicas() {
+        return replicas.asOptional();
     }
 
     /**
@@ -220,6 +308,15 @@ public final class NetworkNode {
      */
     public Optional<String> resourceName() {
         return resourceName.asOptional();
+    }
+
+    /**
+     * The {@code role} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PlatformRole> role() {
+        return role.asOptional();
     }
 
     /**
@@ -253,14 +350,20 @@ public final class NetworkNode {
         return Objects.equals(address, that.address)
                 && Objects.equals(anonymous, that.anonymous)
                 && Objects.equals(cidr, that.cidr)
+                && Objects.equals(component, that.component)
+                && Objects.equals(displayName, that.displayName)
+                && Objects.equals(exposed, that.exposed)
                 && Objects.equals(fqdn, that.fqdn)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
+                && Objects.equals(identity, that.identity)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(label, that.label)
+                && Objects.equals(replicas, that.replicas)
                 && Objects.equals(resourceId, that.resourceId)
                 && Objects.equals(resourceKind, that.resourceKind)
                 && Objects.equals(resourceName, that.resourceName)
+                && Objects.equals(role, that.role)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -270,14 +373,20 @@ public final class NetworkNode {
                 address,
                 anonymous,
                 cidr,
+                component,
+                displayName,
+                exposed,
                 fqdn,
                 harborId,
                 id,
+                identity,
                 kind,
                 label,
+                replicas,
                 resourceId,
                 resourceKind,
                 resourceName,
+                role,
                 additionalProperties);
     }
 
@@ -290,22 +399,34 @@ public final class NetworkNode {
                 + anonymous
                 + ", cidr="
                 + cidr
+                + ", component="
+                + component
+                + ", displayName="
+                + displayName
+                + ", exposed="
+                + exposed
                 + ", fqdn="
                 + fqdn
                 + ", harborId="
                 + harborId
                 + ", id="
                 + id
+                + ", identity="
+                + identity
                 + ", kind="
                 + kind
                 + ", label="
                 + label
+                + ", replicas="
+                + replicas
                 + ", resourceId="
                 + resourceId
                 + ", resourceKind="
                 + resourceKind
                 + ", resourceName="
                 + resourceName
+                + ", role="
+                + role
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -316,14 +437,20 @@ public final class NetworkNode {
         private JsonField<String> address = JsonField.missing();
         private Boolean anonymous;
         private JsonField<String> cidr = JsonField.missing();
+        private JsonField<String> component = JsonField.missing();
+        private JsonField<String> displayName = JsonField.missing();
+        private JsonField<Boolean> exposed = JsonField.missing();
         private JsonField<String> fqdn = JsonField.missing();
         private JsonField<UUID> harborId = JsonField.missing();
         private String id;
+        private JsonField<String> identity = JsonField.missing();
         private NetworkNodeKind kind;
         private String label;
+        private JsonField<Integer> replicas = JsonField.missing();
         private JsonField<UUID> resourceId = JsonField.missing();
         private JsonField<String> resourceKind = JsonField.missing();
         private JsonField<String> resourceName = JsonField.missing();
+        private JsonField<PlatformRole> role = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -363,6 +490,41 @@ public final class NetworkNode {
         }
 
         /**
+         * Platform nodes only: a stable key of the component (<code>metrics_scraper</code>, <code>
+         * kubelet</code>…), for translation. Unknown values are possible in later releases: fall
+         * back to <code>display_name</code>.
+         *
+         * @param component the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder component(String component) {
+            this.component = JsonField.ofNullable(component);
+            return this;
+        }
+
+        /**
+         * Platform nodes only: an English human name ("Metrics scraper"), for clients without i18n.
+         *
+         * @param displayName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder displayName(String displayName) {
+            this.displayName = JsonField.ofNullable(displayName);
+            return this;
+        }
+
+        /**
+         * Resource nodes only: the resource has an internet-facing endpoint.
+         *
+         * @param exposed the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder exposed(Boolean exposed) {
+            this.exposed = JsonField.ofNullable(exposed);
+            return this;
+        }
+
+        /**
          * The {@code fqdn} property.
          *
          * @param fqdn the value, null to send an explicit {@code null}
@@ -397,6 +559,19 @@ public final class NetworkNode {
         }
 
         /**
+         * Platform nodes only: the raw identity as the lens subtitle shows it: <code>reserved:host
+         * </code>, <code>&lt;namespace&gt;/&lt;workload&gt;</code>, <code>
+         * &lt;namespace&gt;/&lt;Kind&gt;/&lt;name&gt;</code>.
+         *
+         * @param identity the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder identity(String identity) {
+            this.identity = JsonField.ofNullable(identity);
+            return this;
+        }
+
+        /**
          * The {@code kind} property.
          *
          * @param kind the value
@@ -416,6 +591,20 @@ public final class NetworkNode {
          */
         public Builder label(String label) {
             this.label = label;
+            return this;
+        }
+
+        /**
+         * Platform nodes only: the distinct raw pod identities folded into this node; <code>None
+         * </code> when there is one. Counts pods seen in the window, not live replicas, and only
+         * rows stored under a pod name (before the write-time normalisation): a row stored under
+         * its workload counts no pod.
+         *
+         * @param replicas the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder replicas(Integer replicas) {
+            this.replicas = JsonField.ofNullable(replicas);
             return this;
         }
 
@@ -451,6 +640,17 @@ public final class NetworkNode {
          */
         public Builder resourceName(String resourceName) {
             this.resourceName = JsonField.ofNullable(resourceName);
+            return this;
+        }
+
+        /**
+         * The {@code role} property.
+         *
+         * @param role the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder role(PlatformRole role) {
+            this.role = JsonField.ofNullable(role);
             return this;
         }
 

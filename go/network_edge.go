@@ -11,6 +11,12 @@ import (
 
 // NetworkEdge is the NetworkEdge object of the Hyperfluid API.
 type NetworkEdge struct {
+	// `flow_count` over the edge's life, in seconds (at least 60). Hubble flow
+	// events, not connections: the weight of a line, never a rate "now".
+	AvgFlowsPerSec *float64 `json:"avg_flows_per_sec,omitempty"`
+
+	Class *EdgeClass `json:"class,omitempty"`
+
 	Cut *EdgeCut `json:"cut,omitempty"`
 
 	// The edge can be cut: a declaration allows it and nothing cuts it yet.
@@ -36,8 +42,23 @@ type NetworkEdge struct {
 
 	ID uuid.UUID `json:"id"`
 
+	// Observed, and last seen more than 15 minutes before the collector's last
+	// success. `false` when the collector has no success yet: a stale
+	// collector never turns lines idle. A missing value means `false`.
+	Idle *bool `json:"idle,omitempty"`
+
 	// RFC 3339 timestamp.
 	LastSeen time.Time `json:"last_seen"`
+
+	Link *EdgeLink `json:"link,omitempty"`
+
+	// `false`: a declared link no observed edge matches (only with
+	// `include_declared`). A missing value means `true`.
+	Observed *bool `json:"observed,omitempty"`
+
+	// `class == platform` only: whether the platform component's role explains
+	// this flow. `None` for the other classes.
+	PlatformExpected *bool `json:"platform_expected,omitempty"`
 
 	// The destination port; `None` for ICMP.
 	Port *int32 `json:"port,omitempty"`
@@ -64,7 +85,7 @@ func (v *NetworkEdge) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "cut", "cuttable", "declared_by", "destination", "direction", "entry_point", "first_seen", "flow_count", "id", "last_seen", "port", "protocol", "source", "verdict")
+	v.ExtraFields = extraFields(fields, "avg_flows_per_sec", "class", "cut", "cuttable", "declared_by", "destination", "direction", "entry_point", "first_seen", "flow_count", "id", "idle", "last_seen", "link", "observed", "platform_expected", "port", "protocol", "source", "verdict")
 	return nil
 }
 

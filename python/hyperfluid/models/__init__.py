@@ -1171,6 +1171,7 @@ if _t.TYPE_CHECKING:
     )
     from .downgrade_offer import DowngradeOffer
     from .download_service_account_response import DownloadServiceAccountResponse
+    from .drop_reason_count import DropReasonCount
     from .duplicate_dashboard_request import (
         DuplicateDashboardRequest,
         DuplicateDashboardRequestParam,
@@ -1183,7 +1184,10 @@ if _t.TYPE_CHECKING:
     from .earlier_recovery_window import EarlierRecoveryWindow
     from .edge_action_body import EdgeActionBody, EdgeActionBodyParam
     from .edge_action_response import EdgeActionResponse
+    from .edge_class import EdgeClass, EdgeClassLiteral
     from .edge_cut import EdgeCut
+    from .edge_link import EdgeLink
+    from .edge_traffic_response import EdgeTrafficResponse
     from .effect import Effect, EffectLiteral
     from .effective_data_access_response import EffectiveDataAccessResponse
     from .effective_security_settings_response import EffectiveSecuritySettingsResponse
@@ -1511,6 +1515,7 @@ if _t.TYPE_CHECKING:
         LinkForgejoCredentialRequestParam,
     )
     from .link_forgejo_credential_response import LinkForgejoCredentialResponse
+    from .link_port import LinkPort
     from .link_type import LinkType
     from .list_audit_log_item import ListAuditLogItem
     from .list_changelogs_response import ListChangelogsResponse
@@ -1890,6 +1895,7 @@ if _t.TYPE_CHECKING:
     from .placement_source import PlacementSource, PlacementSourceLiteral
     from .platform import Platform
     from .platform_admin_action_log import PlatformAdminActionLog
+    from .platform_role import PlatformRole, PlatformRoleLiteral
     from .platform_uplink_action import (
         PlatformUplinkAction,
         PlatformUplinkActionLiteral,
@@ -2501,6 +2507,8 @@ if _t.TYPE_CHECKING:
     from .top_dimension import TopDimension, TopDimensionLiteral
     from .trace_kind import TraceKind, TraceKindLiteral
     from .trace_step import TraceStep
+    from .traffic_point import TrafficPoint
+    from .traffic_scope import TrafficScope, TrafficScopeLiteral
     from .transfer_dashboard_request import (
         TransferDashboardRequest,
         TransferDashboardRequestParam,
@@ -3708,6 +3716,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DomainVerificationStateDtoLiteral": "domain_verification_state_dto",
     "DowngradeOffer": "downgrade_offer",
     "DownloadServiceAccountResponse": "download_service_account_response",
+    "DropReasonCount": "drop_reason_count",
     "DuplicateDashboardRequest": "duplicate_dashboard_request",
     "DuplicateDashboardRequestParam": "duplicate_dashboard_request",
     "DynamicLabel": "dynamic_label",
@@ -3717,7 +3726,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EdgeActionBody": "edge_action_body",
     "EdgeActionBodyParam": "edge_action_body",
     "EdgeActionResponse": "edge_action_response",
+    "EdgeClass": "edge_class",
+    "EdgeClassLiteral": "edge_class",
     "EdgeCut": "edge_cut",
+    "EdgeLink": "edge_link",
+    "EdgeTrafficResponse": "edge_traffic_response",
     "Effect": "effect",
     "EffectLiteral": "effect",
     "EffectiveDataAccessResponse": "effective_data_access_response",
@@ -4001,6 +4014,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LinkForgejoCredentialRequest": "link_forgejo_credential_request",
     "LinkForgejoCredentialRequestParam": "link_forgejo_credential_request",
     "LinkForgejoCredentialResponse": "link_forgejo_credential_response",
+    "LinkPort": "link_port",
     "LinkType": "link_type",
     "ListAuditLogItem": "list_audit_log_item",
     "ListChangelogsResponse": "list_changelogs_response",
@@ -4341,6 +4355,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PlacementSourceLiteral": "placement_source",
     "Platform": "platform",
     "PlatformAdminActionLog": "platform_admin_action_log",
+    "PlatformRole": "platform_role",
+    "PlatformRoleLiteral": "platform_role",
     "PlatformUplinkAction": "platform_uplink_action",
     "PlatformUplinkActionLiteral": "platform_uplink_action",
     "PlatformUplinkActorKind": "platform_uplink_actor_kind",
@@ -4911,6 +4927,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TraceKind": "trace_kind",
     "TraceKindLiteral": "trace_kind",
     "TraceStep": "trace_step",
+    "TrafficPoint": "traffic_point",
+    "TrafficScope": "traffic_scope",
+    "TrafficScopeLiteral": "traffic_scope",
     "TransferDashboardRequest": "transfer_dashboard_request",
     "TransferDashboardRequestParam": "transfer_dashboard_request",
     "TrinoCatalog": "trino_catalog",
@@ -6030,6 +6049,7 @@ __all__ = [
     "DomainVerificationStateDtoLiteral",
     "DowngradeOffer",
     "DownloadServiceAccountResponse",
+    "DropReasonCount",
     "DuplicateDashboardRequest",
     "DuplicateDashboardRequestParam",
     "DynamicLabel",
@@ -6039,7 +6059,11 @@ __all__ = [
     "EdgeActionBody",
     "EdgeActionBodyParam",
     "EdgeActionResponse",
+    "EdgeClass",
+    "EdgeClassLiteral",
     "EdgeCut",
+    "EdgeLink",
+    "EdgeTrafficResponse",
     "Effect",
     "EffectLiteral",
     "EffectiveDataAccessResponse",
@@ -6323,6 +6347,7 @@ __all__ = [
     "LinkForgejoCredentialRequest",
     "LinkForgejoCredentialRequestParam",
     "LinkForgejoCredentialResponse",
+    "LinkPort",
     "LinkType",
     "ListAuditLogItem",
     "ListChangelogsResponse",
@@ -6663,6 +6688,8 @@ __all__ = [
     "PlacementSourceLiteral",
     "Platform",
     "PlatformAdminActionLog",
+    "PlatformRole",
+    "PlatformRoleLiteral",
     "PlatformUplinkAction",
     "PlatformUplinkActionLiteral",
     "PlatformUplinkActorKind",
@@ -7233,6 +7260,9 @@ __all__ = [
     "TraceKind",
     "TraceKindLiteral",
     "TraceStep",
+    "TrafficPoint",
+    "TrafficScope",
+    "TrafficScopeLiteral",
     "TransferDashboardRequest",
     "TransferDashboardRequestParam",
     "TrinoCatalog",

@@ -30,6 +30,27 @@ public sealed partial record NetworkNode
     [JsonPropertyName("cidr")]
     public string? Cidr { get; init; }
 
+    /// <summary>
+    /// Platform nodes only: a stable key of the component (<c>metrics_scraper</c>,
+    /// <c>kubelet</c>…), for translation. Unknown values are possible in later
+    /// releases: fall back to <c>display_name</c>.
+    /// </summary>
+    [JsonPropertyName("component")]
+    public string? Component { get; init; }
+
+    /// <summary>
+    /// Platform nodes only: an English human name ("Metrics scraper"), for
+    /// clients without i18n.
+    /// </summary>
+    [JsonPropertyName("display_name")]
+    public string? DisplayName { get; init; }
+
+    /// <summary>
+    /// Resource nodes only: the resource has an internet-facing endpoint.
+    /// </summary>
+    [JsonPropertyName("exposed")]
+    public bool? Exposed { get; init; }
+
     /// <summary>The <c>fqdn</c> property.</summary>
     [JsonPropertyName("fqdn")]
     public string? Fqdn { get; init; }
@@ -44,6 +65,13 @@ public sealed partial record NetworkNode
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
+    /// <summary>
+    /// Platform nodes only: the raw identity as the lens subtitle shows it:
+    /// <c>reserved:host</c>, <c>&lt;namespace&gt;/&lt;workload&gt;</c>, <c>&lt;namespace&gt;/&lt;Kind&gt;/&lt;name&gt;</c>.
+    /// </summary>
+    [JsonPropertyName("identity")]
+    public string? Identity { get; init; }
+
     /// <summary>The <c>kind</c> property.</summary>
     [JsonPropertyName("kind")]
     public required NetworkNodeKind Kind { get; init; }
@@ -54,6 +82,15 @@ public sealed partial record NetworkNode
     /// </summary>
     [JsonPropertyName("label")]
     public required string Label { get; init; }
+
+    /// <summary>
+    /// Platform nodes only: the distinct raw pod identities folded into this
+    /// node; <c>None</c> when there is one. Counts pods seen in the window, not live
+    /// replicas, and only rows stored under a pod name (before the write-time
+    /// normalisation): a row stored under its workload counts no pod.
+    /// </summary>
+    [JsonPropertyName("replicas")]
+    public int? Replicas { get; init; }
 
     /// <summary>
     /// The console id of the resource, for its detail page. <c>None</c> for a kind
@@ -73,6 +110,10 @@ public sealed partial record NetworkNode
     [JsonPropertyName("resource_name")]
     public string? ResourceName { get; init; }
 
+    /// <summary>The <c>role</c> property.</summary>
+    [JsonPropertyName("role")]
+    public PlatformRole? Role { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -85,14 +126,20 @@ public sealed partial record NetworkNode
         && global::Hyperfluid.Equality.Equal(Address, other.Address)
         && global::Hyperfluid.Equality.Equal(Anonymous, other.Anonymous)
         && global::Hyperfluid.Equality.Equal(Cidr, other.Cidr)
+        && global::Hyperfluid.Equality.Equal(Component, other.Component)
+        && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
+        && global::Hyperfluid.Equality.Equal(Exposed, other.Exposed)
         && global::Hyperfluid.Equality.Equal(Fqdn, other.Fqdn)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(Identity, other.Identity)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Label, other.Label)
+        && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
         && global::Hyperfluid.Equality.Equal(ResourceId, other.ResourceId)
         && global::Hyperfluid.Equality.Equal(ResourceKind, other.ResourceKind)
         && global::Hyperfluid.Equality.Equal(ResourceName, other.ResourceName)
+        && global::Hyperfluid.Equality.Equal(Role, other.Role)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -102,14 +149,20 @@ public sealed partial record NetworkNode
         hash.Add(global::Hyperfluid.Equality.Hash(Address));
         hash.Add(global::Hyperfluid.Equality.Hash(Anonymous));
         hash.Add(global::Hyperfluid.Equality.Hash(Cidr));
+        hash.Add(global::Hyperfluid.Equality.Hash(Component));
+        hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
+        hash.Add(global::Hyperfluid.Equality.Hash(Exposed));
         hash.Add(global::Hyperfluid.Equality.Hash(Fqdn));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(Identity));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Label));
+        hash.Add(global::Hyperfluid.Equality.Hash(Replicas));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceId));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceKind));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceName));
+        hash.Add(global::Hyperfluid.Equality.Hash(Role));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

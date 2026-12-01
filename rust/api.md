@@ -1654,6 +1654,7 @@ in [`src/models`](src/models), and the options structs next to their resource.
 | --- | --- | --- |
 | `client.network_map().edges().cut(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, edge_id: uuid::Uuid, edge_action_body: EdgeActionBody) -> Call<EdgeActionResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/cut` | [`EdgeActionResponse`](src/models/edge_action_response.rs) |
 | `client.network_map().edges().restore(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, edge_id: uuid::Uuid, edge_action_body: EdgeActionBody) -> Call<EdgeActionResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/restore` | [`EdgeActionResponse`](src/models/edge_action_response.rs) |
+| `client.network_map().edges().retrieve_traffic(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, edge_id: uuid::Uuid, options: impl Into<Option<NetworkMapEdgesRetrieveTrafficOptions>>) -> Call<EdgeTrafficResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map/edges/{edge_id}/traffic` | [`EdgeTrafficResponse`](src/models/edge_traffic_response.rs) |
 
 ## Nextflow
 

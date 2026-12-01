@@ -36,4 +36,12 @@ public sealed record NetworkMapRetrieveOptions
 
     /// <summary>The <c>resource_name</c> query parameter.</summary>
     public string? ResourceName { get; init; }
+
+    /// <summary>
+    /// Adds the declared links that no observed edge matches, as edges with
+    /// <c>observed: false</c>. Default <c>false</c>. Honoured only for a caller who holds
+    /// <c>ServiceLinkRead</c> on the environment, and only without <c>verdict</c> or
+    /// <c>external_only</c>, and with <c>direction</c> unset or <c>internal</c>.
+    /// </summary>
+    public bool? IncludeDeclared { get; init; }
 }

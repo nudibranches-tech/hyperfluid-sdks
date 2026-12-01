@@ -58,6 +58,7 @@ class AsyncNetworkMap(ApiBaseAsync):
         external_only: bool | None = None,
         resource_kind: str | None = None,
         resource_name: str | None = None,
+        include_declared: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -74,7 +75,8 @@ class AsyncNetworkMap(ApiBaseAsync):
 
         :param since_secs: Edges seen within this many seconds. Default 30 days; from 60 seconds to the retention (90 days), anything else is a 400.
         :param external_only: Only the edges with an external peer at one end.
-        :param resource_kind: Only the edges of this resource (with `resource_name`): its kind, as the nodes name it (`ContainerApp`, `ManagedPostgreSQL`, `HfVirtualMachine`…)."""
+        :param resource_kind: Only the edges of this resource (with `resource_name`): its kind, as the nodes name it (`ContainerApp`, `ManagedPostgreSQL`, `HfVirtualMachine`…).
+        :param include_declared: Adds the declared links that no observed edge matches, as edges with `observed: false`. Default `false`. Honoured only for a caller who holds `ServiceLinkRead` on the environment, and only without `verdict` or `external_only`, and with `direction` unset or `internal`."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -95,6 +97,7 @@ class AsyncNetworkMap(ApiBaseAsync):
                         "external_only": external_only,
                         "resource_kind": resource_kind,
                         "resource_name": resource_name,
+                        "include_declared": include_declared,
                     },
                 ),
                 error_types={
@@ -147,6 +150,7 @@ class NetworkMap(ApiBaseSync):
         external_only: bool | None = None,
         resource_kind: str | None = None,
         resource_name: str | None = None,
+        include_declared: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -163,7 +167,8 @@ class NetworkMap(ApiBaseSync):
 
         :param since_secs: Edges seen within this many seconds. Default 30 days; from 60 seconds to the retention (90 days), anything else is a 400.
         :param external_only: Only the edges with an external peer at one end.
-        :param resource_kind: Only the edges of this resource (with `resource_name`): its kind, as the nodes name it (`ContainerApp`, `ManagedPostgreSQL`, `HfVirtualMachine`…)."""
+        :param resource_kind: Only the edges of this resource (with `resource_name`): its kind, as the nodes name it (`ContainerApp`, `ManagedPostgreSQL`, `HfVirtualMachine`…).
+        :param include_declared: Adds the declared links that no observed edge matches, as edges with `observed: false`. Default `false`. Honoured only for a caller who holds `ServiceLinkRead` on the environment, and only without `verdict` or `external_only`, and with `direction` unset or `internal`."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -184,6 +189,7 @@ class NetworkMap(ApiBaseSync):
                         "external_only": external_only,
                         "resource_kind": resource_kind,
                         "resource_name": resource_name,
+                        "include_declared": include_declared,
                     },
                 ),
                 error_types={

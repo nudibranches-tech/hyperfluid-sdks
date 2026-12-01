@@ -559,7 +559,7 @@ pub use self::{
         MonitoringModelServingsListMetricsOptions,
     },
     network_map::{NetworkMap, NetworkMapRetrieveOptions},
-    network_map_edges::NetworkMapEdges,
+    network_map_edges::{NetworkMapEdges, NetworkMapEdgesRetrieveTrafficOptions},
     nextflow::Nextflow,
     nextflow_runs::{NextflowRuns, NextflowRunsListLogsOptions},
     nextflow_runs_tasks::{NextflowRunsTasks, NextflowRunsTasksListLogsOptions},

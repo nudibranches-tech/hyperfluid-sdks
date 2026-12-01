@@ -160,6 +160,7 @@ public sealed class NetworkMapApiWithRawResponse : INetworkMapApiWithRawResponse
         request.AddQuery("external_only", options?.ExternalOnly);
         request.AddQuery("resource_kind", options?.ResourceKind);
         request.AddQuery("resource_name", options?.ResourceName);
+        request.AddQuery("include_declared", options?.IncludeDeclared);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.NetworkMapResponse,

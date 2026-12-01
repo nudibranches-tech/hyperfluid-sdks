@@ -475,6 +475,7 @@ export type { MonitoringModelServingsListMetricsOptions } from "./api/monitoring
 export { NetworkMap } from "./api/networkMap.js";
 export type { NetworkMapRetrieveOptions } from "./api/networkMap.js";
 export { NetworkMapEdges } from "./api/networkMapEdges.js";
+export type { NetworkMapEdgesRetrieveTrafficOptions } from "./api/networkMapEdges.js";
 export { Nextflow } from "./api/nextflow.js";
 export { NextflowRuns } from "./api/nextflowRuns.js";
 export type { NextflowRunsListLogsOptions } from "./api/nextflowRuns.js";
