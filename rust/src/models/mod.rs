@@ -194,6 +194,7 @@ pub mod audit_log_event_authz_organization_policy_revoked_variant;
 pub mod audit_log_event_bucket_created_variant;
 pub mod audit_log_event_bucket_lifecycle_updated_variant;
 pub mod audit_log_event_bucket_object_lock_updated_variant;
+pub mod audit_log_event_code_session_action_variant;
 pub mod audit_log_event_console_authz_decision_variant;
 pub mod audit_log_event_container_app_image_synced_variant;
 pub mod audit_log_event_data_dock_opa_evaluation_variant;
@@ -330,7 +331,59 @@ pub mod classification_config;
 pub mod classification_stats_response;
 pub mod cli_version_response;
 pub mod clone_iceberg_table_request_body;
+pub mod code_abort_response;
+pub mod code_always_allowed_dto;
+pub mod code_blocked_destination;
 pub mod code_change;
+pub mod code_changed_file;
+pub mod code_changes;
+pub mod code_command_kind;
+pub mod code_context_usage;
+pub mod code_edit_queued_message_request;
+pub mod code_file_content;
+pub mod code_file_entry;
+pub mod code_handoff_input;
+pub mod code_message;
+pub mod code_message_author;
+pub mod code_network_access_dto;
+pub mod code_network_dto;
+pub mod code_owner_dto;
+pub mod code_permission_mode_dto;
+pub mod code_principal_kind_dto;
+pub mod code_profile_response;
+pub mod code_profile_sharing_dto;
+pub mod code_pull_request_request;
+pub mod code_pull_request_response;
+pub mod code_queue_wait;
+pub mod code_queued_attachment;
+pub mod code_queued_message;
+pub mod code_repository_dto;
+pub mod code_repository_input;
+pub mod code_repository_provider_dto;
+pub mod code_sandbox_size_dto;
+pub mod code_secret_ref_dto;
+pub mod code_secret_scope_dto;
+pub mod code_secret_variable_dto;
+pub mod code_send_message_request;
+pub mod code_send_message_response;
+pub mod code_session_access_dto;
+pub mod code_session_action_log;
+pub mod code_session_activity_dto;
+pub mod code_session_condition_dto;
+pub mod code_session_network;
+pub mod code_session_phase_dto;
+pub mod code_session_purpose_dto;
+pub mod code_session_response;
+pub mod code_session_scope;
+pub mod code_session_summary;
+pub mod code_setup_dto;
+pub mod code_setup_state_dto;
+pub mod code_slash_command;
+pub mod code_title_source_dto;
+pub mod code_unregistered_dto;
+pub mod code_unregistered_state;
+pub mod code_variable_dto;
+pub mod code_visibility_dto;
 pub mod collector_state;
 pub mod collector_status;
 pub mod commit_request;
@@ -405,6 +458,7 @@ pub mod create_api_key_request;
 pub mod create_api_key_response;
 pub mod create_app_instance_crd_request_body;
 pub mod create_backup_target_crd_request_body;
+pub mod create_code_session_request;
 pub mod create_compute_dock_crd_request_body;
 pub mod create_connector_ingest_request;
 pub mod create_container_app_crd_request_body;
@@ -669,6 +723,7 @@ pub mod forge_alignment_response;
 pub mod forgejo_repo_entry;
 pub mod forgejo_runner_response;
 pub mod forgejo_runner_status_response;
+pub mod fork_code_session_request;
 pub mod g_drive_extraction_config;
 pub mod g_drive_extraction_type;
 pub mod g_drive_source_config;
@@ -878,6 +933,7 @@ pub mod message_part_patch_variant;
 pub mod message_part_reasoning_variant;
 pub mod message_part_text_variant;
 pub mod message_part_tool_variant;
+pub mod message_retry;
 pub mod message_role;
 pub mod metadata_storage_config;
 pub mod metric_panel_dto;
@@ -1100,7 +1156,9 @@ pub mod quota_status;
 pub mod quota_usage_item_response;
 pub mod rabbit_mq_plugin;
 pub mod rate_axis;
+pub mod reasoning_kind;
 pub mod red_team_activity_event_response;
+pub mod red_team_code_handoff_response;
 pub mod red_team_condition;
 pub mod red_team_coverage_counts;
 pub mod red_team_coverage_summary_response;
@@ -1296,6 +1354,7 @@ pub mod security_policy;
 pub mod security_policy_value;
 pub mod security_policy_value_bool_variant;
 pub mod security_policy_value_choice_variant;
+pub mod security_policy_value_integer_variant;
 pub mod security_policy_value_string_list_variant;
 pub mod security_resource_type;
 pub mod security_summary_response;
@@ -1456,6 +1515,7 @@ pub mod update_account_profile;
 pub mod update_action_type_request;
 pub mod update_ai_agent_request;
 pub mod update_catalog_exposure_request_body;
+pub mod update_code_session_request;
 pub mod update_context_provider_body;
 pub mod update_contextual_restriction_body;
 pub mod update_dashboard_request;
@@ -1502,6 +1562,7 @@ pub mod update_ticket_status_request;
 pub mod update_workstation_skill_registries_request;
 pub mod update_workstation_template_request;
 pub mod upload_managed_postgresql_import_response;
+pub mod upsert_code_profile_request;
 pub mod upsert_optimize_config_request;
 pub mod usage_source;
 pub mod usage_summary;
@@ -1735,6 +1796,7 @@ pub use self::{
     audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
     audit_log_event_bucket_lifecycle_updated_variant::AuditLogEventBucketLifecycleUpdatedVariant,
     audit_log_event_bucket_object_lock_updated_variant::AuditLogEventBucketObjectLockUpdatedVariant,
+    audit_log_event_code_session_action_variant::AuditLogEventCodeSessionActionVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
@@ -1843,9 +1905,39 @@ pub use self::{
     checkout_request::CheckoutRequest, classification_config::ClassificationConfig,
     classification_stats_response::ClassificationStatsResponse,
     cli_version_response::CliVersionResponse,
-    clone_iceberg_table_request_body::CloneIcebergTableRequestBody, code_change::CodeChange,
-    collector_state::CollectorState, collector_status::CollectorStatus,
-    commit_request::CommitRequest, commit_response::CommitResponse, comparator::Comparator,
+    clone_iceberg_table_request_body::CloneIcebergTableRequestBody,
+    code_abort_response::CodeAbortResponse, code_always_allowed_dto::CodeAlwaysAllowedDto,
+    code_blocked_destination::CodeBlockedDestination, code_change::CodeChange,
+    code_changed_file::CodeChangedFile, code_changes::CodeChanges,
+    code_command_kind::CodeCommandKind, code_context_usage::CodeContextUsage,
+    code_edit_queued_message_request::CodeEditQueuedMessageRequest,
+    code_file_content::CodeFileContent, code_file_entry::CodeFileEntry,
+    code_handoff_input::CodeHandoffInput, code_message::CodeMessage,
+    code_message_author::CodeMessageAuthor, code_network_access_dto::CodeNetworkAccessDto,
+    code_network_dto::CodeNetworkDto, code_owner_dto::CodeOwnerDto,
+    code_permission_mode_dto::CodePermissionModeDto, code_principal_kind_dto::CodePrincipalKindDto,
+    code_profile_response::CodeProfileResponse, code_profile_sharing_dto::CodeProfileSharingDto,
+    code_pull_request_request::CodePullRequestRequest,
+    code_pull_request_response::CodePullRequestResponse, code_queue_wait::CodeQueueWait,
+    code_queued_attachment::CodeQueuedAttachment, code_queued_message::CodeQueuedMessage,
+    code_repository_dto::CodeRepositoryDto, code_repository_input::CodeRepositoryInput,
+    code_repository_provider_dto::CodeRepositoryProviderDto,
+    code_sandbox_size_dto::CodeSandboxSizeDto, code_secret_ref_dto::CodeSecretRefDto,
+    code_secret_scope_dto::CodeSecretScopeDto, code_secret_variable_dto::CodeSecretVariableDto,
+    code_send_message_request::CodeSendMessageRequest,
+    code_send_message_response::CodeSendMessageResponse,
+    code_session_access_dto::CodeSessionAccessDto, code_session_action_log::CodeSessionActionLog,
+    code_session_activity_dto::CodeSessionActivityDto,
+    code_session_condition_dto::CodeSessionConditionDto, code_session_network::CodeSessionNetwork,
+    code_session_phase_dto::CodeSessionPhaseDto, code_session_purpose_dto::CodeSessionPurposeDto,
+    code_session_response::CodeSessionResponse, code_session_scope::CodeSessionScope,
+    code_session_summary::CodeSessionSummary, code_setup_dto::CodeSetupDto,
+    code_setup_state_dto::CodeSetupStateDto, code_slash_command::CodeSlashCommand,
+    code_title_source_dto::CodeTitleSourceDto, code_unregistered_dto::CodeUnregisteredDto,
+    code_unregistered_state::CodeUnregisteredState, code_variable_dto::CodeVariableDto,
+    code_visibility_dto::CodeVisibilityDto, collector_state::CollectorState,
+    collector_status::CollectorStatus, commit_request::CommitRequest,
+    commit_response::CommitResponse, comparator::Comparator,
     complete_managed_postgresql_import_upload_request_body::CompleteManagedPostgresqlImportUploadRequestBody,
     complete_multipart_upload_request::CompleteMultipartUploadRequest,
     completed_part_info::CompletedPartInfo, compute_dock_crd_partition::ComputeDockCrdPartition,
@@ -1897,6 +1989,7 @@ pub use self::{
     create_api_key_request::CreateApiKeyRequest, create_api_key_response::CreateApiKeyResponse,
     create_app_instance_crd_request_body::CreateAppInstanceCrdRequestBody,
     create_backup_target_crd_request_body::CreateBackupTargetCrdRequestBody,
+    create_code_session_request::CreateCodeSessionRequest,
     create_compute_dock_crd_request_body::CreateComputeDockCrdRequestBody,
     create_connector_ingest_request::CreateConnectorIngestRequest,
     create_container_app_crd_request_body::CreateContainerAppCrdRequestBody,
@@ -2095,6 +2188,7 @@ pub use self::{
     forge_alignment_response::ForgeAlignmentResponse, forgejo_repo_entry::ForgejoRepoEntry,
     forgejo_runner_response::ForgejoRunnerResponse,
     forgejo_runner_status_response::ForgejoRunnerStatusResponse,
+    fork_code_session_request::ForkCodeSessionRequest,
     g_drive_extraction_config::GDriveExtractionConfig,
     g_drive_extraction_type::GDriveExtractionType, g_drive_source_config::GDriveSourceConfig,
     gc_status_response::GcStatusResponse, generate_ontology_request::GenerateOntologyRequest,
@@ -2231,16 +2325,16 @@ pub use self::{
     message_part_patch_variant::MessagePartPatchVariant,
     message_part_reasoning_variant::MessagePartReasoningVariant,
     message_part_text_variant::MessagePartTextVariant,
-    message_part_tool_variant::MessagePartToolVariant, message_role::MessageRole,
-    metadata_storage_config::MetadataStorageConfig, metric_panel_dto::MetricPanelDto,
-    metric_point_dto::MetricPointDto, metric_series_dto::MetricSeriesDto,
-    metrics_range::MetricsRange, mirror_body::MirrorBody, mirror_image_body::MirrorImageBody,
-    mirror_run_response::MirrorRunResponse, mirror_state_response::MirrorStateResponse,
-    model_catalog_response::ModelCatalogResponse, model_config::ModelConfig,
-    model_option::ModelOption, model_protocol::ModelProtocol, model_resources::ModelResources,
-    model_runtime::ModelRuntime, model_serving_phase::ModelServingPhase,
-    model_serving_response::ModelServingResponse, model_type::ModelType, model_usage::ModelUsage,
-    model_usage_time_point::ModelUsageTimePoint,
+    message_part_tool_variant::MessagePartToolVariant, message_retry::MessageRetry,
+    message_role::MessageRole, metadata_storage_config::MetadataStorageConfig,
+    metric_panel_dto::MetricPanelDto, metric_point_dto::MetricPointDto,
+    metric_series_dto::MetricSeriesDto, metrics_range::MetricsRange, mirror_body::MirrorBody,
+    mirror_image_body::MirrorImageBody, mirror_run_response::MirrorRunResponse,
+    mirror_state_response::MirrorStateResponse, model_catalog_response::ModelCatalogResponse,
+    model_config::ModelConfig, model_option::ModelOption, model_protocol::ModelProtocol,
+    model_resources::ModelResources, model_runtime::ModelRuntime,
+    model_serving_phase::ModelServingPhase, model_serving_response::ModelServingResponse,
+    model_type::ModelType, model_usage::ModelUsage, model_usage_time_point::ModelUsageTimePoint,
     move_workstation_path_request::MoveWorkstationPathRequest,
     multipart_part_url::MultipartPartUrl, network_condition::NetworkCondition,
     network_direction::NetworkDirection, network_edge::NetworkEdge,
@@ -2371,8 +2465,9 @@ pub use self::{
     quota_capacity_dimension::QuotaCapacityDimension, quota_profile_response::QuotaProfileResponse,
     quota_request::QuotaRequest, quota_resource_type::QuotaResourceType, quota_status::QuotaStatus,
     quota_usage_item_response::QuotaUsageItemResponse, r#ref::Ref,
-    rabbit_mq_plugin::RabbitMqPlugin, rate_axis::RateAxis,
+    rabbit_mq_plugin::RabbitMqPlugin, rate_axis::RateAxis, reasoning_kind::ReasoningKind,
     red_team_activity_event_response::RedTeamActivityEventResponse,
+    red_team_code_handoff_response::RedTeamCodeHandoffResponse,
     red_team_condition::RedTeamCondition, red_team_coverage_counts::RedTeamCoverageCounts,
     red_team_coverage_summary_response::RedTeamCoverageSummaryResponse,
     red_team_coverage_unit_response::RedTeamCoverageUnitResponse,
@@ -2500,6 +2595,7 @@ pub use self::{
     security_policy_value::SecurityPolicyValue,
     security_policy_value_bool_variant::SecurityPolicyValueBoolVariant,
     security_policy_value_choice_variant::SecurityPolicyValueChoiceVariant,
+    security_policy_value_integer_variant::SecurityPolicyValueIntegerVariant,
     security_policy_value_string_list_variant::SecurityPolicyValueStringListVariant,
     security_resource_type::SecurityResourceType,
     security_summary_response::SecuritySummaryResponse, sender_pattern::SenderPattern,
@@ -2604,6 +2700,7 @@ pub use self::{
     update_action_type_request::UpdateActionTypeRequest,
     update_ai_agent_request::UpdateAiAgentRequest,
     update_catalog_exposure_request_body::UpdateCatalogExposureRequestBody,
+    update_code_session_request::UpdateCodeSessionRequest,
     update_context_provider_body::UpdateContextProviderBody,
     update_contextual_restriction_body::UpdateContextualRestrictionBody,
     update_dashboard_request::UpdateDashboardRequest,
@@ -2649,6 +2746,7 @@ pub use self::{
     update_workstation_skill_registries_request::UpdateWorkstationSkillRegistriesRequest,
     update_workstation_template_request::UpdateWorkstationTemplateRequest,
     upload_managed_postgresql_import_response::UploadManagedPostgresqlImportResponse,
+    upsert_code_profile_request::UpsertCodeProfileRequest,
     upsert_optimize_config_request::UpsertOptimizeConfigRequest, usage_source::UsageSource,
     usage_summary::UsageSummary, user::User, user_attributes_entry::UserAttributesEntry,
     user_context_response::UserContextResponse, user_denial_count::UserDenialCount,

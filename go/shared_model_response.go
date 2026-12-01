@@ -29,6 +29,12 @@ type SharedModelResponse struct {
 	// gateway that predates decision models parses as "none declared".
 	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitempty"`
 
+	// The effort that runs when a request names none, one of
+	// `reasoning_efforts`; a flavor carries its active target's. `null` when
+	// the model declares no default. `serde(default)` for a gateway that
+	// predates the field.
+	DefaultReasoningEffort *string `json:"default_reasoning_effort,omitempty"`
+
 	// Endpoint URL
 	Endpoint *string `json:"endpoint,omitempty"`
 
@@ -41,6 +47,11 @@ type SharedModelResponse struct {
 	// "model"` and `None` for the fields below, so this stays
 	// backward-compatible for callers that don't know about flavors yet.
 	Kind string `json:"kind"`
+
+	// Output limit the serving reports to clients (a flavor carries its
+	// active target's); `null` when unknown. `serde(default)` for a gateway
+	// that predates the field.
+	MaxOutputTokens *int32 `json:"max_output_tokens,omitempty"`
 
 	// Autoscaler ceiling (`spec.scaling.maxReplicas`, or a classic
 	// InferenceService's `predictor.maxReplicas`); `null` when the pod count
@@ -62,6 +73,13 @@ type SharedModelResponse struct {
 	Phase string `json:"phase"`
 
 	Protocol *ModelProtocol `json:"protocol,omitempty"`
+
+	// Reasoning efforts the serving declares (a flavor carries its active
+	// target's); empty = no effort menu. `serde(default)` for a gateway that
+	// predates the field.
+	ReasoningEfforts []string `json:"reasoning_efforts,omitempty"`
+
+	ReasoningKind *ReasoningKind `json:"reasoning_kind,omitempty"`
 
 	// Pods behind the serving: `1` for the ordinary single-pod serving, `0`
 	// for one scaled to zero, the autoscaler's floor when `max_replicas` is
@@ -125,7 +143,7 @@ func (v *SharedModelResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "endpoint", "gpu", "kind", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
+	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "default_reasoning_effort", "endpoint", "gpu", "kind", "max_output_tokens", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "reasoning_efforts", "reasoning_kind", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
 	return nil
 }
 

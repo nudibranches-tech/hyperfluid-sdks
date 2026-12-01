@@ -62,6 +62,18 @@ public abstract partial record SecurityPolicyValue
     public static implicit operator SecurityPolicyValue(SecurityPolicyValueStringListVariant value) =>
         new StringList(value);
 
+    /// <summary>The <c>integer</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record Integer(SecurityPolicyValueIntegerVariant Value) : SecurityPolicyValue
+    {
+        /// <inheritdoc/>
+        public override string Type => "integer";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Integer"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator SecurityPolicyValue(SecurityPolicyValueIntegerVariant value) => new Integer(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -101,6 +113,9 @@ internal sealed class SecurityPolicyValueConverter : JsonConverter<SecurityPolic
             "string_list" => new SecurityPolicyValue.StringList(
                 Json.Deserialize<SecurityPolicyValueStringListVariant>(root, options)
             ),
+            "integer" => new SecurityPolicyValue.Integer(
+                Json.Deserialize<SecurityPolicyValueIntegerVariant>(root, options)
+            ),
             var tag => new SecurityPolicyValue.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -122,6 +137,9 @@ internal sealed class SecurityPolicyValueConverter : JsonConverter<SecurityPolic
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case SecurityPolicyValue.StringList variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case SecurityPolicyValue.Integer variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

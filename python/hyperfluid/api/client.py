@@ -155,6 +155,12 @@ if t.TYPE_CHECKING:
         Cli,
         CliWithRawResponse,
     )
+    from .code import (
+        AsyncCode,
+        AsyncCodeWithRawResponse,
+        Code,
+        CodeWithRawResponse,
+    )
     from .compute_docks import (
         AsyncComputeDocks,
         AsyncComputeDocksWithRawResponse,
@@ -1256,6 +1262,13 @@ class Hyperfluid:
         from .cli import Cli
 
         return Cli(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def code(self) -> Code:
+        """The code API."""
+        from .code import Code
+
+        return Code(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def compute_docks(self) -> ComputeDocks:
@@ -2374,6 +2387,13 @@ class HyperfluidWithRawResponse:
         from .cli import CliWithRawResponse
 
         return CliWithRawResponse(self._client.cli)
+
+    @property
+    def code(self) -> CodeWithRawResponse:
+        """The code API."""
+        from .code import CodeWithRawResponse
+
+        return CodeWithRawResponse(self._client.code)
 
     @property
     def compute_docks(self) -> ComputeDocksWithRawResponse:
@@ -3706,6 +3726,13 @@ class AsyncHyperfluid:
         return AsyncCli(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def code(self) -> AsyncCode:
+        """The code API."""
+        from .code import AsyncCode
+
+        return AsyncCode(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def compute_docks(self) -> AsyncComputeDocks:
         """The compute docks API."""
         from .compute_docks import AsyncComputeDocks
@@ -4832,6 +4859,13 @@ class AsyncHyperfluidWithRawResponse:
         from .cli import AsyncCliWithRawResponse
 
         return AsyncCliWithRawResponse(self._client.cli)
+
+    @property
+    def code(self) -> AsyncCodeWithRawResponse:
+        """The code API."""
+        from .code import AsyncCodeWithRawResponse
+
+        return AsyncCodeWithRawResponse(self._client.code)
 
     @property
     def compute_docks(self) -> AsyncComputeDocksWithRawResponse:

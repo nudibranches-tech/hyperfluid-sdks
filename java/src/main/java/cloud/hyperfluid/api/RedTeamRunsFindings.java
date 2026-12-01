@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.RedTeamCodeHandoffResponse;
 import cloud.hyperfluid.models.RedTeamFindingResponse;
 import cloud.hyperfluid.models.RedTeamHandoffPromptResponse;
 
@@ -111,6 +112,93 @@ public final class RedTeamRunsFindings {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
                 .options(requestOptions)
                 .returning(new TypeReference<List<RedTeamFindingResponse>>() {});
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param runId the {@code run_id} path parameter
+     * @param findingId the {@code finding_id} path parameter
+     * @return the response body
+     */
+    public RedTeamCodeHandoffResponse retrieveCodeHandoff(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID runId,
+            final UUID findingId) {
+        return retrieveCodeHandoff(
+                organizationId, harborId, runId, findingId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param runId the {@code run_id} path parameter
+     * @param findingId the {@code finding_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public RedTeamCodeHandoffResponse retrieveCodeHandoff(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID runId,
+            final UUID findingId,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveCodeHandoff(
+                        organizationId, harborId, runId, findingId, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<RedTeamCodeHandoffResponse> exchangeRetrieveCodeHandoff(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID runId,
+            final UUID findingId,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(runId, "run_id");
+        Objects.requireNonNull(findingId, "finding_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("red-team/runs")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "run_id",
+                                        Utils.encodePathParam("run_id", runId, "simple", false)))
+                        .addPathSegments("findings")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "finding_id",
+                                        Utils.encodePathParam(
+                                                "finding_id", findingId, "simple", false)))
+                        .addPathSegments("code-handoff")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
+                .options(requestOptions)
+                .returning(RedTeamCodeHandoffResponse.class);
     }
 
     /**
@@ -241,6 +329,48 @@ public final class RedTeamRunsFindings {
                 final RequestOptions requestOptions) {
             return RedTeamRunsFindings.this
                     .exchangeList(organizationId, harborId, runId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param runId the {@code run_id} path parameter
+         * @param findingId the {@code finding_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<RedTeamCodeHandoffResponse> retrieveCodeHandoff(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID runId,
+                final UUID findingId) {
+            return retrieveCodeHandoff(
+                    organizationId, harborId, runId, findingId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param runId the {@code run_id} path parameter
+         * @param findingId the {@code finding_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<RedTeamCodeHandoffResponse> retrieveCodeHandoff(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID runId,
+                final UUID findingId,
+                final RequestOptions requestOptions) {
+            return RedTeamRunsFindings.this
+                    .exchangeRetrieveCodeHandoff(
+                            organizationId, harborId, runId, findingId, requestOptions)
                     .sendRaw();
         }
 

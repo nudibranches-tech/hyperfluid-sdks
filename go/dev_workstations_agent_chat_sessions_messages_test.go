@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestDevWorkstationsAgentChatSessionsMessages_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"user","session_id":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"assistant","session_id":"sample"}]`)
 	call(t, client.DevWorkstationsAgentChat().Sessions().Messages().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "sid")
 	expect(t, requests, "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/sessions/sid/messages")
 }

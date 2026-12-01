@@ -52,6 +52,13 @@ public sealed partial record MessagePartToolVariant
     public required string Status { get; init; }
 
     /// <summary>
+    /// One line saying what the call does (the command, the file, the
+    /// pattern), for a row's label.
+    /// </summary>
+    [JsonPropertyName("summary")]
+    public string? Summary { get; init; }
+
+    /// <summary>
     /// Human title opencode renders (e.g. "Read README.md").
     /// </summary>
     [JsonPropertyName("title")]
@@ -62,6 +69,15 @@ public sealed partial record MessagePartToolVariant
     /// </summary>
     [JsonPropertyName("tool")]
     public required string Tool { get; init; }
+
+    /// <summary>
+    /// What the tool does, whatever the engine names it: <c>shell</c>, <c>read</c>,
+    /// <c>edit</c>, <c>write</c>, <c>grep</c>, <c>glob</c>, <c>fetch</c>, <c>search</c>, <c>subagent</c>,
+    /// <c>question</c>, <c>skill</c>, <c>execute</c> or <c>other</c>. Absent on engines that
+    /// do not say; the UI then reads <c>tool</c>.
+    /// </summary>
+    [JsonPropertyName("tool_kind")]
+    public string? ToolKind { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -78,8 +94,10 @@ public sealed partial record MessagePartToolVariant
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(Output, other.Output)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
+        && global::Hyperfluid.Equality.Equal(Summary, other.Summary)
         && global::Hyperfluid.Equality.Equal(Title, other.Title)
         && global::Hyperfluid.Equality.Equal(Tool, other.Tool)
+        && global::Hyperfluid.Equality.Equal(ToolKind, other.ToolKind)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -92,8 +110,10 @@ public sealed partial record MessagePartToolVariant
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(Output));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
+        hash.Add(global::Hyperfluid.Equality.Hash(Summary));
         hash.Add(global::Hyperfluid.Equality.Hash(Title));
         hash.Add(global::Hyperfluid.Equality.Hash(Tool));
+        hash.Add(global::Hyperfluid.Equality.Hash(ToolKind));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

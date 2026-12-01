@@ -19,12 +19,12 @@ test("authorization.check_access", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"action":"managed_postgresql_import:delete","allowed":true,"resource_id":"sample"}]',
+    body: '[{"action":"grant:read","allowed":true,"resource_id":"sample"}]',
   });
   await client.authorization.checkAccess(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AccessCheckRequestBodySerializer.parse(
-      parseJson('{"checks":[{"action":"organization:update"}]}')
+      parseJson('{"checks":[{"action":"data_dock:delete"}]}')
     )
   );
   assert.deepEqual(requests, [

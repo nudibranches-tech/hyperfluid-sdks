@@ -17,6 +17,6 @@ func TestPlacementGroupsDefaults_List(t *testing.T) {
 
 func TestPlacementGroupsDefaults_Update(t *testing.T) {
 	client, requests := mock(204, "", ``)
-	call(t, client.PlacementGroups().Defaults().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetPlacementDefaultRequest](t, `{"product":"ManagedPostgreSQL"}`))
+	call(t, client.PlacementGroups().Defaults().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetPlacementDefaultRequest](t, `{"product":"CodeSession"}`))
 	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/placement-groups/defaults")
 }

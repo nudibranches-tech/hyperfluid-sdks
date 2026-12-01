@@ -31,6 +31,25 @@ func (a *RedTeamRunsFindings) List(ctx context.Context, organizationID uuid.UUID
 	return out, nil
 }
 
+// RetrieveCodeHandoff sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff.
+func (a *RedTeamRunsFindings) RetrieveCodeHandoff(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, runID uuid.UUID, findingID uuid.UUID, opts ...RequestOption) (*RedTeamCodeHandoffResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("run_id", runID, "simple", false)
+	req.SetStyledPathParam("finding_id", findingID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	var out RedTeamCodeHandoffResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RetrieveHandoffPrompt sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/handoff-prompt.
 func (a *RedTeamRunsFindings) RetrieveHandoffPrompt(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, runID uuid.UUID, findingID uuid.UUID, workstationID uuid.UUID, opts ...RequestOption) (*RedTeamHandoffPromptResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/handoff-prompt", opts)

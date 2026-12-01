@@ -56,6 +56,9 @@ from .audit_log_event_bucket_lifecycle_updated_variant import (
 from .audit_log_event_bucket_object_lock_updated_variant import (
     AuditLogEventBucketObjectLockUpdatedVariant,
 )
+from .audit_log_event_code_session_action_variant import (
+    AuditLogEventCodeSessionActionVariant,
+)
 from .audit_log_event_console_authz_decision_variant import (
     AuditLogEventConsoleAuthzDecisionVariant,
 )
@@ -270,6 +273,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventApprovalRuleChangedVariant
     | AuditLogEventTemporaryGrantExpiredVariant
     | AuditLogEventDirectAccessChangeBypassedRuleVariant
+    | AuditLogEventCodeSessionActionVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -343,6 +347,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "approval_rule_changed": AuditLogEventApprovalRuleChangedVariant,
             "temporary_grant_expired": AuditLogEventTemporaryGrantExpiredVariant,
             "direct_access_change_bypassed_rule": AuditLogEventDirectAccessChangeBypassedRuleVariant,
+            "code_session_action": AuditLogEventCodeSessionActionVariant,
         },
     ),
 ]

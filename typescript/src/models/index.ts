@@ -366,6 +366,8 @@ export type { AuditLogEventBucketLifecycleUpdatedVariant } from "./auditLogEvent
 export { AuditLogEventBucketLifecycleUpdatedVariantSerializer } from "./auditLogEventBucketLifecycleUpdatedVariant.js";
 export type { AuditLogEventBucketObjectLockUpdatedVariant } from "./auditLogEventBucketObjectLockUpdatedVariant.js";
 export { AuditLogEventBucketObjectLockUpdatedVariantSerializer } from "./auditLogEventBucketObjectLockUpdatedVariant.js";
+export type { AuditLogEventCodeSessionActionVariant } from "./auditLogEventCodeSessionActionVariant.js";
+export { AuditLogEventCodeSessionActionVariantSerializer } from "./auditLogEventCodeSessionActionVariant.js";
 export type { AuditLogEventConsoleAuthzDecisionVariant } from "./auditLogEventConsoleAuthzDecisionVariant.js";
 export { AuditLogEventConsoleAuthzDecisionVariantSerializer } from "./auditLogEventConsoleAuthzDecisionVariant.js";
 export type { AuditLogEventContainerAppImageSyncedVariant } from "./auditLogEventContainerAppImageSyncedVariant.js";
@@ -641,8 +643,133 @@ export type { CliVersionResponse } from "./cliVersionResponse.js";
 export { CliVersionResponseSerializer } from "./cliVersionResponse.js";
 export type { CloneIcebergTableRequestBody } from "./cloneIcebergTableRequestBody.js";
 export { CloneIcebergTableRequestBodySerializer } from "./cloneIcebergTableRequestBody.js";
+export type { CodeAbortResponse } from "./codeAbortResponse.js";
+export { CodeAbortResponseSerializer } from "./codeAbortResponse.js";
+export {
+  CodeAlwaysAllowedDto,
+  CodeAlwaysAllowedDtoSerializer,
+} from "./codeAlwaysAllowedDto.js";
+export type { CodeBlockedDestination } from "./codeBlockedDestination.js";
+export { CodeBlockedDestinationSerializer } from "./codeBlockedDestination.js";
 export type { CodeChange } from "./codeChange.js";
 export { CodeChangeSerializer } from "./codeChange.js";
+export type { CodeChangedFile } from "./codeChangedFile.js";
+export { CodeChangedFileSerializer } from "./codeChangedFile.js";
+export type { CodeChanges } from "./codeChanges.js";
+export { CodeChangesSerializer } from "./codeChanges.js";
+export { CodeCommandKind, CodeCommandKindSerializer } from "./codeCommandKind.js";
+export type { CodeContextUsage } from "./codeContextUsage.js";
+export { CodeContextUsageSerializer } from "./codeContextUsage.js";
+export type { CodeEditQueuedMessageRequest } from "./codeEditQueuedMessageRequest.js";
+export { CodeEditQueuedMessageRequestSerializer } from "./codeEditQueuedMessageRequest.js";
+export type { CodeFileContent } from "./codeFileContent.js";
+export { CodeFileContentSerializer } from "./codeFileContent.js";
+export type { CodeFileEntry } from "./codeFileEntry.js";
+export { CodeFileEntrySerializer } from "./codeFileEntry.js";
+export type { CodeHandoffInput } from "./codeHandoffInput.js";
+export { CodeHandoffInputSerializer } from "./codeHandoffInput.js";
+export type { CodeMessage } from "./codeMessage.js";
+export { CodeMessageSerializer } from "./codeMessage.js";
+export type { CodeMessageAuthor } from "./codeMessageAuthor.js";
+export { CodeMessageAuthorSerializer } from "./codeMessageAuthor.js";
+export {
+  CodeNetworkAccessDto,
+  CodeNetworkAccessDtoSerializer,
+} from "./codeNetworkAccessDto.js";
+export type { CodeNetworkDto } from "./codeNetworkDto.js";
+export { CodeNetworkDtoSerializer } from "./codeNetworkDto.js";
+export type { CodeOwnerDto } from "./codeOwnerDto.js";
+export { CodeOwnerDtoSerializer } from "./codeOwnerDto.js";
+export {
+  CodePermissionModeDto,
+  CodePermissionModeDtoSerializer,
+} from "./codePermissionModeDto.js";
+export {
+  CodePrincipalKindDto,
+  CodePrincipalKindDtoSerializer,
+} from "./codePrincipalKindDto.js";
+export type { CodeProfileResponse } from "./codeProfileResponse.js";
+export { CodeProfileResponseSerializer } from "./codeProfileResponse.js";
+export {
+  CodeProfileSharingDto,
+  CodeProfileSharingDtoSerializer,
+} from "./codeProfileSharingDto.js";
+export type { CodePullRequestRequest } from "./codePullRequestRequest.js";
+export { CodePullRequestRequestSerializer } from "./codePullRequestRequest.js";
+export type { CodePullRequestResponse } from "./codePullRequestResponse.js";
+export { CodePullRequestResponseSerializer } from "./codePullRequestResponse.js";
+export { CodeQueueWait, CodeQueueWaitSerializer } from "./codeQueueWait.js";
+export type { CodeQueuedAttachment } from "./codeQueuedAttachment.js";
+export { CodeQueuedAttachmentSerializer } from "./codeQueuedAttachment.js";
+export type { CodeQueuedMessage } from "./codeQueuedMessage.js";
+export { CodeQueuedMessageSerializer } from "./codeQueuedMessage.js";
+export type { CodeRepositoryDto } from "./codeRepositoryDto.js";
+export { CodeRepositoryDtoSerializer } from "./codeRepositoryDto.js";
+export type { CodeRepositoryInput } from "./codeRepositoryInput.js";
+export { CodeRepositoryInputSerializer } from "./codeRepositoryInput.js";
+export {
+  CodeRepositoryProviderDto,
+  CodeRepositoryProviderDtoSerializer,
+} from "./codeRepositoryProviderDto.js";
+export {
+  CodeSandboxSizeDto,
+  CodeSandboxSizeDtoSerializer,
+} from "./codeSandboxSizeDto.js";
+export type { CodeSecretRefDto } from "./codeSecretRefDto.js";
+export { CodeSecretRefDtoSerializer } from "./codeSecretRefDto.js";
+export {
+  CodeSecretScopeDto,
+  CodeSecretScopeDtoSerializer,
+} from "./codeSecretScopeDto.js";
+export type { CodeSecretVariableDto } from "./codeSecretVariableDto.js";
+export { CodeSecretVariableDtoSerializer } from "./codeSecretVariableDto.js";
+export type { CodeSendMessageRequest } from "./codeSendMessageRequest.js";
+export { CodeSendMessageRequestSerializer } from "./codeSendMessageRequest.js";
+export type { CodeSendMessageResponse } from "./codeSendMessageResponse.js";
+export { CodeSendMessageResponseSerializer } from "./codeSendMessageResponse.js";
+export type { CodeSessionAccessDto } from "./codeSessionAccessDto.js";
+export { CodeSessionAccessDtoSerializer } from "./codeSessionAccessDto.js";
+export type { CodeSessionActionLog } from "./codeSessionActionLog.js";
+export { CodeSessionActionLogSerializer } from "./codeSessionActionLog.js";
+export {
+  CodeSessionActivityDto,
+  CodeSessionActivityDtoSerializer,
+} from "./codeSessionActivityDto.js";
+export type { CodeSessionConditionDto } from "./codeSessionConditionDto.js";
+export { CodeSessionConditionDtoSerializer } from "./codeSessionConditionDto.js";
+export type { CodeSessionNetwork } from "./codeSessionNetwork.js";
+export { CodeSessionNetworkSerializer } from "./codeSessionNetwork.js";
+export {
+  CodeSessionPhaseDto,
+  CodeSessionPhaseDtoSerializer,
+} from "./codeSessionPhaseDto.js";
+export {
+  CodeSessionPurposeDto,
+  CodeSessionPurposeDtoSerializer,
+} from "./codeSessionPurposeDto.js";
+export type { CodeSessionResponse } from "./codeSessionResponse.js";
+export { CodeSessionResponseSerializer } from "./codeSessionResponse.js";
+export { CodeSessionScope, CodeSessionScopeSerializer } from "./codeSessionScope.js";
+export type { CodeSessionSummary } from "./codeSessionSummary.js";
+export { CodeSessionSummarySerializer } from "./codeSessionSummary.js";
+export type { CodeSetupDto } from "./codeSetupDto.js";
+export { CodeSetupDtoSerializer } from "./codeSetupDto.js";
+export { CodeSetupStateDto, CodeSetupStateDtoSerializer } from "./codeSetupStateDto.js";
+export type { CodeSlashCommand } from "./codeSlashCommand.js";
+export { CodeSlashCommandSerializer } from "./codeSlashCommand.js";
+export {
+  CodeTitleSourceDto,
+  CodeTitleSourceDtoSerializer,
+} from "./codeTitleSourceDto.js";
+export type { CodeUnregisteredDto } from "./codeUnregisteredDto.js";
+export { CodeUnregisteredDtoSerializer } from "./codeUnregisteredDto.js";
+export {
+  CodeUnregisteredState,
+  CodeUnregisteredStateSerializer,
+} from "./codeUnregisteredState.js";
+export type { CodeVariableDto } from "./codeVariableDto.js";
+export { CodeVariableDtoSerializer } from "./codeVariableDto.js";
+export { CodeVisibilityDto, CodeVisibilityDtoSerializer } from "./codeVisibilityDto.js";
 export { CollectorState, CollectorStateSerializer } from "./collectorState.js";
 export type { CollectorStatus } from "./collectorStatus.js";
 export { CollectorStatusSerializer } from "./collectorStatus.js";
@@ -793,6 +920,8 @@ export type { CreateAppInstanceCrdRequestBody } from "./createAppInstanceCrdRequ
 export { CreateAppInstanceCrdRequestBodySerializer } from "./createAppInstanceCrdRequestBody.js";
 export type { CreateBackupTargetCrdRequestBody } from "./createBackupTargetCrdRequestBody.js";
 export { CreateBackupTargetCrdRequestBodySerializer } from "./createBackupTargetCrdRequestBody.js";
+export type { CreateCodeSessionRequest } from "./createCodeSessionRequest.js";
+export { CreateCodeSessionRequestSerializer } from "./createCodeSessionRequest.js";
 export type { CreateComputeDockCrdRequestBody } from "./createComputeDockCrdRequestBody.js";
 export { CreateComputeDockCrdRequestBodySerializer } from "./createComputeDockCrdRequestBody.js";
 export type { CreateConnectorIngestRequest } from "./createConnectorIngestRequest.js";
@@ -1309,6 +1438,8 @@ export type { ForgejoRunnerResponse } from "./forgejoRunnerResponse.js";
 export { ForgejoRunnerResponseSerializer } from "./forgejoRunnerResponse.js";
 export type { ForgejoRunnerStatusResponse } from "./forgejoRunnerStatusResponse.js";
 export { ForgejoRunnerStatusResponseSerializer } from "./forgejoRunnerStatusResponse.js";
+export type { ForkCodeSessionRequest } from "./forkCodeSessionRequest.js";
+export { ForkCodeSessionRequestSerializer } from "./forkCodeSessionRequest.js";
 export type { GDriveExtractionConfig } from "./gDriveExtractionConfig.js";
 export { GDriveExtractionConfigSerializer } from "./gDriveExtractionConfig.js";
 export {
@@ -1739,6 +1870,8 @@ export type { MessagePartTextVariant } from "./messagePartTextVariant.js";
 export { MessagePartTextVariantSerializer } from "./messagePartTextVariant.js";
 export type { MessagePartToolVariant } from "./messagePartToolVariant.js";
 export { MessagePartToolVariantSerializer } from "./messagePartToolVariant.js";
+export type { MessageRetry } from "./messageRetry.js";
+export { MessageRetrySerializer } from "./messageRetry.js";
 export { MessageRole, MessageRoleSerializer } from "./messageRole.js";
 export type { MetadataStorageConfig } from "./metadataStorageConfig.js";
 export { MetadataStorageConfigSerializer } from "./metadataStorageConfig.js";
@@ -2162,8 +2295,11 @@ export type { QuotaUsageItemResponse } from "./quotaUsageItemResponse.js";
 export { QuotaUsageItemResponseSerializer } from "./quotaUsageItemResponse.js";
 export { RabbitMqPlugin, RabbitMqPluginSerializer } from "./rabbitMqPlugin.js";
 export { RateAxis, RateAxisSerializer } from "./rateAxis.js";
+export { ReasoningKind, ReasoningKindSerializer } from "./reasoningKind.js";
 export type { RedTeamActivityEventResponse } from "./redTeamActivityEventResponse.js";
 export { RedTeamActivityEventResponseSerializer } from "./redTeamActivityEventResponse.js";
+export type { RedTeamCodeHandoffResponse } from "./redTeamCodeHandoffResponse.js";
+export { RedTeamCodeHandoffResponseSerializer } from "./redTeamCodeHandoffResponse.js";
 export type { RedTeamCondition } from "./redTeamCondition.js";
 export { RedTeamConditionSerializer } from "./redTeamCondition.js";
 export type { RedTeamCoverageCounts } from "./redTeamCoverageCounts.js";
@@ -2546,6 +2682,8 @@ export type { SecurityPolicyValueBoolVariant } from "./securityPolicyValueBoolVa
 export { SecurityPolicyValueBoolVariantSerializer } from "./securityPolicyValueBoolVariant.js";
 export type { SecurityPolicyValueChoiceVariant } from "./securityPolicyValueChoiceVariant.js";
 export { SecurityPolicyValueChoiceVariantSerializer } from "./securityPolicyValueChoiceVariant.js";
+export type { SecurityPolicyValueIntegerVariant } from "./securityPolicyValueIntegerVariant.js";
+export { SecurityPolicyValueIntegerVariantSerializer } from "./securityPolicyValueIntegerVariant.js";
 export type { SecurityPolicyValueStringListVariant } from "./securityPolicyValueStringListVariant.js";
 export { SecurityPolicyValueStringListVariantSerializer } from "./securityPolicyValueStringListVariant.js";
 export {
@@ -2864,6 +3002,8 @@ export type { UpdateAiAgentRequest } from "./updateAiAgentRequest.js";
 export { UpdateAiAgentRequestSerializer } from "./updateAiAgentRequest.js";
 export type { UpdateCatalogExposureRequestBody } from "./updateCatalogExposureRequestBody.js";
 export { UpdateCatalogExposureRequestBodySerializer } from "./updateCatalogExposureRequestBody.js";
+export type { UpdateCodeSessionRequest } from "./updateCodeSessionRequest.js";
+export { UpdateCodeSessionRequestSerializer } from "./updateCodeSessionRequest.js";
 export type { UpdateContextProviderBody } from "./updateContextProviderBody.js";
 export { UpdateContextProviderBodySerializer } from "./updateContextProviderBody.js";
 export type { UpdateContextualRestrictionBody } from "./updateContextualRestrictionBody.js";
@@ -2956,6 +3096,8 @@ export type { UpdateWorkstationTemplateRequest } from "./updateWorkstationTempla
 export { UpdateWorkstationTemplateRequestSerializer } from "./updateWorkstationTemplateRequest.js";
 export type { UploadManagedPostgresqlImportResponse } from "./uploadManagedPostgresqlImportResponse.js";
 export { UploadManagedPostgresqlImportResponseSerializer } from "./uploadManagedPostgresqlImportResponse.js";
+export type { UpsertCodeProfileRequest } from "./upsertCodeProfileRequest.js";
+export { UpsertCodeProfileRequestSerializer } from "./upsertCodeProfileRequest.js";
 export type { UpsertOptimizeConfigRequest } from "./upsertOptimizeConfigRequest.js";
 export { UpsertOptimizeConfigRequestSerializer } from "./upsertOptimizeConfigRequest.js";
 export { UsageSource, UsageSourceSerializer } from "./usageSource.js";

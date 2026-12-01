@@ -12,6 +12,7 @@ pub enum PlacementProduct {
     DevWorkstation,
     ContainerApp,
     ManagedPostgreSql,
+    CodeSession,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -25,6 +26,7 @@ impl PlacementProduct {
             Self::DevWorkstation => "DevWorkstation",
             Self::ContainerApp => "ContainerApp",
             Self::ManagedPostgreSql => "ManagedPostgreSQL",
+            Self::CodeSession => "CodeSession",
             Self::Unknown(value) => value,
         }
     }
@@ -37,6 +39,7 @@ impl From<&str> for PlacementProduct {
             "DevWorkstation" => Self::DevWorkstation,
             "ContainerApp" => Self::ContainerApp,
             "ManagedPostgreSQL" => Self::ManagedPostgreSql,
+            "CodeSession" => Self::CodeSession,
             other => Self::Unknown(other.to_owned()),
         }
     }

@@ -595,6 +595,34 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey DEV_WORKSTATION_AUDIT_READ =
             new PermissionKey("dev_workstation:audit_read", Value.DEV_WORKSTATION_AUDIT_READ);
 
+    /** The value {@code "code_session:read"}. */
+    public static final PermissionKey CODE_SESSION_READ =
+            new PermissionKey("code_session:read", Value.CODE_SESSION_READ);
+
+    /** The value {@code "code_session:create"}. */
+    public static final PermissionKey CODE_SESSION_CREATE =
+            new PermissionKey("code_session:create", Value.CODE_SESSION_CREATE);
+
+    /** The value {@code "code_session:update"}. */
+    public static final PermissionKey CODE_SESSION_UPDATE =
+            new PermissionKey("code_session:update", Value.CODE_SESSION_UPDATE);
+
+    /** The value {@code "code_session:delete"}. */
+    public static final PermissionKey CODE_SESSION_DELETE =
+            new PermissionKey("code_session:delete", Value.CODE_SESSION_DELETE);
+
+    /** The value {@code "code_profile:create"}. */
+    public static final PermissionKey CODE_PROFILE_CREATE =
+            new PermissionKey("code_profile:create", Value.CODE_PROFILE_CREATE);
+
+    /** The value {@code "code_profile:update"}. */
+    public static final PermissionKey CODE_PROFILE_UPDATE =
+            new PermissionKey("code_profile:update", Value.CODE_PROFILE_UPDATE);
+
+    /** The value {@code "code_profile:delete"}. */
+    public static final PermissionKey CODE_PROFILE_DELETE =
+            new PermissionKey("code_profile:delete", Value.CODE_PROFILE_DELETE);
+
     /** The value {@code "agent_verdicts:read"}. */
     public static final PermissionKey AGENT_VERDICTS_READ =
             new PermissionKey("agent_verdicts:read", Value.AGENT_VERDICTS_READ);
@@ -1107,6 +1135,13 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("dev_workstation:update", DEV_WORKSTATION_UPDATE),
                     Map.entry("dev_workstation:delete", DEV_WORKSTATION_DELETE),
                     Map.entry("dev_workstation:audit_read", DEV_WORKSTATION_AUDIT_READ),
+                    Map.entry("code_session:read", CODE_SESSION_READ),
+                    Map.entry("code_session:create", CODE_SESSION_CREATE),
+                    Map.entry("code_session:update", CODE_SESSION_UPDATE),
+                    Map.entry("code_session:delete", CODE_SESSION_DELETE),
+                    Map.entry("code_profile:create", CODE_PROFILE_CREATE),
+                    Map.entry("code_profile:update", CODE_PROFILE_UPDATE),
+                    Map.entry("code_profile:delete", CODE_PROFILE_DELETE),
                     Map.entry("agent_verdicts:read", AGENT_VERDICTS_READ),
                     Map.entry("agent_verdicts:lift", AGENT_VERDICTS_LIFT),
                     Map.entry("ai_agent:create", AI_AGENT_CREATE),
@@ -1569,6 +1604,20 @@ public final class PermissionKey implements ToQueryParam {
         DEV_WORKSTATION_DELETE,
         /** The {@code DEV_WORKSTATION_AUDIT_READ} constant. */
         DEV_WORKSTATION_AUDIT_READ,
+        /** The {@code CODE_SESSION_READ} constant. */
+        CODE_SESSION_READ,
+        /** The {@code CODE_SESSION_CREATE} constant. */
+        CODE_SESSION_CREATE,
+        /** The {@code CODE_SESSION_UPDATE} constant. */
+        CODE_SESSION_UPDATE,
+        /** The {@code CODE_SESSION_DELETE} constant. */
+        CODE_SESSION_DELETE,
+        /** The {@code CODE_PROFILE_CREATE} constant. */
+        CODE_PROFILE_CREATE,
+        /** The {@code CODE_PROFILE_UPDATE} constant. */
+        CODE_PROFILE_UPDATE,
+        /** The {@code CODE_PROFILE_DELETE} constant. */
+        CODE_PROFILE_DELETE,
         /** The {@code AGENT_VERDICTS_READ} constant. */
         AGENT_VERDICTS_READ,
         /** The {@code AGENT_VERDICTS_LIFT} constant. */
@@ -2039,6 +2088,20 @@ public final class PermissionKey implements ToQueryParam {
         DEV_WORKSTATION_DELETE,
         /** The {@code DEV_WORKSTATION_AUDIT_READ} constant. */
         DEV_WORKSTATION_AUDIT_READ,
+        /** The {@code CODE_SESSION_READ} constant. */
+        CODE_SESSION_READ,
+        /** The {@code CODE_SESSION_CREATE} constant. */
+        CODE_SESSION_CREATE,
+        /** The {@code CODE_SESSION_UPDATE} constant. */
+        CODE_SESSION_UPDATE,
+        /** The {@code CODE_SESSION_DELETE} constant. */
+        CODE_SESSION_DELETE,
+        /** The {@code CODE_PROFILE_CREATE} constant. */
+        CODE_PROFILE_CREATE,
+        /** The {@code CODE_PROFILE_UPDATE} constant. */
+        CODE_PROFILE_UPDATE,
+        /** The {@code CODE_PROFILE_DELETE} constant. */
+        CODE_PROFILE_DELETE,
         /** The {@code AGENT_VERDICTS_READ} constant. */
         AGENT_VERDICTS_READ,
         /** The {@code AGENT_VERDICTS_LIFT} constant. */

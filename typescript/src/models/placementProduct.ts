@@ -9,6 +9,7 @@ export const PlacementProduct = {
   DevWorkstation: "DevWorkstation",
   ContainerApp: "ContainerApp",
   ManagedPostgreSql: "ManagedPostgreSQL",
+  CodeSession: "CodeSession",
 } as const;
 export type PlacementProduct = (typeof PlacementProduct)[keyof typeof PlacementProduct];
 

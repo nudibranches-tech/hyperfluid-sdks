@@ -220,7 +220,8 @@ import java.util.Objects;
             name = "temporary_grant_expired"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.DirectAccessChangeBypassedRule.class,
-            name = "direct_access_change_bypassed_rule")
+            name = "direct_access_change_bypassed_rule"),
+    @JsonSubTypes.Type(value = AuditLogEvent.CodeSessionAction.class, name = "code_session_action")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -1771,6 +1772,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code code_session_action} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isCodeSessionAction() {
+        return this instanceof CodeSessionAction;
+    }
+
+    /**
+     * This value as the {@code code_session_action} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final CodeSessionAction asCodeSessionAction() {
+        if (this instanceof CodeSessionAction) {
+            return (CodeSessionAction) this;
+        }
+        throw new IllegalStateException("not the code_session_action variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -2367,6 +2390,14 @@ public abstract class AuditLogEvent {
          */
         R visitDirectAccessChangeBypassedRule(
                 AuditLogEventDirectAccessChangeBypassedRuleVariant value);
+
+        /**
+         * Visits the {@code code_session_action} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitCodeSessionAction(AuditLogEventCodeSessionActionVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -7323,6 +7354,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitDirectAccessChangeBypassedRule(data);
+        }
+    }
+
+    /** The {@code code_session_action} variant. */
+    @JsonTypeName("code_session_action")
+    public static final class CodeSessionAction extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventCodeSessionActionVariant data;
+
+        private CodeSessionAction() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public CodeSessionAction(AuditLogEventCodeSessionActionVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static CodeSessionAction of(AuditLogEventCodeSessionActionVariant data) {
+            return new CodeSessionAction(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "code_session_action";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventCodeSessionActionVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            CodeSessionAction that = (CodeSessionAction) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "CodeSessionAction{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitCodeSessionAction(data);
         }
     }
 

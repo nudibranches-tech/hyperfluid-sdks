@@ -51,11 +51,19 @@ public final class MessagePartToolVariant {
     @JsonProperty("status")
     private String status;
 
+    @JsonProperty("summary")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> summary = JsonField.missing();
+
     @JsonProperty("title")
     private String title;
 
     @JsonProperty("tool")
     private String tool;
+
+    @JsonProperty("tool_kind")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> toolKind = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -68,8 +76,10 @@ public final class MessagePartToolVariant {
         this.kind = builder.kind;
         this.output = builder.output;
         this.status = builder.status;
+        this.summary = builder.summary;
         this.title = builder.title;
         this.tool = builder.tool;
+        this.toolKind = builder.toolKind;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -95,8 +105,10 @@ public final class MessagePartToolVariant {
         builder.kind = kind;
         builder.output = output;
         builder.status = status;
+        builder.summary = summary;
         builder.title = title;
         builder.tool = tool;
+        builder.toolKind = toolKind;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -158,6 +170,15 @@ public final class MessagePartToolVariant {
     }
 
     /**
+     * One line saying what the call does (the command, the file, the pattern), for a row's label.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> summary() {
+        return summary.asOptional();
+    }
+
+    /**
      * Human title opencode renders (e.g. "Read README.md").
      *
      * @return the value, never null
@@ -173,6 +194,19 @@ public final class MessagePartToolVariant {
      */
     public String tool() {
         return Utils.required(tool, "tool");
+    }
+
+    /**
+     * What the tool does, whatever the engine names it: <code>shell</code>, <code>read</code>,
+     * <code>edit</code>, <code>write</code>, <code>grep</code>, <code>glob</code>, <code>fetch
+     * </code>, <code>search</code>, <code>subagent</code>, <code>question</code>, <code>skill
+     * </code>, <code>execute</code> or <code>other</code>. Absent on engines that do not say; the
+     * UI then reads <code>tool</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> toolKind() {
+        return toolKind.asOptional();
     }
 
     /**
@@ -209,15 +243,27 @@ public final class MessagePartToolVariant {
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(output, that.output)
                 && Objects.equals(status, that.status)
+                && Objects.equals(summary, that.summary)
                 && Objects.equals(title, that.title)
                 && Objects.equals(tool, that.tool)
+                && Objects.equals(toolKind, that.toolKind)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                callId, id, input, kind, output, status, title, tool, additionalProperties);
+                callId,
+                id,
+                input,
+                kind,
+                output,
+                status,
+                summary,
+                title,
+                tool,
+                toolKind,
+                additionalProperties);
     }
 
     @Override
@@ -235,10 +281,14 @@ public final class MessagePartToolVariant {
                 + output
                 + ", status="
                 + status
+                + ", summary="
+                + summary
                 + ", title="
                 + title
                 + ", tool="
                 + tool
+                + ", toolKind="
+                + toolKind
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -252,8 +302,10 @@ public final class MessagePartToolVariant {
         private String kind = "tool";
         private String output;
         private String status;
+        private JsonField<String> summary = JsonField.missing();
         private String title;
         private String tool;
+        private JsonField<String> toolKind = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -342,6 +394,18 @@ public final class MessagePartToolVariant {
         }
 
         /**
+         * One line saying what the call does (the command, the file, the pattern), for a row's
+         * label.
+         *
+         * @param summary the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder summary(String summary) {
+            this.summary = JsonField.ofNullable(summary);
+            return this;
+        }
+
+        /**
          * Human title opencode renders (e.g. "Read README.md").
          *
          * @param title the value
@@ -360,6 +424,21 @@ public final class MessagePartToolVariant {
          */
         public Builder tool(String tool) {
             this.tool = tool;
+            return this;
+        }
+
+        /**
+         * What the tool does, whatever the engine names it: <code>shell</code>, <code>read</code>,
+         * <code>edit</code>, <code>write</code>, <code>grep</code>, <code>glob</code>, <code>fetch
+         * </code>, <code>search</code>, <code>subagent</code>, <code>question</code>, <code>skill
+         * </code>, <code>execute</code> or <code>other</code>. Absent on engines that do not say;
+         * the UI then reads <code>tool</code>.
+         *
+         * @param toolKind the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder toolKind(String toolKind) {
+            this.toolKind = JsonField.ofNullable(toolKind);
             return this;
         }
 

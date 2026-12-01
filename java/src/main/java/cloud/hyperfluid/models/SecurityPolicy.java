@@ -121,6 +121,15 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy VOLUME_BACKUPS_REQUIRED =
             new SecurityPolicy("volume_backups_required", Value.VOLUME_BACKUPS_REQUIRED);
 
+    /** The value {@code "code_external_model_providers"}. */
+    public static final SecurityPolicy CODE_EXTERNAL_MODEL_PROVIDERS =
+            new SecurityPolicy(
+                    "code_external_model_providers", Value.CODE_EXTERNAL_MODEL_PROVIDERS);
+
+    /** The value {@code "code_session_retention_days"}. */
+    public static final SecurityPolicy CODE_SESSION_RETENTION_DAYS =
+            new SecurityPolicy("code_session_retention_days", Value.CODE_SESSION_RETENTION_DAYS);
+
     /** The value {@code "databases_internet_exposure"}. */
     public static final SecurityPolicy DATABASES_INTERNET_EXPOSURE =
             new SecurityPolicy("databases_internet_exposure", Value.DATABASES_INTERNET_EXPOSURE);
@@ -167,6 +176,8 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("red_team_findings_export", RED_TEAM_FINDINGS_EXPORT),
                     Map.entry("red_team_fix_handoff", RED_TEAM_FIX_HANDOFF),
                     Map.entry("volume_backups_required", VOLUME_BACKUPS_REQUIRED),
+                    Map.entry("code_external_model_providers", CODE_EXTERNAL_MODEL_PROVIDERS),
+                    Map.entry("code_session_retention_days", CODE_SESSION_RETENTION_DAYS),
                     Map.entry("databases_internet_exposure", DATABASES_INTERNET_EXPOSURE),
                     Map.entry("signed_images_only", SIGNED_IMAGES_ONLY),
                     Map.entry("crd_docs", CRD_DOCS),
@@ -300,6 +311,10 @@ public final class SecurityPolicy implements ToQueryParam {
         RED_TEAM_FIX_HANDOFF,
         /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
         VOLUME_BACKUPS_REQUIRED,
+        /** The {@code CODE_EXTERNAL_MODEL_PROVIDERS} constant. */
+        CODE_EXTERNAL_MODEL_PROVIDERS,
+        /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
+        CODE_SESSION_RETENTION_DAYS,
         /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
         DATABASES_INTERNET_EXPOSURE,
         /** The {@code SIGNED_IMAGES_ONLY} constant. */
@@ -356,6 +371,10 @@ public final class SecurityPolicy implements ToQueryParam {
         RED_TEAM_FIX_HANDOFF,
         /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
         VOLUME_BACKUPS_REQUIRED,
+        /** The {@code CODE_EXTERNAL_MODEL_PROVIDERS} constant. */
+        CODE_EXTERNAL_MODEL_PROVIDERS,
+        /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
+        CODE_SESSION_RETENTION_DAYS,
         /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
         DATABASES_INTERNET_EXPOSURE,
         /** The {@code SIGNED_IMAGES_ONLY} constant. */

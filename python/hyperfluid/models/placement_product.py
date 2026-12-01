@@ -12,9 +12,14 @@ class PlacementProduct(StrEnum):
     DEV_WORKSTATION = "DevWorkstation"
     CONTAINER_APP = "ContainerApp"
     MANAGED_POSTGRE_SQL = "ManagedPostgreSQL"
+    CODE_SESSION = "CodeSession"
 
 
 PlacementProductLiteral: t.TypeAlias = t.Literal[
-    "VirtualMachine", "DevWorkstation", "ContainerApp", "ManagedPostgreSQL"
+    "VirtualMachine",
+    "DevWorkstation",
+    "ContainerApp",
+    "ManagedPostgreSQL",
+    "CodeSession",
 ]
 """The values of :class:`PlacementProduct`, which arguments take as plain strings too."""

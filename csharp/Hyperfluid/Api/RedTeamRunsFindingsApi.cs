@@ -34,6 +34,25 @@ public interface IRedTeamRunsFindingsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="runId">The <c>run_id</c> path parameter.</param>
+    /// <param name="findingId">The <c>finding_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<RedTeamCodeHandoffResponse> RetrieveCodeHandoffAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid runId,
+        Guid findingId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/handoff-prompt</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -70,6 +89,22 @@ public interface IRedTeamRunsFindingsApiWithRawResponse
         Guid organizationId,
         Guid harborId,
         Guid runId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IRedTeamRunsFindingsApi.RetrieveCodeHandoffAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="runId">The <c>run_id</c> path parameter.</param>
+    /// <param name="findingId">The <c>finding_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<RedTeamCodeHandoffResponse>> RetrieveCodeHandoffAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid runId,
+        Guid findingId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -117,6 +152,22 @@ public sealed partial class RedTeamRunsFindingsApi : IRedTeamRunsFindingsApi
     {
         var response = await WithRawResponse
             .ListAsync(organizationId, harborId, runId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<RedTeamCodeHandoffResponse> RetrieveCodeHandoffAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid runId,
+        Guid findingId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveCodeHandoffAsync(organizationId, harborId, runId, findingId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -200,6 +251,63 @@ public sealed class RedTeamRunsFindingsApiWithRawResponse : IRedTeamRunsFindings
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListRedTeamFindingResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<RedTeamCodeHandoffResponse>> RetrieveCodeHandoffAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid runId,
+        Guid findingId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var runIdSegment = ApiRequest.EncodePathParam(
+            "run_id",
+            runId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var findingIdSegment = ApiRequest.EncodePathParam(
+            "finding_id",
+            findingId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/red-team/runs/{runIdSegment}/findings/{findingIdSegment}/code-handoff",
+            "red_team_runs_findings.retrieve_code_handoff"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.RedTeamCodeHandoffResponse,
             requestOptions,
             cancellationToken
         );

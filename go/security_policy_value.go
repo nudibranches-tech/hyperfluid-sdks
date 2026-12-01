@@ -26,6 +26,8 @@ type SecurityPolicyValue struct {
 	Choice *SecurityPolicyValueChoiceVariant `json:"-"`
 	// StringList is set when Type is SecurityPolicyValueStringList.
 	StringList *SecurityPolicyValueStringListVariant `json:"-"`
+	// Integer is set when Type is SecurityPolicyValueInteger.
+	Integer *SecurityPolicyValueIntegerVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -43,6 +45,7 @@ const (
 	SecurityPolicyValueBool       SecurityPolicyValueType = "bool"
 	SecurityPolicyValueChoice     SecurityPolicyValueType = "choice"
 	SecurityPolicyValueStringList SecurityPolicyValueType = "string_list"
+	SecurityPolicyValueInteger    SecurityPolicyValueType = "integer"
 )
 
 // NewSecurityPolicyValueBool builds a SecurityPolicyValue holding the bool variant.
@@ -60,13 +63,18 @@ func NewSecurityPolicyValueStringList(value SecurityPolicyValueStringListVariant
 	return SecurityPolicyValue{Type: SecurityPolicyValueStringList, StringList: &value}
 }
 
+// NewSecurityPolicyValueInteger builds a SecurityPolicyValue holding the integer variant.
+func NewSecurityPolicyValueInteger(value SecurityPolicyValueIntegerVariant) SecurityPolicyValue {
+	return SecurityPolicyValue{Type: SecurityPolicyValueInteger, Integer: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the SecurityPolicyValue* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [SecurityPolicyValue.Raw].
 func (u SecurityPolicyValue) IsKnown() bool {
 	switch u.Type {
-	case SecurityPolicyValueBool, SecurityPolicyValueChoice, SecurityPolicyValueStringList:
+	case SecurityPolicyValueBool, SecurityPolicyValueChoice, SecurityPolicyValueStringList, SecurityPolicyValueInteger:
 		return true
 	}
 	return false
@@ -100,6 +108,11 @@ func (u SecurityPolicyValue) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "SecurityPolicyValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "string_list", u.StringList)
+	case SecurityPolicyValueInteger:
+		if u.Integer == nil {
+			return nil, &UnionError{Union: "SecurityPolicyValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "integer", u.Integer)
 	}
 
 	if len(u.raw) > 0 {
@@ -136,6 +149,9 @@ func (u *SecurityPolicyValue) UnmarshalJSON(data []byte) error {
 	case SecurityPolicyValueStringList:
 		u.StringList = new(SecurityPolicyValueStringListVariant)
 		return json.Unmarshal(data, u.StringList)
+	case SecurityPolicyValueInteger:
+		u.Integer = new(SecurityPolicyValueIntegerVariant)
+		return json.Unmarshal(data, u.Integer)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

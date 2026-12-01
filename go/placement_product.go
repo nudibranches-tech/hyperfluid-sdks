@@ -17,6 +17,7 @@ const (
 	PlacementProductDevWorkstation    PlacementProduct = "DevWorkstation"
 	PlacementProductContainerApp      PlacementProduct = "ContainerApp"
 	PlacementProductManagedPostgreSQL PlacementProduct = "ManagedPostgreSQL"
+	PlacementProductCodeSession       PlacementProduct = "CodeSession"
 )
 
 // AllPlacementProductValues lists every PlacementProduct value known to this SDK version.
@@ -25,6 +26,7 @@ var AllPlacementProductValues = []PlacementProduct{
 	PlacementProductDevWorkstation,
 	PlacementProductContainerApp,
 	PlacementProductManagedPostgreSQL,
+	PlacementProductCodeSession,
 }
 
 // String returns the wire representation of the value.

@@ -29,11 +29,21 @@ type MessagePartToolVariant struct {
 	// pending | running | completed | error
 	Status string `json:"status"`
 
+	// One line saying what the call does (the command, the file, the
+	// pattern), for a row's label.
+	Summary *string `json:"summary,omitempty"`
+
 	// Human title opencode renders (e.g. "Read README.md").
 	Title string `json:"title"`
 
 	// Tool name (e.g. "read", "edit", "bash").
 	Tool string `json:"tool"`
+
+	// What the tool does, whatever the engine names it: `shell`, `read`,
+	// `edit`, `write`, `grep`, `glob`, `fetch`, `search`, `subagent`,
+	// `question`, `skill`, `execute` or `other`. Absent on engines that
+	// do not say; the UI then reads `tool`.
+	ToolKind *string `json:"tool_kind,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -50,7 +60,7 @@ func (v *MessagePartToolVariant) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "call_id", "id", "input", "kind", "output", "status", "title", "tool")
+	v.ExtraFields = extraFields(fields, "call_id", "id", "input", "kind", "output", "status", "summary", "title", "tool", "tool_kind")
 	return nil
 }
 

@@ -225,6 +225,12 @@ impl Hyperfluid {
         super::Cli::new(self.cfg.clone())
     }
 
+    /// The code API.
+    #[must_use]
+    pub fn code(&self) -> super::Code {
+        super::Code::new(self.cfg.clone())
+    }
+
     /// The compute docks API.
     #[must_use]
     pub fn compute_docks(&self) -> super::ComputeDocks {

@@ -75,6 +75,7 @@ pub enum AuditLogEventType {
     ApprovalRuleChanged,
     TemporaryGrantExpired,
     DirectAccessChangeBypassedRule,
+    CodeSessionAction,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -153,6 +154,7 @@ impl AuditLogEventType {
             Self::ApprovalRuleChanged => "approval_rule_changed",
             Self::TemporaryGrantExpired => "temporary_grant_expired",
             Self::DirectAccessChangeBypassedRule => "direct_access_change_bypassed_rule",
+            Self::CodeSessionAction => "code_session_action",
             Self::Unknown(value) => value,
         }
     }
@@ -230,6 +232,7 @@ impl From<&str> for AuditLogEventType {
             "approval_rule_changed" => Self::ApprovalRuleChanged,
             "temporary_grant_expired" => Self::TemporaryGrantExpired,
             "direct_access_change_bypassed_rule" => Self::DirectAccessChangeBypassedRule,
+            "code_session_action" => Self::CodeSessionAction,
             other => Self::Unknown(other.to_owned()),
         }
     }

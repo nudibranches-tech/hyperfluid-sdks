@@ -26,7 +26,7 @@ async fn update() {
         .update(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::SetPlacementDefaultRequest>(
-                r#"{"product":"ManagedPostgreSQL"}"#,
+                r#"{"product":"CodeSession"}"#,
             ),
         )
         .await

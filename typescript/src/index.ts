@@ -22,6 +22,7 @@ import { Changelogs } from "./api/changelogs.js";
 import { CheckNameAvailability } from "./api/checkNameAvailability.js";
 import { CiRunners } from "./api/ciRunners.js";
 import { Cli } from "./api/cli.js";
+import { Code } from "./api/code.js";
 import { ComputeDocks } from "./api/computeDocks.js";
 import { ConsoleConfig } from "./api/consoleConfig.js";
 import { ContainerApps } from "./api/containerApps.js";
@@ -277,6 +278,20 @@ export { Changelogs } from "./api/changelogs.js";
 export { CheckNameAvailability } from "./api/checkNameAvailability.js";
 export { CiRunners } from "./api/ciRunners.js";
 export { Cli } from "./api/cli.js";
+export { Code } from "./api/code.js";
+export { CodeProfiles } from "./api/codeProfiles.js";
+export { CodeSessions } from "./api/codeSessions.js";
+export type { CodeSessionsListOptions } from "./api/codeSessions.js";
+export type { CodeSessionsListChangesOptions } from "./api/codeSessions.js";
+export type { CodeSessionsRetrieveNetworkOptions } from "./api/codeSessions.js";
+export { CodeSessionsByName } from "./api/codeSessionsByName.js";
+export { CodeSessionsFiles } from "./api/codeSessionsFiles.js";
+export type { CodeSessionsFilesRetrieveOptions } from "./api/codeSessionsFiles.js";
+export type { CodeSessionsFilesListOptions } from "./api/codeSessionsFiles.js";
+export { CodeSessionsMessages } from "./api/codeSessionsMessages.js";
+export { CodeSessionsPermissions } from "./api/codeSessionsPermissions.js";
+export { CodeSessionsQuestions } from "./api/codeSessionsQuestions.js";
+export { CodeSessionsQueue } from "./api/codeSessionsQueue.js";
 export { ComputeDocks } from "./api/computeDocks.js";
 export { ConsoleConfig } from "./api/consoleConfig.js";
 export { ContainerApps } from "./api/containerApps.js";
@@ -721,6 +736,7 @@ export class Hyperfluid {
   private _checkNameAvailability?: CheckNameAvailability;
   private _ciRunners?: CiRunners;
   private _cli?: Cli;
+  private _code?: Code;
   private _computeDocks?: ComputeDocks;
   private _consoleConfig?: ConsoleConfig;
   private _containerApps?: ContainerApps;
@@ -1026,6 +1042,12 @@ export class Hyperfluid {
   public get cli(): Cli {
     this._cli ??= new Cli(this.requestCtx);
     return this._cli;
+  }
+
+  /** The code API. */
+  public get code(): Code {
+    this._code ??= new Code(this.requestCtx);
+    return this._code;
   }
 
   /** The compute docks API. */

@@ -48,6 +48,9 @@ public readonly partial record struct VolumeProduct(string Value) : IStringEnum<
     /// <summary><c>VirtualMachineVolume</c></summary>
     public static VolumeProduct VirtualMachineVolume { get; } = new("VirtualMachineVolume");
 
+    /// <summary><c>CodeSession</c></summary>
+    public static VolumeProduct CodeSession { get; } = new("CodeSession");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -62,7 +65,8 @@ public readonly partial record struct VolumeProduct(string Value) : IStringEnum<
                 or "DevWorkstation"
                 or "DevWorkstationOci"
                 or "CiRunner"
-                or "VirtualMachineVolume";
+                or "VirtualMachineVolume"
+                or "CodeSession";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -102,6 +106,9 @@ public readonly partial record struct VolumeProduct(string Value) : IStringEnum<
 
         /// <summary><c>VirtualMachineVolume</c></summary>
         public const string VirtualMachineVolume = "VirtualMachineVolume";
+
+        /// <summary><c>CodeSession</c></summary>
+        public const string CodeSession = "CodeSession";
     }
 
     static VolumeProduct IStringEnum<VolumeProduct>.FromValue(string value) => new(value);

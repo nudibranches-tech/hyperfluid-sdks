@@ -12,3 +12,9 @@ func TestRedTeamRunsFindings_List(t *testing.T) {
 	call(t, client.RedTeam().Runs().Findings().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/red-team/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/findings")
 }
+
+func TestRedTeamRunsFindings_RetrieveCodeHandoff(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"finding_id":"00000000-0000-0000-0000-000000000000","prompt":"sample","repository_provider":"sample","repository_url":"sample","run_id":"00000000-0000-0000-0000-000000000000"}`)
+	call(t, client.RedTeam().Runs().Findings().RetrieveCodeHandoff, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/red-team/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/findings/3fa85f64-5717-4562-b3fc-2c963f66afa6/code-handoff")
+}

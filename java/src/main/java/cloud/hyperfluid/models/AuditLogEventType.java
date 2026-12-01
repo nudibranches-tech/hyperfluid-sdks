@@ -305,6 +305,10 @@ public final class AuditLogEventType implements ToQueryParam {
             new AuditLogEventType(
                     "direct_access_change_bypassed_rule", Value.DIRECT_ACCESS_CHANGE_BYPASSED_RULE);
 
+    /** The value {@code "code_session_action"}. */
+    public static final AuditLogEventType CODE_SESSION_ACTION =
+            new AuditLogEventType("code_session_action", Value.CODE_SESSION_ACTION);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -385,7 +389,8 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("temporary_grant_expired", TEMPORARY_GRANT_EXPIRED),
                     Map.entry(
                             "direct_access_change_bypassed_rule",
-                            DIRECT_ACCESS_CHANGE_BYPASSED_RULE));
+                            DIRECT_ACCESS_CHANGE_BYPASSED_RULE),
+                    Map.entry("code_session_action", CODE_SESSION_ACTION));
 
     private final String value;
     private final Value variant;
@@ -610,7 +615,9 @@ public final class AuditLogEventType implements ToQueryParam {
         /** The {@code TEMPORARY_GRANT_EXPIRED} constant. */
         TEMPORARY_GRANT_EXPIRED,
         /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
-        DIRECT_ACCESS_CHANGE_BYPASSED_RULE
+        DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
+        /** The {@code CODE_SESSION_ACTION} constant. */
+        CODE_SESSION_ACTION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -753,6 +760,8 @@ public final class AuditLogEventType implements ToQueryParam {
         TEMPORARY_GRANT_EXPIRED,
         /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
         DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
+        /** The {@code CODE_SESSION_ACTION} constant. */
+        CODE_SESSION_ACTION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

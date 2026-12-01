@@ -34,12 +34,17 @@ public final class PlacementProduct implements ToQueryParam {
     public static final PlacementProduct MANAGED_POSTGRE_SQL =
             new PlacementProduct("ManagedPostgreSQL", Value.MANAGED_POSTGRE_SQL);
 
+    /** The value {@code "CodeSession"}. */
+    public static final PlacementProduct CODE_SESSION =
+            new PlacementProduct("CodeSession", Value.CODE_SESSION);
+
     private static final Map<String, PlacementProduct> constants =
             Map.ofEntries(
                     Map.entry("VirtualMachine", VIRTUAL_MACHINE),
                     Map.entry("DevWorkstation", DEV_WORKSTATION),
                     Map.entry("ContainerApp", CONTAINER_APP),
-                    Map.entry("ManagedPostgreSQL", MANAGED_POSTGRE_SQL));
+                    Map.entry("ManagedPostgreSQL", MANAGED_POSTGRE_SQL),
+                    Map.entry("CodeSession", CODE_SESSION));
 
     private final String value;
     private final Value variant;
@@ -133,7 +138,9 @@ public final class PlacementProduct implements ToQueryParam {
         /** The {@code CONTAINER_APP} constant. */
         CONTAINER_APP,
         /** The {@code MANAGED_POSTGRE_SQL} constant. */
-        MANAGED_POSTGRE_SQL
+        MANAGED_POSTGRE_SQL,
+        /** The {@code CODE_SESSION} constant. */
+        CODE_SESSION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -146,6 +153,8 @@ public final class PlacementProduct implements ToQueryParam {
         CONTAINER_APP,
         /** The {@code MANAGED_POSTGRE_SQL} constant. */
         MANAGED_POSTGRE_SQL,
+        /** The {@code CODE_SESSION} constant. */
+        CODE_SESSION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

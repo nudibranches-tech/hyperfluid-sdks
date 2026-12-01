@@ -166,6 +166,11 @@ func (c *Client) Cli() *Cli {
 	return &Cli{client: c}
 }
 
+// Code returns the code API.
+func (c *Client) Code() *Code {
+	return &Code{client: c}
+}
+
 // ComputeDocks returns the compute docks API.
 func (c *Client) ComputeDocks() *ComputeDocks {
 	return &ComputeDocks{client: c}

@@ -17,6 +17,12 @@ namespace Hyperfluid.Models;
 public sealed partial record RedTeamFindingHandedOffLog
 {
     /// <summary>
+    /// The Code session started from the finding.
+    /// </summary>
+    [JsonPropertyName("code_session_id")]
+    public Guid? CodeSessionId { get; init; }
+
+    /// <summary>
     /// The record (<c>red_team_findings.id</c>).
     /// </summary>
     [JsonPropertyName("finding_id")]
@@ -40,9 +46,11 @@ public sealed partial record RedTeamFindingHandedOffLog
     [JsonPropertyName("run_id")]
     public required Guid RunId { get; init; }
 
-    /// <summary>The <c>workstation_id</c> property.</summary>
+    /// <summary>
+    /// The caller's workstation the prompt was placed in.
+    /// </summary>
     [JsonPropertyName("workstation_id")]
-    public required Guid WorkstationId { get; init; }
+    public Guid? WorkstationId { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -53,6 +61,7 @@ public sealed partial record RedTeamFindingHandedOffLog
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(RedTeamFindingHandedOffLog? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(CodeSessionId, other.CodeSessionId)
         && global::Hyperfluid.Equality.Equal(FindingId, other.FindingId)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(IdentityId, other.IdentityId)
@@ -65,6 +74,7 @@ public sealed partial record RedTeamFindingHandedOffLog
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(CodeSessionId));
         hash.Add(global::Hyperfluid.Equality.Hash(FindingId));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(IdentityId));

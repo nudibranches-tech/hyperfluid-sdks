@@ -321,6 +321,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_bucket_object_lock_updated_variant import (
         AuditLogEventBucketObjectLockUpdatedVariant,
     )
+    from .audit_log_event_code_session_action_variant import (
+        AuditLogEventCodeSessionActionVariant,
+    )
     from .audit_log_event_console_authz_decision_variant import (
         AuditLogEventConsoleAuthzDecisionVariant,
     )
@@ -587,7 +590,98 @@ if _t.TYPE_CHECKING:
         CloneIcebergTableRequestBody,
         CloneIcebergTableRequestBodyParam,
     )
+    from .code_abort_response import CodeAbortResponse
+    from .code_always_allowed_dto import (
+        CodeAlwaysAllowedDto,
+        CodeAlwaysAllowedDtoLiteral,
+    )
+    from .code_blocked_destination import CodeBlockedDestination
     from .code_change import CodeChange
+    from .code_changed_file import CodeChangedFile
+    from .code_changes import CodeChanges
+    from .code_command_kind import CodeCommandKind, CodeCommandKindLiteral
+    from .code_context_usage import CodeContextUsage
+    from .code_edit_queued_message_request import (
+        CodeEditQueuedMessageRequest,
+        CodeEditQueuedMessageRequestParam,
+    )
+    from .code_file_content import CodeFileContent
+    from .code_file_entry import CodeFileEntry
+    from .code_handoff_input import CodeHandoffInput, CodeHandoffInputParam
+    from .code_message import CodeMessage
+    from .code_message_author import CodeMessageAuthor
+    from .code_network_access_dto import (
+        CodeNetworkAccessDto,
+        CodeNetworkAccessDtoLiteral,
+    )
+    from .code_network_dto import CodeNetworkDto, CodeNetworkDtoParam
+    from .code_owner_dto import CodeOwnerDto
+    from .code_permission_mode_dto import (
+        CodePermissionModeDto,
+        CodePermissionModeDtoLiteral,
+    )
+    from .code_principal_kind_dto import (
+        CodePrincipalKindDto,
+        CodePrincipalKindDtoLiteral,
+    )
+    from .code_profile_response import CodeProfileResponse
+    from .code_profile_sharing_dto import (
+        CodeProfileSharingDto,
+        CodeProfileSharingDtoLiteral,
+    )
+    from .code_pull_request_request import (
+        CodePullRequestRequest,
+        CodePullRequestRequestParam,
+    )
+    from .code_pull_request_response import CodePullRequestResponse
+    from .code_queue_wait import CodeQueueWait, CodeQueueWaitLiteral
+    from .code_queued_attachment import CodeQueuedAttachment
+    from .code_queued_message import CodeQueuedMessage
+    from .code_repository_dto import CodeRepositoryDto
+    from .code_repository_input import CodeRepositoryInput, CodeRepositoryInputParam
+    from .code_repository_provider_dto import (
+        CodeRepositoryProviderDto,
+        CodeRepositoryProviderDtoLiteral,
+    )
+    from .code_sandbox_size_dto import CodeSandboxSizeDto, CodeSandboxSizeDtoLiteral
+    from .code_secret_ref_dto import CodeSecretRefDto, CodeSecretRefDtoParam
+    from .code_secret_scope_dto import CodeSecretScopeDto, CodeSecretScopeDtoLiteral
+    from .code_secret_variable_dto import (
+        CodeSecretVariableDto,
+        CodeSecretVariableDtoParam,
+    )
+    from .code_send_message_request import (
+        CodeSendMessageRequest,
+        CodeSendMessageRequestParam,
+    )
+    from .code_send_message_response import CodeSendMessageResponse
+    from .code_session_access_dto import CodeSessionAccessDto
+    from .code_session_action_log import CodeSessionActionLog
+    from .code_session_activity_dto import (
+        CodeSessionActivityDto,
+        CodeSessionActivityDtoLiteral,
+    )
+    from .code_session_condition_dto import CodeSessionConditionDto
+    from .code_session_network import CodeSessionNetwork
+    from .code_session_phase_dto import CodeSessionPhaseDto, CodeSessionPhaseDtoLiteral
+    from .code_session_purpose_dto import (
+        CodeSessionPurposeDto,
+        CodeSessionPurposeDtoLiteral,
+    )
+    from .code_session_response import CodeSessionResponse
+    from .code_session_scope import CodeSessionScope, CodeSessionScopeLiteral
+    from .code_session_summary import CodeSessionSummary
+    from .code_setup_dto import CodeSetupDto
+    from .code_setup_state_dto import CodeSetupStateDto, CodeSetupStateDtoLiteral
+    from .code_slash_command import CodeSlashCommand
+    from .code_title_source_dto import CodeTitleSourceDto, CodeTitleSourceDtoLiteral
+    from .code_unregistered_dto import CodeUnregisteredDto
+    from .code_unregistered_state import (
+        CodeUnregisteredState,
+        CodeUnregisteredStateLiteral,
+    )
+    from .code_variable_dto import CodeVariableDto, CodeVariableDtoParam
+    from .code_visibility_dto import CodeVisibilityDto, CodeVisibilityDtoLiteral
     from .collector_state import CollectorState, CollectorStateLiteral
     from .collector_status import CollectorStatus
     from .commit_request import CommitRequest, CommitRequestParam
@@ -715,6 +809,10 @@ if _t.TYPE_CHECKING:
     from .create_backup_target_crd_request_body import (
         CreateBackupTargetCrdRequestBody,
         CreateBackupTargetCrdRequestBodyParam,
+    )
+    from .create_code_session_request import (
+        CreateCodeSessionRequest,
+        CreateCodeSessionRequestParam,
     )
     from .create_compute_dock_crd_request_body import (
         CreateComputeDockCrdRequestBody,
@@ -1284,6 +1382,10 @@ if _t.TYPE_CHECKING:
     from .forgejo_repo_entry import ForgejoRepoEntry
     from .forgejo_runner_response import ForgejoRunnerResponse
     from .forgejo_runner_status_response import ForgejoRunnerStatusResponse
+    from .fork_code_session_request import (
+        ForkCodeSessionRequest,
+        ForkCodeSessionRequestParam,
+    )
     from .g_drive_extraction_config import (
         GDriveExtractionConfig,
         GDriveExtractionConfigParam,
@@ -1620,6 +1722,7 @@ if _t.TYPE_CHECKING:
     from .message_part_reasoning_variant import MessagePartReasoningVariant
     from .message_part_text_variant import MessagePartTextVariant
     from .message_part_tool_variant import MessagePartToolVariant
+    from .message_retry import MessageRetry
     from .message_role import MessageRole, MessageRoleLiteral
     from .metadata_storage_config import (
         MetadataStorageConfig,
@@ -1979,7 +2082,9 @@ if _t.TYPE_CHECKING:
     from .quota_usage_item_response import QuotaUsageItemResponse
     from .rabbit_mq_plugin import RabbitMqPlugin, RabbitMqPluginLiteral
     from .rate_axis import RateAxis, RateAxisLiteral
+    from .reasoning_kind import ReasoningKind, ReasoningKindLiteral
     from .red_team_activity_event_response import RedTeamActivityEventResponse
+    from .red_team_code_handoff_response import RedTeamCodeHandoffResponse
     from .red_team_condition import RedTeamCondition
     from .red_team_coverage_counts import RedTeamCoverageCounts
     from .red_team_coverage_summary_response import RedTeamCoverageSummaryResponse
@@ -2269,6 +2374,7 @@ if _t.TYPE_CHECKING:
     from .security_policy_value import SecurityPolicyValue
     from .security_policy_value_bool_variant import SecurityPolicyValueBoolVariant
     from .security_policy_value_choice_variant import SecurityPolicyValueChoiceVariant
+    from .security_policy_value_integer_variant import SecurityPolicyValueIntegerVariant
     from .security_policy_value_string_list_variant import (
         SecurityPolicyValueStringListVariant,
     )
@@ -2538,6 +2644,10 @@ if _t.TYPE_CHECKING:
         UpdateCatalogExposureRequestBody,
         UpdateCatalogExposureRequestBodyParam,
     )
+    from .update_code_session_request import (
+        UpdateCodeSessionRequest,
+        UpdateCodeSessionRequestParam,
+    )
     from .update_context_provider_body import (
         UpdateContextProviderBody,
         UpdateContextProviderBodyParam,
@@ -2708,6 +2818,10 @@ if _t.TYPE_CHECKING:
     )
     from .upload_managed_postgresql_import_response import (
         UploadManagedPostgresqlImportResponse,
+    )
+    from .upsert_code_profile_request import (
+        UpsertCodeProfileRequest,
+        UpsertCodeProfileRequestParam,
     )
     from .upsert_optimize_config_request import (
         UpsertOptimizeConfigRequest,
@@ -3126,6 +3240,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventBucketCreatedVariant": "audit_log_event_bucket_created_variant",
     "AuditLogEventBucketLifecycleUpdatedVariant": "audit_log_event_bucket_lifecycle_updated_variant",
     "AuditLogEventBucketObjectLockUpdatedVariant": "audit_log_event_bucket_object_lock_updated_variant",
+    "AuditLogEventCodeSessionActionVariant": "audit_log_event_code_session_action_variant",
     "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
     "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
@@ -3295,7 +3410,86 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CliVersionResponse": "cli_version_response",
     "CloneIcebergTableRequestBody": "clone_iceberg_table_request_body",
     "CloneIcebergTableRequestBodyParam": "clone_iceberg_table_request_body",
+    "CodeAbortResponse": "code_abort_response",
+    "CodeAlwaysAllowedDto": "code_always_allowed_dto",
+    "CodeAlwaysAllowedDtoLiteral": "code_always_allowed_dto",
+    "CodeBlockedDestination": "code_blocked_destination",
     "CodeChange": "code_change",
+    "CodeChangedFile": "code_changed_file",
+    "CodeChanges": "code_changes",
+    "CodeCommandKind": "code_command_kind",
+    "CodeCommandKindLiteral": "code_command_kind",
+    "CodeContextUsage": "code_context_usage",
+    "CodeEditQueuedMessageRequest": "code_edit_queued_message_request",
+    "CodeEditQueuedMessageRequestParam": "code_edit_queued_message_request",
+    "CodeFileContent": "code_file_content",
+    "CodeFileEntry": "code_file_entry",
+    "CodeHandoffInput": "code_handoff_input",
+    "CodeHandoffInputParam": "code_handoff_input",
+    "CodeMessage": "code_message",
+    "CodeMessageAuthor": "code_message_author",
+    "CodeNetworkAccessDto": "code_network_access_dto",
+    "CodeNetworkAccessDtoLiteral": "code_network_access_dto",
+    "CodeNetworkDto": "code_network_dto",
+    "CodeNetworkDtoParam": "code_network_dto",
+    "CodeOwnerDto": "code_owner_dto",
+    "CodePermissionModeDto": "code_permission_mode_dto",
+    "CodePermissionModeDtoLiteral": "code_permission_mode_dto",
+    "CodePrincipalKindDto": "code_principal_kind_dto",
+    "CodePrincipalKindDtoLiteral": "code_principal_kind_dto",
+    "CodeProfileResponse": "code_profile_response",
+    "CodeProfileSharingDto": "code_profile_sharing_dto",
+    "CodeProfileSharingDtoLiteral": "code_profile_sharing_dto",
+    "CodePullRequestRequest": "code_pull_request_request",
+    "CodePullRequestRequestParam": "code_pull_request_request",
+    "CodePullRequestResponse": "code_pull_request_response",
+    "CodeQueueWait": "code_queue_wait",
+    "CodeQueueWaitLiteral": "code_queue_wait",
+    "CodeQueuedAttachment": "code_queued_attachment",
+    "CodeQueuedMessage": "code_queued_message",
+    "CodeRepositoryDto": "code_repository_dto",
+    "CodeRepositoryInput": "code_repository_input",
+    "CodeRepositoryInputParam": "code_repository_input",
+    "CodeRepositoryProviderDto": "code_repository_provider_dto",
+    "CodeRepositoryProviderDtoLiteral": "code_repository_provider_dto",
+    "CodeSandboxSizeDto": "code_sandbox_size_dto",
+    "CodeSandboxSizeDtoLiteral": "code_sandbox_size_dto",
+    "CodeSecretRefDto": "code_secret_ref_dto",
+    "CodeSecretRefDtoParam": "code_secret_ref_dto",
+    "CodeSecretScopeDto": "code_secret_scope_dto",
+    "CodeSecretScopeDtoLiteral": "code_secret_scope_dto",
+    "CodeSecretVariableDto": "code_secret_variable_dto",
+    "CodeSecretVariableDtoParam": "code_secret_variable_dto",
+    "CodeSendMessageRequest": "code_send_message_request",
+    "CodeSendMessageRequestParam": "code_send_message_request",
+    "CodeSendMessageResponse": "code_send_message_response",
+    "CodeSessionAccessDto": "code_session_access_dto",
+    "CodeSessionActionLog": "code_session_action_log",
+    "CodeSessionActivityDto": "code_session_activity_dto",
+    "CodeSessionActivityDtoLiteral": "code_session_activity_dto",
+    "CodeSessionConditionDto": "code_session_condition_dto",
+    "CodeSessionNetwork": "code_session_network",
+    "CodeSessionPhaseDto": "code_session_phase_dto",
+    "CodeSessionPhaseDtoLiteral": "code_session_phase_dto",
+    "CodeSessionPurposeDto": "code_session_purpose_dto",
+    "CodeSessionPurposeDtoLiteral": "code_session_purpose_dto",
+    "CodeSessionResponse": "code_session_response",
+    "CodeSessionScope": "code_session_scope",
+    "CodeSessionScopeLiteral": "code_session_scope",
+    "CodeSessionSummary": "code_session_summary",
+    "CodeSetupDto": "code_setup_dto",
+    "CodeSetupStateDto": "code_setup_state_dto",
+    "CodeSetupStateDtoLiteral": "code_setup_state_dto",
+    "CodeSlashCommand": "code_slash_command",
+    "CodeTitleSourceDto": "code_title_source_dto",
+    "CodeTitleSourceDtoLiteral": "code_title_source_dto",
+    "CodeUnregisteredDto": "code_unregistered_dto",
+    "CodeUnregisteredState": "code_unregistered_state",
+    "CodeUnregisteredStateLiteral": "code_unregistered_state",
+    "CodeVariableDto": "code_variable_dto",
+    "CodeVariableDtoParam": "code_variable_dto",
+    "CodeVisibilityDto": "code_visibility_dto",
+    "CodeVisibilityDtoLiteral": "code_visibility_dto",
     "CollectorState": "collector_state",
     "CollectorStateLiteral": "collector_state",
     "CollectorStatus": "collector_status",
@@ -3408,6 +3602,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateAppInstanceCrdRequestBodyParam": "create_app_instance_crd_request_body",
     "CreateBackupTargetCrdRequestBody": "create_backup_target_crd_request_body",
     "CreateBackupTargetCrdRequestBodyParam": "create_backup_target_crd_request_body",
+    "CreateCodeSessionRequest": "create_code_session_request",
+    "CreateCodeSessionRequestParam": "create_code_session_request",
     "CreateComputeDockCrdRequestBody": "create_compute_dock_crd_request_body",
     "CreateComputeDockCrdRequestBodyParam": "create_compute_dock_crd_request_body",
     "CreateConnectorIngestRequest": "create_connector_ingest_request",
@@ -3824,6 +4020,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ForgejoRepoEntry": "forgejo_repo_entry",
     "ForgejoRunnerResponse": "forgejo_runner_response",
     "ForgejoRunnerStatusResponse": "forgejo_runner_status_response",
+    "ForkCodeSessionRequest": "fork_code_session_request",
+    "ForkCodeSessionRequestParam": "fork_code_session_request",
     "GDriveExtractionConfig": "g_drive_extraction_config",
     "GDriveExtractionConfigParam": "g_drive_extraction_config",
     "GDriveExtractionType": "g_drive_extraction_type",
@@ -4108,6 +4306,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MessagePartReasoningVariant": "message_part_reasoning_variant",
     "MessagePartTextVariant": "message_part_text_variant",
     "MessagePartToolVariant": "message_part_tool_variant",
+    "MessageRetry": "message_retry",
     "MessageRole": "message_role",
     "MessageRoleLiteral": "message_role",
     "MetadataStorageConfig": "metadata_storage_config",
@@ -4437,7 +4636,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RabbitMqPluginLiteral": "rabbit_mq_plugin",
     "RateAxis": "rate_axis",
     "RateAxisLiteral": "rate_axis",
+    "ReasoningKind": "reasoning_kind",
+    "ReasoningKindLiteral": "reasoning_kind",
     "RedTeamActivityEventResponse": "red_team_activity_event_response",
+    "RedTeamCodeHandoffResponse": "red_team_code_handoff_response",
     "RedTeamCondition": "red_team_condition",
     "RedTeamCoverageCounts": "red_team_coverage_counts",
     "RedTeamCoverageSummaryResponse": "red_team_coverage_summary_response",
@@ -4719,6 +4921,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecurityPolicyValue": "security_policy_value",
     "SecurityPolicyValueBoolVariant": "security_policy_value_bool_variant",
     "SecurityPolicyValueChoiceVariant": "security_policy_value_choice_variant",
+    "SecurityPolicyValueIntegerVariant": "security_policy_value_integer_variant",
     "SecurityPolicyValueStringListVariant": "security_policy_value_string_list_variant",
     "SecurityResourceType": "security_resource_type",
     "SecurityResourceTypeLiteral": "security_resource_type",
@@ -4957,6 +5160,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateAiAgentRequestParam": "update_ai_agent_request",
     "UpdateCatalogExposureRequestBody": "update_catalog_exposure_request_body",
     "UpdateCatalogExposureRequestBodyParam": "update_catalog_exposure_request_body",
+    "UpdateCodeSessionRequest": "update_code_session_request",
+    "UpdateCodeSessionRequestParam": "update_code_session_request",
     "UpdateContextProviderBody": "update_context_provider_body",
     "UpdateContextProviderBodyParam": "update_context_provider_body",
     "UpdateContextualRestrictionBody": "update_contextual_restriction_body",
@@ -5046,6 +5251,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateWorkstationTemplateRequest": "update_workstation_template_request",
     "UpdateWorkstationTemplateRequestParam": "update_workstation_template_request",
     "UploadManagedPostgresqlImportResponse": "upload_managed_postgresql_import_response",
+    "UpsertCodeProfileRequest": "upsert_code_profile_request",
+    "UpsertCodeProfileRequestParam": "upsert_code_profile_request",
     "UpsertOptimizeConfigRequest": "upsert_optimize_config_request",
     "UpsertOptimizeConfigRequestParam": "upsert_optimize_config_request",
     "UsageSource": "usage_source",
@@ -5459,6 +5666,7 @@ __all__ = [
     "AuditLogEventBucketCreatedVariant",
     "AuditLogEventBucketLifecycleUpdatedVariant",
     "AuditLogEventBucketObjectLockUpdatedVariant",
+    "AuditLogEventCodeSessionActionVariant",
     "AuditLogEventConsoleAuthzDecisionVariant",
     "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
@@ -5628,7 +5836,86 @@ __all__ = [
     "CliVersionResponse",
     "CloneIcebergTableRequestBody",
     "CloneIcebergTableRequestBodyParam",
+    "CodeAbortResponse",
+    "CodeAlwaysAllowedDto",
+    "CodeAlwaysAllowedDtoLiteral",
+    "CodeBlockedDestination",
     "CodeChange",
+    "CodeChangedFile",
+    "CodeChanges",
+    "CodeCommandKind",
+    "CodeCommandKindLiteral",
+    "CodeContextUsage",
+    "CodeEditQueuedMessageRequest",
+    "CodeEditQueuedMessageRequestParam",
+    "CodeFileContent",
+    "CodeFileEntry",
+    "CodeHandoffInput",
+    "CodeHandoffInputParam",
+    "CodeMessage",
+    "CodeMessageAuthor",
+    "CodeNetworkAccessDto",
+    "CodeNetworkAccessDtoLiteral",
+    "CodeNetworkDto",
+    "CodeNetworkDtoParam",
+    "CodeOwnerDto",
+    "CodePermissionModeDto",
+    "CodePermissionModeDtoLiteral",
+    "CodePrincipalKindDto",
+    "CodePrincipalKindDtoLiteral",
+    "CodeProfileResponse",
+    "CodeProfileSharingDto",
+    "CodeProfileSharingDtoLiteral",
+    "CodePullRequestRequest",
+    "CodePullRequestRequestParam",
+    "CodePullRequestResponse",
+    "CodeQueueWait",
+    "CodeQueueWaitLiteral",
+    "CodeQueuedAttachment",
+    "CodeQueuedMessage",
+    "CodeRepositoryDto",
+    "CodeRepositoryInput",
+    "CodeRepositoryInputParam",
+    "CodeRepositoryProviderDto",
+    "CodeRepositoryProviderDtoLiteral",
+    "CodeSandboxSizeDto",
+    "CodeSandboxSizeDtoLiteral",
+    "CodeSecretRefDto",
+    "CodeSecretRefDtoParam",
+    "CodeSecretScopeDto",
+    "CodeSecretScopeDtoLiteral",
+    "CodeSecretVariableDto",
+    "CodeSecretVariableDtoParam",
+    "CodeSendMessageRequest",
+    "CodeSendMessageRequestParam",
+    "CodeSendMessageResponse",
+    "CodeSessionAccessDto",
+    "CodeSessionActionLog",
+    "CodeSessionActivityDto",
+    "CodeSessionActivityDtoLiteral",
+    "CodeSessionConditionDto",
+    "CodeSessionNetwork",
+    "CodeSessionPhaseDto",
+    "CodeSessionPhaseDtoLiteral",
+    "CodeSessionPurposeDto",
+    "CodeSessionPurposeDtoLiteral",
+    "CodeSessionResponse",
+    "CodeSessionScope",
+    "CodeSessionScopeLiteral",
+    "CodeSessionSummary",
+    "CodeSetupDto",
+    "CodeSetupStateDto",
+    "CodeSetupStateDtoLiteral",
+    "CodeSlashCommand",
+    "CodeTitleSourceDto",
+    "CodeTitleSourceDtoLiteral",
+    "CodeUnregisteredDto",
+    "CodeUnregisteredState",
+    "CodeUnregisteredStateLiteral",
+    "CodeVariableDto",
+    "CodeVariableDtoParam",
+    "CodeVisibilityDto",
+    "CodeVisibilityDtoLiteral",
     "CollectorState",
     "CollectorStateLiteral",
     "CollectorStatus",
@@ -5741,6 +6028,8 @@ __all__ = [
     "CreateAppInstanceCrdRequestBodyParam",
     "CreateBackupTargetCrdRequestBody",
     "CreateBackupTargetCrdRequestBodyParam",
+    "CreateCodeSessionRequest",
+    "CreateCodeSessionRequestParam",
     "CreateComputeDockCrdRequestBody",
     "CreateComputeDockCrdRequestBodyParam",
     "CreateConnectorIngestRequest",
@@ -6157,6 +6446,8 @@ __all__ = [
     "ForgejoRepoEntry",
     "ForgejoRunnerResponse",
     "ForgejoRunnerStatusResponse",
+    "ForkCodeSessionRequest",
+    "ForkCodeSessionRequestParam",
     "GDriveExtractionConfig",
     "GDriveExtractionConfigParam",
     "GDriveExtractionType",
@@ -6441,6 +6732,7 @@ __all__ = [
     "MessagePartReasoningVariant",
     "MessagePartTextVariant",
     "MessagePartToolVariant",
+    "MessageRetry",
     "MessageRole",
     "MessageRoleLiteral",
     "MetadataStorageConfig",
@@ -6770,7 +7062,10 @@ __all__ = [
     "RabbitMqPluginLiteral",
     "RateAxis",
     "RateAxisLiteral",
+    "ReasoningKind",
+    "ReasoningKindLiteral",
     "RedTeamActivityEventResponse",
+    "RedTeamCodeHandoffResponse",
     "RedTeamCondition",
     "RedTeamCoverageCounts",
     "RedTeamCoverageSummaryResponse",
@@ -7052,6 +7347,7 @@ __all__ = [
     "SecurityPolicyValue",
     "SecurityPolicyValueBoolVariant",
     "SecurityPolicyValueChoiceVariant",
+    "SecurityPolicyValueIntegerVariant",
     "SecurityPolicyValueStringListVariant",
     "SecurityResourceType",
     "SecurityResourceTypeLiteral",
@@ -7290,6 +7586,8 @@ __all__ = [
     "UpdateAiAgentRequestParam",
     "UpdateCatalogExposureRequestBody",
     "UpdateCatalogExposureRequestBodyParam",
+    "UpdateCodeSessionRequest",
+    "UpdateCodeSessionRequestParam",
     "UpdateContextProviderBody",
     "UpdateContextProviderBodyParam",
     "UpdateContextualRestrictionBody",
@@ -7379,6 +7677,8 @@ __all__ = [
     "UpdateWorkstationTemplateRequest",
     "UpdateWorkstationTemplateRequestParam",
     "UploadManagedPostgresqlImportResponse",
+    "UpsertCodeProfileRequest",
+    "UpsertCodeProfileRequestParam",
     "UpsertOptimizeConfigRequest",
     "UpsertOptimizeConfigRequestParam",
     "UsageSource",

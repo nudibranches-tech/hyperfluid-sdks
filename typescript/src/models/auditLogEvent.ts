@@ -73,6 +73,10 @@ import {
   AuditLogEventBucketObjectLockUpdatedVariantSerializer,
 } from "./auditLogEventBucketObjectLockUpdatedVariant.js";
 import {
+  type AuditLogEventCodeSessionActionVariant,
+  AuditLogEventCodeSessionActionVariantSerializer,
+} from "./auditLogEventCodeSessionActionVariant.js";
+import {
   type AuditLogEventConsoleAuthzDecisionVariant,
   AuditLogEventConsoleAuthzDecisionVariantSerializer,
 } from "./auditLogEventConsoleAuthzDecisionVariant.js";
@@ -547,6 +551,10 @@ export interface AuditLogEventDirectAccessChangeBypassedRule
   extends AuditLogEventDirectAccessChangeBypassedRuleVariant {
   type: "direct_access_change_bypassed_rule";
 }
+export interface AuditLogEventCodeSessionAction
+  extends AuditLogEventCodeSessionActionVariant {
+  type: "code_session_action";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -617,7 +625,8 @@ export type AuditLogEvent =
   | AuditLogEventAccessRequestPlatformApproved
   | AuditLogEventApprovalRuleChanged
   | AuditLogEventTemporaryGrantExpired
-  | AuditLogEventDirectAccessChangeBypassedRule;
+  | AuditLogEventDirectAccessChangeBypassedRule
+  | AuditLogEventCodeSessionAction;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -996,6 +1005,11 @@ export const AuditLogEventSerializer = {
           ),
           type: "direct_access_change_bypassed_rule",
         };
+      case "code_session_action":
+        return {
+          ...AuditLogEventCodeSessionActionVariantSerializer.parse(json, path),
+          type: "code_session_action",
+        };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
         return json;
@@ -1358,6 +1372,11 @@ export const AuditLogEventSerializer = {
             value
           ),
           type: "direct_access_change_bypassed_rule",
+        };
+      case "code_session_action":
+        return {
+          ...AuditLogEventCodeSessionActionVariantSerializer.serialize(value),
+          type: "code_session_action",
         };
       default:
         return value;

@@ -10,6 +10,7 @@ import {
   decodeString,
 } from "../decode.js";
 import { type MessagePart, MessagePartSerializer } from "./messagePart.js";
+import { type MessageRetry, MessageRetrySerializer } from "./messageRetry.js";
 import { type MessageRole, MessageRoleSerializer } from "./messageRole.js";
 /**
  * A chat message in the stable shape the React panel renders. The BFF
@@ -44,6 +45,7 @@ export interface NormalizedMessage {
   id: string;
   /** Ordered agentic parts: prose, reasoning, tool calls, patches. */
   parts: MessagePart[];
+  retry?: MessageRetry | null | undefined;
   role: MessageRole | (string & {});
   sessionId: string;
   /** Total tokens for the turn, if opencode reported a step-finish. */
@@ -63,6 +65,7 @@ export const NormalizedMessageSerializer = {
         "error",
         "id",
         "parts",
+        "retry",
         "role",
         "session_id",
         "tokens",
@@ -80,6 +83,10 @@ export const NormalizedMessageSerializer = {
       parts: decodeList(json["parts"], path, "parts", (item: any, p: string, i: number) =>
         MessagePartSerializer.parse(item, decodePath(p, i))
       ),
+      retry:
+        json["retry"] != null
+          ? MessageRetrySerializer.parse(json["retry"], decodePath(path, "retry"))
+          : json["retry"],
       role: MessageRoleSerializer.parse(json["role"], decodePath(path, "role")),
       sessionId: decodeString(json["session_id"], path, "session_id"),
       tokens:
@@ -99,6 +106,7 @@ export const NormalizedMessageSerializer = {
         "error",
         "id",
         "parts",
+        "retry",
         "role",
         "sessionId",
         "tokens",
@@ -110,6 +118,8 @@ export const NormalizedMessageSerializer = {
       error: value.error,
       id: value.id,
       parts: value.parts.map((item: any) => MessagePartSerializer.serialize(item)),
+      retry:
+        value.retry != null ? MessageRetrySerializer.serialize(value.retry) : value.retry,
       role: MessageRoleSerializer.serialize(value.role),
       session_id: value.sessionId,
       tokens: value.tokens,

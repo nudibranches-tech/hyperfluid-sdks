@@ -51,6 +51,15 @@ public sealed partial record SharedModelResponse
     public IReadOnlyList<DecisionSurface>? DecisionSurfaces { get; init; }
 
     /// <summary>
+    /// The effort that runs when a request names none, one of
+    /// <c>reasoning_efforts</c>; a flavor carries its active target's. <c>null</c> when
+    /// the model declares no default. <c>serde(default)</c> for a gateway that
+    /// predates the field.
+    /// </summary>
+    [JsonPropertyName("default_reasoning_effort")]
+    public string? DefaultReasoningEffort { get; init; }
+
+    /// <summary>
     /// Endpoint URL
     /// </summary>
     [JsonPropertyName("endpoint")]
@@ -71,6 +80,14 @@ public sealed partial record SharedModelResponse
     /// </summary>
     [JsonPropertyName("kind")]
     public required string Kind { get; init; }
+
+    /// <summary>
+    /// Output limit the serving reports to clients (a flavor carries its
+    /// active target's); <c>null</c> when unknown. <c>serde(default)</c> for a gateway
+    /// that predates the field.
+    /// </summary>
+    [JsonPropertyName("max_output_tokens")]
+    public int? MaxOutputTokens { get; init; }
 
     /// <summary>
     /// Autoscaler ceiling (<c>spec.scaling.maxReplicas</c>, or a classic
@@ -109,6 +126,18 @@ public sealed partial record SharedModelResponse
     /// <summary>The <c>protocol</c> property.</summary>
     [JsonPropertyName("protocol")]
     public ModelProtocol? Protocol { get; init; }
+
+    /// <summary>
+    /// Reasoning efforts the serving declares (a flavor carries its active
+    /// target's); empty = no effort menu. <c>serde(default)</c> for a gateway that
+    /// predates the field.
+    /// </summary>
+    [JsonPropertyName("reasoning_efforts")]
+    public IReadOnlyList<string>? ReasoningEfforts { get; init; }
+
+    /// <summary>The <c>reasoning_kind</c> property.</summary>
+    [JsonPropertyName("reasoning_kind")]
+    public ReasoningKind? ReasoningKind { get; init; }
 
     /// <summary>
     /// Pods behind the serving: <c>1</c> for the ordinary single-pod serving, <c>0</c>
@@ -199,15 +228,19 @@ public sealed partial record SharedModelResponse
         && global::Hyperfluid.Equality.Equal(Cpu, other.Cpu)
         && global::Hyperfluid.Equality.Equal(DecisionPriceMicroCredits, other.DecisionPriceMicroCredits)
         && global::Hyperfluid.Equality.Equal(DecisionSurfaces, other.DecisionSurfaces)
+        && global::Hyperfluid.Equality.Equal(DefaultReasoningEffort, other.DefaultReasoningEffort)
         && global::Hyperfluid.Equality.Equal(Endpoint, other.Endpoint)
         && global::Hyperfluid.Equality.Equal(Gpu, other.Gpu)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
+        && global::Hyperfluid.Equality.Equal(MaxOutputTokens, other.MaxOutputTokens)
         && global::Hyperfluid.Equality.Equal(MaxReplicas, other.MaxReplicas)
         && global::Hyperfluid.Equality.Equal(Memory, other.Memory)
         && global::Hyperfluid.Equality.Equal(ModelType, other.ModelType)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(Protocol, other.Protocol)
+        && global::Hyperfluid.Equality.Equal(ReasoningEfforts, other.ReasoningEfforts)
+        && global::Hyperfluid.Equality.Equal(ReasoningKind, other.ReasoningKind)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
         && global::Hyperfluid.Equality.Equal(Runtime, other.Runtime)
         && global::Hyperfluid.Equality.Equal(Servable, other.Servable)
@@ -230,15 +263,19 @@ public sealed partial record SharedModelResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Cpu));
         hash.Add(global::Hyperfluid.Equality.Hash(DecisionPriceMicroCredits));
         hash.Add(global::Hyperfluid.Equality.Hash(DecisionSurfaces));
+        hash.Add(global::Hyperfluid.Equality.Hash(DefaultReasoningEffort));
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(Gpu));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxOutputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxReplicas));
         hash.Add(global::Hyperfluid.Equality.Hash(Memory));
         hash.Add(global::Hyperfluid.Equality.Hash(ModelType));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(Protocol));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReasoningEfforts));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReasoningKind));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));
         hash.Add(global::Hyperfluid.Equality.Hash(Runtime));
         hash.Add(global::Hyperfluid.Equality.Hash(Servable));

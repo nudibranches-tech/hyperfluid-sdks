@@ -927,6 +927,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventDirectAccessChangeBypassedRuleVariant value) =>
         new DirectAccessChangeBypassedRule(value);
 
+    /// <summary>The <c>code_session_action</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record CodeSessionAction(AuditLogEventCodeSessionActionVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "code_session_action";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="CodeSessionAction"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventCodeSessionActionVariant value) =>
+        new CodeSessionAction(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -1162,6 +1175,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "direct_access_change_bypassed_rule" => new AuditLogEvent.DirectAccessChangeBypassedRule(
                 Json.Deserialize<AuditLogEventDirectAccessChangeBypassedRuleVariant>(root, options)
             ),
+            "code_session_action" => new AuditLogEvent.CodeSessionAction(
+                Json.Deserialize<AuditLogEventCodeSessionActionVariant>(root, options)
+            ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -1381,6 +1397,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.DirectAccessChangeBypassedRule variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.CodeSessionAction variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

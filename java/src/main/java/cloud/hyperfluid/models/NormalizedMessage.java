@@ -59,6 +59,10 @@ public final class NormalizedMessage {
     @JsonProperty("parts")
     private List<MessagePart> parts;
 
+    @JsonProperty("retry")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<MessageRetry> retry = JsonField.missing();
+
     @JsonProperty("role")
     private MessageRole role;
 
@@ -81,6 +85,7 @@ public final class NormalizedMessage {
         this.error = builder.error;
         this.id = builder.id;
         this.parts = Utils.copyList(builder.parts);
+        this.retry = builder.retry;
         this.role = builder.role;
         this.sessionId = builder.sessionId;
         this.tokens = builder.tokens;
@@ -110,6 +115,7 @@ public final class NormalizedMessage {
         builder.error = error;
         builder.id = id;
         builder.parts = Utils.mutableList(parts);
+        builder.retry = retry;
         builder.role = role;
         builder.sessionId = sessionId;
         builder.tokens = tokens;
@@ -187,6 +193,15 @@ public final class NormalizedMessage {
     }
 
     /**
+     * The {@code retry} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<MessageRetry> retry() {
+        return retry.asOptional();
+    }
+
+    /**
      * The {@code role} property.
      *
      * @return the value, never null
@@ -248,6 +263,7 @@ public final class NormalizedMessage {
                 && Objects.equals(error, that.error)
                 && Objects.equals(id, that.id)
                 && Objects.equals(parts, that.parts)
+                && Objects.equals(retry, that.retry)
                 && Objects.equals(role, that.role)
                 && Objects.equals(sessionId, that.sessionId)
                 && Objects.equals(tokens, that.tokens)
@@ -264,6 +280,7 @@ public final class NormalizedMessage {
                 error,
                 id,
                 parts,
+                retry,
                 role,
                 sessionId,
                 tokens,
@@ -287,6 +304,8 @@ public final class NormalizedMessage {
                 + id
                 + ", parts="
                 + parts
+                + ", retry="
+                + retry
                 + ", role="
                 + role
                 + ", sessionId="
@@ -307,6 +326,7 @@ public final class NormalizedMessage {
         private JsonField<String> error = JsonField.missing();
         private String id;
         private List<MessagePart> parts;
+        private JsonField<MessageRetry> retry = JsonField.missing();
         private MessageRole role;
         private String sessionId;
         private JsonField<Integer> tokens = JsonField.missing();
@@ -408,6 +428,17 @@ public final class NormalizedMessage {
                 this.parts = new ArrayList<>();
             }
             this.parts.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code retry} property.
+         *
+         * @param retry the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder retry(MessageRetry retry) {
+            this.retry = JsonField.ofNullable(retry);
             return this;
         }
 

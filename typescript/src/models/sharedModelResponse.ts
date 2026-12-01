@@ -10,6 +10,7 @@ import {
 } from "../decode.js";
 import { type DecisionSurface, DecisionSurfaceSerializer } from "./decisionSurface.js";
 import { type ModelProtocol, ModelProtocolSerializer } from "./modelProtocol.js";
+import { type ReasoningKind, ReasoningKindSerializer } from "./reasoningKind.js";
 
 export interface SharedModelResponse {
   /**
@@ -36,6 +37,13 @@ export interface SharedModelResponse {
    * gateway that predates decision models parses as "none declared".
    */
   decisionSurfaces?: (DecisionSurface | (string & {}))[] | undefined;
+  /**
+   * The effort that runs when a request names none, one of
+   * `reasoning_efforts`; a flavor carries its active target's. `null` when
+   * the model declares no default. `serde(default)` for a gateway that
+   * predates the field.
+   */
+  defaultReasoningEffort?: string | null | undefined;
   /** Endpoint URL */
   endpoint?: string | null | undefined;
   /**
@@ -50,6 +58,12 @@ export interface SharedModelResponse {
    * backward-compatible for callers that don't know about flavors yet.
    */
   kind: string;
+  /**
+   * Output limit the serving reports to clients (a flavor carries its
+   * active target's); `null` when unknown. `serde(default)` for a gateway
+   * that predates the field.
+   */
+  maxOutputTokens?: number | null | undefined;
   /**
    * Autoscaler ceiling (`spec.scaling.maxReplicas`, or a classic
    * InferenceService's `predictor.maxReplicas`); `null` when the pod count
@@ -71,6 +85,13 @@ export interface SharedModelResponse {
    */
   phase: string;
   protocol?: (ModelProtocol | (string & {})) | undefined;
+  /**
+   * Reasoning efforts the serving declares (a flavor carries its active
+   * target's); empty = no effort menu. `serde(default)` for a gateway that
+   * predates the field.
+   */
+  reasoningEfforts?: string[] | undefined;
+  reasoningKind?: (ReasoningKind | (string & {})) | null | undefined;
   /**
    * Pods behind the serving: `1` for the ordinary single-pod serving, `0`
    * for one scaled to zero, the autoscaler's floor when `max_replicas` is
@@ -135,15 +156,19 @@ export const SharedModelResponseSerializer = {
         "cpu",
         "decision_price_micro_credits",
         "decision_surfaces",
+        "default_reasoning_effort",
         "endpoint",
         "gpu",
         "kind",
+        "max_output_tokens",
         "max_replicas",
         "memory",
         "model_type",
         "name",
         "phase",
         "protocol",
+        "reasoning_efforts",
+        "reasoning_kind",
         "replicas",
         "runtime",
         "servable",
@@ -180,12 +205,24 @@ export const SharedModelResponseSerializer = {
                 DecisionSurfaceSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
+      defaultReasoningEffort:
+        json["default_reasoning_effort"] != null
+          ? decodeString(
+              json["default_reasoning_effort"],
+              path,
+              "default_reasoning_effort"
+            )
+          : json["default_reasoning_effort"],
       endpoint:
         json["endpoint"] != null
           ? decodeString(json["endpoint"], path, "endpoint")
           : json["endpoint"],
       gpu: decodeInteger(json["gpu"], path, "gpu"),
       kind: decodeString(json["kind"], path, "kind"),
+      maxOutputTokens:
+        json["max_output_tokens"] != null
+          ? decodeInteger(json["max_output_tokens"], path, "max_output_tokens")
+          : json["max_output_tokens"],
       maxReplicas:
         json["max_replicas"] != null
           ? decodeInteger(json["max_replicas"], path, "max_replicas")
@@ -198,6 +235,22 @@ export const SharedModelResponseSerializer = {
         json["protocol"] != null
           ? ModelProtocolSerializer.parse(json["protocol"], decodePath(path, "protocol"))
           : undefined,
+      reasoningEfforts:
+        json["reasoning_efforts"] != null
+          ? decodeList(
+              json["reasoning_efforts"],
+              path,
+              "reasoning_efforts",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      reasoningKind:
+        json["reasoning_kind"] != null
+          ? ReasoningKindSerializer.parse(
+              json["reasoning_kind"],
+              decodePath(path, "reasoning_kind")
+            )
+          : json["reasoning_kind"],
       replicas:
         json["replicas"] != null
           ? decodeInteger(json["replicas"], path, "replicas")
@@ -242,15 +295,19 @@ export const SharedModelResponseSerializer = {
         "cpu",
         "decisionPriceMicroCredits",
         "decisionSurfaces",
+        "defaultReasoningEffort",
         "endpoint",
         "gpu",
         "kind",
+        "maxOutputTokens",
         "maxReplicas",
         "memory",
         "modelType",
         "name",
         "phase",
         "protocol",
+        "reasoningEfforts",
+        "reasoningKind",
         "replicas",
         "runtime",
         "servable",
@@ -270,9 +327,11 @@ export const SharedModelResponseSerializer = {
               DecisionSurfaceSerializer.serialize(item)
             )
           : undefined,
+      default_reasoning_effort: value.defaultReasoningEffort,
       endpoint: value.endpoint,
       gpu: value.gpu,
       kind: value.kind,
+      max_output_tokens: value.maxOutputTokens,
       max_replicas: value.maxReplicas,
       memory: value.memory,
       model_type: value.modelType,
@@ -282,6 +341,11 @@ export const SharedModelResponseSerializer = {
         value.protocol != null
           ? ModelProtocolSerializer.serialize(value.protocol)
           : undefined,
+      reasoning_efforts: value.reasoningEfforts,
+      reasoning_kind:
+        value.reasoningKind != null
+          ? ReasoningKindSerializer.serialize(value.reasoningKind)
+          : value.reasoningKind,
       replicas: value.replicas,
       runtime: value.runtime,
       servable: value.servable,

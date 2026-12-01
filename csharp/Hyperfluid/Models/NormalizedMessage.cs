@@ -67,6 +67,10 @@ public sealed partial record NormalizedMessage
     [JsonPropertyName("parts")]
     public required IReadOnlyList<MessagePart> Parts { get; init; }
 
+    /// <summary>The <c>retry</c> property.</summary>
+    [JsonPropertyName("retry")]
+    public MessageRetry? Retry { get; init; }
+
     /// <summary>The <c>role</c> property.</summary>
     [JsonPropertyName("role")]
     public required MessageRole Role { get; init; }
@@ -97,6 +101,7 @@ public sealed partial record NormalizedMessage
         && global::Hyperfluid.Equality.Equal(Error, other.Error)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Parts, other.Parts)
+        && global::Hyperfluid.Equality.Equal(Retry, other.Retry)
         && global::Hyperfluid.Equality.Equal(Role, other.Role)
         && global::Hyperfluid.Equality.Equal(SessionId, other.SessionId)
         && global::Hyperfluid.Equality.Equal(Tokens, other.Tokens)
@@ -113,6 +118,7 @@ public sealed partial record NormalizedMessage
         hash.Add(global::Hyperfluid.Equality.Hash(Error));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Parts));
+        hash.Add(global::Hyperfluid.Equality.Hash(Retry));
         hash.Add(global::Hyperfluid.Equality.Hash(Role));
         hash.Add(global::Hyperfluid.Equality.Hash(SessionId));
         hash.Add(global::Hyperfluid.Equality.Hash(Tokens));
