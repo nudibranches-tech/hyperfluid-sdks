@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.14.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.13.1...csharp/v0.14.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#49](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/49))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #43, subschema #70` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #43, subschema #70` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #43, subschema #70` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/security-policies`: added `subschema #4` to the `policies/items/value` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#43](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/43), subschema [#70](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/70)` to the `data/items/event` response property `oneOf` list for the response status `200` ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#43](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/43), subschema [#70](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/70)` to the `data/items/event` response property `oneOf` list for the response status `200` ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#43](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/43), subschema [#70](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/70)` to the `data/items/event` response property `oneOf` list for the response status `200` ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+* **api:** `GET /api/v1/orgs/{organization_id}/security-policies`: added `subschema [#4](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/4)` to the `policies/items/value` response property `oneOf` list for the response status `200` ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/by-name/{name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles` and 35 more ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+* **api:** update `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages`, `GET /api/v1/audit-logs`, `GET /api/v1/organizations/{organization_id}/placement-groups`, `GET /api/v1/organizations/{organization_id}/placement-groups/defaults`, `GET /api/v1/organizations/{organization_id}/storage-limits` and 9 more ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#49](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/49)) ([03199a4](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/03199a4b26c4c595c34bbab210b2753748e8304e))
+
 ## [0.13.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.13.0...csharp/v0.13.1) (2026-12-01)
 
 
