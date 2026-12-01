@@ -31,6 +31,12 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<VirtualMachinePortDto>?>))]
     public MaybeUnset<IReadOnlyList<VirtualMachinePortDto>?> NetworkPorts { get; init; }
 
+    /// <summary>The <c>placement</c> property.</summary>
+    [JsonPropertyName("placement")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<PlacementEditDto?>))]
+    public MaybeUnset<PlacementEditDto?> Placement { get; init; }
+
     /// <summary>
     /// Turn port forwarding on (<c>true</c>) or off (<c>false</c>) for this VM
     /// (ADR-0062). Absent leaves it untouched. <c>true</c> is refused with 403
@@ -66,6 +72,12 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
     public MaybeUnset<IReadOnlyList<string>?> Tags { get; init; }
 
+    /// <summary>The <c>volume_backup</c> property.</summary>
+    [JsonPropertyName("volume_backup")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<VolumeBackupInput?>))]
+    public MaybeUnset<VolumeBackupInput?> VolumeBackup { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -77,10 +89,12 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
         other is not null
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(NetworkPorts, other.NetworkPorts)
+        && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(RemoveInstallMedia, other.RemoveInstallMedia)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
+        && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -89,10 +103,12 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(NetworkPorts));
+        hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(RemoveInstallMedia));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

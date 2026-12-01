@@ -44,6 +44,17 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> MaxmemoryPolicy { get; init; }
 
+    /// <summary>
+    /// Port forwarding (ADR-0062). <c>Some(v)</c> sets <c>spec.portForward</c> to <c>v</c>
+    /// (<c>false</c> is written, not dropped); absent leaves it as it is. <c>true</c> is
+    /// refused with 403 <c>PORT_FORWARD_DISABLED</c> while the platform
+    /// administrator keeps the <c>key_value_caches_port_forward</c> rule off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> PortForward { get; init; }
+
     /// <summary>The <c>resources</c> property.</summary>
     [JsonPropertyName("resources")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -71,6 +82,7 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Maxmemory, other.Maxmemory)
         && global::Hyperfluid.Equality.Equal(MaxmemoryPolicy, other.MaxmemoryPolicy)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(Resources, other.Resources)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -83,6 +95,7 @@ public sealed partial record PatchHfKeyValueCacheCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Maxmemory));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxmemoryPolicy));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(Resources));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

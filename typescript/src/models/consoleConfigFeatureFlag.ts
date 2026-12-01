@@ -32,6 +32,9 @@ export const ConsoleConfigFeatureFlag = {
   AiGatewayEnabled: "ai_gateway_enabled",
   RabbitmqEnabled: "rabbitmq_enabled",
   RedTeamEnabled: "red_team_enabled",
+  SftpEnabled: "sftp_enabled",
+  VirtualDesktopsEnabled: "virtual_desktops_enabled",
+  TranscriptionModelsEnabled: "transcription_models_enabled",
   ShowSignupPage: "show_signup_page",
 } as const;
 export type ConsoleConfigFeatureFlag =

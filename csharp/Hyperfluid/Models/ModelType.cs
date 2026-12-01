@@ -23,8 +23,11 @@ public readonly partial record struct ModelType(string Value) : IStringEnum<Mode
     /// <summary><c>decision</c></summary>
     public static ModelType Decision { get; } = new("decision");
 
+    /// <summary><c>transcription</c></summary>
+    public static ModelType Transcription { get; } = new("transcription");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "generation" or "embedding" or "ocr" or "decision";
+    public bool IsKnown => Value is "generation" or "embedding" or "ocr" or "decision" or "transcription";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -40,6 +43,9 @@ public readonly partial record struct ModelType(string Value) : IStringEnum<Mode
 
         /// <summary><c>decision</c></summary>
         public const string Decision = "decision";
+
+        /// <summary><c>transcription</c></summary>
+        public const string Transcription = "transcription";
     }
 
     static ModelType IStringEnum<ModelType>.FromValue(string value) => new(value);

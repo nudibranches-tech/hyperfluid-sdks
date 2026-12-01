@@ -18,6 +18,12 @@ type PatchHfKeyValueCacheCrdRequestBody struct {
 	// Valkey eviction policy.
 	MaxmemoryPolicy *Nullable[string] `json:"maxmemory_policy,omitempty"`
 
+	// Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+	// (`false` is written, not dropped); absent leaves it as it is. `true` is
+	// refused with 403 `PORT_FORWARD_DISABLED` while the platform
+	// administrator keeps the `key_value_caches_port_forward` rule off.
+	PortForward *Nullable[bool] `json:"port_forward,omitempty"`
+
 	Resources *Nullable[ResourceRequirementsSpec] `json:"resources,omitempty"`
 
 	// User-defined tags (DB-only, not in CRD).
@@ -38,7 +44,7 @@ func (v *PatchHfKeyValueCacheCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "resources", "tags")
+	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "port_forward", "resources", "tags")
 	return nil
 }
 

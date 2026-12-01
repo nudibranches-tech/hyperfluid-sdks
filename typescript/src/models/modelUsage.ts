@@ -3,6 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Token totals grouped by model. */
 export interface ModelUsage {
+  /** Seconds of audio this model transcribed in the window. */
+  audioSeconds: number;
   /** Decisions this model answered in the window. */
   decisions: number;
   inputTokens: number;
@@ -17,12 +19,14 @@ export const ModelUsageSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "audio_seconds",
         "decisions",
         "input_tokens",
         "model",
         "output_tokens",
         "request_count",
       ]),
+      audioSeconds: decodeInteger(json["audio_seconds"], path, "audio_seconds"),
       decisions: decodeInteger(json["decisions"], path, "decisions"),
       inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
       model: decodeString(json["model"], path, "model"),
@@ -34,12 +38,14 @@ export const ModelUsageSerializer = {
   serialize(value: ModelUsage): any {
     return {
       ...extraProperties(value, [
+        "audioSeconds",
         "decisions",
         "inputTokens",
         "model",
         "outputTokens",
         "requestCount",
       ]),
+      audio_seconds: value.audioSeconds,
       decisions: value.decisions,
       input_tokens: value.inputTokens,
       model: value.model,

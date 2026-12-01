@@ -19,6 +19,10 @@ type CreditLedgerLine struct {
 
 	AmountMicroCredits int64 `json:"amount_micro_credits"`
 
+	// Seconds of audio a transcription debit paid for (ADR-0075). `None` on
+	// every other line.
+	AudioSeconds *int64 `json:"audio_seconds,omitempty"`
+
 	BalanceAfterMicroCredits int64 `json:"balance_after_micro_credits"`
 
 	CompletionTokens *int64 `json:"completion_tokens,omitempty"`
@@ -59,7 +63,7 @@ func (v *CreditLedgerLine) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "actor", "amount_micro_credits", "balance_after_micro_credits", "completion_tokens", "created_at", "decisions", "id", "kind", "model_id", "note", "principal_id", "principal_type", "prompt_tokens")
+	v.ExtraFields = extraFields(fields, "actor", "amount_micro_credits", "audio_seconds", "balance_after_micro_credits", "completion_tokens", "created_at", "decisions", "id", "kind", "model_id", "note", "principal_id", "principal_type", "prompt_tokens")
 	return nil
 }
 

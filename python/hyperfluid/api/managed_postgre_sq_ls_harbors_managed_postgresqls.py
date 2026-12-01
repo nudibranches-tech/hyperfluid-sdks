@@ -108,6 +108,8 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         extensions: builtins.list[str] | None = None,
         node_tier: NodeTier | NodeTierLiteral | None = None,
         pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
+        placement_group: str | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET,
         storage_capacity: int | None = None,
         tags: builtins.list[str] | None = None,
@@ -127,6 +129,8 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         :param expose_to_internet: When true, the operator creates an external NodePort Service and publishes the endpoint. Defaults to false — clusters are private (in-cluster only) unless explicitly opted in.
         :param extensions: Extensions to enable from the platform catalog, by name. Each must be offered for the database's `engine`, which follows them when absent (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
+        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included: id from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes the defaults, resolved by the platform when the database is created and never written into it. The instances and the connection pooler run there; import and backup jobs run where the scheduler puts them. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+        :param port_forward: ADR-0062: lets principals holding `managed_postgresql:port_forward` on this database open `hfctl port-forward` tunnels to its PostgreSQL port. Absent is off, and the field stays absent in the resource: it is never defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `managed_postgresql_port_forward` security rule off.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
         :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
@@ -157,6 +161,8 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
                         name=name,
                         node_tier=node_tier,
                         pitr=pitr,
+                        placement_group=placement_group,
+                        port_forward=port_forward,
                         restore=restore,
                         storage_capacity=storage_capacity,
                         tags=tags,
@@ -254,6 +260,8 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         extensions: builtins.list[str] | None = None,
         node_tier: NodeTier | NodeTierLiteral | None = None,
         pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
+        placement_group: str | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET,
         storage_capacity: int | None = None,
         tags: builtins.list[str] | None = None,
@@ -273,6 +281,8 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         :param expose_to_internet: When true, the operator creates an external NodePort Service and publishes the endpoint. Defaults to false — clusters are private (in-cluster only) unless explicitly opted in.
         :param extensions: Extensions to enable from the platform catalog, by name. Each must be offered for the database's `engine`, which follows them when absent (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
+        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included: id from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes the defaults, resolved by the platform when the database is created and never written into it. The instances and the connection pooler run there; import and backup jobs run where the scheduler puts them. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+        :param port_forward: ADR-0062: lets principals holding `managed_postgresql:port_forward` on this database open `hfctl port-forward` tunnels to its PostgreSQL port. Absent is off, and the field stays absent in the resource: it is never defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `managed_postgresql_port_forward` security rule off.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
         :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
@@ -303,6 +313,8 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
                         name=name,
                         node_tier=node_tier,
                         pitr=pitr,
+                        placement_group=placement_group,
+                        port_forward=port_forward,
                         restore=restore,
                         storage_capacity=storage_capacity,
                         tags=tags,

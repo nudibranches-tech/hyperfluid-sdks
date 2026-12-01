@@ -2,6 +2,7 @@
 package cloud.hyperfluid;
 
 import cloud.hyperfluid.api.AcceptInvitation;
+import cloud.hyperfluid.api.AccessRequests;
 import cloud.hyperfluid.api.Account;
 import cloud.hyperfluid.api.AgentVerdicts;
 import cloud.hyperfluid.api.AiAgents;
@@ -110,6 +111,7 @@ import cloud.hyperfluid.api.Organizations;
 import cloud.hyperfluid.api.Orgs;
 import cloud.hyperfluid.api.PetiteRequete;
 import cloud.hyperfluid.api.Pipelines;
+import cloud.hyperfluid.api.PlacementGroups;
 import cloud.hyperfluid.api.PostgresqlCreatePostgresqlDataContainer;
 import cloud.hyperfluid.api.PostgresqlGetPostgresqlDataContainer;
 import cloud.hyperfluid.api.Quotas;
@@ -129,6 +131,7 @@ import cloud.hyperfluid.api.Security;
 import cloud.hyperfluid.api.SecurityPolicies;
 import cloud.hyperfluid.api.ServiceAccounts;
 import cloud.hyperfluid.api.ServiceLinks;
+import cloud.hyperfluid.api.Sftp;
 import cloud.hyperfluid.api.SharedModels;
 import cloud.hyperfluid.api.SuperCatalogExposureHandlers;
 import cloud.hyperfluid.api.SuperCatalogHandlers;
@@ -145,6 +148,7 @@ import cloud.hyperfluid.api.TrinoConnectors;
 import cloud.hyperfluid.api.UnifiedCatalog;
 import cloud.hyperfluid.api.UserAttributes;
 import cloud.hyperfluid.api.VerifySignupRequest;
+import cloud.hyperfluid.api.VirtualDesktops;
 import cloud.hyperfluid.api.VirtualMachineUsers;
 import cloud.hyperfluid.api.VirtualMachines;
 import cloud.hyperfluid.api.VolumeBackends;
@@ -185,6 +189,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final WithRawResponse withRawResponse;
     private final HyperfluidAsync async;
     private final AcceptInvitation acceptInvitation;
+    private final AccessRequests accessRequests;
     private final Account account;
     private final AgentVerdicts agentVerdicts;
     private final AiAgents aiAgents;
@@ -295,6 +300,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final Orgs orgs;
     private final PetiteRequete petiteRequete;
     private final Pipelines pipelines;
+    private final PlacementGroups placementGroups;
     private final PostgresqlCreatePostgresqlDataContainer postgresqlCreatePostgresqlDataContainer;
     private final PostgresqlGetPostgresqlDataContainer postgresqlGetPostgresqlDataContainer;
     private final Quotas quotas;
@@ -314,6 +320,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final SecurityPolicies securityPolicies;
     private final ServiceAccounts serviceAccounts;
     private final ServiceLinks serviceLinks;
+    private final Sftp sftp;
     private final SharedModels sharedModels;
     private final SuperCatalogExposureHandlers superCatalogExposureHandlers;
     private final SuperCatalogHandlers superCatalogHandlers;
@@ -330,6 +337,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final UnifiedCatalog unifiedCatalog;
     private final UserAttributes userAttributes;
     private final VerifySignupRequest verifySignupRequest;
+    private final VirtualDesktops virtualDesktops;
     private final VirtualMachineUsers virtualMachineUsers;
     private final VirtualMachines virtualMachines;
     private final VolumeBackends volumeBackends;
@@ -395,6 +403,7 @@ public final class Hyperfluid implements AutoCloseable {
                 new HyperfluidAuth(SECURITY_SCHEMES, List.of(List.of("bearer")), apiKey, options);
         this.httpClient = new HyperfluidHttpClient(parsedUrl, defaultHeaders, options, auth);
         this.acceptInvitation = new AcceptInvitation(httpClient);
+        this.accessRequests = new AccessRequests(httpClient);
         this.account = new Account(httpClient);
         this.agentVerdicts = new AgentVerdicts(httpClient);
         this.aiAgents = new AiAgents(httpClient);
@@ -505,6 +514,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.orgs = new Orgs(httpClient);
         this.petiteRequete = new PetiteRequete(httpClient);
         this.pipelines = new Pipelines(httpClient);
+        this.placementGroups = new PlacementGroups(httpClient);
         this.postgresqlCreatePostgresqlDataContainer =
                 new PostgresqlCreatePostgresqlDataContainer(httpClient);
         this.postgresqlGetPostgresqlDataContainer =
@@ -526,6 +536,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.securityPolicies = new SecurityPolicies(httpClient);
         this.serviceAccounts = new ServiceAccounts(httpClient);
         this.serviceLinks = new ServiceLinks(httpClient);
+        this.sftp = new Sftp(httpClient);
         this.sharedModels = new SharedModels(httpClient);
         this.superCatalogExposureHandlers = new SuperCatalogExposureHandlers(httpClient);
         this.superCatalogHandlers = new SuperCatalogHandlers(httpClient);
@@ -542,6 +553,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.unifiedCatalog = new UnifiedCatalog(httpClient);
         this.userAttributes = new UserAttributes(httpClient);
         this.verifySignupRequest = new VerifySignupRequest(httpClient);
+        this.virtualDesktops = new VirtualDesktops(httpClient);
         this.virtualMachineUsers = new VirtualMachineUsers(httpClient);
         this.virtualMachines = new VirtualMachines(httpClient);
         this.volumeBackends = new VolumeBackends(httpClient);
@@ -601,6 +613,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public AcceptInvitation acceptInvitation() {
         return acceptInvitation;
+    }
+
+    /**
+     * The {@code access_requests} operations.
+     *
+     * @return the operations
+     */
+    public AccessRequests accessRequests() {
+        return accessRequests;
     }
 
     /**
@@ -1580,6 +1601,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code placement_groups} operations.
+     *
+     * @return the operations
+     */
+    public PlacementGroups placementGroups() {
+        return placementGroups;
+    }
+
+    /**
      * The {@code postgresql_create_postgresql_data_container} operations.
      *
      * @return the operations
@@ -1751,6 +1781,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code sftp} operations.
+     *
+     * @return the operations
+     */
+    public Sftp sftp() {
+        return sftp;
+    }
+
+    /**
      * The {@code shared_models} operations.
      *
      * @return the operations
@@ -1895,6 +1934,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code virtual_desktops} operations.
+     *
+     * @return the operations
+     */
+    public VirtualDesktops virtualDesktops() {
+        return virtualDesktops;
+    }
+
+    /**
      * The {@code virtual_machine_users} operations.
      *
      * @return the operations
@@ -1968,6 +2016,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public AcceptInvitation.WithRawResponse acceptInvitation() {
             return acceptInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code access_requests} operations.
+         *
+         * @return the operations
+         */
+        public AccessRequests.WithRawResponse accessRequests() {
+            return accessRequests.withRawResponse();
         }
 
         /**
@@ -2950,6 +3007,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code placement_groups} operations.
+         *
+         * @return the operations
+         */
+        public PlacementGroups.WithRawResponse placementGroups() {
+            return placementGroups.withRawResponse();
+        }
+
+        /**
          * The {@code postgresql_create_postgresql_data_container} operations.
          *
          * @return the operations
@@ -3123,6 +3189,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code sftp} operations.
+         *
+         * @return the operations
+         */
+        public Sftp.WithRawResponse sftp() {
+            return sftp.withRawResponse();
+        }
+
+        /**
          * The {@code shared_models} operations.
          *
          * @return the operations
@@ -3264,6 +3339,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public VerifySignupRequest.WithRawResponse verifySignupRequest() {
             return verifySignupRequest.withRawResponse();
+        }
+
+        /**
+         * The {@code virtual_desktops} operations.
+         *
+         * @return the operations
+         */
+        public VirtualDesktops.WithRawResponse virtualDesktops() {
+            return virtualDesktops.withRawResponse();
         }
 
         /**

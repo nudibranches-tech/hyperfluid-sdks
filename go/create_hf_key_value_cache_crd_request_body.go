@@ -24,6 +24,14 @@ type CreateHfKeyValueCacheCrdRequestBody struct {
 	// with a letter or digit, only letters/digits/hyphens in between.
 	Name string `json:"name"`
 
+	// Port forwarding (ADR-0062): `true` lets principals holding
+	// `hf_key_value_cache:port_forward` on this cache open tunnels to its
+	// port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
+	// keep it off (it is never defaulted). `true` is refused with 403
+	// `PORT_FORWARD_DISABLED` while the platform administrator keeps the
+	// `key_value_caches_port_forward` rule off.
+	PortForward *bool `json:"port_forward,omitempty"`
+
 	Resources *ResourceRequirementsSpec `json:"resources,omitempty"`
 
 	// User-defined tags (DB-only).
@@ -44,7 +52,7 @@ func (v *CreateHfKeyValueCacheCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "name", "resources", "tags")
+	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "name", "port_forward", "resources", "tags")
 	return nil
 }
 

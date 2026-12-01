@@ -8,8 +8,13 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringBifrostListEventsOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
     /// Free-text search, matched case-insensitively as a substring against
     /// the raw event line (fingerprint/table/principal — whichever field the
     /// term appears in).
@@ -31,6 +36,8 @@ impl MonitoringBifrostListEventsOptions {
     pub fn new() -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             search: None,
             protocol: None,
             status: None,
@@ -50,6 +57,34 @@ impl MonitoringBifrostListEventsOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -128,15 +163,24 @@ impl MonitoringBifrostListEventsOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringBifrostRetrieveOverviewOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl MonitoringBifrostRetrieveOverviewOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { range: None }
+        Self {
+            range: None,
+            from: None,
+            to: None,
+        }
     }
 
     /// Sets the `range` query parameter.
@@ -152,6 +196,34 @@ impl MonitoringBifrostRetrieveOverviewOptions {
         self.range = range;
         self
     }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
+        self
+    }
 }
 
 /// Query and header parameters of [`MonitoringBifrost::list_timeseries`], built
@@ -159,8 +231,13 @@ impl MonitoringBifrostRetrieveOverviewOptions {
 #[derive(Clone, Debug)]
 #[non_exhaustive]
 pub struct MonitoringBifrostListTimeseriesOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
     /// The `metric` query parameter.
     pub metric: TimeseriesMetric,
 }
@@ -171,6 +248,8 @@ impl MonitoringBifrostListTimeseriesOptions {
     pub fn new(metric: impl Into<TimeseriesMetric>) -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             metric: metric.into(),
         }
     }
@@ -188,6 +267,34 @@ impl MonitoringBifrostListTimeseriesOptions {
         self.range = range;
         self
     }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
+        self
+    }
 }
 
 /// Query and header parameters of [`MonitoringBifrost::retrieve_top`], built
@@ -195,8 +302,13 @@ impl MonitoringBifrostListTimeseriesOptions {
 #[derive(Clone, Debug)]
 #[non_exhaustive]
 pub struct MonitoringBifrostRetrieveTopOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
     /// The `dimension` query parameter.
     pub dimension: TopDimension,
 }
@@ -207,6 +319,8 @@ impl MonitoringBifrostRetrieveTopOptions {
     pub fn new(dimension: impl Into<TopDimension>) -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             dimension: dimension.into(),
         }
     }
@@ -222,6 +336,34 @@ impl MonitoringBifrostRetrieveTopOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 }
@@ -265,6 +407,8 @@ impl MonitoringBifrost {
     ) -> crate::api::Call<crate::models::BifrostEventsResponse> {
         let MonitoringBifrostListEventsOptions {
             range,
+            from,
+            to,
             search,
             protocol,
             status,
@@ -278,6 +422,8 @@ impl MonitoringBifrost {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("search", search)
         .with_optional_query_param("protocol", protocol)
         .with_optional_query_param("status", status)
@@ -335,7 +481,8 @@ impl MonitoringBifrost {
         organization_id: uuid::Uuid,
         options: impl Into<Option<MonitoringBifrostRetrieveOverviewOptions>>,
     ) -> crate::api::Call<crate::models::BifrostOverviewResponse> {
-        let MonitoringBifrostRetrieveOverviewOptions { range } = options.into().unwrap_or_default();
+        let MonitoringBifrostRetrieveOverviewOptions { range, from, to } =
+            options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -343,6 +490,8 @@ impl MonitoringBifrost {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -359,7 +508,12 @@ impl MonitoringBifrost {
         organization_id: uuid::Uuid,
         options: MonitoringBifrostListTimeseriesOptions,
     ) -> crate::api::Call<crate::models::BifrostTimeseriesResponse> {
-        let MonitoringBifrostListTimeseriesOptions { range, metric } = options;
+        let MonitoringBifrostListTimeseriesOptions {
+            range,
+            from,
+            to,
+            metric,
+        } = options;
 
         crate::request::Request::new(
             http::Method::GET,
@@ -367,6 +521,8 @@ impl MonitoringBifrost {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_query_param("metric", &metric)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -391,7 +547,12 @@ impl MonitoringBifrost {
         organization_id: uuid::Uuid,
         options: MonitoringBifrostRetrieveTopOptions,
     ) -> crate::api::Call<crate::models::BifrostTopResponse> {
-        let MonitoringBifrostRetrieveTopOptions { range, dimension } = options;
+        let MonitoringBifrostRetrieveTopOptions {
+            range,
+            from,
+            to,
+            dimension,
+        } = options;
 
         crate::request::Request::new(
             http::Method::GET,
@@ -399,6 +560,8 @@ impl MonitoringBifrost {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_query_param("dimension", &dimension)
         .with_options(&self.options)
         .json(&self.cfg)

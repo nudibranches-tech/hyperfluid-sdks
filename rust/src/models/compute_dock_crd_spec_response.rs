@@ -35,6 +35,12 @@ pub struct ComputeDockCrdSpecResponse {
 
     pub version: Option<String>,
 
+    /// Whether the shared `/home` is backed up (`spec.volumeBackup`).
+    pub volume_backup_enabled: bool,
+
+    /// The backup target (its name) the `/home` points go to, `null` for the platform's.
+    pub volume_backup_target: Option<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -53,6 +59,7 @@ impl ComputeDockCrdSpecResponse {
         partitions: Vec<ComputeDockCrdPartition>,
         rest_api_enabled: bool,
         rest_api_replicas: i32,
+        volume_backup_enabled: bool,
     ) -> Self {
         Self {
             accounting_enabled,
@@ -69,6 +76,8 @@ impl ComputeDockCrdSpecResponse {
             rest_api_enabled,
             rest_api_replicas,
             version: None,
+            volume_backup_enabled,
+            volume_backup_target: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -91,6 +100,8 @@ impl crate::models::codec::Decode for ComputeDockCrdSpecResponse {
         let field_11 = fields.required("rest_api_enabled")?;
         let field_12 = fields.required("rest_api_replicas")?;
         let field_13 = fields.optional("version")?;
+        let field_14 = fields.required("volume_backup_enabled")?;
+        let field_15 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             accounting_enabled: field_0,
@@ -107,6 +118,8 @@ impl crate::models::codec::Decode for ComputeDockCrdSpecResponse {
             rest_api_enabled: field_11,
             rest_api_replicas: field_12,
             version: field_13,
+            volume_backup_enabled: field_14,
+            volume_backup_target: field_15,
             extra: rest,
         })
     }
@@ -139,6 +152,8 @@ impl crate::models::codec::Encode for ComputeDockCrdSpecResponse {
         out.put("rest_api_enabled", &self.rest_api_enabled)?;
         out.put("rest_api_replicas", &self.rest_api_replicas)?;
         crate::models::codec::put_some(out, "version", &self.version)?;
+        out.put("volume_backup_enabled", &self.volume_backup_enabled)?;
+        crate::models::codec::put_some(out, "volume_backup_target", &self.volume_backup_target)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

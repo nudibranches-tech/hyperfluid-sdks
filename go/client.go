@@ -56,6 +56,11 @@ func (c *Client) AcceptInvitation() *AcceptInvitation {
 	return &AcceptInvitation{client: c}
 }
 
+// AccessRequests returns the access requests API.
+func (c *Client) AccessRequests() *AccessRequests {
+	return &AccessRequests{client: c}
+}
+
 // Account returns the account API.
 func (c *Client) Account() *Account {
 	return &Account{client: c}
@@ -596,6 +601,11 @@ func (c *Client) Pipelines() *Pipelines {
 	return &Pipelines{client: c}
 }
 
+// PlacementGroups returns the placement groups API.
+func (c *Client) PlacementGroups() *PlacementGroups {
+	return &PlacementGroups{client: c}
+}
+
 // PostgresqlCreatePostgresqlDataContainer returns the postgresql create postgresql data container API.
 func (c *Client) PostgresqlCreatePostgresqlDataContainer() *PostgresqlCreatePostgresqlDataContainer {
 	return &PostgresqlCreatePostgresqlDataContainer{client: c}
@@ -691,6 +701,11 @@ func (c *Client) ServiceLinks() *ServiceLinks {
 	return &ServiceLinks{client: c}
 }
 
+// Sftp returns the sftp API.
+func (c *Client) Sftp() *Sftp {
+	return &Sftp{client: c}
+}
+
 // SharedModels returns the shared models API.
 func (c *Client) SharedModels() *SharedModels {
 	return &SharedModels{client: c}
@@ -769,6 +784,11 @@ func (c *Client) UserAttributes() *UserAttributes {
 // VerifySignupRequest returns the verify signup request API.
 func (c *Client) VerifySignupRequest() *VerifySignupRequest {
 	return &VerifySignupRequest{client: c}
+}
+
+// VirtualDesktops returns the virtual desktops API.
+func (c *Client) VirtualDesktops() *VirtualDesktops {
+	return &VirtualDesktops{client: c}
 }
 
 // VirtualMachineUsers returns the virtual machine users API.

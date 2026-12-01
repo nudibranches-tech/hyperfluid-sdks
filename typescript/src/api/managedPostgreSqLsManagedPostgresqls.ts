@@ -1,17 +1,10 @@
 // this file is @generated
 
 import {
-  type ManagedPostgresqlCrdSpecResponse,
-  ManagedPostgresqlCrdSpecResponseSerializer,
-} from "../models/managedPostgresqlCrdSpecResponse.js";
-import {
   type ManagedPostgresqlResponse,
   ManagedPostgresqlResponseSerializer,
 } from "../models/managedPostgresqlResponse.js";
-import {
-  type PatchManagedPostgresqlCrdRequestBody,
-  PatchManagedPostgresqlCrdRequestBodySerializer,
-} from "../models/patchManagedPostgresqlCrdRequestBody.js";
+import { ManagedPostgreSqLsManagedPostgresqlsCrd } from "./managedPostgreSqLsManagedPostgresqlsCrd.js";
 import { ManagedPostgreSqLsManagedPostgresqlsExtensions } from "./managedPostgreSqLsManagedPostgresqlsExtensions.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
@@ -31,9 +24,16 @@ export interface ManagedPostgreSqLsManagedPostgresqlsListLogsOptions {
 
 /** The managed postgre sq ls managed postgresqls operations, reached through the client's `managedPostgreSqLs.managedPostgresqls`. */
 export class ManagedPostgreSqLsManagedPostgresqls {
+  private _crd?: ManagedPostgreSqLsManagedPostgresqlsCrd;
   private _extensions?: ManagedPostgreSqLsManagedPostgresqlsExtensions;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The crd operations. */
+  public get crd(): ManagedPostgreSqLsManagedPostgresqlsCrd {
+    this._crd ??= new ManagedPostgreSqLsManagedPostgresqlsCrd(this.requestCtx);
+    return this._crd;
+  }
 
   /** The extensions operations. */
   public get extensions(): ManagedPostgreSqLsManagedPostgresqlsExtensions {
@@ -61,64 +61,6 @@ export class ManagedPostgreSqLsManagedPostgresqls {
       ManagedPostgresqlResponseSerializer.parse,
       requestOptions
     );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`. */
-  public retrieveCrd(
-    organizationId: string,
-    instanceId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<ManagedPostgresqlCrdSpecResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("instance_id", instanceId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      ManagedPostgresqlCrdSpecResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`. */
-  public deleteCrd(
-    organizationId: string,
-    instanceId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("instance_id", instanceId, "simple", false);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
-  /** `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`. */
-  public updateCrd(
-    organizationId: string,
-    instanceId: string,
-    patchManagedPostgresqlCrdRequestBody: PatchManagedPostgresqlCrdRequestBody,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "PATCH",
-      "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("instance_id", instanceId, "simple", false);
-    request.setBody(
-      PatchManagedPostgresqlCrdRequestBodySerializer.serialize(
-        patchManagedPostgresqlCrdRequestBody
-      )
-    );
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs`. */

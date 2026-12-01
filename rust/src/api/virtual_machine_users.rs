@@ -216,7 +216,7 @@ impl VirtualMachineUsers {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 422, 500).
     pub fn delete_organization_virtual_machine_user_crd(
         &self,
         organization_id: uuid::Uuid,

@@ -103,6 +103,13 @@ class SharedModelResponse(BaseModel):
     tool_calling: bool | None = None
     """Flavor-only: whether the active target advertises tool calling."""
 
+    transcription_price_micro_credits_per_second: int | None = None
+    """Price of one second of transcribed audio in micro-credits, as the
+    gateway bills it: the serving's own price, else the gateway default.
+    `null` on every row that is not a transcription model, and on a
+    transcription row of a gateway that predates the field. `0` is a price:
+    it means the model is free, not that none applies."""
+
     unservable_detail: str | None = None
     """Free-text detail for an administrator, when the platform has something
     specific to add beyond the code. `null` unless the gateway filled it in."""

@@ -5,6 +5,7 @@ package hyperfluid
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -12,13 +13,29 @@ import (
 // MonitoringHarborsRetrieveContainerAppsUsageOptions carries the optional query and header parameters of
 // [MonitoringHarbors.RetrieveContainerAppsUsage]. Leave a field nil to omit it.
 type MonitoringHarborsRetrieveContainerAppsUsageOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringHarborsRetrieveVirtualMachinesUsageOptions carries the optional query and header parameters of
 // [MonitoringHarbors.RetrieveVirtualMachinesUsage]. Leave a field nil to omit it.
 type MonitoringHarborsRetrieveVirtualMachinesUsageOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringHarbors groups the monitoring harbors operations of the Hyperfluid API.
@@ -46,6 +63,12 @@ func (a *MonitoringHarbors) RetrieveContainerAppsUsage(ctx context.Context, orga
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
 	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
+	}
 	var out ContainerAppsUsageResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
@@ -67,6 +90,12 @@ func (a *MonitoringHarbors) RetrieveVirtualMachinesUsage(ctx context.Context, or
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	var out VirtualMachinesUsageResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

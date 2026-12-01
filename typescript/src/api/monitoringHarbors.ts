@@ -23,12 +23,28 @@ import {
 
 /** The query and header parameters of `retrieveContainerAppsUsage`. */
 export interface MonitoringHarborsRetrieveContainerAppsUsageOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The query and header parameters of `retrieveVirtualMachinesUsage`. */
 export interface MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The monitoring harbors operations, reached through the client's `monitoring.harbors`. */
@@ -58,6 +74,8 @@ export class MonitoringHarbors {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       ContainerAppsUsageResponseSerializer.parse,
@@ -80,6 +98,8 @@ export class MonitoringHarbors {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       VirtualMachinesUsageResponseSerializer.parse,

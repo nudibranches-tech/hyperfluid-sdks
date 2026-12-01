@@ -8,9 +8,15 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct TokenUsageTimeseriesListByModelOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now. Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
+    /// Start of the window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
+    /// Force a store. Without it, the live one answers when it still holds the
+    /// whole window, the hourly rollup otherwise.
     pub source: Option<UsageSource>,
 }
 
@@ -20,6 +26,8 @@ impl TokenUsageTimeseriesListByModelOptions {
     pub fn new() -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             source: None,
         }
     }
@@ -35,6 +43,34 @@ impl TokenUsageTimeseriesListByModelOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -57,9 +93,15 @@ impl TokenUsageTimeseriesListByModelOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct TokenUsageTimeseriesListByPrincipalOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now. Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
+    /// Start of the window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
+    /// Force a store. Without it, the live one answers when it still holds the
+    /// whole window, the hourly rollup otherwise.
     pub source: Option<UsageSource>,
 }
 
@@ -69,6 +111,8 @@ impl TokenUsageTimeseriesListByPrincipalOptions {
     pub fn new() -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             source: None,
         }
     }
@@ -84,6 +128,34 @@ impl TokenUsageTimeseriesListByPrincipalOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -134,21 +206,25 @@ impl TokenUsageTimeseries {
         self
     }
 
-    /// Token consumption over the range, one point per (bucket, model) — the trend
-    /// chart draws a series per model.
+    /// Token consumption over the window, one point per (bucket, model) — the
+    /// trend chart draws a series per model.
     ///
     /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403).
     pub fn list_by_model(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<TokenUsageTimeseriesListByModelOptions>>,
     ) -> crate::api::Call<Vec<crate::models::ModelUsageTimePoint>> {
-        let TokenUsageTimeseriesListByModelOptions { range, source } =
-            options.into().unwrap_or_default();
+        let TokenUsageTimeseriesListByModelOptions {
+            range,
+            from,
+            to,
+            source,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -156,26 +232,32 @@ impl TokenUsageTimeseries {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
         .json(&self.cfg)
     }
 
-    /// Token consumption over the range, one point per (bucket, principal) — the
+    /// Token consumption over the window, one point per (bucket, principal) — the
     /// trend chart draws a series per api key / service account / user.
     ///
     /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403).
     pub fn list_by_principal(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<TokenUsageTimeseriesListByPrincipalOptions>>,
     ) -> crate::api::Call<Vec<crate::models::PrincipalUsageTimePoint>> {
-        let TokenUsageTimeseriesListByPrincipalOptions { range, source } =
-            options.into().unwrap_or_default();
+        let TokenUsageTimeseriesListByPrincipalOptions {
+            range,
+            from,
+            to,
+            source,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -183,6 +265,8 @@ impl TokenUsageTimeseries {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
         .json(&self.cfg)

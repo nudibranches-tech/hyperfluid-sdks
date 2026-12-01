@@ -27,6 +27,7 @@ export interface OpaDecisionLog {
   requestContext?: { [key: string]: unknown } | null | undefined;
   requestedBy: string;
   result?: { [key: string]: unknown } | null | undefined;
+  sessionEvent?: { [key: string]: unknown } | null | undefined;
   spanId?: string | null | undefined;
   timestamp: string;
   traceId?: string | null | undefined;
@@ -55,6 +56,7 @@ export const OpaDecisionLogSerializer = {
         "request_context",
         "requested_by",
         "result",
+        "session_event",
         "span_id",
         "timestamp",
         "trace_id",
@@ -130,6 +132,10 @@ export const OpaDecisionLogSerializer = {
         json["result"] != null
           ? decodeMap(json["result"], path, "result", (entry: any) => entry)
           : json["result"],
+      sessionEvent:
+        json["session_event"] != null
+          ? decodeMap(json["session_event"], path, "session_event", (entry: any) => entry)
+          : json["session_event"],
       spanId:
         json["span_id"] != null
           ? decodeString(json["span_id"], path, "span_id")
@@ -162,6 +168,7 @@ export const OpaDecisionLogSerializer = {
         "requestContext",
         "requestedBy",
         "result",
+        "sessionEvent",
         "spanId",
         "timestamp",
         "traceId",
@@ -183,6 +190,7 @@ export const OpaDecisionLogSerializer = {
       request_context: value.requestContext,
       requested_by: value.requestedBy,
       result: value.result,
+      session_event: value.sessionEvent,
       span_id: value.spanId,
       timestamp: value.timestamp,
       trace_id: value.traceId,

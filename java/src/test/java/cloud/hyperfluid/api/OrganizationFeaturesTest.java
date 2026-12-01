@@ -15,7 +15,7 @@ class OrganizationFeaturesTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"features\":[{\"enabled\":false,\"feature\":\"kafka_enabled\"}]}");
+                        "{\"features\":[{\"available\":false,\"enabled\":false,\"feature\":\"sftp_enabled\"}]}");
         mock.client
                 .organizationFeatures()
                 .listOrgFeatures(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));

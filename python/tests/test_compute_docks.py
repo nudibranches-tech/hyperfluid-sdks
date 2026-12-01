@@ -54,7 +54,7 @@ class ComputeDocksTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"accounting_enabled":false,"auto_suspend_enabled":true,"enabled":false,"engine":"sample","home_size":"sample","login_enabled":false,"login_replicas":2147483647,"partitions":[{"cpu":"sample","default":true,"memory":"sample","name":"sample","node_max":123456789,"node_min":-2147483648}],"rest_api_enabled":true,"rest_api_replicas":-2147483648}',
+            '{"accounting_enabled":false,"auto_suspend_enabled":true,"enabled":false,"engine":"sample","home_size":"sample","login_enabled":false,"login_replicas":2147483647,"partitions":[{"cpu":"sample","default":true,"memory":"sample","name":"sample","node_max":123456789,"node_min":-2147483648}],"rest_api_enabled":true,"rest_api_replicas":-2147483648,"volume_backup_enabled":false}',
         )
         call(
             client.compute_docks.retrieve_crd,

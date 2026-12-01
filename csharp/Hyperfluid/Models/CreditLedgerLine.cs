@@ -25,6 +25,13 @@ public sealed partial record CreditLedgerLine
     [JsonPropertyName("amount_micro_credits")]
     public required long AmountMicroCredits { get; init; }
 
+    /// <summary>
+    /// Seconds of audio a transcription debit paid for (ADR-0075). <c>None</c> on
+    /// every other line.
+    /// </summary>
+    [JsonPropertyName("audio_seconds")]
+    public long? AudioSeconds { get; init; }
+
     /// <summary>The <c>balance_after_micro_credits</c> property.</summary>
     [JsonPropertyName("balance_after_micro_credits")]
     public required long BalanceAfterMicroCredits { get; init; }
@@ -83,6 +90,7 @@ public sealed partial record CreditLedgerLine
         other is not null
         && global::Hyperfluid.Equality.Equal(Actor, other.Actor)
         && global::Hyperfluid.Equality.Equal(AmountMicroCredits, other.AmountMicroCredits)
+        && global::Hyperfluid.Equality.Equal(AudioSeconds, other.AudioSeconds)
         && global::Hyperfluid.Equality.Equal(BalanceAfterMicroCredits, other.BalanceAfterMicroCredits)
         && global::Hyperfluid.Equality.Equal(CompletionTokens, other.CompletionTokens)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
@@ -102,6 +110,7 @@ public sealed partial record CreditLedgerLine
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Actor));
         hash.Add(global::Hyperfluid.Equality.Hash(AmountMicroCredits));
+        hash.Add(global::Hyperfluid.Equality.Hash(AudioSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(BalanceAfterMicroCredits));
         hash.Add(global::Hyperfluid.Equality.Hash(CompletionTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));

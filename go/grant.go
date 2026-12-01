@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"encoding/json"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -20,6 +21,12 @@ type Grant struct {
 
 	// `"allow"` | `"deny"`.
 	Effect string `json:"effect"`
+
+	// When set, the grant is temporary: every reader ignores it from this
+	// instant on and a job deletes it afterwards. Only a plain, unconditional
+	// allow can expire (`grants_expiring_is_plain_allow`).
+	// RFC 3339 timestamp.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
 	ID uuid.UUID `json:"id"`
 
@@ -46,6 +53,9 @@ type Grant struct {
 	// = org-wide. The enforcement key the OPA projection composes into an HRN.
 	ScopePath *string `json:"scope_path,omitempty"`
 
+	// The access request (ADR-0077) that produced this grant, if any.
+	SourceRequestID *uuid.UUID `json:"source_request_id,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -61,7 +71,7 @@ func (v *Grant) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "condition", "effect", "id", "organization_id", "permission_id", "principal_id", "principal_type", "resource_uuid", "role_id", "scope_path")
+	v.ExtraFields = extraFields(fields, "condition", "effect", "expires_at", "id", "organization_id", "permission_id", "principal_id", "principal_type", "resource_uuid", "role_id", "scope_path", "source_request_id")
 	return nil
 }
 

@@ -228,6 +228,12 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<PersistenceInput>?>))]
     public MaybeUnset<IReadOnlyList<PersistenceInput>?> Persistence { get; init; }
 
+    /// <summary>The <c>placement</c> property.</summary>
+    [JsonPropertyName("placement")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<PlacementEditDto?>))]
+    public MaybeUnset<PlacementEditDto?> Placement { get; init; }
+
     /// <summary>
     /// **Deprecated — use <c>ports</c>.** On an app without <c>ports</c> it becomes the
     /// app's single <c>http</c> port; once the app has <c>ports</c> it is ignored. It is
@@ -237,6 +243,20 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<int?>))]
     public MaybeUnset<int?> Port { get; init; }
+
+    /// <summary>
+    /// Turn port forwarding (ADR-0062) on (<c>true</c>) or off (<c>false</c>) for this
+    /// app: while on, principals holding <c>container_app:port_forward</c> on it can
+    /// open tunnels to its TCP ports with <c>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</c>.
+    /// Omit to leave it unchanged. <c>true</c> is refused with 403
+    /// <c>PORT_FORWARD_DISABLED</c> while the platform keeps the
+    /// <c>container_apps_port_forward</c> rule off, and with 400 for an app that
+    /// backs a dev workstation; <c>false</c> is always accepted.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> PortForward { get; init; }
 
     /// <summary>
     /// Ports the container listens on. PATCH semantics: <c>null</c> (omit) leaves
@@ -321,7 +341,9 @@ public sealed partial record PatchContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(InitContainers, other.InitContainers)
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
+        && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(Ports, other.Ports)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
         && global::Hyperfluid.Equality.Equal(ResourceMode, other.ResourceMode)
@@ -358,7 +380,9 @@ public sealed partial record PatchContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(InitContainers));
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
+        hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(Ports));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceMode));

@@ -23,6 +23,7 @@ public interface IPetiteRequeteApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<QueryHistoryEntry>> ListHarborTinyQueryAnalyticsSlowQueriesAsync(
         Guid harborId,
@@ -36,6 +37,7 @@ public interface IPetiteRequeteApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AnalyticsSummary> RetrieveHarborTinyQueryAnalyticsSummaryAsync(
         Guid harborId,
@@ -49,6 +51,7 @@ public interface IPetiteRequeteApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AnalyticsTrends> ListHarborTinyQueryAnalyticsTrendsAsync(
         Guid harborId,
@@ -851,9 +854,12 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("time_range", options?.TimeRange);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("data_dock_id", options?.DataDockId);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("sort_by", options?.SortBy);
@@ -887,9 +893,12 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("time_range", options?.TimeRange);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("data_dock_id", options?.DataDockId);
         return _transport.SendJsonAsync(
             request,
@@ -921,9 +930,12 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("time_range", options?.TimeRange);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("data_dock_id", options?.DataDockId);
         return _transport.SendJsonAsync(
             request,

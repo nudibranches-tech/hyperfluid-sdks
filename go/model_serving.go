@@ -78,6 +78,7 @@ func (a *ModelServing) Retrieve(ctx context.Context, organizationID uuid.UUID, n
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	var out ModelServingResponse

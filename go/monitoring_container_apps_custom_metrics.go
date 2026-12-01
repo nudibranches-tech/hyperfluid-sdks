@@ -5,6 +5,7 @@ package hyperfluid
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -12,7 +13,15 @@ import (
 // MonitoringContainerAppsCustomMetricsListNamesOptions carries the optional query and header parameters of
 // [MonitoringContainerAppsCustomMetrics.ListNames]. Leave a field nil to omit it.
 type MonitoringContainerAppsCustomMetricsListNamesOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringContainerAppsCustomMetrics groups the monitoring container apps custom metrics operations of the Hyperfluid API.
@@ -38,6 +47,12 @@ func (a *MonitoringContainerAppsCustomMetrics) ListNames(ctx context.Context, or
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	var out CustomMetricNamesResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

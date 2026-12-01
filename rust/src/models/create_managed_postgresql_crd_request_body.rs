@@ -44,6 +44,24 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
 
     pub pitr: Option<Option<PitrRequest>>,
 
+    /// The placement group to run in (ADR-0070), `shared-pool` included: id
+    /// from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
+    /// the defaults, resolved by the platform when the database is created and
+    /// never written into it. The instances and the connection pooler run
+    /// there; import and backup jobs run where the scheduler puts them. A
+    /// group that does not exist or that the organization may not use is
+    /// refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would
+    /// land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+    pub placement_group: Option<Option<String>>,
+
+    /// ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+    /// this database open `hfctl port-forward` tunnels to its PostgreSQL port.
+    /// Absent is off, and the field stays absent in the resource: it is never
+    /// defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+    /// platform administrator keeps the `managed_postgresql_port_forward`
+    /// security rule off.
+    pub port_forward: Option<Option<bool>>,
+
     pub restore: Option<Option<RestoreFromBackup>>,
 
     /// Storage capacity in GB (1-30)
@@ -85,6 +103,8 @@ impl CreateManagedPostgresqlCrdRequestBody {
             name: name.into(),
             node_tier: None,
             pitr: None,
+            placement_group: None,
+            port_forward: None,
             restore: None,
             storage_capacity: None,
             tags: None,
@@ -206,6 +226,34 @@ impl CreateManagedPostgresqlCrdRequestBody {
         self
     }
 
+    /// Sets `placement_group`.
+    #[must_use]
+    pub fn placement_group(mut self, placement_group: impl Into<String>) -> Self {
+        self.placement_group = Some(Some(placement_group.into()));
+        self
+    }
+
+    /// Sends `placement_group` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_placement_group(mut self) -> Self {
+        self.placement_group = Some(None);
+        self
+    }
+
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
+        self
+    }
+
     /// Sets `restore`.
     #[must_use]
     pub fn restore(mut self, restore: impl Into<RestoreFromBackup>) -> Self {
@@ -271,11 +319,13 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
         let field_9 = fields.required("name")?;
         let field_10 = fields.optional("node_tier")?;
         let field_11 = fields.nullable("pitr")?;
-        let field_12 = fields.nullable("restore")?;
-        let field_13 = fields.optional("storage_capacity")?;
-        let field_14 = fields.optional("tags")?;
-        let field_15 = fields.optional("version")?;
-        let field_16 = fields.nullable("volume_backend")?;
+        let field_12 = fields.nullable("placement_group")?;
+        let field_13 = fields.nullable("port_forward")?;
+        let field_14 = fields.nullable("restore")?;
+        let field_15 = fields.optional("storage_capacity")?;
+        let field_16 = fields.optional("tags")?;
+        let field_17 = fields.optional("version")?;
+        let field_18 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_placement: field_0,
@@ -290,11 +340,13 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
             name: field_9,
             node_tier: field_10,
             pitr: field_11,
-            restore: field_12,
-            storage_capacity: field_13,
-            tags: field_14,
-            version: field_15,
-            volume_backend: field_16,
+            placement_group: field_12,
+            port_forward: field_13,
+            restore: field_14,
+            storage_capacity: field_15,
+            tags: field_16,
+            version: field_17,
+            volume_backend: field_18,
             extra: rest,
         })
     }
@@ -317,6 +369,8 @@ impl crate::models::codec::Encode for CreateManagedPostgresqlCrdRequestBody {
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
         crate::models::codec::put_some(out, "pitr", &self.pitr)?;
+        crate::models::codec::put_some(out, "placement_group", &self.placement_group)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "restore", &self.restore)?;
         crate::models::codec::put_some(out, "storage_capacity", &self.storage_capacity)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;

@@ -125,6 +125,18 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventS3GatewayDelegatedVariant value) =>
         new S3GatewayDelegated(value);
 
+    /// <summary>The <c>sftp_session</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpSession(AuditLogEventSftpSessionVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_session";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpSession"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpSessionVariant value) => new SftpSession(value);
+
     /// <summary>The <c>authz_organization_policy_revoked</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant Value)
@@ -640,6 +652,281 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventBucketLifecycleUpdatedVariant value) =>
         new BucketLifecycleUpdated(value);
 
+    /// <summary>The <c>sftp_exposure_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpExposureChanged(AuditLogEventSftpExposureChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_exposure_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpExposureChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpExposureChangedVariant value) =>
+        new SftpExposureChanged(value);
+
+    /// <summary>The <c>sftp_account_created</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpAccountCreated(AuditLogEventSftpAccountCreatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_account_created";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpAccountCreated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpAccountCreatedVariant value) =>
+        new SftpAccountCreated(value);
+
+    /// <summary>The <c>sftp_account_deleted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpAccountDeleted(AuditLogEventSftpAccountDeletedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_account_deleted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpAccountDeleted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpAccountDeletedVariant value) =>
+        new SftpAccountDeleted(value);
+
+    /// <summary>The <c>sftp_account_updated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpAccountUpdated(AuditLogEventSftpAccountUpdatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_account_updated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpAccountUpdated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpAccountUpdatedVariant value) =>
+        new SftpAccountUpdated(value);
+
+    /// <summary>The <c>sftp_key_added</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpKeyAdded(AuditLogEventSftpKeyAddedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_key_added";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpKeyAdded"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpKeyAddedVariant value) => new SftpKeyAdded(value);
+
+    /// <summary>The <c>sftp_key_revoked</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SftpKeyRevoked(AuditLogEventSftpKeyRevokedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sftp_key_revoked";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SftpKeyRevoked"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSftpKeyRevokedVariant value) =>
+        new SftpKeyRevoked(value);
+
+    /// <summary>The <c>virtual_desktop_session</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VirtualDesktopSession(AuditLogEventVirtualDesktopSessionVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "virtual_desktop_session";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VirtualDesktopSession"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVirtualDesktopSessionVariant value) =>
+        new VirtualDesktopSession(value);
+
+    /// <summary>The <c>access_request_created</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestCreated(AuditLogEventAccessRequestCreatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_created";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestCreated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestCreatedVariant value) =>
+        new AccessRequestCreated(value);
+
+    /// <summary>The <c>access_request_approved</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestApproved(AuditLogEventAccessRequestApprovedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_approved";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestApproved"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestApprovedVariant value) =>
+        new AccessRequestApproved(value);
+
+    /// <summary>The <c>access_request_approval_invalidated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestApprovalInvalidated(AuditLogEventAccessRequestApprovalInvalidatedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_approval_invalidated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestApprovalInvalidated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestApprovalInvalidatedVariant value) =>
+        new AccessRequestApprovalInvalidated(value);
+
+    /// <summary>The <c>access_request_rejected</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestRejected(AuditLogEventAccessRequestRejectedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_rejected";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestRejected"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestRejectedVariant value) =>
+        new AccessRequestRejected(value);
+
+    /// <summary>The <c>access_request_cancelled</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestCancelled(AuditLogEventAccessRequestCancelledVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_cancelled";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestCancelled"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestCancelledVariant value) =>
+        new AccessRequestCancelled(value);
+
+    /// <summary>The <c>access_request_expired</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestExpired(AuditLogEventAccessRequestExpiredVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_expired";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestExpired"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestExpiredVariant value) =>
+        new AccessRequestExpired(value);
+
+    /// <summary>The <c>access_request_applied</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestApplied(AuditLogEventAccessRequestAppliedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_applied";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestApplied"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestAppliedVariant value) =>
+        new AccessRequestApplied(value);
+
+    /// <summary>The <c>access_request_apply_failed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestApplyFailed(AuditLogEventAccessRequestApplyFailedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_apply_failed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestApplyFailed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestApplyFailedVariant value) =>
+        new AccessRequestApplyFailed(value);
+
+    /// <summary>The <c>access_request_retried</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestRetried(AuditLogEventAccessRequestRetriedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_retried";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestRetried"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestRetriedVariant value) =>
+        new AccessRequestRetried(value);
+
+    /// <summary>The <c>access_request_escalated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestEscalated(AuditLogEventAccessRequestEscalatedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_escalated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestEscalated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestEscalatedVariant value) =>
+        new AccessRequestEscalated(value);
+
+    /// <summary>The <c>access_request_platform_approved</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestPlatformApproved(AuditLogEventAccessRequestPlatformApprovedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_platform_approved";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestPlatformApproved"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestPlatformApprovedVariant value) =>
+        new AccessRequestPlatformApproved(value);
+
+    /// <summary>The <c>approval_rule_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ApprovalRuleChanged(AuditLogEventApprovalRuleChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "approval_rule_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ApprovalRuleChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventApprovalRuleChangedVariant value) =>
+        new ApprovalRuleChanged(value);
+
+    /// <summary>The <c>temporary_grant_expired</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record TemporaryGrantExpired(AuditLogEventTemporaryGrantExpiredVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "temporary_grant_expired";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="TemporaryGrantExpired"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventTemporaryGrantExpiredVariant value) =>
+        new TemporaryGrantExpired(value);
+
+    /// <summary>The <c>direct_access_change_bypassed_rule</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record DirectAccessChangeBypassedRule(AuditLogEventDirectAccessChangeBypassedRuleVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "direct_access_change_bypassed_rule";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DirectAccessChangeBypassedRule"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventDirectAccessChangeBypassedRuleVariant value) =>
+        new DirectAccessChangeBypassedRule(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -691,6 +978,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "s3_gateway_delegated" => new AuditLogEvent.S3GatewayDelegated(
                 Json.Deserialize<AuditLogEventS3GatewayDelegatedVariant>(root, options)
+            ),
+            "sftp_session" => new AuditLogEvent.SftpSession(
+                Json.Deserialize<AuditLogEventSftpSessionVariant>(root, options)
             ),
             "authz_organization_policy_revoked" => new AuditLogEvent.AuthzOrganizationPolicyRevoked(
                 Json.Deserialize<AuditLogEventAuthzOrganizationPolicyRevokedVariant>(root, options)
@@ -809,6 +1099,69 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "bucket_lifecycle_updated" => new AuditLogEvent.BucketLifecycleUpdated(
                 Json.Deserialize<AuditLogEventBucketLifecycleUpdatedVariant>(root, options)
             ),
+            "sftp_exposure_changed" => new AuditLogEvent.SftpExposureChanged(
+                Json.Deserialize<AuditLogEventSftpExposureChangedVariant>(root, options)
+            ),
+            "sftp_account_created" => new AuditLogEvent.SftpAccountCreated(
+                Json.Deserialize<AuditLogEventSftpAccountCreatedVariant>(root, options)
+            ),
+            "sftp_account_deleted" => new AuditLogEvent.SftpAccountDeleted(
+                Json.Deserialize<AuditLogEventSftpAccountDeletedVariant>(root, options)
+            ),
+            "sftp_account_updated" => new AuditLogEvent.SftpAccountUpdated(
+                Json.Deserialize<AuditLogEventSftpAccountUpdatedVariant>(root, options)
+            ),
+            "sftp_key_added" => new AuditLogEvent.SftpKeyAdded(
+                Json.Deserialize<AuditLogEventSftpKeyAddedVariant>(root, options)
+            ),
+            "sftp_key_revoked" => new AuditLogEvent.SftpKeyRevoked(
+                Json.Deserialize<AuditLogEventSftpKeyRevokedVariant>(root, options)
+            ),
+            "virtual_desktop_session" => new AuditLogEvent.VirtualDesktopSession(
+                Json.Deserialize<AuditLogEventVirtualDesktopSessionVariant>(root, options)
+            ),
+            "access_request_created" => new AuditLogEvent.AccessRequestCreated(
+                Json.Deserialize<AuditLogEventAccessRequestCreatedVariant>(root, options)
+            ),
+            "access_request_approved" => new AuditLogEvent.AccessRequestApproved(
+                Json.Deserialize<AuditLogEventAccessRequestApprovedVariant>(root, options)
+            ),
+            "access_request_approval_invalidated" => new AuditLogEvent.AccessRequestApprovalInvalidated(
+                Json.Deserialize<AuditLogEventAccessRequestApprovalInvalidatedVariant>(root, options)
+            ),
+            "access_request_rejected" => new AuditLogEvent.AccessRequestRejected(
+                Json.Deserialize<AuditLogEventAccessRequestRejectedVariant>(root, options)
+            ),
+            "access_request_cancelled" => new AuditLogEvent.AccessRequestCancelled(
+                Json.Deserialize<AuditLogEventAccessRequestCancelledVariant>(root, options)
+            ),
+            "access_request_expired" => new AuditLogEvent.AccessRequestExpired(
+                Json.Deserialize<AuditLogEventAccessRequestExpiredVariant>(root, options)
+            ),
+            "access_request_applied" => new AuditLogEvent.AccessRequestApplied(
+                Json.Deserialize<AuditLogEventAccessRequestAppliedVariant>(root, options)
+            ),
+            "access_request_apply_failed" => new AuditLogEvent.AccessRequestApplyFailed(
+                Json.Deserialize<AuditLogEventAccessRequestApplyFailedVariant>(root, options)
+            ),
+            "access_request_retried" => new AuditLogEvent.AccessRequestRetried(
+                Json.Deserialize<AuditLogEventAccessRequestRetriedVariant>(root, options)
+            ),
+            "access_request_escalated" => new AuditLogEvent.AccessRequestEscalated(
+                Json.Deserialize<AuditLogEventAccessRequestEscalatedVariant>(root, options)
+            ),
+            "access_request_platform_approved" => new AuditLogEvent.AccessRequestPlatformApproved(
+                Json.Deserialize<AuditLogEventAccessRequestPlatformApprovedVariant>(root, options)
+            ),
+            "approval_rule_changed" => new AuditLogEvent.ApprovalRuleChanged(
+                Json.Deserialize<AuditLogEventApprovalRuleChangedVariant>(root, options)
+            ),
+            "temporary_grant_expired" => new AuditLogEvent.TemporaryGrantExpired(
+                Json.Deserialize<AuditLogEventTemporaryGrantExpiredVariant>(root, options)
+            ),
+            "direct_access_change_bypassed_rule" => new AuditLogEvent.DirectAccessChangeBypassedRule(
+                Json.Deserialize<AuditLogEventDirectAccessChangeBypassedRuleVariant>(root, options)
+            ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -845,6 +1198,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.S3GatewayDelegated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpSession variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AuthzOrganizationPolicyRevoked variant:
@@ -962,6 +1318,69 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.BucketLifecycleUpdated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpExposureChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpAccountCreated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpAccountDeleted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpAccountUpdated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpKeyAdded variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SftpKeyRevoked variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VirtualDesktopSession variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestCreated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestApproved variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestApprovalInvalidated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestRejected variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestCancelled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestExpired variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestApplied variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestApplyFailed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestRetried variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestEscalated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestPlatformApproved variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ApprovalRuleChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.TemporaryGrantExpired variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.DirectAccessChangeBypassedRule variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

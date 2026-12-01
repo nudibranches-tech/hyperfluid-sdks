@@ -19,9 +19,10 @@ import java.util.Objects;
 
 /**
  * One point of the consumption-over-time series, for a single model. <code>ts</code> is the bucket
- * timestamp (unix secs) — the hour start for the History rollup, the step end for Realtime. A
- * bucket carries one point per model that saw traffic, so the chart can draw a series per model; a
- * model with no usage in a bucket is simply absent from it.
+ * timestamp (unix secs): the bucket start for History, the step end for Realtime. The bucket width
+ * is in the <code>x-usage-step-seconds</code> response header. A bucket carries one point per model
+ * that saw traffic, so the chart can draw a series per model; a model with no usage in a bucket is
+ * simply absent from it.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

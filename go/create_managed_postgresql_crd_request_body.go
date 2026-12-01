@@ -47,6 +47,24 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 
 	Pitr *PitrRequest `json:"pitr,omitempty"`
 
+	// The placement group to run in (ADR-0070), `shared-pool` included: id
+	// from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
+	// the defaults, resolved by the platform when the database is created and
+	// never written into it. The instances and the connection pooler run
+	// there; import and backup jobs run where the scheduler puts them. A
+	// group that does not exist or that the organization may not use is
+	// refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would
+	// land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+	PlacementGroup *string `json:"placement_group,omitempty"`
+
+	// ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+	// this database open `hfctl port-forward` tunnels to its PostgreSQL port.
+	// Absent is off, and the field stays absent in the resource: it is never
+	// defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+	// platform administrator keeps the `managed_postgresql_port_forward`
+	// security rule off.
+	PortForward *bool `json:"port_forward,omitempty"`
+
 	Restore *RestoreFromBackup `json:"restore,omitempty"`
 
 	// Storage capacity in GB (1-30)
@@ -82,7 +100,7 @@ func (v *CreateManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "extensions", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version", "volume_backend")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "extensions", "name", "node_tier", "pitr", "placement_group", "port_forward", "restore", "storage_capacity", "tags", "version", "volume_backend")
 	return nil
 }
 

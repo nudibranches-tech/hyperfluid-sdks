@@ -76,6 +76,14 @@ public final class VolumeResponse {
     @JsonProperty("updated_at")
     private OffsetDateTime updatedAt;
 
+    @JsonProperty("volume_backup_enabled")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> volumeBackupEnabled = JsonField.missing();
+
+    @JsonProperty("volume_backup_target")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackupTarget = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private VolumeResponse() {}
@@ -95,6 +103,8 @@ public final class VolumeResponse {
         this.phase = builder.phase;
         this.sizeGib = builder.sizeGib;
         this.updatedAt = builder.updatedAt;
+        this.volumeBackupEnabled = builder.volumeBackupEnabled;
+        this.volumeBackupTarget = builder.volumeBackupTarget;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -128,6 +138,8 @@ public final class VolumeResponse {
         builder.phase = phase;
         builder.sizeGib = sizeGib;
         builder.updatedAt = updatedAt;
+        builder.volumeBackupEnabled = volumeBackupEnabled;
+        builder.volumeBackupTarget = volumeBackupTarget;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -260,6 +272,25 @@ public final class VolumeResponse {
     }
 
     /**
+     * Whether the volume is backed up (<code>spec.volumeBackup</code>). Set by the single-volume
+     * read and the patch only; <code>null</code> in lists or when the resource could not be read.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> volumeBackupEnabled() {
+        return volumeBackupEnabled.asOptional();
+    }
+
+    /**
+     * The backup target (its name) the volume's points go to, <code>null</code> for the platform's.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackupTarget() {
+        return volumeBackupTarget.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -301,6 +332,8 @@ public final class VolumeResponse {
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(sizeGib, that.sizeGib)
                 && Objects.equals(updatedAt, that.updatedAt)
+                && Objects.equals(volumeBackupEnabled, that.volumeBackupEnabled)
+                && Objects.equals(volumeBackupTarget, that.volumeBackupTarget)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -321,6 +354,8 @@ public final class VolumeResponse {
                 phase,
                 sizeGib,
                 updatedAt,
+                volumeBackupEnabled,
+                volumeBackupTarget,
                 additionalProperties);
     }
 
@@ -355,6 +390,10 @@ public final class VolumeResponse {
                 + sizeGib
                 + ", updatedAt="
                 + updatedAt
+                + ", volumeBackupEnabled="
+                + volumeBackupEnabled
+                + ", volumeBackupTarget="
+                + volumeBackupTarget
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -376,6 +415,8 @@ public final class VolumeResponse {
         private HfVolumePhase phase;
         private Integer sizeGib;
         private OffsetDateTime updatedAt;
+        private JsonField<Boolean> volumeBackupEnabled = JsonField.missing();
+        private JsonField<String> volumeBackupTarget = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -532,6 +573,31 @@ public final class VolumeResponse {
          */
         public Builder updatedAt(OffsetDateTime updatedAt) {
             this.updatedAt = updatedAt;
+            return this;
+        }
+
+        /**
+         * Whether the volume is backed up (<code>spec.volumeBackup</code>). Set by the
+         * single-volume read and the patch only; <code>null</code> in lists or when the resource
+         * could not be read.
+         *
+         * @param volumeBackupEnabled the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupEnabled(Boolean volumeBackupEnabled) {
+            this.volumeBackupEnabled = JsonField.ofNullable(volumeBackupEnabled);
+            return this;
+        }
+
+        /**
+         * The backup target (its name) the volume's points go to, <code>null</code> for the
+         * platform's.
+         *
+         * @param volumeBackupTarget the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupTarget(String volumeBackupTarget) {
+            this.volumeBackupTarget = JsonField.ofNullable(volumeBackupTarget);
             return this;
         }
 

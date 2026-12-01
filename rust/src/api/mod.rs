@@ -34,6 +34,9 @@ pub use bytes::Bytes;
 pub type ErrorBody = crate::models::ApiErrorBody;
 
 mod accept_invitation;
+mod access_requests;
+mod access_requests_approval_rules;
+mod access_requests_requests;
 mod account;
 mod agent_verdicts;
 mod ai_agents;
@@ -166,6 +169,7 @@ mod managed_postgre_sq_ls;
 mod managed_postgre_sq_ls_harbors;
 mod managed_postgre_sq_ls_harbors_managed_postgresqls;
 mod managed_postgre_sq_ls_managed_postgresqls;
+mod managed_postgre_sq_ls_managed_postgresqls_crd;
 mod managed_postgre_sq_ls_managed_postgresqls_extensions;
 mod managed_postgre_sql_users;
 mod managed_postgresql_backups;
@@ -210,6 +214,8 @@ mod petite_requete;
 mod pipelines;
 mod pipelines_runs;
 mod pipelines_stats_api;
+mod placement_groups;
+mod placement_groups_defaults;
 mod postgresql_create_postgresql_data_container;
 mod postgresql_get_postgresql_data_container;
 mod quotas;
@@ -243,6 +249,7 @@ mod service_accounts;
 mod service_accounts_attributes;
 mod service_accounts_crd;
 mod service_links;
+mod sftp;
 mod shared_models;
 mod super_catalog_exposure_handlers;
 mod super_catalog_handlers;
@@ -262,6 +269,7 @@ mod trino_connectors;
 mod unified_catalog;
 mod user_attributes;
 mod verify_signup_request;
+mod virtual_desktops;
 mod virtual_machine_users;
 mod virtual_machines;
 mod virtual_machines_disks;
@@ -277,6 +285,9 @@ mod workstation_templates;
 
 pub use self::{
     accept_invitation::AcceptInvitation,
+    access_requests::AccessRequests,
+    access_requests_approval_rules::AccessRequestsApprovalRules,
+    access_requests_requests::{AccessRequestsRequests, AccessRequestsRequestsListMineOptions},
     account::Account,
     agent_verdicts::AgentVerdicts,
     ai_agents::AiAgents,
@@ -475,6 +486,7 @@ pub use self::{
     managed_postgre_sq_ls_managed_postgresqls::{
         ManagedPostgreSqLsManagedPostgresqls, ManagedPostgreSqLsManagedPostgresqlsListLogsOptions,
     },
+    managed_postgre_sq_ls_managed_postgresqls_crd::ManagedPostgreSqLsManagedPostgresqlsCrd,
     managed_postgre_sq_ls_managed_postgresqls_extensions::ManagedPostgreSqLsManagedPostgresqlsExtensions,
     managed_postgre_sql_users::ManagedPostgreSqlUsers,
     managed_postgresql_backups::{
@@ -586,6 +598,8 @@ pub use self::{
     },
     pipelines_runs::{PipelinesRuns, PipelinesRunsListLogsOptions},
     pipelines_stats_api::{PipelinesStatsApi, PipelinesStatsApiGetPipelinesStatsOptions},
+    placement_groups::{PlacementGroups, PlacementGroupsListOptions},
+    placement_groups_defaults::PlacementGroupsDefaults,
     postgresql_create_postgresql_data_container::PostgresqlCreatePostgresqlDataContainer,
     postgresql_get_postgresql_data_container::PostgresqlGetPostgresqlDataContainer,
     quotas::Quotas,
@@ -629,6 +643,7 @@ pub use self::{
     service_accounts_attributes::ServiceAccountsAttributes,
     service_accounts_crd::ServiceAccountsCrd,
     service_links::ServiceLinks,
+    sftp::Sftp,
     shared_models::SharedModels,
     super_catalog_exposure_handlers::SuperCatalogExposureHandlers,
     super_catalog_handlers::SuperCatalogHandlers,
@@ -647,7 +662,10 @@ pub use self::{
     terraform_registry::TerraformRegistry,
     token_usage::{
         TokenUsage, TokenUsageListByModelOptions, TokenUsageListByPrincipalOptions,
-        TokenUsageRetrieveReportOptions, TokenUsageRetrieveSummaryOptions,
+        TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions,
+        TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions,
+        TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions,
+        TokenUsageRetrieveSummaryOptions,
     },
     token_usage_timeseries::{
         TokenUsageTimeseries, TokenUsageTimeseriesListByModelOptions,
@@ -657,11 +675,12 @@ pub use self::{
     unified_catalog::{UnifiedCatalog, UnifiedCatalogRetrieveOptions},
     user_attributes::UserAttributes,
     verify_signup_request::VerifySignupRequest,
+    virtual_desktops::VirtualDesktops,
     virtual_machine_users::{
         VirtualMachineUsers, VirtualMachineUsersListOrganizationVirtualMachineUsersOptions,
     },
     virtual_machines::{VirtualMachines, VirtualMachinesListOptions},
-    virtual_machines_disks::VirtualMachinesDisks,
+    virtual_machines_disks::{VirtualMachinesDisks, VirtualMachinesDisksDetachOptions},
     volume_backends::{VolumeBackends, VolumeBackendsListOptions},
     volume_backups::{
         VolumeBackups, VolumeBackupsListOptions,

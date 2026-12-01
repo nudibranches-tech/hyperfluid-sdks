@@ -41,7 +41,7 @@ async fn retrieve_organization_sapience_credits_ledger() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"lines":[{"amount_micro_credits":-9007199254740993,"balance_after_micro_credits":9007199254740993,"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","kind":"sample"}],"total":9007199254740993}"#,
+        r#"{"lines":[{"amount_micro_credits":-9007199254740993,"balance_after_micro_credits":9007199254740993,"created_at":"2024-03-15T10:30:45.123+02:00","id":"00000000-0000-0000-0000-000000000000","kind":"sample"}],"total":9007199254740993}"#,
     );
     client
         .llm_credits()

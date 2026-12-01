@@ -12,6 +12,21 @@ type HfKeyValueCacheCrdSpecResponse struct {
 
 	MaxmemoryPolicy *string `json:"maxmemory_policy,omitempty"`
 
+	// Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
+	// cache: principals holding `hf_key_value_cache:port_forward` on it can
+	// open a tunnel to its port. Tunnels open only while the platform's rules
+	// allow them too (`port_forward_allowed`). Absent (an older console)
+	// reads as off.
+	PortForward *bool `json:"port_forward,omitempty"`
+
+	// Whether the platform allows port forwarding for this cache's
+	// organization: the effective `key_value_caches_port_forward` security
+	// rule, which folds in the platform-wide `port_forward` rule and the
+	// availability. Off means a platform administrator must allow it before
+	// the owner's flag (`port_forward`) can take effect. Read-only, never
+	// accepted as input.
+	PortForwardAllowed *bool `json:"port_forward_allowed,omitempty"`
+
 	Resources *ResourceRequirementsSpec `json:"resources,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -29,7 +44,7 @@ func (v *HfKeyValueCacheCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "image", "maxmemory", "maxmemory_policy", "resources")
+	v.ExtraFields = extraFields(fields, "image", "maxmemory", "maxmemory_policy", "port_forward", "port_forward_allowed", "resources")
 	return nil
 }
 

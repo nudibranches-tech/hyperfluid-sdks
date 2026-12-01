@@ -75,6 +75,10 @@ public sealed partial record ContainerAppResponse
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
 
+    /// <summary>The <c>placement</c> property.</summary>
+    [JsonPropertyName("placement")]
+    public WorkloadPlacementView? Placement { get; init; }
+
     /// <summary>The <c>ram_mib</c> property.</summary>
     [JsonPropertyName("ram_mib")]
     public required int RamMib { get; init; }
@@ -137,6 +141,7 @@ public sealed partial record ContainerAppResponse
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
+        && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(RamMib, other.RamMib)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
@@ -166,6 +171,7 @@ public sealed partial record ContainerAppResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
+        hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(RamMib));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));

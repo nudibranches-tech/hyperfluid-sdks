@@ -121,9 +121,17 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<PersistenceInput>> persistence = JsonField.missing();
 
+    @JsonProperty("placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PlacementEditDto> placement = JsonField.missing();
+
     @JsonProperty("port")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> port = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
 
     @JsonProperty("ports")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -181,7 +189,9 @@ public final class PatchContainerAppCrdRequestBody {
         this.initContainers = builder.initContainers.map(Utils::copyList);
         this.metrics = builder.metrics;
         this.persistence = builder.persistence.map(Utils::copyList);
+        this.placement = builder.placement;
         this.port = builder.port;
+        this.portForward = builder.portForward;
         this.ports = builder.ports.map(Utils::copyList);
         this.replicas = builder.replicas;
         this.resourceMode = builder.resourceMode;
@@ -231,7 +241,9 @@ public final class PatchContainerAppCrdRequestBody {
         builder.initContainers = initContainers.map(Utils::mutableList);
         builder.metrics = metrics;
         builder.persistence = persistence.map(Utils::mutableList);
+        builder.placement = placement;
         builder.port = port;
+        builder.portForward = portForward;
         builder.ports = ports.map(Utils::mutableList);
         builder.replicas = replicas;
         builder.resourceMode = resourceMode;
@@ -488,6 +500,15 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PlacementEditDto> placement() {
+        return placement.asOptional();
+    }
+
+    /**
      * **Deprecated — use <code>ports</code>.** On an app without <code>ports</code> it becomes the
      * app's single <code>http</code> port; once the app has <code>ports</code> it is ignored. It is
      * never written to the CR itself.
@@ -496,6 +517,20 @@ public final class PatchContainerAppCrdRequestBody {
      */
     public Optional<Integer> port() {
         return port.asOptional();
+    }
+
+    /**
+     * Turn port forwarding (ADR-0062) on (<code>true</code>) or off (<code>false</code>) for this
+     * app: while on, principals holding <code>container_app:port_forward</code> on it can open
+     * tunnels to its TCP ports with <code>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>.
+     * Omit to leave it unchanged. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED
+     * </code> while the platform keeps the <code>container_apps_port_forward</code> rule off, and
+     * with 400 for an app that backs a dev workstation; <code>false</code> is always accepted.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
     }
 
     /**
@@ -617,7 +652,9 @@ public final class PatchContainerAppCrdRequestBody {
                 && Objects.equals(initContainers, that.initContainers)
                 && Objects.equals(metrics, that.metrics)
                 && Objects.equals(persistence, that.persistence)
+                && Objects.equals(placement, that.placement)
                 && Objects.equals(port, that.port)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(ports, that.ports)
                 && Objects.equals(replicas, that.replicas)
                 && Objects.equals(resourceMode, that.resourceMode)
@@ -654,7 +691,9 @@ public final class PatchContainerAppCrdRequestBody {
                 initContainers,
                 metrics,
                 persistence,
+                placement,
                 port,
+                portForward,
                 ports,
                 replicas,
                 resourceMode,
@@ -714,8 +753,12 @@ public final class PatchContainerAppCrdRequestBody {
                 + metrics
                 + ", persistence="
                 + persistence
+                + ", placement="
+                + placement
                 + ", port="
                 + port
+                + ", portForward="
+                + portForward
                 + ", ports="
                 + ports
                 + ", replicas="
@@ -760,7 +803,9 @@ public final class PatchContainerAppCrdRequestBody {
         private JsonField<List<InitContainerInput>> initContainers = JsonField.missing();
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
         private JsonField<List<PersistenceInput>> persistence = JsonField.missing();
+        private JsonField<PlacementEditDto> placement = JsonField.missing();
         private JsonField<Integer> port = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<List<ContainerAppPortInput>> ports = JsonField.missing();
         private JsonField<Integer> replicas = JsonField.missing();
         private JsonField<ResourceMode> resourceMode = JsonField.missing();
@@ -1194,6 +1239,17 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
+         * The {@code placement} property.
+         *
+         * @param placement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placement(PlacementEditDto placement) {
+            this.placement = JsonField.ofNullable(placement);
+            return this;
+        }
+
+        /**
          * **Deprecated — use <code>ports</code>.** On an app without <code>ports</code> it becomes
          * the app's single <code>http</code> port; once the app has <code>ports</code> it is
          * ignored. It is never written to the CR itself.
@@ -1203,6 +1259,23 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder port(Integer port) {
             this.port = JsonField.ofNullable(port);
+            return this;
+        }
+
+        /**
+         * Turn port forwarding (ADR-0062) on (<code>true</code>) or off (<code>false</code>) for
+         * this app: while on, principals holding <code>container_app:port_forward</code> on it can
+         * open tunnels to its TCP ports with <code>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;
+         * </code>. Omit to leave it unchanged. <code>true</code> is refused with 403 <code>
+         * PORT_FORWARD_DISABLED</code> while the platform keeps the <code>
+         * container_apps_port_forward</code> rule off, and with 400 for an app that backs a dev
+         * workstation; <code>false</code> is always accepted.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

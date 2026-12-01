@@ -8,6 +8,9 @@ import "encoding/json"
 //
 // Token totals grouped by model.
 type ModelUsage struct {
+	// Seconds of audio this model transcribed in the window.
+	AudioSeconds int64 `json:"audio_seconds"`
+
 	// Decisions this model answered in the window.
 	Decisions int64 `json:"decisions"`
 
@@ -30,11 +33,11 @@ func (v *ModelUsage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ModelUsage", "decisions", "input_tokens", "model", "output_tokens", "request_count")
+	fields, err := objectFields(data, "ModelUsage", "audio_seconds", "decisions", "input_tokens", "model", "output_tokens", "request_count")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "decisions", "input_tokens", "model", "output_tokens", "request_count")
+	v.ExtraFields = extraFields(fields, "audio_seconds", "decisions", "input_tokens", "model", "output_tokens", "request_count")
 	return nil
 }
 

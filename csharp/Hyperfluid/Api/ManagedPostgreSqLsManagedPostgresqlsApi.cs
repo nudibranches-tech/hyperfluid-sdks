@@ -18,6 +18,9 @@ public interface IManagedPostgreSqLsManagedPostgresqlsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>crd</c> operations.</summary>
+    IManagedPostgreSqLsManagedPostgresqlsCrdApi Crd { get; }
+
     /// <summary>The <c>extensions</c> operations.</summary>
     IManagedPostgreSqLsManagedPostgresqlsExtensionsApi Extensions { get; }
 
@@ -32,57 +35,6 @@ public interface IManagedPostgreSqLsManagedPostgresqlsApi
     Task<ManagedPostgresqlResponse> RetrieveAsync(
         Guid organizationId,
         Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ManagedPostgresqlCrdSpecResponse> RetrieveCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="patchManagedPostgresqlCrdRequestBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task UpdateCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        PatchManagedPostgresqlCrdRequestBody patchManagedPostgresqlCrdRequestBody,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -109,6 +61,9 @@ public interface IManagedPostgreSqLsManagedPostgresqlsApi
 /// <summary>The <c>managed_postgre_sq_ls.managed_postgresqls</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse
 {
+    /// <summary>The <c>crd</c> operations, returning the status and headers of the response with its body.</summary>
+    IManagedPostgreSqLsManagedPostgresqlsCrdApiWithRawResponse Crd { get; }
+
     /// <summary>The <c>extensions</c> operations, returning the status and headers of the response with its body.</summary>
     IManagedPostgreSqLsManagedPostgresqlsExtensionsApiWithRawResponse Extensions { get; }
 
@@ -120,44 +75,6 @@ public interface IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse
     Task<ApiResponse<ManagedPostgresqlResponse>> RetrieveAsync(
         Guid organizationId,
         Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IManagedPostgreSqLsManagedPostgresqlsApi.RetrieveCrdAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<ManagedPostgresqlCrdSpecResponse>> RetrieveCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IManagedPostgreSqLsManagedPostgresqlsApi.DeleteCrdAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IManagedPostgreSqLsManagedPostgresqlsApi.UpdateCrdAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="patchManagedPostgresqlCrdRequestBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> UpdateCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        PatchManagedPostgresqlCrdRequestBody patchManagedPostgresqlCrdRequestBody,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -183,6 +100,7 @@ public sealed partial class ManagedPostgreSqLsManagedPostgresqlsApi : IManagedPo
     internal ManagedPostgreSqLsManagedPostgresqlsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Crd = new(transport);
         Extensions = new(transport);
     }
 
@@ -191,6 +109,11 @@ public sealed partial class ManagedPostgreSqLsManagedPostgresqlsApi : IManagedPo
 
     IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse IManagedPostgreSqLsManagedPostgresqlsApi.WithRawResponse =>
         WithRawResponse;
+
+    /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApi.Crd"/>
+    public ManagedPostgreSqLsManagedPostgresqlsCrdApi Crd { get; }
+
+    IManagedPostgreSqLsManagedPostgresqlsCrdApi IManagedPostgreSqLsManagedPostgresqlsApi.Crd => Crd;
 
     /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApi.Extensions"/>
     public ManagedPostgreSqLsManagedPostgresqlsExtensionsApi Extensions { get; }
@@ -211,44 +134,6 @@ public sealed partial class ManagedPostgreSqLsManagedPostgresqlsApi : IManagedPo
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<ManagedPostgresqlCrdSpecResponse> RetrieveCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveCrdAsync(organizationId, instanceId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteCrdAsync(organizationId, instanceId, requestOptions, cancellationToken);
-
-    /// <inheritdoc/>
-    public Task UpdateCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        PatchManagedPostgresqlCrdRequestBody patchManagedPostgresqlCrdRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) =>
-        WithRawResponse.UpdateCrdAsync(
-            organizationId,
-            instanceId,
-            patchManagedPostgresqlCrdRequestBody,
-            requestOptions,
-            cancellationToken
-        );
 
     /// <inheritdoc/>
     public async Task<EventStream> ListLogsAsync(
@@ -275,8 +160,15 @@ public sealed class ManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse
     internal ManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Crd = new(transport);
         Extensions = new(transport);
     }
+
+    /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse.Crd"/>
+    public ManagedPostgreSqLsManagedPostgresqlsCrdApiWithRawResponse Crd { get; }
+
+    IManagedPostgreSqLsManagedPostgresqlsCrdApiWithRawResponse IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse.Crd =>
+        Crd;
 
     /// <inheritdoc cref="IManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse.Extensions"/>
     public ManagedPostgreSqLsManagedPostgresqlsExtensionsApiWithRawResponse Extensions { get; }
@@ -323,130 +215,6 @@ public sealed class ManagedPostgreSqLsManagedPostgresqlsApiWithRawResponse
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<ManagedPostgresqlCrdSpecResponse>> RetrieveCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var instanceIdSegment = ApiRequest.EncodePathParam(
-            "instance_id",
-            instanceId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/managed-postgresqls/{instanceIdSegment}/crd",
-            "managed_postgre_sq_ls_managed_postgresqls.retrieve_crd"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.ManagedPostgresqlCrdSpecResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var instanceIdSegment = ApiRequest.EncodePathParam(
-            "instance_id",
-            instanceId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/organizations/{organizationIdSegment}/managed-postgresqls/{instanceIdSegment}/crd",
-            "managed_postgre_sq_ls_managed_postgresqls.delete_crd"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> UpdateCrdAsync(
-        Guid organizationId,
-        Guid instanceId,
-        PatchManagedPostgresqlCrdRequestBody patchManagedPostgresqlCrdRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(patchManagedPostgresqlCrdRequestBody);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var instanceIdSegment = ApiRequest.EncodePathParam(
-            "instance_id",
-            instanceId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Patch,
-            $"/api/v1/organizations/{organizationIdSegment}/managed-postgresqls/{instanceIdSegment}/crd",
-            "managed_postgre_sq_ls_managed_postgresqls.update_crd"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(
-            patchManagedPostgresqlCrdRequestBody,
-            HyperfluidJsonContext.Default.PatchManagedPostgresqlCrdRequestBody
-        );
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>

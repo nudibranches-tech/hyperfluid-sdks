@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"encoding/json"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -18,6 +19,10 @@ import (
 type AccessBinding struct {
 	// `"allow"` | `"deny"`.
 	Effect string `json:"effect"`
+
+	// When set, the binding is temporary and ends at this instant.
+	// RFC 3339 timestamp.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
 	// The `grants` row id — pass to the delete-grant endpoint to revoke.
 	GrantID uuid.UUID `json:"grant_id"`
@@ -56,6 +61,9 @@ type AccessBinding struct {
 	// The resource path the binding is scoped to (matches the query `scope_path`).
 	ScopePath *string `json:"scope_path,omitempty"`
 
+	// The access request (ADR-0077) that produced the binding, if any.
+	SourceRequestID *uuid.UUID `json:"source_request_id,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -71,7 +79,7 @@ func (v *AccessBinding) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "effect", "grant_id", "inherited", "permission_id", "permission_key", "principal_id", "principal_name", "principal_type", "resource_uuid", "role_id", "role_name", "scope_path")
+	v.ExtraFields = extraFields(fields, "effect", "expires_at", "grant_id", "inherited", "permission_id", "permission_key", "principal_id", "principal_name", "principal_type", "resource_uuid", "role_id", "role_name", "scope_path", "source_request_id")
 	return nil
 }
 

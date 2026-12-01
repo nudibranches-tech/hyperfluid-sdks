@@ -1,14 +1,20 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BifrostTopRowDto, BifrostTopRowDtoSerializer } from "./bifrostTopRowDto.js";
-import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 import { type TopDimension, TopDimensionSerializer } from "./topDimension.js";
 
 export interface BifrostTopResponse {
   dimension: TopDimension | (string & {});
   end: number;
-  range: MetricsRange | (string & {});
+  /** The preset read (`1h`…), or `custom` for an explicit `from`/`to`. */
+  range: string;
   rows: BifrostTopRowDto[];
   start: number;
 }
@@ -24,7 +30,7 @@ export const BifrostTopResponseSerializer = {
         decodePath(path, "dimension")
       ),
       end: decodeInteger(json["end"], path, "end"),
-      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      range: decodeString(json["range"], path, "range"),
       rows: decodeList(json["rows"], path, "rows", (item: any, p: string, i: number) =>
         BifrostTopRowDtoSerializer.parse(item, decodePath(p, i))
       ),
@@ -37,7 +43,7 @@ export const BifrostTopResponseSerializer = {
       ...extraProperties(value, ["dimension", "end", "range", "rows", "start"]),
       dimension: TopDimensionSerializer.serialize(value.dimension),
       end: value.end,
-      range: MetricsRangeSerializer.serialize(value.range),
+      range: value.range,
       rows: value.rows.map((item: any) => BifrostTopRowDtoSerializer.serialize(item)),
       start: value.start,
     };

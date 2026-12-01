@@ -91,7 +91,7 @@ public final class ResourceMetricsResponse {
     }
 
     /**
-     * The {@code end} property.
+     * End of the window read, unix seconds.
      *
      * @return the value, never null
      */
@@ -109,7 +109,8 @@ public final class ResourceMetricsResponse {
     }
 
     /**
-     * The {@code range} property.
+     * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, never null
      */
@@ -136,7 +137,7 @@ public final class ResourceMetricsResponse {
     }
 
     /**
-     * The {@code start} property.
+     * Start of the window read, unix seconds.
      *
      * @return the value, never null
      */
@@ -240,7 +241,7 @@ public final class ResourceMetricsResponse {
         private Builder() {}
 
         /**
-         * The {@code end} property.
+         * End of the window read, unix seconds.
          *
          * @param end the value
          * @return this builder
@@ -276,7 +277,8 @@ public final class ResourceMetricsResponse {
         }
 
         /**
-         * The {@code range} property.
+         * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from
+         * </code>/<code>to</code>.
          *
          * @param range the value
          * @return this builder
@@ -309,7 +311,7 @@ public final class ResourceMetricsResponse {
         }
 
         /**
-         * The {@code start} property.
+         * Start of the window read, unix seconds.
          *
          * @param start the value
          * @return this builder

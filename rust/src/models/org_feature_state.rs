@@ -4,6 +4,12 @@ use super::org_feature::OrgFeature;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct OrgFeatureState {
+    /// Whether this deployment ships the product at all: its own Helm switch
+    /// and every switch of what it requires, transitively, are on. A product
+    /// that is not `available` cannot be requested (`FEATURE_UNAVAILABLE`);
+    /// one that is `available` but not `enabled` can (ADR-0077).
+    pub available: bool,
+
     pub enabled: bool,
 
     pub feature: OrgFeature,
@@ -15,8 +21,9 @@ pub struct OrgFeatureState {
 impl OrgFeatureState {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(enabled: bool, feature: impl Into<OrgFeature>) -> Self {
+    pub fn new(available: bool, enabled: bool, feature: impl Into<OrgFeature>) -> Self {
         Self {
+            available,
             enabled,
             feature: feature.into(),
             extra: serde_json::Map::new(),
@@ -27,12 +34,14 @@ impl OrgFeatureState {
 impl crate::models::codec::Decode for OrgFeatureState {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("enabled")?;
-        let field_1 = fields.required("feature")?;
+        let field_0 = fields.required("available")?;
+        let field_1 = fields.required("enabled")?;
+        let field_2 = fields.required("feature")?;
         let rest = fields.rest()?;
         Ok(Self {
-            enabled: field_0,
-            feature: field_1,
+            available: field_0,
+            enabled: field_1,
+            feature: field_2,
             extra: rest,
         })
     }
@@ -43,6 +52,7 @@ impl crate::models::codec::Encode for OrgFeatureState {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        out.put("available", &self.available)?;
         out.put("enabled", &self.enabled)?;
         out.put("feature", &self.feature)?;
         crate::models::codec::flatten(out, &self.extra)

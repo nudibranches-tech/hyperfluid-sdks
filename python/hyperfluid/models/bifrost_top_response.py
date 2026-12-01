@@ -8,7 +8,6 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .bifrost_top_row_dto import BifrostTopRowDto
-    from .metrics_range import MetricsRange
     from .top_dimension import TopDimension
 
 
@@ -20,7 +19,8 @@ class BifrostTopResponse(BaseModel):
 
     end: int
 
-    range: MetricsRange
+    range: str
+    """The preset read (`1h`…), or `custom` for an explicit `from`/`to`."""
 
     rows: list[BifrostTopRowDto]
 

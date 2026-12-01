@@ -85,9 +85,25 @@ pub struct CreateContainerAppCrdRequestBody {
     /// immutable after creation in v1 — volume expansion is not yet supported.
     pub persistence: Option<Vec<PersistenceInput>>,
 
+    /// The placement group to run in (ADR-0070), `shared-pool` included: id
+    /// from `GET .../placement-groups?product=ContainerApp`. Absent takes the
+    /// defaults, resolved by the platform when the app is created and never
+    /// written into the app. A group that does not exist or that the
+    /// organization may not use is refused with 422
+    /// `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not
+    /// serving the group with 422 `STORAGE_NOT_SERVING`.
+    pub placement_group: Option<Option<String>>,
+
     /// **Deprecated — use `ports`.** With `ports` omitted, it becomes the
     /// app's single `http` port; it is never written to the CR itself.
     pub port: Option<Option<i32>>,
+
+    /// Port forwarding (ADR-0062): `true` lets principals holding
+    /// `container_app:port_forward` on this app open tunnels to its TCP ports
+    /// with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
+    /// it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+    /// platform administrator keeps the `container_apps_port_forward` rule off.
+    pub port_forward: Option<Option<bool>>,
 
     /// Ports the container listens on. When present this replaces `port`.
     /// Omitted along with `port`, or empty, the app listens on no port, which
@@ -148,7 +164,9 @@ impl CreateContainerAppCrdRequestBody {
             metrics: None,
             name: name.into(),
             persistence: None,
+            placement_group: None,
             port: None,
+            port_forward: None,
             ports: None,
             replicas: None,
             resource_mode: None,
@@ -350,6 +368,20 @@ impl CreateContainerAppCrdRequestBody {
         self
     }
 
+    /// Sets `placement_group`.
+    #[must_use]
+    pub fn placement_group(mut self, placement_group: impl Into<String>) -> Self {
+        self.placement_group = Some(Some(placement_group.into()));
+        self
+    }
+
+    /// Sends `placement_group` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_placement_group(mut self) -> Self {
+        self.placement_group = Some(None);
+        self
+    }
+
     /// Sets `port`.
     #[must_use]
     pub fn port(mut self, port: impl Into<i32>) -> Self {
@@ -361,6 +393,20 @@ impl CreateContainerAppCrdRequestBody {
     #[must_use]
     pub fn clear_port(mut self) -> Self {
         self.port = Some(None);
+        self
+    }
+
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
         self
     }
 
@@ -480,15 +526,17 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
         let field_18 = fields.nullable("metrics")?;
         let field_19 = fields.required("name")?;
         let field_20 = fields.optional("persistence")?;
-        let field_21 = fields.nullable("port")?;
-        let field_22 = fields.nullable("ports")?;
-        let field_23 = fields.optional("replicas")?;
-        let field_24 = fields.nullable("resource_mode")?;
-        let field_25 = fields.nullable("resource_tier")?;
-        let field_26 = fields.optional("secret_refs")?;
-        let field_27 = fields.nullable("slug")?;
-        let field_28 = fields.optional("tags")?;
-        let field_29 = fields.nullable("volume_backup")?;
+        let field_21 = fields.nullable("placement_group")?;
+        let field_22 = fields.nullable("port")?;
+        let field_23 = fields.nullable("port_forward")?;
+        let field_24 = fields.nullable("ports")?;
+        let field_25 = fields.optional("replicas")?;
+        let field_26 = fields.nullable("resource_mode")?;
+        let field_27 = fields.nullable("resource_tier")?;
+        let field_28 = fields.optional("secret_refs")?;
+        let field_29 = fields.nullable("slug")?;
+        let field_30 = fields.optional("tags")?;
+        let field_31 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -512,15 +560,17 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
             metrics: field_18,
             name: field_19,
             persistence: field_20,
-            port: field_21,
-            ports: field_22,
-            replicas: field_23,
-            resource_mode: field_24,
-            resource_tier: field_25,
-            secret_refs: field_26,
-            slug: field_27,
-            tags: field_28,
-            volume_backup: field_29,
+            placement_group: field_21,
+            port: field_22,
+            port_forward: field_23,
+            ports: field_24,
+            replicas: field_25,
+            resource_mode: field_26,
+            resource_tier: field_27,
+            secret_refs: field_28,
+            slug: field_29,
+            tags: field_30,
+            volume_backup: field_31,
             extra: rest,
         })
     }
@@ -552,7 +602,9 @@ impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "metrics", &self.metrics)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "persistence", &self.persistence)?;
+        crate::models::codec::put_some(out, "placement_group", &self.placement_group)?;
         crate::models::codec::put_some(out, "port", &self.port)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "ports", &self.ports)?;
         crate::models::codec::put_some(out, "replicas", &self.replicas)?;
         crate::models::codec::put_some(out, "resource_mode", &self.resource_mode)?;

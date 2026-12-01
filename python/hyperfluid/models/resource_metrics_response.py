@@ -15,15 +15,18 @@ class ResourceMetricsResponse(BaseModel):
     """The `ResourceMetricsResponse` object."""
 
     end: int
+    """End of the window read, unix seconds."""
 
     panels: list[MetricPanelDto]
 
     range: str
+    """The preset read (`1h`…), or `custom` for an explicit `from`/`to`."""
 
     resource_id: str
 
     resource_type: str
 
     start: int
+    """Start of the window read, unix seconds."""
 
     step_seconds: int

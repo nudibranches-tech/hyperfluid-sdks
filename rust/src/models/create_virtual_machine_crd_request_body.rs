@@ -1,5 +1,6 @@
 // this file is @generated
 use super::{
+    create_virtual_machine_desktop_body::CreateVirtualMachineDesktopBody,
     virtual_machine_port_dto::VirtualMachinePortDto, volume_backup_input::VolumeBackupInput,
 };
 
@@ -10,6 +11,8 @@ pub struct CreateVirtualMachineCrdRequestBody {
 
     /// Optional description (DB-only).
     pub description: Option<Option<String>>,
+
+    pub desktop: Option<Option<CreateVirtualMachineDesktopBody>>,
 
     /// Root disk size, e.g. "40Gi".
     pub disk: String,
@@ -34,10 +37,23 @@ pub struct CreateVirtualMachineCrdRequestBody {
     /// environment until ports are declared.
     pub network_ports: Option<Option<Vec<VirtualMachinePortDto>>>,
 
+    /// The placement group to run in (ADR-0070), `shared-pool` included.
+    /// Absent takes the defaults, resolved by the platform when the VM is
+    /// created and never written into the VM. A group that does not exist or
+    /// that the organization may not use is refused with 422
+    /// `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on
+    /// storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+    pub placement_group: Option<Option<String>>,
+
     /// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
     /// into the spec, which reads as off. `true` is refused with 403
     /// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
     pub port_forward: Option<Option<bool>>,
+
+    /// The volume backend of the root disk. Absent lets the platform choose
+    /// (the environment, organization or platform default, else the cluster's
+    /// default storage class). Fixed at creation.
+    pub root_disk_volume_backend: Option<Option<String>>,
 
     /// Whether the VM should be running after creation.
     pub running: Option<bool>,
@@ -69,13 +85,16 @@ impl CreateVirtualMachineCrdRequestBody {
         Self {
             cpu: cpu.into(),
             description: None,
+            desktop: None,
             disk: disk.into(),
             image_key: image_key.into(),
             image_source_ref: image_source_ref.into(),
             memory: memory.into(),
             name: name.into(),
             network_ports: None,
+            placement_group: None,
             port_forward: None,
+            root_disk_volume_backend: None,
             running: None,
             tags: None,
             user_data_secret_name: None,
@@ -98,6 +117,20 @@ impl CreateVirtualMachineCrdRequestBody {
         self
     }
 
+    /// Sets `desktop`.
+    #[must_use]
+    pub fn desktop(mut self, desktop: impl Into<CreateVirtualMachineDesktopBody>) -> Self {
+        self.desktop = Some(Some(desktop.into()));
+        self
+    }
+
+    /// Sends `desktop` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_desktop(mut self) -> Self {
+        self.desktop = Some(None);
+        self
+    }
+
     /// Sets `network_ports`.
     #[must_use]
     pub fn network_ports(mut self, network_ports: impl Into<Vec<VirtualMachinePortDto>>) -> Self {
@@ -112,6 +145,20 @@ impl CreateVirtualMachineCrdRequestBody {
         self
     }
 
+    /// Sets `placement_group`.
+    #[must_use]
+    pub fn placement_group(mut self, placement_group: impl Into<String>) -> Self {
+        self.placement_group = Some(Some(placement_group.into()));
+        self
+    }
+
+    /// Sends `placement_group` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_placement_group(mut self) -> Self {
+        self.placement_group = Some(None);
+        self
+    }
+
     /// Sets `port_forward`.
     #[must_use]
     pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
@@ -123,6 +170,20 @@ impl CreateVirtualMachineCrdRequestBody {
     #[must_use]
     pub fn clear_port_forward(mut self) -> Self {
         self.port_forward = Some(None);
+        self
+    }
+
+    /// Sets `root_disk_volume_backend`.
+    #[must_use]
+    pub fn root_disk_volume_backend(mut self, root_disk_volume_backend: impl Into<String>) -> Self {
+        self.root_disk_volume_backend = Some(Some(root_disk_volume_backend.into()));
+        self
+    }
+
+    /// Sends `root_disk_volume_backend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_root_disk_volume_backend(mut self) -> Self {
+        self.root_disk_volume_backend = Some(None);
         self
     }
 
@@ -174,32 +235,38 @@ impl crate::models::codec::Decode for CreateVirtualMachineCrdRequestBody {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("cpu")?;
         let field_1 = fields.nullable("description")?;
-        let field_2 = fields.required("disk")?;
-        let field_3 = fields.required("image_key")?;
-        let field_4 = fields.required("image_source_ref")?;
-        let field_5 = fields.required("memory")?;
-        let field_6 = fields.required("name")?;
-        let field_7 = fields.nullable("network_ports")?;
-        let field_8 = fields.nullable("port_forward")?;
-        let field_9 = fields.optional("running")?;
-        let field_10 = fields.optional("tags")?;
-        let field_11 = fields.nullable("user_data_secret_name")?;
-        let field_12 = fields.nullable("volume_backup")?;
+        let field_2 = fields.nullable("desktop")?;
+        let field_3 = fields.required("disk")?;
+        let field_4 = fields.required("image_key")?;
+        let field_5 = fields.required("image_source_ref")?;
+        let field_6 = fields.required("memory")?;
+        let field_7 = fields.required("name")?;
+        let field_8 = fields.nullable("network_ports")?;
+        let field_9 = fields.nullable("placement_group")?;
+        let field_10 = fields.nullable("port_forward")?;
+        let field_11 = fields.nullable("root_disk_volume_backend")?;
+        let field_12 = fields.optional("running")?;
+        let field_13 = fields.optional("tags")?;
+        let field_14 = fields.nullable("user_data_secret_name")?;
+        let field_15 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             cpu: field_0,
             description: field_1,
-            disk: field_2,
-            image_key: field_3,
-            image_source_ref: field_4,
-            memory: field_5,
-            name: field_6,
-            network_ports: field_7,
-            port_forward: field_8,
-            running: field_9,
-            tags: field_10,
-            user_data_secret_name: field_11,
-            volume_backup: field_12,
+            desktop: field_2,
+            disk: field_3,
+            image_key: field_4,
+            image_source_ref: field_5,
+            memory: field_6,
+            name: field_7,
+            network_ports: field_8,
+            placement_group: field_9,
+            port_forward: field_10,
+            root_disk_volume_backend: field_11,
+            running: field_12,
+            tags: field_13,
+            user_data_secret_name: field_14,
+            volume_backup: field_15,
             extra: rest,
         })
     }
@@ -212,13 +279,20 @@ impl crate::models::codec::Encode for CreateVirtualMachineCrdRequestBody {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("cpu", &self.cpu)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "desktop", &self.desktop)?;
         out.put("disk", &self.disk)?;
         out.put("image_key", &self.image_key)?;
         out.put("image_source_ref", &self.image_source_ref)?;
         out.put("memory", &self.memory)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "network_ports", &self.network_ports)?;
+        crate::models::codec::put_some(out, "placement_group", &self.placement_group)?;
         crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
+        crate::models::codec::put_some(
+            out,
+            "root_disk_volume_backend",
+            &self.root_disk_volume_backend,
+        )?;
         crate::models::codec::put_some(out, "running", &self.running)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "user_data_secret_name", &self.user_data_secret_name)?;

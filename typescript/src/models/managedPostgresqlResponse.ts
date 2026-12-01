@@ -14,6 +14,10 @@ import {
   EarlierRecoveryWindowSerializer,
 } from "./earlierRecoveryWindow.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
+import {
+  type WorkloadPlacementView,
+  WorkloadPlacementViewSerializer,
+} from "./workloadPlacementView.js";
 
 export interface ManagedPostgresqlResponse {
   /**
@@ -63,6 +67,7 @@ export interface ManagedPostgresqlResponse {
   nodeTier: string;
   organizationId: string;
   phase?: string | null | undefined;
+  placement?: WorkloadPlacementView | null | undefined;
   readEndpoint?: string | null | undefined;
   readyInstances: number;
   slug: string;
@@ -104,6 +109,7 @@ export const ManagedPostgresqlResponseSerializer = {
         "node_tier",
         "organization_id",
         "phase",
+        "placement",
         "read_endpoint",
         "ready_instances",
         "slug",
@@ -197,6 +203,13 @@ export const ManagedPostgresqlResponseSerializer = {
         json["phase"] != null
           ? decodeString(json["phase"], path, "phase")
           : json["phase"],
+      placement:
+        json["placement"] != null
+          ? WorkloadPlacementViewSerializer.parse(
+              json["placement"],
+              decodePath(path, "placement")
+            )
+          : json["placement"],
       readEndpoint:
         json["read_endpoint"] != null
           ? decodeString(json["read_endpoint"], path, "read_endpoint")
@@ -247,6 +260,7 @@ export const ManagedPostgresqlResponseSerializer = {
         "nodeTier",
         "organizationId",
         "phase",
+        "placement",
         "readEndpoint",
         "readyInstances",
         "slug",
@@ -286,6 +300,10 @@ export const ManagedPostgresqlResponseSerializer = {
       node_tier: value.nodeTier,
       organization_id: value.organizationId,
       phase: value.phase,
+      placement:
+        value.placement != null
+          ? WorkloadPlacementViewSerializer.serialize(value.placement)
+          : value.placement,
       read_endpoint: value.readEndpoint,
       ready_instances: value.readyInstances,
       slug: value.slug,

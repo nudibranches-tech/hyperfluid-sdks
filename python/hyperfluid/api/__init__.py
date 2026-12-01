@@ -84,6 +84,15 @@ if _t.TYPE_CHECKING:
         VolumesListPage,
     )
     from .accept_invitation import AcceptInvitation, AsyncAcceptInvitation
+    from .access_requests import AccessRequests, AsyncAccessRequests
+    from .access_requests_approval_rules import (
+        AccessRequestsApprovalRules,
+        AsyncAccessRequestsApprovalRules,
+    )
+    from .access_requests_requests import (
+        AccessRequestsRequests,
+        AsyncAccessRequestsRequests,
+    )
     from .account import Account, AsyncAccount
     from .agent_verdicts import AgentVerdicts, AsyncAgentVerdicts
     from .ai_agents import AiAgents, AsyncAiAgents
@@ -357,6 +366,10 @@ if _t.TYPE_CHECKING:
         AsyncManagedPostgreSqLsManagedPostgresqls,
         ManagedPostgreSqLsManagedPostgresqls,
     )
+    from .managed_postgre_sq_ls_managed_postgresqls_crd import (
+        AsyncManagedPostgreSqLsManagedPostgresqlsCrd,
+        ManagedPostgreSqLsManagedPostgresqlsCrd,
+    )
     from .managed_postgre_sq_ls_managed_postgresqls_extensions import (
         AsyncManagedPostgreSqLsManagedPostgresqlsExtensions,
         ManagedPostgreSqLsManagedPostgresqlsExtensions,
@@ -449,6 +462,11 @@ if _t.TYPE_CHECKING:
     from .pipelines import AsyncPipelines, Pipelines
     from .pipelines_runs import AsyncPipelinesRuns, PipelinesRuns
     from .pipelines_stats_api import AsyncPipelinesStatsApi, PipelinesStatsApi
+    from .placement_groups import AsyncPlacementGroups, PlacementGroups
+    from .placement_groups_defaults import (
+        AsyncPlacementGroupsDefaults,
+        PlacementGroupsDefaults,
+    )
     from .postgresql_create_postgresql_data_container import (
         AsyncPostgresqlCreatePostgresqlDataContainer,
         PostgresqlCreatePostgresqlDataContainer,
@@ -500,6 +518,7 @@ if _t.TYPE_CHECKING:
     )
     from .service_accounts_crd import AsyncServiceAccountsCrd, ServiceAccountsCrd
     from .service_links import AsyncServiceLinks, ServiceLinks
+    from .sftp import AsyncSftp, Sftp
     from .shared_models import AsyncSharedModels, SharedModels
     from .super_catalog_exposure_handlers import (
         AsyncSuperCatalogExposureHandlers,
@@ -537,6 +556,7 @@ if _t.TYPE_CHECKING:
     from .unified_catalog import AsyncUnifiedCatalog, UnifiedCatalog
     from .user_attributes import AsyncUserAttributes, UserAttributes
     from .verify_signup_request import AsyncVerifySignupRequest, VerifySignupRequest
+    from .virtual_desktops import AsyncVirtualDesktops, VirtualDesktops
     from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
     from .virtual_machines import AsyncVirtualMachines, VirtualMachines
     from .virtual_machines_disks import AsyncVirtualMachinesDisks, VirtualMachinesDisks
@@ -566,6 +586,12 @@ if _t.TYPE_CHECKING:
 _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AsyncAcceptInvitation": "accept_invitation",
     "AcceptInvitation": "accept_invitation",
+    "AsyncAccessRequests": "access_requests",
+    "AccessRequests": "access_requests",
+    "AsyncAccessRequestsApprovalRules": "access_requests_approval_rules",
+    "AccessRequestsApprovalRules": "access_requests_approval_rules",
+    "AsyncAccessRequestsRequests": "access_requests_requests",
+    "AccessRequestsRequests": "access_requests_requests",
     "AsyncAccount": "account",
     "Account": "account",
     "AsyncAgentVerdicts": "agent_verdicts",
@@ -830,6 +856,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgreSqLsHarborsManagedPostgresqls": "managed_postgre_sq_ls_harbors_managed_postgresqls",
     "AsyncManagedPostgreSqLsManagedPostgresqls": "managed_postgre_sq_ls_managed_postgresqls",
     "ManagedPostgreSqLsManagedPostgresqls": "managed_postgre_sq_ls_managed_postgresqls",
+    "AsyncManagedPostgreSqLsManagedPostgresqlsCrd": "managed_postgre_sq_ls_managed_postgresqls_crd",
+    "ManagedPostgreSqLsManagedPostgresqlsCrd": "managed_postgre_sq_ls_managed_postgresqls_crd",
     "AsyncManagedPostgreSqLsManagedPostgresqlsExtensions": "managed_postgre_sq_ls_managed_postgresqls_extensions",
     "ManagedPostgreSqLsManagedPostgresqlsExtensions": "managed_postgre_sq_ls_managed_postgresqls_extensions",
     "AsyncManagedPostgreSqlUsers": "managed_postgre_sql_users",
@@ -918,6 +946,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PipelinesRuns": "pipelines_runs",
     "AsyncPipelinesStatsApi": "pipelines_stats_api",
     "PipelinesStatsApi": "pipelines_stats_api",
+    "AsyncPlacementGroups": "placement_groups",
+    "PlacementGroups": "placement_groups",
+    "AsyncPlacementGroupsDefaults": "placement_groups_defaults",
+    "PlacementGroupsDefaults": "placement_groups_defaults",
     "AsyncPostgresqlCreatePostgresqlDataContainer": "postgresql_create_postgresql_data_container",
     "PostgresqlCreatePostgresqlDataContainer": "postgresql_create_postgresql_data_container",
     "AsyncPostgresqlGetPostgresqlDataContainer": "postgresql_get_postgresql_data_container",
@@ -984,6 +1016,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ServiceAccountsCrd": "service_accounts_crd",
     "AsyncServiceLinks": "service_links",
     "ServiceLinks": "service_links",
+    "AsyncSftp": "sftp",
+    "Sftp": "sftp",
     "AsyncSharedModels": "shared_models",
     "SharedModels": "shared_models",
     "AsyncSuperCatalogExposureHandlers": "super_catalog_exposure_handlers",
@@ -1022,6 +1056,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UserAttributes": "user_attributes",
     "AsyncVerifySignupRequest": "verify_signup_request",
     "VerifySignupRequest": "verify_signup_request",
+    "AsyncVirtualDesktops": "virtual_desktops",
+    "VirtualDesktops": "virtual_desktops",
     "AsyncVirtualMachineUsers": "virtual_machine_users",
     "VirtualMachineUsers": "virtual_machine_users",
     "AsyncVirtualMachines": "virtual_machines",
@@ -1132,6 +1168,12 @@ __all__ = [
     "UnprocessableEntityError",
     "AsyncAcceptInvitation",
     "AcceptInvitation",
+    "AsyncAccessRequests",
+    "AccessRequests",
+    "AsyncAccessRequestsApprovalRules",
+    "AccessRequestsApprovalRules",
+    "AsyncAccessRequestsRequests",
+    "AccessRequestsRequests",
     "AsyncAccount",
     "Account",
     "AsyncAgentVerdicts",
@@ -1396,6 +1438,8 @@ __all__ = [
     "ManagedPostgreSqLsHarborsManagedPostgresqls",
     "AsyncManagedPostgreSqLsManagedPostgresqls",
     "ManagedPostgreSqLsManagedPostgresqls",
+    "AsyncManagedPostgreSqLsManagedPostgresqlsCrd",
+    "ManagedPostgreSqLsManagedPostgresqlsCrd",
     "AsyncManagedPostgreSqLsManagedPostgresqlsExtensions",
     "ManagedPostgreSqLsManagedPostgresqlsExtensions",
     "AsyncManagedPostgreSqlUsers",
@@ -1484,6 +1528,10 @@ __all__ = [
     "PipelinesRuns",
     "AsyncPipelinesStatsApi",
     "PipelinesStatsApi",
+    "AsyncPlacementGroups",
+    "PlacementGroups",
+    "AsyncPlacementGroupsDefaults",
+    "PlacementGroupsDefaults",
     "AsyncPostgresqlCreatePostgresqlDataContainer",
     "PostgresqlCreatePostgresqlDataContainer",
     "AsyncPostgresqlGetPostgresqlDataContainer",
@@ -1550,6 +1598,8 @@ __all__ = [
     "ServiceAccountsCrd",
     "AsyncServiceLinks",
     "ServiceLinks",
+    "AsyncSftp",
+    "Sftp",
     "AsyncSharedModels",
     "SharedModels",
     "AsyncSuperCatalogExposureHandlers",
@@ -1588,6 +1638,8 @@ __all__ = [
     "UserAttributes",
     "AsyncVerifySignupRequest",
     "VerifySignupRequest",
+    "AsyncVirtualDesktops",
+    "VirtualDesktops",
     "AsyncVirtualMachineUsers",
     "VirtualMachineUsers",
     "AsyncVirtualMachines",

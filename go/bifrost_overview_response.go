@@ -20,7 +20,8 @@ type BifrostOverviewResponse struct {
 
 	P99DurationMs *float64 `json:"p99_duration_ms,omitempty"`
 
-	Range MetricsRange `json:"range"`
+	// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+	Range string `json:"range"`
 
 	Start int64 `json:"start"`
 

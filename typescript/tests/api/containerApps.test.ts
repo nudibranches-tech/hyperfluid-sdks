@@ -40,7 +40,7 @@ test("container_apps.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-2147483648,"replicas":-123456789,"slug":"sample","storage_gib":2147483647,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":-2147483648,"updated_replicas":-123456789,"vcpu_millis":2147483647}',
+    body: '{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-123456789,"replicas":-2147483648,"slug":"sample","storage_gib":123456789,"tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","updated_ready_replicas":-123456789,"updated_replicas":2147483647,"vcpu_millis":123456789}',
   });
   await client.containerApps.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -55,7 +55,7 @@ test("container_apps.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-2147483648,"replicas":-123456789,"slug":"sample","storage_gib":2147483647,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":-2147483648,"updated_replicas":-123456789,"vcpu_millis":2147483647}',
+    body: '{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-123456789,"replicas":-2147483648,"slug":"sample","storage_gib":123456789,"tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","updated_ready_replicas":-123456789,"updated_replicas":2147483647,"vcpu_millis":123456789}',
   });
   await client.containerApps.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -88,7 +88,7 @@ test("container_apps.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-2147483648,"replicas":-123456789,"slug":"sample","storage_gib":2147483647,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":-2147483648,"updated_replicas":-123456789,"vcpu_millis":2147483647}]',
+    body: '[{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-123456789,"replicas":-2147483648,"slug":"sample","storage_gib":123456789,"tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","updated_ready_replicas":-123456789,"updated_replicas":2147483647,"vcpu_millis":123456789}]',
   });
   await client.containerApps.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

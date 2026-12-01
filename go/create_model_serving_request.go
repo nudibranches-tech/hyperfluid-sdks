@@ -6,6 +6,11 @@ import "encoding/json"
 
 // CreateModelServingRequest is the CreateModelServingRequest object of the Hyperfluid API.
 type CreateModelServingRequest struct {
+	// CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent
+	// requests 2 cores. A transcription model on CPU takes its thread count
+	// from it.
+	CPU *string `json:"cpu,omitempty"`
+
 	Decision *DecisionServingConfig `json:"decision,omitempty"`
 
 	// Human-readable display name
@@ -42,7 +47,7 @@ func (v *CreateModelServingRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "decision", "display_name", "gpu", "max_model_len", "memory", "model_id", "model_type", "runtime")
+	v.ExtraFields = extraFields(fields, "cpu", "decision", "display_name", "gpu", "max_model_len", "memory", "model_id", "model_type", "runtime")
 	return nil
 }
 

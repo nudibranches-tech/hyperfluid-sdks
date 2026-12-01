@@ -5,6 +5,7 @@ package hyperfluid
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -12,16 +13,36 @@ import (
 // TokenUsageTimeseriesListByModelOptions carries the optional query and header parameters of
 // [TokenUsageTimeseries.ListByModel]. Leave a field nil to omit it.
 type TokenUsageTimeseriesListByModelOptions struct {
+	// Trailing window ending now. Not combined with `from`/`to`.
 	Range *MetricsRange
 
+	// Start of the window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 400 days) and echoed by the answer.
+	To *time.Time
+
+	// Force a store. Without it, the live one answers when it still holds the
+	// whole window, the hourly rollup otherwise.
 	Source *UsageSource
 }
 
 // TokenUsageTimeseriesListByPrincipalOptions carries the optional query and header parameters of
 // [TokenUsageTimeseries.ListByPrincipal]. Leave a field nil to omit it.
 type TokenUsageTimeseriesListByPrincipalOptions struct {
+	// Trailing window ending now. Not combined with `from`/`to`.
 	Range *MetricsRange
 
+	// Start of the window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 400 days) and echoed by the answer.
+	To *time.Time
+
+	// Force a store. Without it, the live one answers when it still holds the
+	// whole window, the hourly rollup otherwise.
 	Source *UsageSource
 }
 
@@ -32,17 +53,24 @@ type TokenUsageTimeseries struct {
 
 // ListByModel sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model.
 //
-// Token consumption over the range, one point per (bucket, model) — the trend
-// chart draws a series per model.
+// Token consumption over the window, one point per (bucket, model) — the
+// trend chart draws a series per model.
 func (a *TokenUsageTimeseries) ListByModel(ctx context.Context, organizationID uuid.UUID, options *TokenUsageTimeseriesListByModelOptions, opts ...RequestOption) ([]ModelUsageTimePoint, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.Source != nil {
 		req.SetQueryParam("source", formatValue(*options.Source))
@@ -56,17 +84,24 @@ func (a *TokenUsageTimeseries) ListByModel(ctx context.Context, organizationID u
 
 // ListByPrincipal sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal.
 //
-// Token consumption over the range, one point per (bucket, principal) — the
+// Token consumption over the window, one point per (bucket, principal) — the
 // trend chart draws a series per api key / service account / user.
 func (a *TokenUsageTimeseries) ListByPrincipal(ctx context.Context, organizationID uuid.UUID, options *TokenUsageTimeseriesListByPrincipalOptions, opts ...RequestOption) ([]PrincipalUsageTimePoint, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.Source != nil {
 		req.SetQueryParam("source", formatValue(*options.Source))

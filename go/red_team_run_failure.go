@@ -29,6 +29,7 @@ const (
 	RedTeamRunFailureBundleMissing           RedTeamRunFailure = "bundle_missing"
 	RedTeamRunFailureBundleTooLarge          RedTeamRunFailure = "bundle_too_large"
 	RedTeamRunFailureBundleRejected          RedTeamRunFailure = "bundle_rejected"
+	RedTeamRunFailureOrganizationSuspended   RedTeamRunFailure = "organization_suspended"
 	RedTeamRunFailureCrCreateFailed          RedTeamRunFailure = "cr_create_failed"
 	RedTeamRunFailureRunLost                 RedTeamRunFailure = "run_lost"
 )
@@ -52,6 +53,7 @@ var AllRedTeamRunFailureValues = []RedTeamRunFailure{
 	RedTeamRunFailureBundleMissing,
 	RedTeamRunFailureBundleTooLarge,
 	RedTeamRunFailureBundleRejected,
+	RedTeamRunFailureOrganizationSuspended,
 	RedTeamRunFailureCrCreateFailed,
 	RedTeamRunFailureRunLost,
 }

@@ -11,8 +11,21 @@ namespace Hyperfluid;
 /// <summary>Query and header parameters of <see cref="MonitoringBifrostApi.ListEventsAsync"/>.</summary>
 public sealed record MonitoringBifrostListEventsOptions
 {
-    /// <summary>The <c>range</c> query parameter.</summary>
+    /// <summary>
+    /// Trailing window ending now (default <c>1h</c>). Not combined with <c>from</c>/<c>to</c>.
+    /// </summary>
     public MetricsRange? Range { get; init; }
+
+    /// <summary>
+    /// Start of an explicit window, RFC 3339. Given with <c>to</c>.
+    /// </summary>
+    public DateTimeOffset? From { get; init; }
+
+    /// <summary>
+    /// End of an explicit window, RFC 3339, after <c>from</c>. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    /// </summary>
+    public DateTimeOffset? To { get; init; }
 
     /// <summary>
     /// Free-text search, matched case-insensitively as a substring against

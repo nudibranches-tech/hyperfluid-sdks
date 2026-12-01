@@ -100,9 +100,17 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonProperty("persistence")
     private List<PersistenceInput> persistence;
 
+    @JsonProperty("placement_group")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> placementGroup = JsonField.missing();
+
     @JsonProperty("port")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> port = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
 
     @JsonProperty("ports")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -159,7 +167,9 @@ public final class CreateContainerAppCrdRequestBody {
         this.metrics = builder.metrics;
         this.name = builder.name;
         this.persistence = Utils.copyList(builder.persistence);
+        this.placementGroup = builder.placementGroup;
         this.port = builder.port;
+        this.portForward = builder.portForward;
         this.ports = builder.ports.map(Utils::copyList);
         this.replicas = builder.replicas;
         this.resourceMode = builder.resourceMode;
@@ -208,7 +218,9 @@ public final class CreateContainerAppCrdRequestBody {
         builder.metrics = metrics;
         builder.name = name;
         builder.persistence = Utils.mutableList(persistence);
+        builder.placementGroup = placementGroup;
         builder.port = port;
+        builder.portForward = portForward;
         builder.ports = ports.map(Utils::mutableList);
         builder.replicas = replicas;
         builder.resourceMode = resourceMode;
@@ -426,6 +438,20 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
+     * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from <code>
+     * GET .../placement-groups?product=ContainerApp</code>. Absent takes the defaults, resolved by
+     * the platform when the app is created and never written into the app. A group that does not
+     * exist or that the organization may not use is refused with 422 <code>
+     * PLACEMENT_GROUP_NOT_USABLE</code>; a volume that would land on storage not serving the group
+     * with 422 <code>STORAGE_NOT_SERVING</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> placementGroup() {
+        return placementGroup.asOptional();
+    }
+
+    /**
      * **Deprecated — use <code>ports</code>.** With <code>ports</code> omitted, it becomes the
      * app's single <code>http</code> port; it is never written to the CR itself.
      *
@@ -433,6 +459,19 @@ public final class CreateContainerAppCrdRequestBody {
      */
     public Optional<Integer> port() {
         return port.asOptional();
+    }
+
+    /**
+     * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+     * container_app:port_forward</code> on this app open tunnels to its TCP ports with <code>
+     * hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>. Omit, or <code>false</code>, to keep
+     * it off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the
+     * platform administrator keeps the <code>container_apps_port_forward</code> rule off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
     }
 
     /**
@@ -563,7 +602,9 @@ public final class CreateContainerAppCrdRequestBody {
                 && Objects.equals(metrics, that.metrics)
                 && Objects.equals(name, that.name)
                 && Objects.equals(persistence, that.persistence)
+                && Objects.equals(placementGroup, that.placementGroup)
                 && Objects.equals(port, that.port)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(ports, that.ports)
                 && Objects.equals(replicas, that.replicas)
                 && Objects.equals(resourceMode, that.resourceMode)
@@ -599,7 +640,9 @@ public final class CreateContainerAppCrdRequestBody {
                 metrics,
                 name,
                 persistence,
+                placementGroup,
                 port,
+                portForward,
                 ports,
                 replicas,
                 resourceMode,
@@ -656,8 +699,12 @@ public final class CreateContainerAppCrdRequestBody {
                 + name
                 + ", persistence="
                 + persistence
+                + ", placementGroup="
+                + placementGroup
                 + ", port="
                 + port
+                + ", portForward="
+                + portForward
                 + ", ports="
                 + ports
                 + ", replicas="
@@ -702,7 +749,9 @@ public final class CreateContainerAppCrdRequestBody {
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
         private String name;
         private List<PersistenceInput> persistence;
+        private JsonField<String> placementGroup = JsonField.missing();
         private JsonField<Integer> port = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<List<ContainerAppPortInput>> ports = JsonField.missing();
         private Integer replicas;
         private JsonField<ResourceMode> resourceMode = JsonField.missing();
@@ -1075,6 +1124,22 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
+         * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from
+         * <code>GET .../placement-groups?product=ContainerApp</code>. Absent takes the defaults,
+         * resolved by the platform when the app is created and never written into the app. A group
+         * that does not exist or that the organization may not use is refused with 422 <code>
+         * PLACEMENT_GROUP_NOT_USABLE</code>; a volume that would land on storage not serving the
+         * group with 422 <code>STORAGE_NOT_SERVING</code>.
+         *
+         * @param placementGroup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placementGroup(String placementGroup) {
+            this.placementGroup = JsonField.ofNullable(placementGroup);
+            return this;
+        }
+
+        /**
          * **Deprecated — use <code>ports</code>.** With <code>ports</code> omitted, it becomes the
          * app's single <code>http</code> port; it is never written to the CR itself.
          *
@@ -1083,6 +1148,22 @@ public final class CreateContainerAppCrdRequestBody {
          */
         public Builder port(Integer port) {
             this.port = JsonField.ofNullable(port);
+            return this;
+        }
+
+        /**
+         * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+         * container_app:port_forward</code> on this app open tunnels to its TCP ports with <code>
+         * hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</code>. Omit, or <code>false</code>, to
+         * keep it off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code>
+         * while the platform administrator keeps the <code>container_apps_port_forward</code> rule
+         * off.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

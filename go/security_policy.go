@@ -36,7 +36,13 @@ const (
 	SecurityPolicyDevWorkstationsServiceLinkConsumer SecurityPolicy = "dev_workstations_service_link_consumer"
 	SecurityPolicyPortForward                        SecurityPolicy = "port_forward"
 	SecurityPolicyVirtualMachinesPortForward         SecurityPolicy = "virtual_machines_port_forward"
+	SecurityPolicyContainerAppsPortForward           SecurityPolicy = "container_apps_port_forward"
+	SecurityPolicyManagedPostgresqlPortForward       SecurityPolicy = "managed_postgresql_port_forward"
+	SecurityPolicyKeyValueCachesPortForward          SecurityPolicy = "key_value_caches_port_forward"
 	SecurityPolicyRedTeamAllowedModels               SecurityPolicy = "red_team_allowed_models"
+	SecurityPolicyVirtualDesktopsClipboard           SecurityPolicy = "virtual_desktops_clipboard"
+	SecurityPolicyVirtualDesktopsFileTransfer        SecurityPolicy = "virtual_desktops_file_transfer"
+	SecurityPolicyVirtualDesktopsRecordingRequired   SecurityPolicy = "virtual_desktops_recording_required"
 	SecurityPolicyRedTeamMaxProfile                  SecurityPolicy = "red_team_max_profile"
 	SecurityPolicyRedTeamBranchRuns                  SecurityPolicy = "red_team_branch_runs"
 	SecurityPolicyRedTeamScheduledRuns               SecurityPolicy = "red_team_scheduled_runs"
@@ -60,7 +66,13 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyDevWorkstationsServiceLinkConsumer,
 	SecurityPolicyPortForward,
 	SecurityPolicyVirtualMachinesPortForward,
+	SecurityPolicyContainerAppsPortForward,
+	SecurityPolicyManagedPostgresqlPortForward,
+	SecurityPolicyKeyValueCachesPortForward,
 	SecurityPolicyRedTeamAllowedModels,
+	SecurityPolicyVirtualDesktopsClipboard,
+	SecurityPolicyVirtualDesktopsFileTransfer,
+	SecurityPolicyVirtualDesktopsRecordingRequired,
 	SecurityPolicyRedTeamMaxProfile,
 	SecurityPolicyRedTeamBranchRuns,
 	SecurityPolicyRedTeamScheduledRuns,

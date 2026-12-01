@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -13,8 +14,14 @@ import (
 // PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions carries the optional query and header parameters of
 // [PetiteRequete.ListHarborTinyQueryAnalyticsSlowQueries]. Leave a field nil to omit it.
 type PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions struct {
-	// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+	// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
 	TimeRange *string
+
+	// Start of an explicit window, RFC 3339. Given with `to`
+	From *time.Time
+
+	// End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
+	To *time.Time
 
 	// Filter by Data Dock
 	DataDockID *uuid.UUID
@@ -29,8 +36,14 @@ type PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions struct {
 // PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions carries the optional query and header parameters of
 // [PetiteRequete.RetrieveHarborTinyQueryAnalyticsSummary]. Leave a field nil to omit it.
 type PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions struct {
-	// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+	// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
 	TimeRange *string
+
+	// Start of an explicit window, RFC 3339. Given with `to`
+	From *time.Time
+
+	// End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
+	To *time.Time
 
 	// Filter by Data Dock
 	DataDockID *uuid.UUID
@@ -39,8 +52,14 @@ type PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions struct {
 // PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions carries the optional query and header parameters of
 // [PetiteRequete.ListHarborTinyQueryAnalyticsTrends]. Leave a field nil to omit it.
 type PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions struct {
-	// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+	// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
 	TimeRange *string
+
+	// Start of an explicit window, RFC 3339. Given with `to`
+	From *time.Time
+
+	// End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
+	To *time.Time
 
 	// Filter by Data Dock
 	DataDockID *uuid.UUID
@@ -149,10 +168,17 @@ func (a *PetiteRequete) ListHarborTinyQueryAnalyticsSlowQueries(ctx context.Cont
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.TimeRange != nil {
 		req.SetQueryParam("time_range", *options.TimeRange)
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.DataDockID != nil {
 		req.SetQueryParam("data_dock_id", (*options.DataDockID).String())
@@ -175,10 +201,17 @@ func (a *PetiteRequete) RetrieveHarborTinyQueryAnalyticsSummary(ctx context.Cont
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/tiny-query/analytics/summary", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.TimeRange != nil {
 		req.SetQueryParam("time_range", *options.TimeRange)
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.DataDockID != nil {
 		req.SetQueryParam("data_dock_id", (*options.DataDockID).String())
@@ -195,10 +228,17 @@ func (a *PetiteRequete) ListHarborTinyQueryAnalyticsTrends(ctx context.Context, 
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/tiny-query/analytics/trends", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.TimeRange != nil {
 		req.SetQueryParam("time_range", *options.TimeRange)
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.DataDockID != nil {
 		req.SetQueryParam("data_dock_id", (*options.DataDockID).String())

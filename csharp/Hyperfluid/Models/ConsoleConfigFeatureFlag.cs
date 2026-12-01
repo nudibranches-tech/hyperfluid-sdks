@@ -101,6 +101,15 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>red_team_enabled</c></summary>
     public static ConsoleConfigFeatureFlag RedTeamEnabled { get; } = new("red_team_enabled");
 
+    /// <summary><c>sftp_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag SftpEnabled { get; } = new("sftp_enabled");
+
+    /// <summary><c>virtual_desktops_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag VirtualDesktopsEnabled { get; } = new("virtual_desktops_enabled");
+
+    /// <summary><c>transcription_models_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag TranscriptionModelsEnabled { get; } = new("transcription_models_enabled");
+
     /// <summary><c>show_signup_page</c></summary>
     public static ConsoleConfigFeatureFlag ShowSignupPage { get; } = new("show_signup_page");
 
@@ -137,6 +146,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "ai_gateway_enabled"
                 or "rabbitmq_enabled"
                 or "red_team_enabled"
+                or "sftp_enabled"
+                or "virtual_desktops_enabled"
+                or "transcription_models_enabled"
                 or "show_signup_page";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
@@ -231,6 +243,15 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>red_team_enabled</c></summary>
         public const string RedTeamEnabled = "red_team_enabled";
+
+        /// <summary><c>sftp_enabled</c></summary>
+        public const string SftpEnabled = "sftp_enabled";
+
+        /// <summary><c>virtual_desktops_enabled</c></summary>
+        public const string VirtualDesktopsEnabled = "virtual_desktops_enabled";
+
+        /// <summary><c>transcription_models_enabled</c></summary>
+        public const string TranscriptionModelsEnabled = "transcription_models_enabled";
 
         /// <summary><c>show_signup_page</c></summary>
         public const string ShowSignupPage = "show_signup_page";

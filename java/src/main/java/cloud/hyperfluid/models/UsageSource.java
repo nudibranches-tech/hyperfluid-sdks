@@ -11,9 +11,10 @@ import java.util.Objects;
 
 /**
  * Which store backs a consumption read. <code>Realtime</code> computes the window live from
- * VictoriaMetrics (<code>increase()</code> over the gateway counters — fresh to the last scrape,
- * bounded by vmsingle's 30d retention). <code>History</code> reads the durable Postgres rollup (≤1h
- * latency, survives TSDB eviction) — the accounting source the PDF report is pinned to.
+ * VictoriaMetrics (fresh to the last scrape, bounded by its retention). <code>History</code> reads
+ * the durable Postgres rollup (≤1h latency, survives TSDB eviction), the accounting source the PDF
+ * report is pinned to. Unless the caller names one, a read takes the live store when it still holds
+ * the whole window.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

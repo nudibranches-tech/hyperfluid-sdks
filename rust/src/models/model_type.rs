@@ -11,6 +11,7 @@ pub enum ModelType {
     Embedding,
     Ocr,
     Decision,
+    Transcription,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -24,6 +25,7 @@ impl ModelType {
             Self::Embedding => "embedding",
             Self::Ocr => "ocr",
             Self::Decision => "decision",
+            Self::Transcription => "transcription",
             Self::Unknown(value) => value,
         }
     }
@@ -36,6 +38,7 @@ impl From<&str> for ModelType {
             "embedding" => Self::Embedding,
             "ocr" => Self::Ocr,
             "decision" => Self::Decision,
+            "transcription" => Self::Transcription,
             other => Self::Unknown(other.to_owned()),
         }
     }

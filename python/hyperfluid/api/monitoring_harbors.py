@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import functools
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -53,13 +54,19 @@ class AsyncMonitoringHarbors(ApiBaseAsync):
         harbor_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ContainerAppsUsageResponse:
-        """Resource usage of every container app of an environment."""
+        """Resource usage of every container app of an environment.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -75,6 +82,8 @@ class AsyncMonitoringHarbors(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -95,13 +104,19 @@ class AsyncMonitoringHarbors(ApiBaseAsync):
         harbor_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> VirtualMachinesUsageResponse:
-        """CPU and memory of every virtual machine of an environment."""
+        """CPU and memory of every virtual machine of an environment.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -117,6 +132,8 @@ class AsyncMonitoringHarbors(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -210,13 +227,19 @@ class MonitoringHarbors(ApiBaseSync):
         harbor_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ContainerAppsUsageResponse:
-        """Resource usage of every container app of an environment."""
+        """Resource usage of every container app of an environment.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -232,6 +255,8 @@ class MonitoringHarbors(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -252,13 +277,19 @@ class MonitoringHarbors(ApiBaseSync):
         harbor_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> VirtualMachinesUsageResponse:
-        """CPU and memory of every virtual machine of an environment."""
+        """CPU and memory of every virtual machine of an environment.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -274,6 +305,8 @@ class MonitoringHarbors(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={

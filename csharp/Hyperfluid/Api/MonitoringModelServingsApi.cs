@@ -225,6 +225,8 @@ public sealed class MonitoringModelServingsApiWithRawResponse : IMonitoringModel
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ResourceMetricsResponse,

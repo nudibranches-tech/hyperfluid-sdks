@@ -116,10 +116,28 @@ export interface CreateContainerAppCrdRequestBody {
    */
   persistence?: PersistenceInput[] | undefined;
   /**
+   * The placement group to run in (ADR-0070), `shared-pool` included: id
+   * from `GET .../placement-groups?product=ContainerApp`. Absent takes the
+   * defaults, resolved by the platform when the app is created and never
+   * written into the app. A group that does not exist or that the
+   * organization may not use is refused with 422
+   * `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not
+   * serving the group with 422 `STORAGE_NOT_SERVING`.
+   */
+  placementGroup?: string | null | undefined;
+  /**
    * **Deprecated — use `ports`.** With `ports` omitted, it becomes the
    * app's single `http` port; it is never written to the CR itself.
    */
   port?: number | null | undefined;
+  /**
+   * Port forwarding (ADR-0062): `true` lets principals holding
+   * `container_app:port_forward` on this app open tunnels to its TCP ports
+   * with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
+   * it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+   * platform administrator keeps the `container_apps_port_forward` rule off.
+   */
+  portForward?: boolean | null | undefined;
   /**
    * Ports the container listens on. When present this replaces `port`.
    * Omitted along with `port`, or empty, the app listens on no port, which
@@ -174,7 +192,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "metrics",
         "name",
         "persistence",
+        "placement_group",
         "port",
+        "port_forward",
         "ports",
         "replicas",
         "resource_mode",
@@ -312,8 +332,16 @@ export const CreateContainerAppCrdRequestBodySerializer = {
                 PersistenceInputSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
+      placementGroup:
+        json["placement_group"] != null
+          ? decodeString(json["placement_group"], path, "placement_group")
+          : json["placement_group"],
       port:
         json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : json["port_forward"],
       ports:
         json["ports"] != null
           ? decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
@@ -390,7 +418,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "metrics",
         "name",
         "persistence",
+        "placementGroup",
         "port",
+        "portForward",
         "ports",
         "replicas",
         "resourceMode",
@@ -454,7 +484,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
               PersistenceInputSerializer.serialize(item)
             )
           : undefined,
+      placement_group: value.placementGroup,
       port: value.port,
+      port_forward: value.portForward,
       ports:
         value.ports != null
           ? value.ports.map((item: any) =>

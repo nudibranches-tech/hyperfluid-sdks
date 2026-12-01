@@ -19,6 +19,12 @@ namespace Hyperfluid.Models;
 public sealed partial record PrincipalUsage
 {
     /// <summary>
+    /// Seconds of audio this principal sent in the window.
+    /// </summary>
+    [JsonPropertyName("audio_seconds")]
+    public required long AudioSeconds { get; init; }
+
+    /// <summary>
     /// Decisions this principal asked in the window.
     /// </summary>
     [JsonPropertyName("decisions")]
@@ -61,6 +67,7 @@ public sealed partial record PrincipalUsage
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PrincipalUsage? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AudioSeconds, other.AudioSeconds)
         && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(InputTokens, other.InputTokens)
         && global::Hyperfluid.Equality.Equal(KeyPrefix, other.KeyPrefix)
@@ -75,6 +82,7 @@ public sealed partial record PrincipalUsage
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AudioSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(InputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(KeyPrefix));

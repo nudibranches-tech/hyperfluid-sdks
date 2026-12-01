@@ -15,6 +15,17 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `detach`. */
+export interface VirtualMachinesDisksDetachOptions {
+  /**
+   * Why the disk of a desktop that is not yours is detached (1 to 500
+   * characters). Required when the virtual machine is a desktop and the
+   * caller is not its owner, where the change is break-glass (ADR-0078,
+   * C-BG-1) and is audited with it; ignored otherwise.
+   */
+  reason?: string | undefined;
+}
+
 /** The virtual machines disks operations, reached through the client's `virtualMachines.disks`. */
 export class VirtualMachinesDisks {
   /** @internal */
@@ -51,6 +62,7 @@ export class VirtualMachinesDisks {
     organizationId: string,
     instanceId: string,
     volumeName: string,
+    options?: VirtualMachinesDisksDetachOptions,
     requestOptions?: RequestOptions
   ): APIPromise<VirtualMachineResponse> {
     const request = new HyperfluidRequest(
@@ -61,6 +73,7 @@ export class VirtualMachinesDisks {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("instance_id", instanceId, "simple", false);
     request.setPathParam("volume_name", volumeName);
+    request.setQueryParam("reason", options?.reason);
     return request.send(
       this.requestCtx,
       VirtualMachineResponseSerializer.parse,

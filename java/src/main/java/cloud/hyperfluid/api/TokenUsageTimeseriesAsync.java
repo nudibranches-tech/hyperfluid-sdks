@@ -38,7 +38,7 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -52,7 +52,7 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -65,7 +65,7 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -79,7 +79,7 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -95,8 +95,8 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body, once received
@@ -110,8 +110,8 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -123,8 +123,8 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -137,8 +137,8 @@ public final class TokenUsageTimeseriesAsync {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -157,8 +157,8 @@ public final class TokenUsageTimeseriesAsync {
         private WithRawResponse() {}
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body, once received
@@ -172,8 +172,8 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -185,8 +185,8 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -199,8 +199,8 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -215,7 +215,7 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -230,7 +230,7 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -244,7 +244,7 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -260,7 +260,7 @@ public final class TokenUsageTimeseriesAsync {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter

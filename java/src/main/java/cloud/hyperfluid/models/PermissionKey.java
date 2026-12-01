@@ -197,6 +197,10 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey BUCKET_WRITE_OBJECTS =
             new PermissionKey("bucket:write_objects", Value.BUCKET_WRITE_OBJECTS);
 
+    /** The value {@code "bucket:create_objects"}. */
+    public static final PermissionKey BUCKET_CREATE_OBJECTS =
+            new PermissionKey("bucket:create_objects", Value.BUCKET_CREATE_OBJECTS);
+
     /** The value {@code "bucket:delete_objects"}. */
     public static final PermissionKey BUCKET_DELETE_OBJECTS =
             new PermissionKey("bucket:delete_objects", Value.BUCKET_DELETE_OBJECTS);
@@ -273,6 +277,11 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "managed_postgresql:delete"}. */
     public static final PermissionKey MANAGED_POSTGRESQL_DELETE =
             new PermissionKey("managed_postgresql:delete", Value.MANAGED_POSTGRESQL_DELETE);
+
+    /** The value {@code "managed_postgresql:port_forward"}. */
+    public static final PermissionKey MANAGED_POSTGRESQL_PORT_FORWARD =
+            new PermissionKey(
+                    "managed_postgresql:port_forward", Value.MANAGED_POSTGRESQL_PORT_FORWARD);
 
     /** The value {@code "managed_postgresql_user:create"}. */
     public static final PermissionKey MANAGED_POSTGRESQL_USER_CREATE =
@@ -363,6 +372,16 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "virtual_machine:port_forward"}. */
     public static final PermissionKey VIRTUAL_MACHINE_PORT_FORWARD =
             new PermissionKey("virtual_machine:port_forward", Value.VIRTUAL_MACHINE_PORT_FORWARD);
+
+    /** The value {@code "virtual_machine:desktop"}. */
+    public static final PermissionKey VIRTUAL_MACHINE_DESKTOP =
+            new PermissionKey("virtual_machine:desktop", Value.VIRTUAL_MACHINE_DESKTOP);
+
+    /** The value {@code "virtual_machine:desktop_break_glass"}. */
+    public static final PermissionKey VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS =
+            new PermissionKey(
+                    "virtual_machine:desktop_break_glass",
+                    Value.VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS);
 
     /** The value {@code "virtual_machine_user:create"}. */
     public static final PermissionKey VIRTUAL_MACHINE_USER_CREATE =
@@ -471,6 +490,10 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "container_app:delete"}. */
     public static final PermissionKey CONTAINER_APP_DELETE =
             new PermissionKey("container_app:delete", Value.CONTAINER_APP_DELETE);
+
+    /** The value {@code "container_app:port_forward"}. */
+    public static final PermissionKey CONTAINER_APP_PORT_FORWARD =
+            new PermissionKey("container_app:port_forward", Value.CONTAINER_APP_PORT_FORWARD);
 
     /** The value {@code "compute_dock:create"}. */
     public static final PermissionKey COMPUTE_DOCK_CREATE =
@@ -771,6 +794,14 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey SUPPORT_WRITE =
             new PermissionKey("support:write", Value.SUPPORT_WRITE);
 
+    /** The value {@code "request:read"}. */
+    public static final PermissionKey REQUEST_READ =
+            new PermissionKey("request:read", Value.REQUEST_READ);
+
+    /** The value {@code "request:write"}. */
+    public static final PermissionKey REQUEST_WRITE =
+            new PermissionKey("request:write", Value.REQUEST_WRITE);
+
     /** The value {@code "docs:read"}. */
     public static final PermissionKey DOCS_READ = new PermissionKey("docs:read", Value.DOCS_READ);
 
@@ -817,6 +848,11 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "hf_key_value_cache:manage"}. */
     public static final PermissionKey HF_KEY_VALUE_CACHE_MANAGE =
             new PermissionKey("hf_key_value_cache:manage", Value.HF_KEY_VALUE_CACHE_MANAGE);
+
+    /** The value {@code "hf_key_value_cache:port_forward"}. */
+    public static final PermissionKey HF_KEY_VALUE_CACHE_PORT_FORWARD =
+            new PermissionKey(
+                    "hf_key_value_cache:port_forward", Value.HF_KEY_VALUE_CACHE_PORT_FORWARD);
 
     /** The value {@code "hf_rabbitmq:read"}. */
     public static final PermissionKey HF_RABBITMQ_READ =
@@ -973,6 +1009,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("bucket:read_objects", BUCKET_READ_OBJECTS),
                     Map.entry("bucket:list_objects", BUCKET_LIST_OBJECTS),
                     Map.entry("bucket:write_objects", BUCKET_WRITE_OBJECTS),
+                    Map.entry("bucket:create_objects", BUCKET_CREATE_OBJECTS),
                     Map.entry("bucket:delete_objects", BUCKET_DELETE_OBJECTS),
                     Map.entry("bucket:delete_object_versions", BUCKET_DELETE_OBJECT_VERSIONS),
                     Map.entry("bucket:write_object_tags", BUCKET_WRITE_OBJECT_TAGS),
@@ -992,6 +1029,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("managed_postgresql:read", MANAGED_POSTGRESQL_READ),
                     Map.entry("managed_postgresql:update", MANAGED_POSTGRESQL_UPDATE),
                     Map.entry("managed_postgresql:delete", MANAGED_POSTGRESQL_DELETE),
+                    Map.entry("managed_postgresql:port_forward", MANAGED_POSTGRESQL_PORT_FORWARD),
                     Map.entry("managed_postgresql_user:create", MANAGED_POSTGRESQL_USER_CREATE),
                     Map.entry("managed_postgresql_user:read", MANAGED_POSTGRESQL_USER_READ),
                     Map.entry("managed_postgresql_user:update", MANAGED_POSTGRESQL_USER_UPDATE),
@@ -1012,6 +1050,10 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("virtual_machine:delete", VIRTUAL_MACHINE_DELETE),
                     Map.entry("virtual_machine:console", VIRTUAL_MACHINE_CONSOLE),
                     Map.entry("virtual_machine:port_forward", VIRTUAL_MACHINE_PORT_FORWARD),
+                    Map.entry("virtual_machine:desktop", VIRTUAL_MACHINE_DESKTOP),
+                    Map.entry(
+                            "virtual_machine:desktop_break_glass",
+                            VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS),
                     Map.entry("virtual_machine_user:create", VIRTUAL_MACHINE_USER_CREATE),
                     Map.entry("virtual_machine_user:read", VIRTUAL_MACHINE_USER_READ),
                     Map.entry("virtual_machine_user:update", VIRTUAL_MACHINE_USER_UPDATE),
@@ -1039,6 +1081,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("container_app:update", CONTAINER_APP_UPDATE),
                     Map.entry("container_app:restart", CONTAINER_APP_RESTART),
                     Map.entry("container_app:delete", CONTAINER_APP_DELETE),
+                    Map.entry("container_app:port_forward", CONTAINER_APP_PORT_FORWARD),
                     Map.entry("compute_dock:create", COMPUTE_DOCK_CREATE),
                     Map.entry("compute_dock:read", COMPUTE_DOCK_READ),
                     Map.entry("compute_dock:update", COMPUTE_DOCK_UPDATE),
@@ -1116,6 +1159,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("support:read", SUPPORT_READ),
                     Map.entry("support:read_all", SUPPORT_READ_ALL),
                     Map.entry("support:write", SUPPORT_WRITE),
+                    Map.entry("request:read", REQUEST_READ),
+                    Map.entry("request:write", REQUEST_WRITE),
                     Map.entry("docs:read", DOCS_READ),
                     Map.entry("docs:manage", DOCS_MANAGE),
                     Map.entry("registry:pull", REGISTRY_PULL),
@@ -1128,6 +1173,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("forgejo_runner:manage", FORGEJO_RUNNER_MANAGE),
                     Map.entry("hf_key_value_cache:read", HF_KEY_VALUE_CACHE_READ),
                     Map.entry("hf_key_value_cache:manage", HF_KEY_VALUE_CACHE_MANAGE),
+                    Map.entry("hf_key_value_cache:port_forward", HF_KEY_VALUE_CACHE_PORT_FORWARD),
                     Map.entry("hf_rabbitmq:read", HF_RABBITMQ_READ),
                     Map.entry("hf_rabbitmq:manage", HF_RABBITMQ_MANAGE),
                     Map.entry("service_link:read", SERVICE_LINK_READ),
@@ -1331,6 +1377,8 @@ public final class PermissionKey implements ToQueryParam {
         BUCKET_LIST_OBJECTS,
         /** The {@code BUCKET_WRITE_OBJECTS} constant. */
         BUCKET_WRITE_OBJECTS,
+        /** The {@code BUCKET_CREATE_OBJECTS} constant. */
+        BUCKET_CREATE_OBJECTS,
         /** The {@code BUCKET_DELETE_OBJECTS} constant. */
         BUCKET_DELETE_OBJECTS,
         /** The {@code BUCKET_DELETE_OBJECT_VERSIONS} constant. */
@@ -1369,6 +1417,8 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_UPDATE,
         /** The {@code MANAGED_POSTGRESQL_DELETE} constant. */
         MANAGED_POSTGRESQL_DELETE,
+        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
+        MANAGED_POSTGRESQL_PORT_FORWARD,
         /** The {@code MANAGED_POSTGRESQL_USER_CREATE} constant. */
         MANAGED_POSTGRESQL_USER_CREATE,
         /** The {@code MANAGED_POSTGRESQL_USER_READ} constant. */
@@ -1409,6 +1459,10 @@ public final class PermissionKey implements ToQueryParam {
         VIRTUAL_MACHINE_CONSOLE,
         /** The {@code VIRTUAL_MACHINE_PORT_FORWARD} constant. */
         VIRTUAL_MACHINE_PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINE_DESKTOP} constant. */
+        VIRTUAL_MACHINE_DESKTOP,
+        /** The {@code VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS} constant. */
+        VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS,
         /** The {@code VIRTUAL_MACHINE_USER_CREATE} constant. */
         VIRTUAL_MACHINE_USER_CREATE,
         /** The {@code VIRTUAL_MACHINE_USER_READ} constant. */
@@ -1463,6 +1517,8 @@ public final class PermissionKey implements ToQueryParam {
         CONTAINER_APP_RESTART,
         /** The {@code CONTAINER_APP_DELETE} constant. */
         CONTAINER_APP_DELETE,
+        /** The {@code CONTAINER_APP_PORT_FORWARD} constant. */
+        CONTAINER_APP_PORT_FORWARD,
         /** The {@code COMPUTE_DOCK_CREATE} constant. */
         COMPUTE_DOCK_CREATE,
         /** The {@code COMPUTE_DOCK_READ} constant. */
@@ -1613,6 +1669,10 @@ public final class PermissionKey implements ToQueryParam {
         SUPPORT_READ_ALL,
         /** The {@code SUPPORT_WRITE} constant. */
         SUPPORT_WRITE,
+        /** The {@code REQUEST_READ} constant. */
+        REQUEST_READ,
+        /** The {@code REQUEST_WRITE} constant. */
+        REQUEST_WRITE,
         /** The {@code DOCS_READ} constant. */
         DOCS_READ,
         /** The {@code DOCS_MANAGE} constant. */
@@ -1637,6 +1697,8 @@ public final class PermissionKey implements ToQueryParam {
         HF_KEY_VALUE_CACHE_READ,
         /** The {@code HF_KEY_VALUE_CACHE_MANAGE} constant. */
         HF_KEY_VALUE_CACHE_MANAGE,
+        /** The {@code HF_KEY_VALUE_CACHE_PORT_FORWARD} constant. */
+        HF_KEY_VALUE_CACHE_PORT_FORWARD,
         /** The {@code HF_RABBITMQ_READ} constant. */
         HF_RABBITMQ_READ,
         /** The {@code HF_RABBITMQ_MANAGE} constant. */
@@ -1785,6 +1847,8 @@ public final class PermissionKey implements ToQueryParam {
         BUCKET_LIST_OBJECTS,
         /** The {@code BUCKET_WRITE_OBJECTS} constant. */
         BUCKET_WRITE_OBJECTS,
+        /** The {@code BUCKET_CREATE_OBJECTS} constant. */
+        BUCKET_CREATE_OBJECTS,
         /** The {@code BUCKET_DELETE_OBJECTS} constant. */
         BUCKET_DELETE_OBJECTS,
         /** The {@code BUCKET_DELETE_OBJECT_VERSIONS} constant. */
@@ -1823,6 +1887,8 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_UPDATE,
         /** The {@code MANAGED_POSTGRESQL_DELETE} constant. */
         MANAGED_POSTGRESQL_DELETE,
+        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
+        MANAGED_POSTGRESQL_PORT_FORWARD,
         /** The {@code MANAGED_POSTGRESQL_USER_CREATE} constant. */
         MANAGED_POSTGRESQL_USER_CREATE,
         /** The {@code MANAGED_POSTGRESQL_USER_READ} constant. */
@@ -1863,6 +1929,10 @@ public final class PermissionKey implements ToQueryParam {
         VIRTUAL_MACHINE_CONSOLE,
         /** The {@code VIRTUAL_MACHINE_PORT_FORWARD} constant. */
         VIRTUAL_MACHINE_PORT_FORWARD,
+        /** The {@code VIRTUAL_MACHINE_DESKTOP} constant. */
+        VIRTUAL_MACHINE_DESKTOP,
+        /** The {@code VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS} constant. */
+        VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS,
         /** The {@code VIRTUAL_MACHINE_USER_CREATE} constant. */
         VIRTUAL_MACHINE_USER_CREATE,
         /** The {@code VIRTUAL_MACHINE_USER_READ} constant. */
@@ -1917,6 +1987,8 @@ public final class PermissionKey implements ToQueryParam {
         CONTAINER_APP_RESTART,
         /** The {@code CONTAINER_APP_DELETE} constant. */
         CONTAINER_APP_DELETE,
+        /** The {@code CONTAINER_APP_PORT_FORWARD} constant. */
+        CONTAINER_APP_PORT_FORWARD,
         /** The {@code COMPUTE_DOCK_CREATE} constant. */
         COMPUTE_DOCK_CREATE,
         /** The {@code COMPUTE_DOCK_READ} constant. */
@@ -2067,6 +2139,10 @@ public final class PermissionKey implements ToQueryParam {
         SUPPORT_READ_ALL,
         /** The {@code SUPPORT_WRITE} constant. */
         SUPPORT_WRITE,
+        /** The {@code REQUEST_READ} constant. */
+        REQUEST_READ,
+        /** The {@code REQUEST_WRITE} constant. */
+        REQUEST_WRITE,
         /** The {@code DOCS_READ} constant. */
         DOCS_READ,
         /** The {@code DOCS_MANAGE} constant. */
@@ -2091,6 +2167,8 @@ public final class PermissionKey implements ToQueryParam {
         HF_KEY_VALUE_CACHE_READ,
         /** The {@code HF_KEY_VALUE_CACHE_MANAGE} constant. */
         HF_KEY_VALUE_CACHE_MANAGE,
+        /** The {@code HF_KEY_VALUE_CACHE_PORT_FORWARD} constant. */
+        HF_KEY_VALUE_CACHE_PORT_FORWARD,
         /** The {@code HF_RABBITMQ_READ} constant. */
         HF_RABBITMQ_READ,
         /** The {@code HF_RABBITMQ_MANAGE} constant. */

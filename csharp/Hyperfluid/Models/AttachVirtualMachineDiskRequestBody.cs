@@ -13,6 +13,15 @@ namespace Hyperfluid.Models;
 public sealed partial record AttachVirtualMachineDiskRequestBody
 {
     /// <summary>
+    /// Why the disk of a desktop that is not yours is changed (1 to 500
+    /// characters). Required when the virtual machine is a desktop and the
+    /// caller is not its owner, where the change is break-glass (ADR-0078,
+    /// C-BG-1) and is audited with it; ignored otherwise.
+    /// </summary>
+    [JsonPropertyName("reason")]
+    public string? Reason { get; init; }
+
+    /// <summary>
     /// What the guest finds the disk by, <c>/dev/disk/by-id/virtio-&lt;serial&gt;</c>:
     /// 1 to 20 characters of letters, digits, <c>_</c>, <c>.</c>, <c>+</c> and <c>-</c>, unique on
     /// the virtual machine. It belongs to the attachment, not to the volume.
@@ -35,6 +44,7 @@ public sealed partial record AttachVirtualMachineDiskRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AttachVirtualMachineDiskRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Reason, other.Reason)
         && global::Hyperfluid.Equality.Equal(Serial, other.Serial)
         && global::Hyperfluid.Equality.Equal(VolumeName, other.VolumeName)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -43,6 +53,7 @@ public sealed partial record AttachVirtualMachineDiskRequestBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Reason));
         hash.Add(global::Hyperfluid.Equality.Hash(Serial));
         hash.Add(global::Hyperfluid.Equality.Hash(VolumeName));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

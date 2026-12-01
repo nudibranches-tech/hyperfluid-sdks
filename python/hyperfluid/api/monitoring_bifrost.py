@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -58,6 +59,8 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         search: str | None = None,
         protocol: BifrostProtocol | BifrostProtocolLiteral | None = None,
         status: BifrostEventStatus | BifrostEventStatusLiteral | None = None,
@@ -73,6 +76,9 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         first). Restricted to organization editors/admins — the per-event feed
         names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
 
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed.
         :param search: Free-text search, matched case-insensitively as a substring against the raw event line (fingerprint/table/principal — whichever field the term appears in).
         :param cursor: Opaque pagination cursor from a previous page's `next_cursor`. Absent for the first page.
         :param limit: Page size, clamped to 1..=500 (default 100)."""
@@ -90,6 +96,8 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
                     query_params=serialize_query_params(
                         {
                             "range": range,
+                            "from": from_,
+                            "to": to,
                             "search": search,
                             "protocol": protocol,
                             "status": status,
@@ -122,13 +130,19 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostOverviewResponse:
-        """Get Bifrost data-consumption KPI aggregates for an organization."""
+        """Get Bifrost data-consumption KPI aggregates for an organization.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -141,6 +155,8 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -161,13 +177,19 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         *,
         metric: TimeseriesMetric | TimeseriesMetricLiteral,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostTimeseriesResponse:
-        """Get Bifrost data-consumption volume over time, broken down by protocol."""
+        """Get Bifrost data-consumption volume over time, broken down by protocol.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -180,6 +202,8 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "metric": metric,
                     },
                 ),
@@ -201,6 +225,8 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         *,
         dimension: TopDimension | TopDimensionLiteral,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -214,7 +240,11 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
         sensitivity tier — classification lives in Console/Vauban, not Bifrost):
         this handler runs the `table` grouping and joins each table's tier from
         `table_classifications_service` at read time (ADR-0022), bucketing any
-        table with no classification row as `"unclassified"` — never fabricated."""
+        table with no classification row as `"unclassified"` — never fabricated.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -227,6 +257,8 @@ class AsyncMonitoringBifrost(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "dimension": dimension,
                     },
                 ),
@@ -268,6 +300,8 @@ class MonitoringBifrost(ApiBaseSync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         search: str | None = None,
         protocol: BifrostProtocol | BifrostProtocolLiteral | None = None,
         status: BifrostEventStatus | BifrostEventStatusLiteral | None = None,
@@ -283,6 +317,9 @@ class MonitoringBifrost(ApiBaseSync):
         first). Restricted to organization editors/admins — the per-event feed
         names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
 
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed.
         :param search: Free-text search, matched case-insensitively as a substring against the raw event line (fingerprint/table/principal — whichever field the term appears in).
         :param cursor: Opaque pagination cursor from a previous page's `next_cursor`. Absent for the first page.
         :param limit: Page size, clamped to 1..=500 (default 100)."""
@@ -300,6 +337,8 @@ class MonitoringBifrost(ApiBaseSync):
                     query_params=serialize_query_params(
                         {
                             "range": range,
+                            "from": from_,
+                            "to": to,
                             "search": search,
                             "protocol": protocol,
                             "status": status,
@@ -330,13 +369,19 @@ class MonitoringBifrost(ApiBaseSync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostOverviewResponse:
-        """Get Bifrost data-consumption KPI aggregates for an organization."""
+        """Get Bifrost data-consumption KPI aggregates for an organization.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -349,6 +394,8 @@ class MonitoringBifrost(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -369,13 +416,19 @@ class MonitoringBifrost(ApiBaseSync):
         *,
         metric: TimeseriesMetric | TimeseriesMetricLiteral,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BifrostTimeseriesResponse:
-        """Get Bifrost data-consumption volume over time, broken down by protocol."""
+        """Get Bifrost data-consumption volume over time, broken down by protocol.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -388,6 +441,8 @@ class MonitoringBifrost(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "metric": metric,
                     },
                 ),
@@ -409,6 +464,8 @@ class MonitoringBifrost(ApiBaseSync):
         *,
         dimension: TopDimension | TopDimensionLiteral,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -422,7 +479,11 @@ class MonitoringBifrost(ApiBaseSync):
         sensitivity tier — classification lives in Console/Vauban, not Bifrost):
         this handler runs the `table` grouping and joins each table's tier from
         `table_classifications_service` at read time (ADR-0022), bucketing any
-        table with no classification row as `"unclassified"` — never fabricated."""
+        table with no classification row as `"unclassified"` — never fabricated.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -435,6 +496,8 @@ class MonitoringBifrost(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "dimension": dimension,
                     },
                 ),

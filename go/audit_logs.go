@@ -62,6 +62,18 @@ type AuditLogsGetAuditLogHandlerOptions struct {
 	// Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
 	Platform *bool
 
+	// Only rows of this event type; any type but `data_dock_opa_evaluation` excludes query rows
+	EventType *AuditLogEventType
+
+	// Only object-storage gateway decisions served over this protocol (`s3` or `sftp`)
+	Protocol *AuditLogProtocol
+
+	// Only SFTP session events and SFTP decisions of this login (as recorded, verified or not); empty is a 400
+	Login *string
+
+	// Only SFTP session events and SFTP decisions of this session; empty is a 400
+	SessionID *string
+
 	// Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
 	From *string
 
@@ -247,6 +259,18 @@ func (a *AuditLogs) fetchGetAuditLogHandler(ctx context.Context, organizationID 
 	}
 	if options != nil && options.Platform != nil {
 		req.SetQueryParam("platform", formatBool(*options.Platform))
+	}
+	if options != nil && options.EventType != nil {
+		req.SetQueryParam("event_type", formatValue(*options.EventType))
+	}
+	if options != nil && options.Protocol != nil {
+		req.SetQueryParam("protocol", formatValue(*options.Protocol))
+	}
+	if options != nil && options.Login != nil {
+		req.SetQueryParam("login", *options.Login)
+	}
+	if options != nil && options.SessionID != nil {
+		req.SetQueryParam("session_id", *options.SessionID)
 	}
 	if options != nil && options.From != nil {
 		req.SetQueryParam("from", *options.From)

@@ -92,6 +92,13 @@ pub struct SharedModelResponse {
     /// Flavor-only: whether the active target advertises tool calling.
     pub tool_calling: Option<bool>,
 
+    /// Price of one second of transcribed audio in micro-credits, as the
+    /// gateway bills it: the serving's own price, else the gateway default.
+    /// `null` on every row that is not a transcription model, and on a
+    /// transcription row of a gateway that predates the field. `0` is a price:
+    /// it means the model is free, not that none applies.
+    pub transcription_price_micro_credits_per_second: Option<i64>,
+
     /// Free-text detail for an administrator, when the platform has something
     /// specific to add beyond the code. `null` unless the gateway filled it in.
     pub unservable_detail: Option<String>,
@@ -138,6 +145,7 @@ impl SharedModelResponse {
             servable: None,
             served_model_name: None,
             tool_calling: None,
+            transcription_price_micro_credits_per_second: None,
             unservable_detail: None,
             unservable_reason: None,
             extra: serde_json::Map::new(),
@@ -167,8 +175,9 @@ impl crate::models::codec::Decode for SharedModelResponse {
         let field_16 = fields.optional("servable")?;
         let field_17 = fields.optional("served_model_name")?;
         let field_18 = fields.optional("tool_calling")?;
-        let field_19 = fields.optional("unservable_detail")?;
-        let field_20 = fields.optional("unservable_reason")?;
+        let field_19 = fields.optional("transcription_price_micro_credits_per_second")?;
+        let field_20 = fields.optional("unservable_detail")?;
+        let field_21 = fields.optional("unservable_reason")?;
         let rest = fields.rest()?;
         Ok(Self {
             active_model: field_0,
@@ -190,8 +199,9 @@ impl crate::models::codec::Decode for SharedModelResponse {
             servable: field_16,
             served_model_name: field_17,
             tool_calling: field_18,
-            unservable_detail: field_19,
-            unservable_reason: field_20,
+            transcription_price_micro_credits_per_second: field_19,
+            unservable_detail: field_20,
+            unservable_reason: field_21,
             extra: rest,
         })
     }
@@ -225,6 +235,11 @@ impl crate::models::codec::Encode for SharedModelResponse {
         crate::models::codec::put_some(out, "servable", &self.servable)?;
         crate::models::codec::put_some(out, "served_model_name", &self.served_model_name)?;
         crate::models::codec::put_some(out, "tool_calling", &self.tool_calling)?;
+        crate::models::codec::put_some(
+            out,
+            "transcription_price_micro_credits_per_second",
+            &self.transcription_price_micro_credits_per_second,
+        )?;
         crate::models::codec::put_some(out, "unservable_detail", &self.unservable_detail)?;
         crate::models::codec::put_some(out, "unservable_reason", &self.unservable_reason)?;
         crate::models::codec::flatten(out, &self.extra)

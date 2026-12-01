@@ -74,6 +74,10 @@ public final class ContainerAppResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> phase = JsonField.missing();
 
+    @JsonProperty("placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadPlacementView> placement = JsonField.missing();
+
     @JsonProperty("ram_mib")
     private Integer ramMib;
 
@@ -123,6 +127,7 @@ public final class ContainerAppResponse {
         this.name = builder.name;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
+        this.placement = builder.placement;
         this.ramMib = builder.ramMib;
         this.replicas = builder.replicas;
         this.slug = builder.slug;
@@ -165,6 +170,7 @@ public final class ContainerAppResponse {
         builder.name = name;
         builder.organizationId = organizationId;
         builder.phase = phase;
+        builder.placement = placement;
         builder.ramMib = ramMib;
         builder.replicas = replicas;
         builder.slug = slug;
@@ -303,6 +309,15 @@ public final class ContainerAppResponse {
     }
 
     /**
+     * The {@code placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadPlacementView> placement() {
+        return placement.asOptional();
+    }
+
+    /**
      * The {@code ram_mib} property.
      *
      * @return the value, never null
@@ -433,6 +448,7 @@ public final class ContainerAppResponse {
                 && Objects.equals(name, that.name)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
+                && Objects.equals(placement, that.placement)
                 && Objects.equals(ramMib, that.ramMib)
                 && Objects.equals(replicas, that.replicas)
                 && Objects.equals(slug, that.slug)
@@ -462,6 +478,7 @@ public final class ContainerAppResponse {
                 name,
                 organizationId,
                 phase,
+                placement,
                 ramMib,
                 replicas,
                 slug,
@@ -504,6 +521,8 @@ public final class ContainerAppResponse {
                 + organizationId
                 + ", phase="
                 + phase
+                + ", placement="
+                + placement
                 + ", ramMib="
                 + ramMib
                 + ", replicas="
@@ -544,6 +563,7 @@ public final class ContainerAppResponse {
         private String name;
         private UUID organizationId;
         private JsonField<String> phase = JsonField.missing();
+        private JsonField<WorkloadPlacementView> placement = JsonField.missing();
         private Integer ramMib;
         private Integer replicas;
         private String slug;
@@ -719,6 +739,17 @@ public final class ContainerAppResponse {
          */
         public Builder phase(String phase) {
             this.phase = JsonField.ofNullable(phase);
+            return this;
+        }
+
+        /**
+         * The {@code placement} property.
+         *
+         * @param placement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placement(WorkloadPlacementView placement) {
+            this.placement = JsonField.ofNullable(placement);
             return this;
         }
 

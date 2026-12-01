@@ -9,6 +9,12 @@ import { type ModelRuntime, ModelRuntimeSerializer } from "./modelRuntime.js";
 import { type ModelType, ModelTypeSerializer } from "./modelType.js";
 
 export interface CreateModelServingRequest {
+  /**
+   * CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent
+   * requests 2 cores. A transcription model on CPU takes its thread count
+   * from it.
+   */
+  cpu?: string | null | undefined;
   decision?: DecisionServingConfig | null | undefined;
   /** Human-readable display name */
   displayName: string;
@@ -30,6 +36,7 @@ export const CreateModelServingRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "cpu",
         "decision",
         "display_name",
         "gpu",
@@ -39,6 +46,7 @@ export const CreateModelServingRequestSerializer = {
         "model_type",
         "runtime",
       ]),
+      cpu: json["cpu"] != null ? decodeString(json["cpu"], path, "cpu") : json["cpu"],
       decision:
         json["decision"] != null
           ? DecisionServingConfigSerializer.parse(
@@ -66,6 +74,7 @@ export const CreateModelServingRequestSerializer = {
   serialize(value: CreateModelServingRequest): any {
     return {
       ...extraProperties(value, [
+        "cpu",
         "decision",
         "displayName",
         "gpu",
@@ -75,6 +84,7 @@ export const CreateModelServingRequestSerializer = {
         "modelType",
         "runtime",
       ]),
+      cpu: value.cpu,
       decision:
         value.decision != null
           ? DecisionServingConfigSerializer.serialize(value.decision)

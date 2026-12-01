@@ -53,6 +53,26 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   name: string;
   nodeTier?: NodeTier | undefined;
   pitr?: PitrRequest | null | undefined;
+  /**
+   * The placement group to run in (ADR-0070), `shared-pool` included: id
+   * from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
+   * the defaults, resolved by the platform when the database is created and
+   * never written into it. The instances and the connection pooler run
+   * there; import and backup jobs run where the scheduler puts them. A
+   * group that does not exist or that the organization may not use is
+   * refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would
+   * land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+   */
+  placementGroup?: string | null | undefined;
+  /**
+   * ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+   * this database open `hfctl port-forward` tunnels to its PostgreSQL port.
+   * Absent is off, and the field stays absent in the resource: it is never
+   * defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+   * platform administrator keeps the `managed_postgresql_port_forward`
+   * security rule off.
+   */
+  portForward?: boolean | null | undefined;
   restore?: RestoreFromBackup | null | undefined;
   /** Storage capacity in GB (1-30) */
   storageCapacity?: number | undefined;
@@ -90,6 +110,8 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "name",
         "node_tier",
         "pitr",
+        "placement_group",
+        "port_forward",
         "restore",
         "storage_capacity",
         "tags",
@@ -152,6 +174,14 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         json["pitr"] != null
           ? PitrRequestSerializer.parse(json["pitr"], decodePath(path, "pitr"))
           : json["pitr"],
+      placementGroup:
+        json["placement_group"] != null
+          ? decodeString(json["placement_group"], path, "placement_group")
+          : json["placement_group"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : json["port_forward"],
       restore:
         json["restore"] != null
           ? RestoreFromBackupSerializer.parse(
@@ -195,6 +225,8 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "name",
         "nodeTier",
         "pitr",
+        "placementGroup",
+        "portForward",
         "restore",
         "storageCapacity",
         "tags",
@@ -224,6 +256,8 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
       node_tier:
         value.nodeTier != null ? NodeTierSerializer.serialize(value.nodeTier) : undefined,
       pitr: value.pitr != null ? PitrRequestSerializer.serialize(value.pitr) : value.pitr,
+      placement_group: value.placementGroup,
+      port_forward: value.portForward,
       restore:
         value.restore != null
           ? RestoreFromBackupSerializer.serialize(value.restore)

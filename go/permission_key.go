@@ -57,6 +57,7 @@ const (
 	PermissionKeyBucketReadObjects               PermissionKey = "bucket:read_objects"
 	PermissionKeyBucketListObjects               PermissionKey = "bucket:list_objects"
 	PermissionKeyBucketWriteObjects              PermissionKey = "bucket:write_objects"
+	PermissionKeyBucketCreateObjects             PermissionKey = "bucket:create_objects"
 	PermissionKeyBucketDeleteObjects             PermissionKey = "bucket:delete_objects"
 	PermissionKeyBucketDeleteObjectVersions      PermissionKey = "bucket:delete_object_versions"
 	PermissionKeyBucketWriteObjectTags           PermissionKey = "bucket:write_object_tags"
@@ -76,6 +77,7 @@ const (
 	PermissionKeyManagedPostgresqlRead           PermissionKey = "managed_postgresql:read"
 	PermissionKeyManagedPostgresqlUpdate         PermissionKey = "managed_postgresql:update"
 	PermissionKeyManagedPostgresqlDelete         PermissionKey = "managed_postgresql:delete"
+	PermissionKeyManagedPostgresqlPortForward    PermissionKey = "managed_postgresql:port_forward"
 	PermissionKeyManagedPostgresqlUserCreate     PermissionKey = "managed_postgresql_user:create"
 	PermissionKeyManagedPostgresqlUserRead       PermissionKey = "managed_postgresql_user:read"
 	PermissionKeyManagedPostgresqlUserUpdate     PermissionKey = "managed_postgresql_user:update"
@@ -96,6 +98,8 @@ const (
 	PermissionKeyVirtualMachineDelete            PermissionKey = "virtual_machine:delete"
 	PermissionKeyVirtualMachineConsole           PermissionKey = "virtual_machine:console"
 	PermissionKeyVirtualMachinePortForward       PermissionKey = "virtual_machine:port_forward"
+	PermissionKeyVirtualMachineDesktop           PermissionKey = "virtual_machine:desktop"
+	PermissionKeyVirtualMachineDesktopBreakGlass PermissionKey = "virtual_machine:desktop_break_glass"
 	PermissionKeyVirtualMachineUserCreate        PermissionKey = "virtual_machine_user:create"
 	PermissionKeyVirtualMachineUserRead          PermissionKey = "virtual_machine_user:read"
 	PermissionKeyVirtualMachineUserUpdate        PermissionKey = "virtual_machine_user:update"
@@ -123,6 +127,7 @@ const (
 	PermissionKeyContainerAppUpdate              PermissionKey = "container_app:update"
 	PermissionKeyContainerAppRestart             PermissionKey = "container_app:restart"
 	PermissionKeyContainerAppDelete              PermissionKey = "container_app:delete"
+	PermissionKeyContainerAppPortForward         PermissionKey = "container_app:port_forward"
 	PermissionKeyComputeDockCreate               PermissionKey = "compute_dock:create"
 	PermissionKeyComputeDockRead                 PermissionKey = "compute_dock:read"
 	PermissionKeyComputeDockUpdate               PermissionKey = "compute_dock:update"
@@ -198,6 +203,8 @@ const (
 	PermissionKeySupportRead                     PermissionKey = "support:read"
 	PermissionKeySupportReadAll                  PermissionKey = "support:read_all"
 	PermissionKeySupportWrite                    PermissionKey = "support:write"
+	PermissionKeyRequestRead                     PermissionKey = "request:read"
+	PermissionKeyRequestWrite                    PermissionKey = "request:write"
 	PermissionKeyDocsRead                        PermissionKey = "docs:read"
 	PermissionKeyDocsManage                      PermissionKey = "docs:manage"
 	PermissionKeyRegistryPull                    PermissionKey = "registry:pull"
@@ -210,6 +217,7 @@ const (
 	PermissionKeyForgejoRunnerManage             PermissionKey = "forgejo_runner:manage"
 	PermissionKeyHfKeyValueCacheRead             PermissionKey = "hf_key_value_cache:read"
 	PermissionKeyHfKeyValueCacheManage           PermissionKey = "hf_key_value_cache:manage"
+	PermissionKeyHfKeyValueCachePortForward      PermissionKey = "hf_key_value_cache:port_forward"
 	PermissionKeyHfRabbitmqRead                  PermissionKey = "hf_rabbitmq:read"
 	PermissionKeyHfRabbitmqManage                PermissionKey = "hf_rabbitmq:manage"
 	PermissionKeyServiceLinkRead                 PermissionKey = "service_link:read"
@@ -286,6 +294,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyBucketReadObjects,
 	PermissionKeyBucketListObjects,
 	PermissionKeyBucketWriteObjects,
+	PermissionKeyBucketCreateObjects,
 	PermissionKeyBucketDeleteObjects,
 	PermissionKeyBucketDeleteObjectVersions,
 	PermissionKeyBucketWriteObjectTags,
@@ -305,6 +314,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyManagedPostgresqlRead,
 	PermissionKeyManagedPostgresqlUpdate,
 	PermissionKeyManagedPostgresqlDelete,
+	PermissionKeyManagedPostgresqlPortForward,
 	PermissionKeyManagedPostgresqlUserCreate,
 	PermissionKeyManagedPostgresqlUserRead,
 	PermissionKeyManagedPostgresqlUserUpdate,
@@ -325,6 +335,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyVirtualMachineDelete,
 	PermissionKeyVirtualMachineConsole,
 	PermissionKeyVirtualMachinePortForward,
+	PermissionKeyVirtualMachineDesktop,
+	PermissionKeyVirtualMachineDesktopBreakGlass,
 	PermissionKeyVirtualMachineUserCreate,
 	PermissionKeyVirtualMachineUserRead,
 	PermissionKeyVirtualMachineUserUpdate,
@@ -352,6 +364,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyContainerAppUpdate,
 	PermissionKeyContainerAppRestart,
 	PermissionKeyContainerAppDelete,
+	PermissionKeyContainerAppPortForward,
 	PermissionKeyComputeDockCreate,
 	PermissionKeyComputeDockRead,
 	PermissionKeyComputeDockUpdate,
@@ -427,6 +440,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeySupportRead,
 	PermissionKeySupportReadAll,
 	PermissionKeySupportWrite,
+	PermissionKeyRequestRead,
+	PermissionKeyRequestWrite,
 	PermissionKeyDocsRead,
 	PermissionKeyDocsManage,
 	PermissionKeyRegistryPull,
@@ -439,6 +454,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyForgejoRunnerManage,
 	PermissionKeyHfKeyValueCacheRead,
 	PermissionKeyHfKeyValueCacheManage,
+	PermissionKeyHfKeyValueCachePortForward,
 	PermissionKeyHfRabbitmqRead,
 	PermissionKeyHfRabbitmqManage,
 	PermissionKeyServiceLinkRead,

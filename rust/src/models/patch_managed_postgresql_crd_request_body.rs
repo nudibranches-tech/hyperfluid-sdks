@@ -2,6 +2,7 @@
 use super::{
     backup_placement::BackupPlacement, backup_policy::BackupPolicy,
     configuration_model::ConfigurationModel, node_tier::NodeTier, pitr_request::PitrRequest,
+    placement_edit_dto::PlacementEditDto,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -29,6 +30,17 @@ pub struct PatchManagedPostgresqlCrdRequestBody {
 
     pub pitr: Option<Option<PitrRequest>>,
 
+    pub placement: Option<Option<PlacementEditDto>>,
+
+    /// ADR-0062: `true` lets principals holding
+    /// `managed_postgresql:port_forward` on this database open
+    /// `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
+    /// off (written to the resource as `false`). `None` leaves it unchanged.
+    /// `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
+    /// administrator keeps the `managed_postgresql_port_forward` security rule
+    /// off; `false` is always accepted.
+    pub port_forward: Option<Option<bool>>,
+
     /// Storage capacity in GB (1-30)
     pub storage_capacity: Option<Option<i32>>,
 
@@ -52,6 +64,8 @@ impl PatchManagedPostgresqlCrdRequestBody {
             expose_to_internet: None,
             node_tier: None,
             pitr: None,
+            placement: None,
+            port_forward: None,
             storage_capacity: None,
             tags: None,
             extra: serde_json::Map::new(),
@@ -170,6 +184,34 @@ impl PatchManagedPostgresqlCrdRequestBody {
         self
     }
 
+    /// Sets `placement`.
+    #[must_use]
+    pub fn placement(mut self, placement: impl Into<PlacementEditDto>) -> Self {
+        self.placement = Some(Some(placement.into()));
+        self
+    }
+
+    /// Sends `placement` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_placement(mut self) -> Self {
+        self.placement = Some(None);
+        self
+    }
+
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
+        self
+    }
+
     /// Sets `storage_capacity`.
     #[must_use]
     pub fn storage_capacity(mut self, storage_capacity: impl Into<i32>) -> Self {
@@ -210,8 +252,10 @@ impl crate::models::codec::Decode for PatchManagedPostgresqlCrdRequestBody {
         let field_5 = fields.nullable("expose_to_internet")?;
         let field_6 = fields.nullable("node_tier")?;
         let field_7 = fields.nullable("pitr")?;
-        let field_8 = fields.nullable("storage_capacity")?;
-        let field_9 = fields.nullable("tags")?;
+        let field_8 = fields.nullable("placement")?;
+        let field_9 = fields.nullable("port_forward")?;
+        let field_10 = fields.nullable("storage_capacity")?;
+        let field_11 = fields.nullable("tags")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_placement: field_0,
@@ -222,8 +266,10 @@ impl crate::models::codec::Decode for PatchManagedPostgresqlCrdRequestBody {
             expose_to_internet: field_5,
             node_tier: field_6,
             pitr: field_7,
-            storage_capacity: field_8,
-            tags: field_9,
+            placement: field_8,
+            port_forward: field_9,
+            storage_capacity: field_10,
+            tags: field_11,
             extra: rest,
         })
     }
@@ -242,6 +288,8 @@ impl crate::models::codec::Encode for PatchManagedPostgresqlCrdRequestBody {
         crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
         crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
         crate::models::codec::put_some(out, "pitr", &self.pitr)?;
+        crate::models::codec::put_some(out, "placement", &self.placement)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "storage_capacity", &self.storage_capacity)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::flatten(out, &self.extra)

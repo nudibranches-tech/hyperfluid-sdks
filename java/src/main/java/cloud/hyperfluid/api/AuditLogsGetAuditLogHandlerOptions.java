@@ -1,6 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.AuditLogEventType;
+import cloud.hyperfluid.models.AuditLogProtocol;
+
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,6 +17,10 @@ public final class AuditLogsGetAuditLogHandlerOptions {
     private final UUID userId;
     private final UUID serviceAccountId;
     private final Boolean platform;
+    private final AuditLogEventType eventType;
+    private final AuditLogProtocol protocol;
+    private final String login;
+    private final String sessionId;
     private final String from;
     private final String to;
     private final String cursor;
@@ -25,6 +32,10 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         this.userId = builder.userId;
         this.serviceAccountId = builder.serviceAccountId;
         this.platform = builder.platform;
+        this.eventType = builder.eventType;
+        this.protocol = builder.protocol;
+        this.login = builder.login;
+        this.sessionId = builder.sessionId;
         this.from = builder.from;
         this.to = builder.to;
         this.cursor = builder.cursor;
@@ -61,6 +72,10 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         builder.userId = userId;
         builder.serviceAccountId = serviceAccountId;
         builder.platform = platform;
+        builder.eventType = eventType;
+        builder.protocol = protocol;
+        builder.login = login;
+        builder.sessionId = sessionId;
         builder.from = from;
         builder.to = to;
         builder.cursor = cursor;
@@ -116,6 +131,45 @@ public final class AuditLogsGetAuditLogHandlerOptions {
     }
 
     /**
+     * Only rows of this event type; any type but <code>data_dock_opa_evaluation</code> excludes
+     * query rows
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<AuditLogEventType> eventType() {
+        return Optional.ofNullable(eventType);
+    }
+
+    /**
+     * Only object-storage gateway decisions served over this protocol (<code>s3</code> or <code>
+     * sftp</code>)
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<AuditLogProtocol> protocol() {
+        return Optional.ofNullable(protocol);
+    }
+
+    /**
+     * Only SFTP session events and SFTP decisions of this login (as recorded, verified or not);
+     * empty is a 400
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<String> login() {
+        return Optional.ofNullable(login);
+    }
+
+    /**
+     * Only SFTP session events and SFTP decisions of this session; empty is a 400
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<String> sessionId() {
+        return Optional.ofNullable(sessionId);
+    }
+
+    /**
      * Start of the time window (ISO 8601). Defaults to 7 days before <code>to</code> (or now); the
      * response's <code>window_start</code> says what was applied
      *
@@ -166,6 +220,10 @@ public final class AuditLogsGetAuditLogHandlerOptions {
                 && Objects.equals(userId, that.userId)
                 && Objects.equals(serviceAccountId, that.serviceAccountId)
                 && Objects.equals(platform, that.platform)
+                && Objects.equals(eventType, that.eventType)
+                && Objects.equals(protocol, that.protocol)
+                && Objects.equals(login, that.login)
+                && Objects.equals(sessionId, that.sessionId)
                 && Objects.equals(from, that.from)
                 && Objects.equals(to, that.to)
                 && Objects.equals(cursor, that.cursor)
@@ -175,7 +233,19 @@ public final class AuditLogsGetAuditLogHandlerOptions {
     @Override
     public int hashCode() {
         return Objects.hash(
-                kind, source, userId, serviceAccountId, platform, from, to, cursor, limit);
+                kind,
+                source,
+                userId,
+                serviceAccountId,
+                platform,
+                eventType,
+                protocol,
+                login,
+                sessionId,
+                from,
+                to,
+                cursor,
+                limit);
     }
 
     @Override
@@ -191,6 +261,14 @@ public final class AuditLogsGetAuditLogHandlerOptions {
                 + serviceAccountId
                 + ", platform="
                 + platform
+                + ", eventType="
+                + eventType
+                + ", protocol="
+                + protocol
+                + ", login="
+                + login
+                + ", sessionId="
+                + sessionId
                 + ", from="
                 + from
                 + ", to="
@@ -209,6 +287,10 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         private UUID userId;
         private UUID serviceAccountId;
         private Boolean platform;
+        private AuditLogEventType eventType;
+        private AuditLogProtocol protocol;
+        private String login;
+        private String sessionId;
         private String from;
         private String to;
         private String cursor;
@@ -270,6 +352,53 @@ public final class AuditLogsGetAuditLogHandlerOptions {
          */
         public Builder platform(Boolean platform) {
             this.platform = platform;
+            return this;
+        }
+
+        /**
+         * Only rows of this event type; any type but <code>data_dock_opa_evaluation</code> excludes
+         * query rows
+         *
+         * @param eventType the value, null to leave it out
+         * @return this builder
+         */
+        public Builder eventType(AuditLogEventType eventType) {
+            this.eventType = eventType;
+            return this;
+        }
+
+        /**
+         * Only object-storage gateway decisions served over this protocol (<code>s3</code> or
+         * <code>sftp</code>)
+         *
+         * @param protocol the value, null to leave it out
+         * @return this builder
+         */
+        public Builder protocol(AuditLogProtocol protocol) {
+            this.protocol = protocol;
+            return this;
+        }
+
+        /**
+         * Only SFTP session events and SFTP decisions of this login (as recorded, verified or not);
+         * empty is a 400
+         *
+         * @param login the value, null to leave it out
+         * @return this builder
+         */
+        public Builder login(String login) {
+            this.login = login;
+            return this;
+        }
+
+        /**
+         * Only SFTP session events and SFTP decisions of this session; empty is a 400
+         *
+         * @param sessionId the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sessionId(String sessionId) {
+            this.sessionId = sessionId;
             return this;
         }
 

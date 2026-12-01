@@ -40,9 +40,7 @@ public class MonitoringContainerAppsCustomMetricsTests
         await mock.Client.Monitoring.ContainerApps.CustomMetrics.QueryAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.CustomMetricsQueryRequest>(
-                "{\"query\":\"sample\",\"range\":\"6h\"}"
-            )
+            PerseidMock.Decode<global::Hyperfluid.Models.CustomMetricsQueryRequest>("{\"query\":\"sample\"}")
         );
         Assert.Equal(
             new[]

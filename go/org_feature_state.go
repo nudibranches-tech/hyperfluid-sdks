@@ -6,6 +6,12 @@ import "encoding/json"
 
 // OrgFeatureState is the OrgFeatureState object of the Hyperfluid API.
 type OrgFeatureState struct {
+	// Whether this deployment ships the product at all: its own Helm switch
+	// and every switch of what it requires, transitively, are on. A product
+	// that is not `available` cannot be requested (`FEATURE_UNAVAILABLE`);
+	// one that is `available` but not `enabled` can (ADR-0077).
+	Available bool `json:"available"`
+
 	Enabled bool `json:"enabled"`
 
 	Feature OrgFeature `json:"feature"`
@@ -21,11 +27,11 @@ func (v *OrgFeatureState) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "OrgFeatureState", "enabled", "feature")
+	fields, err := objectFields(data, "OrgFeatureState", "available", "enabled", "feature")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "enabled", "feature")
+	v.ExtraFields = extraFields(fields, "available", "enabled", "feature")
 	return nil
 }
 

@@ -93,6 +93,12 @@ impl Hyperfluid {
         super::AcceptInvitation::new(self.cfg.clone())
     }
 
+    /// The access requests API.
+    #[must_use]
+    pub fn access_requests(&self) -> super::AccessRequests {
+        super::AccessRequests::new(self.cfg.clone())
+    }
+
     /// The account API.
     #[must_use]
     pub fn account(&self) -> super::Account {
@@ -751,6 +757,12 @@ impl Hyperfluid {
         super::Pipelines::new(self.cfg.clone())
     }
 
+    /// The placement groups API.
+    #[must_use]
+    pub fn placement_groups(&self) -> super::PlacementGroups {
+        super::PlacementGroups::new(self.cfg.clone())
+    }
+
     /// The postgresql create postgresql data container API.
     #[must_use]
     pub fn postgresql_create_postgresql_data_container(
@@ -869,6 +881,12 @@ impl Hyperfluid {
         super::ServiceLinks::new(self.cfg.clone())
     }
 
+    /// The sftp API.
+    #[must_use]
+    pub fn sftp(&self) -> super::Sftp {
+        super::Sftp::new(self.cfg.clone())
+    }
+
     /// The shared models API.
     #[must_use]
     pub fn shared_models(&self) -> super::SharedModels {
@@ -963,6 +981,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn verify_signup_request(&self) -> super::VerifySignupRequest {
         super::VerifySignupRequest::new(self.cfg.clone())
+    }
+
+    /// The virtual desktops API.
+    #[must_use]
+    pub fn virtual_desktops(&self) -> super::VirtualDesktops {
+        super::VirtualDesktops::new(self.cfg.clone())
     }
 
     /// The virtual machine users API.

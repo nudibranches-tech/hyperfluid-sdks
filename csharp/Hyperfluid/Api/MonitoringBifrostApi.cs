@@ -282,6 +282,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("search", options?.Search);
         request.AddQuery("protocol", options?.Protocol);
         request.AddQuery("status", options?.Status);
@@ -324,6 +326,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.BifrostOverviewResponse,
@@ -363,6 +367,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options.Range);
+        request.AddQuery("from", options.From);
+        request.AddQuery("to", options.To);
         request.AddQuery("metric", options.Metric);
         return _transport.SendJsonAsync(
             request,
@@ -403,6 +409,8 @@ public sealed class MonitoringBifrostApiWithRawResponse : IMonitoringBifrostApiW
             new("504", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options.Range);
+        request.AddQuery("from", options.From);
+        request.AddQuery("to", options.To);
         request.AddQuery("dimension", options.Dimension);
         return _transport.SendJsonAsync(
             request,
@@ -439,7 +447,7 @@ public sealed class MonitoringBifrostListEventsPage
     public string? NextCursor => Body.NextCursor;
 
     /// <inheritdoc cref="BifrostEventsResponse.Range"/>
-    public MetricsRange Range => Body.Range;
+    public string Range => Body.Range;
 
     /// <inheritdoc cref="BifrostEventsResponse.Start"/>
     public long Start => Body.Start;

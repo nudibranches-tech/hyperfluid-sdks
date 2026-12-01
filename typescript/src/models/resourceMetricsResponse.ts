@@ -10,11 +10,14 @@ import {
 import { type MetricPanelDto, MetricPanelDtoSerializer } from "./metricPanelDto.js";
 
 export interface ResourceMetricsResponse {
+  /** End of the window read, unix seconds. */
   end: number;
   panels: MetricPanelDto[];
+  /** The preset read (`1h`…), or `custom` for an explicit `from`/`to`. */
   range: string;
   resourceId: string;
   resourceType: string;
+  /** Start of the window read, unix seconds. */
   start: number;
   stepSeconds: number;
 }

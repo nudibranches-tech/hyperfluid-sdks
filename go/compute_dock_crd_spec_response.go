@@ -34,6 +34,12 @@ type ComputeDockCrdSpecResponse struct {
 
 	Version *string `json:"version,omitempty"`
 
+	// Whether the shared `/home` is backed up (`spec.volumeBackup`).
+	VolumeBackupEnabled bool `json:"volume_backup_enabled"`
+
+	// The backup target (its name) the `/home` points go to, `null` for the platform's.
+	VolumeBackupTarget *string `json:"volume_backup_target,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -45,11 +51,11 @@ func (v *ComputeDockCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ComputeDockCrdSpecResponse", "accounting_enabled", "auto_suspend_enabled", "enabled", "engine", "home_size", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas")
+	fields, err := objectFields(data, "ComputeDockCrdSpecResponse", "accounting_enabled", "auto_suspend_enabled", "enabled", "engine", "home_size", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "volume_backup_enabled")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend_enabled", "auto_suspend_idle_minutes", "effective_volume_backend", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "version")
+	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend_enabled", "auto_suspend_idle_minutes", "effective_volume_backend", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "version", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

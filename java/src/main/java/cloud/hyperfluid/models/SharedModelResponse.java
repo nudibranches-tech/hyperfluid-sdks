@@ -94,6 +94,10 @@ public final class SharedModelResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> toolCalling = JsonField.missing();
 
+    @JsonProperty("transcription_price_micro_credits_per_second")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> transcriptionPriceMicroCreditsPerSecond = JsonField.missing();
+
     @JsonProperty("unservable_detail")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> unservableDetail = JsonField.missing();
@@ -126,6 +130,8 @@ public final class SharedModelResponse {
         this.servable = builder.servable;
         this.servedModelName = builder.servedModelName;
         this.toolCalling = builder.toolCalling;
+        this.transcriptionPriceMicroCreditsPerSecond =
+                builder.transcriptionPriceMicroCreditsPerSecond;
         this.unservableDetail = builder.unservableDetail;
         this.unservableReason = builder.unservableReason;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -166,6 +172,7 @@ public final class SharedModelResponse {
         builder.servable = servable;
         builder.servedModelName = servedModelName;
         builder.toolCalling = toolCalling;
+        builder.transcriptionPriceMicroCreditsPerSecond = transcriptionPriceMicroCreditsPerSecond;
         builder.unservableDetail = unservableDetail;
         builder.unservableReason = unservableReason;
         builder.additionalProperties.putAll(additionalProperties);
@@ -373,6 +380,18 @@ public final class SharedModelResponse {
     }
 
     /**
+     * Price of one second of transcribed audio in micro-credits, as the gateway bills it: the
+     * serving's own price, else the gateway default. <code>null</code> on every row that is not a
+     * transcription model, and on a transcription row of a gateway that predates the field. <code>0
+     * </code> is a price: it means the model is free, not that none applies.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> transcriptionPriceMicroCreditsPerSecond() {
+        return transcriptionPriceMicroCreditsPerSecond.asOptional();
+    }
+
+    /**
      * Free-text detail for an administrator, when the platform has something specific to add beyond
      * the code. <code>null</code> unless the gateway filled it in.
      *
@@ -440,6 +459,9 @@ public final class SharedModelResponse {
                 && Objects.equals(servable, that.servable)
                 && Objects.equals(servedModelName, that.servedModelName)
                 && Objects.equals(toolCalling, that.toolCalling)
+                && Objects.equals(
+                        transcriptionPriceMicroCreditsPerSecond,
+                        that.transcriptionPriceMicroCreditsPerSecond)
                 && Objects.equals(unservableDetail, that.unservableDetail)
                 && Objects.equals(unservableReason, that.unservableReason)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -467,6 +489,7 @@ public final class SharedModelResponse {
                 servable,
                 servedModelName,
                 toolCalling,
+                transcriptionPriceMicroCreditsPerSecond,
                 unservableDetail,
                 unservableReason,
                 additionalProperties);
@@ -513,6 +536,8 @@ public final class SharedModelResponse {
                 + servedModelName
                 + ", toolCalling="
                 + toolCalling
+                + ", transcriptionPriceMicroCreditsPerSecond="
+                + transcriptionPriceMicroCreditsPerSecond
                 + ", unservableDetail="
                 + unservableDetail
                 + ", unservableReason="
@@ -543,6 +568,7 @@ public final class SharedModelResponse {
         private Boolean servable;
         private JsonField<String> servedModelName = JsonField.missing();
         private JsonField<Boolean> toolCalling = JsonField.missing();
+        private JsonField<Long> transcriptionPriceMicroCreditsPerSecond = JsonField.missing();
         private JsonField<String> unservableDetail = JsonField.missing();
         private JsonField<String> unservableReason = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -800,6 +826,23 @@ public final class SharedModelResponse {
          */
         public Builder toolCalling(Boolean toolCalling) {
             this.toolCalling = JsonField.ofNullable(toolCalling);
+            return this;
+        }
+
+        /**
+         * Price of one second of transcribed audio in micro-credits, as the gateway bills it: the
+         * serving's own price, else the gateway default. <code>null</code> on every row that is not
+         * a transcription model, and on a transcription row of a gateway that predates the field.
+         * <code>0</code> is a price: it means the model is free, not that none applies.
+         *
+         * @param transcriptionPriceMicroCreditsPerSecond the value, null to send an explicit {@code
+         *     null}
+         * @return this builder
+         */
+        public Builder transcriptionPriceMicroCreditsPerSecond(
+                Long transcriptionPriceMicroCreditsPerSecond) {
+            this.transcriptionPriceMicroCreditsPerSecond =
+                    JsonField.ofNullable(transcriptionPriceMicroCreditsPerSecond);
             return this;
         }
 

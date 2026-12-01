@@ -48,6 +48,10 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
+
     @JsonProperty("resources")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<ResourceRequirementsSpec> resources = JsonField.missing();
@@ -65,6 +69,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         this.maxmemory = builder.maxmemory;
         this.maxmemoryPolicy = builder.maxmemoryPolicy;
         this.name = builder.name;
+        this.portForward = builder.portForward;
         this.resources = builder.resources;
         this.tags = Utils.copyList(builder.tags);
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -91,6 +96,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         builder.maxmemory = maxmemory;
         builder.maxmemoryPolicy = maxmemoryPolicy;
         builder.name = name;
+        builder.portForward = portForward;
         builder.resources = resources;
         builder.tags = Utils.mutableList(tags);
         builder.additionalProperties.putAll(additionalProperties);
@@ -146,6 +152,20 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
     }
 
     /**
+     * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+     * hf_key_value_cache:port_forward</code> on this cache open tunnels to its port with <code>
+     * hfctl port-forward cache/&lt;name&gt; 6379</code>. Omit, or <code>false</code>, to keep it
+     * off (it is never defaulted). <code>true</code> is refused with 403 <code>
+     * PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
+     * key_value_caches_port_forward</code> rule off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
+    }
+
+    /**
      * The {@code resources} property.
      *
      * @return the value, empty when unset or null
@@ -196,6 +216,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
                 && Objects.equals(maxmemory, that.maxmemory)
                 && Objects.equals(maxmemoryPolicy, that.maxmemoryPolicy)
                 && Objects.equals(name, that.name)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(resources, that.resources)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -209,6 +230,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
                 maxmemory,
                 maxmemoryPolicy,
                 name,
+                portForward,
                 resources,
                 tags,
                 additionalProperties);
@@ -227,6 +249,8 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
                 + maxmemoryPolicy
                 + ", name="
                 + name
+                + ", portForward="
+                + portForward
                 + ", resources="
                 + resources
                 + ", tags="
@@ -243,6 +267,7 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
         private JsonField<String> maxmemory = JsonField.missing();
         private JsonField<String> maxmemoryPolicy = JsonField.missing();
         private String name;
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<ResourceRequirementsSpec> resources = JsonField.missing();
         private List<String> tags;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -304,6 +329,22 @@ public final class CreateHfKeyValueCacheCrdRequestBody {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * Port forwarding (ADR-0062): <code>true</code> lets principals holding <code>
+         * hf_key_value_cache:port_forward</code> on this cache open tunnels to its port with <code>
+         * hfctl port-forward cache/&lt;name&gt; 6379</code>. Omit, or <code>false</code>, to keep
+         * it off (it is never defaulted). <code>true</code> is refused with 403 <code>
+         * PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
+         * key_value_caches_port_forward</code> rule off.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

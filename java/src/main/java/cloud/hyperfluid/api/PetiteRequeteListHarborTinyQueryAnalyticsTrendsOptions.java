@@ -1,6 +1,7 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
@@ -11,10 +12,14 @@ import java.util.UUID;
  */
 public final class PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
     private final String timeRange;
+    private final OffsetDateTime from;
+    private final OffsetDateTime to;
     private final UUID dataDockId;
 
     private PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions(Builder builder) {
         this.timeRange = builder.timeRange;
+        this.from = builder.from;
+        this.to = builder.to;
         this.dataDockId = builder.dataDockId;
     }
 
@@ -44,17 +49,39 @@ public final class PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.timeRange = timeRange;
+        builder.from = from;
+        builder.to = to;
         builder.dataDockId = dataDockId;
         return builder;
     }
 
     /**
-     * Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+     * Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with <code>from</code>/
+     * <code>to</code>
      *
      * @return the value, empty when unset
      */
     public Optional<String> timeRange() {
         return Optional.ofNullable(timeRange);
+    }
+
+    /**
+     * Start of an explicit window, RFC 3339. Given with <code>to</code>
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<OffsetDateTime> from() {
+        return Optional.ofNullable(from);
+    }
+
+    /**
+     * End of an explicit window (exclusive), RFC 3339, after <code>from</code>, used as sent.
+     * <code>from</code> is fitted to the newest 30 days before it and to at least one step
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<OffsetDateTime> to() {
+        return Optional.ofNullable(to);
     }
 
     /**
@@ -77,12 +104,14 @@ public final class PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
         PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions that =
                 (PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions) o;
         return Objects.equals(timeRange, that.timeRange)
+                && Objects.equals(from, that.from)
+                && Objects.equals(to, that.to)
                 && Objects.equals(dataDockId, that.dataDockId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(timeRange, dataDockId);
+        return Objects.hash(timeRange, from, to, dataDockId);
     }
 
     @Override
@@ -90,6 +119,10 @@ public final class PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
         return "PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions{"
                 + "timeRange="
                 + timeRange
+                + ", from="
+                + from
+                + ", to="
+                + to
                 + ", dataDockId="
                 + dataDockId
                 + "}";
@@ -98,18 +131,44 @@ public final class PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
     /** Builds {@link PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions}. */
     public static final class Builder {
         private String timeRange;
+        private OffsetDateTime from;
+        private OffsetDateTime to;
         private UUID dataDockId;
 
         private Builder() {}
 
         /**
-         * Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+         * Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with <code>from</code>/
+         * <code>to</code>
          *
          * @param timeRange the value, null to leave it out
          * @return this builder
          */
         public Builder timeRange(String timeRange) {
             this.timeRange = timeRange;
+            return this;
+        }
+
+        /**
+         * Start of an explicit window, RFC 3339. Given with <code>to</code>
+         *
+         * @param from the value, null to leave it out
+         * @return this builder
+         */
+        public Builder from(OffsetDateTime from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * End of an explicit window (exclusive), RFC 3339, after <code>from</code>, used as sent.
+         * <code>from</code> is fitted to the newest 30 days before it and to at least one step
+         *
+         * @param to the value, null to leave it out
+         * @return this builder
+         */
+        public Builder to(OffsetDateTime to) {
+            this.to = to;
             return this;
         }
 

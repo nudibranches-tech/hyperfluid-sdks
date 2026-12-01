@@ -101,10 +101,30 @@ type ContainerAppCrdSpecResponse struct {
 
 	Persistence RequiredSlice[PersistenceResponse] `json:"persistence"`
 
+	// The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+	// `None`: the app takes the defaults (where it runs is in the app's
+	// `placement`).
+	PlacementGroup *string `json:"placement_group,omitempty"`
+
 	// Deprecated — read `ports`. The primary port, or the raw
 	// `network.port` for an app that predates `ports`. `null` once neither
 	// exists — a raw TCP/UDP app has no port to single out.
 	Port *int32 `json:"port,omitempty"`
+
+	// Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
+	// app: principals holding `container_app:port_forward` on it can open
+	// tunnels to its TCP ports. Tunnels open only while the platform's rules
+	// allow them too (`port_forward_allowed`). Absent (an older console)
+	// reads as off.
+	PortForward *bool `json:"port_forward,omitempty"`
+
+	// Whether the platform allows port forwarding for this app's
+	// organization: the effective `container_apps_port_forward` security
+	// rule, which folds in the platform-wide `port_forward` rule and the
+	// availability. Off means a platform administrator must allow it before
+	// the owner's flag (`port_forward`) can take effect. Read-only, never
+	// accepted as input. An older console does not send it.
+	PortForwardAllowed *bool `json:"port_forward_allowed,omitempty"`
 
 	// Every port the app publishes, with the deprecated single-`port` form
 	// already folded in — an app that has never been edited since `ports`
@@ -168,7 +188,7 @@ func (v *ContainerAppCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "placement_group", "port", "port_forward", "port_forward_allowed", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

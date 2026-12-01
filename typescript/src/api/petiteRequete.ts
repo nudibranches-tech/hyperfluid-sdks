@@ -62,8 +62,12 @@ import {
 
 /** The query and header parameters of `listHarborTinyQueryAnalyticsSlowQueries`. */
 export interface PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
-  /** Time range: 1h, 6h, 24h, 7d, 30d (default 24h) */
+  /** Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to` */
   timeRange?: string | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to` */
+  from?: Date | undefined;
+  /** End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step */
+  to?: Date | undefined;
   /** Filter by Data Dock */
   dataDockId?: string | undefined;
   /** Max results (default 10, max 50) */
@@ -74,16 +78,24 @@ export interface PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
 
 /** The query and header parameters of `retrieveHarborTinyQueryAnalyticsSummary`. */
 export interface PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
-  /** Time range: 1h, 6h, 24h, 7d, 30d (default 24h) */
+  /** Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to` */
   timeRange?: string | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to` */
+  from?: Date | undefined;
+  /** End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step */
+  to?: Date | undefined;
   /** Filter by Data Dock */
   dataDockId?: string | undefined;
 }
 
 /** The query and header parameters of `listHarborTinyQueryAnalyticsTrends`. */
 export interface PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
-  /** Time range: 1h, 6h, 24h, 7d, 30d (default 24h) */
+  /** Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to` */
   timeRange?: string | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to` */
+  from?: Date | undefined;
+  /** End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step */
+  to?: Date | undefined;
   /** Filter by Data Dock */
   dataDockId?: string | undefined;
 }
@@ -180,6 +192,8 @@ export class PetiteRequete {
 
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setQueryParam("time_range", options?.timeRange);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("data_dock_id", options?.dataDockId);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("sort_by", options?.sortBy);
@@ -206,6 +220,8 @@ export class PetiteRequete {
 
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setQueryParam("time_range", options?.timeRange);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("data_dock_id", options?.dataDockId);
     return request.send(
       this.requestCtx,
@@ -227,6 +243,8 @@ export class PetiteRequete {
 
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setQueryParam("time_range", options?.timeRange);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("data_dock_id", options?.dataDockId);
     return request.send(this.requestCtx, AnalyticsTrendsSerializer.parse, requestOptions);
   }

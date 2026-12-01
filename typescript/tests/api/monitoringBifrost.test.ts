@@ -7,7 +7,7 @@ test("monitoring.bifrost.list_events", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"end":-9007199254740993,"events":[{"ts":"sample"}],"range":"6h","start":-9007199254740993}',
+    body: '{"end":-9007199254740993,"events":[{"ts":"sample"}],"range":"sample","start":-9007199254740993}',
   });
   await client.monitoring.bifrost.listEvents("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -19,7 +19,7 @@ test("monitoring.bifrost.retrieve_overview", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"distinct_principals":-9007199254740993,"distinct_tables":9007199254740993,"end":-9007199254740993,"error_rate":-0.000123456789,"range":"6h","start":-9007199254740993,"total_queries":-9007199254740993}',
+    body: '{"distinct_principals":-9007199254740993,"distinct_tables":9007199254740993,"end":-9007199254740993,"error_rate":-0.000123456789,"range":"sample","start":-9007199254740993,"total_queries":-9007199254740993}',
   });
   await client.monitoring.bifrost.retrieveOverview(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6"

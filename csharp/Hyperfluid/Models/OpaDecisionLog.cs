@@ -80,6 +80,10 @@ public sealed partial record OpaDecisionLog
     [JsonPropertyName("result")]
     public IReadOnlyDictionary<string, JsonNode>? Result { get; init; }
 
+    /// <summary>The <c>session_event</c> property.</summary>
+    [JsonPropertyName("session_event")]
+    public IReadOnlyDictionary<string, JsonNode>? SessionEvent { get; init; }
+
     /// <summary>The <c>span_id</c> property.</summary>
     [JsonPropertyName("span_id")]
     public string? SpanId { get; init; }
@@ -118,6 +122,7 @@ public sealed partial record OpaDecisionLog
         && global::Hyperfluid.Equality.Equal(RequestContext, other.RequestContext)
         && global::Hyperfluid.Equality.Equal(RequestedBy, other.RequestedBy)
         && global::Hyperfluid.Equality.Equal(Result, other.Result)
+        && global::Hyperfluid.Equality.Equal(SessionEvent, other.SessionEvent)
         && global::Hyperfluid.Equality.Equal(SpanId, other.SpanId)
         && global::Hyperfluid.Equality.Equal(Timestamp, other.Timestamp)
         && global::Hyperfluid.Equality.Equal(TraceId, other.TraceId)
@@ -144,6 +149,7 @@ public sealed partial record OpaDecisionLog
         hash.Add(global::Hyperfluid.Equality.Hash(RequestContext));
         hash.Add(global::Hyperfluid.Equality.Hash(RequestedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(Result));
+        hash.Add(global::Hyperfluid.Equality.Hash(SessionEvent));
         hash.Add(global::Hyperfluid.Equality.Hash(SpanId));
         hash.Add(global::Hyperfluid.Equality.Hash(Timestamp));
         hash.Add(global::Hyperfluid.Equality.Hash(TraceId));

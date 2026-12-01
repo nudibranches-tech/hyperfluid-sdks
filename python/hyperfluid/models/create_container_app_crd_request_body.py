@@ -108,9 +108,25 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
     immutable after creation in v1 — volume expansion is not yet supported."""
 
+    placement_group: str | None | Unset = UNSET
+    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    from `GET .../placement-groups?product=ContainerApp`. Absent takes the
+    defaults, resolved by the platform when the app is created and never
+    written into the app. A group that does not exist or that the
+    organization may not use is refused with 422
+    `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not
+    serving the group with 422 `STORAGE_NOT_SERVING`."""
+
     port: int | None | Unset = UNSET
     """**Deprecated — use `ports`.** With `ports` omitted, it becomes the
     app's single `http` port; it is never written to the CR itself."""
+
+    port_forward: bool | None | Unset = UNSET
+    """Port forwarding (ADR-0062): `true` lets principals holding
+    `container_app:port_forward` on this app open tunnels to its TCP ports
+    with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
+    it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+    platform administrator keeps the `container_apps_port_forward` rule off."""
 
     ports: (
         t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None | Unset
@@ -225,9 +241,25 @@ class CreateContainerAppCrdRequestBodyParam(
     entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
     immutable after creation in v1 — volume expansion is not yet supported."""
 
+    placement_group: str | None
+    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    from `GET .../placement-groups?product=ContainerApp`. Absent takes the
+    defaults, resolved by the platform when the app is created and never
+    written into the app. A group that does not exist or that the
+    organization may not use is refused with 422
+    `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not
+    serving the group with 422 `STORAGE_NOT_SERVING`."""
+
     port: int | None
     """**Deprecated — use `ports`.** With `ports` omitted, it becomes the
     app's single `http` port; it is never written to the CR itself."""
+
+    port_forward: bool | None
+    """Port forwarding (ADR-0062): `true` lets principals holding
+    `container_app:port_forward` on this app open tunnels to its TCP ports
+    with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
+    it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+    platform administrator keeps the `container_apps_port_forward` rule off."""
 
     ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None
     """Ports the container listens on. When present this replaces `port`.

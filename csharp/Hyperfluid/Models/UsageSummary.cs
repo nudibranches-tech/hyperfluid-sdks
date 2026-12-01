@@ -15,6 +15,12 @@ namespace Hyperfluid.Models;
 public sealed partial record UsageSummary
 {
     /// <summary>
+    /// Seconds of audio transcribed in the window.
+    /// </summary>
+    [JsonPropertyName("audio_seconds")]
+    public required long AudioSeconds { get; init; }
+
+    /// <summary>
     /// Decisions answered in the window: one per question of a successful
     /// decision request.
     /// </summary>
@@ -33,6 +39,10 @@ public sealed partial record UsageSummary
     [JsonPropertyName("request_count")]
     public required long RequestCount { get; init; }
 
+    /// <summary>The <c>source</c> property.</summary>
+    [JsonPropertyName("source")]
+    public required UsageSource Source { get; init; }
+
     /// <summary>The <c>total_tokens</c> property.</summary>
     [JsonPropertyName("total_tokens")]
     public required long TotalTokens { get; init; }
@@ -46,10 +56,12 @@ public sealed partial record UsageSummary
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(UsageSummary? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AudioSeconds, other.AudioSeconds)
         && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(InputTokens, other.InputTokens)
         && global::Hyperfluid.Equality.Equal(OutputTokens, other.OutputTokens)
         && global::Hyperfluid.Equality.Equal(RequestCount, other.RequestCount)
+        && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(TotalTokens, other.TotalTokens)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -57,10 +69,12 @@ public sealed partial record UsageSummary
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AudioSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(InputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(OutputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(RequestCount));
+        hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(TotalTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

@@ -4,6 +4,13 @@ import { decodeBoolean, decodeObject, decodePath } from "../decode.js";
 import { type OrgFeature, OrgFeatureSerializer } from "./orgFeature.js";
 
 export interface OrgFeatureState {
+  /**
+   * Whether this deployment ships the product at all: its own Helm switch
+   * and every switch of what it requires, transitively, are on. A product
+   * that is not `available` cannot be requested (`FEATURE_UNAVAILABLE`);
+   * one that is `available` but not `enabled` can (ADR-0077).
+   */
+  available: boolean;
   enabled: boolean;
   feature: OrgFeature | (string & {});
 }
@@ -13,7 +20,8 @@ export const OrgFeatureStateSerializer = {
   parse(json: any, path = "$"): OrgFeatureState {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["enabled", "feature"]),
+      ...extraProperties(json, ["available", "enabled", "feature"]),
+      available: decodeBoolean(json["available"], path, "available"),
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       feature: OrgFeatureSerializer.parse(json["feature"], decodePath(path, "feature")),
     };
@@ -21,7 +29,8 @@ export const OrgFeatureStateSerializer = {
 
   serialize(value: OrgFeatureState): any {
     return {
-      ...extraProperties(value, ["enabled", "feature"]),
+      ...extraProperties(value, ["available", "enabled", "feature"]),
+      available: value.available,
       enabled: value.enabled,
       feature: OrgFeatureSerializer.serialize(value.feature),
     };

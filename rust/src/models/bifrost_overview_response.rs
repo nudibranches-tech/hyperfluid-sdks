@@ -1,5 +1,4 @@
 // this file is @generated
-use super::metrics_range::MetricsRange;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -18,7 +17,8 @@ pub struct BifrostOverviewResponse {
 
     pub p99_duration_ms: Option<f64>,
 
-    pub range: MetricsRange,
+    /// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+    pub range: String,
 
     pub start: i64,
 
@@ -45,7 +45,7 @@ impl BifrostOverviewResponse {
         distinct_tables: i64,
         end: i64,
         error_rate: f64,
-        range: impl Into<MetricsRange>,
+        range: impl Into<String>,
         start: i64,
         total_queries: i64,
     ) -> Self {

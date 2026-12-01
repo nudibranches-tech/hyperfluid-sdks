@@ -8,7 +8,6 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .bifrost_event_dto import BifrostEventDto
-    from .metrics_range import MetricsRange
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -19,7 +18,8 @@ class BifrostEventsResponse(BaseModel):
 
     events: list[BifrostEventDto]
 
-    range: MetricsRange
+    range: str
+    """The preset read (`1h`…), or `custom` for an explicit `from`/`to`."""
 
     start: int
 

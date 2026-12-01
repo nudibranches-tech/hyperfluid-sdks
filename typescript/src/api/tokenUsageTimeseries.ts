@@ -20,13 +20,37 @@ import {
 
 /** The query and header parameters of `listByModel`. */
 export interface TokenUsageTimeseriesListByModelOptions {
+  /** Trailing window ending now. Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of the window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to?: Date | undefined;
+  /**
+   * Force a store. Without it, the live one answers when it still holds the
+   * whole window, the hourly rollup otherwise.
+   */
   source?: UsageSource | undefined;
 }
 
 /** The query and header parameters of `listByPrincipal`. */
 export interface TokenUsageTimeseriesListByPrincipalOptions {
+  /** Trailing window ending now. Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of the window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to?: Date | undefined;
+  /**
+   * Force a store. Without it, the live one answers when it still holds the
+   * whole window, the hourly rollup otherwise.
+   */
   source?: UsageSource | undefined;
 }
 
@@ -36,8 +60,8 @@ export class TokenUsageTimeseries {
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**
-   * Token consumption over the range, one point per (bucket, model) — the trend
-   * chart draws a series per model.
+   * Token consumption over the window, one point per (bucket, model) — the
+   * trend chart draws a series per model.
    */
   public listByModel(
     organizationId: string,
@@ -51,6 +75,8 @@ export class TokenUsageTimeseries {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("source", options?.source);
     return request.send(
       this.requestCtx,
@@ -63,7 +89,7 @@ export class TokenUsageTimeseries {
   }
 
   /**
-   * Token consumption over the range, one point per (bucket, principal) — the
+   * Token consumption over the window, one point per (bucket, principal) — the
    * trend chart draws a series per api key / service account / user.
    */
   public listByPrincipal(
@@ -78,6 +104,8 @@ export class TokenUsageTimeseries {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("source", options?.source);
     return request.send(
       this.requestCtx,

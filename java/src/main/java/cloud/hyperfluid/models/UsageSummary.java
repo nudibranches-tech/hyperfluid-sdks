@@ -29,6 +29,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UsageSummary {
+    @JsonProperty("audio_seconds")
+    private Long audioSeconds;
+
     @JsonProperty("decisions")
     private Long decisions;
 
@@ -41,6 +44,9 @@ public final class UsageSummary {
     @JsonProperty("request_count")
     private Long requestCount;
 
+    @JsonProperty("source")
+    private UsageSource source;
+
     @JsonProperty("total_tokens")
     private Long totalTokens;
 
@@ -49,10 +55,12 @@ public final class UsageSummary {
     private UsageSummary() {}
 
     private UsageSummary(Builder builder) {
+        this.audioSeconds = builder.audioSeconds;
         this.decisions = builder.decisions;
         this.inputTokens = builder.inputTokens;
         this.outputTokens = builder.outputTokens;
         this.requestCount = builder.requestCount;
+        this.source = builder.source;
         this.totalTokens = builder.totalTokens;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -73,13 +81,24 @@ public final class UsageSummary {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.audioSeconds = audioSeconds;
         builder.decisions = decisions;
         builder.inputTokens = inputTokens;
         builder.outputTokens = outputTokens;
         builder.requestCount = requestCount;
+        builder.source = source;
         builder.totalTokens = totalTokens;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Seconds of audio transcribed in the window.
+     *
+     * @return the value, never null
+     */
+    public Long audioSeconds() {
+        return Utils.required(audioSeconds, "audio_seconds");
     }
 
     /**
@@ -119,6 +138,15 @@ public final class UsageSummary {
     }
 
     /**
+     * The {@code source} property.
+     *
+     * @return the value, never null
+     */
+    public UsageSource source() {
+        return Utils.required(source, "source");
+    }
+
+    /**
      * The {@code total_tokens} property.
      *
      * @return the value, never null
@@ -155,10 +183,12 @@ public final class UsageSummary {
             return false;
         }
         UsageSummary that = (UsageSummary) o;
-        return Objects.equals(decisions, that.decisions)
+        return Objects.equals(audioSeconds, that.audioSeconds)
+                && Objects.equals(decisions, that.decisions)
                 && Objects.equals(inputTokens, that.inputTokens)
                 && Objects.equals(outputTokens, that.outputTokens)
                 && Objects.equals(requestCount, that.requestCount)
+                && Objects.equals(source, that.source)
                 && Objects.equals(totalTokens, that.totalTokens)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -166,10 +196,12 @@ public final class UsageSummary {
     @Override
     public int hashCode() {
         return Objects.hash(
+                audioSeconds,
                 decisions,
                 inputTokens,
                 outputTokens,
                 requestCount,
+                source,
                 totalTokens,
                 additionalProperties);
     }
@@ -177,7 +209,9 @@ public final class UsageSummary {
     @Override
     public String toString() {
         return "UsageSummary{"
-                + "decisions="
+                + "audioSeconds="
+                + audioSeconds
+                + ", decisions="
                 + decisions
                 + ", inputTokens="
                 + inputTokens
@@ -185,6 +219,8 @@ public final class UsageSummary {
                 + outputTokens
                 + ", requestCount="
                 + requestCount
+                + ", source="
+                + source
                 + ", totalTokens="
                 + totalTokens
                 + ", additionalProperties="
@@ -194,14 +230,27 @@ public final class UsageSummary {
 
     /** Builds {@link UsageSummary}. */
     public static final class Builder {
+        private Long audioSeconds;
         private Long decisions;
         private Long inputTokens;
         private Long outputTokens;
         private Long requestCount;
+        private UsageSource source;
         private Long totalTokens;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Seconds of audio transcribed in the window.
+         *
+         * @param audioSeconds the value
+         * @return this builder
+         */
+        public Builder audioSeconds(Long audioSeconds) {
+            this.audioSeconds = audioSeconds;
+            return this;
+        }
 
         /**
          * Decisions answered in the window: one per question of a successful decision request.
@@ -244,6 +293,17 @@ public final class UsageSummary {
          */
         public Builder requestCount(Long requestCount) {
             this.requestCount = requestCount;
+            return this;
+        }
+
+        /**
+         * The {@code source} property.
+         *
+         * @param source the value
+         * @return this builder
+         */
+        public Builder source(UsageSource source) {
+            this.source = source;
             return this;
         }
 
@@ -299,10 +359,12 @@ public final class UsageSummary {
          * @throws IllegalStateException when a required property is not set
          */
         public UsageSummary build() {
+            Utils.checkRequired(audioSeconds, "audio_seconds");
             Utils.checkRequired(decisions, "decisions");
             Utils.checkRequired(inputTokens, "input_tokens");
             Utils.checkRequired(outputTokens, "output_tokens");
             Utils.checkRequired(requestCount, "request_count");
+            Utils.checkRequired(source, "source");
             Utils.checkRequired(totalTokens, "total_tokens");
             return new UsageSummary(this);
         }

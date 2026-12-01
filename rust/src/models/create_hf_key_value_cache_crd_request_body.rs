@@ -21,6 +21,14 @@ pub struct CreateHfKeyValueCacheCrdRequestBody {
     /// with a letter or digit, only letters/digits/hyphens in between.
     pub name: String,
 
+    /// Port forwarding (ADR-0062): `true` lets principals holding
+    /// `hf_key_value_cache:port_forward` on this cache open tunnels to its
+    /// port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
+    /// keep it off (it is never defaulted). `true` is refused with 403
+    /// `PORT_FORWARD_DISABLED` while the platform administrator keeps the
+    /// `key_value_caches_port_forward` rule off.
+    pub port_forward: Option<Option<bool>>,
+
     pub resources: Option<Option<ResourceRequirementsSpec>>,
 
     /// User-defined tags (DB-only).
@@ -40,6 +48,7 @@ impl CreateHfKeyValueCacheCrdRequestBody {
             maxmemory: None,
             maxmemory_policy: None,
             name: name.into(),
+            port_forward: None,
             resources: None,
             tags: None,
             extra: serde_json::Map::new(),
@@ -102,6 +111,20 @@ impl CreateHfKeyValueCacheCrdRequestBody {
         self
     }
 
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
+        self
+    }
+
     /// Sets `resources`.
     #[must_use]
     pub fn resources(mut self, resources: impl Into<ResourceRequirementsSpec>) -> Self {
@@ -132,8 +155,9 @@ impl crate::models::codec::Decode for CreateHfKeyValueCacheCrdRequestBody {
         let field_2 = fields.nullable("maxmemory")?;
         let field_3 = fields.nullable("maxmemory_policy")?;
         let field_4 = fields.required("name")?;
-        let field_5 = fields.nullable("resources")?;
-        let field_6 = fields.optional("tags")?;
+        let field_5 = fields.nullable("port_forward")?;
+        let field_6 = fields.nullable("resources")?;
+        let field_7 = fields.optional("tags")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
@@ -141,8 +165,9 @@ impl crate::models::codec::Decode for CreateHfKeyValueCacheCrdRequestBody {
             maxmemory: field_2,
             maxmemory_policy: field_3,
             name: field_4,
-            resources: field_5,
-            tags: field_6,
+            port_forward: field_5,
+            resources: field_6,
+            tags: field_7,
             extra: rest,
         })
     }
@@ -158,6 +183,7 @@ impl crate::models::codec::Encode for CreateHfKeyValueCacheCrdRequestBody {
         crate::models::codec::put_some(out, "maxmemory", &self.maxmemory)?;
         crate::models::codec::put_some(out, "maxmemory_policy", &self.maxmemory_policy)?;
         out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "resources", &self.resources)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::flatten(out, &self.extra)

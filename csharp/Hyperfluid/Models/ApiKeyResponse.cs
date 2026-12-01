@@ -17,6 +17,14 @@ public sealed partial record ApiKeyResponse
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
+    /// The Keycloak subject of the member who created the key. Only the
+    /// creator may ask for a higher limit on it (ADR-0077,
+    /// <c>API_KEY_NOT_OWNED</c>), so the console compares it with the reader's.
+    /// </summary>
+    [JsonPropertyName("created_by")]
+    public required Guid CreatedBy { get; init; }
+
+    /// <summary>
     /// What the gateway enforces: the tighter of the two above, per axis.
     /// </summary>
     [JsonPropertyName("effective_max_llm_rpm")]
@@ -82,6 +90,7 @@ public sealed partial record ApiKeyResponse
     public bool Equals(ApiKeyResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(CreatedBy, other.CreatedBy)
         && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmRpm, other.EffectiveMaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmTpm, other.EffectiveMaxLlmTpm)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
@@ -101,6 +110,7 @@ public sealed partial record ApiKeyResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(CreatedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmTpm));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));

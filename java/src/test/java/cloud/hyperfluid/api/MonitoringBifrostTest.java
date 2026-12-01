@@ -15,7 +15,7 @@ class MonitoringBifrostTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"end\":-9007199254740993,\"events\":[{\"ts\":\"sample\"}],\"range\":\"6h\",\"start\":-9007199254740993}");
+                        "{\"end\":-9007199254740993,\"events\":[{\"ts\":\"sample\"}],\"range\":\"sample\",\"start\":-9007199254740993}");
         mock.client
                 .monitoring()
                 .bifrost()
@@ -32,7 +32,7 @@ class MonitoringBifrostTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"distinct_principals\":-9007199254740993,\"distinct_tables\":9007199254740993,\"end\":-9007199254740993,\"error_rate\":-0.000123456789,\"range\":\"6h\",\"start\":-9007199254740993,\"total_queries\":-9007199254740993}");
+                        "{\"distinct_principals\":-9007199254740993,\"distinct_tables\":9007199254740993,\"end\":-9007199254740993,\"error_rate\":-0.000123456789,\"range\":\"sample\",\"start\":-9007199254740993,\"total_queries\":-9007199254740993}");
         mock.client
                 .monitoring()
                 .bifrost()

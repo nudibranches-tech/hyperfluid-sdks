@@ -29,6 +29,12 @@ class PatchHfKeyValueCacheCrdRequestBody(BaseModel):
     maxmemory_policy: str | None | Unset = UNSET
     """Valkey eviction policy."""
 
+    port_forward: bool | None | Unset = UNSET
+    """Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+    (`false` is written, not dropped); absent leaves it as it is. `true` is
+    refused with 403 `PORT_FORWARD_DISABLED` while the platform
+    administrator keeps the `key_value_caches_port_forward` rule off."""
+
     resources: (
         ResourceRequirementsSpec | ResourceRequirementsSpecParam | None | Unset
     ) = UNSET
@@ -51,6 +57,12 @@ class PatchHfKeyValueCacheCrdRequestBodyParam(t.TypedDict, total=False):
 
     maxmemory_policy: str | None
     """Valkey eviction policy."""
+
+    port_forward: bool | None
+    """Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v`
+    (`false` is written, not dropped); absent leaves it as it is. `true` is
+    refused with 403 `PORT_FORWARD_DISABLED` while the platform
+    administrator keeps the `key_value_caches_port_forward` rule off."""
 
     resources: ResourceRequirementsSpec | ResourceRequirementsSpecParam | None
 

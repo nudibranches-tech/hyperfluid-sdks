@@ -11,6 +11,7 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .earlier_recovery_window import EarlierRecoveryWindow
     from .resource_origin import ResourceOrigin
+    from .workload_placement_view import WorkloadPlacementView
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -93,6 +94,8 @@ class ManagedPostgresqlResponse(BaseModel):
     last_successful_backup_time: datetime | None = None
 
     phase: str | None = None
+
+    placement: WorkloadPlacementView | None = None
 
     read_endpoint: str | None = None
 

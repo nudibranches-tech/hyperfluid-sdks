@@ -15,6 +15,8 @@ type PatchVirtualMachineCrdRequestBody struct {
 	// within seconds, without a restart.
 	NetworkPorts *Nullable[[]VirtualMachinePortDto] `json:"network_ports,omitempty"`
 
+	Placement *Nullable[PlacementEditDto] `json:"placement,omitempty"`
+
 	// Turn port forwarding on (`true`) or off (`false`) for this VM
 	// (ADR-0062). Absent leaves it untouched. `true` is refused with 403
 	// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
@@ -29,6 +31,8 @@ type PatchVirtualMachineCrdRequestBody struct {
 
 	// User-defined tags (DB-only, not stored in CRD).
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
+
+	VolumeBackup *Nullable[VolumeBackupInput] `json:"volume_backup,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -45,7 +49,7 @@ func (v *PatchVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "network_ports", "port_forward", "remove_install_media", "running", "tags")
+	v.ExtraFields = extraFields(fields, "description", "network_ports", "placement", "port_forward", "remove_install_media", "running", "tags", "volume_backup")
 	return nil
 }
 

@@ -33,6 +33,17 @@ type PatchManagedPostgresqlCrdRequestBody struct {
 
 	Pitr *Nullable[PitrRequest] `json:"pitr,omitempty"`
 
+	Placement *Nullable[PlacementEditDto] `json:"placement,omitempty"`
+
+	// ADR-0062: `true` lets principals holding
+	// `managed_postgresql:port_forward` on this database open
+	// `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
+	// off (written to the resource as `false`). `None` leaves it unchanged.
+	// `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
+	// administrator keeps the `managed_postgresql_port_forward` security rule
+	// off; `false` is always accepted.
+	PortForward *Nullable[bool] `json:"port_forward,omitempty"`
+
 	// Storage capacity in GB (1-30)
 	StorageCapacity *Nullable[int32] `json:"storage_capacity,omitempty"`
 
@@ -54,7 +65,7 @@ func (v *PatchManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error 
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "description", "expose_to_internet", "node_tier", "pitr", "storage_capacity", "tags")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "description", "expose_to_internet", "node_tier", "pitr", "placement", "port_forward", "storage_capacity", "tags")
 	return nil
 }
 

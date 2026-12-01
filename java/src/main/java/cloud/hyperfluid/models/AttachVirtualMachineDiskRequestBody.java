@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,6 +27,10 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AttachVirtualMachineDiskRequestBody {
+    @JsonProperty("reason")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> reason = JsonField.missing();
+
     @JsonProperty("serial")
     private String serial;
 
@@ -36,6 +42,7 @@ public final class AttachVirtualMachineDiskRequestBody {
     private AttachVirtualMachineDiskRequestBody() {}
 
     private AttachVirtualMachineDiskRequestBody(Builder builder) {
+        this.reason = builder.reason;
         this.serial = builder.serial;
         this.volumeName = builder.volumeName;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -57,10 +64,22 @@ public final class AttachVirtualMachineDiskRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.reason = reason;
         builder.serial = serial;
         builder.volumeName = volumeName;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required when
+     * the virtual machine is a desktop and the caller is not its owner, where the change is
+     * break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> reason() {
+        return reason.asOptional();
     }
 
     /**
@@ -111,20 +130,23 @@ public final class AttachVirtualMachineDiskRequestBody {
             return false;
         }
         AttachVirtualMachineDiskRequestBody that = (AttachVirtualMachineDiskRequestBody) o;
-        return Objects.equals(serial, that.serial)
+        return Objects.equals(reason, that.reason)
+                && Objects.equals(serial, that.serial)
                 && Objects.equals(volumeName, that.volumeName)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(serial, volumeName, additionalProperties);
+        return Objects.hash(reason, serial, volumeName, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "AttachVirtualMachineDiskRequestBody{"
-                + "serial="
+                + "reason="
+                + reason
+                + ", serial="
                 + serial
                 + ", volumeName="
                 + volumeName
@@ -135,11 +157,25 @@ public final class AttachVirtualMachineDiskRequestBody {
 
     /** Builds {@link AttachVirtualMachineDiskRequestBody}. */
     public static final class Builder {
+        private JsonField<String> reason = JsonField.missing();
         private String serial;
         private String volumeName;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required
+         * when the virtual machine is a desktop and the caller is not its owner, where the change
+         * is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+         *
+         * @param reason the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder reason(String reason) {
+            this.reason = JsonField.ofNullable(reason);
+            return this;
+        }
 
         /**
          * What the guest finds the disk by, <code>/dev/disk/by-id/virtio-&lt;serial&gt;</code>: 1

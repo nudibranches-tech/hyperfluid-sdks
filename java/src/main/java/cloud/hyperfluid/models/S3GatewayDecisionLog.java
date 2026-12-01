@@ -66,6 +66,10 @@ public final class S3GatewayDecisionLog {
     @JsonProperty("denied_versions")
     private List<S3VersionedKey> deniedVersions;
 
+    @JsonProperty("login")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> login = JsonField.missing();
+
     @JsonProperty("object")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> object = JsonField.missing();
@@ -83,12 +87,24 @@ public final class S3GatewayDecisionLog {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> prefix = JsonField.missing();
 
+    @JsonProperty("protocol")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> protocol = JsonField.missing();
+
     @JsonProperty("reason")
     private String reason;
 
     @JsonProperty("requested_retention")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Map<String, Object>> requestedRetention = JsonField.missing();
+
+    @JsonProperty("session_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> sessionId = JsonField.missing();
+
+    @JsonProperty("sftp_op")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> sftpOp = JsonField.missing();
 
     @JsonProperty("span_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -123,13 +139,17 @@ public final class S3GatewayDecisionLog {
         this.deleteKeys = builder.deleteKeys.map(Utils::copyList);
         this.deniedKeys = Utils.copyList(builder.deniedKeys);
         this.deniedVersions = Utils.copyList(builder.deniedVersions);
+        this.login = builder.login;
         this.object = builder.object;
         this.obligations = Utils.copyMap(builder.obligations);
         this.organizationId = builder.organizationId;
         this.outcome = builder.outcome;
         this.prefix = builder.prefix;
+        this.protocol = builder.protocol;
         this.reason = builder.reason;
         this.requestedRetention = builder.requestedRetention.map(Utils::copyMap);
+        this.sessionId = builder.sessionId;
+        this.sftpOp = builder.sftpOp;
         this.spanId = builder.spanId;
         this.subject = builder.subject;
         this.tenant = builder.tenant;
@@ -165,13 +185,17 @@ public final class S3GatewayDecisionLog {
         builder.deleteKeys = deleteKeys.map(Utils::mutableList);
         builder.deniedKeys = Utils.mutableList(deniedKeys);
         builder.deniedVersions = Utils.mutableList(deniedVersions);
+        builder.login = login;
         builder.object = object;
         builder.obligations = Utils.mutableMap(obligations);
         builder.organizationId = organizationId;
         builder.outcome = outcome;
         builder.prefix = prefix;
+        builder.protocol = protocol;
         builder.reason = reason;
         builder.requestedRetention = requestedRetention.map(Utils::mutableMap);
+        builder.sessionId = sessionId;
+        builder.sftpOp = sftpOp;
         builder.spanId = spanId;
         builder.subject = subject;
         builder.tenant = tenant;
@@ -281,6 +305,15 @@ public final class S3GatewayDecisionLog {
     }
 
     /**
+     * <code>gateway.session.login</code>: the login of the SFTP session the decision belongs to.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> login() {
+        return login.asOptional();
+    }
+
+    /**
      * The {@code object} property.
      *
      * @return the value, empty when unset or null
@@ -326,6 +359,16 @@ public final class S3GatewayDecisionLog {
     }
 
     /**
+     * <code>input.request.protocol</code>: <code>sftp</code> for a decision of the SFTP front; on
+     * an S3 record <code>s3</code>, or absent from a gateway that predates the SFTP front.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> protocol() {
+        return protocol.asOptional();
+    }
+
+    /**
      * The {@code reason} property.
      *
      * @return the value, never null
@@ -344,6 +387,26 @@ public final class S3GatewayDecisionLog {
      */
     public Optional<Map<String, Object>> requestedRetention() {
         return requestedRetention.asOptional();
+    }
+
+    /**
+     * <code>gateway.session.session_id</code>: joins the decision to its [<code>SftpSessionEventLog
+     * </code>] rows.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> sessionId() {
+        return sessionId.asOptional();
+    }
+
+    /**
+     * <code>gateway.session.sftp_op</code>: the SFTP request (<code>OPEN</code>, <code>RENAME
+     * </code>…).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> sftpOp() {
+        return sftpOp.asOptional();
     }
 
     /**
@@ -430,13 +493,17 @@ public final class S3GatewayDecisionLog {
                 && Objects.equals(deleteKeys, that.deleteKeys)
                 && Objects.equals(deniedKeys, that.deniedKeys)
                 && Objects.equals(deniedVersions, that.deniedVersions)
+                && Objects.equals(login, that.login)
                 && Objects.equals(object, that.object)
                 && Objects.equals(obligations, that.obligations)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(outcome, that.outcome)
                 && Objects.equals(prefix, that.prefix)
+                && Objects.equals(protocol, that.protocol)
                 && Objects.equals(reason, that.reason)
                 && Objects.equals(requestedRetention, that.requestedRetention)
+                && Objects.equals(sessionId, that.sessionId)
+                && Objects.equals(sftpOp, that.sftpOp)
                 && Objects.equals(spanId, that.spanId)
                 && Objects.equals(subject, that.subject)
                 && Objects.equals(tenant, that.tenant)
@@ -459,13 +526,17 @@ public final class S3GatewayDecisionLog {
                 deleteKeys,
                 deniedKeys,
                 deniedVersions,
+                login,
                 object,
                 obligations,
                 organizationId,
                 outcome,
                 prefix,
+                protocol,
                 reason,
                 requestedRetention,
+                sessionId,
+                sftpOp,
                 spanId,
                 subject,
                 tenant,
@@ -499,6 +570,8 @@ public final class S3GatewayDecisionLog {
                 + deniedKeys
                 + ", deniedVersions="
                 + deniedVersions
+                + ", login="
+                + login
                 + ", object="
                 + object
                 + ", obligations="
@@ -509,10 +582,16 @@ public final class S3GatewayDecisionLog {
                 + outcome
                 + ", prefix="
                 + prefix
+                + ", protocol="
+                + protocol
                 + ", reason="
                 + reason
                 + ", requestedRetention="
                 + requestedRetention
+                + ", sessionId="
+                + sessionId
+                + ", sftpOp="
+                + sftpOp
                 + ", spanId="
                 + spanId
                 + ", subject="
@@ -541,13 +620,17 @@ public final class S3GatewayDecisionLog {
         private JsonField<List<String>> deleteKeys = JsonField.missing();
         private List<String> deniedKeys;
         private List<S3VersionedKey> deniedVersions;
+        private JsonField<String> login = JsonField.missing();
         private JsonField<String> object = JsonField.missing();
         private Map<String, Object> obligations;
         private UUID organizationId;
         private String outcome;
         private JsonField<String> prefix = JsonField.missing();
+        private JsonField<String> protocol = JsonField.missing();
         private String reason;
         private JsonField<Map<String, Object>> requestedRetention = JsonField.missing();
+        private JsonField<String> sessionId = JsonField.missing();
+        private JsonField<String> sftpOp = JsonField.missing();
         private JsonField<String> spanId = JsonField.missing();
         private String subject;
         private String tenant;
@@ -740,6 +823,18 @@ public final class S3GatewayDecisionLog {
         }
 
         /**
+         * <code>gateway.session.login</code>: the login of the SFTP session the decision belongs
+         * to.
+         *
+         * @param login the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder login(String login) {
+            this.login = JsonField.ofNullable(login);
+            return this;
+        }
+
+        /**
          * The {@code object} property.
          *
          * @param object the value, null to send an explicit {@code null}
@@ -810,6 +905,18 @@ public final class S3GatewayDecisionLog {
         }
 
         /**
+         * <code>input.request.protocol</code>: <code>sftp</code> for a decision of the SFTP front;
+         * on an S3 record <code>s3</code>, or absent from a gateway that predates the SFTP front.
+         *
+         * @param protocol the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder protocol(String protocol) {
+            this.protocol = JsonField.ofNullable(protocol);
+            return this;
+        }
+
+        /**
          * The {@code reason} property.
          *
          * @param reason the value
@@ -848,6 +955,30 @@ public final class S3GatewayDecisionLog {
                 this.requestedRetention = JsonField.ofNullable(items);
             }
             items.put(key, item);
+            return this;
+        }
+
+        /**
+         * <code>gateway.session.session_id</code>: joins the decision to its [<code>
+         * SftpSessionEventLog</code>] rows.
+         *
+         * @param sessionId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sessionId(String sessionId) {
+            this.sessionId = JsonField.ofNullable(sessionId);
+            return this;
+        }
+
+        /**
+         * <code>gateway.session.sftp_op</code>: the SFTP request (<code>OPEN</code>, <code>RENAME
+         * </code>…).
+         *
+         * @param sftpOp the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sftpOp(String sftpOp) {
+            this.sftpOp = JsonField.ofNullable(sftpOp);
             return this;
         }
 

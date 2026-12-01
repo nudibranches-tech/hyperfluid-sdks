@@ -52,4 +52,23 @@ class ManagedPostgresqlCrdSpecResponse(BaseModel):
 
     memory_request: str | None = None
 
+    placement_group: str | None = None
+    """The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+    `None`: the database takes the defaults (where it runs is in the
+    instance's `placement`)."""
+
+    port_forward: bool | None = None
+    """ADR-0062: `spec.portForward` is on, so principals holding
+    `managed_postgresql:port_forward` on this database may open
+    `hfctl port-forward` tunnels to its PostgreSQL port. `false` when the
+    owner never set it. Absent (an older console) reads as off."""
+
+    port_forward_allowed: bool | None = None
+    """Whether the effective `managed_postgresql_port_forward` security rule
+    lets the flag take effect for this organization (it folds in the
+    platform-wide `port_forward` rule and the availability). Off means
+    port forwarding is disabled by the platform administrator, whatever
+    `port_forward` says. Read-only, never accepted as input. An older
+    console does not send it."""
+
     storage_class: str | None = None

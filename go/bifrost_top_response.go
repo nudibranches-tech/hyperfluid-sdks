@@ -10,7 +10,8 @@ type BifrostTopResponse struct {
 
 	End int64 `json:"end"`
 
-	Range MetricsRange `json:"range"`
+	// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+	Range string `json:"range"`
 
 	Rows RequiredSlice[BifrostTopRowDto] `json:"rows"`
 

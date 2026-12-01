@@ -24,6 +24,7 @@ pub enum RedTeamRunFailure {
     BundleMissing,
     BundleTooLarge,
     BundleRejected,
+    OrganizationSuspended,
     CrCreateFailed,
     RunLost,
     /// A value this version of the SDK does not know yet.
@@ -52,6 +53,7 @@ impl RedTeamRunFailure {
             Self::BundleMissing => "bundle_missing",
             Self::BundleTooLarge => "bundle_too_large",
             Self::BundleRejected => "bundle_rejected",
+            Self::OrganizationSuspended => "organization_suspended",
             Self::CrCreateFailed => "cr_create_failed",
             Self::RunLost => "run_lost",
             Self::Unknown(value) => value,
@@ -79,6 +81,7 @@ impl From<&str> for RedTeamRunFailure {
             "bundle_missing" => Self::BundleMissing,
             "bundle_too_large" => Self::BundleTooLarge,
             "bundle_rejected" => Self::BundleRejected,
+            "organization_suspended" => Self::OrganizationSuspended,
             "cr_create_failed" => Self::CrCreateFailed,
             "run_lost" => Self::RunLost,
             other => Self::Unknown(other.to_owned()),

@@ -62,6 +62,9 @@ public readonly partial record struct RedTeamRunFailure(string Value) : IStringE
     /// <summary><c>bundle_rejected</c></summary>
     public static RedTeamRunFailure BundleRejected { get; } = new("bundle_rejected");
 
+    /// <summary><c>organization_suspended</c></summary>
+    public static RedTeamRunFailure OrganizationSuspended { get; } = new("organization_suspended");
+
     /// <summary><c>cr_create_failed</c></summary>
     public static RedTeamRunFailure CrCreateFailed { get; } = new("cr_create_failed");
 
@@ -88,6 +91,7 @@ public readonly partial record struct RedTeamRunFailure(string Value) : IStringE
                 or "bundle_missing"
                 or "bundle_too_large"
                 or "bundle_rejected"
+                or "organization_suspended"
                 or "cr_create_failed"
                 or "run_lost";
 
@@ -144,6 +148,9 @@ public readonly partial record struct RedTeamRunFailure(string Value) : IStringE
 
         /// <summary><c>bundle_rejected</c></summary>
         public const string BundleRejected = "bundle_rejected";
+
+        /// <summary><c>organization_suspended</c></summary>
+        public const string OrganizationSuspended = "organization_suspended";
 
         /// <summary><c>cr_create_failed</c></summary>
         public const string CrCreateFailed = "cr_create_failed";

@@ -13,6 +13,11 @@ pub struct Grant {
     /// `"allow"` | `"deny"`.
     pub effect: String,
 
+    /// When set, the grant is temporary: every reader ignores it from this
+    /// instant on and a job deletes it afterwards. Only a plain, unconditional
+    /// allow can expire (`grants_expiring_is_plain_allow`).
+    pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
+
     pub id: uuid::Uuid,
 
     pub organization_id: uuid::Uuid,
@@ -38,6 +43,9 @@ pub struct Grant {
     /// = org-wide. The enforcement key the OPA projection composes into an HRN.
     pub scope_path: Option<String>,
 
+    /// The access request (ADR-0077) that produced this grant, if any.
+    pub source_request_id: Option<uuid::Uuid>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -55,6 +63,7 @@ impl Grant {
         Self {
             condition: None,
             effect: effect.into(),
+            expires_at: None,
             id,
             organization_id,
             permission_id: None,
@@ -63,6 +72,7 @@ impl Grant {
             resource_uuid: None,
             role_id: None,
             scope_path: None,
+            source_request_id: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -73,26 +83,30 @@ impl crate::models::codec::Decode for Grant {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("condition")?;
         let field_1 = fields.required("effect")?;
-        let field_2 = fields.required("id")?;
-        let field_3 = fields.required("organization_id")?;
-        let field_4 = fields.optional("permission_id")?;
-        let field_5 = fields.required("principal_id")?;
-        let field_6 = fields.required("principal_type")?;
-        let field_7 = fields.optional("resource_uuid")?;
-        let field_8 = fields.optional("role_id")?;
-        let field_9 = fields.optional("scope_path")?;
+        let field_2 = fields.optional("expires_at")?;
+        let field_3 = fields.required("id")?;
+        let field_4 = fields.required("organization_id")?;
+        let field_5 = fields.optional("permission_id")?;
+        let field_6 = fields.required("principal_id")?;
+        let field_7 = fields.required("principal_type")?;
+        let field_8 = fields.optional("resource_uuid")?;
+        let field_9 = fields.optional("role_id")?;
+        let field_10 = fields.optional("scope_path")?;
+        let field_11 = fields.optional("source_request_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             condition: field_0,
             effect: field_1,
-            id: field_2,
-            organization_id: field_3,
-            permission_id: field_4,
-            principal_id: field_5,
-            principal_type: field_6,
-            resource_uuid: field_7,
-            role_id: field_8,
-            scope_path: field_9,
+            expires_at: field_2,
+            id: field_3,
+            organization_id: field_4,
+            permission_id: field_5,
+            principal_id: field_6,
+            principal_type: field_7,
+            resource_uuid: field_8,
+            role_id: field_9,
+            scope_path: field_10,
+            source_request_id: field_11,
             extra: rest,
         })
     }
@@ -105,6 +119,7 @@ impl crate::models::codec::Encode for Grant {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "condition", &self.condition)?;
         out.put("effect", &self.effect)?;
+        crate::models::codec::put_some(out, "expires_at", &self.expires_at)?;
         out.put("id", &self.id)?;
         out.put("organization_id", &self.organization_id)?;
         crate::models::codec::put_some(out, "permission_id", &self.permission_id)?;
@@ -113,6 +128,7 @@ impl crate::models::codec::Encode for Grant {
         crate::models::codec::put_some(out, "resource_uuid", &self.resource_uuid)?;
         crate::models::codec::put_some(out, "role_id", &self.role_id)?;
         crate::models::codec::put_some(out, "scope_path", &self.scope_path)?;
+        crate::models::codec::put_some(out, "source_request_id", &self.source_request_id)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

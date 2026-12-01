@@ -113,6 +113,10 @@ public final class ManagedPostgresqlResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> phase = JsonField.missing();
 
+    @JsonProperty("placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadPlacementView> placement = JsonField.missing();
+
     @JsonProperty("read_endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> readEndpoint = JsonField.missing();
@@ -172,6 +176,7 @@ public final class ManagedPostgresqlResponse {
         this.nodeTier = builder.nodeTier;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
+        this.placement = builder.placement;
         this.readEndpoint = builder.readEndpoint;
         this.readyInstances = builder.readyInstances;
         this.slug = builder.slug;
@@ -224,6 +229,7 @@ public final class ManagedPostgresqlResponse {
         builder.nodeTier = nodeTier;
         builder.organizationId = organizationId;
         builder.phase = phase;
+        builder.placement = placement;
         builder.readEndpoint = readEndpoint;
         builder.readyInstances = readyInstances;
         builder.slug = slug;
@@ -467,6 +473,15 @@ public final class ManagedPostgresqlResponse {
     }
 
     /**
+     * The {@code placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadPlacementView> placement() {
+        return placement.asOptional();
+    }
+
+    /**
      * The {@code read_endpoint} property.
      *
      * @return the value, empty when unset or null
@@ -599,6 +614,7 @@ public final class ManagedPostgresqlResponse {
                 && Objects.equals(nodeTier, that.nodeTier)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
+                && Objects.equals(placement, that.placement)
                 && Objects.equals(readEndpoint, that.readEndpoint)
                 && Objects.equals(readyInstances, that.readyInstances)
                 && Objects.equals(slug, that.slug)
@@ -638,6 +654,7 @@ public final class ManagedPostgresqlResponse {
                 nodeTier,
                 organizationId,
                 phase,
+                placement,
                 readEndpoint,
                 readyInstances,
                 slug,
@@ -701,6 +718,8 @@ public final class ManagedPostgresqlResponse {
                 + organizationId
                 + ", phase="
                 + phase
+                + ", placement="
+                + placement
                 + ", readEndpoint="
                 + readEndpoint
                 + ", readyInstances="
@@ -750,6 +769,7 @@ public final class ManagedPostgresqlResponse {
         private String nodeTier;
         private UUID organizationId;
         private JsonField<String> phase = JsonField.missing();
+        private JsonField<WorkloadPlacementView> placement = JsonField.missing();
         private JsonField<String> readEndpoint = JsonField.missing();
         private Integer readyInstances;
         private String slug;
@@ -1051,6 +1071,17 @@ public final class ManagedPostgresqlResponse {
          */
         public Builder phase(String phase) {
             this.phase = JsonField.ofNullable(phase);
+            return this;
+        }
+
+        /**
+         * The {@code placement} property.
+         *
+         * @param placement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placement(WorkloadPlacementView placement) {
+            this.placement = JsonField.ofNullable(placement);
             return this;
         }
 

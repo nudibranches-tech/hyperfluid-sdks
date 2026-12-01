@@ -24,6 +24,27 @@ public sealed partial record HfKeyValueCacheCrdSpecResponse
     [JsonPropertyName("maxmemory_policy")]
     public string? MaxmemoryPolicy { get; init; }
 
+    /// <summary>
+    /// Whether port forwarding (<c>spec.portForward</c>, ADR-0062) is on for this
+    /// cache: principals holding <c>hf_key_value_cache:port_forward</c> on it can
+    /// open a tunnel to its port. Tunnels open only while the platform's rules
+    /// allow them too (<c>port_forward_allowed</c>). Absent (an older console)
+    /// reads as off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
+
+    /// <summary>
+    /// Whether the platform allows port forwarding for this cache's
+    /// organization: the effective <c>key_value_caches_port_forward</c> security
+    /// rule, which folds in the platform-wide <c>port_forward</c> rule and the
+    /// availability. Off means a platform administrator must allow it before
+    /// the owner's flag (<c>port_forward</c>) can take effect. Read-only, never
+    /// accepted as input.
+    /// </summary>
+    [JsonPropertyName("port_forward_allowed")]
+    public bool? PortForwardAllowed { get; init; }
+
     /// <summary>The <c>resources</c> property.</summary>
     [JsonPropertyName("resources")]
     public ResourceRequirementsSpec? Resources { get; init; }
@@ -40,6 +61,8 @@ public sealed partial record HfKeyValueCacheCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Maxmemory, other.Maxmemory)
         && global::Hyperfluid.Equality.Equal(MaxmemoryPolicy, other.MaxmemoryPolicy)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
+        && global::Hyperfluid.Equality.Equal(PortForwardAllowed, other.PortForwardAllowed)
         && global::Hyperfluid.Equality.Equal(Resources, other.Resources)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -50,6 +73,8 @@ public sealed partial record HfKeyValueCacheCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Maxmemory));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxmemoryPolicy));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForwardAllowed));
         hash.Add(global::Hyperfluid.Equality.Hash(Resources));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

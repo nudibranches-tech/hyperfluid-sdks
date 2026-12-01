@@ -29,6 +29,14 @@ public sealed partial record Grant
     [JsonPropertyName("effect")]
     public required string Effect { get; init; }
 
+    /// <summary>
+    /// When set, the grant is temporary: every reader ignores it from this
+    /// instant on and a job deletes it afterwards. Only a plain, unconditional
+    /// allow can expire (<c>grants_expiring_is_plain_allow</c>).
+    /// </summary>
+    [JsonPropertyName("expires_at")]
+    public DateTimeOffset? ExpiresAt { get; init; }
+
     /// <summary>The <c>id</c> property.</summary>
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
@@ -73,6 +81,12 @@ public sealed partial record Grant
     [JsonPropertyName("scope_path")]
     public string? ScopePath { get; init; }
 
+    /// <summary>
+    /// The access request (ADR-0077) that produced this grant, if any.
+    /// </summary>
+    [JsonPropertyName("source_request_id")]
+    public Guid? SourceRequestId { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -84,6 +98,7 @@ public sealed partial record Grant
         other is not null
         && global::Hyperfluid.Equality.Equal(Condition, other.Condition)
         && global::Hyperfluid.Equality.Equal(Effect, other.Effect)
+        && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(PermissionId, other.PermissionId)
@@ -92,6 +107,7 @@ public sealed partial record Grant
         && global::Hyperfluid.Equality.Equal(ResourceUuid, other.ResourceUuid)
         && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
         && global::Hyperfluid.Equality.Equal(ScopePath, other.ScopePath)
+        && global::Hyperfluid.Equality.Equal(SourceRequestId, other.SourceRequestId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -100,6 +116,7 @@ public sealed partial record Grant
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Condition));
         hash.Add(global::Hyperfluid.Equality.Hash(Effect));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(PermissionId));
@@ -108,6 +125,7 @@ public sealed partial record Grant
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceUuid));
         hash.Add(global::Hyperfluid.Equality.Hash(RoleId));
         hash.Add(global::Hyperfluid.Equality.Hash(ScopePath));
+        hash.Add(global::Hyperfluid.Equality.Hash(SourceRequestId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

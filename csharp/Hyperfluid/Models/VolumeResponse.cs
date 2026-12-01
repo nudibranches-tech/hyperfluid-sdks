@@ -77,6 +77,19 @@ public sealed partial record VolumeResponse
     [JsonPropertyName("updated_at")]
     public required DateTimeOffset UpdatedAt { get; init; }
 
+    /// <summary>
+    /// Whether the volume is backed up (<c>spec.volumeBackup</c>). Set by the single-volume read
+    /// and the patch only; <c>null</c> in lists or when the resource could not be read.
+    /// </summary>
+    [JsonPropertyName("volume_backup_enabled")]
+    public bool? VolumeBackupEnabled { get; init; }
+
+    /// <summary>
+    /// The backup target (its name) the volume's points go to, <c>null</c> for the platform's.
+    /// </summary>
+    [JsonPropertyName("volume_backup_target")]
+    public string? VolumeBackupTarget { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -100,6 +113,8 @@ public sealed partial record VolumeResponse
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(SizeGib, other.SizeGib)
         && global::Hyperfluid.Equality.Equal(UpdatedAt, other.UpdatedAt)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupEnabled, other.VolumeBackupEnabled)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupTarget, other.VolumeBackupTarget)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -120,6 +135,8 @@ public sealed partial record VolumeResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(SizeGib));
         hash.Add(global::Hyperfluid.Equality.Hash(UpdatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupEnabled));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupTarget));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

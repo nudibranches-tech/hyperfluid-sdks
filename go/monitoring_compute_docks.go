@@ -5,6 +5,7 @@ package hyperfluid
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -42,15 +43,15 @@ type MonitoringComputeDocksListLogsOptions struct {
 	// (heuristic — see ADR-0020; false positives accepted).
 	Level *LogLevel
 
-	// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-	// and `end` are provided they define the query window and `range` is
-	// ignored; otherwise `range` applies. The effective (possibly
-	// org-retention-clamped) window is echoed back in the response
+	// Optional custom window start (unix epoch SECONDS, 1970 to the year
+	// 3000). When BOTH `start` and `end` are provided they define the query
+	// window and `range` is ignored; otherwise `range` applies. The effective
+	// (possibly org-retention-clamped) window is echoed back in the response
 	// `start`/`end` fields.
 	Start *int64
 
-	// Optional custom window end (unix epoch SECONDS). See `start`. May be
-	// slightly in the future (client clock slack); it is clamped to "now".
+	// Optional custom window end (unix epoch SECONDS). See `start`. The window
+	// is fitted: read up to now, to its newest 30 days, at least a minute.
 	End *int64
 
 	// Maximum number of entries to return (clamped to 1..=1000, default 500).
@@ -66,7 +67,15 @@ type MonitoringComputeDocksListLogsOptions struct {
 // MonitoringComputeDocksListMetricsOptions carries the optional query and header parameters of
 // [MonitoringComputeDocks.ListMetrics]. Leave a field nil to omit it.
 type MonitoringComputeDocksListMetricsOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringComputeDocks groups the monitoring compute docks operations of the Hyperfluid API.
@@ -150,6 +159,12 @@ func (a *MonitoringComputeDocks) ListMetrics(ctx context.Context, organizationID
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	var out ResourceMetricsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

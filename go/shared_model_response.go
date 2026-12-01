@@ -94,6 +94,13 @@ type SharedModelResponse struct {
 	// Flavor-only: whether the active target advertises tool calling.
 	ToolCalling *bool `json:"tool_calling,omitempty"`
 
+	// Price of one second of transcribed audio in micro-credits, as the
+	// gateway bills it: the serving's own price, else the gateway default.
+	// `null` on every row that is not a transcription model, and on a
+	// transcription row of a gateway that predates the field. `0` is a price:
+	// it means the model is free, not that none applies.
+	TranscriptionPriceMicroCreditsPerSecond *int64 `json:"transcription_price_micro_credits_per_second,omitempty"`
+
 	// Free-text detail for an administrator, when the platform has something
 	// specific to add beyond the code. `null` unless the gateway filled it in.
 	UnservableDetail *string `json:"unservable_detail,omitempty"`
@@ -118,7 +125,7 @@ func (v *SharedModelResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "endpoint", "gpu", "kind", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "unservable_detail", "unservable_reason")
+	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "endpoint", "gpu", "kind", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
 	return nil
 }
 

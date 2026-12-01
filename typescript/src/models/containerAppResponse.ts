@@ -9,6 +9,10 @@ import {
   decodeString,
 } from "../decode.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
+import {
+  type WorkloadPlacementView,
+  WorkloadPlacementViewSerializer,
+} from "./workloadPlacementView.js";
 
 export interface ContainerAppResponse {
   availableReplicas: number;
@@ -37,6 +41,7 @@ export interface ContainerAppResponse {
   name: string;
   organizationId: string;
   phase?: string | null | undefined;
+  placement?: WorkloadPlacementView | null | undefined;
   ramMib: number;
   replicas: number;
   slug: string;
@@ -68,6 +73,7 @@ export const ContainerAppResponseSerializer = {
         "name",
         "organization_id",
         "phase",
+        "placement",
         "ram_mib",
         "replicas",
         "slug",
@@ -116,6 +122,13 @@ export const ContainerAppResponseSerializer = {
         json["phase"] != null
           ? decodeString(json["phase"], path, "phase")
           : json["phase"],
+      placement:
+        json["placement"] != null
+          ? WorkloadPlacementViewSerializer.parse(
+              json["placement"],
+              decodePath(path, "placement")
+            )
+          : json["placement"],
       ramMib: decodeInteger(json["ram_mib"], path, "ram_mib"),
       replicas: decodeInteger(json["replicas"], path, "replicas"),
       slug: decodeString(json["slug"], path, "slug"),
@@ -154,6 +167,7 @@ export const ContainerAppResponseSerializer = {
         "name",
         "organizationId",
         "phase",
+        "placement",
         "ramMib",
         "replicas",
         "slug",
@@ -178,6 +192,10 @@ export const ContainerAppResponseSerializer = {
       name: value.name,
       organization_id: value.organizationId,
       phase: value.phase,
+      placement:
+        value.placement != null
+          ? WorkloadPlacementViewSerializer.serialize(value.placement)
+          : value.placement,
       ram_mib: value.ramMib,
       replicas: value.replicas,
       slug: value.slug,

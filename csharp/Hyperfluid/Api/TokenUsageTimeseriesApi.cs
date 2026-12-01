@@ -19,13 +19,14 @@ public interface ITokenUsageTimeseriesApi
     ITokenUsageTimeseriesApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// Token consumption over the range, one point per (bucket, model) — the trend
-    /// chart draws a series per model.
+    /// Token consumption over the window, one point per (bucket, model) — the
+    /// trend chart draws a series per model.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ModelUsageTimePoint>> ListByModelAsync(
@@ -36,13 +37,14 @@ public interface ITokenUsageTimeseriesApi
     );
 
     /// <summary>
-    /// Token consumption over the range, one point per (bucket, principal) — the
+    /// Token consumption over the window, one point per (bucket, principal) — the
     /// trend chart draws a series per api key / service account / user.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<PrincipalUsageTimePoint>> ListByPrincipalAsync(
@@ -155,10 +157,13 @@ public sealed class TokenUsageTimeseriesApiWithRawResponse : ITokenUsageTimeseri
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("source", options?.Source);
         return _transport.SendJsonAsync(
             request,
@@ -190,10 +195,13 @@ public sealed class TokenUsageTimeseriesApiWithRawResponse : ITokenUsageTimeseri
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("source", options?.Source);
         return _transport.SendJsonAsync(
             request,

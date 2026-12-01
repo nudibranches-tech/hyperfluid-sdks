@@ -5,8 +5,8 @@ use super::{
     custom_resource_input::CustomResourceInput, env_var_input::EnvVarInput,
     file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
-    resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
-    volume_backup_input::VolumeBackupInput,
+    placement_edit_dto::PlacementEditDto, resource_mode::ResourceMode, resource_tier::ResourceTier,
+    secret_ref_input::SecretRefInput, volume_backup_input::VolumeBackupInput,
 };
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -115,10 +115,21 @@ pub struct PatchContainerAppCrdRequestBody {
     /// or removing entries is allowed (subject to the orphan behavior above).
     pub persistence: Option<Option<Vec<PersistenceInput>>>,
 
+    pub placement: Option<Option<PlacementEditDto>>,
+
     /// **Deprecated — use `ports`.** On an app without `ports` it becomes the
     /// app's single `http` port; once the app has `ports` it is ignored. It is
     /// never written to the CR itself.
     pub port: Option<Option<i32>>,
+
+    /// Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+    /// app: while on, principals holding `container_app:port_forward` on it can
+    /// open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
+    /// Omit to leave it unchanged. `true` is refused with 403
+    /// `PORT_FORWARD_DISABLED` while the platform keeps the
+    /// `container_apps_port_forward` rule off, and with 400 for an app that
+    /// backs a dev workstation; `false` is always accepted.
+    pub port_forward: Option<Option<bool>>,
 
     /// Ports the container listens on. PATCH semantics: `null` (omit) leaves
     /// existing entries alone; an array replaces the full list and drops the
@@ -173,7 +184,9 @@ impl PatchContainerAppCrdRequestBody {
             init_containers: None,
             metrics: None,
             persistence: None,
+            placement: None,
             port: None,
+            port_forward: None,
             ports: None,
             replicas: None,
             resource_mode: None,
@@ -493,6 +506,20 @@ impl PatchContainerAppCrdRequestBody {
         self
     }
 
+    /// Sets `placement`.
+    #[must_use]
+    pub fn placement(mut self, placement: impl Into<PlacementEditDto>) -> Self {
+        self.placement = Some(Some(placement.into()));
+        self
+    }
+
+    /// Sends `placement` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_placement(mut self) -> Self {
+        self.placement = Some(None);
+        self
+    }
+
     /// Sets `port`.
     #[must_use]
     pub fn port(mut self, port: impl Into<i32>) -> Self {
@@ -504,6 +531,20 @@ impl PatchContainerAppCrdRequestBody {
     #[must_use]
     pub fn clear_port(mut self) -> Self {
         self.port = Some(None);
+        self
+    }
+
+    /// Sets `port_forward`.
+    #[must_use]
+    pub fn port_forward(mut self, port_forward: impl Into<bool>) -> Self {
+        self.port_forward = Some(Some(port_forward.into()));
+        self
+    }
+
+    /// Sends `port_forward` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port_forward(mut self) -> Self {
+        self.port_forward = Some(None);
         self
     }
 
@@ -632,14 +673,16 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
         let field_20 = fields.nullable("init_containers")?;
         let field_21 = fields.nullable("metrics")?;
         let field_22 = fields.nullable("persistence")?;
-        let field_23 = fields.nullable("port")?;
-        let field_24 = fields.nullable("ports")?;
-        let field_25 = fields.nullable("replicas")?;
-        let field_26 = fields.nullable("resource_mode")?;
-        let field_27 = fields.nullable("resource_tier")?;
-        let field_28 = fields.nullable("resource_version")?;
-        let field_29 = fields.nullable("secret_refs")?;
-        let field_30 = fields.nullable("volume_backup")?;
+        let field_23 = fields.nullable("placement")?;
+        let field_24 = fields.nullable("port")?;
+        let field_25 = fields.nullable("port_forward")?;
+        let field_26 = fields.nullable("ports")?;
+        let field_27 = fields.nullable("replicas")?;
+        let field_28 = fields.nullable("resource_mode")?;
+        let field_29 = fields.nullable("resource_tier")?;
+        let field_30 = fields.nullable("resource_version")?;
+        let field_31 = fields.nullable("secret_refs")?;
+        let field_32 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -665,14 +708,16 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
             init_containers: field_20,
             metrics: field_21,
             persistence: field_22,
-            port: field_23,
-            ports: field_24,
-            replicas: field_25,
-            resource_mode: field_26,
-            resource_tier: field_27,
-            resource_version: field_28,
-            secret_refs: field_29,
-            volume_backup: field_30,
+            placement: field_23,
+            port: field_24,
+            port_forward: field_25,
+            ports: field_26,
+            replicas: field_27,
+            resource_mode: field_28,
+            resource_tier: field_29,
+            resource_version: field_30,
+            secret_refs: field_31,
+            volume_backup: field_32,
             extra: rest,
         })
     }
@@ -710,7 +755,9 @@ impl crate::models::codec::Encode for PatchContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "init_containers", &self.init_containers)?;
         crate::models::codec::put_some(out, "metrics", &self.metrics)?;
         crate::models::codec::put_some(out, "persistence", &self.persistence)?;
+        crate::models::codec::put_some(out, "placement", &self.placement)?;
         crate::models::codec::put_some(out, "port", &self.port)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "ports", &self.ports)?;
         crate::models::codec::put_some(out, "replicas", &self.replicas)?;
         crate::models::codec::put_some(out, "resource_mode", &self.resource_mode)?;

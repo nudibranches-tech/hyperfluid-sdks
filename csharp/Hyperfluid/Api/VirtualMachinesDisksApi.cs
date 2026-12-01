@@ -24,11 +24,13 @@ public interface IVirtualMachinesDisksApi
     /// <param name="attachVirtualMachineDiskRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<VirtualMachineResponse> AttachAsync(
         Guid organizationId,
         Guid instanceId,
@@ -41,16 +43,20 @@ public interface IVirtualMachinesDisksApi
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
     /// <param name="volumeName">The <c>volume_name</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<VirtualMachineResponse> DetachAsync(
         Guid organizationId,
         Guid instanceId,
         string volumeName,
+        VirtualMachinesDisksDetachOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -77,12 +83,14 @@ public interface IVirtualMachinesDisksApiWithRawResponse
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
     /// <param name="volumeName">The <c>volume_name</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<VirtualMachineResponse>> DetachAsync(
         Guid organizationId,
         Guid instanceId,
         string volumeName,
+        VirtualMachinesDisksDetachOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -127,12 +135,13 @@ public sealed partial class VirtualMachinesDisksApi : IVirtualMachinesDisksApi
         Guid organizationId,
         Guid instanceId,
         string volumeName,
+        VirtualMachinesDisksDetachOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .DetachAsync(organizationId, instanceId, volumeName, requestOptions, cancellationToken)
+            .DetachAsync(organizationId, instanceId, volumeName, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -180,11 +189,13 @@ public sealed class VirtualMachinesDisksApiWithRawResponse : IVirtualMachinesDis
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(
             attachVirtualMachineDiskRequestBody,
@@ -203,6 +214,7 @@ public sealed class VirtualMachinesDisksApiWithRawResponse : IVirtualMachinesDis
         Guid organizationId,
         Guid instanceId,
         string volumeName,
+        VirtualMachinesDisksDetachOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -230,11 +242,14 @@ public sealed class VirtualMachinesDisksApiWithRawResponse : IVirtualMachinesDis
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("reason", options?.Reason);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VirtualMachineResponse,

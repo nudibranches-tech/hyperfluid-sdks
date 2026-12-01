@@ -6,6 +6,7 @@ export const ModelType = {
   Embedding: "embedding",
   Ocr: "ocr",
   Decision: "decision",
+  Transcription: "transcription",
 } as const;
 export type ModelType = (typeof ModelType)[keyof typeof ModelType];
 

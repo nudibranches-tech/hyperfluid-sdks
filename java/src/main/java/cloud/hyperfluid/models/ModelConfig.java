@@ -115,8 +115,9 @@ public final class ModelConfig {
     }
 
     /**
-     * Container image override (decision servings). Absent means the platform default, resolved at
-     * reconcile time and never written here, so an image bump reaches existing servings.
+     * Container image override (decision and transcription servings). Absent means the platform
+     * default, resolved at reconcile time and never written here, so an image bump reaches existing
+     * servings.
      *
      * @return the value, empty when unset or null
      */
@@ -269,8 +270,9 @@ public final class ModelConfig {
         }
 
         /**
-         * Container image override (decision servings). Absent means the platform default, resolved
-         * at reconcile time and never written here, so an image bump reaches existing servings.
+         * Container image override (decision and transcription servings). Absent means the platform
+         * default, resolved at reconcile time and never written here, so an image bump reaches
+         * existing servings.
          *
          * @param image the value, null to send an explicit {@code null}
          * @return this builder

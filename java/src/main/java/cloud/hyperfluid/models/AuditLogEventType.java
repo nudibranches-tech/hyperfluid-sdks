@@ -55,6 +55,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType S3_GATEWAY_DELEGATED =
             new AuditLogEventType("s3_gateway_delegated", Value.S3_GATEWAY_DELEGATED);
 
+    /** The value {@code "sftp_session"}. */
+    public static final AuditLogEventType SFTP_SESSION =
+            new AuditLogEventType("sftp_session", Value.SFTP_SESSION);
+
     /** The value {@code "platform_admin_action"}. */
     public static final AuditLogEventType PLATFORM_ADMIN_ACTION =
             new AuditLogEventType("platform_admin_action", Value.PLATFORM_ADMIN_ACTION);
@@ -213,6 +217,94 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType BUCKET_LIFECYCLE_UPDATED =
             new AuditLogEventType("bucket_lifecycle_updated", Value.BUCKET_LIFECYCLE_UPDATED);
 
+    /** The value {@code "sftp_exposure_changed"}. */
+    public static final AuditLogEventType SFTP_EXPOSURE_CHANGED =
+            new AuditLogEventType("sftp_exposure_changed", Value.SFTP_EXPOSURE_CHANGED);
+
+    /** The value {@code "sftp_account_created"}. */
+    public static final AuditLogEventType SFTP_ACCOUNT_CREATED =
+            new AuditLogEventType("sftp_account_created", Value.SFTP_ACCOUNT_CREATED);
+
+    /** The value {@code "sftp_account_deleted"}. */
+    public static final AuditLogEventType SFTP_ACCOUNT_DELETED =
+            new AuditLogEventType("sftp_account_deleted", Value.SFTP_ACCOUNT_DELETED);
+
+    /** The value {@code "sftp_account_updated"}. */
+    public static final AuditLogEventType SFTP_ACCOUNT_UPDATED =
+            new AuditLogEventType("sftp_account_updated", Value.SFTP_ACCOUNT_UPDATED);
+
+    /** The value {@code "sftp_key_added"}. */
+    public static final AuditLogEventType SFTP_KEY_ADDED =
+            new AuditLogEventType("sftp_key_added", Value.SFTP_KEY_ADDED);
+
+    /** The value {@code "sftp_key_revoked"}. */
+    public static final AuditLogEventType SFTP_KEY_REVOKED =
+            new AuditLogEventType("sftp_key_revoked", Value.SFTP_KEY_REVOKED);
+
+    /** The value {@code "virtual_desktop_session"}. */
+    public static final AuditLogEventType VIRTUAL_DESKTOP_SESSION =
+            new AuditLogEventType("virtual_desktop_session", Value.VIRTUAL_DESKTOP_SESSION);
+
+    /** The value {@code "access_request_created"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_CREATED =
+            new AuditLogEventType("access_request_created", Value.ACCESS_REQUEST_CREATED);
+
+    /** The value {@code "access_request_approved"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_APPROVED =
+            new AuditLogEventType("access_request_approved", Value.ACCESS_REQUEST_APPROVED);
+
+    /** The value {@code "access_request_approval_invalidated"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_APPROVAL_INVALIDATED =
+            new AuditLogEventType(
+                    "access_request_approval_invalidated",
+                    Value.ACCESS_REQUEST_APPROVAL_INVALIDATED);
+
+    /** The value {@code "access_request_rejected"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_REJECTED =
+            new AuditLogEventType("access_request_rejected", Value.ACCESS_REQUEST_REJECTED);
+
+    /** The value {@code "access_request_cancelled"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_CANCELLED =
+            new AuditLogEventType("access_request_cancelled", Value.ACCESS_REQUEST_CANCELLED);
+
+    /** The value {@code "access_request_expired"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_EXPIRED =
+            new AuditLogEventType("access_request_expired", Value.ACCESS_REQUEST_EXPIRED);
+
+    /** The value {@code "access_request_applied"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_APPLIED =
+            new AuditLogEventType("access_request_applied", Value.ACCESS_REQUEST_APPLIED);
+
+    /** The value {@code "access_request_apply_failed"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_APPLY_FAILED =
+            new AuditLogEventType("access_request_apply_failed", Value.ACCESS_REQUEST_APPLY_FAILED);
+
+    /** The value {@code "access_request_retried"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_RETRIED =
+            new AuditLogEventType("access_request_retried", Value.ACCESS_REQUEST_RETRIED);
+
+    /** The value {@code "access_request_escalated"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_ESCALATED =
+            new AuditLogEventType("access_request_escalated", Value.ACCESS_REQUEST_ESCALATED);
+
+    /** The value {@code "access_request_platform_approved"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_PLATFORM_APPROVED =
+            new AuditLogEventType(
+                    "access_request_platform_approved", Value.ACCESS_REQUEST_PLATFORM_APPROVED);
+
+    /** The value {@code "approval_rule_changed"}. */
+    public static final AuditLogEventType APPROVAL_RULE_CHANGED =
+            new AuditLogEventType("approval_rule_changed", Value.APPROVAL_RULE_CHANGED);
+
+    /** The value {@code "temporary_grant_expired"}. */
+    public static final AuditLogEventType TEMPORARY_GRANT_EXPIRED =
+            new AuditLogEventType("temporary_grant_expired", Value.TEMPORARY_GRANT_EXPIRED);
+
+    /** The value {@code "direct_access_change_bypassed_rule"}. */
+    public static final AuditLogEventType DIRECT_ACCESS_CHANGE_BYPASSED_RULE =
+            new AuditLogEventType(
+                    "direct_access_change_bypassed_rule", Value.DIRECT_ACCESS_CHANGE_BYPASSED_RULE);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -226,6 +318,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("s3_gateway_gate_denied", S3_GATEWAY_GATE_DENIED),
                     Map.entry("s3_gateway_access_summary", S3_GATEWAY_ACCESS_SUMMARY),
                     Map.entry("s3_gateway_delegated", S3_GATEWAY_DELEGATED),
+                    Map.entry("sftp_session", SFTP_SESSION),
                     Map.entry("platform_admin_action", PLATFORM_ADMIN_ACTION),
                     Map.entry("runtime_security_alert", RUNTIME_SECURITY_ALERT),
                     Map.entry("trino_query_completed", TRINO_QUERY_COMPLETED),
@@ -267,7 +360,32 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("red_team_schedule_disabled", RED_TEAM_SCHEDULE_DISABLED),
                     Map.entry("bucket_created", BUCKET_CREATED),
                     Map.entry("bucket_object_lock_updated", BUCKET_OBJECT_LOCK_UPDATED),
-                    Map.entry("bucket_lifecycle_updated", BUCKET_LIFECYCLE_UPDATED));
+                    Map.entry("bucket_lifecycle_updated", BUCKET_LIFECYCLE_UPDATED),
+                    Map.entry("sftp_exposure_changed", SFTP_EXPOSURE_CHANGED),
+                    Map.entry("sftp_account_created", SFTP_ACCOUNT_CREATED),
+                    Map.entry("sftp_account_deleted", SFTP_ACCOUNT_DELETED),
+                    Map.entry("sftp_account_updated", SFTP_ACCOUNT_UPDATED),
+                    Map.entry("sftp_key_added", SFTP_KEY_ADDED),
+                    Map.entry("sftp_key_revoked", SFTP_KEY_REVOKED),
+                    Map.entry("virtual_desktop_session", VIRTUAL_DESKTOP_SESSION),
+                    Map.entry("access_request_created", ACCESS_REQUEST_CREATED),
+                    Map.entry("access_request_approved", ACCESS_REQUEST_APPROVED),
+                    Map.entry(
+                            "access_request_approval_invalidated",
+                            ACCESS_REQUEST_APPROVAL_INVALIDATED),
+                    Map.entry("access_request_rejected", ACCESS_REQUEST_REJECTED),
+                    Map.entry("access_request_cancelled", ACCESS_REQUEST_CANCELLED),
+                    Map.entry("access_request_expired", ACCESS_REQUEST_EXPIRED),
+                    Map.entry("access_request_applied", ACCESS_REQUEST_APPLIED),
+                    Map.entry("access_request_apply_failed", ACCESS_REQUEST_APPLY_FAILED),
+                    Map.entry("access_request_retried", ACCESS_REQUEST_RETRIED),
+                    Map.entry("access_request_escalated", ACCESS_REQUEST_ESCALATED),
+                    Map.entry("access_request_platform_approved", ACCESS_REQUEST_PLATFORM_APPROVED),
+                    Map.entry("approval_rule_changed", APPROVAL_RULE_CHANGED),
+                    Map.entry("temporary_grant_expired", TEMPORARY_GRANT_EXPIRED),
+                    Map.entry(
+                            "direct_access_change_bypassed_rule",
+                            DIRECT_ACCESS_CHANGE_BYPASSED_RULE));
 
     private final String value;
     private final Value variant;
@@ -375,104 +493,8 @@ public final class AuditLogEventType implements ToQueryParam {
         S3_GATEWAY_ACCESS_SUMMARY,
         /** The {@code S3_GATEWAY_DELEGATED} constant. */
         S3_GATEWAY_DELEGATED,
-        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
-        PLATFORM_ADMIN_ACTION,
-        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
-        RUNTIME_SECURITY_ALERT,
-        /** The {@code TRINO_QUERY_COMPLETED} constant. */
-        TRINO_QUERY_COMPLETED,
-        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
-        WORKSTATION_AGENT_REQUEST,
-        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
-        WORKSTATION_TERMINAL_COMMAND,
-        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
-        WORKSTATION_PREVIEW_SESSION,
-        /** The {@code WORKSTATION_FILE_ACCESS} constant. */
-        WORKSTATION_FILE_ACCESS,
-        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
-        MANAGED_POSTGRESQL_IMPORT_CREATED,
-        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
-        VIRTUAL_MACHINE_CONSOLE_SESSION,
-        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
-        CONTAINER_APP_IMAGE_SYNCED,
-        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
-        OBJECT_STORAGE_OWNER_KEY_REVEALED,
-        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
-        OBJECT_STORAGE_USAGE_COLLECTED,
-        /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
-        OBJECT_STORAGE_REPLICATED,
-        /** The {@code SCM_CREDENTIAL_CHANGED} constant. */
-        SCM_CREDENTIAL_CHANGED,
-        /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
-        AI_AGENT_MATRIX_RELOGIN_REQUESTED,
-        /** The {@code MATRIX_BOT_RELOGIN_REQUESTED} constant. */
-        MATRIX_BOT_RELOGIN_REQUESTED,
-        /** The {@code VOLUME_BACKUP_WORKSPACE_ACCESSED} constant. */
-        VOLUME_BACKUP_WORKSPACE_ACCESSED,
-        /** The {@code VOLUME_BACKUP_ACTION} constant. */
-        VOLUME_BACKUP_ACTION,
-        /** The {@code SERVICE_LINK_CREATED} constant. */
-        SERVICE_LINK_CREATED,
-        /** The {@code SERVICE_LINK_DELETED} constant. */
-        SERVICE_LINK_DELETED,
-        /** The {@code NETWORK_EDGE_CUT} constant. */
-        NETWORK_EDGE_CUT,
-        /** The {@code NETWORK_EDGE_RESTORED} constant. */
-        NETWORK_EDGE_RESTORED,
-        /** The {@code VOLUME_LIFECYCLE} constant. */
-        VOLUME_LIFECYCLE,
-        /** The {@code PORT_FORWARD} constant. */
-        PORT_FORWARD,
-        /** The {@code PLATFORM_UPLINK_EVENT} constant. */
-        PLATFORM_UPLINK_EVENT,
-        /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
-        SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
-        /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
-        RED_TEAM_REPOSITORY_REGISTERED,
-        /** The {@code RED_TEAM_RUN_REQUESTED} constant. */
-        RED_TEAM_RUN_REQUESTED,
-        /** The {@code RED_TEAM_RUN_CANCELLED} constant. */
-        RED_TEAM_RUN_CANCELLED,
-        /** The {@code RED_TEAM_FINDING_TRIAGED} constant. */
-        RED_TEAM_FINDING_TRIAGED,
-        /** The {@code RED_TEAM_FINDINGS_EXPORTED} constant. */
-        RED_TEAM_FINDINGS_EXPORTED,
-        /** The {@code RED_TEAM_FINDING_HANDED_OFF} constant. */
-        RED_TEAM_FINDING_HANDED_OFF,
-        /** The {@code RED_TEAM_SETTINGS_CHANGED} constant. */
-        RED_TEAM_SETTINGS_CHANGED,
-        /** The {@code RED_TEAM_SCHEDULE_DISABLED} constant. */
-        RED_TEAM_SCHEDULE_DISABLED,
-        /** The {@code BUCKET_CREATED} constant. */
-        BUCKET_CREATED,
-        /** The {@code BUCKET_OBJECT_LOCK_UPDATED} constant. */
-        BUCKET_OBJECT_LOCK_UPDATED,
-        /** The {@code BUCKET_LIFECYCLE_UPDATED} constant. */
-        BUCKET_LIFECYCLE_UPDATED
-    }
-
-    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
-    public enum Value {
-        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
-        DATA_DOCK_OPA_EVALUATION,
-        /** The {@code SECURITY_DECISION} constant. */
-        SECURITY_DECISION,
-        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
-        CONSOLE_AUTHZ_DECISION,
-        /** The {@code S3_GATEWAY_DECISION} constant. */
-        S3_GATEWAY_DECISION,
-        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
-        AUTHZ_ORGANIZATION_POLICY_REVOKED,
-        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
-        AUTHZ_BREAK_GLASS_USED,
-        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
-        S3_GATEWAY_SESSION_ISSUED,
-        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
-        S3_GATEWAY_GATE_DENIED,
-        /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
-        S3_GATEWAY_ACCESS_SUMMARY,
-        /** The {@code S3_GATEWAY_DELEGATED} constant. */
-        S3_GATEWAY_DELEGATED,
+        /** The {@code SFTP_SESSION} constant. */
+        SFTP_SESSION,
         /** The {@code PLATFORM_ADMIN_ACTION} constant. */
         PLATFORM_ADMIN_ACTION,
         /** The {@code RUNTIME_SECURITY_ALERT} constant. */
@@ -547,6 +569,190 @@ public final class AuditLogEventType implements ToQueryParam {
         BUCKET_OBJECT_LOCK_UPDATED,
         /** The {@code BUCKET_LIFECYCLE_UPDATED} constant. */
         BUCKET_LIFECYCLE_UPDATED,
+        /** The {@code SFTP_EXPOSURE_CHANGED} constant. */
+        SFTP_EXPOSURE_CHANGED,
+        /** The {@code SFTP_ACCOUNT_CREATED} constant. */
+        SFTP_ACCOUNT_CREATED,
+        /** The {@code SFTP_ACCOUNT_DELETED} constant. */
+        SFTP_ACCOUNT_DELETED,
+        /** The {@code SFTP_ACCOUNT_UPDATED} constant. */
+        SFTP_ACCOUNT_UPDATED,
+        /** The {@code SFTP_KEY_ADDED} constant. */
+        SFTP_KEY_ADDED,
+        /** The {@code SFTP_KEY_REVOKED} constant. */
+        SFTP_KEY_REVOKED,
+        /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
+        VIRTUAL_DESKTOP_SESSION,
+        /** The {@code ACCESS_REQUEST_CREATED} constant. */
+        ACCESS_REQUEST_CREATED,
+        /** The {@code ACCESS_REQUEST_APPROVED} constant. */
+        ACCESS_REQUEST_APPROVED,
+        /** The {@code ACCESS_REQUEST_APPROVAL_INVALIDATED} constant. */
+        ACCESS_REQUEST_APPROVAL_INVALIDATED,
+        /** The {@code ACCESS_REQUEST_REJECTED} constant. */
+        ACCESS_REQUEST_REJECTED,
+        /** The {@code ACCESS_REQUEST_CANCELLED} constant. */
+        ACCESS_REQUEST_CANCELLED,
+        /** The {@code ACCESS_REQUEST_EXPIRED} constant. */
+        ACCESS_REQUEST_EXPIRED,
+        /** The {@code ACCESS_REQUEST_APPLIED} constant. */
+        ACCESS_REQUEST_APPLIED,
+        /** The {@code ACCESS_REQUEST_APPLY_FAILED} constant. */
+        ACCESS_REQUEST_APPLY_FAILED,
+        /** The {@code ACCESS_REQUEST_RETRIED} constant. */
+        ACCESS_REQUEST_RETRIED,
+        /** The {@code ACCESS_REQUEST_ESCALATED} constant. */
+        ACCESS_REQUEST_ESCALATED,
+        /** The {@code ACCESS_REQUEST_PLATFORM_APPROVED} constant. */
+        ACCESS_REQUEST_PLATFORM_APPROVED,
+        /** The {@code APPROVAL_RULE_CHANGED} constant. */
+        APPROVAL_RULE_CHANGED,
+        /** The {@code TEMPORARY_GRANT_EXPIRED} constant. */
+        TEMPORARY_GRANT_EXPIRED,
+        /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
+        DIRECT_ACCESS_CHANGE_BYPASSED_RULE
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
+        DATA_DOCK_OPA_EVALUATION,
+        /** The {@code SECURITY_DECISION} constant. */
+        SECURITY_DECISION,
+        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
+        CONSOLE_AUTHZ_DECISION,
+        /** The {@code S3_GATEWAY_DECISION} constant. */
+        S3_GATEWAY_DECISION,
+        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
+        AUTHZ_ORGANIZATION_POLICY_REVOKED,
+        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
+        AUTHZ_BREAK_GLASS_USED,
+        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
+        S3_GATEWAY_SESSION_ISSUED,
+        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
+        S3_GATEWAY_GATE_DENIED,
+        /** The {@code S3_GATEWAY_ACCESS_SUMMARY} constant. */
+        S3_GATEWAY_ACCESS_SUMMARY,
+        /** The {@code S3_GATEWAY_DELEGATED} constant. */
+        S3_GATEWAY_DELEGATED,
+        /** The {@code SFTP_SESSION} constant. */
+        SFTP_SESSION,
+        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
+        PLATFORM_ADMIN_ACTION,
+        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
+        RUNTIME_SECURITY_ALERT,
+        /** The {@code TRINO_QUERY_COMPLETED} constant. */
+        TRINO_QUERY_COMPLETED,
+        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
+        WORKSTATION_AGENT_REQUEST,
+        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
+        WORKSTATION_TERMINAL_COMMAND,
+        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
+        WORKSTATION_PREVIEW_SESSION,
+        /** The {@code WORKSTATION_FILE_ACCESS} constant. */
+        WORKSTATION_FILE_ACCESS,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
+        MANAGED_POSTGRESQL_IMPORT_CREATED,
+        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
+        VIRTUAL_MACHINE_CONSOLE_SESSION,
+        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
+        CONTAINER_APP_IMAGE_SYNCED,
+        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
+        OBJECT_STORAGE_OWNER_KEY_REVEALED,
+        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
+        OBJECT_STORAGE_USAGE_COLLECTED,
+        /** The {@code OBJECT_STORAGE_REPLICATED} constant. */
+        OBJECT_STORAGE_REPLICATED,
+        /** The {@code SCM_CREDENTIAL_CHANGED} constant. */
+        SCM_CREDENTIAL_CHANGED,
+        /** The {@code AI_AGENT_MATRIX_RELOGIN_REQUESTED} constant. */
+        AI_AGENT_MATRIX_RELOGIN_REQUESTED,
+        /** The {@code MATRIX_BOT_RELOGIN_REQUESTED} constant. */
+        MATRIX_BOT_RELOGIN_REQUESTED,
+        /** The {@code VOLUME_BACKUP_WORKSPACE_ACCESSED} constant. */
+        VOLUME_BACKUP_WORKSPACE_ACCESSED,
+        /** The {@code VOLUME_BACKUP_ACTION} constant. */
+        VOLUME_BACKUP_ACTION,
+        /** The {@code SERVICE_LINK_CREATED} constant. */
+        SERVICE_LINK_CREATED,
+        /** The {@code SERVICE_LINK_DELETED} constant. */
+        SERVICE_LINK_DELETED,
+        /** The {@code NETWORK_EDGE_CUT} constant. */
+        NETWORK_EDGE_CUT,
+        /** The {@code NETWORK_EDGE_RESTORED} constant. */
+        NETWORK_EDGE_RESTORED,
+        /** The {@code VOLUME_LIFECYCLE} constant. */
+        VOLUME_LIFECYCLE,
+        /** The {@code PORT_FORWARD} constant. */
+        PORT_FORWARD,
+        /** The {@code PLATFORM_UPLINK_EVENT} constant. */
+        PLATFORM_UPLINK_EVENT,
+        /** The {@code SERVICE_ACCOUNT_CREDENTIALS_ISSUED} constant. */
+        SERVICE_ACCOUNT_CREDENTIALS_ISSUED,
+        /** The {@code RED_TEAM_REPOSITORY_REGISTERED} constant. */
+        RED_TEAM_REPOSITORY_REGISTERED,
+        /** The {@code RED_TEAM_RUN_REQUESTED} constant. */
+        RED_TEAM_RUN_REQUESTED,
+        /** The {@code RED_TEAM_RUN_CANCELLED} constant. */
+        RED_TEAM_RUN_CANCELLED,
+        /** The {@code RED_TEAM_FINDING_TRIAGED} constant. */
+        RED_TEAM_FINDING_TRIAGED,
+        /** The {@code RED_TEAM_FINDINGS_EXPORTED} constant. */
+        RED_TEAM_FINDINGS_EXPORTED,
+        /** The {@code RED_TEAM_FINDING_HANDED_OFF} constant. */
+        RED_TEAM_FINDING_HANDED_OFF,
+        /** The {@code RED_TEAM_SETTINGS_CHANGED} constant. */
+        RED_TEAM_SETTINGS_CHANGED,
+        /** The {@code RED_TEAM_SCHEDULE_DISABLED} constant. */
+        RED_TEAM_SCHEDULE_DISABLED,
+        /** The {@code BUCKET_CREATED} constant. */
+        BUCKET_CREATED,
+        /** The {@code BUCKET_OBJECT_LOCK_UPDATED} constant. */
+        BUCKET_OBJECT_LOCK_UPDATED,
+        /** The {@code BUCKET_LIFECYCLE_UPDATED} constant. */
+        BUCKET_LIFECYCLE_UPDATED,
+        /** The {@code SFTP_EXPOSURE_CHANGED} constant. */
+        SFTP_EXPOSURE_CHANGED,
+        /** The {@code SFTP_ACCOUNT_CREATED} constant. */
+        SFTP_ACCOUNT_CREATED,
+        /** The {@code SFTP_ACCOUNT_DELETED} constant. */
+        SFTP_ACCOUNT_DELETED,
+        /** The {@code SFTP_ACCOUNT_UPDATED} constant. */
+        SFTP_ACCOUNT_UPDATED,
+        /** The {@code SFTP_KEY_ADDED} constant. */
+        SFTP_KEY_ADDED,
+        /** The {@code SFTP_KEY_REVOKED} constant. */
+        SFTP_KEY_REVOKED,
+        /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
+        VIRTUAL_DESKTOP_SESSION,
+        /** The {@code ACCESS_REQUEST_CREATED} constant. */
+        ACCESS_REQUEST_CREATED,
+        /** The {@code ACCESS_REQUEST_APPROVED} constant. */
+        ACCESS_REQUEST_APPROVED,
+        /** The {@code ACCESS_REQUEST_APPROVAL_INVALIDATED} constant. */
+        ACCESS_REQUEST_APPROVAL_INVALIDATED,
+        /** The {@code ACCESS_REQUEST_REJECTED} constant. */
+        ACCESS_REQUEST_REJECTED,
+        /** The {@code ACCESS_REQUEST_CANCELLED} constant. */
+        ACCESS_REQUEST_CANCELLED,
+        /** The {@code ACCESS_REQUEST_EXPIRED} constant. */
+        ACCESS_REQUEST_EXPIRED,
+        /** The {@code ACCESS_REQUEST_APPLIED} constant. */
+        ACCESS_REQUEST_APPLIED,
+        /** The {@code ACCESS_REQUEST_APPLY_FAILED} constant. */
+        ACCESS_REQUEST_APPLY_FAILED,
+        /** The {@code ACCESS_REQUEST_RETRIED} constant. */
+        ACCESS_REQUEST_RETRIED,
+        /** The {@code ACCESS_REQUEST_ESCALATED} constant. */
+        ACCESS_REQUEST_ESCALATED,
+        /** The {@code ACCESS_REQUEST_PLATFORM_APPROVED} constant. */
+        ACCESS_REQUEST_PLATFORM_APPROVED,
+        /** The {@code APPROVAL_RULE_CHANGED} constant. */
+        APPROVAL_RULE_CHANGED,
+        /** The {@code TEMPORARY_GRANT_EXPIRED} constant. */
+        TEMPORARY_GRANT_EXPIRED,
+        /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
+        DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

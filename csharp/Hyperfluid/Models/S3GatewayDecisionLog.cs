@@ -58,6 +58,12 @@ public sealed partial record S3GatewayDecisionLog
     [JsonPropertyName("denied_versions")]
     public IReadOnlyList<S3VersionedKey>? DeniedVersions { get; init; }
 
+    /// <summary>
+    /// <c>gateway.session.login</c>: the login of the SFTP session the decision belongs to.
+    /// </summary>
+    [JsonPropertyName("login")]
+    public string? Login { get; init; }
+
     /// <summary>The <c>object</c> property.</summary>
     [JsonPropertyName("object")]
     public string? Object { get; init; }
@@ -78,6 +84,13 @@ public sealed partial record S3GatewayDecisionLog
     [JsonPropertyName("prefix")]
     public string? Prefix { get; init; }
 
+    /// <summary>
+    /// <c>input.request.protocol</c>: <c>sftp</c> for a decision of the SFTP front; on an S3
+    /// record <c>s3</c>, or absent from a gateway that predates the SFTP front.
+    /// </summary>
+    [JsonPropertyName("protocol")]
+    public string? Protocol { get; init; }
+
     /// <summary>The <c>reason</c> property.</summary>
     [JsonPropertyName("reason")]
     public required string Reason { get; init; }
@@ -90,6 +103,18 @@ public sealed partial record S3GatewayDecisionLog
     /// </summary>
     [JsonPropertyName("requested_retention")]
     public IReadOnlyDictionary<string, JsonNode>? RequestedRetention { get; init; }
+
+    /// <summary>
+    /// <c>gateway.session.session_id</c>: joins the decision to its [<c>SftpSessionEventLog</c>] rows.
+    /// </summary>
+    [JsonPropertyName("session_id")]
+    public string? SessionId { get; init; }
+
+    /// <summary>
+    /// <c>gateway.session.sftp_op</c>: the SFTP request (<c>OPEN</c>, <c>RENAME</c>…).
+    /// </summary>
+    [JsonPropertyName("sftp_op")]
+    public string? SftpOp { get; init; }
 
     /// <summary>The <c>span_id</c> property.</summary>
     [JsonPropertyName("span_id")]
@@ -133,13 +158,17 @@ public sealed partial record S3GatewayDecisionLog
         && global::Hyperfluid.Equality.Equal(DeleteKeys, other.DeleteKeys)
         && global::Hyperfluid.Equality.Equal(DeniedKeys, other.DeniedKeys)
         && global::Hyperfluid.Equality.Equal(DeniedVersions, other.DeniedVersions)
+        && global::Hyperfluid.Equality.Equal(Login, other.Login)
         && global::Hyperfluid.Equality.Equal(Object, other.Object)
         && global::Hyperfluid.Equality.Equal(Obligations, other.Obligations)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Outcome, other.Outcome)
         && global::Hyperfluid.Equality.Equal(Prefix, other.Prefix)
+        && global::Hyperfluid.Equality.Equal(Protocol, other.Protocol)
         && global::Hyperfluid.Equality.Equal(Reason, other.Reason)
         && global::Hyperfluid.Equality.Equal(RequestedRetention, other.RequestedRetention)
+        && global::Hyperfluid.Equality.Equal(SessionId, other.SessionId)
+        && global::Hyperfluid.Equality.Equal(SftpOp, other.SftpOp)
         && global::Hyperfluid.Equality.Equal(SpanId, other.SpanId)
         && global::Hyperfluid.Equality.Equal(Subject, other.Subject)
         && global::Hyperfluid.Equality.Equal(Tenant, other.Tenant)
@@ -162,13 +191,17 @@ public sealed partial record S3GatewayDecisionLog
         hash.Add(global::Hyperfluid.Equality.Hash(DeleteKeys));
         hash.Add(global::Hyperfluid.Equality.Hash(DeniedKeys));
         hash.Add(global::Hyperfluid.Equality.Hash(DeniedVersions));
+        hash.Add(global::Hyperfluid.Equality.Hash(Login));
         hash.Add(global::Hyperfluid.Equality.Hash(Object));
         hash.Add(global::Hyperfluid.Equality.Hash(Obligations));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Outcome));
         hash.Add(global::Hyperfluid.Equality.Hash(Prefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(Protocol));
         hash.Add(global::Hyperfluid.Equality.Hash(Reason));
         hash.Add(global::Hyperfluid.Equality.Hash(RequestedRetention));
+        hash.Add(global::Hyperfluid.Equality.Hash(SessionId));
+        hash.Add(global::Hyperfluid.Equality.Hash(SftpOp));
         hash.Add(global::Hyperfluid.Equality.Hash(SpanId));
         hash.Add(global::Hyperfluid.Equality.Hash(Subject));
         hash.Add(global::Hyperfluid.Equality.Hash(Tenant));

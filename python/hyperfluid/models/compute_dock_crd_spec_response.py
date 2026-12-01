@@ -35,6 +35,9 @@ class ComputeDockCrdSpecResponse(BaseModel):
 
     rest_api_replicas: int
 
+    volume_backup_enabled: bool
+    """Whether the shared `/home` is backed up (`spec.volumeBackup`)."""
+
     auto_suspend_idle_minutes: int | None = None
 
     effective_volume_backend: EffectiveVolumeBackend | None = None
@@ -42,3 +45,6 @@ class ComputeDockCrdSpecResponse(BaseModel):
     home_storage_class: str | None = None
 
     version: str | None = None
+
+    volume_backup_target: str | None = None
+    """The backup target (its name) the `/home` points go to, `null` for the platform's."""

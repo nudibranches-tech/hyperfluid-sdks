@@ -1,4 +1,5 @@
 // this file is @generated
+use super::volume_backup_input::VolumeBackupInput;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchVolumeCrdRequestBody {
@@ -8,6 +9,8 @@ pub struct PatchVolumeCrdRequestBody {
     /// The new size in GiB. A volume can only grow, and only when its storage
     /// class supports expansion.
     pub size_gib: Option<Option<i32>>,
+
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -20,6 +23,7 @@ impl PatchVolumeCrdRequestBody {
         Self {
             description: None,
             size_gib: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -51,6 +55,20 @@ impl PatchVolumeCrdRequestBody {
         self.size_gib = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for PatchVolumeCrdRequestBody {
@@ -58,10 +76,12 @@ impl crate::models::codec::Decode for PatchVolumeCrdRequestBody {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("description")?;
         let field_1 = fields.nullable("size_gib")?;
+        let field_2 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
             size_gib: field_1,
+            volume_backup: field_2,
             extra: rest,
         })
     }
@@ -74,6 +94,7 @@ impl crate::models::codec::Encode for PatchVolumeCrdRequestBody {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "size_gib", &self.size_gib)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

@@ -37,6 +37,8 @@ pub struct OpaDecisionLog {
 
     pub result: Option<std::collections::HashMap<String, serde_json::Value>>,
 
+    pub session_event: Option<std::collections::HashMap<String, serde_json::Value>>,
+
     pub span_id: Option<String>,
 
     pub timestamp: String,
@@ -75,6 +77,7 @@ impl OpaDecisionLog {
             request_context: None,
             requested_by: requested_by.into(),
             result: None,
+            session_event: None,
             span_id: None,
             timestamp: timestamp.into(),
             trace_id: None,
@@ -103,9 +106,10 @@ impl crate::models::codec::Decode for OpaDecisionLog {
         let field_14 = fields.optional("request_context")?;
         let field_15 = fields.required("requested_by")?;
         let field_16 = fields.optional("result")?;
-        let field_17 = fields.optional("span_id")?;
-        let field_18 = fields.required("timestamp")?;
-        let field_19 = fields.optional("trace_id")?;
+        let field_17 = fields.optional("session_event")?;
+        let field_18 = fields.optional("span_id")?;
+        let field_19 = fields.required("timestamp")?;
+        let field_20 = fields.optional("trace_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             bundles: field_0,
@@ -125,9 +129,10 @@ impl crate::models::codec::Decode for OpaDecisionLog {
             request_context: field_14,
             requested_by: field_15,
             result: field_16,
-            span_id: field_17,
-            timestamp: field_18,
-            trace_id: field_19,
+            session_event: field_17,
+            span_id: field_18,
+            timestamp: field_19,
+            trace_id: field_20,
             extra: rest,
         })
     }
@@ -155,6 +160,7 @@ impl crate::models::codec::Encode for OpaDecisionLog {
         crate::models::codec::put_some(out, "request_context", &self.request_context)?;
         out.put("requested_by", &self.requested_by)?;
         crate::models::codec::put_some(out, "result", &self.result)?;
+        crate::models::codec::put_some(out, "session_event", &self.session_event)?;
         crate::models::codec::put_some(out, "span_id", &self.span_id)?;
         out.put("timestamp", &self.timestamp)?;
         crate::models::codec::put_some(out, "trace_id", &self.trace_id)?;

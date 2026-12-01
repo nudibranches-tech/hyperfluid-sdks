@@ -1,5 +1,5 @@
 // this file is @generated
-use super::resource_origin::ResourceOrigin;
+use super::{resource_origin::ResourceOrigin, workload_placement_view::WorkloadPlacementView};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -38,6 +38,8 @@ pub struct ContainerAppResponse {
     pub organization_id: uuid::Uuid,
 
     pub phase: Option<String>,
+
+    pub placement: Option<WorkloadPlacementView>,
 
     pub ram_mib: i32,
 
@@ -98,6 +100,7 @@ impl ContainerAppResponse {
             name: name.into(),
             organization_id,
             phase: None,
+            placement: None,
             ram_mib,
             replicas,
             slug: slug.into(),
@@ -129,16 +132,17 @@ impl crate::models::codec::Decode for ContainerAppResponse {
         let field_10 = fields.required("name")?;
         let field_11 = fields.required("organization_id")?;
         let field_12 = fields.optional("phase")?;
-        let field_13 = fields.required("ram_mib")?;
-        let field_14 = fields.required("replicas")?;
-        let field_15 = fields.required("slug")?;
-        let field_16 = fields.optional("source")?;
-        let field_17 = fields.required("storage_gib")?;
-        let field_18 = fields.required("tags")?;
-        let field_19 = fields.required("updated_at")?;
-        let field_20 = fields.required("updated_ready_replicas")?;
-        let field_21 = fields.required("updated_replicas")?;
-        let field_22 = fields.required("vcpu_millis")?;
+        let field_13 = fields.optional("placement")?;
+        let field_14 = fields.required("ram_mib")?;
+        let field_15 = fields.required("replicas")?;
+        let field_16 = fields.required("slug")?;
+        let field_17 = fields.optional("source")?;
+        let field_18 = fields.required("storage_gib")?;
+        let field_19 = fields.required("tags")?;
+        let field_20 = fields.required("updated_at")?;
+        let field_21 = fields.required("updated_ready_replicas")?;
+        let field_22 = fields.required("updated_replicas")?;
+        let field_23 = fields.required("vcpu_millis")?;
         let rest = fields.rest()?;
         Ok(Self {
             available_replicas: field_0,
@@ -154,16 +158,17 @@ impl crate::models::codec::Decode for ContainerAppResponse {
             name: field_10,
             organization_id: field_11,
             phase: field_12,
-            ram_mib: field_13,
-            replicas: field_14,
-            slug: field_15,
-            source: field_16,
-            storage_gib: field_17,
-            tags: field_18,
-            updated_at: field_19,
-            updated_ready_replicas: field_20,
-            updated_replicas: field_21,
-            vcpu_millis: field_22,
+            placement: field_13,
+            ram_mib: field_14,
+            replicas: field_15,
+            slug: field_16,
+            source: field_17,
+            storage_gib: field_18,
+            tags: field_19,
+            updated_at: field_20,
+            updated_ready_replicas: field_21,
+            updated_replicas: field_22,
+            vcpu_millis: field_23,
             extra: rest,
         })
     }
@@ -187,6 +192,7 @@ impl crate::models::codec::Encode for ContainerAppResponse {
         out.put("name", &self.name)?;
         out.put("organization_id", &self.organization_id)?;
         crate::models::codec::put_some(out, "phase", &self.phase)?;
+        crate::models::codec::put_some(out, "placement", &self.placement)?;
         out.put("ram_mib", &self.ram_mib)?;
         out.put("replicas", &self.replicas)?;
         out.put("slug", &self.slug)?;

@@ -8,15 +8,24 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringHarborsRetrieveContainerAppsUsageOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl MonitoringHarborsRetrieveContainerAppsUsageOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { range: None }
+        Self {
+            range: None,
+            from: None,
+            to: None,
+        }
     }
 
     /// Sets the `range` query parameter.
@@ -30,6 +39,34 @@ impl MonitoringHarborsRetrieveContainerAppsUsageOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 }
@@ -38,15 +75,24 @@ impl MonitoringHarborsRetrieveContainerAppsUsageOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { range: None }
+        Self {
+            range: None,
+            from: None,
+            to: None,
+        }
     }
 
     /// Sets the `range` query parameter.
@@ -60,6 +106,34 @@ impl MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 }
@@ -116,7 +190,7 @@ impl MonitoringHarbors {
         harbor_id: uuid::Uuid,
         options: impl Into<Option<MonitoringHarborsRetrieveContainerAppsUsageOptions>>,
     ) -> crate::api::Call<crate::models::ContainerAppsUsageResponse> {
-        let MonitoringHarborsRetrieveContainerAppsUsageOptions { range } =
+        let MonitoringHarborsRetrieveContainerAppsUsageOptions { range, from, to } =
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/container-apps/usage")
@@ -124,6 +198,8 @@ impl MonitoringHarbors {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("range", range)
+            .with_optional_query_param("from", from)
+            .with_optional_query_param("to", to)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -141,7 +217,7 @@ impl MonitoringHarbors {
         harbor_id: uuid::Uuid,
         options: impl Into<Option<MonitoringHarborsRetrieveVirtualMachinesUsageOptions>>,
     ) -> crate::api::Call<crate::models::VirtualMachinesUsageResponse> {
-        let MonitoringHarborsRetrieveVirtualMachinesUsageOptions { range } =
+        let MonitoringHarborsRetrieveVirtualMachinesUsageOptions { range, from, to } =
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/virtual-machines/usage")
@@ -149,6 +225,8 @@ impl MonitoringHarbors {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("range", range)
+            .with_optional_query_param("from", from)
+            .with_optional_query_param("to", to)
             .with_options(&self.options)
         .json(&self.cfg)
     }

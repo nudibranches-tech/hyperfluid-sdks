@@ -15,14 +15,14 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"action\":\"role:read\",\"allowed\":true,\"resource_id\":\"sample\"}]");
+                        "[{\"action\":\"managed_postgresql_import:delete\",\"allowed\":true,\"resource_id\":\"sample\"}]");
         mock.client
                 .authorization()
                 .checkAccess(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.AccessCheckRequestBody.class,
-                                "{\"checks\":[{\"action\":\"virtual_machine_user:create\"}]}"));
+                                "{\"checks\":[{\"action\":\"organization:update\"}]}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check"),
@@ -139,7 +139,7 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"effect\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_type\":\"sample\"}]");
+                        "[{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]");
         mock.client
                 .authorization()
                 .listOrganizationGroupGrants(
@@ -157,7 +157,7 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"effect\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_type\":\"sample\"}");
+                        "{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}");
         mock.client
                 .authorization()
                 .createOrganizationGroupGrant(
@@ -351,7 +351,7 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"effect\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_type\":\"sample\"}]");
+                        "[{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]");
         mock.client
                 .authorization()
                 .listOrganizationServiceAccountGrants(
@@ -369,7 +369,7 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"effect\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_type\":\"sample\"}");
+                        "{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}");
         mock.client
                 .authorization()
                 .createOrganizationServiceAccountGrant(
@@ -421,7 +421,7 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"effect\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_type\":\"sample\"}]");
+                        "[{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]");
         mock.client
                 .authorization()
                 .listOrganizationUserGrants(
@@ -439,7 +439,7 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"effect\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"principal_type\":\"sample\"}");
+                        "{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}");
         mock.client
                 .authorization()
                 .createOrganizationUserGrant(

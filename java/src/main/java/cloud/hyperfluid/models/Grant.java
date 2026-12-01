@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -40,6 +41,10 @@ public final class Grant {
 
     @JsonProperty("effect")
     private String effect;
+
+    @JsonProperty("expires_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
 
     @JsonProperty("id")
     private UUID id;
@@ -69,6 +74,10 @@ public final class Grant {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> scopePath = JsonField.missing();
 
+    @JsonProperty("source_request_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> sourceRequestId = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private Grant() {}
@@ -76,6 +85,7 @@ public final class Grant {
     private Grant(Builder builder) {
         this.condition = builder.condition;
         this.effect = builder.effect;
+        this.expiresAt = builder.expiresAt;
         this.id = builder.id;
         this.organizationId = builder.organizationId;
         this.permissionId = builder.permissionId;
@@ -84,6 +94,7 @@ public final class Grant {
         this.resourceUuid = builder.resourceUuid;
         this.roleId = builder.roleId;
         this.scopePath = builder.scopePath;
+        this.sourceRequestId = builder.sourceRequestId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -105,6 +116,7 @@ public final class Grant {
         Builder builder = new Builder();
         builder.condition = condition;
         builder.effect = effect;
+        builder.expiresAt = expiresAt;
         builder.id = id;
         builder.organizationId = organizationId;
         builder.permissionId = permissionId;
@@ -113,6 +125,7 @@ public final class Grant {
         builder.resourceUuid = resourceUuid;
         builder.roleId = roleId;
         builder.scopePath = scopePath;
+        builder.sourceRequestId = sourceRequestId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -133,6 +146,17 @@ public final class Grant {
      */
     public String effect() {
         return Utils.required(effect, "effect");
+    }
+
+    /**
+     * When set, the grant is temporary: every reader ignores it from this instant on and a job
+     * deletes it afterwards. Only a plain, unconditional allow can expire (<code>
+     * grants_expiring_is_plain_allow</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> expiresAt() {
+        return expiresAt.asOptional();
     }
 
     /**
@@ -214,6 +238,15 @@ public final class Grant {
     }
 
     /**
+     * The access request (ADR-0077) that produced this grant, if any.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> sourceRequestId() {
+        return sourceRequestId.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -243,6 +276,7 @@ public final class Grant {
         Grant that = (Grant) o;
         return Objects.equals(condition, that.condition)
                 && Objects.equals(effect, that.effect)
+                && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(id, that.id)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(permissionId, that.permissionId)
@@ -251,6 +285,7 @@ public final class Grant {
                 && Objects.equals(resourceUuid, that.resourceUuid)
                 && Objects.equals(roleId, that.roleId)
                 && Objects.equals(scopePath, that.scopePath)
+                && Objects.equals(sourceRequestId, that.sourceRequestId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -259,6 +294,7 @@ public final class Grant {
         return Objects.hash(
                 condition,
                 effect,
+                expiresAt,
                 id,
                 organizationId,
                 permissionId,
@@ -267,6 +303,7 @@ public final class Grant {
                 resourceUuid,
                 roleId,
                 scopePath,
+                sourceRequestId,
                 additionalProperties);
     }
 
@@ -277,6 +314,8 @@ public final class Grant {
                 + condition
                 + ", effect="
                 + effect
+                + ", expiresAt="
+                + expiresAt
                 + ", id="
                 + id
                 + ", organizationId="
@@ -293,6 +332,8 @@ public final class Grant {
                 + roleId
                 + ", scopePath="
                 + scopePath
+                + ", sourceRequestId="
+                + sourceRequestId
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -302,6 +343,7 @@ public final class Grant {
     public static final class Builder {
         private Object condition;
         private String effect;
+        private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
         private UUID id;
         private UUID organizationId;
         private JsonField<UUID> permissionId = JsonField.missing();
@@ -310,6 +352,7 @@ public final class Grant {
         private JsonField<UUID> resourceUuid = JsonField.missing();
         private JsonField<UUID> roleId = JsonField.missing();
         private JsonField<String> scopePath = JsonField.missing();
+        private JsonField<UUID> sourceRequestId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -333,6 +376,19 @@ public final class Grant {
          */
         public Builder effect(String effect) {
             this.effect = effect;
+            return this;
+        }
+
+        /**
+         * When set, the grant is temporary: every reader ignores it from this instant on and a job
+         * deletes it afterwards. Only a plain, unconditional allow can expire (<code>
+         * grants_expiring_is_plain_allow</code>).
+         *
+         * @param expiresAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder expiresAt(OffsetDateTime expiresAt) {
+            this.expiresAt = JsonField.ofNullable(expiresAt);
             return this;
         }
 
@@ -427,6 +483,17 @@ public final class Grant {
          */
         public Builder scopePath(String scopePath) {
             this.scopePath = JsonField.ofNullable(scopePath);
+            return this;
+        }
+
+        /**
+         * The access request (ADR-0077) that produced this grant, if any.
+         *
+         * @param sourceRequestId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sourceRequestId(UUID sourceRequestId) {
+            this.sourceRequestId = JsonField.ofNullable(sourceRequestId);
             return this;
         }
 

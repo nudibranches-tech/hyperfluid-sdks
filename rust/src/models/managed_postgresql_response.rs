@@ -1,5 +1,8 @@
 // this file is @generated
-use super::{earlier_recovery_window::EarlierRecoveryWindow, resource_origin::ResourceOrigin};
+use super::{
+    earlier_recovery_window::EarlierRecoveryWindow, resource_origin::ResourceOrigin,
+    workload_placement_view::WorkloadPlacementView,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -68,6 +71,8 @@ pub struct ManagedPostgresqlResponse {
     pub organization_id: uuid::Uuid,
 
     pub phase: Option<String>,
+
+    pub placement: Option<WorkloadPlacementView>,
 
     pub read_endpoint: Option<String>,
 
@@ -139,6 +144,7 @@ impl ManagedPostgresqlResponse {
             node_tier: node_tier.into(),
             organization_id,
             phase: None,
+            placement: None,
             read_endpoint: None,
             ready_instances,
             slug: slug.into(),
@@ -180,15 +186,16 @@ impl crate::models::codec::Decode for ManagedPostgresqlResponse {
         let field_21 = fields.required("node_tier")?;
         let field_22 = fields.required("organization_id")?;
         let field_23 = fields.optional("phase")?;
-        let field_24 = fields.optional("read_endpoint")?;
-        let field_25 = fields.required("ready_instances")?;
-        let field_26 = fields.required("slug")?;
-        let field_27 = fields.optional("source")?;
-        let field_28 = fields.required("storage_size")?;
-        let field_29 = fields.required("tags")?;
-        let field_30 = fields.required("updated_at")?;
-        let field_31 = fields.required("version")?;
-        let field_32 = fields.optional("write_endpoint")?;
+        let field_24 = fields.optional("placement")?;
+        let field_25 = fields.optional("read_endpoint")?;
+        let field_26 = fields.required("ready_instances")?;
+        let field_27 = fields.required("slug")?;
+        let field_28 = fields.optional("source")?;
+        let field_29 = fields.required("storage_size")?;
+        let field_30 = fields.required("tags")?;
+        let field_31 = fields.required("updated_at")?;
+        let field_32 = fields.required("version")?;
+        let field_33 = fields.optional("write_endpoint")?;
         let rest = fields.rest()?;
         Ok(Self {
             archive_interval_seconds: field_0,
@@ -215,15 +222,16 @@ impl crate::models::codec::Decode for ManagedPostgresqlResponse {
             node_tier: field_21,
             organization_id: field_22,
             phase: field_23,
-            read_endpoint: field_24,
-            ready_instances: field_25,
-            slug: field_26,
-            source: field_27,
-            storage_size: field_28,
-            tags: field_29,
-            updated_at: field_30,
-            version: field_31,
-            write_endpoint: field_32,
+            placement: field_24,
+            read_endpoint: field_25,
+            ready_instances: field_26,
+            slug: field_27,
+            source: field_28,
+            storage_size: field_29,
+            tags: field_30,
+            updated_at: field_31,
+            version: field_32,
+            write_endpoint: field_33,
             extra: rest,
         })
     }
@@ -282,6 +290,7 @@ impl crate::models::codec::Encode for ManagedPostgresqlResponse {
         out.put("node_tier", &self.node_tier)?;
         out.put("organization_id", &self.organization_id)?;
         crate::models::codec::put_some(out, "phase", &self.phase)?;
+        crate::models::codec::put_some(out, "placement", &self.placement)?;
         crate::models::codec::put_some(out, "read_endpoint", &self.read_endpoint)?;
         out.put("ready_instances", &self.ready_instances)?;
         out.put("slug", &self.slug)?;

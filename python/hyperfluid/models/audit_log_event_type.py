@@ -17,6 +17,7 @@ class AuditLogEventType(StrEnum):
     S3_GATEWAY_GATE_DENIED = "s3_gateway_gate_denied"
     S3_GATEWAY_ACCESS_SUMMARY = "s3_gateway_access_summary"
     S3_GATEWAY_DELEGATED = "s3_gateway_delegated"
+    SFTP_SESSION = "sftp_session"
     PLATFORM_ADMIN_ACTION = "platform_admin_action"
     RUNTIME_SECURITY_ALERT = "runtime_security_alert"
     TRINO_QUERY_COMPLETED = "trino_query_completed"
@@ -54,6 +55,27 @@ class AuditLogEventType(StrEnum):
     BUCKET_CREATED = "bucket_created"
     BUCKET_OBJECT_LOCK_UPDATED = "bucket_object_lock_updated"
     BUCKET_LIFECYCLE_UPDATED = "bucket_lifecycle_updated"
+    SFTP_EXPOSURE_CHANGED = "sftp_exposure_changed"
+    SFTP_ACCOUNT_CREATED = "sftp_account_created"
+    SFTP_ACCOUNT_DELETED = "sftp_account_deleted"
+    SFTP_ACCOUNT_UPDATED = "sftp_account_updated"
+    SFTP_KEY_ADDED = "sftp_key_added"
+    SFTP_KEY_REVOKED = "sftp_key_revoked"
+    VIRTUAL_DESKTOP_SESSION = "virtual_desktop_session"
+    ACCESS_REQUEST_CREATED = "access_request_created"
+    ACCESS_REQUEST_APPROVED = "access_request_approved"
+    ACCESS_REQUEST_APPROVAL_INVALIDATED = "access_request_approval_invalidated"
+    ACCESS_REQUEST_REJECTED = "access_request_rejected"
+    ACCESS_REQUEST_CANCELLED = "access_request_cancelled"
+    ACCESS_REQUEST_EXPIRED = "access_request_expired"
+    ACCESS_REQUEST_APPLIED = "access_request_applied"
+    ACCESS_REQUEST_APPLY_FAILED = "access_request_apply_failed"
+    ACCESS_REQUEST_RETRIED = "access_request_retried"
+    ACCESS_REQUEST_ESCALATED = "access_request_escalated"
+    ACCESS_REQUEST_PLATFORM_APPROVED = "access_request_platform_approved"
+    APPROVAL_RULE_CHANGED = "approval_rule_changed"
+    TEMPORARY_GRANT_EXPIRED = "temporary_grant_expired"
+    DIRECT_ACCESS_CHANGE_BYPASSED_RULE = "direct_access_change_bypassed_rule"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -67,6 +89,7 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "s3_gateway_gate_denied",
     "s3_gateway_access_summary",
     "s3_gateway_delegated",
+    "sftp_session",
     "platform_admin_action",
     "runtime_security_alert",
     "trino_query_completed",
@@ -104,5 +127,26 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "bucket_created",
     "bucket_object_lock_updated",
     "bucket_lifecycle_updated",
+    "sftp_exposure_changed",
+    "sftp_account_created",
+    "sftp_account_deleted",
+    "sftp_account_updated",
+    "sftp_key_added",
+    "sftp_key_revoked",
+    "virtual_desktop_session",
+    "access_request_created",
+    "access_request_approved",
+    "access_request_approval_invalidated",
+    "access_request_rejected",
+    "access_request_cancelled",
+    "access_request_expired",
+    "access_request_applied",
+    "access_request_apply_failed",
+    "access_request_retried",
+    "access_request_escalated",
+    "access_request_platform_approved",
+    "approval_rule_changed",
+    "temporary_grant_expired",
+    "direct_access_change_bypassed_rule",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

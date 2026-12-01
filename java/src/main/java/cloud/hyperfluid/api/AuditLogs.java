@@ -11,6 +11,7 @@ import cloud.hyperfluid.models.AuditLogPageAuditEntry;
 import cloud.hyperfluid.models.AuditLogPageAuditEntryDataItem;
 import cloud.hyperfluid.models.AuditLogPageListAuditLogItem;
 import cloud.hyperfluid.models.AuditLogPageListAuditLogItemDataItem;
+import cloud.hyperfluid.models.AuditLogProtocol;
 import cloud.hyperfluid.models.DataDockType;
 import cloud.hyperfluid.models.LiveAuditLog;
 
@@ -298,21 +299,37 @@ public final class AuditLogs {
         if (value5 != null) {
             url.addQueryParameter("platform", Utils.serializeQueryParam(value5));
         }
-        String value6 = options.from().orElse(null);
+        AuditLogEventType value6 = options.eventType().orElse(null);
         if (value6 != null) {
-            url.addQueryParameter("from", value6);
+            url.addQueryParameter("event_type", Utils.serializeQueryParam(value6));
         }
-        String value7 = options.to().orElse(null);
+        AuditLogProtocol value7 = options.protocol().orElse(null);
         if (value7 != null) {
-            url.addQueryParameter("to", value7);
+            url.addQueryParameter("protocol", Utils.serializeQueryParam(value7));
         }
-        String value8 = options.cursor().orElse(null);
+        String value8 = options.login().orElse(null);
         if (value8 != null) {
-            url.addQueryParameter("cursor", value8);
+            url.addQueryParameter("login", value8);
         }
-        Long value9 = options.limit().orElse(null);
+        String value9 = options.sessionId().orElse(null);
         if (value9 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value9));
+            url.addQueryParameter("session_id", value9);
+        }
+        String value10 = options.from().orElse(null);
+        if (value10 != null) {
+            url.addQueryParameter("from", value10);
+        }
+        String value11 = options.to().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("to", value11);
+        }
+        String value12 = options.cursor().orElse(null);
+        if (value12 != null) {
+            url.addQueryParameter("cursor", value12);
+        }
+        Long value13 = options.limit().orElse(null);
+        if (value13 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value13));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")

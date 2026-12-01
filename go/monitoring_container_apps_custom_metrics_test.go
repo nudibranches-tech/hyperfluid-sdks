@@ -17,6 +17,6 @@ func TestMonitoringContainerAppsCustomMetrics_ListNames(t *testing.T) {
 
 func TestMonitoringContainerAppsCustomMetrics_Query(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"end":-9007199254740993,"range":"sample","resource_id":"sample","series":[{"label":"sample","labels":{"alpha":"sample"},"points":[{"ts":9007199254740993}]}],"start":-9007199254740993,"step_seconds":9007199254740993,"truncated":false}`)
-	call(t, client.Monitoring().ContainerApps().CustomMetrics().Query, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CustomMetricsQueryRequest](t, `{"query":"sample","range":"6h"}`))
+	call(t, client.Monitoring().ContainerApps().CustomMetrics().Query, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CustomMetricsQueryRequest](t, `{"query":"sample"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/custom-metrics/query")
 }

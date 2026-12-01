@@ -36,6 +36,10 @@ public final class CreateVirtualMachineCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("desktop")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<CreateVirtualMachineDesktopBody> desktop = JsonField.missing();
+
     @JsonProperty("disk")
     private String disk;
 
@@ -55,9 +59,17 @@ public final class CreateVirtualMachineCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
 
+    @JsonProperty("placement_group")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> placementGroup = JsonField.missing();
+
     @JsonProperty("port_forward")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> portForward = JsonField.missing();
+
+    @JsonProperty("root_disk_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> rootDiskVolumeBackend = JsonField.missing();
 
     @JsonProperty("running")
     private Boolean running;
@@ -80,13 +92,16 @@ public final class CreateVirtualMachineCrdRequestBody {
     private CreateVirtualMachineCrdRequestBody(Builder builder) {
         this.cpu = builder.cpu;
         this.description = builder.description;
+        this.desktop = builder.desktop;
         this.disk = builder.disk;
         this.imageKey = builder.imageKey;
         this.imageSourceRef = builder.imageSourceRef;
         this.memory = builder.memory;
         this.name = builder.name;
         this.networkPorts = builder.networkPorts.map(Utils::copyList);
+        this.placementGroup = builder.placementGroup;
         this.portForward = builder.portForward;
+        this.rootDiskVolumeBackend = builder.rootDiskVolumeBackend;
         this.running = builder.running;
         this.tags = Utils.copyList(builder.tags);
         this.userDataSecretName = builder.userDataSecretName;
@@ -112,13 +127,16 @@ public final class CreateVirtualMachineCrdRequestBody {
         Builder builder = new Builder();
         builder.cpu = cpu;
         builder.description = description;
+        builder.desktop = desktop;
         builder.disk = disk;
         builder.imageKey = imageKey;
         builder.imageSourceRef = imageSourceRef;
         builder.memory = memory;
         builder.name = name;
         builder.networkPorts = networkPorts.map(Utils::mutableList);
+        builder.placementGroup = placementGroup;
         builder.portForward = portForward;
+        builder.rootDiskVolumeBackend = rootDiskVolumeBackend;
         builder.running = running;
         builder.tags = Utils.mutableList(tags);
         builder.userDataSecretName = userDataSecretName;
@@ -143,6 +161,15 @@ public final class CreateVirtualMachineCrdRequestBody {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The {@code desktop} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<CreateVirtualMachineDesktopBody> desktop() {
+        return desktop.asOptional();
     }
 
     /**
@@ -203,6 +230,19 @@ public final class CreateVirtualMachineCrdRequestBody {
     }
 
     /**
+     * The placement group to run in (ADR-0070), <code>shared-pool</code> included. Absent takes the
+     * defaults, resolved by the platform when the VM is created and never written into the VM. A
+     * group that does not exist or that the organization may not use is refused with 422 <code>
+     * PLACEMENT_GROUP_NOT_USABLE</code>; a root disk that could only land on storage not serving
+     * the group with 422 <code>STORAGE_NOT_SERVING</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> placementGroup() {
+        return placementGroup.asOptional();
+    }
+
+    /**
      * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which
      * reads as off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while
      * the platform keeps port forwarding off.
@@ -211,6 +251,17 @@ public final class CreateVirtualMachineCrdRequestBody {
      */
     public Optional<Boolean> portForward() {
         return portForward.asOptional();
+    }
+
+    /**
+     * The volume backend of the root disk. Absent lets the platform choose (the environment,
+     * organization or platform default, else the cluster's default storage class). Fixed at
+     * creation.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> rootDiskVolumeBackend() {
+        return rootDiskVolumeBackend.asOptional();
     }
 
     /**
@@ -280,13 +331,16 @@ public final class CreateVirtualMachineCrdRequestBody {
         CreateVirtualMachineCrdRequestBody that = (CreateVirtualMachineCrdRequestBody) o;
         return Objects.equals(cpu, that.cpu)
                 && Objects.equals(description, that.description)
+                && Objects.equals(desktop, that.desktop)
                 && Objects.equals(disk, that.disk)
                 && Objects.equals(imageKey, that.imageKey)
                 && Objects.equals(imageSourceRef, that.imageSourceRef)
                 && Objects.equals(memory, that.memory)
                 && Objects.equals(name, that.name)
                 && Objects.equals(networkPorts, that.networkPorts)
+                && Objects.equals(placementGroup, that.placementGroup)
                 && Objects.equals(portForward, that.portForward)
+                && Objects.equals(rootDiskVolumeBackend, that.rootDiskVolumeBackend)
                 && Objects.equals(running, that.running)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(userDataSecretName, that.userDataSecretName)
@@ -299,13 +353,16 @@ public final class CreateVirtualMachineCrdRequestBody {
         return Objects.hash(
                 cpu,
                 description,
+                desktop,
                 disk,
                 imageKey,
                 imageSourceRef,
                 memory,
                 name,
                 networkPorts,
+                placementGroup,
                 portForward,
+                rootDiskVolumeBackend,
                 running,
                 tags,
                 userDataSecretName,
@@ -320,6 +377,8 @@ public final class CreateVirtualMachineCrdRequestBody {
                 + cpu
                 + ", description="
                 + description
+                + ", desktop="
+                + desktop
                 + ", disk="
                 + disk
                 + ", imageKey="
@@ -332,8 +391,12 @@ public final class CreateVirtualMachineCrdRequestBody {
                 + name
                 + ", networkPorts="
                 + networkPorts
+                + ", placementGroup="
+                + placementGroup
                 + ", portForward="
                 + portForward
+                + ", rootDiskVolumeBackend="
+                + rootDiskVolumeBackend
                 + ", running="
                 + running
                 + ", tags="
@@ -351,13 +414,16 @@ public final class CreateVirtualMachineCrdRequestBody {
     public static final class Builder {
         private String cpu;
         private JsonField<String> description = JsonField.missing();
+        private JsonField<CreateVirtualMachineDesktopBody> desktop = JsonField.missing();
         private String disk;
         private String imageKey;
         private String imageSourceRef;
         private String memory;
         private String name;
         private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
+        private JsonField<String> placementGroup = JsonField.missing();
         private JsonField<Boolean> portForward = JsonField.missing();
+        private JsonField<String> rootDiskVolumeBackend = JsonField.missing();
         private Boolean running;
         private List<String> tags;
         private JsonField<String> userDataSecretName = JsonField.missing();
@@ -385,6 +451,17 @@ public final class CreateVirtualMachineCrdRequestBody {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code desktop} property.
+         *
+         * @param desktop the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder desktop(CreateVirtualMachineDesktopBody desktop) {
+            this.desktop = JsonField.ofNullable(desktop);
             return this;
         }
 
@@ -474,6 +551,21 @@ public final class CreateVirtualMachineCrdRequestBody {
         }
 
         /**
+         * The placement group to run in (ADR-0070), <code>shared-pool</code> included. Absent takes
+         * the defaults, resolved by the platform when the VM is created and never written into the
+         * VM. A group that does not exist or that the organization may not use is refused with 422
+         * <code>PLACEMENT_GROUP_NOT_USABLE</code>; a root disk that could only land on storage not
+         * serving the group with 422 <code>STORAGE_NOT_SERVING</code>.
+         *
+         * @param placementGroup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placementGroup(String placementGroup) {
+            this.placementGroup = JsonField.ofNullable(placementGroup);
+            return this;
+        }
+
+        /**
          * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec,
          * which reads as off. <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED
          * </code> while the platform keeps port forwarding off.
@@ -483,6 +575,19 @@ public final class CreateVirtualMachineCrdRequestBody {
          */
         public Builder portForward(Boolean portForward) {
             this.portForward = JsonField.ofNullable(portForward);
+            return this;
+        }
+
+        /**
+         * The volume backend of the root disk. Absent lets the platform choose (the environment,
+         * organization or platform default, else the cluster's default storage class). Fixed at
+         * creation.
+         *
+         * @param rootDiskVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder rootDiskVolumeBackend(String rootDiskVolumeBackend) {
+            this.rootDiskVolumeBackend = JsonField.ofNullable(rootDiskVolumeBackend);
             return this;
         }
 

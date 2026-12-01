@@ -4,13 +4,293 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
+/// Query and header parameters of [`TokenUsage::retrieve_organization_sapience_ai_usage_breakdown`], built
+/// with the required ones by [`new`](Self::new).
+#[derive(Clone, Debug)]
+#[non_exhaustive]
+pub struct TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions {
+    /// Start of the window, RFC 3339.
+    pub from: chrono::DateTime<chrono::Utc>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: chrono::DateTime<chrono::Utc>,
+    /// Comma-separated model names, matched exactly.
+    pub models: Option<String>,
+    /// With `principal_id`: restrict to one principal.
+    pub principal_type: Option<AiUsagePrincipalType>,
+    /// The `principal_id` query parameter.
+    pub principal_id: Option<String>,
+    /// The `group_by` query parameter.
+    pub group_by: OrgAiUsageGroupBy,
+}
+
+impl TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions {
+    /// Options with the required parameters set.
+    #[must_use]
+    pub fn new(
+        from: impl Into<chrono::DateTime<chrono::Utc>>,
+        to: impl Into<chrono::DateTime<chrono::Utc>>,
+        group_by: impl Into<OrgAiUsageGroupBy>,
+    ) -> Self {
+        Self {
+            from: from.into(),
+            to: to.into(),
+            models: None,
+            principal_type: None,
+            principal_id: None,
+            group_by: group_by.into(),
+        }
+    }
+
+    /// Sets the `models` query parameter.
+    #[must_use]
+    pub fn models(mut self, models: impl Into<String>) -> Self {
+        self.models = Some(models.into());
+        self
+    }
+
+    /// Sets the `models` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_models(mut self, models: Option<String>) -> Self {
+        self.models = models;
+        self
+    }
+
+    /// Sets the `principal_type` query parameter.
+    #[must_use]
+    pub fn principal_type(mut self, principal_type: impl Into<AiUsagePrincipalType>) -> Self {
+        self.principal_type = Some(principal_type.into());
+        self
+    }
+
+    /// Sets the `principal_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_principal_type(mut self, principal_type: Option<AiUsagePrincipalType>) -> Self {
+        self.principal_type = principal_type;
+        self
+    }
+
+    /// Sets the `principal_id` query parameter.
+    #[must_use]
+    pub fn principal_id(mut self, principal_id: impl Into<String>) -> Self {
+        self.principal_id = Some(principal_id.into());
+        self
+    }
+
+    /// Sets the `principal_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_principal_id(mut self, principal_id: Option<String>) -> Self {
+        self.principal_id = principal_id;
+        self
+    }
+}
+
+/// Query and header parameters of [`TokenUsage::retrieve_organization_sapience_ai_usage_summary`], built
+/// with the required ones by [`new`](Self::new).
+#[derive(Clone, Debug)]
+#[non_exhaustive]
+pub struct TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions {
+    /// Start of the window, RFC 3339.
+    pub from: chrono::DateTime<chrono::Utc>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: chrono::DateTime<chrono::Utc>,
+    /// Comma-separated model names, matched exactly.
+    pub models: Option<String>,
+    /// With `principal_id`: restrict to one principal.
+    pub principal_type: Option<AiUsagePrincipalType>,
+    /// The `principal_id` query parameter.
+    pub principal_id: Option<String>,
+    /// Also answer for the window of the same length ending at `from`.
+    pub compare: Option<bool>,
+}
+
+impl TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions {
+    /// Options with the required parameters set.
+    #[must_use]
+    pub fn new(
+        from: impl Into<chrono::DateTime<chrono::Utc>>,
+        to: impl Into<chrono::DateTime<chrono::Utc>>,
+    ) -> Self {
+        Self {
+            from: from.into(),
+            to: to.into(),
+            models: None,
+            principal_type: None,
+            principal_id: None,
+            compare: None,
+        }
+    }
+
+    /// Sets the `models` query parameter.
+    #[must_use]
+    pub fn models(mut self, models: impl Into<String>) -> Self {
+        self.models = Some(models.into());
+        self
+    }
+
+    /// Sets the `models` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_models(mut self, models: Option<String>) -> Self {
+        self.models = models;
+        self
+    }
+
+    /// Sets the `principal_type` query parameter.
+    #[must_use]
+    pub fn principal_type(mut self, principal_type: impl Into<AiUsagePrincipalType>) -> Self {
+        self.principal_type = Some(principal_type.into());
+        self
+    }
+
+    /// Sets the `principal_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_principal_type(mut self, principal_type: Option<AiUsagePrincipalType>) -> Self {
+        self.principal_type = principal_type;
+        self
+    }
+
+    /// Sets the `principal_id` query parameter.
+    #[must_use]
+    pub fn principal_id(mut self, principal_id: impl Into<String>) -> Self {
+        self.principal_id = Some(principal_id.into());
+        self
+    }
+
+    /// Sets the `principal_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_principal_id(mut self, principal_id: Option<String>) -> Self {
+        self.principal_id = principal_id;
+        self
+    }
+
+    /// Sets the `compare` query parameter.
+    #[must_use]
+    pub fn compare(mut self, compare: impl Into<bool>) -> Self {
+        self.compare = Some(compare.into());
+        self
+    }
+
+    /// Sets the `compare` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_compare(mut self, compare: Option<bool>) -> Self {
+        self.compare = compare;
+        self
+    }
+}
+
+/// Query and header parameters of [`TokenUsage::list_organization_sapience_ai_usage_timeseries`], built
+/// with the required ones by [`new`](Self::new).
+#[derive(Clone, Debug)]
+#[non_exhaustive]
+pub struct TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions {
+    /// Start of the window, RFC 3339.
+    pub from: chrono::DateTime<chrono::Utc>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: chrono::DateTime<chrono::Utc>,
+    /// Comma-separated model names, matched exactly.
+    pub models: Option<String>,
+    /// With `principal_id`: restrict to one principal.
+    pub principal_type: Option<AiUsagePrincipalType>,
+    /// The `principal_id` query parameter.
+    pub principal_id: Option<String>,
+    /// The `group_by` query parameter.
+    pub group_by: OrgAiUsageGroupBy,
+    /// Series kept before the rest is summed into `__other__`: 1 to 20,
+    /// default 8.
+    pub limit: Option<i32>,
+}
+
+impl TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions {
+    /// Options with the required parameters set.
+    #[must_use]
+    pub fn new(
+        from: impl Into<chrono::DateTime<chrono::Utc>>,
+        to: impl Into<chrono::DateTime<chrono::Utc>>,
+        group_by: impl Into<OrgAiUsageGroupBy>,
+    ) -> Self {
+        Self {
+            from: from.into(),
+            to: to.into(),
+            models: None,
+            principal_type: None,
+            principal_id: None,
+            group_by: group_by.into(),
+            limit: None,
+        }
+    }
+
+    /// Sets the `models` query parameter.
+    #[must_use]
+    pub fn models(mut self, models: impl Into<String>) -> Self {
+        self.models = Some(models.into());
+        self
+    }
+
+    /// Sets the `models` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_models(mut self, models: Option<String>) -> Self {
+        self.models = models;
+        self
+    }
+
+    /// Sets the `principal_type` query parameter.
+    #[must_use]
+    pub fn principal_type(mut self, principal_type: impl Into<AiUsagePrincipalType>) -> Self {
+        self.principal_type = Some(principal_type.into());
+        self
+    }
+
+    /// Sets the `principal_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_principal_type(mut self, principal_type: Option<AiUsagePrincipalType>) -> Self {
+        self.principal_type = principal_type;
+        self
+    }
+
+    /// Sets the `principal_id` query parameter.
+    #[must_use]
+    pub fn principal_id(mut self, principal_id: impl Into<String>) -> Self {
+        self.principal_id = Some(principal_id.into());
+        self
+    }
+
+    /// Sets the `principal_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_principal_id(mut self, principal_id: Option<String>) -> Self {
+        self.principal_id = principal_id;
+        self
+    }
+
+    /// Sets the `limit` query parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: impl Into<i32>) -> Self {
+        self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i32>) -> Self {
+        self.limit = limit;
+        self
+    }
+}
+
 /// Query and header parameters of [`TokenUsage::list_by_model`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct TokenUsageListByModelOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now. Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
+    /// Start of the window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
+    /// Force a store. Without it, the live one answers when it still holds the
+    /// whole window, the hourly rollup otherwise.
     pub source: Option<UsageSource>,
 }
 
@@ -20,6 +300,8 @@ impl TokenUsageListByModelOptions {
     pub fn new() -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             source: None,
         }
     }
@@ -35,6 +317,34 @@ impl TokenUsageListByModelOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -57,9 +367,15 @@ impl TokenUsageListByModelOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct TokenUsageListByPrincipalOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now. Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
+    /// Start of the window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
+    /// Force a store. Without it, the live one answers when it still holds the
+    /// whole window, the hourly rollup otherwise.
     pub source: Option<UsageSource>,
 }
 
@@ -69,6 +385,8 @@ impl TokenUsageListByPrincipalOptions {
     pub fn new() -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             source: None,
         }
     }
@@ -84,6 +402,34 @@ impl TokenUsageListByPrincipalOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -102,43 +448,19 @@ impl TokenUsageListByPrincipalOptions {
     }
 }
 
-/// Query and header parameters of [`TokenUsage::retrieve_report`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct TokenUsageRetrieveReportOptions {
-    /// The `range` query parameter.
-    pub range: Option<MetricsRange>,
-}
-
-impl TokenUsageRetrieveReportOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self { range: None }
-    }
-
-    /// Sets the `range` query parameter.
-    #[must_use]
-    pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
-        self.range = Some(range.into());
-        self
-    }
-
-    /// Sets the `range` query parameter, or unsets it with `None`.
-    #[must_use]
-    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
-        self.range = range;
-        self
-    }
-}
-
 /// Query and header parameters of [`TokenUsage::retrieve_summary`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct TokenUsageRetrieveSummaryOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now. Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
+    /// Start of the window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
+    /// Force a store. Without it, the live one answers when it still holds the
+    /// whole window, the hourly rollup otherwise.
     pub source: Option<UsageSource>,
 }
 
@@ -148,6 +470,8 @@ impl TokenUsageRetrieveSummaryOptions {
     pub fn new() -> Self {
         Self {
             range: None,
+            from: None,
+            to: None,
             source: None,
         }
     }
@@ -163,6 +487,34 @@ impl TokenUsageRetrieveSummaryOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -219,19 +571,145 @@ impl TokenUsage {
         super::TokenUsageTimeseries::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The organization's AI usage over a window, one row per model or principal.
+    ///
+    /// Sorted by total tokens, at most 500 rows.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403, 503).
+    pub fn retrieve_organization_sapience_ai_usage_breakdown(
+        &self,
+        organization_id: uuid::Uuid,
+        options: TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions,
+    ) -> crate::api::Call<crate::models::AiUsageBreakdownResponse> {
+        let TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions {
+            from,
+            to,
+            models,
+            principal_type,
+            principal_id,
+            group_by,
+        } = options;
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_query_param("from", &from)
+        .with_query_param("to", &to)
+        .with_optional_query_param("models", models)
+        .with_optional_query_param("principal_type", principal_type)
+        .with_optional_query_param("principal_id", principal_id)
+        .with_query_param("group_by", &group_by)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Totals of the organization's AI usage over a window.
+    ///
+    /// Answered from the live metrics store when it holds the whole window, from the
+    /// hourly rollup otherwise (`source`). On the rollup the error count and the
+    /// latency figures are `null`. With `compare=true`, `previous` holds the same
+    /// totals for the window of equal length that ends at `from`.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403, 503).
+    pub fn retrieve_organization_sapience_ai_usage_summary(
+        &self,
+        organization_id: uuid::Uuid,
+        options: TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions,
+    ) -> crate::api::Call<crate::models::AiUsageSummaryResponse> {
+        let TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions {
+            from,
+            to,
+            models,
+            principal_type,
+            principal_id,
+            compare,
+        } = options;
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/sapience/ai-usage/summary",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_query_param("from", &from)
+        .with_query_param("to", &to)
+        .with_optional_query_param("models", models)
+        .with_optional_query_param("principal_type", principal_type)
+        .with_optional_query_param("principal_id", principal_id)
+        .with_optional_query_param("compare", compare)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// The organization's AI usage over time, one series per model or principal.
+    ///
+    /// The `limit` largest series by total tokens are returned, the rest summed into
+    /// one `__other__` series. Every series has a point for every step, ascending,
+    /// zero-filled. A point's `ts` is the start of its step.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403, 503).
+    pub fn list_organization_sapience_ai_usage_timeseries(
+        &self,
+        organization_id: uuid::Uuid,
+        options: TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions,
+    ) -> crate::api::Call<crate::models::AiUsageTimeseriesResponse> {
+        let TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions {
+            from,
+            to,
+            models,
+            principal_type,
+            principal_id,
+            group_by,
+            limit,
+        } = options;
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_query_param("from", &from)
+        .with_query_param("to", &to)
+        .with_optional_query_param("models", models)
+        .with_optional_query_param("principal_type", principal_type)
+        .with_optional_query_param("principal_id", principal_id)
+        .with_query_param("group_by", &group_by)
+        .with_optional_query_param("limit", limit)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// Token totals broken down by model.
     ///
     /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/by-model`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403).
     pub fn list_by_model(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<TokenUsageListByModelOptions>>,
     ) -> crate::api::Call<Vec<crate::models::ModelUsage>> {
-        let TokenUsageListByModelOptions { range, source } = options.into().unwrap_or_default();
+        let TokenUsageListByModelOptions {
+            range,
+            from,
+            to,
+            source,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -239,6 +717,8 @@ impl TokenUsage {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -250,13 +730,18 @@ impl TokenUsage {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403).
     pub fn list_by_principal(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<TokenUsageListByPrincipalOptions>>,
     ) -> crate::api::Call<Vec<crate::models::PrincipalUsage>> {
-        let TokenUsageListByPrincipalOptions { range, source } = options.into().unwrap_or_default();
+        let TokenUsageListByPrincipalOptions {
+            range,
+            from,
+            to,
+            source,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -264,49 +749,31 @@ impl TokenUsage {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
         .json(&self.cfg)
     }
 
-    /// Accounting report as a downloadable PDF (totals + by-model + by-principal
-    /// tables) for the range.
-    ///
-    /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
-    pub fn retrieve_report(
-        &self,
-        organization_id: uuid::Uuid,
-        options: impl Into<Option<TokenUsageRetrieveReportOptions>>,
-    ) -> crate::api::Call<crate::api::BinaryResponse> {
-        let TokenUsageRetrieveReportOptions { range } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf",
-        )
-        .with_styled_path_param("organization_id", organization_id, "simple", false)
-        .with_optional_query_param("range", range)
-        .with_options(&self.options)
-        .binary(&self.cfg)
-    }
-
-    /// Org-wide token totals for the range.
+    /// Org-wide token totals for the window.
     ///
     /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/summary`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 401, 403).
     pub fn retrieve_summary(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<TokenUsageRetrieveSummaryOptions>>,
     ) -> crate::api::Call<crate::models::UsageSummary> {
-        let TokenUsageRetrieveSummaryOptions { range, source } = options.into().unwrap_or_default();
+        let TokenUsageRetrieveSummaryOptions {
+            range,
+            from,
+            to,
+            source,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -314,6 +781,8 @@ impl TokenUsage {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
         .json(&self.cfg)

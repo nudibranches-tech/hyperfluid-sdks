@@ -75,6 +75,13 @@ public final class ComputeDockCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> version = JsonField.missing();
 
+    @JsonProperty("volume_backup_enabled")
+    private Boolean volumeBackupEnabled;
+
+    @JsonProperty("volume_backup_target")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackupTarget = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ComputeDockCrdSpecResponse() {}
@@ -94,6 +101,8 @@ public final class ComputeDockCrdSpecResponse {
         this.restApiEnabled = builder.restApiEnabled;
         this.restApiReplicas = builder.restApiReplicas;
         this.version = builder.version;
+        this.volumeBackupEnabled = builder.volumeBackupEnabled;
+        this.volumeBackupTarget = builder.volumeBackupTarget;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -127,6 +136,8 @@ public final class ComputeDockCrdSpecResponse {
         builder.restApiEnabled = restApiEnabled;
         builder.restApiReplicas = restApiReplicas;
         builder.version = version;
+        builder.volumeBackupEnabled = volumeBackupEnabled;
+        builder.volumeBackupTarget = volumeBackupTarget;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -258,6 +269,25 @@ public final class ComputeDockCrdSpecResponse {
     }
 
     /**
+     * Whether the shared <code>/home</code> is backed up (<code>spec.volumeBackup</code>).
+     *
+     * @return the value, never null
+     */
+    public Boolean volumeBackupEnabled() {
+        return Utils.required(volumeBackupEnabled, "volume_backup_enabled");
+    }
+
+    /**
+     * The backup target (its name) the <code>/home</code> points go to, <code>null</code> for the
+     * platform's.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackupTarget() {
+        return volumeBackupTarget.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -299,6 +329,8 @@ public final class ComputeDockCrdSpecResponse {
                 && Objects.equals(restApiEnabled, that.restApiEnabled)
                 && Objects.equals(restApiReplicas, that.restApiReplicas)
                 && Objects.equals(version, that.version)
+                && Objects.equals(volumeBackupEnabled, that.volumeBackupEnabled)
+                && Objects.equals(volumeBackupTarget, that.volumeBackupTarget)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -319,6 +351,8 @@ public final class ComputeDockCrdSpecResponse {
                 restApiEnabled,
                 restApiReplicas,
                 version,
+                volumeBackupEnabled,
+                volumeBackupTarget,
                 additionalProperties);
     }
 
@@ -353,6 +387,10 @@ public final class ComputeDockCrdSpecResponse {
                 + restApiReplicas
                 + ", version="
                 + version
+                + ", volumeBackupEnabled="
+                + volumeBackupEnabled
+                + ", volumeBackupTarget="
+                + volumeBackupTarget
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -374,6 +412,8 @@ public final class ComputeDockCrdSpecResponse {
         private Boolean restApiEnabled;
         private Integer restApiReplicas;
         private JsonField<String> version = JsonField.missing();
+        private Boolean volumeBackupEnabled;
+        private JsonField<String> volumeBackupTarget = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -547,6 +587,29 @@ public final class ComputeDockCrdSpecResponse {
         }
 
         /**
+         * Whether the shared <code>/home</code> is backed up (<code>spec.volumeBackup</code>).
+         *
+         * @param volumeBackupEnabled the value
+         * @return this builder
+         */
+        public Builder volumeBackupEnabled(Boolean volumeBackupEnabled) {
+            this.volumeBackupEnabled = volumeBackupEnabled;
+            return this;
+        }
+
+        /**
+         * The backup target (its name) the <code>/home</code> points go to, <code>null</code> for
+         * the platform's.
+         *
+         * @param volumeBackupTarget the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupTarget(String volumeBackupTarget) {
+            this.volumeBackupTarget = JsonField.ofNullable(volumeBackupTarget);
+            return this;
+        }
+
+        /**
          * A property the SDK does not know, sent along.
          *
          * @param name the property name
@@ -597,6 +660,7 @@ public final class ComputeDockCrdSpecResponse {
             Utils.checkRequired(partitions, "partitions");
             Utils.checkRequired(restApiEnabled, "rest_api_enabled");
             Utils.checkRequired(restApiReplicas, "rest_api_replicas");
+            Utils.checkRequired(volumeBackupEnabled, "volume_backup_enabled");
             return new ComputeDockCrdSpecResponse(this);
         }
     }

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -71,6 +72,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         harbor_id: UUID,
         *,
         time_range: str | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         data_dock_id: UUID | None = None,
         limit: int | None = None,
         sort_by: str | None = None,
@@ -82,7 +85,9 @@ class AsyncPetiteRequete(ApiBaseAsync):
     ) -> list[QueryHistoryEntry]:
         """`GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries`.
 
-        :param time_range: Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+        :param time_range: Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`
+        :param to: End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
         :param data_dock_id: Filter by Data Dock
         :param limit: Max results (default 10, max 50)
         :param sort_by: Sort by: execution_time, peak_memory, bytes_scanned"""
@@ -98,6 +103,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "time_range": time_range,
+                        "from": from_,
+                        "to": to,
                         "data_dock_id": data_dock_id,
                         "limit": limit,
                         "sort_by": sort_by,
@@ -120,6 +127,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         harbor_id: UUID,
         *,
         time_range: str | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         data_dock_id: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -129,7 +138,9 @@ class AsyncPetiteRequete(ApiBaseAsync):
     ) -> AnalyticsSummary:
         """`GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary`.
 
-        :param time_range: Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+        :param time_range: Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`
+        :param to: End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
         :param data_dock_id: Filter by Data Dock"""
         response = await self._request(
             ApiRequest(
@@ -143,6 +154,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "time_range": time_range,
+                        "from": from_,
+                        "to": to,
                         "data_dock_id": data_dock_id,
                     },
                 ),
@@ -163,6 +176,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         harbor_id: UUID,
         *,
         time_range: str | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         data_dock_id: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -172,7 +187,9 @@ class AsyncPetiteRequete(ApiBaseAsync):
     ) -> AnalyticsTrends:
         """`GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends`.
 
-        :param time_range: Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+        :param time_range: Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`
+        :param to: End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
         :param data_dock_id: Filter by Data Dock"""
         response = await self._request(
             ApiRequest(
@@ -186,6 +203,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "time_range": time_range,
+                        "from": from_,
+                        "to": to,
                         "data_dock_id": data_dock_id,
                     },
                 ),
@@ -1029,6 +1048,8 @@ class PetiteRequete(ApiBaseSync):
         harbor_id: UUID,
         *,
         time_range: str | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         data_dock_id: UUID | None = None,
         limit: int | None = None,
         sort_by: str | None = None,
@@ -1040,7 +1061,9 @@ class PetiteRequete(ApiBaseSync):
     ) -> list[QueryHistoryEntry]:
         """`GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries`.
 
-        :param time_range: Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+        :param time_range: Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`
+        :param to: End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
         :param data_dock_id: Filter by Data Dock
         :param limit: Max results (default 10, max 50)
         :param sort_by: Sort by: execution_time, peak_memory, bytes_scanned"""
@@ -1056,6 +1079,8 @@ class PetiteRequete(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "time_range": time_range,
+                        "from": from_,
+                        "to": to,
                         "data_dock_id": data_dock_id,
                         "limit": limit,
                         "sort_by": sort_by,
@@ -1078,6 +1103,8 @@ class PetiteRequete(ApiBaseSync):
         harbor_id: UUID,
         *,
         time_range: str | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         data_dock_id: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1087,7 +1114,9 @@ class PetiteRequete(ApiBaseSync):
     ) -> AnalyticsSummary:
         """`GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary`.
 
-        :param time_range: Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+        :param time_range: Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`
+        :param to: End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
         :param data_dock_id: Filter by Data Dock"""
         response = self._request(
             ApiRequest(
@@ -1101,6 +1130,8 @@ class PetiteRequete(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "time_range": time_range,
+                        "from": from_,
+                        "to": to,
                         "data_dock_id": data_dock_id,
                     },
                 ),
@@ -1121,6 +1152,8 @@ class PetiteRequete(ApiBaseSync):
         harbor_id: UUID,
         *,
         time_range: str | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         data_dock_id: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1130,7 +1163,9 @@ class PetiteRequete(ApiBaseSync):
     ) -> AnalyticsTrends:
         """`GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends`.
 
-        :param time_range: Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+        :param time_range: Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`
+        :param to: End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
         :param data_dock_id: Filter by Data Dock"""
         response = self._request(
             ApiRequest(
@@ -1144,6 +1179,8 @@ class PetiteRequete(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "time_range": time_range,
+                        "from": from_,
+                        "to": to,
                         "data_dock_id": data_dock_id,
                     },
                 ),

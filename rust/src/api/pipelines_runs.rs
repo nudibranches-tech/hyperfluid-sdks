@@ -32,14 +32,14 @@ pub struct PipelinesRunsListLogsOptions {
     /// prefix-token LogsQL clause over the unstructured message text
     /// (heuristic — see ADR-0020; false positives accepted).
     pub level: Option<LogLevel>,
-    /// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-    /// and `end` are provided they define the query window and `range` is
-    /// ignored; otherwise `range` applies. The effective (possibly
-    /// org-retention-clamped) window is echoed back in the response
+    /// Optional custom window start (unix epoch SECONDS, 1970 to the year
+    /// 3000). When BOTH `start` and `end` are provided they define the query
+    /// window and `range` is ignored; otherwise `range` applies. The effective
+    /// (possibly org-retention-clamped) window is echoed back in the response
     /// `start`/`end` fields.
     pub start: Option<i64>,
-    /// Optional custom window end (unix epoch SECONDS). See `start`. May be
-    /// slightly in the future (client clock slack); it is clamped to "now".
+    /// Optional custom window end (unix epoch SECONDS). See `start`. The window
+    /// is fitted: read up to now, to its newest 30 days, at least a minute.
     pub end: Option<i64>,
     /// Maximum number of entries to return (clamped to 1..=1000, default 500).
     pub limit: Option<i32>,

@@ -12,6 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>BifrostTimeseriesResponse</c> object.</summary>
 public sealed partial record BifrostTimeseriesResponse
 {
+    /// <summary>
+    /// Seconds one point covers: each <c>ts</c> is the start of a bucket this long.
+    /// </summary>
+    [JsonPropertyName("bucket_seconds")]
+    public required long BucketSeconds { get; init; }
+
     /// <summary>The <c>end</c> property.</summary>
     [JsonPropertyName("end")]
     public required long End { get; init; }
@@ -24,9 +30,11 @@ public sealed partial record BifrostTimeseriesResponse
     [JsonPropertyName("points")]
     public required IReadOnlyList<BifrostTimeseriesPointDto> Points { get; init; }
 
-    /// <summary>The <c>range</c> property.</summary>
+    /// <summary>
+    /// The preset read (<c>1h</c>…), or <c>custom</c> for an explicit <c>from</c>/<c>to</c>.
+    /// </summary>
     [JsonPropertyName("range")]
-    public required MetricsRange Range { get; init; }
+    public required string Range { get; init; }
 
     /// <summary>The <c>start</c> property.</summary>
     [JsonPropertyName("start")]
@@ -41,6 +49,7 @@ public sealed partial record BifrostTimeseriesResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(BifrostTimeseriesResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(BucketSeconds, other.BucketSeconds)
         && global::Hyperfluid.Equality.Equal(End, other.End)
         && global::Hyperfluid.Equality.Equal(Metric, other.Metric)
         && global::Hyperfluid.Equality.Equal(Points, other.Points)
@@ -52,6 +61,7 @@ public sealed partial record BifrostTimeseriesResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(BucketSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(End));
         hash.Add(global::Hyperfluid.Equality.Hash(Metric));
         hash.Add(global::Hyperfluid.Equality.Hash(Points));

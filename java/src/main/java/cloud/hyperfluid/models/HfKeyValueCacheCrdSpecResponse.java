@@ -38,6 +38,12 @@ public final class HfKeyValueCacheCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> maxmemoryPolicy = JsonField.missing();
 
+    @JsonProperty("port_forward")
+    private Boolean portForward;
+
+    @JsonProperty("port_forward_allowed")
+    private Boolean portForwardAllowed;
+
     @JsonProperty("resources")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<ResourceRequirementsSpec> resources = JsonField.missing();
@@ -50,6 +56,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
         this.image = builder.image;
         this.maxmemory = builder.maxmemory;
         this.maxmemoryPolicy = builder.maxmemoryPolicy;
+        this.portForward = builder.portForward;
+        this.portForwardAllowed = builder.portForwardAllowed;
         this.resources = builder.resources;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -73,6 +81,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
         builder.image = image;
         builder.maxmemory = maxmemory;
         builder.maxmemoryPolicy = maxmemoryPolicy;
+        builder.portForward = portForward;
+        builder.portForwardAllowed = portForwardAllowed;
         builder.resources = resources;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -103,6 +113,31 @@ public final class HfKeyValueCacheCrdSpecResponse {
      */
     public Optional<String> maxmemoryPolicy() {
         return maxmemoryPolicy.asOptional();
+    }
+
+    /**
+     * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this cache:
+     * principals holding <code>hf_key_value_cache:port_forward</code> on it can open a tunnel to
+     * its port. Tunnels open only while the platform's rules allow them too (<code>
+     * port_forward_allowed</code>). Absent (an older console) reads as off.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForward() {
+        return Optional.ofNullable(portForward);
+    }
+
+    /**
+     * Whether the platform allows port forwarding for this cache's organization: the effective
+     * <code>key_value_caches_port_forward</code> security rule, which folds in the platform-wide
+     * <code>port_forward</code> rule and the availability. Off means a platform administrator must
+     * allow it before the owner's flag (<code>port_forward</code>) can take effect. Read-only,
+     * never accepted as input.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForwardAllowed() {
+        return Optional.ofNullable(portForwardAllowed);
     }
 
     /**
@@ -145,13 +180,22 @@ public final class HfKeyValueCacheCrdSpecResponse {
         return Objects.equals(image, that.image)
                 && Objects.equals(maxmemory, that.maxmemory)
                 && Objects.equals(maxmemoryPolicy, that.maxmemoryPolicy)
+                && Objects.equals(portForward, that.portForward)
+                && Objects.equals(portForwardAllowed, that.portForwardAllowed)
                 && Objects.equals(resources, that.resources)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(image, maxmemory, maxmemoryPolicy, resources, additionalProperties);
+        return Objects.hash(
+                image,
+                maxmemory,
+                maxmemoryPolicy,
+                portForward,
+                portForwardAllowed,
+                resources,
+                additionalProperties);
     }
 
     @Override
@@ -163,6 +207,10 @@ public final class HfKeyValueCacheCrdSpecResponse {
                 + maxmemory
                 + ", maxmemoryPolicy="
                 + maxmemoryPolicy
+                + ", portForward="
+                + portForward
+                + ", portForwardAllowed="
+                + portForwardAllowed
                 + ", resources="
                 + resources
                 + ", additionalProperties="
@@ -175,6 +223,8 @@ public final class HfKeyValueCacheCrdSpecResponse {
         private String image;
         private JsonField<String> maxmemory = JsonField.missing();
         private JsonField<String> maxmemoryPolicy = JsonField.missing();
+        private Boolean portForward;
+        private Boolean portForwardAllowed;
         private JsonField<ResourceRequirementsSpec> resources = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -210,6 +260,35 @@ public final class HfKeyValueCacheCrdSpecResponse {
          */
         public Builder maxmemoryPolicy(String maxmemoryPolicy) {
             this.maxmemoryPolicy = JsonField.ofNullable(maxmemoryPolicy);
+            return this;
+        }
+
+        /**
+         * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this cache:
+         * principals holding <code>hf_key_value_cache:port_forward</code> on it can open a tunnel
+         * to its port. Tunnels open only while the platform's rules allow them too (<code>
+         * port_forward_allowed</code>). Absent (an older console) reads as off.
+         *
+         * @param portForward the value
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = portForward;
+            return this;
+        }
+
+        /**
+         * Whether the platform allows port forwarding for this cache's organization: the effective
+         * <code>key_value_caches_port_forward</code> security rule, which folds in the
+         * platform-wide <code>port_forward</code> rule and the availability. Off means a platform
+         * administrator must allow it before the owner's flag (<code>port_forward</code>) can take
+         * effect. Read-only, never accepted as input.
+         *
+         * @param portForwardAllowed the value
+         * @return this builder
+         */
+        public Builder portForwardAllowed(Boolean portForwardAllowed) {
+            this.portForwardAllowed = portForwardAllowed;
             return this;
         }
 

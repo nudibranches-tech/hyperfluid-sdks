@@ -36,6 +36,10 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>The <c>desktop</c> property.</summary>
+    [JsonPropertyName("desktop")]
+    public VirtualMachineDesktopResponse? Desktop { get; init; }
+
     /// <summary>The <c>disk</c> property.</summary>
     [JsonPropertyName("disk")]
     public required string Disk { get; init; }
@@ -98,6 +102,10 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
 
+    /// <summary>The <c>placement</c> property.</summary>
+    [JsonPropertyName("placement")]
+    public WorkloadPlacementView? Placement { get; init; }
+
     /// <summary>
     /// Whether the owner turned port forwarding on for this VM
     /// (<c>spec.portForward</c>, ADR-0062), as the operator last reported it.
@@ -142,6 +150,19 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("vmi_name")]
     public string? VmiName { get; init; }
 
+    /// <summary>
+    /// Whether the root disk is backed up (<c>spec.volumeBackup</c>). Set by the single-VM read only;
+    /// <c>null</c> elsewhere or when the resource could not be read.
+    /// </summary>
+    [JsonPropertyName("volume_backup_enabled")]
+    public bool? VolumeBackupEnabled { get; init; }
+
+    /// <summary>
+    /// The backup target (its name) the root disk's points go to, <c>null</c> for the platform's.
+    /// </summary>
+    [JsonPropertyName("volume_backup_target")]
+    public string? VolumeBackupTarget { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -156,6 +177,7 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(Cpu, other.Cpu)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Desktop, other.Desktop)
         && global::Hyperfluid.Equality.Equal(Disk, other.Disk)
         && global::Hyperfluid.Equality.Equal(Disks, other.Disks)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
@@ -170,6 +192,7 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
+        && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(PortForwardAllowed, other.PortForwardAllowed)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
@@ -178,6 +201,8 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(UpdatedAt, other.UpdatedAt)
         && global::Hyperfluid.Equality.Equal(UserDataSecretName, other.UserDataSecretName)
         && global::Hyperfluid.Equality.Equal(VmiName, other.VmiName)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupEnabled, other.VolumeBackupEnabled)
+        && global::Hyperfluid.Equality.Equal(VolumeBackupTarget, other.VolumeBackupTarget)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -189,6 +214,7 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Cpu));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Desktop));
         hash.Add(global::Hyperfluid.Equality.Hash(Disk));
         hash.Add(global::Hyperfluid.Equality.Hash(Disks));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
@@ -203,6 +229,7 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
+        hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForwardAllowed));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
@@ -211,6 +238,8 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(UpdatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(UserDataSecretName));
         hash.Add(global::Hyperfluid.Equality.Hash(VmiName));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupEnabled));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackupTarget));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

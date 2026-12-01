@@ -22,7 +22,15 @@ import {
 
 /** The query and header parameters of `listNames`. */
 export interface MonitoringContainerAppsCustomMetricsListNamesOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The monitoring container apps custom metrics operations, reached through the client's `monitoring.containerApps.customMetrics`. */
@@ -51,6 +59,8 @@ export class MonitoringContainerAppsCustomMetrics {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("app_id", appId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       CustomMetricNamesResponseSerializer.parse,

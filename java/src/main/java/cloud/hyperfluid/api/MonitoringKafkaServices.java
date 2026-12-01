@@ -15,6 +15,7 @@ import cloud.hyperfluid.models.SearchMode;
 
 import okhttp3.HttpUrl;
 
+import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -295,6 +296,14 @@ public final class MonitoringKafkaServices {
         MetricsRange value1 = options.range().orElse(null);
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        OffsetDateTime value2 = options.from().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")

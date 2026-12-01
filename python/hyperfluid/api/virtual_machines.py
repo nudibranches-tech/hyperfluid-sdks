@@ -11,7 +11,9 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     CreateVirtualMachineCrdRequestBody,
+    CreateVirtualMachineDesktopBody,
     PatchVirtualMachineCrdRequestBody,
+    PlacementEditDto,
     VirtualMachineImageCatalog,
     VirtualMachinePortDto,
     VirtualMachineResponse,
@@ -46,6 +48,8 @@ from .virtual_machines_disks import (
 
 if t.TYPE_CHECKING:
     from ..models import (
+        CreateVirtualMachineDesktopBodyParam,
+        PlacementEditDtoParam,
         VirtualMachinePortDtoParam,
         VolumeBackupInputParam,
     )
@@ -136,10 +140,16 @@ class AsyncVirtualMachines(ApiBaseAsync):
         memory: str,
         name: str,
         description: str | None | Unset = UNSET,
+        desktop: CreateVirtualMachineDesktopBody
+        | CreateVirtualMachineDesktopBodyParam
+        | None
+        | Unset = UNSET,
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
+        placement_group: str | None | Unset = UNSET,
         port_forward: bool | None | Unset = UNSET,
+        root_disk_volume_backend: str | None | Unset = UNSET,
         running: bool | None = None,
         tags: builtins.list[str] | None = None,
         user_data_secret_name: str | None | Unset = UNSET,
@@ -163,7 +173,9 @@ class AsyncVirtualMachines(ApiBaseAsync):
         :param memory: Guest memory, e.g. "4Gi".
         :param name: VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the name of its in-environment Service. Must be a DNS label of at most 60 characters.
         :param network_ports: The ports the guest serves. Only declared ports are reachable from the rest of the environment, and the VM gets a stable address (`vm-<name>`). Absent or empty declares none: the VM is closed to its environment until ports are declared.
+        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included. Absent takes the defaults, resolved by the platform when the VM is created and never written into the VM. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
         :param port_forward: Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+        :param root_disk_volume_backend: The volume backend of the root disk. Absent lets the platform choose (the environment, organization or platform default, else the cluster's default storage class). Fixed at creation.
         :param running: Whether the VM should be running after creation.
         :param tags: User-defined tags (DB-only).
         :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
@@ -183,13 +195,16 @@ class AsyncVirtualMachines(ApiBaseAsync):
                     CreateVirtualMachineCrdRequestBody(
                         cpu=cpu,
                         description=description,
+                        desktop=desktop,
                         disk=disk,
                         image_key=image_key,
                         image_source_ref=image_source_ref,
                         memory=memory,
                         name=name,
                         network_ports=network_ports,
+                        placement_group=placement_group,
                         port_forward=port_forward,
+                        root_disk_volume_backend=root_disk_volume_backend,
                         running=running,
                         tags=tags,
                         user_data_secret_name=user_data_secret_name,
@@ -325,10 +340,15 @@ class AsyncVirtualMachines(ApiBaseAsync):
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
+        placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
         port_forward: bool | None | Unset = UNSET,
         remove_install_media: bool | None | Unset = UNSET,
         running: bool | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -359,10 +379,12 @@ class AsyncVirtualMachines(ApiBaseAsync):
                     PatchVirtualMachineCrdRequestBody(
                         description=description,
                         network_ports=network_ports,
+                        placement=placement,
                         port_forward=port_forward,
                         remove_install_media=remove_install_media,
                         running=running,
                         tags=tags,
+                        volume_backup=volume_backup,
                     ),
                     PatchVirtualMachineCrdRequestBody,
                 ),
@@ -481,10 +503,16 @@ class VirtualMachines(ApiBaseSync):
         memory: str,
         name: str,
         description: str | None | Unset = UNSET,
+        desktop: CreateVirtualMachineDesktopBody
+        | CreateVirtualMachineDesktopBodyParam
+        | None
+        | Unset = UNSET,
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
+        placement_group: str | None | Unset = UNSET,
         port_forward: bool | None | Unset = UNSET,
+        root_disk_volume_backend: str | None | Unset = UNSET,
         running: bool | None = None,
         tags: builtins.list[str] | None = None,
         user_data_secret_name: str | None | Unset = UNSET,
@@ -508,7 +536,9 @@ class VirtualMachines(ApiBaseSync):
         :param memory: Guest memory, e.g. "4Gi".
         :param name: VM name, used as the CRD metadata.name and, with a `vm-` prefix, as the name of its in-environment Service. Must be a DNS label of at most 60 characters.
         :param network_ports: The ports the guest serves. Only declared ports are reachable from the rest of the environment, and the VM gets a stable address (`vm-<name>`). Absent or empty declares none: the VM is closed to its environment until ports are declared.
+        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included. Absent takes the defaults, resolved by the platform when the VM is created and never written into the VM. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
         :param port_forward: Turn port forwarding on for this VM (ADR-0062). Absent writes nothing into the spec, which reads as off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
+        :param root_disk_volume_backend: The volume backend of the root disk. Absent lets the platform choose (the environment, organization or platform default, else the cluster's default storage class). Fixed at creation.
         :param running: Whether the VM should be running after creation.
         :param tags: User-defined tags (DB-only).
         :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
@@ -528,13 +558,16 @@ class VirtualMachines(ApiBaseSync):
                     CreateVirtualMachineCrdRequestBody(
                         cpu=cpu,
                         description=description,
+                        desktop=desktop,
                         disk=disk,
                         image_key=image_key,
                         image_source_ref=image_source_ref,
                         memory=memory,
                         name=name,
                         network_ports=network_ports,
+                        placement_group=placement_group,
                         port_forward=port_forward,
+                        root_disk_volume_backend=root_disk_volume_backend,
                         running=running,
                         tags=tags,
                         user_data_secret_name=user_data_secret_name,
@@ -670,10 +703,15 @@ class VirtualMachines(ApiBaseSync):
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
+        placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
         port_forward: bool | None | Unset = UNSET,
         remove_install_media: bool | None | Unset = UNSET,
         running: bool | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -704,10 +742,12 @@ class VirtualMachines(ApiBaseSync):
                     PatchVirtualMachineCrdRequestBody(
                         description=description,
                         network_ports=network_ports,
+                        placement=placement,
                         port_forward=port_forward,
                         remove_install_media=remove_install_media,
                         running=running,
                         tags=tags,
+                        volume_backup=volume_backup,
                     ),
                     PatchVirtualMachineCrdRequestBody,
                 ),

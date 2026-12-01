@@ -22,12 +22,81 @@ public interface ITokenUsageApi
     ITokenUsageTimeseriesApi Timeseries { get; }
 
     /// <summary>
+    /// The organization's AI usage over a window, one row per model or principal.
+    /// </summary>
+    /// <remarks>
+    /// Sorted by total tokens, at most 500 rows.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<AiUsageBreakdownResponse> RetrieveOrganizationSapienceAiUsageBreakdownAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Totals of the organization's AI usage over a window.
+    /// </summary>
+    /// <remarks>
+    /// Answered from the live metrics store when it holds the whole window, from the
+    /// hourly rollup otherwise (<c>source</c>). On the rollup the error count and the
+    /// latency figures are <c>null</c>. With <c>compare=true</c>, <c>previous</c> holds the same
+    /// totals for the window of equal length that ends at <c>from</c>.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<AiUsageSummaryResponse> RetrieveOrganizationSapienceAiUsageSummaryAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// The organization's AI usage over time, one series per model or principal.
+    /// </summary>
+    /// <remarks>
+    /// The <c>limit</c> largest series by total tokens are returned, the rest summed into
+    /// one <c>__other__</c> series. Every series has a point for every step, ascending,
+    /// zero-filled. A point's <c>ts</c> is the start of its step.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<AiUsageTimeseriesResponse> ListOrganizationSapienceAiUsageTimeseriesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Token totals broken down by model.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ModelUsage>> ListByModelAsync(
@@ -44,6 +113,7 @@ public interface ITokenUsageApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<PrincipalUsage>> ListByPrincipalAsync(
@@ -54,30 +124,13 @@ public interface ITokenUsageApi
     );
 
     /// <summary>
-    /// Accounting report as a downloadable PDF (totals + by-model + by-principal
-    /// tables) for the range.
+    /// Org-wide token totals for the window.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The response once its headers arrive, its body streaming in: dispose of it.</returns>
-    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<BinaryResponse> RetrieveReportAsync(
-        Guid organizationId,
-        TokenUsageRetrieveReportOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Org-wide token totals for the range.
-    /// </summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<UsageSummary> RetrieveSummaryAsync(
@@ -93,6 +146,42 @@ public interface ITokenUsageApiWithRawResponse
 {
     /// <summary>The <c>timeseries</c> operations, returning the status and headers of the response with its body.</summary>
     ITokenUsageTimeseriesApiWithRawResponse Timeseries { get; }
+
+    /// <summary><see cref="ITokenUsageApi.RetrieveOrganizationSapienceAiUsageBreakdownAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<AiUsageBreakdownResponse>> RetrieveOrganizationSapienceAiUsageBreakdownAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ITokenUsageApi.RetrieveOrganizationSapienceAiUsageSummaryAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<AiUsageSummaryResponse>> RetrieveOrganizationSapienceAiUsageSummaryAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ITokenUsageApi.ListOrganizationSapienceAiUsageTimeseriesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<AiUsageTimeseriesResponse>> ListOrganizationSapienceAiUsageTimeseriesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary><see cref="ITokenUsageApi.ListByModelAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -114,18 +203,6 @@ public interface ITokenUsageApiWithRawResponse
     Task<ApiResponse<List<PrincipalUsage>>> ListByPrincipalAsync(
         Guid organizationId,
         TokenUsageListByPrincipalOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="ITokenUsageApi.RetrieveReportAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<BinaryResponse>> RetrieveReportAsync(
-        Guid organizationId,
-        TokenUsageRetrieveReportOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -163,6 +240,53 @@ public sealed partial class TokenUsageApi : ITokenUsageApi
     ITokenUsageTimeseriesApi ITokenUsageApi.Timeseries => Timeseries;
 
     /// <inheritdoc/>
+    public async Task<AiUsageBreakdownResponse> RetrieveOrganizationSapienceAiUsageBreakdownAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveOrganizationSapienceAiUsageBreakdownAsync(
+                organizationId,
+                options,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<AiUsageSummaryResponse> RetrieveOrganizationSapienceAiUsageSummaryAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveOrganizationSapienceAiUsageSummaryAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<AiUsageTimeseriesResponse> ListOrganizationSapienceAiUsageTimeseriesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationSapienceAiUsageTimeseriesAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<List<ModelUsage>> ListByModelAsync(
         Guid organizationId,
         TokenUsageListByModelOptions? options = null,
@@ -186,20 +310,6 @@ public sealed partial class TokenUsageApi : ITokenUsageApi
     {
         var response = await WithRawResponse
             .ListByPrincipalAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<BinaryResponse> RetrieveReportAsync(
-        Guid organizationId,
-        TokenUsageRetrieveReportOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveReportAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -236,6 +346,136 @@ public sealed class TokenUsageApiWithRawResponse : ITokenUsageApiWithRawResponse
     ITokenUsageTimeseriesApiWithRawResponse ITokenUsageApiWithRawResponse.Timeseries => Timeseries;
 
     /// <inheritdoc/>
+    public Task<ApiResponse<AiUsageBreakdownResponse>> RetrieveOrganizationSapienceAiUsageBreakdownAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/sapience/ai-usage/breakdown",
+            "token_usage.retrieve_organization_sapience_ai_usage_breakdown"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("from", options.From);
+        request.AddQuery("to", options.To);
+        request.AddQuery("models", options.Models);
+        request.AddQuery("principal_type", options.PrincipalType);
+        request.AddQuery("principal_id", options.PrincipalId);
+        request.AddQuery("group_by", options.GroupBy);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.AiUsageBreakdownResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<AiUsageSummaryResponse>> RetrieveOrganizationSapienceAiUsageSummaryAsync(
+        Guid organizationId,
+        TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/sapience/ai-usage/summary",
+            "token_usage.retrieve_organization_sapience_ai_usage_summary"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("from", options.From);
+        request.AddQuery("to", options.To);
+        request.AddQuery("models", options.Models);
+        request.AddQuery("principal_type", options.PrincipalType);
+        request.AddQuery("principal_id", options.PrincipalId);
+        request.AddQuery("compare", options.Compare);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.AiUsageSummaryResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<AiUsageTimeseriesResponse>> ListOrganizationSapienceAiUsageTimeseriesAsync(
+        Guid organizationId,
+        TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/sapience/ai-usage/timeseries",
+            "token_usage.list_organization_sapience_ai_usage_timeseries"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("from", options.From);
+        request.AddQuery("to", options.To);
+        request.AddQuery("models", options.Models);
+        request.AddQuery("principal_type", options.PrincipalType);
+        request.AddQuery("principal_id", options.PrincipalId);
+        request.AddQuery("group_by", options.GroupBy);
+        request.AddQuery("limit", options.Limit);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.AiUsageTimeseriesResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<List<ModelUsage>>> ListByModelAsync(
         Guid organizationId,
         TokenUsageListByModelOptions? options = null,
@@ -257,10 +497,13 @@ public sealed class TokenUsageApiWithRawResponse : ITokenUsageApiWithRawResponse
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("source", options?.Source);
         return _transport.SendJsonAsync(
             request,
@@ -292,10 +535,13 @@ public sealed class TokenUsageApiWithRawResponse : ITokenUsageApiWithRawResponse
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("source", options?.Source);
         return _transport.SendJsonAsync(
             request,
@@ -303,35 +549,6 @@ public sealed class TokenUsageApiWithRawResponse : ITokenUsageApiWithRawResponse
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<BinaryResponse>> RetrieveReportAsync(
-        Guid organizationId,
-        TokenUsageRetrieveReportOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/sapience/token-usage/report.pdf",
-            "token_usage.retrieve_report"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("range", options?.Range);
-        return _transport.SendBinaryAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -356,10 +573,13 @@ public sealed class TokenUsageApiWithRawResponse : ITokenUsageApiWithRawResponse
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("range", options?.Range);
+        request.AddQuery("from", options?.From);
+        request.AddQuery("to", options?.To);
         request.AddQuery("source", options?.Source);
         return _transport.SendJsonAsync(
             request,

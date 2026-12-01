@@ -7,10 +7,11 @@ from ..serialization import StrEnum
 class UsageSource(StrEnum):
     """Which store backs a consumption read.
 
-    `Realtime` computes the window live from VictoriaMetrics (`increase()` over
-    the gateway counters — fresh to the last scrape, bounded by vmsingle's 30d
-    retention). `History` reads the durable Postgres rollup (≤1h latency,
-    survives TSDB eviction) — the accounting source the PDF report is pinned to."""
+    `Realtime` computes the window live from VictoriaMetrics (fresh to the last
+    scrape, bounded by its retention). `History` reads the durable Postgres
+    rollup (≤1h latency, survives TSDB eviction), the accounting source the PDF
+    report is pinned to. Unless the caller names one, a read takes the live
+    store when it still holds the whole window."""
 
     REALTIME = "realtime"
     HISTORY = "history"

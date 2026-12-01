@@ -110,10 +110,21 @@ type PatchContainerAppCrdRequestBody struct {
 	// or removing entries is allowed (subject to the orphan behavior above).
 	Persistence *Nullable[[]PersistenceInput] `json:"persistence,omitempty"`
 
+	Placement *Nullable[PlacementEditDto] `json:"placement,omitempty"`
+
 	// Deprecated — use `ports`. On an app without `ports` it becomes the
 	// app's single `http` port; once the app has `ports` it is ignored. It is
 	// never written to the CR itself.
 	Port *Nullable[int32] `json:"port,omitempty"`
+
+	// Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+	// app: while on, principals holding `container_app:port_forward` on it can
+	// open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
+	// Omit to leave it unchanged. `true` is refused with 403
+	// `PORT_FORWARD_DISABLED` while the platform keeps the
+	// `container_apps_port_forward` rule off, and with 400 for an app that
+	// backs a dev workstation; `false` is always accepted.
+	PortForward *Nullable[bool] `json:"port_forward,omitempty"`
 
 	// Ports the container listens on. PATCH semantics: `null` (omit) leaves
 	// existing entries alone; an array replaces the full list and drops the
@@ -151,7 +162,7 @@ func (v *PatchContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "clear_autoscaling", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "clear_autoscaling", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
 	return nil
 }
 

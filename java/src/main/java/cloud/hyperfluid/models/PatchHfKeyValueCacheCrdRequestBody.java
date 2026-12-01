@@ -45,6 +45,10 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> maxmemoryPolicy = JsonField.missing();
 
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
+
     @JsonProperty("resources")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<ResourceRequirementsSpec> resources = JsonField.missing();
@@ -62,6 +66,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         this.image = builder.image;
         this.maxmemory = builder.maxmemory;
         this.maxmemoryPolicy = builder.maxmemoryPolicy;
+        this.portForward = builder.portForward;
         this.resources = builder.resources;
         this.tags = builder.tags.map(Utils::copyList);
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -87,6 +92,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         builder.image = image;
         builder.maxmemory = maxmemory;
         builder.maxmemoryPolicy = maxmemoryPolicy;
+        builder.portForward = portForward;
         builder.resources = resources;
         builder.tags = tags.map(Utils::mutableList);
         builder.additionalProperties.putAll(additionalProperties);
@@ -127,6 +133,18 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
      */
     public Optional<String> maxmemoryPolicy() {
         return maxmemoryPolicy.asOptional();
+    }
+
+    /**
+     * Port forwarding (ADR-0062). <code>Some(v)</code> sets <code>spec.portForward</code> to <code>
+     * v</code> (<code>false</code> is written, not dropped); absent leaves it as it is. <code>true
+     * </code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform
+     * administrator keeps the <code>key_value_caches_port_forward</code> rule off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
     }
 
     /**
@@ -179,6 +197,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
                 && Objects.equals(image, that.image)
                 && Objects.equals(maxmemory, that.maxmemory)
                 && Objects.equals(maxmemoryPolicy, that.maxmemoryPolicy)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(resources, that.resources)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -191,6 +210,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
                 image,
                 maxmemory,
                 maxmemoryPolicy,
+                portForward,
                 resources,
                 tags,
                 additionalProperties);
@@ -207,6 +227,8 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
                 + maxmemory
                 + ", maxmemoryPolicy="
                 + maxmemoryPolicy
+                + ", portForward="
+                + portForward
                 + ", resources="
                 + resources
                 + ", tags="
@@ -222,6 +244,7 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
         private JsonField<String> image = JsonField.missing();
         private JsonField<String> maxmemory = JsonField.missing();
         private JsonField<String> maxmemoryPolicy = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<ResourceRequirementsSpec> resources = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -269,6 +292,20 @@ public final class PatchHfKeyValueCacheCrdRequestBody {
          */
         public Builder maxmemoryPolicy(String maxmemoryPolicy) {
             this.maxmemoryPolicy = JsonField.ofNullable(maxmemoryPolicy);
+            return this;
+        }
+
+        /**
+         * Port forwarding (ADR-0062). <code>Some(v)</code> sets <code>spec.portForward</code> to
+         * <code>v</code> (<code>false</code> is written, not dropped); absent leaves it as it is.
+         * <code>true</code> is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the
+         * platform administrator keeps the <code>key_value_caches_port_forward</code> rule off.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

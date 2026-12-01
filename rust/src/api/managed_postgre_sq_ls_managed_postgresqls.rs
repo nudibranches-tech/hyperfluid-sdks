@@ -85,6 +85,13 @@ impl ManagedPostgreSqLsManagedPostgresqls {
         self
     }
 
+    /// The crd API, with the options of this one.
+    #[must_use]
+    pub fn crd(&self) -> super::ManagedPostgreSqLsManagedPostgresqlsCrd {
+        super::ManagedPostgreSqLsManagedPostgresqlsCrd::new(self.cfg.clone())
+            .with_options(self.options.clone())
+    }
+
     /// The extensions API, with the options of this one.
     #[must_use]
     pub fn extensions(&self) -> super::ManagedPostgreSqLsManagedPostgresqlsExtensions {
@@ -110,68 +117,6 @@ impl ManagedPostgreSqLsManagedPostgresqls {
         .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn retrieve_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        instance_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::ManagedPostgresqlCrdSpecResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd",
-        )
-        .with_styled_path_param("organization_id", organization_id, "simple", false)
-        .with_styled_path_param("instance_id", instance_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
-    pub fn delete_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        instance_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd",
-        )
-        .with_styled_path_param("organization_id", organization_id, "simple", false)
-        .with_styled_path_param("instance_id", instance_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
-    pub fn update_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        instance_id: uuid::Uuid,
-        patch_managed_postgresql_crd_request_body: crate::models::PatchManagedPostgresqlCrdRequestBody,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::PATCH,
-            "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd",
-        )
-        .with_styled_path_param("organization_id", organization_id, "simple", false)
-        .with_styled_path_param("instance_id", instance_id, "simple", false)
-        .with_body_param(patch_managed_postgresql_crd_request_body)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 
     /// `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs`, as an event stream.

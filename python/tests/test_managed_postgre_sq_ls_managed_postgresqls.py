@@ -3,9 +3,7 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import PatchManagedPostgresqlCrdRequestBody
-
-from perseid_mock import call, decode, mock
+from perseid_mock import call, mock
 
 
 class ManagedPostgreSqLsManagedPostgresqlsTest(unittest.TestCase):
@@ -13,7 +11,7 @@ class ManagedPostgreSqLsManagedPostgresqlsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"backup_policy":"sample","backup_schedule_suspend":true,"configuration":"sample","created_at":"2024-03-15T10:30:45.123+02:00","database_name":"sample","engine":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","instances":2147483647,"name":"sample","node_tier":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ready_instances":-2147483648,"slug":"sample","storage_size":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","version":"sample"}',
+            '{"backup_policy":"sample","backup_schedule_suspend":true,"configuration":"sample","created_at":"2024-03-15T10:30:45.123+02:00","database_name":"sample","engine":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","instances":2147483647,"name":"sample","node_tier":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ready_instances":123456789,"slug":"sample","storage_size":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","version":"sample"}',
         )
         call(
             client.managed_postgre_sq_ls.managed_postgresqls.retrieve,
@@ -24,53 +22,6 @@ class ManagedPostgreSqLsManagedPostgresqlsTest(unittest.TestCase):
             requests,
             [
                 "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6"
-            ],
-        )
-
-    def test_retrieve_crd(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":2147483647,"platform_placed":false,"storage_size":"sample","version":"sample"}',
-        )
-        call(
-            client.managed_postgre_sq_ls.managed_postgresqls.retrieve_crd,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd"
-            ],
-        )
-
-    def test_delete_crd(self) -> None:
-        client, requests = mock(204, None, "")
-        call(
-            client.managed_postgre_sq_ls.managed_postgresqls.delete_crd,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd"
-            ],
-        )
-
-    def test_update_crd(self) -> None:
-        client, requests = mock(204, None, "")
-        call(
-            client.managed_postgre_sq_ls.managed_postgresqls.update_crd,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(PatchManagedPostgresqlCrdRequestBody, "{}"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd"
             ],
         )
 

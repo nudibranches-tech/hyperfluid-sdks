@@ -10,8 +10,10 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .install_media import InstallMedia
+    from .virtual_machine_desktop_response import VirtualMachineDesktopResponse
     from .virtual_machine_disk_dto import VirtualMachineDiskDto
     from .virtual_machine_network_response import VirtualMachineNetworkResponse
+    from .workload_placement_view import WorkloadPlacementView
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -61,6 +63,8 @@ class VirtualMachineResponse(BaseModel):
 
     description: str | None = None
 
+    desktop: VirtualMachineDesktopResponse | None = None
+
     import_progress: int | None = None
     """Percentage of the root disk imported so far; present only while the
     import runs."""
@@ -70,6 +74,8 @@ class VirtualMachineResponse(BaseModel):
     ip_address: str | None = None
 
     phase: str | None = None
+
+    placement: WorkloadPlacementView | None = None
 
     port_forward: bool | None = None
     """Whether the owner turned port forwarding on for this VM
@@ -88,3 +94,10 @@ class VirtualMachineResponse(BaseModel):
     user_data_secret_name: str | None = None
 
     vmi_name: str | None = None
+
+    volume_backup_enabled: bool | None = None
+    """Whether the root disk is backed up (`spec.volumeBackup`). Set by the single-VM read only;
+    `null` elsewhere or when the resource could not be read."""
+
+    volume_backup_target: str | None = None
+    """The backup target (its name) the root disk's points go to, `null` for the platform's."""

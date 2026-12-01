@@ -41,6 +41,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>s3_gateway_delegated</c></summary>
     public static AuditLogEventType S3GatewayDelegated { get; } = new("s3_gateway_delegated");
 
+    /// <summary><c>sftp_session</c></summary>
+    public static AuditLogEventType SftpSession { get; } = new("sftp_session");
+
     /// <summary><c>platform_admin_action</c></summary>
     public static AuditLogEventType PlatformAdminAction { get; } = new("platform_admin_action");
 
@@ -153,6 +156,70 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>bucket_lifecycle_updated</c></summary>
     public static AuditLogEventType BucketLifecycleUpdated { get; } = new("bucket_lifecycle_updated");
 
+    /// <summary><c>sftp_exposure_changed</c></summary>
+    public static AuditLogEventType SftpExposureChanged { get; } = new("sftp_exposure_changed");
+
+    /// <summary><c>sftp_account_created</c></summary>
+    public static AuditLogEventType SftpAccountCreated { get; } = new("sftp_account_created");
+
+    /// <summary><c>sftp_account_deleted</c></summary>
+    public static AuditLogEventType SftpAccountDeleted { get; } = new("sftp_account_deleted");
+
+    /// <summary><c>sftp_account_updated</c></summary>
+    public static AuditLogEventType SftpAccountUpdated { get; } = new("sftp_account_updated");
+
+    /// <summary><c>sftp_key_added</c></summary>
+    public static AuditLogEventType SftpKeyAdded { get; } = new("sftp_key_added");
+
+    /// <summary><c>sftp_key_revoked</c></summary>
+    public static AuditLogEventType SftpKeyRevoked { get; } = new("sftp_key_revoked");
+
+    /// <summary><c>virtual_desktop_session</c></summary>
+    public static AuditLogEventType VirtualDesktopSession { get; } = new("virtual_desktop_session");
+
+    /// <summary><c>access_request_created</c></summary>
+    public static AuditLogEventType AccessRequestCreated { get; } = new("access_request_created");
+
+    /// <summary><c>access_request_approved</c></summary>
+    public static AuditLogEventType AccessRequestApproved { get; } = new("access_request_approved");
+
+    /// <summary><c>access_request_approval_invalidated</c></summary>
+    public static AuditLogEventType AccessRequestApprovalInvalidated { get; } =
+        new("access_request_approval_invalidated");
+
+    /// <summary><c>access_request_rejected</c></summary>
+    public static AuditLogEventType AccessRequestRejected { get; } = new("access_request_rejected");
+
+    /// <summary><c>access_request_cancelled</c></summary>
+    public static AuditLogEventType AccessRequestCancelled { get; } = new("access_request_cancelled");
+
+    /// <summary><c>access_request_expired</c></summary>
+    public static AuditLogEventType AccessRequestExpired { get; } = new("access_request_expired");
+
+    /// <summary><c>access_request_applied</c></summary>
+    public static AuditLogEventType AccessRequestApplied { get; } = new("access_request_applied");
+
+    /// <summary><c>access_request_apply_failed</c></summary>
+    public static AuditLogEventType AccessRequestApplyFailed { get; } = new("access_request_apply_failed");
+
+    /// <summary><c>access_request_retried</c></summary>
+    public static AuditLogEventType AccessRequestRetried { get; } = new("access_request_retried");
+
+    /// <summary><c>access_request_escalated</c></summary>
+    public static AuditLogEventType AccessRequestEscalated { get; } = new("access_request_escalated");
+
+    /// <summary><c>access_request_platform_approved</c></summary>
+    public static AuditLogEventType AccessRequestPlatformApproved { get; } = new("access_request_platform_approved");
+
+    /// <summary><c>approval_rule_changed</c></summary>
+    public static AuditLogEventType ApprovalRuleChanged { get; } = new("approval_rule_changed");
+
+    /// <summary><c>temporary_grant_expired</c></summary>
+    public static AuditLogEventType TemporaryGrantExpired { get; } = new("temporary_grant_expired");
+
+    /// <summary><c>direct_access_change_bypassed_rule</c></summary>
+    public static AuditLogEventType DirectAccessChangeBypassedRule { get; } = new("direct_access_change_bypassed_rule");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -166,6 +233,7 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "s3_gateway_gate_denied"
                 or "s3_gateway_access_summary"
                 or "s3_gateway_delegated"
+                or "sftp_session"
                 or "platform_admin_action"
                 or "runtime_security_alert"
                 or "trino_query_completed"
@@ -202,7 +270,28 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "red_team_schedule_disabled"
                 or "bucket_created"
                 or "bucket_object_lock_updated"
-                or "bucket_lifecycle_updated";
+                or "bucket_lifecycle_updated"
+                or "sftp_exposure_changed"
+                or "sftp_account_created"
+                or "sftp_account_deleted"
+                or "sftp_account_updated"
+                or "sftp_key_added"
+                or "sftp_key_revoked"
+                or "virtual_desktop_session"
+                or "access_request_created"
+                or "access_request_approved"
+                or "access_request_approval_invalidated"
+                or "access_request_rejected"
+                or "access_request_cancelled"
+                or "access_request_expired"
+                or "access_request_applied"
+                or "access_request_apply_failed"
+                or "access_request_retried"
+                or "access_request_escalated"
+                or "access_request_platform_approved"
+                or "approval_rule_changed"
+                or "temporary_grant_expired"
+                or "direct_access_change_bypassed_rule";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -236,6 +325,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>s3_gateway_delegated</c></summary>
         public const string S3GatewayDelegated = "s3_gateway_delegated";
+
+        /// <summary><c>sftp_session</c></summary>
+        public const string SftpSession = "sftp_session";
 
         /// <summary><c>platform_admin_action</c></summary>
         public const string PlatformAdminAction = "platform_admin_action";
@@ -347,6 +439,69 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>bucket_lifecycle_updated</c></summary>
         public const string BucketLifecycleUpdated = "bucket_lifecycle_updated";
+
+        /// <summary><c>sftp_exposure_changed</c></summary>
+        public const string SftpExposureChanged = "sftp_exposure_changed";
+
+        /// <summary><c>sftp_account_created</c></summary>
+        public const string SftpAccountCreated = "sftp_account_created";
+
+        /// <summary><c>sftp_account_deleted</c></summary>
+        public const string SftpAccountDeleted = "sftp_account_deleted";
+
+        /// <summary><c>sftp_account_updated</c></summary>
+        public const string SftpAccountUpdated = "sftp_account_updated";
+
+        /// <summary><c>sftp_key_added</c></summary>
+        public const string SftpKeyAdded = "sftp_key_added";
+
+        /// <summary><c>sftp_key_revoked</c></summary>
+        public const string SftpKeyRevoked = "sftp_key_revoked";
+
+        /// <summary><c>virtual_desktop_session</c></summary>
+        public const string VirtualDesktopSession = "virtual_desktop_session";
+
+        /// <summary><c>access_request_created</c></summary>
+        public const string AccessRequestCreated = "access_request_created";
+
+        /// <summary><c>access_request_approved</c></summary>
+        public const string AccessRequestApproved = "access_request_approved";
+
+        /// <summary><c>access_request_approval_invalidated</c></summary>
+        public const string AccessRequestApprovalInvalidated = "access_request_approval_invalidated";
+
+        /// <summary><c>access_request_rejected</c></summary>
+        public const string AccessRequestRejected = "access_request_rejected";
+
+        /// <summary><c>access_request_cancelled</c></summary>
+        public const string AccessRequestCancelled = "access_request_cancelled";
+
+        /// <summary><c>access_request_expired</c></summary>
+        public const string AccessRequestExpired = "access_request_expired";
+
+        /// <summary><c>access_request_applied</c></summary>
+        public const string AccessRequestApplied = "access_request_applied";
+
+        /// <summary><c>access_request_apply_failed</c></summary>
+        public const string AccessRequestApplyFailed = "access_request_apply_failed";
+
+        /// <summary><c>access_request_retried</c></summary>
+        public const string AccessRequestRetried = "access_request_retried";
+
+        /// <summary><c>access_request_escalated</c></summary>
+        public const string AccessRequestEscalated = "access_request_escalated";
+
+        /// <summary><c>access_request_platform_approved</c></summary>
+        public const string AccessRequestPlatformApproved = "access_request_platform_approved";
+
+        /// <summary><c>approval_rule_changed</c></summary>
+        public const string ApprovalRuleChanged = "approval_rule_changed";
+
+        /// <summary><c>temporary_grant_expired</c></summary>
+        public const string TemporaryGrantExpired = "temporary_grant_expired";
+
+        /// <summary><c>direct_access_change_bypassed_rule</c></summary>
+        public const string DirectAccessChangeBypassedRule = "direct_access_change_bypassed_rule";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

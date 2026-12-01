@@ -47,6 +47,10 @@ public final class VirtualMachineResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("desktop")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VirtualMachineDesktopResponse> desktop = JsonField.missing();
+
     @JsonProperty("disk")
     private String disk;
 
@@ -93,6 +97,10 @@ public final class VirtualMachineResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> phase = JsonField.missing();
 
+    @JsonProperty("placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<WorkloadPlacementView> placement = JsonField.missing();
+
     @JsonProperty("port_forward")
     private Boolean portForward;
 
@@ -119,6 +127,14 @@ public final class VirtualMachineResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> vmiName = JsonField.missing();
 
+    @JsonProperty("volume_backup_enabled")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> volumeBackupEnabled = JsonField.missing();
+
+    @JsonProperty("volume_backup_target")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackupTarget = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private VirtualMachineResponse() {}
@@ -129,6 +145,7 @@ public final class VirtualMachineResponse {
         this.cpu = builder.cpu;
         this.createdAt = builder.createdAt;
         this.description = builder.description;
+        this.desktop = builder.desktop;
         this.disk = builder.disk;
         this.disks = Utils.copyList(builder.disks);
         this.harborId = builder.harborId;
@@ -143,6 +160,7 @@ public final class VirtualMachineResponse {
         this.network = builder.network;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
+        this.placement = builder.placement;
         this.portForward = builder.portForward;
         this.portForwardAllowed = builder.portForwardAllowed;
         this.running = builder.running;
@@ -151,6 +169,8 @@ public final class VirtualMachineResponse {
         this.updatedAt = builder.updatedAt;
         this.userDataSecretName = builder.userDataSecretName;
         this.vmiName = builder.vmiName;
+        this.volumeBackupEnabled = builder.volumeBackupEnabled;
+        this.volumeBackupTarget = builder.volumeBackupTarget;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -175,6 +195,7 @@ public final class VirtualMachineResponse {
         builder.cpu = cpu;
         builder.createdAt = createdAt;
         builder.description = description;
+        builder.desktop = desktop;
         builder.disk = disk;
         builder.disks = Utils.mutableList(disks);
         builder.harborId = harborId;
@@ -189,6 +210,7 @@ public final class VirtualMachineResponse {
         builder.network = network;
         builder.organizationId = organizationId;
         builder.phase = phase;
+        builder.placement = placement;
         builder.portForward = portForward;
         builder.portForwardAllowed = portForwardAllowed;
         builder.running = running;
@@ -197,6 +219,8 @@ public final class VirtualMachineResponse {
         builder.updatedAt = updatedAt;
         builder.userDataSecretName = userDataSecretName;
         builder.vmiName = vmiName;
+        builder.volumeBackupEnabled = volumeBackupEnabled;
+        builder.volumeBackupTarget = volumeBackupTarget;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -246,6 +270,15 @@ public final class VirtualMachineResponse {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The {@code desktop} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VirtualMachineDesktopResponse> desktop() {
+        return desktop.asOptional();
     }
 
     /**
@@ -376,6 +409,15 @@ public final class VirtualMachineResponse {
     }
 
     /**
+     * The {@code placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<WorkloadPlacementView> placement() {
+        return placement.asOptional();
+    }
+
+    /**
      * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>,
      * ADR-0062), as the operator last reported it. Tunnels open only while the platform's rules
      * allow them too. Absent (an older console) reads as off.
@@ -454,6 +496,26 @@ public final class VirtualMachineResponse {
     }
 
     /**
+     * Whether the root disk is backed up (<code>spec.volumeBackup</code>). Set by the single-VM
+     * read only; <code>null</code> elsewhere or when the resource could not be read.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> volumeBackupEnabled() {
+        return volumeBackupEnabled.asOptional();
+    }
+
+    /**
+     * The backup target (its name) the root disk's points go to, <code>null</code> for the
+     * platform's.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackupTarget() {
+        return volumeBackupTarget.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -486,6 +548,7 @@ public final class VirtualMachineResponse {
                 && Objects.equals(cpu, that.cpu)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(description, that.description)
+                && Objects.equals(desktop, that.desktop)
                 && Objects.equals(disk, that.disk)
                 && Objects.equals(disks, that.disks)
                 && Objects.equals(harborId, that.harborId)
@@ -500,6 +563,7 @@ public final class VirtualMachineResponse {
                 && Objects.equals(network, that.network)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
+                && Objects.equals(placement, that.placement)
                 && Objects.equals(portForward, that.portForward)
                 && Objects.equals(portForwardAllowed, that.portForwardAllowed)
                 && Objects.equals(running, that.running)
@@ -508,6 +572,8 @@ public final class VirtualMachineResponse {
                 && Objects.equals(updatedAt, that.updatedAt)
                 && Objects.equals(userDataSecretName, that.userDataSecretName)
                 && Objects.equals(vmiName, that.vmiName)
+                && Objects.equals(volumeBackupEnabled, that.volumeBackupEnabled)
+                && Objects.equals(volumeBackupTarget, that.volumeBackupTarget)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -519,6 +585,7 @@ public final class VirtualMachineResponse {
                 cpu,
                 createdAt,
                 description,
+                desktop,
                 disk,
                 disks,
                 harborId,
@@ -533,6 +600,7 @@ public final class VirtualMachineResponse {
                 network,
                 organizationId,
                 phase,
+                placement,
                 portForward,
                 portForwardAllowed,
                 running,
@@ -541,6 +609,8 @@ public final class VirtualMachineResponse {
                 updatedAt,
                 userDataSecretName,
                 vmiName,
+                volumeBackupEnabled,
+                volumeBackupTarget,
                 additionalProperties);
     }
 
@@ -557,6 +627,8 @@ public final class VirtualMachineResponse {
                 + createdAt
                 + ", description="
                 + description
+                + ", desktop="
+                + desktop
                 + ", disk="
                 + disk
                 + ", disks="
@@ -585,6 +657,8 @@ public final class VirtualMachineResponse {
                 + organizationId
                 + ", phase="
                 + phase
+                + ", placement="
+                + placement
                 + ", portForward="
                 + portForward
                 + ", portForwardAllowed="
@@ -601,6 +675,10 @@ public final class VirtualMachineResponse {
                 + userDataSecretName
                 + ", vmiName="
                 + vmiName
+                + ", volumeBackupEnabled="
+                + volumeBackupEnabled
+                + ", volumeBackupTarget="
+                + volumeBackupTarget
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -613,6 +691,7 @@ public final class VirtualMachineResponse {
         private String cpu;
         private OffsetDateTime createdAt;
         private JsonField<String> description = JsonField.missing();
+        private JsonField<VirtualMachineDesktopResponse> desktop = JsonField.missing();
         private String disk;
         private List<VirtualMachineDiskDto> disks;
         private UUID harborId;
@@ -627,6 +706,7 @@ public final class VirtualMachineResponse {
         private VirtualMachineNetworkResponse network;
         private UUID organizationId;
         private JsonField<String> phase = JsonField.missing();
+        private JsonField<WorkloadPlacementView> placement = JsonField.missing();
         private Boolean portForward;
         private Boolean portForwardAllowed;
         private Boolean running;
@@ -635,6 +715,8 @@ public final class VirtualMachineResponse {
         private OffsetDateTime updatedAt;
         private JsonField<String> userDataSecretName = JsonField.missing();
         private JsonField<String> vmiName = JsonField.missing();
+        private JsonField<Boolean> volumeBackupEnabled = JsonField.missing();
+        private JsonField<String> volumeBackupTarget = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -693,6 +775,17 @@ public final class VirtualMachineResponse {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code desktop} property.
+         *
+         * @param desktop the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder desktop(VirtualMachineDesktopResponse desktop) {
+            this.desktop = JsonField.ofNullable(desktop);
             return this;
         }
 
@@ -866,6 +959,17 @@ public final class VirtualMachineResponse {
         }
 
         /**
+         * The {@code placement} property.
+         *
+         * @param placement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placement(WorkloadPlacementView placement) {
+            this.placement = JsonField.ofNullable(placement);
+            return this;
+        }
+
+        /**
          * Whether the owner turned port forwarding on for this VM (<code>spec.portForward</code>,
          * ADR-0062), as the operator last reported it. Tunnels open only while the platform's rules
          * allow them too. Absent (an older console) reads as off.
@@ -970,6 +1074,30 @@ public final class VirtualMachineResponse {
          */
         public Builder vmiName(String vmiName) {
             this.vmiName = JsonField.ofNullable(vmiName);
+            return this;
+        }
+
+        /**
+         * Whether the root disk is backed up (<code>spec.volumeBackup</code>). Set by the single-VM
+         * read only; <code>null</code> elsewhere or when the resource could not be read.
+         *
+         * @param volumeBackupEnabled the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupEnabled(Boolean volumeBackupEnabled) {
+            this.volumeBackupEnabled = JsonField.ofNullable(volumeBackupEnabled);
+            return this;
+        }
+
+        /**
+         * The backup target (its name) the root disk's points go to, <code>null</code> for the
+         * platform's.
+         *
+         * @param volumeBackupTarget the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackupTarget(String volumeBackupTarget) {
+            this.volumeBackupTarget = JsonField.ofNullable(volumeBackupTarget);
             return this;
         }
 

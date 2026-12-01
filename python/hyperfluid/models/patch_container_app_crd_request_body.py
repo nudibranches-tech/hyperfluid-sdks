@@ -20,6 +20,7 @@ if t.TYPE_CHECKING:
     from .image_source import ImageSource, ImageSourceParam
     from .init_container_input import InitContainerInput, InitContainerInputParam
     from .persistence_input import PersistenceInput, PersistenceInputParam
+    from .placement_edit_dto import PlacementEditDto, PlacementEditDtoParam
     from .resource_mode import ResourceMode, ResourceModeLiteral
     from .resource_tier import ResourceTier, ResourceTierLiteral
     from .secret_ref_input import SecretRefInput, SecretRefInputParam
@@ -142,10 +143,21 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     and refuses to apply the workload until the change is reverted. Adding
     or removing entries is allowed (subject to the orphan behavior above)."""
 
+    placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET
+
     port: int | None | Unset = UNSET
     """**Deprecated — use `ports`.** On an app without `ports` it becomes the
     app's single `http` port; once the app has `ports` it is ignored. It is
     never written to the CR itself."""
+
+    port_forward: bool | None | Unset = UNSET
+    """Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+    app: while on, principals holding `container_app:port_forward` on it can
+    open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
+    Omit to leave it unchanged. `true` is refused with 403
+    `PORT_FORWARD_DISABLED` while the platform keeps the
+    `container_apps_port_forward` rule off, and with 400 for an app that
+    backs a dev workstation; `false` is always accepted."""
 
     ports: (
         t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None | Unset
@@ -278,10 +290,21 @@ class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     and refuses to apply the workload until the change is reverted. Adding
     or removing entries is allowed (subject to the orphan behavior above)."""
 
+    placement: PlacementEditDto | PlacementEditDtoParam | None
+
     port: int | None
     """**Deprecated — use `ports`.** On an app without `ports` it becomes the
     app's single `http` port; once the app has `ports` it is ignored. It is
     never written to the CR itself."""
+
+    port_forward: bool | None
+    """Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+    app: while on, principals holding `container_app:port_forward` on it can
+    open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
+    Omit to leave it unchanged. `true` is refused with 403
+    `PORT_FORWARD_DISABLED` while the platform keeps the
+    `container_apps_port_forward` rule off, and with 400 for an app that
+    backs a dev workstation; `false` is always accepted."""
 
     ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None
     """Ports the container listens on. PATCH semantics: `null` (omit) leaves

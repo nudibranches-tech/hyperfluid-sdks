@@ -34,9 +34,28 @@ pub struct ManagedPostgresqlCrdSpecResponse {
 
     pub memory_request: Option<String>,
 
+    /// The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+    /// `None`: the database takes the defaults (where it runs is in the
+    /// instance's `placement`).
+    pub placement_group: Option<String>,
+
     /// The platform chooses its backup target (`spec.backupPlacement:
     /// platform`), whether or not it has placed it on one yet.
     pub platform_placed: bool,
+
+    /// ADR-0062: `spec.portForward` is on, so principals holding
+    /// `managed_postgresql:port_forward` on this database may open
+    /// `hfctl port-forward` tunnels to its PostgreSQL port. `false` when the
+    /// owner never set it. Absent (an older console) reads as off.
+    pub port_forward: Option<bool>,
+
+    /// Whether the effective `managed_postgresql_port_forward` security rule
+    /// lets the flag take effect for this organization (it folds in the
+    /// platform-wide `port_forward` rule and the availability). Off means
+    /// port forwarding is disabled by the platform administrator, whatever
+    /// `port_forward` says. Read-only, never accepted as input. An older
+    /// console does not send it.
+    pub port_forward_allowed: Option<bool>,
 
     pub storage_class: Option<String>,
 
@@ -78,7 +97,10 @@ impl ManagedPostgresqlCrdSpecResponse {
             instances,
             memory_limit: None,
             memory_request: None,
+            placement_group: None,
             platform_placed,
+            port_forward: None,
+            port_forward_allowed: None,
             storage_class: None,
             storage_size: storage_size.into(),
             version: version.into(),
@@ -104,10 +126,13 @@ impl crate::models::codec::Decode for ManagedPostgresqlCrdSpecResponse {
         let field_11 = fields.required("instances")?;
         let field_12 = fields.optional("memory_limit")?;
         let field_13 = fields.optional("memory_request")?;
-        let field_14 = fields.required("platform_placed")?;
-        let field_15 = fields.optional("storage_class")?;
-        let field_16 = fields.required("storage_size")?;
-        let field_17 = fields.required("version")?;
+        let field_14 = fields.optional("placement_group")?;
+        let field_15 = fields.required("platform_placed")?;
+        let field_16 = fields.optional("port_forward")?;
+        let field_17 = fields.optional("port_forward_allowed")?;
+        let field_18 = fields.optional("storage_class")?;
+        let field_19 = fields.required("storage_size")?;
+        let field_20 = fields.required("version")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_retention: field_0,
@@ -124,10 +149,13 @@ impl crate::models::codec::Decode for ManagedPostgresqlCrdSpecResponse {
             instances: field_11,
             memory_limit: field_12,
             memory_request: field_13,
-            platform_placed: field_14,
-            storage_class: field_15,
-            storage_size: field_16,
-            version: field_17,
+            placement_group: field_14,
+            platform_placed: field_15,
+            port_forward: field_16,
+            port_forward_allowed: field_17,
+            storage_class: field_18,
+            storage_size: field_19,
+            version: field_20,
             extra: rest,
         })
     }
@@ -156,7 +184,10 @@ impl crate::models::codec::Encode for ManagedPostgresqlCrdSpecResponse {
         out.put("instances", &self.instances)?;
         crate::models::codec::put_some(out, "memory_limit", &self.memory_limit)?;
         crate::models::codec::put_some(out, "memory_request", &self.memory_request)?;
+        crate::models::codec::put_some(out, "placement_group", &self.placement_group)?;
         out.put("platform_placed", &self.platform_placed)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
+        crate::models::codec::put_some(out, "port_forward_allowed", &self.port_forward_allowed)?;
         crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
         out.put("storage_size", &self.storage_size)?;
         out.put("version", &self.version)?;

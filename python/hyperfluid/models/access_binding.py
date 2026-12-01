@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+from datetime import datetime
 from uuid import UUID
 
 from ..serialization import BaseModel
@@ -30,6 +31,9 @@ class AccessBinding(BaseModel):
     principal_type: str
     """`"user"` | `"service_account"`."""
 
+    expires_at: datetime | None = None
+    """When set, the binding is temporary and ends at this instant."""
+
     inherited: bool | None = None
     """`true` when the binding is not attached to exactly this resource but
     reaches it through inheritance — an org-wide grant, an ancestor folder,
@@ -54,3 +58,6 @@ class AccessBinding(BaseModel):
 
     scope_path: str | None = None
     """The resource path the binding is scoped to (matches the query `scope_path`)."""
+
+    source_request_id: UUID | None = None
+    """The access request (ADR-0077) that produced the binding, if any."""

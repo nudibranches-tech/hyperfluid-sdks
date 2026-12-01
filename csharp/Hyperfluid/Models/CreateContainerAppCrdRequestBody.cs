@@ -142,11 +142,33 @@ public sealed partial record CreateContainerAppCrdRequestBody
     public IReadOnlyList<PersistenceInput>? Persistence { get; init; }
 
     /// <summary>
+    /// The placement group to run in (ADR-0070), <c>shared-pool</c> included: id
+    /// from <c>GET .../placement-groups?product=ContainerApp</c>. Absent takes the
+    /// defaults, resolved by the platform when the app is created and never
+    /// written into the app. A group that does not exist or that the
+    /// organization may not use is refused with 422
+    /// <c>PLACEMENT_GROUP_NOT_USABLE</c>; a volume that would land on storage not
+    /// serving the group with 422 <c>STORAGE_NOT_SERVING</c>.
+    /// </summary>
+    [JsonPropertyName("placement_group")]
+    public string? PlacementGroup { get; init; }
+
+    /// <summary>
     /// **Deprecated — use <c>ports</c>.** With <c>ports</c> omitted, it becomes the
     /// app's single <c>http</c> port; it is never written to the CR itself.
     /// </summary>
     [JsonPropertyName("port")]
     public int? Port { get; init; }
+
+    /// <summary>
+    /// Port forwarding (ADR-0062): <c>true</c> lets principals holding
+    /// <c>container_app:port_forward</c> on this app open tunnels to its TCP ports
+    /// with <c>hfctl port-forward app/&lt;slug&gt; &lt;port&gt;</c>. Omit, or <c>false</c>, to keep
+    /// it off. <c>true</c> is refused with 403 <c>PORT_FORWARD_DISABLED</c> while the
+    /// platform administrator keeps the <c>container_apps_port_forward</c> rule off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
 
     /// <summary>
     /// Ports the container listens on. When present this replaces <c>port</c>.
@@ -226,7 +248,9 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
+        && global::Hyperfluid.Equality.Equal(PlacementGroup, other.PlacementGroup)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(Ports, other.Ports)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
         && global::Hyperfluid.Equality.Equal(ResourceMode, other.ResourceMode)
@@ -262,7 +286,9 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlacementGroup));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(Ports));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceMode));

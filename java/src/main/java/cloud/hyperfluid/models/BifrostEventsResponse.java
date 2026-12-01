@@ -40,7 +40,7 @@ public final class BifrostEventsResponse {
     private JsonField<String> nextCursor = JsonField.missing();
 
     @JsonProperty("range")
-    private MetricsRange range;
+    private String range;
 
     @JsonProperty("start")
     private Long start;
@@ -111,11 +111,12 @@ public final class BifrostEventsResponse {
     }
 
     /**
-     * The {@code range} property.
+     * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, never null
      */
-    public MetricsRange range() {
+    public String range() {
         return Utils.required(range, "range");
     }
 
@@ -192,7 +193,7 @@ public final class BifrostEventsResponse {
         private Long end;
         private List<BifrostEventDto> events;
         private JsonField<String> nextCursor = JsonField.missing();
-        private MetricsRange range;
+        private String range;
         private Long start;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -246,12 +247,13 @@ public final class BifrostEventsResponse {
         }
 
         /**
-         * The {@code range} property.
+         * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from
+         * </code>/<code>to</code>.
          *
          * @param range the value
          * @return this builder
          */
-        public Builder range(MetricsRange range) {
+        public Builder range(String range) {
             this.range = range;
             return this;
         }

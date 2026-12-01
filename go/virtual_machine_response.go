@@ -25,6 +25,8 @@ type VirtualMachineResponse struct {
 
 	Description *string `json:"description,omitempty"`
 
+	Desktop *VirtualMachineDesktopResponse `json:"desktop,omitempty"`
+
 	Disk string `json:"disk"`
 
 	// The volumes attached as extra disks, in the order the operator reports
@@ -57,6 +59,8 @@ type VirtualMachineResponse struct {
 
 	Phase *string `json:"phase,omitempty"`
 
+	Placement *WorkloadPlacementView `json:"placement,omitempty"`
+
 	// Whether the owner turned port forwarding on for this VM
 	// (`spec.portForward`, ADR-0062), as the operator last reported it.
 	// Tunnels open only while the platform's rules allow them too. Absent
@@ -84,6 +88,13 @@ type VirtualMachineResponse struct {
 
 	VmiName *string `json:"vmi_name,omitempty"`
 
+	// Whether the root disk is backed up (`spec.volumeBackup`). Set by the single-VM read only;
+	// `null` elsewhere or when the resource could not be read.
+	VolumeBackupEnabled *bool `json:"volume_backup_enabled,omitempty"`
+
+	// The backup target (its name) the root disk's points go to, `null` for the platform's.
+	VolumeBackupTarget *string `json:"volume_backup_target,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -99,7 +110,7 @@ func (v *VirtualMachineResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "network", "organization_id", "phase", "port_forward", "port_forward_allowed", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name")
+	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "desktop", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "network", "organization_id", "phase", "placement", "port_forward", "port_forward_allowed", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

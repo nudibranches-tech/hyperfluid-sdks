@@ -11,9 +11,25 @@ namespace Hyperfluid;
 /// <summary>Query and header parameters of <see cref="TokenUsageApi.ListByModelAsync"/>.</summary>
 public sealed record TokenUsageListByModelOptions
 {
-    /// <summary>The <c>range</c> query parameter.</summary>
+    /// <summary>
+    /// Trailing window ending now. Not combined with <c>from</c>/<c>to</c>.
+    /// </summary>
     public MetricsRange? Range { get; init; }
 
-    /// <summary>The <c>source</c> query parameter.</summary>
+    /// <summary>
+    /// Start of the window, RFC 3339. Given with <c>to</c>.
+    /// </summary>
+    public DateTimeOffset? From { get; init; }
+
+    /// <summary>
+    /// End of the window (exclusive), RFC 3339, after <c>from</c>. The window is fitted
+    /// (read up to now, its newest 400 days) and echoed by the answer.
+    /// </summary>
+    public DateTimeOffset? To { get; init; }
+
+    /// <summary>
+    /// Force a store. Without it, the live one answers when it still holds the
+    /// whole window, the hourly rollup otherwise.
+    /// </summary>
     public UsageSource? Source { get; init; }
 }

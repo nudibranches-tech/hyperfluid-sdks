@@ -80,6 +80,8 @@ type ManagedPostgresqlResponse struct {
 
 	Phase *string `json:"phase,omitempty"`
 
+	Placement *WorkloadPlacementView `json:"placement,omitempty"`
+
 	ReadEndpoint *string `json:"read_endpoint,omitempty"`
 
 	ReadyInstances int32 `json:"ready_instances"`
@@ -114,7 +116,7 @@ func (v *ManagedPostgresqlResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "archive_interval_seconds", "backup_policy", "backup_schedule", "backup_schedule_suspend", "backup_schedule_target", "conditions", "configuration", "created_at", "current_primary", "database_name", "description", "earlier_recovery_windows", "engine", "external_endpoint", "first_recoverability_point", "harbor_id", "id", "instances", "last_failed_backup_time", "last_successful_backup_time", "name", "node_tier", "organization_id", "phase", "read_endpoint", "ready_instances", "slug", "source", "storage_size", "tags", "updated_at", "version", "write_endpoint")
+	v.ExtraFields = extraFields(fields, "archive_interval_seconds", "backup_policy", "backup_schedule", "backup_schedule_suspend", "backup_schedule_target", "conditions", "configuration", "created_at", "current_primary", "database_name", "description", "earlier_recovery_windows", "engine", "external_endpoint", "first_recoverability_point", "harbor_id", "id", "instances", "last_failed_backup_time", "last_successful_backup_time", "name", "node_tier", "organization_id", "phase", "placement", "read_endpoint", "ready_instances", "slug", "source", "storage_size", "tags", "updated_at", "version", "write_endpoint")
 	return nil
 }
 

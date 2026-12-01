@@ -4,16 +4,19 @@ use super::metric_panel_dto::MetricPanelDto;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ResourceMetricsResponse {
+    /// End of the window read, unix seconds.
     pub end: i64,
 
     pub panels: Vec<MetricPanelDto>,
 
+    /// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
     pub range: String,
 
     pub resource_id: String,
 
     pub resource_type: String,
 
+    /// Start of the window read, unix seconds.
     pub start: i64,
 
     pub step_seconds: i64,

@@ -85,6 +85,10 @@ public final class RedTeamRunFailure implements ToQueryParam {
     public static final RedTeamRunFailure BUNDLE_REJECTED =
             new RedTeamRunFailure("bundle_rejected", Value.BUNDLE_REJECTED);
 
+    /** The value {@code "organization_suspended"}. */
+    public static final RedTeamRunFailure ORGANIZATION_SUSPENDED =
+            new RedTeamRunFailure("organization_suspended", Value.ORGANIZATION_SUSPENDED);
+
     /** The value {@code "cr_create_failed"}. */
     public static final RedTeamRunFailure CR_CREATE_FAILED =
             new RedTeamRunFailure("cr_create_failed", Value.CR_CREATE_FAILED);
@@ -112,6 +116,7 @@ public final class RedTeamRunFailure implements ToQueryParam {
                     Map.entry("bundle_missing", BUNDLE_MISSING),
                     Map.entry("bundle_too_large", BUNDLE_TOO_LARGE),
                     Map.entry("bundle_rejected", BUNDLE_REJECTED),
+                    Map.entry("organization_suspended", ORGANIZATION_SUSPENDED),
                     Map.entry("cr_create_failed", CR_CREATE_FAILED),
                     Map.entry("run_lost", RUN_LOST));
 
@@ -235,6 +240,8 @@ public final class RedTeamRunFailure implements ToQueryParam {
         BUNDLE_TOO_LARGE,
         /** The {@code BUNDLE_REJECTED} constant. */
         BUNDLE_REJECTED,
+        /** The {@code ORGANIZATION_SUSPENDED} constant. */
+        ORGANIZATION_SUSPENDED,
         /** The {@code CR_CREATE_FAILED} constant. */
         CR_CREATE_FAILED,
         /** The {@code RUN_LOST} constant. */
@@ -277,6 +284,8 @@ public final class RedTeamRunFailure implements ToQueryParam {
         BUNDLE_TOO_LARGE,
         /** The {@code BUNDLE_REJECTED} constant. */
         BUNDLE_REJECTED,
+        /** The {@code ORGANIZATION_SUSPENDED} constant. */
+        ORGANIZATION_SUSPENDED,
         /** The {@code CR_CREATE_FAILED} constant. */
         CR_CREATE_FAILED,
         /** The {@code RUN_LOST} constant. */
