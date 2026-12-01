@@ -27875,6 +27875,3252 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_profiles",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Team profiles and the caller's personal ones",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeProfileResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_create_profile",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCodeProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Profile created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeProfileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A team profile needs code_profile:create; a personal one code_session:update",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A profile of that name exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_get_profile",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "Profile name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeProfileResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such profile the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_update_profile",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "Profile name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCodeProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Profile replaced; running sessions pick it up at their next reconcile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeProfileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such profile the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_delete_profile",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "Profile name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Profile deleted; sessions pinned to it fail at their next reconcile"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such profile the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_sessions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CodeSessionScope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Registered sessions the caller may see, newest activity first; with `mine` and `all`, also the caller's sessions the operator could not register (`unregistered`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeSessionSummary"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_create_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCodeSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Session started, owned by the caller (a member or a service account); its prompt waits until the sandbox is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid repositories, credential, profile, model or attachment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`auto` on a Red Team hand-off (`SECURITY_REVIEW_ASKS`), or a service account owner on a profile that runs as another account (`RUN_AS_MISMATCH`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/by-name/{name}": {
+      "delete": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_delete_unregistered_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Environment's organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The `CodeSession` name of a session listed as `unregistered`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Session deleted with its sandbox"
+          },
+          "403": {
+            "description": "The caller lacks `code_session:update` on its own session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No unregistered session of the caller's by that name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/by-name/{name}/retry": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_retry_unregistered_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Environment's organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The `CodeSession` name of a session listed as `unregistered`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Retry requested: the operator registers the session again from scratch"
+          },
+          "403": {
+            "description": "The caller lacks `code_session:update` on its own session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No unregistered session of the caller's by that name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The session has not failed (`SESSION_NOT_FAILED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_get_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id (`status.consoleSession.id`)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSessionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_delete_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Session deleted with its sandbox"
+          },
+          "403": {
+            "description": "Only the owner, or an environment owner, deletes a session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_update_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCodeSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Session updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid title, or a repository to add that is invalid, already listed, past the 10 a session takes, or without a credential serving its host",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner changes a session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`auto` on a security review (`SECURITY_REVIEW_ASKS`), or the session changed while repositories were added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/abort": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_abort",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The running turn was stopped (or none ran); the next waiting message, when it can go back to the composer, is taken out of the queue and returned (one the agent already holds stays)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeAbortResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner aborts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/agents": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_agents",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Primary agents (Build, Plan…)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentMode"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/changes": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_changes",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "repository",
+            "in": "query",
+            "description": "The repository name; absent = the primary (first) one.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One repository's working branch against the default branch it forked from, uncommitted work included",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeChanges"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is asleep or starting (`SESSION_NOT_READY`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/commands": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_commands",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Slash commands and skills of the session's agent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeSlashCommand"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/compact": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_compact",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The conversation was summarized to free context"
+          },
+          "403": {
+            "description": "Only the owner compacts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The engine could not summarize; `code` is COMPACTION_CONTEXT_TOO_LARGE or COMPACTION_FAILED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/context": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_context",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Context window use of the conversation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeContextUsage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/file": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_read_file",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path relative to the repository (empty = its root).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "repository",
+            "in": "query",
+            "description": "The repository name. Absent = `/workspace` (every clone, credential\nfiles left out) for the owner; the primary clone for anyone else, or,\nin a scratch session, `/workspace` without its hidden paths.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A file's content, read-only, read in the sandbox after resolving its symlinks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeFileContent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session or file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is asleep or starting (`SESSION_NOT_READY`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/files": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_files",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path relative to the repository (empty = its root).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "repository",
+            "in": "query",
+            "description": "The repository name. Absent = `/workspace` (every clone, credential\nfiles left out) for the owner; the primary clone for anyone else, or,\nin a scratch session, `/workspace` without its hidden paths.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The entries of one directory of the repository's clone, or of `/workspace` for its owner (credential files left out)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeFileEntry"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/fork": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_fork_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session to fork",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForkCodeSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The fork, the caller's own: the source's conversation and repository list, in a fresh workspace on the caller's profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A profile the caller cannot use",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`auto` on the fork of a security review (`SECURITY_REVIEW_ASKS`), or the source's sandbox is not running (`SESSION_NOT_READY`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/messages": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_messages",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The conversation, oldest first (empty before the first prompt is delivered)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeMessage"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is asleep or starting (`SESSION_NOT_READY`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_send_message",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeSendMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Sent; or, with `queued`, pending: steered into the running turn (the agent reads it at its next step), or waiting for the sandbox (which the request wakes) or for the end of the turn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSendMessageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Empty message, invalid model or attachment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner prompts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/messages/{mid}/parts/{pid}/content": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_get_part_content",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "mid",
+            "in": "path",
+            "description": "opencode message id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pid",
+            "in": "path",
+            "description": "opencode part id of a `file` part",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Attachment bytes (images inline, anything else as a download)",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "404": {
+            "description": "No such session, message or embedded part",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/network": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_session_network",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "since_secs",
+            "in": "query",
+            "description": "Lookback of `blocked`, in seconds. Default 900, at most 3600.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The sandbox's network access and its refused destinations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSessionNetwork"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The session's sandbox profile was deleted or recreated (`PROFILE_UNAVAILABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/permissions": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_permissions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pending tool permission prompts, sub-agents included",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PendingPermission"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/permissions/{rid}/reply": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_reply_permission",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "description": "opencode permission request id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PermissionReplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Answer forwarded"
+          },
+          "400": {
+            "description": "The prompt is no longer pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/ports": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_session_preview_ports",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The ports a server in the sandbox answers HTTP on right now, ascending; `declared` is always false (a session declares none). Empty when nothing listens and when the sandbox's port daemon cannot be reached; `skipped` says why a listening port is not offered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewPortsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner previews",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is asleep or starting (`SESSION_NOT_READY`) or has no IP yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/preview-authorize/{port}": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_authorize_session_preview",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "port",
+            "in": "path",
+            "description": "A port the sandbox is serving on: detected listening, not reserved, 1024 or above",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Capability granted: either as the cookie on this response, or as a `handoff_url` to spend on the preview host",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizePreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The port is not currently detected, or is reserved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner previews, a service account cannot, or the organization's audit posture blocks previews",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is asleep or starting (`SESSION_NOT_READY`) or has no IP yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/pull-request": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_open_pull_request",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodePullRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The uncommitted work was committed, the working branch pushed and the pull request opened; its URL is kept as the session's `pull_request_url`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodePullRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A scratch session (no repository), or the forge rejected the pull request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner opens a pull request, or the forge refused the session's credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is asleep or starting (`SESSION_NOT_READY`), the clone is not on the working branch, its origin is not the session's repository (`origin_mismatch`), or a pull request is already open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The sandbox command or the forge call failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/questions": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_questions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pending `question`-tool prompts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PendingQuestion"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/questions/{rid}/reject": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_reject_question",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "description": "opencode question request id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Question dismissed"
+          },
+          "400": {
+            "description": "The question is no longer pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/questions/{rid}/reply": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_reply_question",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "description": "opencode question request id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionReplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Answers forwarded; the blocked turn resumes"
+          },
+          "400": {
+            "description": "The question is no longer pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue": {
+      "get": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_list_queue",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The messages not in the transcript yet: those the agent already holds (`steered`), then those waiting, in delivery order (abandoned ones included, flagged `failed`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CodeQueuedMessage"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}": {
+      "delete": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_delete_queued_message",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "queue_id",
+            "in": "path",
+            "description": "Queued message id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The message will not be sent"
+          },
+          "403": {
+            "description": "Only the owner prompts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see, or the message was delivered or deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The message is being delivered (`QUEUED_MESSAGE_LOCKED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_edit_queued_message",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "queue_id",
+            "in": "path",
+            "description": "Queued message id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeEditQueuedMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "The text was replaced"
+          },
+          "400": {
+            "description": "Nothing would be left to send",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner prompts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see, or the message was delivered or deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The message is being delivered, or failed (`QUEUED_MESSAGE_LOCKED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/next": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_send_queued_message_next",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "queue_id",
+            "in": "path",
+            "description": "Queued message id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The message is the next one delivered, once the running turn ends"
+          },
+          "403": {
+            "description": "Only the owner prompts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see, or the message was delivered or deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The message is being delivered, or failed (`QUEUED_MESSAGE_LOCKED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue/{queue_id}/steer": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_steer_queued_message",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "queue_id",
+            "in": "path",
+            "description": "Queued message id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The message joined the running turn (its text and files only: a model, effort or agent choice waits for the next turn)"
+          },
+          "400": {
+            "description": "A slash command cannot join a running turn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner prompts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see, or the message was delivered or deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The sandbox is not running (`SESSION_NOT_READY`), or the message is being delivered or failed (`QUEUED_MESSAGE_LOCKED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry": {
+      "post": {
+        "tags": [
+          "Code"
+        ],
+        "operationId": "code_retry_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Environment id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "description": "Session id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retry requested: the operator clears the failure and restarts the sandbox on the same workspace",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSessionResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only the owner retries a session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The session has not failed (`SESSION_NOT_FAILED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks": {
       "get": {
         "tags": [
@@ -32432,6 +35678,95 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff": {
+      "get": {
+        "tags": [
+          "Red Team"
+        ],
+        "operationId": "get_red_team_finding_code_handoff",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "finding_id",
+            "in": "path",
+            "description": "The record (`RedTeamFindingResponse.id`), not its identity.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedTeamCodeHandoffResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Needs red_team:findings_read or the requester exception; or refused by the red_team_fix_handoff rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such run or finding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A rejected record",
             "content": {
               "application/json": {
                 "schema": {
@@ -70529,6 +73864,25 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A member acted on a Code session they do not own (ADR-0074): an\nenvironment owner deleting it, a teammate forking it. Ids and the\naction only; the actor is the enclosing request's `oauth_id`.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/CodeSessionActionLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "code_session_action"
+                ]
+              }
+            }
           }
         ]
       },
@@ -70603,7 +73957,8 @@
           "access_request_platform_approved",
           "approval_rule_changed",
           "temporary_grant_expired",
-          "direct_access_change_bypassed_rule"
+          "direct_access_change_bypassed_rule",
+          "code_session_action"
         ]
       },
       "AuditLogFreshness": {
@@ -73153,6 +76508,288 @@
           }
         }
       },
+      "CodeAbortResponse": {
+        "type": "object",
+        "description": "What a Stop answers.",
+        "properties": {
+          "returned_message": {
+            "$ref": "#/components/schemas/CodeQueuedMessage",
+            "nullable": true
+          }
+        }
+      },
+      "CodeAgentEvent": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CodeAgentEventBody"
+          },
+          {
+            "type": "object",
+            "required": [
+              "v"
+            ],
+            "properties": {
+              "v": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Schema version of the event.",
+                "minimum": 0
+              }
+            }
+          }
+        ],
+        "description": "One event of a Code session's socket."
+      },
+      "CodeAgentEventBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "The stream (re)connected: anything missed in between is read again.",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "connected"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A turn started running.",
+            "required": [
+              "session_id",
+              "type"
+            ],
+            "properties": {
+              "session_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "turn_started"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A turn stopped running.",
+            "required": [
+              "session_id",
+              "type"
+            ],
+            "properties": {
+              "session_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "turn_ended"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A turn failed.",
+            "required": [
+              "session_id",
+              "message",
+              "type"
+            ],
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "What went wrong, empty when the engine did not say."
+              },
+              "session_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "turn_failed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The transcript changed. `streaming` is true while the agent is writing.",
+            "required": [
+              "session_id",
+              "streaming",
+              "type"
+            ],
+            "properties": {
+              "session_id": {
+                "type": "string"
+              },
+              "streaming": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "transcript_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A permission prompt appeared or was answered.",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "permission_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A question appeared or was answered.",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "question_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The files changed.",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "changes_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The session's phase, setup or clones changed.",
+            "required": [
+              "phase",
+              "suspended",
+              "repositories",
+              "type"
+            ],
+            "properties": {
+              "message": {
+                "type": "string",
+                "nullable": true
+              },
+              "phase": {
+                "type": "string"
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodeEventRepository"
+                }
+              },
+              "setup": {
+                "$ref": "#/components/schemas/CodeEventSetup",
+                "nullable": true
+              },
+              "suspended": {
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "session_updated"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The console could not follow the agent's stream. The browser keeps\ntrying either way: quickly after a transient error, and once a minute\nafter a fatal one.",
+            "required": [
+              "message",
+              "fatal",
+              "type"
+            ],
+            "properties": {
+              "fatal": {
+                "type": "boolean"
+              },
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "error"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "What happened. `session_id` names the agent session an event belongs to: a\nsub-agent runs in a child session of the conversation's one."
+      },
+      "CodeAlwaysAllowedDto": {
+        "type": "string",
+        "description": "What the sandbox reaches whatever its profile says.",
+        "enum": [
+          "ai_gateway",
+          "platform_api",
+          "git_host"
+        ]
+      },
+      "CodeBlockedDestination": {
+        "type": "object",
+        "description": "A destination the sandbox's egress policy refused.",
+        "required": [
+          "destination",
+          "count",
+          "last_seen"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "destination": {
+            "type": "string",
+            "description": "A host name when DNS revealed it, else an address or a Cilium\nidentity."
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
+      },
       "CodeChange": {
         "type": "object",
         "required": [
@@ -73168,6 +76805,1280 @@
           }
         },
         "additionalProperties": false
+      },
+      "CodeChangedFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "status",
+          "additions",
+          "deletions"
+        ],
+        "properties": {
+          "additions": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "deletions": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`added`, `deleted` or `modified`."
+          }
+        }
+      },
+      "CodeChanges": {
+        "type": "object",
+        "description": "The working branch against the base it started from, uncommitted work\nincluded.",
+        "required": [
+          "files",
+          "diff"
+        ],
+        "properties": {
+          "diff": {
+            "type": "string",
+            "description": "Unified diff of every file, capped by opencode."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeChangedFile"
+            }
+          }
+        }
+      },
+      "CodeCommandKind": {
+        "type": "string",
+        "enum": [
+          "command",
+          "skill"
+        ]
+      },
+      "CodeContextUsage": {
+        "type": "object",
+        "description": "How much of the model's context the conversation uses, from the last\nassistant message's tokens.",
+        "required": [
+          "used_tokens",
+          "input",
+          "output",
+          "reasoning",
+          "cache_read",
+          "cache_write"
+        ],
+        "properties": {
+          "cache_read": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "cache_write": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "cost": {
+            "type": "number",
+            "format": "double",
+            "description": "Cost of the conversation so far, in USD, when reported.",
+            "nullable": true
+          },
+          "input": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "limit_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The model's context window, when known.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "description": "The model of the last assistant message, `<provider>/<model>`.",
+            "nullable": true
+          },
+          "output": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "reasoning": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "used_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "input + cache read + output + reasoning.",
+            "minimum": 0
+          }
+        }
+      },
+      "CodeEditQueuedMessageRequest": {
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "The new text; it replaces the old one whole."
+          }
+        }
+      },
+      "CodeEventRepository": {
+        "type": "object",
+        "description": "One repository's clone.",
+        "required": [
+          "name",
+          "branch",
+          "cloned"
+        ],
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "cloned": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeEventSetup": {
+        "type": "object",
+        "description": "The state of a session's setup script.",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeFileContent": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind",
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "The text, or base64 for a binary file."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`text`, `binary`, or `too_large` (over 4 MiB: no content)."
+          },
+          "mime_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeFileEntry": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "is_dir",
+          "ignored"
+        ],
+        "properties": {
+          "ignored": {
+            "type": "boolean",
+            "description": "Ignored by the repository's `.gitignore`."
+          },
+          "is_dir": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeHandoffInput": {
+        "type": "object",
+        "description": "The finding a new session is handed (`…/red-team/runs/{run_id}/findings/{finding_id}`).",
+        "required": [
+          "run_id",
+          "finding_id"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The record (`RedTeamFindingResponse.id`), not its identity."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CodeMessage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/NormalizedMessage"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "author": {
+                "$ref": "#/components/schemas/CodeMessageAuthor",
+                "nullable": true
+              }
+            }
+          }
+        ],
+        "description": "A message of the session's conversation: opencode's, normalized, plus who\nsent it. `author` is absent on assistant messages and on user messages the\nconsole did not send (a slash command, a terminal client)."
+      },
+      "CodeMessageAuthor": {
+        "type": "object",
+        "description": "The member who sent a user message.",
+        "required": [
+          "user_id",
+          "display_name"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeModelOption": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "provider",
+          "provider_name",
+          "attachment",
+          "tool_call",
+          "efforts",
+          "is_default"
+        ],
+        "properties": {
+          "attachment": {
+            "type": "boolean",
+            "description": "Accepts image attachments."
+          },
+          "context": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true
+          },
+          "default_effort": {
+            "type": "string",
+            "description": "The effort opencode uses when none is sent, when it declares one.",
+            "nullable": true
+          },
+          "efforts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Reasoning-effort levels the model declares (opencode `variants`);\nempty = no effort menu."
+          },
+          "id": {
+            "type": "string",
+            "description": "`<opencode provider id>/<model id>`, what `model` takes."
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "output": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Most tokens the model writes in one reply, when known.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "provider": {
+            "$ref": "#/components/schemas/CodeModelProvider"
+          },
+          "provider_name": {
+            "type": "string",
+            "description": "Provider display name as opencode reports it."
+          },
+          "reasoning_kind": {
+            "$ref": "#/components/schemas/ReasoningKind",
+            "nullable": true
+          },
+          "tool_call": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CodeModelProvider": {
+        "type": "string",
+        "enum": [
+          "gateway",
+          "openrouter"
+        ]
+      },
+      "CodeNetworkAccessDto": {
+        "type": "string",
+        "enum": [
+          "none",
+          "limited"
+        ]
+      },
+      "CodeNetworkDto": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/CodeNetworkAccessDto",
+            "nullable": true
+          },
+          "allowed_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "package_managers": {
+            "type": "boolean",
+            "description": "`limited` only; absent = on.",
+            "nullable": true
+          }
+        }
+      },
+      "CodeOwnerDto": {
+        "type": "object",
+        "description": "A principal: a member named by email, or a service account by its name.",
+        "required": [
+          "kind",
+          "name"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "What the UI shows; absent when the console could not resolve it.",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CodePrincipalKindDto"
+          },
+          "name": {
+            "type": "string",
+            "description": "The member's email, or the service account's name."
+          }
+        }
+      },
+      "CodePermissionModeDto": {
+        "type": "string",
+        "description": "What the agent does without asking the owner.",
+        "enum": [
+          "auto",
+          "ask"
+        ]
+      },
+      "CodePrincipalKindDto": {
+        "type": "string",
+        "description": "Who a session or a personal profile belongs to.",
+        "enum": [
+          "user",
+          "service_account"
+        ]
+      },
+      "CodeProfileResponse": {
+        "type": "object",
+        "required": [
+          "name",
+          "display_name",
+          "sharing",
+          "network",
+          "variables",
+          "secrets",
+          "can_edit"
+        ],
+        "properties": {
+          "can_edit": {
+            "type": "boolean",
+            "description": "The caller may edit and delete it."
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "docker": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "idle_timeout_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "network": {
+            "$ref": "#/components/schemas/CodeNetworkDto"
+          },
+          "openrouter_key": {
+            "$ref": "#/components/schemas/CodeSecretRefDto",
+            "nullable": true
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CodeOwnerDto",
+            "nullable": true
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeSecretVariableDto"
+            }
+          },
+          "service_account": {
+            "type": "string",
+            "description": "The service account (by name) sessions run as; absent = one per\nsession.",
+            "nullable": true
+          },
+          "setup_script": {
+            "type": "string",
+            "nullable": true
+          },
+          "sharing": {
+            "$ref": "#/components/schemas/CodeProfileSharingDto"
+          },
+          "size": {
+            "$ref": "#/components/schemas/CodeSandboxSizeDto",
+            "nullable": true
+          },
+          "skill_registries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillRegistryRefDto"
+            },
+            "description": "The registries the profile's sessions mount.",
+            "nullable": true
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeVariableDto"
+            }
+          }
+        }
+      },
+      "CodeProfileSharingDto": {
+        "type": "string",
+        "enum": [
+          "team",
+          "personal"
+        ]
+      },
+      "CodePullRequestRequest": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "nullable": true
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Open it as a draft (GitHub draft; `Draft:` title on GitLab, `WIP:` on\nForgejo).",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "The repository name; absent = the primary (first) one.",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Defaults to the session title. Also the message of the commit that\ntakes the uncommitted work.",
+            "nullable": true
+          }
+        }
+      },
+      "CodePullRequestResponse": {
+        "type": "object",
+        "required": [
+          "repository",
+          "url",
+          "branch"
+        ],
+        "properties": {
+          "branch": {
+            "type": "string",
+            "description": "The working branch that was pushed."
+          },
+          "number": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeQueueWait": {
+        "type": "string",
+        "description": "Why a queued message is not sent yet.",
+        "enum": [
+          "environment",
+          "turn_end"
+        ]
+      },
+      "CodeQueuedAttachment": {
+        "type": "object",
+        "description": "An attachment of a queued message: its type and name, never its bytes.",
+        "required": [
+          "mime"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "nullable": true
+          },
+          "mime": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeQueuedMessage": {
+        "type": "object",
+        "description": "A message pending in the session's queue: waiting to be sent, or held by\nthe agent, which reads it at its next step.",
+        "required": [
+          "id",
+          "content",
+          "attachments",
+          "author",
+          "created_at",
+          "steered",
+          "can_steer",
+          "failed"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string",
+            "nullable": true
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeQueuedAttachment"
+            }
+          },
+          "author": {
+            "$ref": "#/components/schemas/CodeMessageAuthor"
+          },
+          "can_steer": {
+            "type": "boolean",
+            "description": "\"Send now\" can join it to the running turn."
+          },
+          "command": {
+            "type": "string",
+            "description": "A slash command that runs with `content` as arguments.",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "description": "The text as it will be sent, line comments included."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "effort": {
+            "type": "string",
+            "nullable": true
+          },
+          "failed": {
+            "type": "boolean",
+            "description": "Refused or out of delivery attempts: it will not be sent, and can\nonly be deleted."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_error": {
+            "type": "string",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "steered": {
+            "type": "boolean",
+            "description": "The agent holds it and reads it at its next step: it then moves to the\ntranscript. It can no longer be edited, deleted or reordered."
+          },
+          "wait": {
+            "$ref": "#/components/schemas/CodeQueueWait",
+            "nullable": true
+          }
+        }
+      },
+      "CodeRepositoryDto": {
+        "type": "object",
+        "description": "One repository of a session, cloned into `/workspace/<name>`.",
+        "required": [
+          "name",
+          "provider",
+          "url",
+          "cloned"
+        ],
+        "properties": {
+          "base_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "branch": {
+            "type": "string",
+            "description": "The working branch; absent until the operator generated it.",
+            "nullable": true
+          },
+          "cloned": {
+            "type": "boolean",
+            "description": "The sandbox reported the clone on its working branch."
+          },
+          "credential": {
+            "$ref": "#/components/schemas/CodeSecretRefDto",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The clone directory and the key of the per-repository routes."
+          },
+          "provider": {
+            "$ref": "#/components/schemas/CodeRepositoryProviderDto"
+          },
+          "pull_request_title": {
+            "type": "string",
+            "description": "Its title, when the agent or the console recorded one.",
+            "nullable": true
+          },
+          "pull_request_url": {
+            "type": "string",
+            "description": "The last pull request opened from its working branch.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeRepositoryInput": {
+        "type": "object",
+        "required": [
+          "provider",
+          "url"
+        ],
+        "properties": {
+          "base_ref": {
+            "type": "string",
+            "description": "Branch to start from; absent = the remote default.",
+            "nullable": true
+          },
+          "credential": {
+            "$ref": "#/components/schemas/CodeSecretRefDto",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The clone directory, a DNS label unique in the session; absent =\nderived from the URL's last segment.",
+            "nullable": true
+          },
+          "provider": {
+            "$ref": "#/components/schemas/CodeRepositoryProviderDto"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeRepositoryProviderDto": {
+        "type": "string",
+        "enum": [
+          "github",
+          "gitlab",
+          "forgejo"
+        ]
+      },
+      "CodeSandboxSizeDto": {
+        "type": "string",
+        "enum": [
+          "small",
+          "medium",
+          "large"
+        ]
+      },
+      "CodeSecretRefDto": {
+        "type": "object",
+        "description": "A secret of the organization's secret manager, by name.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/CodeSecretScopeDto",
+            "nullable": true
+          }
+        }
+      },
+      "CodeSecretScopeDto": {
+        "type": "string",
+        "enum": [
+          "organization",
+          "owner"
+        ]
+      },
+      "CodeSecretVariableDto": {
+        "type": "object",
+        "description": "An environment variable read from a secret; the value is never echoed.",
+        "required": [
+          "name",
+          "secret"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "secret": {
+            "$ref": "#/components/schemas/CodeSecretRefDto"
+          }
+        }
+      },
+      "CodeSendMessageRequest": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "nullable": true
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageAttachment"
+            }
+          },
+          "command": {
+            "type": "string",
+            "description": "A `command`-kind slash command to run with `content` as arguments.",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "description": "The prompt, or the arguments of `command`. May be empty when\nattachments are present."
+          },
+          "effort": {
+            "type": "string",
+            "nullable": true
+          },
+          "handed_back": {
+            "type": "boolean",
+            "description": "The composer sends again a message Stop handed back to it. Sent to an\nidle agent, it goes before the messages still waiting in the queue."
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CodeSendMessageResponse": {
+        "type": "object",
+        "required": [
+          "queued"
+        ],
+        "properties": {
+          "queued": {
+            "type": "boolean",
+            "description": "The message is pending in the session's queue, not in the transcript\nyet: the agent is running a turn and reads it at its next step, or it\nwaits for the end of the turn (a slash command, a change of model or\nagent) or for the sandbox (asleep or starting; the request also woke\nit)."
+          }
+        }
+      },
+      "CodeSessionAccessDto": {
+        "type": "object",
+        "description": "What the caller may do on this session.",
+        "required": [
+          "can_read_transcript",
+          "can_prompt",
+          "can_manage",
+          "can_delete",
+          "can_fork"
+        ],
+        "properties": {
+          "can_delete": {
+            "type": "boolean"
+          },
+          "can_fork": {
+            "type": "boolean"
+          },
+          "can_manage": {
+            "type": "boolean",
+            "description": "Rename, share, suspend, open a pull request or a terminal."
+          },
+          "can_prompt": {
+            "type": "boolean",
+            "description": "Prompt, answer permissions and questions, abort, compact."
+          },
+          "can_read_transcript": {
+            "type": "boolean",
+            "description": "Read the conversation, files and changes, and follow the events."
+          }
+        }
+      },
+      "CodeSessionActionLog": {
+        "type": "object",
+        "description": "Audit payload for a write on a Code session by someone other than its\nowner (ADR-0074).",
+        "required": [
+          "harbor_id",
+          "session_id",
+          "owner_user_id",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "`delete`, `fork`."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "The session owner's identity-provider id."
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CodeSessionActivityDto": {
+        "type": "string",
+        "enum": [
+          "working",
+          "waiting",
+          "idle"
+        ]
+      },
+      "CodeSessionConditionDto": {
+        "type": "object",
+        "description": "A condition the operator reports on a session.",
+        "required": [
+          "type",
+          "status",
+          "reason"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`True`, `False` or `Unknown`."
+          },
+          "type": {
+            "type": "string",
+            "description": "`Registered`, `ProfileResolved`, `RepositoriesCloned`,\n`SetupSucceeded`, `Suspended` or `Ready`."
+          }
+        }
+      },
+      "CodeSessionNetwork": {
+        "type": "object",
+        "description": "The sandbox's network: what its profile opens and what was refused.",
+        "required": [
+          "access",
+          "package_managers",
+          "always_allowed",
+          "allowed",
+          "blocked",
+          "blocked_available",
+          "window_secs"
+        ],
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/CodeNetworkAccessDto"
+          },
+          "allowed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Internet hosts the policy allows, as the operator applied it."
+          },
+          "always_allowed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeAlwaysAllowedDto"
+            }
+          },
+          "blocked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeBlockedDestination"
+            },
+            "description": "Refused destinations over the last `window_secs`, most recent first."
+          },
+          "blocked_available": {
+            "type": "boolean",
+            "description": "`false` when flow visibility (Cilium Hubble) is off or did not\nanswer: `blocked` is then empty without meaning nothing was refused."
+          },
+          "package_managers": {
+            "type": "boolean",
+            "description": "The curated package registries are reachable."
+          },
+          "window_secs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "CodeSessionPhaseDto": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "provisioning",
+          "ready",
+          "suspended",
+          "failed",
+          "terminating"
+        ]
+      },
+      "CodeSessionPurposeDto": {
+        "type": "string",
+        "enum": [
+          "general",
+          "security_review"
+        ]
+      },
+      "CodeSessionResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CodeSessionSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "queued_prompts",
+              "failed_prompts",
+              "retry_pending"
+            ],
+            "properties": {
+              "failed_prompts": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Prompts that will never be delivered (out of attempts, or refused by\na rule), kept until the queue's 72-hour sweep."
+              },
+              "message": {
+                "type": "string",
+                "description": "Status detail from the operator (why a session failed…).",
+                "nullable": true
+              },
+              "model": {
+                "type": "string",
+                "description": "Default model of the session, `<provider>/<model>`.",
+                "nullable": true
+              },
+              "queued_prompts": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Prompts waiting for the sandbox to be ready."
+              },
+              "retry_pending": {
+                "type": "boolean",
+                "description": "A retry was requested and the operator has not acted on it yet (for at\nmost two minutes): the phase still shows the failure."
+              },
+              "setup": {
+                "$ref": "#/components/schemas/CodeSetupDto",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "CodeSessionScope": {
+        "type": "string",
+        "enum": [
+          "mine",
+          "shared",
+          "all"
+        ]
+      },
+      "CodeSessionSummary": {
+        "type": "object",
+        "description": "One row of the sessions rail.",
+        "required": [
+          "id",
+          "name",
+          "title",
+          "title_source",
+          "owner",
+          "is_owner",
+          "access",
+          "visibility",
+          "phase",
+          "suspended",
+          "repositories",
+          "purpose",
+          "permission_mode",
+          "created_at",
+          "last_activity_at"
+        ],
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/CodeSessionAccessDto"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/CodeSessionActivityDto",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the organization's retention rule deletes the session if nothing\nhappens in it; absent when sessions are kept.",
+            "nullable": true
+          },
+          "forked_from": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the session this one forks, while it is registered.",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The console id. For an `unregistered` session, the CR's uid: no\nper-session route takes it."
+          },
+          "is_owner": {
+            "type": "boolean",
+            "description": "The caller owns the session."
+          },
+          "last_activity_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last prompt, answer or resume; the creation time before any."
+          },
+          "name": {
+            "type": "string",
+            "description": "The CR name (`cs-…`)."
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CodeOwnerDto"
+          },
+          "permission_mode": {
+            "$ref": "#/components/schemas/CodePermissionModeDto"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/CodeSessionPhaseDto"
+          },
+          "profile": {
+            "type": "string",
+            "description": "Sandbox profile name; absent = the built-in Default.",
+            "nullable": true
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/CodeSessionPurposeDto"
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeRepositoryDto"
+            },
+            "description": "In the order of the spec; the first is the primary one. Empty = a\nscratch sandbox."
+          },
+          "suspended": {
+            "type": "boolean",
+            "description": "The session was put to sleep (an idle sleep is `phase` only)."
+          },
+          "suspended_reason": {
+            "type": "string",
+            "description": "Why it sleeps: `user`, `running_limit` (the owner started or woke\nanother one past their running-session cap), `owner_removed`, or\n`idle` (its idle timer, `suspended` false).",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "The title, or the first line of the first prompt."
+          },
+          "title_source": {
+            "$ref": "#/components/schemas/CodeTitleSourceDto"
+          },
+          "unregistered": {
+            "$ref": "#/components/schemas/CodeUnregisteredDto",
+            "nullable": true
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/CodeVisibilityDto"
+          }
+        }
+      },
+      "CodeSetupDto": {
+        "type": "object",
+        "description": "The profile's setup script, run once per sandbox before the first prompt.",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/CodeSetupStateDto"
+          }
+        }
+      },
+      "CodeSetupStateDto": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "running",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "CodeSlashCommand": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CodeCommandKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "Where opencode found it: `command`, `mcp` or `skill`."
+          }
+        }
+      },
+      "CodeTitleSourceDto": {
+        "type": "string",
+        "description": "Where a session's title comes from.",
+        "enum": [
+          "auto",
+          "agent",
+          "user"
+        ]
+      },
+      "CodeUnregisteredDto": {
+        "type": "object",
+        "description": "A session of the caller's without a console id: still waiting for the\noperator to register it, or refused (an owner it does not resolve, a CR\noutside its environment's namespace…). It is addressed by its CR name under\n`/sessions/by-name/{name}`, for deletion and, once refused, retry only.",
+        "required": [
+          "state",
+          "retry_pending",
+          "recent",
+          "conditions"
+        ],
+        "properties": {
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeSessionConditionDto"
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "What the operator reported, when it wrote something.",
+            "nullable": true
+          },
+          "recent": {
+            "type": "boolean",
+            "description": "Its last activity is under two minutes old (the server's clock): a\npending one is worth polling for."
+          },
+          "retry_pending": {
+            "type": "boolean",
+            "description": "A retry was requested and the operator has not acted on it yet (for\nat most two minutes)."
+          },
+          "state": {
+            "$ref": "#/components/schemas/CodeUnregisteredState"
+          }
+        }
+      },
+      "CodeUnregisteredState": {
+        "type": "string",
+        "description": "Where a session without a console id stands.",
+        "enum": [
+          "pending",
+          "blocked",
+          "refused"
+        ]
+      },
+      "CodeVariableDto": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeVisibilityDto": {
+        "type": "string",
+        "enum": [
+          "private",
+          "team_view"
+        ]
       },
       "CollectorState": {
         "type": "string",
@@ -75811,6 +80722,60 @@
               "type": "string"
             },
             "description": "User-defined tags (DB-only, not stored in CRD)"
+          }
+        }
+      },
+      "CreateCodeSessionRequest": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "description": "opencode agent (`build`, `plan`…).",
+            "nullable": true
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageAttachment"
+            }
+          },
+          "effort": {
+            "type": "string",
+            "description": "One of the model's `efforts`.",
+            "nullable": true
+          },
+          "handoff": {
+            "$ref": "#/components/schemas/CodeHandoffInput",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "description": "`<provider>/<model>` from the models list.",
+            "nullable": true
+          },
+          "permission_mode": {
+            "$ref": "#/components/schemas/CodePermissionModeDto",
+            "nullable": true
+          },
+          "profile": {
+            "type": "string",
+            "description": "Sandbox profile name; absent = the built-in Default.",
+            "nullable": true
+          },
+          "prompt": {
+            "type": "string",
+            "description": "The first prompt; it also names the session and its working branch.\nEmpty with `handoff`, which brings its own."
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeRepositoryInput"
+            },
+            "description": "At most 10, on any hosts; empty = a scratch sandbox with an empty\nworkspace. The first is the primary one."
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/CodeVisibilityDto",
+            "nullable": true
           }
         }
       },
@@ -83784,6 +88749,45 @@
           }
         }
       },
+      "ForkCodeSessionRequest": {
+        "type": "object",
+        "description": "A fork carries the source's conversation and repository list, nothing\nelse: its workspace is a fresh one, each repository cloned on a new working\nbranch with the forker's own credentials, under the forker's own profile.",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "nullable": true
+          },
+          "credentials": {
+            "type": "object",
+            "description": "Your own credential per repository name. Required for each\ncredentialed repository of another member's session (theirs never\nfollows the fork) unless it is on the in-cluster forge; the owner's\nfork keeps the source's.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CodeSecretRefDto"
+            }
+          },
+          "effort": {
+            "type": "string",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "permission_mode": {
+            "$ref": "#/components/schemas/CodePermissionModeDto",
+            "nullable": true
+          },
+          "profile": {
+            "type": "string",
+            "description": "Sandbox profile name, one the caller may use; absent = the built-in\nDefault, never the source's.",
+            "nullable": true
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Optional first prompt of the fork, queued until it is ready.",
+            "nullable": true
+          }
+        }
+      },
       "GDriveExtractionConfig": {
         "type": "object",
         "description": "Optional extraction step appended after the Copy step in a GDrive pipeline",
@@ -90546,6 +95550,11 @@
                 "type": "string",
                 "description": "pending | running | completed | error"
               },
+              "summary": {
+                "type": "string",
+                "description": "One line saying what the call does (the command, the file, the\npattern), for a row's label.",
+                "nullable": true
+              },
               "title": {
                 "type": "string",
                 "description": "Human title opencode renders (e.g. \"Read README.md\")."
@@ -90553,6 +95562,11 @@
               "tool": {
                 "type": "string",
                 "description": "Tool name (e.g. \"read\", \"edit\", \"bash\")."
+              },
+              "tool_kind": {
+                "type": "string",
+                "description": "What the tool does, whatever the engine names it: `shell`, `read`,\n`edit`, `write`, `grep`, `glob`, `fetch`, `search`, `subagent`,\n`question`, `skill`, `execute` or `other`. Absent on engines that\ndo not say; the UI then reads `tool`.",
+                "nullable": true
               }
             }
           },
@@ -90626,6 +95640,31 @@
           }
         ],
         "description": "One renderable piece of an agent turn. opencode emits a rich part stream\n(prose, reasoning, tool calls, filesystem patches); we surface the agentic\nones so the UI can show what the agent DID — files read/edited, commands\nrun, diffs applied — not just its final prose. `kind` is the discriminator."
+      },
+      "MessageRetry": {
+        "type": "object",
+        "description": "A provider call failed and the engine tries again. It sits on a message\nthat is still streaming.",
+        "required": [
+          "attempt",
+          "at",
+          "error"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "ISO-8601 time of the attempt, empty when unknown."
+          },
+          "attempt": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The attempt about to run, starting at 2.",
+            "minimum": 0
+          },
+          "error": {
+            "type": "string",
+            "description": "What the failed attempt reported."
+          }
+        }
       },
       "MessageRole": {
         "type": "string",
@@ -92317,6 +97356,10 @@
               "$ref": "#/components/schemas/MessagePart"
             },
             "description": "Ordered agentic parts: prose, reasoning, tool calls, patches."
+          },
+          "retry": {
+            "$ref": "#/components/schemas/MessageRetry",
+            "nullable": true
           },
           "role": {
             "$ref": "#/components/schemas/MessageRole"
@@ -95186,6 +100229,13 @@
           "dev_workstation:update",
           "dev_workstation:delete",
           "dev_workstation:audit_read",
+          "code_session:read",
+          "code_session:create",
+          "code_session:update",
+          "code_session:delete",
+          "code_profile:create",
+          "code_profile:update",
+          "code_profile:delete",
           "agent_verdicts:read",
           "agent_verdicts:lift",
           "ai_agent:create",
@@ -96244,7 +101294,8 @@
           "VirtualMachine",
           "DevWorkstation",
           "ContainerApp",
-          "ManagedPostgreSQL"
+          "ManagedPostgreSQL",
+          "CodeSession"
         ]
       },
       "PlacementSource": {
@@ -97960,6 +103011,14 @@
           "tpm"
         ]
       },
+      "ReasoningKind": {
+        "type": "string",
+        "description": "How a model's effort choices are best presented: a ladder of `levels`, or an\non/off `toggle` (every effort maps to a boolean at the reasoning key).",
+        "enum": [
+          "levels",
+          "toggle"
+        ]
+      },
       "RedTeamActivityEventResponse": {
         "type": "object",
         "description": "One tool call of an audit agent. Tokens only: an agent label of the\nrunner's (`coordinator`, `agent-<n>`), a tool, and what it worked on (a path\nin the audited repository, or under `out/`, `prior/`, `skill/`; a search\npattern; the kind of agent a `task` delegated to). Never the model's prose.\nRender it as text.",
@@ -97983,6 +103042,44 @@
           "tool": {
             "type": "string",
             "description": "`read`, `grep`, `glob`, `list`, `task`, `write`, `edit`, `todowrite`\nor `hf_validate`."
+          }
+        }
+      },
+      "RedTeamCodeHandoffResponse": {
+        "type": "object",
+        "description": "The preview of a finding's hand-off to a new Code session: what the member\nreads before starting it with `POST …/code/sessions` and\n`handoff: {run_id, finding_id}`, which resolves the same fields server\nside into a `security_review` session. Its prompt reaches the agent only if\nthe agent asks before every write-class tool call.",
+        "required": [
+          "run_id",
+          "finding_id",
+          "prompt",
+          "repository_provider",
+          "repository_url"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Markdown, the audit's strings fenced as in the workstation hand-off."
+          },
+          "repository_provider": {
+            "type": "string",
+            "description": "`github`, `gitlab` or `forgejo`."
+          },
+          "repository_url": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scm_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The repository's organization credential, when it has one.",
+            "nullable": true
           }
         }
       },
@@ -98420,10 +103517,15 @@
           "run_id",
           "finding_id",
           "repository_id",
-          "harbor_id",
-          "workstation_id"
+          "harbor_id"
         ],
         "properties": {
+          "code_session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Code session started from the finding.",
+            "nullable": true
+          },
           "finding_id": {
             "type": "string",
             "format": "uuid",
@@ -98449,7 +103551,9 @@
           },
           "workstation_id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "description": "The caller's workstation the prompt was placed in.",
+            "nullable": true
           }
         }
       },
@@ -103371,6 +108475,8 @@
           "red_team_findings_export",
           "red_team_fix_handoff",
           "volume_backups_required",
+          "code_external_model_providers",
+          "code_session_retention_days",
           "databases_internet_exposure",
           "signed_images_only",
           "crd_docs",
@@ -103434,6 +108540,25 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "value",
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "integer"
+                ]
+              },
+              "value": {
+                "type": "integer",
+                "format": "int64"
               }
             }
           }
@@ -105126,6 +110251,11 @@
             },
             "description": "Decision surfaces the serving declares (`systemone`, `chat-logprobs`,\n`score`); a decision flavor carries its active target's. Empty for a\nmodel that declares none — a generation model still answers decisions\nthrough `chat-logprobs` without declaring it. `serde(default)` so a\ngateway that predates decision models parses as \"none declared\"."
           },
+          "default_reasoning_effort": {
+            "type": "string",
+            "description": "The effort that runs when a request names none, one of\n`reasoning_efforts`; a flavor carries its active target's. `null` when\nthe model declares no default. `serde(default)` for a gateway that\npredates the field.",
+            "nullable": true
+          },
           "endpoint": {
             "type": "string",
             "description": "Endpoint URL",
@@ -105140,6 +110270,13 @@
           "kind": {
             "type": "string",
             "description": "`\"model\"` for a raw shared model, `\"flavor\"` for a platform-owned\n`ModelFlavor` binding (ADR-0032). Existing entries carry `kind:\n\"model\"` and `None` for the fields below, so this stays\nbackward-compatible for callers that don't know about flavors yet."
+          },
+          "max_output_tokens": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Output limit the serving reports to clients (a flavor carries its\nactive target's); `null` when unknown. `serde(default)` for a gateway\nthat predates the field.",
+            "minimum": 0,
+            "nullable": true
           },
           "max_replicas": {
             "type": "integer",
@@ -105166,6 +110303,17 @@
           },
           "protocol": {
             "$ref": "#/components/schemas/ModelProtocol"
+          },
+          "reasoning_efforts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Reasoning efforts the serving declares (a flavor carries its active\ntarget's); empty = no effort menu. `serde(default)` for a gateway that\npredates the field."
+          },
+          "reasoning_kind": {
+            "$ref": "#/components/schemas/ReasoningKind",
+            "nullable": true
           },
           "replicas": {
             "type": "integer",
@@ -108051,6 +113199,36 @@
           }
         }
       },
+      "UpdateCodeSessionRequest": {
+        "type": "object",
+        "properties": {
+          "add_repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeRepositoryInput"
+            },
+            "description": "Repositories to add, validated as on create (10 in all at most, each\nwith a credential serving its host). The sandbox clones them when it\nnext starts, between turns; `repositories[].cloned` reports it."
+          },
+          "permission_mode": {
+            "$ref": "#/components/schemas/CodePermissionModeDto",
+            "nullable": true
+          },
+          "suspended": {
+            "type": "boolean",
+            "description": "`true` puts the sandbox to sleep, `false` wakes it.",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "A rename: the title opencode generates never replaces it.",
+            "nullable": true
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/CodeVisibilityDto",
+            "nullable": true
+          }
+        }
+      },
       "UpdateContextProviderBody": {
         "type": "object",
         "description": "Request to update a context provider.",
@@ -109311,6 +114489,80 @@
             "type": "integer",
             "format": "int64",
             "description": "Bytes written, equal to the declared `size_bytes`."
+          }
+        }
+      },
+      "UpsertCodeProfileRequest": {
+        "type": "object",
+        "required": [
+          "display_name",
+          "sharing",
+          "network"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "docker": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "idle_timeout_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "DNS label (`[a-z0-9-]`, at most 63). Required on create, ignored on\nupdate.",
+            "nullable": true
+          },
+          "network": {
+            "$ref": "#/components/schemas/CodeNetworkDto"
+          },
+          "openrouter_key": {
+            "$ref": "#/components/schemas/CodeSecretRefDto",
+            "nullable": true
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeSecretVariableDto"
+            }
+          },
+          "service_account": {
+            "type": "string",
+            "nullable": true
+          },
+          "setup_script": {
+            "type": "string",
+            "nullable": true
+          },
+          "sharing": {
+            "$ref": "#/components/schemas/CodeProfileSharingDto"
+          },
+          "size": {
+            "$ref": "#/components/schemas/CodeSandboxSizeDto",
+            "nullable": true
+          },
+          "skill_registries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillRegistryRefDto"
+            },
+            "description": "Absent = the platform essentials and the environment's auto-attached\nregistries, written out explicitly on the profile.",
+            "nullable": true
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeVariableDto"
+            }
           }
         }
       },
@@ -111046,7 +116298,8 @@
           "DevWorkstation",
           "DevWorkstationOci",
           "CiRunner",
-          "VirtualMachineVolume"
+          "VirtualMachineVolume",
+          "CodeSession"
         ]
       },
       "VolumeResponse": {
@@ -112550,6 +117803,10 @@
     {
       "name": "Dev Workstations",
       "description": "Self-service dev workstation lifecycle"
+    },
+    {
+      "name": "Code",
+      "description": "Hyperfluid Code: agent sessions in sandboxes, and their sandbox profiles (ADR-0074)"
     },
     {
       "name": "Security Policies",
