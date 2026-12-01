@@ -6,13 +6,17 @@ import "encoding/json"
 
 // BifrostTimeseriesResponse is the BifrostTimeseriesResponse object of the Hyperfluid API.
 type BifrostTimeseriesResponse struct {
+	// Seconds one point covers: each `ts` is the start of a bucket this long.
+	BucketSeconds int64 `json:"bucket_seconds"`
+
 	End int64 `json:"end"`
 
 	Metric TimeseriesMetric `json:"metric"`
 
 	Points RequiredSlice[BifrostTimeseriesPointDto] `json:"points"`
 
-	Range MetricsRange `json:"range"`
+	// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+	Range string `json:"range"`
 
 	Start int64 `json:"start"`
 
@@ -27,11 +31,11 @@ func (v *BifrostTimeseriesResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "BifrostTimeseriesResponse", "end", "metric", "points", "range", "start")
+	fields, err := objectFields(data, "BifrostTimeseriesResponse", "bucket_seconds", "end", "metric", "points", "range", "start")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "end", "metric", "points", "range", "start")
+	v.ExtraFields = extraFields(fields, "bucket_seconds", "end", "metric", "points", "range", "start")
 	return nil
 }
 

@@ -1,6 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
@@ -24,6 +30,15 @@ export interface CreateHfKeyValueCacheCrdRequestBody {
    * with a letter or digit, only letters/digits/hyphens in between.
    */
   name: string;
+  /**
+   * Port forwarding (ADR-0062): `true` lets principals holding
+   * `hf_key_value_cache:port_forward` on this cache open tunnels to its
+   * port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
+   * keep it off (it is never defaulted). `true` is refused with 403
+   * `PORT_FORWARD_DISABLED` while the platform administrator keeps the
+   * `key_value_caches_port_forward` rule off.
+   */
+  portForward?: boolean | null | undefined;
   resources?: ResourceRequirementsSpec | null | undefined;
   /** User-defined tags (DB-only). */
   tags?: string[] | undefined;
@@ -40,6 +55,7 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
         "maxmemory",
         "maxmemory_policy",
         "name",
+        "port_forward",
         "resources",
         "tags",
       ]),
@@ -60,6 +76,10 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
           ? decodeString(json["maxmemory_policy"], path, "maxmemory_policy")
           : json["maxmemory_policy"],
       name: decodeString(json["name"], path, "name"),
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : json["port_forward"],
       resources:
         json["resources"] != null
           ? ResourceRequirementsSpecSerializer.parse(
@@ -84,6 +104,7 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
         "maxmemory",
         "maxmemoryPolicy",
         "name",
+        "portForward",
         "resources",
         "tags",
       ]),
@@ -92,6 +113,7 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
       maxmemory: value.maxmemory,
       maxmemory_policy: value.maxmemoryPolicy,
       name: value.name,
+      port_forward: value.portForward,
       resources:
         value.resources != null
           ? ResourceRequirementsSpecSerializer.serialize(value.resources)

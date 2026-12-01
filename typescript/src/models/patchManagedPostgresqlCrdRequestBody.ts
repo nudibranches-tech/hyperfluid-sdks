@@ -13,6 +13,7 @@ import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
 import { type Configuration, ConfigurationSerializer } from "./configuration.js";
 import { type NodeTier, NodeTierSerializer } from "./nodeTier.js";
 import { type PitrRequest, PitrRequestSerializer } from "./pitrRequest.js";
+import { type PlacementEditDto, PlacementEditDtoSerializer } from "./placementEditDto.js";
 
 export interface PatchManagedPostgresqlCrdRequestBody {
   backupPlacement?: BackupPlacement | null | undefined;
@@ -34,6 +35,17 @@ export interface PatchManagedPostgresqlCrdRequestBody {
   exposeToInternet?: boolean | null | undefined;
   nodeTier?: NodeTier | null | undefined;
   pitr?: PitrRequest | null | undefined;
+  placement?: PlacementEditDto | null | undefined;
+  /**
+   * ADR-0062: `true` lets principals holding
+   * `managed_postgresql:port_forward` on this database open
+   * `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
+   * off (written to the resource as `false`). `None` leaves it unchanged.
+   * `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
+   * administrator keeps the `managed_postgresql_port_forward` security rule
+   * off; `false` is always accepted.
+   */
+  portForward?: boolean | null | undefined;
   /** Storage capacity in GB (1-30) */
   storageCapacity?: number | null | undefined;
   /** User-defined tags (DB-only, not stored in CRD) */
@@ -54,6 +66,8 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         "expose_to_internet",
         "node_tier",
         "pitr",
+        "placement",
+        "port_forward",
         "storage_capacity",
         "tags",
       ]),
@@ -98,6 +112,17 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         json["pitr"] != null
           ? PitrRequestSerializer.parse(json["pitr"], decodePath(path, "pitr"))
           : json["pitr"],
+      placement:
+        json["placement"] != null
+          ? PlacementEditDtoSerializer.parse(
+              json["placement"],
+              decodePath(path, "placement")
+            )
+          : json["placement"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : json["port_forward"],
       storageCapacity:
         json["storage_capacity"] != null
           ? decodeInteger(json["storage_capacity"], path, "storage_capacity")
@@ -122,6 +147,8 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         "exposeToInternet",
         "nodeTier",
         "pitr",
+        "placement",
+        "portForward",
         "storageCapacity",
         "tags",
       ]),
@@ -145,6 +172,11 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
           ? NodeTierSerializer.serialize(value.nodeTier)
           : value.nodeTier,
       pitr: value.pitr != null ? PitrRequestSerializer.serialize(value.pitr) : value.pitr,
+      placement:
+        value.placement != null
+          ? PlacementEditDtoSerializer.serialize(value.placement)
+          : value.placement,
+      port_forward: value.portForward,
       storage_capacity: value.storageCapacity,
       tags: value.tags,
     };

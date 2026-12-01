@@ -158,10 +158,30 @@ class ContainerAppCrdSpecResponse(BaseModel):
 
     metrics: ContainerAppMetrics | None = None
 
+    placement_group: str | None = None
+    """The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+    `None`: the app takes the defaults (where it runs is in the app's
+    `placement`)."""
+
     port: int | None = None
     """**Deprecated — read `ports`.** The primary port, or the raw
     `network.port` for an app that predates `ports`. `null` once neither
     exists — a raw TCP/UDP app has no port to single out."""
+
+    port_forward: bool | None = None
+    """Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
+    app: principals holding `container_app:port_forward` on it can open
+    tunnels to its TCP ports. Tunnels open only while the platform's rules
+    allow them too (`port_forward_allowed`). Absent (an older console)
+    reads as off."""
+
+    port_forward_allowed: bool | None = None
+    """Whether the platform allows port forwarding for this app's
+    organization: the effective `container_apps_port_forward` security
+    rule, which folds in the platform-wide `port_forward` rule and the
+    availability. Off means a platform administrator must allow it before
+    the owner's flag (`port_forward`) can take effect. Read-only, never
+    accepted as input. An older console does not send it."""
 
     resource_tier: ResourceTier | None = None
 

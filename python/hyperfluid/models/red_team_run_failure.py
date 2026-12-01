@@ -24,6 +24,7 @@ class RedTeamRunFailure(StrEnum):
     BUNDLE_MISSING = "bundle_missing"
     BUNDLE_TOO_LARGE = "bundle_too_large"
     BUNDLE_REJECTED = "bundle_rejected"
+    ORGANIZATION_SUSPENDED = "organization_suspended"
     CR_CREATE_FAILED = "cr_create_failed"
     RUN_LOST = "run_lost"
 
@@ -46,6 +47,7 @@ RedTeamRunFailureLiteral: t.TypeAlias = t.Literal[
     "bundle_missing",
     "bundle_too_large",
     "bundle_rejected",
+    "organization_suspended",
     "cr_create_failed",
     "run_lost",
 ]

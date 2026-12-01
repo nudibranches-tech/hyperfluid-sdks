@@ -2,7 +2,19 @@
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::{
+    audit_log_event_access_request_applied_variant::AuditLogEventAccessRequestAppliedVariant,
+    audit_log_event_access_request_apply_failed_variant::AuditLogEventAccessRequestApplyFailedVariant,
+    audit_log_event_access_request_approval_invalidated_variant::AuditLogEventAccessRequestApprovalInvalidatedVariant,
+    audit_log_event_access_request_approved_variant::AuditLogEventAccessRequestApprovedVariant,
+    audit_log_event_access_request_cancelled_variant::AuditLogEventAccessRequestCancelledVariant,
+    audit_log_event_access_request_created_variant::AuditLogEventAccessRequestCreatedVariant,
+    audit_log_event_access_request_escalated_variant::AuditLogEventAccessRequestEscalatedVariant,
+    audit_log_event_access_request_expired_variant::AuditLogEventAccessRequestExpiredVariant,
+    audit_log_event_access_request_platform_approved_variant::AuditLogEventAccessRequestPlatformApprovedVariant,
+    audit_log_event_access_request_rejected_variant::AuditLogEventAccessRequestRejectedVariant,
+    audit_log_event_access_request_retried_variant::AuditLogEventAccessRequestRetriedVariant,
     audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
+    audit_log_event_approval_rule_changed_variant::AuditLogEventApprovalRuleChangedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
     audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
@@ -11,6 +23,7 @@ use super::{
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
+    audit_log_event_direct_access_change_bypassed_rule_variant::AuditLogEventDirectAccessChangeBypassedRuleVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
     audit_log_event_matrix_bot_relogin_requested_variant::AuditLogEventMatrixBotReloginRequestedVariant,
     audit_log_event_network_edge_cut_variant::AuditLogEventNetworkEdgeCutVariant,
@@ -40,7 +53,16 @@ use super::{
     audit_log_event_service_account_credentials_issued_variant::AuditLogEventServiceAccountCredentialsIssuedVariant,
     audit_log_event_service_link_created_variant::AuditLogEventServiceLinkCreatedVariant,
     audit_log_event_service_link_deleted_variant::AuditLogEventServiceLinkDeletedVariant,
+    audit_log_event_sftp_account_created_variant::AuditLogEventSftpAccountCreatedVariant,
+    audit_log_event_sftp_account_deleted_variant::AuditLogEventSftpAccountDeletedVariant,
+    audit_log_event_sftp_account_updated_variant::AuditLogEventSftpAccountUpdatedVariant,
+    audit_log_event_sftp_exposure_changed_variant::AuditLogEventSftpExposureChangedVariant,
+    audit_log_event_sftp_key_added_variant::AuditLogEventSftpKeyAddedVariant,
+    audit_log_event_sftp_key_revoked_variant::AuditLogEventSftpKeyRevokedVariant,
+    audit_log_event_sftp_session_variant::AuditLogEventSftpSessionVariant,
+    audit_log_event_temporary_grant_expired_variant::AuditLogEventTemporaryGrantExpiredVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
+    audit_log_event_virtual_desktop_session_variant::AuditLogEventVirtualDesktopSessionVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
     audit_log_event_volume_backup_workspace_accessed_variant::AuditLogEventVolumeBackupWorkspaceAccessedVariant,
@@ -64,6 +86,7 @@ pub enum AuditLogEvent {
     S3GatewayGateDenied(AuditLogEventS3GatewayGateDeniedVariant),
     S3GatewayAccessSummary(AuditLogEventS3GatewayAccessSummaryVariant),
     S3GatewayDelegated(AuditLogEventS3GatewayDelegatedVariant),
+    SftpSession(AuditLogEventSftpSessionVariant),
     AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant),
     AuthzBreakGlassUsed(AuditLogEventAuthzBreakGlassUsedVariant),
     PlatformAdminAction(AuditLogEventPlatformAdminActionVariant),
@@ -103,6 +126,27 @@ pub enum AuditLogEvent {
     BucketCreated(AuditLogEventBucketCreatedVariant),
     BucketObjectLockUpdated(AuditLogEventBucketObjectLockUpdatedVariant),
     BucketLifecycleUpdated(AuditLogEventBucketLifecycleUpdatedVariant),
+    SftpExposureChanged(AuditLogEventSftpExposureChangedVariant),
+    SftpAccountCreated(AuditLogEventSftpAccountCreatedVariant),
+    SftpAccountDeleted(AuditLogEventSftpAccountDeletedVariant),
+    SftpAccountUpdated(AuditLogEventSftpAccountUpdatedVariant),
+    SftpKeyAdded(AuditLogEventSftpKeyAddedVariant),
+    SftpKeyRevoked(AuditLogEventSftpKeyRevokedVariant),
+    VirtualDesktopSession(AuditLogEventVirtualDesktopSessionVariant),
+    AccessRequestCreated(AuditLogEventAccessRequestCreatedVariant),
+    AccessRequestApproved(AuditLogEventAccessRequestApprovedVariant),
+    AccessRequestApprovalInvalidated(AuditLogEventAccessRequestApprovalInvalidatedVariant),
+    AccessRequestRejected(AuditLogEventAccessRequestRejectedVariant),
+    AccessRequestCancelled(AuditLogEventAccessRequestCancelledVariant),
+    AccessRequestExpired(AuditLogEventAccessRequestExpiredVariant),
+    AccessRequestApplied(AuditLogEventAccessRequestAppliedVariant),
+    AccessRequestApplyFailed(AuditLogEventAccessRequestApplyFailedVariant),
+    AccessRequestRetried(AuditLogEventAccessRequestRetriedVariant),
+    AccessRequestEscalated(AuditLogEventAccessRequestEscalatedVariant),
+    AccessRequestPlatformApproved(AuditLogEventAccessRequestPlatformApprovedVariant),
+    ApprovalRuleChanged(AuditLogEventApprovalRuleChangedVariant),
+    TemporaryGrantExpired(AuditLogEventTemporaryGrantExpiredVariant),
+    DirectAccessChangeBypassedRule(AuditLogEventDirectAccessChangeBypassedRuleVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -120,6 +164,7 @@ impl AuditLogEvent {
             Self::S3GatewayGateDenied(_) => Some("s3_gateway_gate_denied"),
             Self::S3GatewayAccessSummary(_) => Some("s3_gateway_access_summary"),
             Self::S3GatewayDelegated(_) => Some("s3_gateway_delegated"),
+            Self::SftpSession(_) => Some("sftp_session"),
             Self::AuthzOrganizationPolicyRevoked(_) => Some("authz_organization_policy_revoked"),
             Self::AuthzBreakGlassUsed(_) => Some("authz_break_glass_used"),
             Self::PlatformAdminAction(_) => Some("platform_admin_action"),
@@ -159,6 +204,29 @@ impl AuditLogEvent {
             Self::BucketCreated(_) => Some("bucket_created"),
             Self::BucketObjectLockUpdated(_) => Some("bucket_object_lock_updated"),
             Self::BucketLifecycleUpdated(_) => Some("bucket_lifecycle_updated"),
+            Self::SftpExposureChanged(_) => Some("sftp_exposure_changed"),
+            Self::SftpAccountCreated(_) => Some("sftp_account_created"),
+            Self::SftpAccountDeleted(_) => Some("sftp_account_deleted"),
+            Self::SftpAccountUpdated(_) => Some("sftp_account_updated"),
+            Self::SftpKeyAdded(_) => Some("sftp_key_added"),
+            Self::SftpKeyRevoked(_) => Some("sftp_key_revoked"),
+            Self::VirtualDesktopSession(_) => Some("virtual_desktop_session"),
+            Self::AccessRequestCreated(_) => Some("access_request_created"),
+            Self::AccessRequestApproved(_) => Some("access_request_approved"),
+            Self::AccessRequestApprovalInvalidated(_) => {
+                Some("access_request_approval_invalidated")
+            }
+            Self::AccessRequestRejected(_) => Some("access_request_rejected"),
+            Self::AccessRequestCancelled(_) => Some("access_request_cancelled"),
+            Self::AccessRequestExpired(_) => Some("access_request_expired"),
+            Self::AccessRequestApplied(_) => Some("access_request_applied"),
+            Self::AccessRequestApplyFailed(_) => Some("access_request_apply_failed"),
+            Self::AccessRequestRetried(_) => Some("access_request_retried"),
+            Self::AccessRequestEscalated(_) => Some("access_request_escalated"),
+            Self::AccessRequestPlatformApproved(_) => Some("access_request_platform_approved"),
+            Self::ApprovalRuleChanged(_) => Some("approval_rule_changed"),
+            Self::TemporaryGrantExpired(_) => Some("temporary_grant_expired"),
+            Self::DirectAccessChangeBypassedRule(_) => Some("direct_access_change_bypassed_rule"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -209,6 +277,12 @@ impl From<AuditLogEventS3GatewayAccessSummaryVariant> for AuditLogEvent {
 impl From<AuditLogEventS3GatewayDelegatedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventS3GatewayDelegatedVariant) -> Self {
         Self::S3GatewayDelegated(value)
+    }
+}
+
+impl From<AuditLogEventSftpSessionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpSessionVariant) -> Self {
+        Self::SftpSession(value)
     }
 }
 
@@ -446,6 +520,132 @@ impl From<AuditLogEventBucketLifecycleUpdatedVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventSftpExposureChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpExposureChangedVariant) -> Self {
+        Self::SftpExposureChanged(value)
+    }
+}
+
+impl From<AuditLogEventSftpAccountCreatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpAccountCreatedVariant) -> Self {
+        Self::SftpAccountCreated(value)
+    }
+}
+
+impl From<AuditLogEventSftpAccountDeletedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpAccountDeletedVariant) -> Self {
+        Self::SftpAccountDeleted(value)
+    }
+}
+
+impl From<AuditLogEventSftpAccountUpdatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpAccountUpdatedVariant) -> Self {
+        Self::SftpAccountUpdated(value)
+    }
+}
+
+impl From<AuditLogEventSftpKeyAddedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpKeyAddedVariant) -> Self {
+        Self::SftpKeyAdded(value)
+    }
+}
+
+impl From<AuditLogEventSftpKeyRevokedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSftpKeyRevokedVariant) -> Self {
+        Self::SftpKeyRevoked(value)
+    }
+}
+
+impl From<AuditLogEventVirtualDesktopSessionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVirtualDesktopSessionVariant) -> Self {
+        Self::VirtualDesktopSession(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestCreatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestCreatedVariant) -> Self {
+        Self::AccessRequestCreated(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestApprovedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestApprovedVariant) -> Self {
+        Self::AccessRequestApproved(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestApprovalInvalidatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestApprovalInvalidatedVariant) -> Self {
+        Self::AccessRequestApprovalInvalidated(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestRejectedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestRejectedVariant) -> Self {
+        Self::AccessRequestRejected(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestCancelledVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestCancelledVariant) -> Self {
+        Self::AccessRequestCancelled(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestExpiredVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestExpiredVariant) -> Self {
+        Self::AccessRequestExpired(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestAppliedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestAppliedVariant) -> Self {
+        Self::AccessRequestApplied(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestApplyFailedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestApplyFailedVariant) -> Self {
+        Self::AccessRequestApplyFailed(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestRetriedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestRetriedVariant) -> Self {
+        Self::AccessRequestRetried(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestEscalatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestEscalatedVariant) -> Self {
+        Self::AccessRequestEscalated(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestPlatformApprovedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestPlatformApprovedVariant) -> Self {
+        Self::AccessRequestPlatformApproved(value)
+    }
+}
+
+impl From<AuditLogEventApprovalRuleChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventApprovalRuleChangedVariant) -> Self {
+        Self::ApprovalRuleChanged(value)
+    }
+}
+
+impl From<AuditLogEventTemporaryGrantExpiredVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventTemporaryGrantExpiredVariant) -> Self {
+        Self::TemporaryGrantExpired(value)
+    }
+}
+
+impl From<AuditLogEventDirectAccessChangeBypassedRuleVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventDirectAccessChangeBypassedRuleVariant) -> Self {
+        Self::DirectAccessChangeBypassedRule(value)
+    }
+}
+
 impl Serialize for AuditLogEvent {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -472,6 +672,9 @@ impl Serialize for AuditLogEvent {
             }
             Self::S3GatewayDelegated(value) => {
                 codec::internally_tagged(serializer, "type", "s3_gateway_delegated", value)
+            }
+            Self::SftpSession(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_session", value)
             }
             Self::AuthzOrganizationPolicyRevoked(value) => codec::internally_tagged(
                 serializer,
@@ -617,6 +820,78 @@ impl Serialize for AuditLogEvent {
             Self::BucketLifecycleUpdated(value) => {
                 codec::internally_tagged(serializer, "type", "bucket_lifecycle_updated", value)
             }
+            Self::SftpExposureChanged(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_exposure_changed", value)
+            }
+            Self::SftpAccountCreated(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_account_created", value)
+            }
+            Self::SftpAccountDeleted(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_account_deleted", value)
+            }
+            Self::SftpAccountUpdated(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_account_updated", value)
+            }
+            Self::SftpKeyAdded(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_key_added", value)
+            }
+            Self::SftpKeyRevoked(value) => {
+                codec::internally_tagged(serializer, "type", "sftp_key_revoked", value)
+            }
+            Self::VirtualDesktopSession(value) => {
+                codec::internally_tagged(serializer, "type", "virtual_desktop_session", value)
+            }
+            Self::AccessRequestCreated(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_created", value)
+            }
+            Self::AccessRequestApproved(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_approved", value)
+            }
+            Self::AccessRequestApprovalInvalidated(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "access_request_approval_invalidated",
+                value,
+            ),
+            Self::AccessRequestRejected(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_rejected", value)
+            }
+            Self::AccessRequestCancelled(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_cancelled", value)
+            }
+            Self::AccessRequestExpired(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_expired", value)
+            }
+            Self::AccessRequestApplied(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_applied", value)
+            }
+            Self::AccessRequestApplyFailed(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_apply_failed", value)
+            }
+            Self::AccessRequestRetried(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_retried", value)
+            }
+            Self::AccessRequestEscalated(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_escalated", value)
+            }
+            Self::AccessRequestPlatformApproved(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "access_request_platform_approved",
+                value,
+            ),
+            Self::ApprovalRuleChanged(value) => {
+                codec::internally_tagged(serializer, "type", "approval_rule_changed", value)
+            }
+            Self::TemporaryGrantExpired(value) => {
+                codec::internally_tagged(serializer, "type", "temporary_grant_expired", value)
+            }
+            Self::DirectAccessChangeBypassedRule(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "direct_access_change_bypassed_rule",
+                value,
+            ),
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -634,6 +909,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "s3_gateway_gate_denied" => Self::S3GatewayGateDenied(codec::from_value(value)?),
             "s3_gateway_access_summary" => Self::S3GatewayAccessSummary(codec::from_value(value)?),
             "s3_gateway_delegated" => Self::S3GatewayDelegated(codec::from_value(value)?),
+            "sftp_session" => Self::SftpSession(codec::from_value(value)?),
             "authz_organization_policy_revoked" => {
                 Self::AuthzOrganizationPolicyRevoked(codec::from_value(value)?)
             }
@@ -707,6 +983,35 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
                 Self::BucketObjectLockUpdated(codec::from_value(value)?)
             }
             "bucket_lifecycle_updated" => Self::BucketLifecycleUpdated(codec::from_value(value)?),
+            "sftp_exposure_changed" => Self::SftpExposureChanged(codec::from_value(value)?),
+            "sftp_account_created" => Self::SftpAccountCreated(codec::from_value(value)?),
+            "sftp_account_deleted" => Self::SftpAccountDeleted(codec::from_value(value)?),
+            "sftp_account_updated" => Self::SftpAccountUpdated(codec::from_value(value)?),
+            "sftp_key_added" => Self::SftpKeyAdded(codec::from_value(value)?),
+            "sftp_key_revoked" => Self::SftpKeyRevoked(codec::from_value(value)?),
+            "virtual_desktop_session" => Self::VirtualDesktopSession(codec::from_value(value)?),
+            "access_request_created" => Self::AccessRequestCreated(codec::from_value(value)?),
+            "access_request_approved" => Self::AccessRequestApproved(codec::from_value(value)?),
+            "access_request_approval_invalidated" => {
+                Self::AccessRequestApprovalInvalidated(codec::from_value(value)?)
+            }
+            "access_request_rejected" => Self::AccessRequestRejected(codec::from_value(value)?),
+            "access_request_cancelled" => Self::AccessRequestCancelled(codec::from_value(value)?),
+            "access_request_expired" => Self::AccessRequestExpired(codec::from_value(value)?),
+            "access_request_applied" => Self::AccessRequestApplied(codec::from_value(value)?),
+            "access_request_apply_failed" => {
+                Self::AccessRequestApplyFailed(codec::from_value(value)?)
+            }
+            "access_request_retried" => Self::AccessRequestRetried(codec::from_value(value)?),
+            "access_request_escalated" => Self::AccessRequestEscalated(codec::from_value(value)?),
+            "access_request_platform_approved" => {
+                Self::AccessRequestPlatformApproved(codec::from_value(value)?)
+            }
+            "approval_rule_changed" => Self::ApprovalRuleChanged(codec::from_value(value)?),
+            "temporary_grant_expired" => Self::TemporaryGrantExpired(codec::from_value(value)?),
+            "direct_access_change_bypassed_rule" => {
+                Self::DirectAccessChangeBypassedRule(codec::from_value(value)?)
+            }
             _ => Self::Unknown(value),
         })
     }

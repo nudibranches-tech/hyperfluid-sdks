@@ -1,9 +1,57 @@
 // this file is @generated
 import { decodeObject } from "../decode.js";
 import {
+  type AuditLogEventAccessRequestAppliedVariant,
+  AuditLogEventAccessRequestAppliedVariantSerializer,
+} from "./auditLogEventAccessRequestAppliedVariant.js";
+import {
+  type AuditLogEventAccessRequestApplyFailedVariant,
+  AuditLogEventAccessRequestApplyFailedVariantSerializer,
+} from "./auditLogEventAccessRequestApplyFailedVariant.js";
+import {
+  type AuditLogEventAccessRequestApprovalInvalidatedVariant,
+  AuditLogEventAccessRequestApprovalInvalidatedVariantSerializer,
+} from "./auditLogEventAccessRequestApprovalInvalidatedVariant.js";
+import {
+  type AuditLogEventAccessRequestApprovedVariant,
+  AuditLogEventAccessRequestApprovedVariantSerializer,
+} from "./auditLogEventAccessRequestApprovedVariant.js";
+import {
+  type AuditLogEventAccessRequestCancelledVariant,
+  AuditLogEventAccessRequestCancelledVariantSerializer,
+} from "./auditLogEventAccessRequestCancelledVariant.js";
+import {
+  type AuditLogEventAccessRequestCreatedVariant,
+  AuditLogEventAccessRequestCreatedVariantSerializer,
+} from "./auditLogEventAccessRequestCreatedVariant.js";
+import {
+  type AuditLogEventAccessRequestEscalatedVariant,
+  AuditLogEventAccessRequestEscalatedVariantSerializer,
+} from "./auditLogEventAccessRequestEscalatedVariant.js";
+import {
+  type AuditLogEventAccessRequestExpiredVariant,
+  AuditLogEventAccessRequestExpiredVariantSerializer,
+} from "./auditLogEventAccessRequestExpiredVariant.js";
+import {
+  type AuditLogEventAccessRequestPlatformApprovedVariant,
+  AuditLogEventAccessRequestPlatformApprovedVariantSerializer,
+} from "./auditLogEventAccessRequestPlatformApprovedVariant.js";
+import {
+  type AuditLogEventAccessRequestRejectedVariant,
+  AuditLogEventAccessRequestRejectedVariantSerializer,
+} from "./auditLogEventAccessRequestRejectedVariant.js";
+import {
+  type AuditLogEventAccessRequestRetriedVariant,
+  AuditLogEventAccessRequestRetriedVariantSerializer,
+} from "./auditLogEventAccessRequestRetriedVariant.js";
+import {
   type AuditLogEventAiAgentMatrixReloginRequestedVariant,
   AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer,
 } from "./auditLogEventAiAgentMatrixReloginRequestedVariant.js";
+import {
+  type AuditLogEventApprovalRuleChangedVariant,
+  AuditLogEventApprovalRuleChangedVariantSerializer,
+} from "./auditLogEventApprovalRuleChangedVariant.js";
 import {
   type AuditLogEventAuthzBreakGlassUsedVariant,
   AuditLogEventAuthzBreakGlassUsedVariantSerializer,
@@ -36,6 +84,10 @@ import {
   type AuditLogEventDataDockOpaEvaluationVariant,
   AuditLogEventDataDockOpaEvaluationVariantSerializer,
 } from "./auditLogEventDataDockOpaEvaluationVariant.js";
+import {
+  type AuditLogEventDirectAccessChangeBypassedRuleVariant,
+  AuditLogEventDirectAccessChangeBypassedRuleVariantSerializer,
+} from "./auditLogEventDirectAccessChangeBypassedRuleVariant.js";
 import {
   type AuditLogEventManagedPostgresqlImportCreatedVariant,
   AuditLogEventManagedPostgresqlImportCreatedVariantSerializer,
@@ -153,9 +205,45 @@ import {
   AuditLogEventServiceLinkDeletedVariantSerializer,
 } from "./auditLogEventServiceLinkDeletedVariant.js";
 import {
+  type AuditLogEventSftpAccountCreatedVariant,
+  AuditLogEventSftpAccountCreatedVariantSerializer,
+} from "./auditLogEventSftpAccountCreatedVariant.js";
+import {
+  type AuditLogEventSftpAccountDeletedVariant,
+  AuditLogEventSftpAccountDeletedVariantSerializer,
+} from "./auditLogEventSftpAccountDeletedVariant.js";
+import {
+  type AuditLogEventSftpAccountUpdatedVariant,
+  AuditLogEventSftpAccountUpdatedVariantSerializer,
+} from "./auditLogEventSftpAccountUpdatedVariant.js";
+import {
+  type AuditLogEventSftpExposureChangedVariant,
+  AuditLogEventSftpExposureChangedVariantSerializer,
+} from "./auditLogEventSftpExposureChangedVariant.js";
+import {
+  type AuditLogEventSftpKeyAddedVariant,
+  AuditLogEventSftpKeyAddedVariantSerializer,
+} from "./auditLogEventSftpKeyAddedVariant.js";
+import {
+  type AuditLogEventSftpKeyRevokedVariant,
+  AuditLogEventSftpKeyRevokedVariantSerializer,
+} from "./auditLogEventSftpKeyRevokedVariant.js";
+import {
+  type AuditLogEventSftpSessionVariant,
+  AuditLogEventSftpSessionVariantSerializer,
+} from "./auditLogEventSftpSessionVariant.js";
+import {
+  type AuditLogEventTemporaryGrantExpiredVariant,
+  AuditLogEventTemporaryGrantExpiredVariantSerializer,
+} from "./auditLogEventTemporaryGrantExpiredVariant.js";
+import {
   type AuditLogEventTrinoQueryCompletedVariant,
   AuditLogEventTrinoQueryCompletedVariantSerializer,
 } from "./auditLogEventTrinoQueryCompletedVariant.js";
+import {
+  type AuditLogEventVirtualDesktopSessionVariant,
+  AuditLogEventVirtualDesktopSessionVariantSerializer,
+} from "./auditLogEventVirtualDesktopSessionVariant.js";
 import {
   type AuditLogEventVirtualMachineConsoleSessionVariant,
   AuditLogEventVirtualMachineConsoleSessionVariantSerializer,
@@ -220,6 +308,9 @@ export interface AuditLogEventS3GatewayAccessSummary
 export interface AuditLogEventS3GatewayDelegated
   extends AuditLogEventS3GatewayDelegatedVariant {
   type: "s3_gateway_delegated";
+}
+export interface AuditLogEventSftpSession extends AuditLogEventSftpSessionVariant {
+  type: "sftp_session";
 }
 export interface AuditLogEventAuthzOrganizationPolicyRevoked
   extends AuditLogEventAuthzOrganizationPolicyRevokedVariant {
@@ -374,6 +465,88 @@ export interface AuditLogEventBucketLifecycleUpdated
   extends AuditLogEventBucketLifecycleUpdatedVariant {
   type: "bucket_lifecycle_updated";
 }
+export interface AuditLogEventSftpExposureChanged
+  extends AuditLogEventSftpExposureChangedVariant {
+  type: "sftp_exposure_changed";
+}
+export interface AuditLogEventSftpAccountCreated
+  extends AuditLogEventSftpAccountCreatedVariant {
+  type: "sftp_account_created";
+}
+export interface AuditLogEventSftpAccountDeleted
+  extends AuditLogEventSftpAccountDeletedVariant {
+  type: "sftp_account_deleted";
+}
+export interface AuditLogEventSftpAccountUpdated
+  extends AuditLogEventSftpAccountUpdatedVariant {
+  type: "sftp_account_updated";
+}
+export interface AuditLogEventSftpKeyAdded extends AuditLogEventSftpKeyAddedVariant {
+  type: "sftp_key_added";
+}
+export interface AuditLogEventSftpKeyRevoked extends AuditLogEventSftpKeyRevokedVariant {
+  type: "sftp_key_revoked";
+}
+export interface AuditLogEventVirtualDesktopSession
+  extends AuditLogEventVirtualDesktopSessionVariant {
+  type: "virtual_desktop_session";
+}
+export interface AuditLogEventAccessRequestCreated
+  extends AuditLogEventAccessRequestCreatedVariant {
+  type: "access_request_created";
+}
+export interface AuditLogEventAccessRequestApproved
+  extends AuditLogEventAccessRequestApprovedVariant {
+  type: "access_request_approved";
+}
+export interface AuditLogEventAccessRequestApprovalInvalidated
+  extends AuditLogEventAccessRequestApprovalInvalidatedVariant {
+  type: "access_request_approval_invalidated";
+}
+export interface AuditLogEventAccessRequestRejected
+  extends AuditLogEventAccessRequestRejectedVariant {
+  type: "access_request_rejected";
+}
+export interface AuditLogEventAccessRequestCancelled
+  extends AuditLogEventAccessRequestCancelledVariant {
+  type: "access_request_cancelled";
+}
+export interface AuditLogEventAccessRequestExpired
+  extends AuditLogEventAccessRequestExpiredVariant {
+  type: "access_request_expired";
+}
+export interface AuditLogEventAccessRequestApplied
+  extends AuditLogEventAccessRequestAppliedVariant {
+  type: "access_request_applied";
+}
+export interface AuditLogEventAccessRequestApplyFailed
+  extends AuditLogEventAccessRequestApplyFailedVariant {
+  type: "access_request_apply_failed";
+}
+export interface AuditLogEventAccessRequestRetried
+  extends AuditLogEventAccessRequestRetriedVariant {
+  type: "access_request_retried";
+}
+export interface AuditLogEventAccessRequestEscalated
+  extends AuditLogEventAccessRequestEscalatedVariant {
+  type: "access_request_escalated";
+}
+export interface AuditLogEventAccessRequestPlatformApproved
+  extends AuditLogEventAccessRequestPlatformApprovedVariant {
+  type: "access_request_platform_approved";
+}
+export interface AuditLogEventApprovalRuleChanged
+  extends AuditLogEventApprovalRuleChangedVariant {
+  type: "approval_rule_changed";
+}
+export interface AuditLogEventTemporaryGrantExpired
+  extends AuditLogEventTemporaryGrantExpiredVariant {
+  type: "temporary_grant_expired";
+}
+export interface AuditLogEventDirectAccessChangeBypassedRule
+  extends AuditLogEventDirectAccessChangeBypassedRuleVariant {
+  type: "direct_access_change_bypassed_rule";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -384,6 +557,7 @@ export type AuditLogEvent =
   | AuditLogEventS3GatewayGateDenied
   | AuditLogEventS3GatewayAccessSummary
   | AuditLogEventS3GatewayDelegated
+  | AuditLogEventSftpSession
   | AuditLogEventAuthzOrganizationPolicyRevoked
   | AuditLogEventAuthzBreakGlassUsed
   | AuditLogEventPlatformAdminAction
@@ -422,7 +596,28 @@ export type AuditLogEvent =
   | AuditLogEventRedTeamScheduleDisabled
   | AuditLogEventBucketCreated
   | AuditLogEventBucketObjectLockUpdated
-  | AuditLogEventBucketLifecycleUpdated;
+  | AuditLogEventBucketLifecycleUpdated
+  | AuditLogEventSftpExposureChanged
+  | AuditLogEventSftpAccountCreated
+  | AuditLogEventSftpAccountDeleted
+  | AuditLogEventSftpAccountUpdated
+  | AuditLogEventSftpKeyAdded
+  | AuditLogEventSftpKeyRevoked
+  | AuditLogEventVirtualDesktopSession
+  | AuditLogEventAccessRequestCreated
+  | AuditLogEventAccessRequestApproved
+  | AuditLogEventAccessRequestApprovalInvalidated
+  | AuditLogEventAccessRequestRejected
+  | AuditLogEventAccessRequestCancelled
+  | AuditLogEventAccessRequestExpired
+  | AuditLogEventAccessRequestApplied
+  | AuditLogEventAccessRequestApplyFailed
+  | AuditLogEventAccessRequestRetried
+  | AuditLogEventAccessRequestEscalated
+  | AuditLogEventAccessRequestPlatformApproved
+  | AuditLogEventApprovalRuleChanged
+  | AuditLogEventTemporaryGrantExpired
+  | AuditLogEventDirectAccessChangeBypassedRule;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -468,6 +663,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventS3GatewayDelegatedVariantSerializer.parse(json, path),
           type: "s3_gateway_delegated",
+        };
+      case "sftp_session":
+        return {
+          ...AuditLogEventSftpSessionVariantSerializer.parse(json, path),
+          type: "sftp_session",
         };
       case "authz_organization_policy_revoked":
         return {
@@ -682,6 +882,120 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventBucketLifecycleUpdatedVariantSerializer.parse(json, path),
           type: "bucket_lifecycle_updated",
         };
+      case "sftp_exposure_changed":
+        return {
+          ...AuditLogEventSftpExposureChangedVariantSerializer.parse(json, path),
+          type: "sftp_exposure_changed",
+        };
+      case "sftp_account_created":
+        return {
+          ...AuditLogEventSftpAccountCreatedVariantSerializer.parse(json, path),
+          type: "sftp_account_created",
+        };
+      case "sftp_account_deleted":
+        return {
+          ...AuditLogEventSftpAccountDeletedVariantSerializer.parse(json, path),
+          type: "sftp_account_deleted",
+        };
+      case "sftp_account_updated":
+        return {
+          ...AuditLogEventSftpAccountUpdatedVariantSerializer.parse(json, path),
+          type: "sftp_account_updated",
+        };
+      case "sftp_key_added":
+        return {
+          ...AuditLogEventSftpKeyAddedVariantSerializer.parse(json, path),
+          type: "sftp_key_added",
+        };
+      case "sftp_key_revoked":
+        return {
+          ...AuditLogEventSftpKeyRevokedVariantSerializer.parse(json, path),
+          type: "sftp_key_revoked",
+        };
+      case "virtual_desktop_session":
+        return {
+          ...AuditLogEventVirtualDesktopSessionVariantSerializer.parse(json, path),
+          type: "virtual_desktop_session",
+        };
+      case "access_request_created":
+        return {
+          ...AuditLogEventAccessRequestCreatedVariantSerializer.parse(json, path),
+          type: "access_request_created",
+        };
+      case "access_request_approved":
+        return {
+          ...AuditLogEventAccessRequestApprovedVariantSerializer.parse(json, path),
+          type: "access_request_approved",
+        };
+      case "access_request_approval_invalidated":
+        return {
+          ...AuditLogEventAccessRequestApprovalInvalidatedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "access_request_approval_invalidated",
+        };
+      case "access_request_rejected":
+        return {
+          ...AuditLogEventAccessRequestRejectedVariantSerializer.parse(json, path),
+          type: "access_request_rejected",
+        };
+      case "access_request_cancelled":
+        return {
+          ...AuditLogEventAccessRequestCancelledVariantSerializer.parse(json, path),
+          type: "access_request_cancelled",
+        };
+      case "access_request_expired":
+        return {
+          ...AuditLogEventAccessRequestExpiredVariantSerializer.parse(json, path),
+          type: "access_request_expired",
+        };
+      case "access_request_applied":
+        return {
+          ...AuditLogEventAccessRequestAppliedVariantSerializer.parse(json, path),
+          type: "access_request_applied",
+        };
+      case "access_request_apply_failed":
+        return {
+          ...AuditLogEventAccessRequestApplyFailedVariantSerializer.parse(json, path),
+          type: "access_request_apply_failed",
+        };
+      case "access_request_retried":
+        return {
+          ...AuditLogEventAccessRequestRetriedVariantSerializer.parse(json, path),
+          type: "access_request_retried",
+        };
+      case "access_request_escalated":
+        return {
+          ...AuditLogEventAccessRequestEscalatedVariantSerializer.parse(json, path),
+          type: "access_request_escalated",
+        };
+      case "access_request_platform_approved":
+        return {
+          ...AuditLogEventAccessRequestPlatformApprovedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "access_request_platform_approved",
+        };
+      case "approval_rule_changed":
+        return {
+          ...AuditLogEventApprovalRuleChangedVariantSerializer.parse(json, path),
+          type: "approval_rule_changed",
+        };
+      case "temporary_grant_expired":
+        return {
+          ...AuditLogEventTemporaryGrantExpiredVariantSerializer.parse(json, path),
+          type: "temporary_grant_expired",
+        };
+      case "direct_access_change_bypassed_rule":
+        return {
+          ...AuditLogEventDirectAccessChangeBypassedRuleVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "direct_access_change_bypassed_rule",
+        };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
         return json;
@@ -729,6 +1043,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventS3GatewayDelegatedVariantSerializer.serialize(value),
           type: "s3_gateway_delegated",
+        };
+      case "sftp_session":
+        return {
+          ...AuditLogEventSftpSessionVariantSerializer.serialize(value),
+          type: "sftp_session",
         };
       case "authz_organization_policy_revoked":
         return {
@@ -930,6 +1249,115 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventBucketLifecycleUpdatedVariantSerializer.serialize(value),
           type: "bucket_lifecycle_updated",
+        };
+      case "sftp_exposure_changed":
+        return {
+          ...AuditLogEventSftpExposureChangedVariantSerializer.serialize(value),
+          type: "sftp_exposure_changed",
+        };
+      case "sftp_account_created":
+        return {
+          ...AuditLogEventSftpAccountCreatedVariantSerializer.serialize(value),
+          type: "sftp_account_created",
+        };
+      case "sftp_account_deleted":
+        return {
+          ...AuditLogEventSftpAccountDeletedVariantSerializer.serialize(value),
+          type: "sftp_account_deleted",
+        };
+      case "sftp_account_updated":
+        return {
+          ...AuditLogEventSftpAccountUpdatedVariantSerializer.serialize(value),
+          type: "sftp_account_updated",
+        };
+      case "sftp_key_added":
+        return {
+          ...AuditLogEventSftpKeyAddedVariantSerializer.serialize(value),
+          type: "sftp_key_added",
+        };
+      case "sftp_key_revoked":
+        return {
+          ...AuditLogEventSftpKeyRevokedVariantSerializer.serialize(value),
+          type: "sftp_key_revoked",
+        };
+      case "virtual_desktop_session":
+        return {
+          ...AuditLogEventVirtualDesktopSessionVariantSerializer.serialize(value),
+          type: "virtual_desktop_session",
+        };
+      case "access_request_created":
+        return {
+          ...AuditLogEventAccessRequestCreatedVariantSerializer.serialize(value),
+          type: "access_request_created",
+        };
+      case "access_request_approved":
+        return {
+          ...AuditLogEventAccessRequestApprovedVariantSerializer.serialize(value),
+          type: "access_request_approved",
+        };
+      case "access_request_approval_invalidated":
+        return {
+          ...AuditLogEventAccessRequestApprovalInvalidatedVariantSerializer.serialize(
+            value
+          ),
+          type: "access_request_approval_invalidated",
+        };
+      case "access_request_rejected":
+        return {
+          ...AuditLogEventAccessRequestRejectedVariantSerializer.serialize(value),
+          type: "access_request_rejected",
+        };
+      case "access_request_cancelled":
+        return {
+          ...AuditLogEventAccessRequestCancelledVariantSerializer.serialize(value),
+          type: "access_request_cancelled",
+        };
+      case "access_request_expired":
+        return {
+          ...AuditLogEventAccessRequestExpiredVariantSerializer.serialize(value),
+          type: "access_request_expired",
+        };
+      case "access_request_applied":
+        return {
+          ...AuditLogEventAccessRequestAppliedVariantSerializer.serialize(value),
+          type: "access_request_applied",
+        };
+      case "access_request_apply_failed":
+        return {
+          ...AuditLogEventAccessRequestApplyFailedVariantSerializer.serialize(value),
+          type: "access_request_apply_failed",
+        };
+      case "access_request_retried":
+        return {
+          ...AuditLogEventAccessRequestRetriedVariantSerializer.serialize(value),
+          type: "access_request_retried",
+        };
+      case "access_request_escalated":
+        return {
+          ...AuditLogEventAccessRequestEscalatedVariantSerializer.serialize(value),
+          type: "access_request_escalated",
+        };
+      case "access_request_platform_approved":
+        return {
+          ...AuditLogEventAccessRequestPlatformApprovedVariantSerializer.serialize(value),
+          type: "access_request_platform_approved",
+        };
+      case "approval_rule_changed":
+        return {
+          ...AuditLogEventApprovalRuleChangedVariantSerializer.serialize(value),
+          type: "approval_rule_changed",
+        };
+      case "temporary_grant_expired":
+        return {
+          ...AuditLogEventTemporaryGrantExpiredVariantSerializer.serialize(value),
+          type: "temporary_grant_expired",
+        };
+      case "direct_access_change_bypassed_rule":
+        return {
+          ...AuditLogEventDirectAccessChangeBypassedRuleVariantSerializer.serialize(
+            value
+          ),
+          type: "direct_access_change_bypassed_rule",
         };
       default:
         return value;

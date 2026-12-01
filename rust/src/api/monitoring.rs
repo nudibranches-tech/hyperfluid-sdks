@@ -8,15 +8,24 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringListAiAgentMetricsOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl MonitoringListAiAgentMetricsOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { range: None }
+        Self {
+            range: None,
+            from: None,
+            to: None,
+        }
     }
 
     /// Sets the `range` query parameter.
@@ -30,6 +39,34 @@ impl MonitoringListAiAgentMetricsOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 }
@@ -62,14 +99,14 @@ pub struct MonitoringListAirflowLogsOptions {
     /// prefix-token LogsQL clause over the unstructured message text
     /// (heuristic — see ADR-0020; false positives accepted).
     pub level: Option<LogLevel>,
-    /// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-    /// and `end` are provided they define the query window and `range` is
-    /// ignored; otherwise `range` applies. The effective (possibly
-    /// org-retention-clamped) window is echoed back in the response
+    /// Optional custom window start (unix epoch SECONDS, 1970 to the year
+    /// 3000). When BOTH `start` and `end` are provided they define the query
+    /// window and `range` is ignored; otherwise `range` applies. The effective
+    /// (possibly org-retention-clamped) window is echoed back in the response
     /// `start`/`end` fields.
     pub start: Option<i64>,
-    /// Optional custom window end (unix epoch SECONDS). See `start`. May be
-    /// slightly in the future (client clock slack); it is clamped to "now".
+    /// Optional custom window end (unix epoch SECONDS). See `start`. The window
+    /// is fitted: read up to now, to its newest 30 days, at least a minute.
     pub end: Option<i64>,
     /// Maximum number of entries to return (clamped to 1..=1000, default 500).
     pub limit: Option<i32>,
@@ -282,14 +319,14 @@ pub struct MonitoringListLogsOptions {
     /// prefix-token LogsQL clause over the unstructured message text
     /// (heuristic — see ADR-0020; false positives accepted).
     pub level: Option<LogLevel>,
-    /// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-    /// and `end` are provided they define the query window and `range` is
-    /// ignored; otherwise `range` applies. The effective (possibly
-    /// org-retention-clamped) window is echoed back in the response
+    /// Optional custom window start (unix epoch SECONDS, 1970 to the year
+    /// 3000). When BOTH `start` and `end` are provided they define the query
+    /// window and `range` is ignored; otherwise `range` applies. The effective
+    /// (possibly org-retention-clamped) window is echoed back in the response
     /// `start`/`end` fields.
     pub start: Option<i64>,
-    /// Optional custom window end (unix epoch SECONDS). See `start`. May be
-    /// slightly in the future (client clock slack); it is clamped to "now".
+    /// Optional custom window end (unix epoch SECONDS). See `start`. The window
+    /// is fitted: read up to now, to its newest 30 days, at least a minute.
     pub end: Option<i64>,
     /// Maximum number of entries to return (clamped to 1..=1000, default 500).
     pub limit: Option<i32>,
@@ -502,14 +539,14 @@ pub struct MonitoringListNextflowRunLogsOptions {
     /// prefix-token LogsQL clause over the unstructured message text
     /// (heuristic — see ADR-0020; false positives accepted).
     pub level: Option<LogLevel>,
-    /// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-    /// and `end` are provided they define the query window and `range` is
-    /// ignored; otherwise `range` applies. The effective (possibly
-    /// org-retention-clamped) window is echoed back in the response
+    /// Optional custom window start (unix epoch SECONDS, 1970 to the year
+    /// 3000). When BOTH `start` and `end` are provided they define the query
+    /// window and `range` is ignored; otherwise `range` applies. The effective
+    /// (possibly org-retention-clamped) window is echoed back in the response
     /// `start`/`end` fields.
     pub start: Option<i64>,
-    /// Optional custom window end (unix epoch SECONDS). See `start`. May be
-    /// slightly in the future (client clock slack); it is clamped to "now".
+    /// Optional custom window end (unix epoch SECONDS). See `start`. The window
+    /// is fitted: read up to now, to its newest 30 days, at least a minute.
     pub end: Option<i64>,
     /// Maximum number of entries to return (clamped to 1..=1000, default 500).
     pub limit: Option<i32>,
@@ -716,15 +753,24 @@ impl MonitoringListNextflowRunLogsOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringRetrieveOverviewOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl MonitoringRetrieveOverviewOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { range: None }
+        Self {
+            range: None,
+            from: None,
+            to: None,
+        }
     }
 
     /// Sets the `range` query parameter.
@@ -738,6 +784,34 @@ impl MonitoringRetrieveOverviewOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 }
@@ -746,15 +820,24 @@ impl MonitoringRetrieveOverviewOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct MonitoringListScheduledQueryMetricsOptions {
-    /// The `range` query parameter.
+    /// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
     pub range: Option<MetricsRange>,
+    /// Start of an explicit window, RFC 3339. Given with `to`.
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window, RFC 3339, after `from`. The window is fitted
+    /// (read up to now, its newest 30 days, at least one step) and echoed.
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl MonitoringListScheduledQueryMetricsOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { range: None }
+        Self {
+            range: None,
+            from: None,
+            to: None,
+        }
     }
 
     /// Sets the `range` query parameter.
@@ -768,6 +851,34 @@ impl MonitoringListScheduledQueryMetricsOptions {
     #[must_use]
     pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
         self.range = range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 }
@@ -893,7 +1004,8 @@ impl Monitoring {
         agent_id: uuid::Uuid,
         options: impl Into<Option<MonitoringListAiAgentMetricsOptions>>,
     ) -> crate::api::Call<crate::models::ResourceMetricsResponse> {
-        let MonitoringListAiAgentMetricsOptions { range } = options.into().unwrap_or_default();
+        let MonitoringListAiAgentMetricsOptions { range, from, to } =
+            options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -902,6 +1014,8 @@ impl Monitoring {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("agent_id", agent_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -1073,7 +1187,8 @@ impl Monitoring {
         organization_id: uuid::Uuid,
         options: impl Into<Option<MonitoringRetrieveOverviewOptions>>,
     ) -> crate::api::Call<crate::models::ResourceMetricsResponse> {
-        let MonitoringRetrieveOverviewOptions { range } = options.into().unwrap_or_default();
+        let MonitoringRetrieveOverviewOptions { range, from, to } =
+            options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -1081,6 +1196,8 @@ impl Monitoring {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -1102,7 +1219,7 @@ impl Monitoring {
         query_id: uuid::Uuid,
         options: impl Into<Option<MonitoringListScheduledQueryMetricsOptions>>,
     ) -> crate::api::Call<crate::models::ResourceMetricsResponse> {
-        let MonitoringListScheduledQueryMetricsOptions { range } =
+        let MonitoringListScheduledQueryMetricsOptions { range, from, to } =
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics")
@@ -1110,6 +1227,8 @@ impl Monitoring {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_styled_path_param("query_id", query_id, "simple", false)
             .with_optional_query_param("range", range)
+            .with_optional_query_param("from", from)
+            .with_optional_query_param("to", to)
             .with_options(&self.options)
         .json(&self.cfg)
     }

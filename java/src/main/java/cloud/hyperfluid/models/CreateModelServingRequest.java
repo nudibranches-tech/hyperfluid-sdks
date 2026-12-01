@@ -27,6 +27,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateModelServingRequest {
+    @JsonProperty("cpu")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> cpu = JsonField.missing();
+
     @JsonProperty("decision")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<DecisionServingConfig> decision = JsonField.missing();
@@ -58,6 +62,7 @@ public final class CreateModelServingRequest {
     private CreateModelServingRequest() {}
 
     private CreateModelServingRequest(Builder builder) {
+        this.cpu = builder.cpu;
         this.decision = builder.decision;
         this.displayName = builder.displayName;
         this.gpu = builder.gpu;
@@ -85,6 +90,7 @@ public final class CreateModelServingRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.cpu = cpu;
         builder.decision = decision;
         builder.displayName = displayName;
         builder.gpu = gpu;
@@ -95,6 +101,16 @@ public final class CreateModelServingRequest {
         builder.runtime = runtime;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent requests 2 cores. A
+     * transcription model on CPU takes its thread count from it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> cpu() {
+        return cpu.asOptional();
     }
 
     /**
@@ -197,7 +213,8 @@ public final class CreateModelServingRequest {
             return false;
         }
         CreateModelServingRequest that = (CreateModelServingRequest) o;
-        return Objects.equals(decision, that.decision)
+        return Objects.equals(cpu, that.cpu)
+                && Objects.equals(decision, that.decision)
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(gpu, that.gpu)
                 && Objects.equals(maxModelLen, that.maxModelLen)
@@ -211,6 +228,7 @@ public final class CreateModelServingRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
+                cpu,
                 decision,
                 displayName,
                 gpu,
@@ -225,7 +243,9 @@ public final class CreateModelServingRequest {
     @Override
     public String toString() {
         return "CreateModelServingRequest{"
-                + "decision="
+                + "cpu="
+                + cpu
+                + ", decision="
                 + decision
                 + ", displayName="
                 + displayName
@@ -248,6 +268,7 @@ public final class CreateModelServingRequest {
 
     /** Builds {@link CreateModelServingRequest}. */
     public static final class Builder {
+        private JsonField<String> cpu = JsonField.missing();
         private JsonField<DecisionServingConfig> decision = JsonField.missing();
         private String displayName;
         private Integer gpu;
@@ -259,6 +280,18 @@ public final class CreateModelServingRequest {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent requests 2 cores. A
+         * transcription model on CPU takes its thread count from it.
+         *
+         * @param cpu the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cpu(String cpu) {
+            this.cpu = JsonField.ofNullable(cpu);
+            return this;
+        }
 
         /**
          * The {@code decision} property.

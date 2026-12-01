@@ -10,6 +10,10 @@ pub struct CreditLedgerLine {
 
     pub amount_micro_credits: i64,
 
+    /// Seconds of audio a transcription debit paid for (ADR-0075). `None` on
+    /// every other line.
+    pub audio_seconds: Option<i64>,
+
     pub balance_after_micro_credits: i64,
 
     pub completion_tokens: Option<i64>,
@@ -51,6 +55,7 @@ impl CreditLedgerLine {
         Self {
             actor: None,
             amount_micro_credits,
+            audio_seconds: None,
             balance_after_micro_credits,
             completion_tokens: None,
             created_at,
@@ -72,32 +77,34 @@ impl crate::models::codec::Decode for CreditLedgerLine {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("actor")?;
         let field_1 = fields.required("amount_micro_credits")?;
-        let field_2 = fields.required("balance_after_micro_credits")?;
-        let field_3 = fields.optional("completion_tokens")?;
-        let field_4 = fields.required("created_at")?;
-        let field_5 = fields.optional("decisions")?;
-        let field_6 = fields.required("id")?;
-        let field_7 = fields.required("kind")?;
-        let field_8 = fields.optional("model_id")?;
-        let field_9 = fields.optional("note")?;
-        let field_10 = fields.optional("principal_id")?;
-        let field_11 = fields.optional("principal_type")?;
-        let field_12 = fields.optional("prompt_tokens")?;
+        let field_2 = fields.optional("audio_seconds")?;
+        let field_3 = fields.required("balance_after_micro_credits")?;
+        let field_4 = fields.optional("completion_tokens")?;
+        let field_5 = fields.required("created_at")?;
+        let field_6 = fields.optional("decisions")?;
+        let field_7 = fields.required("id")?;
+        let field_8 = fields.required("kind")?;
+        let field_9 = fields.optional("model_id")?;
+        let field_10 = fields.optional("note")?;
+        let field_11 = fields.optional("principal_id")?;
+        let field_12 = fields.optional("principal_type")?;
+        let field_13 = fields.optional("prompt_tokens")?;
         let rest = fields.rest()?;
         Ok(Self {
             actor: field_0,
             amount_micro_credits: field_1,
-            balance_after_micro_credits: field_2,
-            completion_tokens: field_3,
-            created_at: field_4,
-            decisions: field_5,
-            id: field_6,
-            kind: field_7,
-            model_id: field_8,
-            note: field_9,
-            principal_id: field_10,
-            principal_type: field_11,
-            prompt_tokens: field_12,
+            audio_seconds: field_2,
+            balance_after_micro_credits: field_3,
+            completion_tokens: field_4,
+            created_at: field_5,
+            decisions: field_6,
+            id: field_7,
+            kind: field_8,
+            model_id: field_9,
+            note: field_10,
+            principal_id: field_11,
+            principal_type: field_12,
+            prompt_tokens: field_13,
             extra: rest,
         })
     }
@@ -110,6 +117,7 @@ impl crate::models::codec::Encode for CreditLedgerLine {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "actor", &self.actor)?;
         out.put("amount_micro_credits", &self.amount_micro_credits)?;
+        crate::models::codec::put_some(out, "audio_seconds", &self.audio_seconds)?;
         out.put(
             "balance_after_micro_credits",
             &self.balance_after_micro_credits,

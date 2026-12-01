@@ -84,6 +84,7 @@ class AsyncModelServing(ApiBaseAsync):
         model_id: str,
         model_type: ModelType | ModelTypeLiteral,
         runtime: ModelRuntime | ModelRuntimeLiteral,
+        cpu: str | None | Unset = UNSET,
         decision: DecisionServingConfig
         | DecisionServingConfigParam
         | None
@@ -99,6 +100,7 @@ class AsyncModelServing(ApiBaseAsync):
     ) -> ModelServingResponse:
         """`POST /api/v1/organizations/{organization_id}/model-servings`.
 
+        :param cpu: CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent requests 2 cores. A transcription model on CPU takes its thread count from it.
         :param display_name: Human-readable display name
         :param gpu: GPU count
         :param max_model_len: Maximum model context length (optional, for generation models)
@@ -115,6 +117,7 @@ class AsyncModelServing(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateModelServingRequest(
+                        cpu=cpu,
                         decision=decision,
                         display_name=display_name,
                         gpu=gpu,
@@ -352,6 +355,7 @@ class ModelServing(ApiBaseSync):
         model_id: str,
         model_type: ModelType | ModelTypeLiteral,
         runtime: ModelRuntime | ModelRuntimeLiteral,
+        cpu: str | None | Unset = UNSET,
         decision: DecisionServingConfig
         | DecisionServingConfigParam
         | None
@@ -367,6 +371,7 @@ class ModelServing(ApiBaseSync):
     ) -> ModelServingResponse:
         """`POST /api/v1/organizations/{organization_id}/model-servings`.
 
+        :param cpu: CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent requests 2 cores. A transcription model on CPU takes its thread count from it.
         :param display_name: Human-readable display name
         :param gpu: GPU count
         :param max_model_len: Maximum model context length (optional, for generation models)
@@ -383,6 +388,7 @@ class ModelServing(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateModelServingRequest(
+                        cpu=cpu,
                         decision=decision,
                         display_name=display_name,
                         gpu=gpu,

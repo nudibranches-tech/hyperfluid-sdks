@@ -32,6 +32,10 @@ export interface ComputeDockCrdSpecResponse {
   restApiEnabled: boolean;
   restApiReplicas: number;
   version?: string | null | undefined;
+  /** Whether the shared `/home` is backed up (`spec.volumeBackup`). */
+  volumeBackupEnabled: boolean;
+  /** The backup target (its name) the `/home` points go to, `null` for the platform's. */
+  volumeBackupTarget?: string | null | undefined;
 }
 
 /** Converts `ComputeDockCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -54,6 +58,8 @@ export const ComputeDockCrdSpecResponseSerializer = {
         "rest_api_enabled",
         "rest_api_replicas",
         "version",
+        "volume_backup_enabled",
+        "volume_backup_target",
       ]),
       accountingEnabled: decodeBoolean(
         json["accounting_enabled"],
@@ -106,6 +112,15 @@ export const ComputeDockCrdSpecResponseSerializer = {
         json["version"] != null
           ? decodeString(json["version"], path, "version")
           : json["version"],
+      volumeBackupEnabled: decodeBoolean(
+        json["volume_backup_enabled"],
+        path,
+        "volume_backup_enabled"
+      ),
+      volumeBackupTarget:
+        json["volume_backup_target"] != null
+          ? decodeString(json["volume_backup_target"], path, "volume_backup_target")
+          : json["volume_backup_target"],
     };
   },
 
@@ -126,6 +141,8 @@ export const ComputeDockCrdSpecResponseSerializer = {
         "restApiEnabled",
         "restApiReplicas",
         "version",
+        "volumeBackupEnabled",
+        "volumeBackupTarget",
       ]),
       accounting_enabled: value.accountingEnabled,
       auto_suspend_enabled: value.autoSuspendEnabled,
@@ -146,6 +163,8 @@ export const ComputeDockCrdSpecResponseSerializer = {
       rest_api_enabled: value.restApiEnabled,
       rest_api_replicas: value.restApiReplicas,
       version: value.version,
+      volume_backup_enabled: value.volumeBackupEnabled,
+      volume_backup_target: value.volumeBackupTarget,
     };
   },
 };

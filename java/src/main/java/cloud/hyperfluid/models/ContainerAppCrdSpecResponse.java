@@ -132,9 +132,19 @@ public final class ContainerAppCrdSpecResponse {
     @JsonProperty("persistence")
     private List<PersistenceResponse> persistence;
 
+    @JsonProperty("placement_group")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> placementGroup = JsonField.missing();
+
     @JsonProperty("port")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> port = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    private Boolean portForward;
+
+    @JsonProperty("port_forward_allowed")
+    private Boolean portForwardAllowed;
 
     @JsonProperty("ports")
     private List<ContainerAppPortResponse> ports;
@@ -203,7 +213,10 @@ public final class ContainerAppCrdSpecResponse {
         this.memoryRequestBytes = builder.memoryRequestBytes;
         this.metrics = builder.metrics;
         this.persistence = Utils.copyList(builder.persistence);
+        this.placementGroup = builder.placementGroup;
         this.port = builder.port;
+        this.portForward = builder.portForward;
+        this.portForwardAllowed = builder.portForwardAllowed;
         this.ports = Utils.copyList(builder.ports);
         this.replicas = builder.replicas;
         this.resourceMode = builder.resourceMode;
@@ -262,7 +275,10 @@ public final class ContainerAppCrdSpecResponse {
         builder.memoryRequestBytes = memoryRequestBytes;
         builder.metrics = metrics;
         builder.persistence = Utils.mutableList(persistence);
+        builder.placementGroup = placementGroup;
         builder.port = port;
+        builder.portForward = portForward;
+        builder.portForwardAllowed = portForwardAllowed;
         builder.ports = Utils.mutableList(ports);
         builder.replicas = replicas;
         builder.resourceMode = resourceMode;
@@ -561,6 +577,17 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
+     * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>. <code>
+     * None</code>: the app takes the defaults (where it runs is in the app's <code>placement</code>
+     * ).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> placementGroup() {
+        return placementGroup.asOptional();
+    }
+
+    /**
      * **Deprecated — read <code>ports</code>.** The primary port, or the raw <code>network.port
      * </code> for an app that predates <code>ports</code>. <code>null</code> once neither exists —
      * a raw TCP/UDP app has no port to single out.
@@ -569,6 +596,31 @@ public final class ContainerAppCrdSpecResponse {
      */
     public Optional<Integer> port() {
         return port.asOptional();
+    }
+
+    /**
+     * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this app:
+     * principals holding <code>container_app:port_forward</code> on it can open tunnels to its TCP
+     * ports. Tunnels open only while the platform's rules allow them too (<code>
+     * port_forward_allowed</code>). Absent (an older console) reads as off.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForward() {
+        return Optional.ofNullable(portForward);
+    }
+
+    /**
+     * Whether the platform allows port forwarding for this app's organization: the effective <code>
+     * container_apps_port_forward</code> security rule, which folds in the platform-wide <code>
+     * port_forward</code> rule and the availability. Off means a platform administrator must allow
+     * it before the owner's flag (<code>port_forward</code>) can take effect. Read-only, never
+     * accepted as input. An older console does not send it.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForwardAllowed() {
+        return Optional.ofNullable(portForwardAllowed);
     }
 
     /**
@@ -737,7 +789,10 @@ public final class ContainerAppCrdSpecResponse {
                 && Objects.equals(memoryRequestBytes, that.memoryRequestBytes)
                 && Objects.equals(metrics, that.metrics)
                 && Objects.equals(persistence, that.persistence)
+                && Objects.equals(placementGroup, that.placementGroup)
                 && Objects.equals(port, that.port)
+                && Objects.equals(portForward, that.portForward)
+                && Objects.equals(portForwardAllowed, that.portForwardAllowed)
                 && Objects.equals(ports, that.ports)
                 && Objects.equals(replicas, that.replicas)
                 && Objects.equals(resourceMode, that.resourceMode)
@@ -783,7 +838,10 @@ public final class ContainerAppCrdSpecResponse {
                 memoryRequestBytes,
                 metrics,
                 persistence,
+                placementGroup,
                 port,
+                portForward,
+                portForwardAllowed,
                 ports,
                 replicas,
                 resourceMode,
@@ -858,8 +916,14 @@ public final class ContainerAppCrdSpecResponse {
                 + metrics
                 + ", persistence="
                 + persistence
+                + ", placementGroup="
+                + placementGroup
                 + ", port="
                 + port
+                + ", portForward="
+                + portForward
+                + ", portForwardAllowed="
+                + portForwardAllowed
                 + ", ports="
                 + ports
                 + ", replicas="
@@ -916,7 +980,10 @@ public final class ContainerAppCrdSpecResponse {
         private JsonField<Long> memoryRequestBytes = JsonField.missing();
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
         private List<PersistenceResponse> persistence;
+        private JsonField<String> placementGroup = JsonField.missing();
         private JsonField<Integer> port = JsonField.missing();
+        private Boolean portForward;
+        private Boolean portForwardAllowed;
         private List<ContainerAppPortResponse> ports;
         private Integer replicas;
         private ResourceMode resourceMode;
@@ -1401,6 +1468,19 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
+         * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>.
+         * <code>None</code>: the app takes the defaults (where it runs is in the app's <code>
+         * placement</code>).
+         *
+         * @param placementGroup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placementGroup(String placementGroup) {
+            this.placementGroup = JsonField.ofNullable(placementGroup);
+            return this;
+        }
+
+        /**
          * **Deprecated — read <code>ports</code>.** The primary port, or the raw <code>network.port
          * </code> for an app that predates <code>ports</code>. <code>null</code> once neither
          * exists — a raw TCP/UDP app has no port to single out.
@@ -1410,6 +1490,35 @@ public final class ContainerAppCrdSpecResponse {
          */
         public Builder port(Integer port) {
             this.port = JsonField.ofNullable(port);
+            return this;
+        }
+
+        /**
+         * Whether port forwarding (<code>spec.portForward</code>, ADR-0062) is on for this app:
+         * principals holding <code>container_app:port_forward</code> on it can open tunnels to its
+         * TCP ports. Tunnels open only while the platform's rules allow them too (<code>
+         * port_forward_allowed</code>). Absent (an older console) reads as off.
+         *
+         * @param portForward the value
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = portForward;
+            return this;
+        }
+
+        /**
+         * Whether the platform allows port forwarding for this app's organization: the effective
+         * <code>container_apps_port_forward</code> security rule, which folds in the platform-wide
+         * <code>port_forward</code> rule and the availability. Off means a platform administrator
+         * must allow it before the owner's flag (<code>port_forward</code>) can take effect.
+         * Read-only, never accepted as input. An older console does not send it.
+         *
+         * @param portForwardAllowed the value
+         * @return this builder
+         */
+        public Builder portForwardAllowed(Boolean portForwardAllowed) {
+            this.portForwardAllowed = portForwardAllowed;
             return this;
         }
 

@@ -76,8 +76,18 @@ public final class ManagedPostgresqlCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> memoryRequest = JsonField.missing();
 
+    @JsonProperty("placement_group")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> placementGroup = JsonField.missing();
+
     @JsonProperty("platform_placed")
     private Boolean platformPlaced;
+
+    @JsonProperty("port_forward")
+    private Boolean portForward;
+
+    @JsonProperty("port_forward_allowed")
+    private Boolean portForwardAllowed;
 
     @JsonProperty("storage_class")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -108,7 +118,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
         this.instances = builder.instances;
         this.memoryLimit = builder.memoryLimit;
         this.memoryRequest = builder.memoryRequest;
+        this.placementGroup = builder.placementGroup;
         this.platformPlaced = builder.platformPlaced;
+        this.portForward = builder.portForward;
+        this.portForwardAllowed = builder.portForwardAllowed;
         this.storageClass = builder.storageClass;
         this.storageSize = builder.storageSize;
         this.version = builder.version;
@@ -145,7 +158,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
         builder.instances = instances;
         builder.memoryLimit = memoryLimit;
         builder.memoryRequest = memoryRequest;
+        builder.placementGroup = placementGroup;
         builder.platformPlaced = platformPlaced;
+        builder.portForward = portForward;
+        builder.portForwardAllowed = portForwardAllowed;
         builder.storageClass = storageClass;
         builder.storageSize = storageSize;
         builder.version = version;
@@ -281,6 +297,17 @@ public final class ManagedPostgresqlCrdSpecResponse {
     }
 
     /**
+     * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>. <code>
+     * None</code>: the database takes the defaults (where it runs is in the instance's <code>
+     * placement</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> placementGroup() {
+        return placementGroup.asOptional();
+    }
+
+    /**
      * The platform chooses its backup target (<code>spec.backupPlacement:
      * platform</code>), whether or not it has placed it on one yet.
      *
@@ -288,6 +315,31 @@ public final class ManagedPostgresqlCrdSpecResponse {
      */
     public Boolean platformPlaced() {
         return Utils.required(platformPlaced, "platform_placed");
+    }
+
+    /**
+     * ADR-0062: <code>spec.portForward</code> is on, so principals holding <code>
+     * managed_postgresql:port_forward</code> on this database may open <code>hfctl port-forward
+     * </code> tunnels to its PostgreSQL port. <code>false</code> when the owner never set it.
+     * Absent (an older console) reads as off.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForward() {
+        return Optional.ofNullable(portForward);
+    }
+
+    /**
+     * Whether the effective <code>managed_postgresql_port_forward</code> security rule lets the
+     * flag take effect for this organization (it folds in the platform-wide <code>port_forward
+     * </code> rule and the availability). Off means port forwarding is disabled by the platform
+     * administrator, whatever <code>port_forward</code> says. Read-only, never accepted as input.
+     * An older console does not send it.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> portForwardAllowed() {
+        return Optional.ofNullable(portForwardAllowed);
     }
 
     /**
@@ -359,7 +411,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 && Objects.equals(instances, that.instances)
                 && Objects.equals(memoryLimit, that.memoryLimit)
                 && Objects.equals(memoryRequest, that.memoryRequest)
+                && Objects.equals(placementGroup, that.placementGroup)
                 && Objects.equals(platformPlaced, that.platformPlaced)
+                && Objects.equals(portForward, that.portForward)
+                && Objects.equals(portForwardAllowed, that.portForwardAllowed)
                 && Objects.equals(storageClass, that.storageClass)
                 && Objects.equals(storageSize, that.storageSize)
                 && Objects.equals(version, that.version)
@@ -383,7 +438,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 instances,
                 memoryLimit,
                 memoryRequest,
+                placementGroup,
                 platformPlaced,
+                portForward,
+                portForwardAllowed,
                 storageClass,
                 storageSize,
                 version,
@@ -421,8 +479,14 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 + memoryLimit
                 + ", memoryRequest="
                 + memoryRequest
+                + ", placementGroup="
+                + placementGroup
                 + ", platformPlaced="
                 + platformPlaced
+                + ", portForward="
+                + portForward
+                + ", portForwardAllowed="
+                + portForwardAllowed
                 + ", storageClass="
                 + storageClass
                 + ", storageSize="
@@ -450,7 +514,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
         private Integer instances;
         private JsonField<String> memoryLimit = JsonField.missing();
         private JsonField<String> memoryRequest = JsonField.missing();
+        private JsonField<String> placementGroup = JsonField.missing();
         private Boolean platformPlaced;
+        private Boolean portForward;
+        private Boolean portForwardAllowed;
         private JsonField<String> storageClass = JsonField.missing();
         private String storageSize;
         private String version;
@@ -614,6 +681,19 @@ public final class ManagedPostgresqlCrdSpecResponse {
         }
 
         /**
+         * The placement group the owner chose (ADR-0070 D5), <code>spec.placementGroup</code>.
+         * <code>None</code>: the database takes the defaults (where it runs is in the instance's
+         * <code>placement</code>).
+         *
+         * @param placementGroup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placementGroup(String placementGroup) {
+            this.placementGroup = JsonField.ofNullable(placementGroup);
+            return this;
+        }
+
+        /**
          * The platform chooses its backup target (<code>spec.backupPlacement:
          * platform</code>), whether or not it has placed it on one yet.
          *
@@ -622,6 +702,35 @@ public final class ManagedPostgresqlCrdSpecResponse {
          */
         public Builder platformPlaced(Boolean platformPlaced) {
             this.platformPlaced = platformPlaced;
+            return this;
+        }
+
+        /**
+         * ADR-0062: <code>spec.portForward</code> is on, so principals holding <code>
+         * managed_postgresql:port_forward</code> on this database may open <code>hfctl port-forward
+         * </code> tunnels to its PostgreSQL port. <code>false</code> when the owner never set it.
+         * Absent (an older console) reads as off.
+         *
+         * @param portForward the value
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = portForward;
+            return this;
+        }
+
+        /**
+         * Whether the effective <code>managed_postgresql_port_forward</code> security rule lets the
+         * flag take effect for this organization (it folds in the platform-wide <code>port_forward
+         * </code> rule and the availability). Off means port forwarding is disabled by the platform
+         * administrator, whatever <code>port_forward</code> says. Read-only, never accepted as
+         * input. An older console does not send it.
+         *
+         * @param portForwardAllowed the value
+         * @return this builder
+         */
+        public Builder portForwardAllowed(Boolean portForwardAllowed) {
+            this.portForwardAllowed = portForwardAllowed;
             return this;
         }
 

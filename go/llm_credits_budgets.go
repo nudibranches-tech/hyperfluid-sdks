@@ -36,7 +36,8 @@ func (a *LlmCreditsBudgets) List(ctx context.Context, organizationID uuid.UUID, 
 //
 // Refused when it exceeds the organization's own ceiling for the same window:
 // a key that could out-spend its organization would make the platform's
-// ceiling a suggestion.
+// ceiling a suggestion. A ceiling the platform set on the key is not the
+// organization's to change: a higher one goes through an access request.
 func (a *LlmCreditsBudgets) Update(ctx context.Context, organizationID uuid.UUID, setKeyBudgetBody SetKeyBudgetBody, opts ...RequestOption) (*SpendBudget, error) {
 	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/sapience/credits/budgets", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

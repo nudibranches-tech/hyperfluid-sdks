@@ -12,6 +12,8 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// Optional description (DB-only).
 	Description *string `json:"description,omitempty"`
 
+	Desktop *CreateVirtualMachineDesktopBody `json:"desktop,omitempty"`
+
 	// Root disk size, e.g. "40Gi".
 	Disk string `json:"disk"`
 
@@ -35,10 +37,23 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// environment until ports are declared.
 	NetworkPorts []VirtualMachinePortDto `json:"network_ports,omitempty"`
 
+	// The placement group to run in (ADR-0070), `shared-pool` included.
+	// Absent takes the defaults, resolved by the platform when the VM is
+	// created and never written into the VM. A group that does not exist or
+	// that the organization may not use is refused with 422
+	// `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on
+	// storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+	PlacementGroup *string `json:"placement_group,omitempty"`
+
 	// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
 	// into the spec, which reads as off. `true` is refused with 403
 	// `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
 	PortForward *bool `json:"port_forward,omitempty"`
+
+	// The volume backend of the root disk. Absent lets the platform choose
+	// (the environment, organization or platform default, else the cluster's
+	// default storage class). Fixed at creation.
+	RootDiskVolumeBackend *string `json:"root_disk_volume_backend,omitempty"`
 
 	// Whether the VM should be running after creation.
 	Running *bool `json:"running,omitempty"`
@@ -67,7 +82,7 @@ func (v *CreateVirtualMachineCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "cpu", "description", "disk", "image_key", "image_source_ref", "memory", "name", "network_ports", "port_forward", "running", "tags", "user_data_secret_name", "volume_backup")
+	v.ExtraFields = extraFields(fields, "cpu", "description", "desktop", "disk", "image_key", "image_source_ref", "memory", "name", "network_ports", "placement_group", "port_forward", "root_disk_volume_backend", "running", "tags", "user_data_secret_name", "volume_backup")
 	return nil
 }
 

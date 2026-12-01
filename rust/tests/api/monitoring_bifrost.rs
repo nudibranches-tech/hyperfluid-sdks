@@ -6,7 +6,7 @@ async fn list_events() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"end":-9007199254740993,"events":[{"ts":"sample"}],"range":"6h","start":-9007199254740993}"#,
+        r#"{"end":-9007199254740993,"events":[{"ts":"sample"}],"range":"sample","start":-9007199254740993}"#,
     );
     client
         .monitoring()
@@ -25,7 +25,7 @@ async fn retrieve_overview() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"distinct_principals":-9007199254740993,"distinct_tables":9007199254740993,"end":-9007199254740993,"error_rate":-0.000123456789,"range":"6h","start":-9007199254740993,"total_queries":-9007199254740993}"#,
+        r#"{"distinct_principals":-9007199254740993,"distinct_tables":9007199254740993,"end":-9007199254740993,"error_rate":-0.000123456789,"range":"sample","start":-9007199254740993,"total_queries":-9007199254740993}"#,
     );
     client
         .monitoring()

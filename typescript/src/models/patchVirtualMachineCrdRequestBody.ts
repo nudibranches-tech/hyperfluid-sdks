@@ -7,10 +7,15 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type PlacementEditDto, PlacementEditDtoSerializer } from "./placementEditDto.js";
 import {
   type VirtualMachinePortDto,
   VirtualMachinePortDtoSerializer,
 } from "./virtualMachinePortDto.js";
+import {
+  type VolumeBackupInput,
+  VolumeBackupInputSerializer,
+} from "./volumeBackupInput.js";
 
 export interface PatchVirtualMachineCrdRequestBody {
   /** Optional description (DB-only, not stored in CRD). */
@@ -22,6 +27,7 @@ export interface PatchVirtualMachineCrdRequestBody {
    * within seconds, without a restart.
    */
   networkPorts?: VirtualMachinePortDto[] | null | undefined;
+  placement?: PlacementEditDto | null | undefined;
   /**
    * Turn port forwarding on (`true`) or off (`false`) for this VM
    * (ADR-0062). Absent leaves it untouched. `true` is refused with 403
@@ -37,6 +43,7 @@ export interface PatchVirtualMachineCrdRequestBody {
   running?: boolean | null | undefined;
   /** User-defined tags (DB-only, not stored in CRD). */
   tags?: string[] | null | undefined;
+  volumeBackup?: VolumeBackupInput | null | undefined;
 }
 
 /** Converts `PatchVirtualMachineCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -47,10 +54,12 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
       ...extraProperties(json, [
         "description",
         "network_ports",
+        "placement",
         "port_forward",
         "remove_install_media",
         "running",
         "tags",
+        "volume_backup",
       ]),
       description:
         json["description"] != null
@@ -66,6 +75,13 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
                 VirtualMachinePortDtoSerializer.parse(item, decodePath(p, i))
             )
           : json["network_ports"],
+      placement:
+        json["placement"] != null
+          ? PlacementEditDtoSerializer.parse(
+              json["placement"],
+              decodePath(path, "placement")
+            )
+          : json["placement"],
       portForward:
         json["port_forward"] != null
           ? decodeBoolean(json["port_forward"], path, "port_forward")
@@ -84,6 +100,13 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
               decodeString(item, p, i)
             )
           : json["tags"],
+      volumeBackup:
+        json["volume_backup"] != null
+          ? VolumeBackupInputSerializer.parse(
+              json["volume_backup"],
+              decodePath(path, "volume_backup")
+            )
+          : json["volume_backup"],
     };
   },
 
@@ -92,10 +115,12 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
       ...extraProperties(value, [
         "description",
         "networkPorts",
+        "placement",
         "portForward",
         "removeInstallMedia",
         "running",
         "tags",
+        "volumeBackup",
       ]),
       description: value.description,
       network_ports:
@@ -104,10 +129,18 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
               VirtualMachinePortDtoSerializer.serialize(item)
             )
           : value.networkPorts,
+      placement:
+        value.placement != null
+          ? PlacementEditDtoSerializer.serialize(value.placement)
+          : value.placement,
       port_forward: value.portForward,
       remove_install_media: value.removeInstallMedia,
       running: value.running,
       tags: value.tags,
+      volume_backup:
+        value.volumeBackup != null
+          ? VolumeBackupInputSerializer.serialize(value.volumeBackup)
+          : value.volumeBackup,
     };
   },
 };

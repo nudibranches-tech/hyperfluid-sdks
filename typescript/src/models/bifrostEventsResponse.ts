@@ -8,14 +8,14 @@ import {
   decodeString,
 } from "../decode.js";
 import { type BifrostEventDto, BifrostEventDtoSerializer } from "./bifrostEventDto.js";
-import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 
 export interface BifrostEventsResponse {
   end: number;
   events: BifrostEventDto[];
   /** Opaque cursor for the next page; `None` when this was the last page. */
   nextCursor?: string | null | undefined;
-  range: MetricsRange | (string & {});
+  /** The preset read (`1h`…), or `custom` for an explicit `from`/`to`. */
+  range: string;
   start: number;
 }
 
@@ -37,7 +37,7 @@ export const BifrostEventsResponseSerializer = {
         json["next_cursor"] != null
           ? decodeString(json["next_cursor"], path, "next_cursor")
           : json["next_cursor"],
-      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      range: decodeString(json["range"], path, "range"),
       start: decodeInteger(json["start"], path, "start"),
     };
   },
@@ -48,7 +48,7 @@ export const BifrostEventsResponseSerializer = {
       end: value.end,
       events: value.events.map((item: any) => BifrostEventDtoSerializer.serialize(item)),
       next_cursor: value.nextCursor,
-      range: MetricsRangeSerializer.serialize(value.range),
+      range: value.range,
       start: value.start,
     };
   },

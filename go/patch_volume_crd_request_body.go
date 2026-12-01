@@ -13,6 +13,8 @@ type PatchVolumeCrdRequestBody struct {
 	// class supports expansion.
 	SizeGib *Nullable[int32] `json:"size_gib,omitempty"`
 
+	VolumeBackup *Nullable[VolumeBackupInput] `json:"volume_backup,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -28,7 +30,7 @@ func (v *PatchVolumeCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "size_gib")
+	v.ExtraFields = extraFields(fields, "description", "size_gib", "volume_backup")
 	return nil
 }
 

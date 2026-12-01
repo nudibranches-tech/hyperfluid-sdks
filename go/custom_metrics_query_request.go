@@ -2,17 +2,29 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"time"
+)
 
 // CustomMetricsQueryRequest is the CustomMetricsQueryRequest object of the Hyperfluid API.
 //
 // Body of a custom-metrics query.
 type CustomMetricsQueryRequest struct {
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	// RFC 3339 timestamp.
+	From *time.Time `json:"from,omitempty"`
+
 	// A PromQL expression, at most 2000 characters. Every series selector in
 	// it is confined, server-side, to this app's own series.
 	Query string `json:"query"`
 
-	Range MetricsRange `json:"range"`
+	Range *MetricsRange `json:"range,omitempty"`
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	// RFC 3339 timestamp.
+	To *time.Time `json:"to,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -25,11 +37,11 @@ func (v *CustomMetricsQueryRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CustomMetricsQueryRequest", "query", "range")
+	fields, err := objectFields(data, "CustomMetricsQueryRequest", "query")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "query", "range")
+	v.ExtraFields = extraFields(fields, "from", "query", "range", "to")
 	return nil
 }
 

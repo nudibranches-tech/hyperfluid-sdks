@@ -50,3 +50,10 @@ class VolumeResponse(BaseModel):
     expandable: bool | None = None
     """Whether the volume's storage class can grow a bound claim. Absent
     until the operator has found out."""
+
+    volume_backup_enabled: bool | None = None
+    """Whether the volume is backed up (`spec.volumeBackup`). Set by the single-volume read
+    and the patch only; `null` in lists or when the resource could not be read."""
+
+    volume_backup_target: str | None = None
+    """The backup target (its name) the volume's points go to, `null` for the platform's."""

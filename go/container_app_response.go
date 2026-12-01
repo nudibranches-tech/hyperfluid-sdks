@@ -47,6 +47,8 @@ type ContainerAppResponse struct {
 
 	Phase *string `json:"phase,omitempty"`
 
+	Placement *WorkloadPlacementView `json:"placement,omitempty"`
+
 	RAMMib int32 `json:"ram_mib"`
 
 	Replicas int32 `json:"replicas"`
@@ -83,7 +85,7 @@ func (v *ContainerAppResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "available_replicas", "conditions", "created_at", "description", "desired_replicas", "endpoint", "endpoints", "harbor_id", "id", "image", "name", "organization_id", "phase", "ram_mib", "replicas", "slug", "source", "storage_gib", "tags", "updated_at", "updated_ready_replicas", "updated_replicas", "vcpu_millis")
+	v.ExtraFields = extraFields(fields, "available_replicas", "conditions", "created_at", "description", "desired_replicas", "endpoint", "endpoints", "harbor_id", "id", "image", "name", "organization_id", "phase", "placement", "ram_mib", "replicas", "slug", "source", "storage_gib", "tags", "updated_at", "updated_ready_replicas", "updated_replicas", "vcpu_millis")
 	return nil
 }
 

@@ -19,12 +19,12 @@ test("authorization.check_access", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"action":"role:read","allowed":true,"resource_id":"sample"}]',
+    body: '[{"action":"managed_postgresql_import:delete","allowed":true,"resource_id":"sample"}]',
   });
   await client.authorization.checkAccess(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AccessCheckRequestBodySerializer.parse(
-      parseJson('{"checks":[{"action":"virtual_machine_user:create"}]}')
+      parseJson('{"checks":[{"action":"organization:update"}]}')
     )
   );
   assert.deepEqual(requests, [
@@ -126,7 +126,7 @@ test("authorization.list_organization_group_grants", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}]',
+    body: '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
   });
   await client.authorization.listOrganizationGroupGrants(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -141,7 +141,7 @@ test("authorization.create_organization_group_grant", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}',
+    body: '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
   });
   await client.authorization.createOrganizationGroupGrant(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -321,7 +321,7 @@ test("authorization.list_organization_service_account_grants", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}]',
+    body: '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
   });
   await client.authorization.listOrganizationServiceAccountGrants(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -336,7 +336,7 @@ test("authorization.create_organization_service_account_grant", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}',
+    body: '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
   });
   await client.authorization.createOrganizationServiceAccountGrant(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -386,7 +386,7 @@ test("authorization.list_organization_user_grants", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}]',
+    body: '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
   });
   await client.authorization.listOrganizationUserGrants(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -401,7 +401,7 @@ test("authorization.create_organization_user_grant", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}',
+    body: '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
   });
   await client.authorization.createOrganizationUserGrant(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

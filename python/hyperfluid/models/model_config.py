@@ -27,7 +27,7 @@ class ModelConfig(BaseModel):
     """Extra CLI arguments passed to the runtime"""
 
     image: str | None = None
-    """Container image override (decision servings). Absent means the
+    """Container image override (decision and transcription servings). Absent means the
     platform default, resolved at reconcile time and never written here,
     so an image bump reaches existing servings."""
 

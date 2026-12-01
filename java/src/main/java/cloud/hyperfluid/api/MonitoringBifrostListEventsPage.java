@@ -4,7 +4,6 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.Page;
 import cloud.hyperfluid.models.BifrostEventDto;
 import cloud.hyperfluid.models.BifrostEventsResponse;
-import cloud.hyperfluid.models.MetricsRange;
 
 import java.util.List;
 import java.util.Optional;
@@ -73,11 +72,12 @@ public final class MonitoringBifrostListEventsPage
     }
 
     /**
-     * The {@code range} property.
+     * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, never null
      */
-    public MetricsRange range() {
+    public String range() {
         return body.range();
     }
 

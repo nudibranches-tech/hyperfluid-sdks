@@ -6,7 +6,7 @@ async fn list_by_model() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"model":"sample","output_tokens":9007199254740993,"request_count":-9007199254740993}]"#,
+        r#"[{"audio_seconds":-9007199254740993,"decisions":9007199254740993,"input_tokens":-9007199254740993,"model":"sample","output_tokens":-9007199254740993,"request_count":9007199254740993}]"#,
     );
     client
         .token_usage()
@@ -24,7 +24,7 @@ async fn list_by_principal() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":9007199254740993}]"#,
+        r#"[{"audio_seconds":-9007199254740993,"decisions":9007199254740993,"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":-9007199254740993}]"#,
     );
     client
         .token_usage()
@@ -38,31 +38,11 @@ async fn list_by_principal() {
 }
 
 #[tokio::test]
-async fn retrieve_report() {
-    let (client, requests) = mock(200, Some("application/octet-stream"), r#"sample"#);
-    assert_eq!(
-        &client
-            .token_usage()
-            .retrieve_report(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-                None
-            )
-            .await
-            .unwrap()
-            .bytes()
-            .await
-            .unwrap()[..],
-        r#"sample"#.as_bytes()
-    );
-    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/token-usage/report.pdf"]);
-}
-
-#[tokio::test]
 async fn retrieve_summary() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"request_count":9007199254740993,"total_tokens":-9007199254740993}"#,
+        r#"{"audio_seconds":-9007199254740993,"decisions":9007199254740993,"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"request_count":-9007199254740993,"source":"realtime","total_tokens":-9007199254740993}"#,
     );
     client
         .token_usage()

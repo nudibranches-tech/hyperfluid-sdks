@@ -40,6 +40,10 @@ public final class CreditLedgerLine {
     @JsonProperty("amount_micro_credits")
     private Long amountMicroCredits;
 
+    @JsonProperty("audio_seconds")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> audioSeconds = JsonField.missing();
+
     @JsonProperty("balance_after_micro_credits")
     private Long balanceAfterMicroCredits;
 
@@ -87,6 +91,7 @@ public final class CreditLedgerLine {
     private CreditLedgerLine(Builder builder) {
         this.actor = builder.actor;
         this.amountMicroCredits = builder.amountMicroCredits;
+        this.audioSeconds = builder.audioSeconds;
         this.balanceAfterMicroCredits = builder.balanceAfterMicroCredits;
         this.completionTokens = builder.completionTokens;
         this.createdAt = builder.createdAt;
@@ -119,6 +124,7 @@ public final class CreditLedgerLine {
         Builder builder = new Builder();
         builder.actor = actor;
         builder.amountMicroCredits = amountMicroCredits;
+        builder.audioSeconds = audioSeconds;
         builder.balanceAfterMicroCredits = balanceAfterMicroCredits;
         builder.completionTokens = completionTokens;
         builder.createdAt = createdAt;
@@ -151,6 +157,16 @@ public final class CreditLedgerLine {
      */
     public Long amountMicroCredits() {
         return Utils.required(amountMicroCredits, "amount_micro_credits");
+    }
+
+    /**
+     * Seconds of audio a transcription debit paid for (ADR-0075). <code>None</code> on every other
+     * line.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> audioSeconds() {
+        return audioSeconds.asOptional();
     }
 
     /**
@@ -283,6 +299,7 @@ public final class CreditLedgerLine {
         CreditLedgerLine that = (CreditLedgerLine) o;
         return Objects.equals(actor, that.actor)
                 && Objects.equals(amountMicroCredits, that.amountMicroCredits)
+                && Objects.equals(audioSeconds, that.audioSeconds)
                 && Objects.equals(balanceAfterMicroCredits, that.balanceAfterMicroCredits)
                 && Objects.equals(completionTokens, that.completionTokens)
                 && Objects.equals(createdAt, that.createdAt)
@@ -302,6 +319,7 @@ public final class CreditLedgerLine {
         return Objects.hash(
                 actor,
                 amountMicroCredits,
+                audioSeconds,
                 balanceAfterMicroCredits,
                 completionTokens,
                 createdAt,
@@ -323,6 +341,8 @@ public final class CreditLedgerLine {
                 + actor
                 + ", amountMicroCredits="
                 + amountMicroCredits
+                + ", audioSeconds="
+                + audioSeconds
                 + ", balanceAfterMicroCredits="
                 + balanceAfterMicroCredits
                 + ", completionTokens="
@@ -354,6 +374,7 @@ public final class CreditLedgerLine {
     public static final class Builder {
         private JsonField<String> actor = JsonField.missing();
         private Long amountMicroCredits;
+        private JsonField<Long> audioSeconds = JsonField.missing();
         private Long balanceAfterMicroCredits;
         private JsonField<Long> completionTokens = JsonField.missing();
         private OffsetDateTime createdAt;
@@ -389,6 +410,18 @@ public final class CreditLedgerLine {
          */
         public Builder amountMicroCredits(Long amountMicroCredits) {
             this.amountMicroCredits = amountMicroCredits;
+            return this;
+        }
+
+        /**
+         * Seconds of audio a transcription debit paid for (ADR-0075). <code>None</code> on every
+         * other line.
+         *
+         * @param audioSeconds the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder audioSeconds(Long audioSeconds) {
+            this.audioSeconds = JsonField.ofNullable(audioSeconds);
             return this;
         }
 

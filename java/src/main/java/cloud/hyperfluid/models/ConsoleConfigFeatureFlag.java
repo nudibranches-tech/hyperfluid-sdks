@@ -139,6 +139,20 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag RED_TEAM_ENABLED =
             new ConsoleConfigFeatureFlag("red_team_enabled", Value.RED_TEAM_ENABLED);
 
+    /** The value {@code "sftp_enabled"}. */
+    public static final ConsoleConfigFeatureFlag SFTP_ENABLED =
+            new ConsoleConfigFeatureFlag("sftp_enabled", Value.SFTP_ENABLED);
+
+    /** The value {@code "virtual_desktops_enabled"}. */
+    public static final ConsoleConfigFeatureFlag VIRTUAL_DESKTOPS_ENABLED =
+            new ConsoleConfigFeatureFlag(
+                    "virtual_desktops_enabled", Value.VIRTUAL_DESKTOPS_ENABLED);
+
+    /** The value {@code "transcription_models_enabled"}. */
+    public static final ConsoleConfigFeatureFlag TRANSCRIPTION_MODELS_ENABLED =
+            new ConsoleConfigFeatureFlag(
+                    "transcription_models_enabled", Value.TRANSCRIPTION_MODELS_ENABLED);
+
     /** The value {@code "show_signup_page"}. */
     public static final ConsoleConfigFeatureFlag SHOW_SIGNUP_PAGE =
             new ConsoleConfigFeatureFlag("show_signup_page", Value.SHOW_SIGNUP_PAGE);
@@ -175,6 +189,9 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
                     Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED),
                     Map.entry("red_team_enabled", RED_TEAM_ENABLED),
+                    Map.entry("sftp_enabled", SFTP_ENABLED),
+                    Map.entry("virtual_desktops_enabled", VIRTUAL_DESKTOPS_ENABLED),
+                    Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
                     Map.entry("show_signup_page", SHOW_SIGNUP_PAGE));
 
     private final String value;
@@ -323,6 +340,12 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code SFTP_ENABLED} constant. */
+        SFTP_ENABLED,
+        /** The {@code VIRTUAL_DESKTOPS_ENABLED} constant. */
+        VIRTUAL_DESKTOPS_ENABLED,
+        /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
+        TRANSCRIPTION_MODELS_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE
     }
@@ -389,6 +412,12 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code SFTP_ENABLED} constant. */
+        SFTP_ENABLED,
+        /** The {@code VIRTUAL_DESKTOPS_ENABLED} constant. */
+        VIRTUAL_DESKTOPS_ENABLED,
+        /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
+        TRANSCRIPTION_MODELS_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE,
         /** A value this version of the SDK does not know. */

@@ -32,7 +32,15 @@ import {
 
 /** The query and header parameters of `listEvents`. */
 export interface MonitoringBifrostListEventsOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
   /**
    * Free-text search, matched case-insensitively as a substring against
    * the raw event line (fingerprint/table/principal — whichever field the
@@ -52,18 +60,42 @@ export interface MonitoringBifrostListEventsOptions {
 
 /** The query and header parameters of `retrieveOverview`. */
 export interface MonitoringBifrostRetrieveOverviewOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The query and header parameters of `listTimeseries`. */
 export interface MonitoringBifrostListTimeseriesOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
   metric: TimeseriesMetric;
 }
 
 /** The query and header parameters of `retrieveTop`. */
 export interface MonitoringBifrostRetrieveTopOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
   dimension: TopDimension;
 }
 
@@ -114,6 +146,8 @@ export class MonitoringBifrost {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("search", options?.search);
     request.setQueryParam("protocol", options?.protocol);
     request.setQueryParam("status", options?.status);
@@ -139,6 +173,8 @@ export class MonitoringBifrost {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       BifrostOverviewResponseSerializer.parse,
@@ -159,6 +195,8 @@ export class MonitoringBifrost {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("metric", options.metric);
     return request.send(
       this.requestCtx,
@@ -189,6 +227,8 @@ export class MonitoringBifrost {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("dimension", options.dimension);
     return request.send(
       this.requestCtx,

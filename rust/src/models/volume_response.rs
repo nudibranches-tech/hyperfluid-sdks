@@ -40,6 +40,13 @@ pub struct VolumeResponse {
 
     pub updated_at: chrono::DateTime<chrono::Utc>,
 
+    /// Whether the volume is backed up (`spec.volumeBackup`). Set by the single-volume read
+    /// and the patch only; `null` in lists or when the resource could not be read.
+    pub volume_backup_enabled: Option<bool>,
+
+    /// The backup target (its name) the volume's points go to, `null` for the platform's.
+    pub volume_backup_target: Option<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -73,6 +80,8 @@ impl VolumeResponse {
             phase: phase.into(),
             size_gib,
             updated_at,
+            volume_backup_enabled: None,
+            volume_backup_target: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -95,6 +104,8 @@ impl crate::models::codec::Decode for VolumeResponse {
         let field_11 = fields.required("phase")?;
         let field_12 = fields.required("size_gib")?;
         let field_13 = fields.required("updated_at")?;
+        let field_14 = fields.optional("volume_backup_enabled")?;
+        let field_15 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             attachment: field_0,
@@ -111,6 +122,8 @@ impl crate::models::codec::Decode for VolumeResponse {
             phase: field_11,
             size_gib: field_12,
             updated_at: field_13,
+            volume_backup_enabled: field_14,
+            volume_backup_target: field_15,
             extra: rest,
         })
     }
@@ -139,6 +152,8 @@ impl crate::models::codec::Encode for VolumeResponse {
         out.put("phase", &self.phase)?;
         out.put("size_gib", &self.size_gib)?;
         out.put("updated_at", &self.updated_at)?;
+        crate::models::codec::put_some(out, "volume_backup_enabled", &self.volume_backup_enabled)?;
+        crate::models::codec::put_some(out, "volume_backup_target", &self.volume_backup_target)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

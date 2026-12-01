@@ -72,6 +72,14 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<PitrRequest> pitr = JsonField.missing();
 
+    @JsonProperty("placement_group")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> placementGroup = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
+
     @JsonProperty("restore")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<RestoreFromBackup> restore = JsonField.missing();
@@ -106,6 +114,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         this.name = builder.name;
         this.nodeTier = builder.nodeTier;
         this.pitr = builder.pitr;
+        this.placementGroup = builder.placementGroup;
+        this.portForward = builder.portForward;
         this.restore = builder.restore;
         this.storageCapacity = builder.storageCapacity;
         this.tags = Utils.copyList(builder.tags);
@@ -142,6 +152,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         builder.name = name;
         builder.nodeTier = nodeTier;
         builder.pitr = pitr;
+        builder.placementGroup = placementGroup;
+        builder.portForward = portForward;
         builder.restore = restore;
         builder.storageCapacity = storageCapacity;
         builder.tags = Utils.mutableList(tags);
@@ -268,6 +280,34 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
+     * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from <code>
+     * GET .../placement-groups?product=ManagedPostgreSQL</code>. Absent takes the defaults,
+     * resolved by the platform when the database is created and never written into it. The
+     * instances and the connection pooler run there; import and backup jobs run where the scheduler
+     * puts them. A group that does not exist or that the organization may not use is refused with
+     * 422 <code>PLACEMENT_GROUP_NOT_USABLE</code>; a data volume that would land on storage not
+     * serving the group with 422 <code>STORAGE_NOT_SERVING</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> placementGroup() {
+        return placementGroup.asOptional();
+    }
+
+    /**
+     * ADR-0062: lets principals holding <code>managed_postgresql:port_forward</code> on this
+     * database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port. Absent is off,
+     * and the field stays absent in the resource: it is never defaulted. <code>true</code> is
+     * refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator keeps
+     * the <code>managed_postgresql_port_forward</code> security rule off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
+    }
+
+    /**
      * The {@code restore} property.
      *
      * @return the value, empty when unset or null
@@ -357,6 +397,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 && Objects.equals(name, that.name)
                 && Objects.equals(nodeTier, that.nodeTier)
                 && Objects.equals(pitr, that.pitr)
+                && Objects.equals(placementGroup, that.placementGroup)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(restore, that.restore)
                 && Objects.equals(storageCapacity, that.storageCapacity)
                 && Objects.equals(tags, that.tags)
@@ -380,6 +422,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 name,
                 nodeTier,
                 pitr,
+                placementGroup,
+                portForward,
                 restore,
                 storageCapacity,
                 tags,
@@ -415,6 +459,10 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 + nodeTier
                 + ", pitr="
                 + pitr
+                + ", placementGroup="
+                + placementGroup
+                + ", portForward="
+                + portForward
                 + ", restore="
                 + restore
                 + ", storageCapacity="
@@ -444,6 +492,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         private String name;
         private NodeTier nodeTier;
         private JsonField<PitrRequest> pitr = JsonField.missing();
+        private JsonField<String> placementGroup = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<RestoreFromBackup> restore = JsonField.missing();
         private Integer storageCapacity;
         private List<String> tags;
@@ -604,6 +654,38 @@ public final class CreateManagedPostgresqlCrdRequestBody {
          */
         public Builder pitr(PitrRequest pitr) {
             this.pitr = JsonField.ofNullable(pitr);
+            return this;
+        }
+
+        /**
+         * The placement group to run in (ADR-0070), <code>shared-pool</code> included: id from
+         * <code>GET .../placement-groups?product=ManagedPostgreSQL</code>. Absent takes the
+         * defaults, resolved by the platform when the database is created and never written into
+         * it. The instances and the connection pooler run there; import and backup jobs run where
+         * the scheduler puts them. A group that does not exist or that the organization may not use
+         * is refused with 422 <code>PLACEMENT_GROUP_NOT_USABLE</code>; a data volume that would
+         * land on storage not serving the group with 422 <code>STORAGE_NOT_SERVING</code>.
+         *
+         * @param placementGroup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placementGroup(String placementGroup) {
+            this.placementGroup = JsonField.ofNullable(placementGroup);
+            return this;
+        }
+
+        /**
+         * ADR-0062: lets principals holding <code>managed_postgresql:port_forward</code> on this
+         * database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port. Absent is
+         * off, and the field stays absent in the resource: it is never defaulted. <code>true</code>
+         * is refused with 403 <code>PORT_FORWARD_DISABLED</code> while the platform administrator
+         * keeps the <code>managed_postgresql_port_forward</code> security rule off.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

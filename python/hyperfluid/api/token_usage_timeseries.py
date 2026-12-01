@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -41,6 +42,8 @@ class AsyncTokenUsageTimeseries(ApiBaseAsync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -48,8 +51,13 @@ class AsyncTokenUsageTimeseries(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[ModelUsageTimePoint]:
-        """Token consumption over the range, one point per (bucket, model) — the trend
-        chart draws a series per model."""
+        """Token consumption over the window, one point per (bucket, model) — the
+        trend chart draws a series per model.
+
+        :param range: Trailing window ending now. Not combined with `from`/`to`.
+        :param from_: Start of the window, RFC 3339. Given with `to`.
+        :param to: End of the window (exclusive), RFC 3339, after `from`. The window is fitted (read up to now, its newest 400 days) and echoed by the answer.
+        :param source: Force a store. Without it, the live one answers when it still holds the whole window, the hourly rollup otherwise."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -62,6 +70,8 @@ class AsyncTokenUsageTimeseries(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "source": source,
                     },
                 ),
@@ -82,6 +92,8 @@ class AsyncTokenUsageTimeseries(ApiBaseAsync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -89,8 +101,13 @@ class AsyncTokenUsageTimeseries(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[PrincipalUsageTimePoint]:
-        """Token consumption over the range, one point per (bucket, principal) — the
-        trend chart draws a series per api key / service account / user."""
+        """Token consumption over the window, one point per (bucket, principal) — the
+        trend chart draws a series per api key / service account / user.
+
+        :param range: Trailing window ending now. Not combined with `from`/`to`.
+        :param from_: Start of the window, RFC 3339. Given with `to`.
+        :param to: End of the window (exclusive), RFC 3339, after `from`. The window is fitted (read up to now, its newest 400 days) and echoed by the answer.
+        :param source: Force a store. Without it, the live one answers when it still holds the whole window, the hourly rollup otherwise."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -103,6 +120,8 @@ class AsyncTokenUsageTimeseries(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "source": source,
                     },
                 ),
@@ -142,6 +161,8 @@ class TokenUsageTimeseries(ApiBaseSync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -149,8 +170,13 @@ class TokenUsageTimeseries(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[ModelUsageTimePoint]:
-        """Token consumption over the range, one point per (bucket, model) — the trend
-        chart draws a series per model."""
+        """Token consumption over the window, one point per (bucket, model) — the
+        trend chart draws a series per model.
+
+        :param range: Trailing window ending now. Not combined with `from`/`to`.
+        :param from_: Start of the window, RFC 3339. Given with `to`.
+        :param to: End of the window (exclusive), RFC 3339, after `from`. The window is fitted (read up to now, its newest 400 days) and echoed by the answer.
+        :param source: Force a store. Without it, the live one answers when it still holds the whole window, the hourly rollup otherwise."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -163,6 +189,8 @@ class TokenUsageTimeseries(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "source": source,
                     },
                 ),
@@ -183,6 +211,8 @@ class TokenUsageTimeseries(ApiBaseSync):
         organization_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -190,8 +220,13 @@ class TokenUsageTimeseries(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> list[PrincipalUsageTimePoint]:
-        """Token consumption over the range, one point per (bucket, principal) — the
-        trend chart draws a series per api key / service account / user."""
+        """Token consumption over the window, one point per (bucket, principal) — the
+        trend chart draws a series per api key / service account / user.
+
+        :param range: Trailing window ending now. Not combined with `from`/`to`.
+        :param from_: Start of the window, RFC 3339. Given with `to`.
+        :param to: End of the window (exclusive), RFC 3339, after `from`. The window is fitted (read up to now, its newest 400 days) and echoed by the answer.
+        :param source: Force a store. Without it, the live one answers when it still holds the whole window, the hourly rollup otherwise."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -204,6 +239,8 @@ class TokenUsageTimeseries(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                         "source": source,
                     },
                 ),

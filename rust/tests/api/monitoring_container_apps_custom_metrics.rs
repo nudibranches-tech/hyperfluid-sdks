@@ -36,9 +36,7 @@ async fn query() {
         .query(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            decode::<hyperfluid::models::CustomMetricsQueryRequest>(
-                r#"{"query":"sample","range":"6h"}"#,
-            ),
+            decode::<hyperfluid::models::CustomMetricsQueryRequest>(r#"{"query":"sample"}"#),
         )
         .await
         .unwrap();

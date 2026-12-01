@@ -25,6 +25,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class OrgFeatureState {
+    @JsonProperty("available")
+    private Boolean available;
+
     @JsonProperty("enabled")
     private Boolean enabled;
 
@@ -36,6 +39,7 @@ public final class OrgFeatureState {
     private OrgFeatureState() {}
 
     private OrgFeatureState(Builder builder) {
+        this.available = builder.available;
         this.enabled = builder.enabled;
         this.feature = builder.feature;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -57,10 +61,23 @@ public final class OrgFeatureState {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.available = available;
         builder.enabled = enabled;
         builder.feature = feature;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Whether this deployment ships the product at all: its own Helm switch and every switch of
+     * what it requires, transitively, are on. A product that is not <code>available</code> cannot
+     * be requested (<code>FEATURE_UNAVAILABLE</code>); one that is <code>available</code> but not
+     * <code>enabled</code> can (ADR-0077).
+     *
+     * @return the value, never null
+     */
+    public Boolean available() {
+        return Utils.required(available, "available");
     }
 
     /**
@@ -109,20 +126,23 @@ public final class OrgFeatureState {
             return false;
         }
         OrgFeatureState that = (OrgFeatureState) o;
-        return Objects.equals(enabled, that.enabled)
+        return Objects.equals(available, that.available)
+                && Objects.equals(enabled, that.enabled)
                 && Objects.equals(feature, that.feature)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(enabled, feature, additionalProperties);
+        return Objects.hash(available, enabled, feature, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "OrgFeatureState{"
-                + "enabled="
+                + "available="
+                + available
+                + ", enabled="
                 + enabled
                 + ", feature="
                 + feature
@@ -133,11 +153,26 @@ public final class OrgFeatureState {
 
     /** Builds {@link OrgFeatureState}. */
     public static final class Builder {
+        private Boolean available;
         private Boolean enabled;
         private OrgFeature feature;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Whether this deployment ships the product at all: its own Helm switch and every switch of
+         * what it requires, transitively, are on. A product that is not <code>available</code>
+         * cannot be requested (<code>FEATURE_UNAVAILABLE</code>); one that is <code>available
+         * </code> but not <code>enabled</code> can (ADR-0077).
+         *
+         * @param available the value
+         * @return this builder
+         */
+        public Builder available(Boolean available) {
+            this.available = available;
+            return this;
+        }
 
         /**
          * The {@code enabled} property.
@@ -202,6 +237,7 @@ public final class OrgFeatureState {
          * @throws IllegalStateException when a required property is not set
          */
         public OrgFeatureState build() {
+            Utils.checkRequired(available, "available");
             Utils.checkRequired(enabled, "enabled");
             Utils.checkRequired(feature, "feature");
             return new OrgFeatureState(this);

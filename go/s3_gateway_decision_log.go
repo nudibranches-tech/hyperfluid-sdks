@@ -33,6 +33,9 @@ type S3GatewayDecisionLog struct {
 	// The subset of `versions` a multi-delete's policy refused.
 	DeniedVersions []S3VersionedKey `json:"denied_versions,omitempty"`
 
+	// `gateway.session.login`: the login of the SFTP session the decision belongs to.
+	Login *string `json:"login,omitempty"`
+
 	Object *string `json:"object,omitempty"`
 
 	Obligations RequiredMap[json.RawMessage] `json:"obligations"`
@@ -43,6 +46,10 @@ type S3GatewayDecisionLog struct {
 
 	Prefix *string `json:"prefix,omitempty"`
 
+	// `input.request.protocol`: `sftp` for a decision of the SFTP front; on an S3
+	// record `s3`, or absent from a gateway that predates the SFTP front.
+	Protocol *string `json:"protocol,omitempty"`
+
 	Reason string `json:"reason"`
 
 	// The Object Lock state the request asked for (`mode`, `retain_until`,
@@ -50,6 +57,12 @@ type S3GatewayDecisionLog struct {
 	// retention or legal-hold request and on a write carrying the inline
 	// lock headers, so the record names the hold or the period.
 	RequestedRetention map[string]json.RawMessage `json:"requested_retention,omitempty"`
+
+	// `gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows.
+	SessionID *string `json:"session_id,omitempty"`
+
+	// `gateway.session.sftp_op`: the SFTP request (`OPEN`, `RENAME`…).
+	SftpOp *string `json:"sftp_op,omitempty"`
 
 	SpanID *string `json:"span_id,omitempty"`
 
@@ -77,7 +90,7 @@ func (v *S3GatewayDecisionLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "action", "allow", "backend_id", "backend_kind", "backend_status", "bucket", "copy_source", "decision_id", "delete_keys", "denied_keys", "denied_versions", "object", "obligations", "organization_id", "outcome", "prefix", "reason", "requested_retention", "span_id", "subject", "tenant", "trace_id", "versions")
+	v.ExtraFields = extraFields(fields, "action", "allow", "backend_id", "backend_kind", "backend_status", "bucket", "copy_source", "decision_id", "delete_keys", "denied_keys", "denied_versions", "login", "object", "obligations", "organization_id", "outcome", "prefix", "protocol", "reason", "requested_retention", "session_id", "sftp_op", "span_id", "subject", "tenant", "trace_id", "versions")
 	return nil
 }
 

@@ -29,6 +29,11 @@ class CreateModelServingRequest(BaseModel):
 
     runtime: ModelRuntime | ModelRuntimeLiteral
 
+    cpu: str | None | Unset = UNSET
+    """CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent
+    requests 2 cores. A transcription model on CPU takes its thread count
+    from it."""
+
     decision: DecisionServingConfig | DecisionServingConfigParam | None | Unset = UNSET
 
     gpu: int | None = None
@@ -57,6 +62,11 @@ class CreateModelServingRequestParam(
     _CreateModelServingRequestParamRequired, total=False
 ):
     """The JSON of :class:`CreateModelServingRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    cpu: str | None
+    """CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent
+    requests 2 cores. A transcription model on CPU takes its thread count
+    from it."""
 
     decision: DecisionServingConfig | DecisionServingConfigParam | None
 

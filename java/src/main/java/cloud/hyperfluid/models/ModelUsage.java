@@ -29,6 +29,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ModelUsage {
+    @JsonProperty("audio_seconds")
+    private Long audioSeconds;
+
     @JsonProperty("decisions")
     private Long decisions;
 
@@ -49,6 +52,7 @@ public final class ModelUsage {
     private ModelUsage() {}
 
     private ModelUsage(Builder builder) {
+        this.audioSeconds = builder.audioSeconds;
         this.decisions = builder.decisions;
         this.inputTokens = builder.inputTokens;
         this.model = builder.model;
@@ -73,6 +77,7 @@ public final class ModelUsage {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.audioSeconds = audioSeconds;
         builder.decisions = decisions;
         builder.inputTokens = inputTokens;
         builder.model = model;
@@ -80,6 +85,15 @@ public final class ModelUsage {
         builder.requestCount = requestCount;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Seconds of audio this model transcribed in the window.
+     *
+     * @return the value, never null
+     */
+    public Long audioSeconds() {
+        return Utils.required(audioSeconds, "audio_seconds");
     }
 
     /**
@@ -155,7 +169,8 @@ public final class ModelUsage {
             return false;
         }
         ModelUsage that = (ModelUsage) o;
-        return Objects.equals(decisions, that.decisions)
+        return Objects.equals(audioSeconds, that.audioSeconds)
+                && Objects.equals(decisions, that.decisions)
                 && Objects.equals(inputTokens, that.inputTokens)
                 && Objects.equals(model, that.model)
                 && Objects.equals(outputTokens, that.outputTokens)
@@ -166,13 +181,21 @@ public final class ModelUsage {
     @Override
     public int hashCode() {
         return Objects.hash(
-                decisions, inputTokens, model, outputTokens, requestCount, additionalProperties);
+                audioSeconds,
+                decisions,
+                inputTokens,
+                model,
+                outputTokens,
+                requestCount,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "ModelUsage{"
-                + "decisions="
+                + "audioSeconds="
+                + audioSeconds
+                + ", decisions="
                 + decisions
                 + ", inputTokens="
                 + inputTokens
@@ -189,6 +212,7 @@ public final class ModelUsage {
 
     /** Builds {@link ModelUsage}. */
     public static final class Builder {
+        private Long audioSeconds;
         private Long decisions;
         private Long inputTokens;
         private String model;
@@ -197,6 +221,17 @@ public final class ModelUsage {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Seconds of audio this model transcribed in the window.
+         *
+         * @param audioSeconds the value
+         * @return this builder
+         */
+        public Builder audioSeconds(Long audioSeconds) {
+            this.audioSeconds = audioSeconds;
+            return this;
+        }
 
         /**
          * Decisions this model answered in the window.
@@ -294,6 +329,7 @@ public final class ModelUsage {
          * @throws IllegalStateException when a required property is not set
          */
         public ModelUsage build() {
+            Utils.checkRequired(audioSeconds, "audio_seconds");
             Utils.checkRequired(decisions, "decisions");
             Utils.checkRequired(inputTokens, "input_tokens");
             Utils.checkRequired(model, "model");

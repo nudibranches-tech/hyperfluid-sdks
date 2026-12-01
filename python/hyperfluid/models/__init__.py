@@ -35,6 +35,21 @@ if _t.TYPE_CHECKING:
         AccessCheckRequestBodyParam,
     )
     from .access_check_result import AccessCheckResult
+    from .access_request_applied_log import AccessRequestAppliedLog
+    from .access_request_apply_failed_log import AccessRequestApplyFailedLog
+    from .access_request_approval_invalidated_log import (
+        AccessRequestApprovalInvalidatedLog,
+    )
+    from .access_request_approved_log import AccessRequestApprovedLog
+    from .access_request_cancelled_log import AccessRequestCancelledLog
+    from .access_request_created_log import AccessRequestCreatedLog
+    from .access_request_escalated_log import AccessRequestEscalatedLog
+    from .access_request_expired_log import AccessRequestExpiredLog
+    from .access_request_list_response import AccessRequestListResponse
+    from .access_request_platform_approved_log import AccessRequestPlatformApprovedLog
+    from .access_request_rejected_log import AccessRequestRejectedLog
+    from .access_request_response import AccessRequestResponse
+    from .access_request_retried_log import AccessRequestRetriedLog
     from .account_credential import AccountCredential
     from .account_identity_provider import AccountIdentityProvider
     from .account_overview import AccountOverview
@@ -137,6 +152,18 @@ if _t.TYPE_CHECKING:
     from .ai_classify_response_body import AiClassifyResponseBody
     from .ai_edit_request import AiEditRequest, AiEditRequestParam
     from .ai_edit_response import AiEditResponse
+    from .ai_usage_breakdown_response import AiUsageBreakdownResponse
+    from .ai_usage_breakdown_row import AiUsageBreakdownRow
+    from .ai_usage_model_kind import AiUsageModelKind, AiUsageModelKindLiteral
+    from .ai_usage_point import AiUsagePoint
+    from .ai_usage_principal_type import (
+        AiUsagePrincipalType,
+        AiUsagePrincipalTypeLiteral,
+    )
+    from .ai_usage_series import AiUsageSeries
+    from .ai_usage_summary_response import AiUsageSummaryResponse
+    from .ai_usage_timeseries_response import AiUsageTimeseriesResponse
+    from .ai_usage_totals import AiUsageTotals
     from .airflow_connection_condition_response import (
         AirflowConnectionConditionResponse,
     )
@@ -174,10 +201,21 @@ if _t.TYPE_CHECKING:
     from .app_template_response import AppTemplateResponse
     from .app_usage_ref import AppUsageRef
     from .applied_proposal import AppliedProposal
+    from .apply_approval_preset_response import ApplyApprovalPresetResponse
     from .apply_ontology_proposal_request import (
         ApplyOntologyProposalRequest,
         ApplyOntologyProposalRequestParam,
     )
+    from .approval_kind import ApprovalKind, ApprovalKindLiteral
+    from .approval_rule import ApprovalRule
+    from .approval_rule_change_request import (
+        ApprovalRuleChangeRequest,
+        ApprovalRuleChangeRequestParam,
+    )
+    from .approval_rule_changed_log import ApprovalRuleChangedLog
+    from .approval_rule_key import ApprovalRuleKey, ApprovalRuleKeyLiteral
+    from .approval_rules_response import ApprovalRulesResponse
+    from .approval_view import ApprovalView
     from .archive_download_response import ArchiveDownloadResponse
     from .archive_export_request import ArchiveExportRequest, ArchiveExportRequestParam
     from .archive_file_type import ArchiveFileType, ArchiveFileTypeLiteral
@@ -229,8 +267,44 @@ if _t.TYPE_CHECKING:
     from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
     from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
     from .audit_log_event import AuditLogEvent
+    from .audit_log_event_access_request_applied_variant import (
+        AuditLogEventAccessRequestAppliedVariant,
+    )
+    from .audit_log_event_access_request_apply_failed_variant import (
+        AuditLogEventAccessRequestApplyFailedVariant,
+    )
+    from .audit_log_event_access_request_approval_invalidated_variant import (
+        AuditLogEventAccessRequestApprovalInvalidatedVariant,
+    )
+    from .audit_log_event_access_request_approved_variant import (
+        AuditLogEventAccessRequestApprovedVariant,
+    )
+    from .audit_log_event_access_request_cancelled_variant import (
+        AuditLogEventAccessRequestCancelledVariant,
+    )
+    from .audit_log_event_access_request_created_variant import (
+        AuditLogEventAccessRequestCreatedVariant,
+    )
+    from .audit_log_event_access_request_escalated_variant import (
+        AuditLogEventAccessRequestEscalatedVariant,
+    )
+    from .audit_log_event_access_request_expired_variant import (
+        AuditLogEventAccessRequestExpiredVariant,
+    )
+    from .audit_log_event_access_request_platform_approved_variant import (
+        AuditLogEventAccessRequestPlatformApprovedVariant,
+    )
+    from .audit_log_event_access_request_rejected_variant import (
+        AuditLogEventAccessRequestRejectedVariant,
+    )
+    from .audit_log_event_access_request_retried_variant import (
+        AuditLogEventAccessRequestRetriedVariant,
+    )
     from .audit_log_event_ai_agent_matrix_relogin_requested_variant import (
         AuditLogEventAiAgentMatrixReloginRequestedVariant,
+    )
+    from .audit_log_event_approval_rule_changed_variant import (
+        AuditLogEventApprovalRuleChangedVariant,
     )
     from .audit_log_event_authz_break_glass_used_variant import (
         AuditLogEventAuthzBreakGlassUsedVariant,
@@ -255,6 +329,9 @@ if _t.TYPE_CHECKING:
     )
     from .audit_log_event_data_dock_opa_evaluation_variant import (
         AuditLogEventDataDockOpaEvaluationVariant,
+    )
+    from .audit_log_event_direct_access_change_bypassed_rule_variant import (
+        AuditLogEventDirectAccessChangeBypassedRuleVariant,
     )
     from .audit_log_event_managed_postgresql_import_created_variant import (
         AuditLogEventManagedPostgresqlImportCreatedVariant,
@@ -341,10 +418,33 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_service_link_deleted_variant import (
         AuditLogEventServiceLinkDeletedVariant,
     )
+    from .audit_log_event_sftp_account_created_variant import (
+        AuditLogEventSftpAccountCreatedVariant,
+    )
+    from .audit_log_event_sftp_account_deleted_variant import (
+        AuditLogEventSftpAccountDeletedVariant,
+    )
+    from .audit_log_event_sftp_account_updated_variant import (
+        AuditLogEventSftpAccountUpdatedVariant,
+    )
+    from .audit_log_event_sftp_exposure_changed_variant import (
+        AuditLogEventSftpExposureChangedVariant,
+    )
+    from .audit_log_event_sftp_key_added_variant import AuditLogEventSftpKeyAddedVariant
+    from .audit_log_event_sftp_key_revoked_variant import (
+        AuditLogEventSftpKeyRevokedVariant,
+    )
+    from .audit_log_event_sftp_session_variant import AuditLogEventSftpSessionVariant
+    from .audit_log_event_temporary_grant_expired_variant import (
+        AuditLogEventTemporaryGrantExpiredVariant,
+    )
     from .audit_log_event_trino_query_completed_variant import (
         AuditLogEventTrinoQueryCompletedVariant,
     )
     from .audit_log_event_type import AuditLogEventType, AuditLogEventTypeLiteral
+    from .audit_log_event_virtual_desktop_session_variant import (
+        AuditLogEventVirtualDesktopSessionVariant,
+    )
     from .audit_log_event_virtual_machine_console_session_variant import (
         AuditLogEventVirtualMachineConsoleSessionVariant,
     )
@@ -376,6 +476,7 @@ if _t.TYPE_CHECKING:
     from .audit_log_page_list_audit_log_item_data_item import (
         AuditLogPageListAuditLogItemDataItem,
     )
+    from .audit_log_protocol import AuditLogProtocol, AuditLogProtocolLiteral
     from .authorize_preview_response import AuthorizePreviewResponse
     from .authz_break_glass_used_log import AuthzBreakGlassUsedLog
     from .authz_organization_policy_revoked_log import AuthzOrganizationPolicyRevokedLog
@@ -588,6 +689,10 @@ if _t.TYPE_CHECKING:
     from .crd_owner_ui_variant import CrdOwnerUiVariant
     from .crd_owner_unknown_variant import CrdOwnerUnknownVariant
     from .crd_status_snapshot import CrdStatusSnapshot
+    from .create_access_request_body import (
+        CreateAccessRequestBody,
+        CreateAccessRequestBodyParam,
+    )
     from .create_action_type_request import (
         CreateActionTypeRequest,
         CreateActionTypeRequestParam,
@@ -880,6 +985,10 @@ if _t.TYPE_CHECKING:
     )
     from .create_session_request import CreateSessionRequest, CreateSessionRequestParam
     from .create_session_response import CreateSessionResponse
+    from .create_sftp_account_request import (
+        CreateSftpAccountRequest,
+        CreateSftpAccountRequestParam,
+    )
     from .create_share_point_pipeline_request import CreateSharePointPipelineRequest
     from .create_signup_request_body import (
         CreateSignupRequestBody,
@@ -908,6 +1017,10 @@ if _t.TYPE_CHECKING:
     from .create_virtual_machine_crd_request_body import (
         CreateVirtualMachineCrdRequestBody,
         CreateVirtualMachineCrdRequestBodyParam,
+    )
+    from .create_virtual_machine_desktop_body import (
+        CreateVirtualMachineDesktopBody,
+        CreateVirtualMachineDesktopBodyParam,
     )
     from .create_virtual_machine_user_crd_request_body import (
         CreateVirtualMachineUserCrdRequestBody,
@@ -947,6 +1060,7 @@ if _t.TYPE_CHECKING:
         CustomDomainTlsModeInputLiteral,
     )
     from .custom_flavor_bounds_dto import CustomFlavorBoundsDto
+    from .custom_limit_field import CustomLimitField, CustomLimitFieldLiteral
     from .custom_metric_names_response import CustomMetricNamesResponse
     from .custom_metric_series_dto import CustomMetricSeriesDto
     from .custom_metrics_query_request import (
@@ -998,6 +1112,10 @@ if _t.TYPE_CHECKING:
     from .data_dock_type import DataDockType, DataDockTypeLiteral
     from .data_verb import DataVerb, DataVerbLiteral
     from .data_verb_decision import DataVerbDecision
+    from .decide_access_request_body import (
+        DecideAccessRequestBody,
+        DecideAccessRequestBodyParam,
+    )
     from .decide_sensitivity import DecideSensitivity, DecideSensitivityParam
     from .decide_step_config import DecideStepConfig, DecideStepConfigParam
     from .decision_runner import DecisionRunner, DecisionRunnerLiteral
@@ -1041,6 +1159,9 @@ if _t.TYPE_CHECKING:
         DigestSignaturesRequestParam,
     )
     from .digest_signatures_response import DigestSignaturesResponse
+    from .direct_access_change_bypassed_rule_log import (
+        DirectAccessChangeBypassedRuleLog,
+    )
     from .discard_request import DiscardRequest, DiscardRequestParam
     from .document_kind import DocumentKind, DocumentKindLiteral
     from .domain_verification_response import DomainVerificationResponse
@@ -1108,6 +1229,7 @@ if _t.TYPE_CHECKING:
     from .faker_table_fields import FakerTableFields, FakerTableFieldsParam
     from .faker_table_overview import FakerTableOverview
     from .faker_table_template import FakerTableTemplate
+    from .feature_request import FeatureRequest, FeatureRequestParam
     from .file_content import FileContent
     from .file_import_result import FileImportResult
     from .file_mount_input import FileMountInput, FileMountInputParam
@@ -1397,6 +1519,7 @@ if _t.TYPE_CHECKING:
     from .list_contextual_restrictions_response import (
         ListContextualRestrictionsResponse,
     )
+    from .list_my_virtual_desktops_response import ListMyVirtualDesktopsResponse
     from .list_quota_profiles_response import ListQuotaProfilesResponse
     from .list_roles_response_data import ListRolesResponseData
     from .list_runs_response import ListRunsResponse
@@ -1406,6 +1529,16 @@ if _t.TYPE_CHECKING:
     from .list_table_classifications_response import ListTableClassificationsResponse
     from .list_user_attributes_response import ListUserAttributesResponse
     from .live_audit_log import LiveAuditLog
+    from .llm_key_limit import LlmKeyLimit, LlmKeyLimitParam
+    from .llm_key_limit_budget_variant import (
+        LlmKeyLimitBudgetVariant,
+        LlmKeyLimitBudgetVariantParam,
+    )
+    from .llm_key_limit_rate_variant import (
+        LlmKeyLimitRateVariant,
+        LlmKeyLimitRateVariantParam,
+    )
+    from .llm_key_limit_request import LlmKeyLimitRequest, LlmKeyLimitRequestParam
     from .local_check import LocalCheck
     from .log_entry_dto import LogEntryDto
     from .log_level import LogLevel, LogLevelLiteral
@@ -1588,8 +1721,10 @@ if _t.TYPE_CHECKING:
     from .open_data_column_response import OpenDataColumnResponse
     from .open_data_dataset_response import OpenDataDatasetResponse
     from .open_data_source_config import OpenDataSourceConfig, OpenDataSourceConfigParam
+    from .open_virtual_desktop_session_response import OpenVirtualDesktopSessionResponse
     from .option_availability import OptionAvailability
     from .org import Org
+    from .org_ai_usage_group_by import OrgAiUsageGroupBy, OrgAiUsageGroupByLiteral
     from .org_cve_policy_view import OrgCvePolicyView
     from .org_feature import OrgFeature, OrgFeatureLiteral
     from .org_feature_state import OrgFeatureState
@@ -1673,6 +1808,14 @@ if _t.TYPE_CHECKING:
         PatchOrgStorageRequest,
         PatchOrgStorageRequestParam,
     )
+    from .patch_sftp_account_request import (
+        PatchSftpAccountRequest,
+        PatchSftpAccountRequestParam,
+    )
+    from .patch_sftp_settings_request import (
+        PatchSftpSettingsRequest,
+        PatchSftpSettingsRequestParam,
+    )
     from .patch_virtual_machine_crd_request_body import (
         PatchVirtualMachineCrdRequestBody,
         PatchVirtualMachineCrdRequestBodyParam,
@@ -1693,9 +1836,20 @@ if _t.TYPE_CHECKING:
         PermissionReplyRequest,
         PermissionReplyRequestParam,
     )
+    from .permission_request import PermissionRequest, PermissionRequestParam
+    from .permission_target import PermissionTarget, PermissionTargetParam
+    from .permission_target_permission_variant import (
+        PermissionTargetPermissionVariant,
+        PermissionTargetPermissionVariantParam,
+    )
+    from .permission_target_role_variant import (
+        PermissionTargetRoleVariant,
+        PermissionTargetRoleVariantParam,
+    )
     from .persistence_access import PersistenceAccess, PersistenceAccessLiteral
     from .persistence_input import PersistenceInput, PersistenceInputParam
     from .persistence_response import PersistenceResponse
+    from .person_view import PersonView
     from .pipeline_detail_field import PipelineDetailField
     from .pipeline_detail_group import PipelineDetailGroup
     from .pipeline_detail_response import PipelineDetailResponse
@@ -1726,6 +1880,14 @@ if _t.TYPE_CHECKING:
     from .pipelines_page import PipelinesPage
     from .pipelines_stats import PipelinesStats
     from .pitr_request import PitrRequest, PitrRequestParam
+    from .placement_default_item import PlacementDefaultItem
+    from .placement_defaults import PlacementDefaults
+    from .placement_edit_dto import PlacementEditDto, PlacementEditDtoParam
+    from .placement_group_default import PlacementGroupDefault
+    from .placement_group_listing import PlacementGroupListing
+    from .placement_group_option import PlacementGroupOption
+    from .placement_product import PlacementProduct, PlacementProductLiteral
+    from .placement_source import PlacementSource, PlacementSourceLiteral
     from .platform import Platform
     from .platform_admin_action_log import PlatformAdminActionLog
     from .platform_uplink_action import (
@@ -1805,10 +1967,12 @@ if _t.TYPE_CHECKING:
         QuotaCapacityDimensionLiteral,
     )
     from .quota_profile_response import QuotaProfileResponse
+    from .quota_request import QuotaRequest, QuotaRequestParam
     from .quota_resource_type import QuotaResourceType, QuotaResourceTypeLiteral
     from .quota_status import QuotaStatus, QuotaStatusLiteral
     from .quota_usage_item_response import QuotaUsageItemResponse
     from .rabbit_mq_plugin import RabbitMqPlugin, RabbitMqPluginLiteral
+    from .rate_axis import RateAxis, RateAxisLiteral
     from .red_team_activity_event_response import RedTeamActivityEventResponse
     from .red_team_condition import RedTeamCondition
     from .red_team_coverage_counts import RedTeamCoverageCounts
@@ -1909,6 +2073,10 @@ if _t.TYPE_CHECKING:
     from .registry_proxy_response import RegistryProxyResponse
     from .registry_response import RegistryResponse
     from .registry_usage_response import RegistryUsageResponse
+    from .reject_access_request_body import (
+        RejectAccessRequestBody,
+        RejectAccessRequestBodyParam,
+    )
     from .remediation import Remediation
     from .rename_terminal_request import (
         RenameTerminalRequest,
@@ -1918,6 +2086,30 @@ if _t.TYPE_CHECKING:
         ReplaceWorkstationScmCredentialRequest,
         ReplaceWorkstationScmCredentialRequestParam,
     )
+    from .request_closure import RequestClosure, RequestClosureLiteral
+    from .request_kind import RequestKind, RequestKindLiteral
+    from .request_payload import RequestPayload, RequestPayloadParam
+    from .request_payload_approval_rule_change_variant import (
+        RequestPayloadApprovalRuleChangeVariant,
+        RequestPayloadApprovalRuleChangeVariantParam,
+    )
+    from .request_payload_feature_variant import (
+        RequestPayloadFeatureVariant,
+        RequestPayloadFeatureVariantParam,
+    )
+    from .request_payload_llm_key_limit_variant import (
+        RequestPayloadLlmKeyLimitVariant,
+        RequestPayloadLlmKeyLimitVariantParam,
+    )
+    from .request_payload_permission_variant import (
+        RequestPayloadPermissionVariant,
+        RequestPayloadPermissionVariantParam,
+    )
+    from .request_payload_quota_variant import (
+        RequestPayloadQuotaVariant,
+        RequestPayloadQuotaVariantParam,
+    )
+    from .request_state import RequestState, RequestStateLiteral
     from .requested_size import RequestedSize, RequestedSizeLiteral
     from .requester_kind import RequesterKind, RequesterKindLiteral
     from .rescan_response import RescanResponse
@@ -2130,6 +2322,10 @@ if _t.TYPE_CHECKING:
         SetOrganizationLogsRetentionRequestBody,
         SetOrganizationLogsRetentionRequestBodyParam,
     )
+    from .set_placement_default_request import (
+        SetPlacementDefaultRequest,
+        SetPlacementDefaultRequestParam,
+    )
     from .set_role_permissions_request_body import (
         SetRolePermissionsRequestBody,
         SetRolePermissionsRequestBodyParam,
@@ -2146,6 +2342,33 @@ if _t.TYPE_CHECKING:
     from .setup_outcome import SetupOutcome, SetupOutcomeLiteral
     from .severity import Severity, SeverityLiteral
     from .severity_assessment import SeverityAssessment
+    from .sftp_access import SftpAccess, SftpAccessLiteral
+    from .sftp_access_change import SftpAccessChange
+    from .sftp_access_setting import SftpAccessSetting, SftpAccessSettingLiteral
+    from .sftp_account_created_log import SftpAccountCreatedLog
+    from .sftp_account_deleted_log import SftpAccountDeletedLog
+    from .sftp_account_updated_log import SftpAccountUpdatedLog
+    from .sftp_account_view import SftpAccountView
+    from .sftp_bucket_view import SftpBucketView
+    from .sftp_client_address import SftpClientAddress, SftpClientAddressLiteral
+    from .sftp_condition_view import SftpConditionView
+    from .sftp_exposure import SftpExposure, SftpExposureLiteral
+    from .sftp_exposure_changed_log import SftpExposureChangedLog
+    from .sftp_exposure_setting import SftpExposureSetting, SftpExposureSettingLiteral
+    from .sftp_key_added_log import SftpKeyAddedLog
+    from .sftp_key_input import SftpKeyInput, SftpKeyInputParam
+    from .sftp_key_revoked_log import SftpKeyRevokedLog
+    from .sftp_key_view import SftpKeyView
+    from .sftp_session_event_kind import (
+        SftpSessionEventKind,
+        SftpSessionEventKindLiteral,
+    )
+    from .sftp_session_event_log import SftpSessionEventLog
+    from .sftp_settings_view import SftpSettingsView
+    from .sftp_source_cidrs_change import SftpSourceCidrsChange
+    from .sftp_text_change import SftpTextChange
+    from .sftp_zone_exposure_change import SftpZoneExposureChange
+    from .sftp_zone_view import SftpZoneView
     from .sha256_hash_deduping_strategy import (
         Sha256HashDedupingStrategy,
         Sha256HashDedupingStrategyParam,
@@ -2177,6 +2400,7 @@ if _t.TYPE_CHECKING:
     from .source_sync_kind import SourceSyncKind, SourceSyncKindLiteral
     from .spend_budget import SpendBudget
     from .spend_window import SpendWindow, SpendWindowLiteral
+    from .spread_level import SpreadLevel, SpreadLevelLiteral
     from .sql_copilot_repair_context import (
         SqlCopilotRepairContext,
         SqlCopilotRepairContextParam,
@@ -2236,6 +2460,7 @@ if _t.TYPE_CHECKING:
     from .tag_response import TagResponse
     from .tags_response import TagsResponse
     from .template_faker_field import TemplateFakerField
+    from .temporary_grant_expired_log import TemporaryGrantExpiredLog
     from .test_git_credential_request import (
         TestGitCredentialRequest,
         TestGitCredentialRequestParam,
@@ -2510,7 +2735,18 @@ if _t.TYPE_CHECKING:
     from .version_entry import VersionEntry
     from .versions_response import VersionsResponse
     from .vetted_base_response import VettedBaseResponse
+    from .virtual_desktop_end_reason import (
+        VirtualDesktopEndReason,
+        VirtualDesktopEndReasonLiteral,
+    )
+    from .virtual_desktop_response import VirtualDesktopResponse
+    from .virtual_desktop_session_log import VirtualDesktopSessionLog
+    from .virtual_desktop_session_phase import (
+        VirtualDesktopSessionPhase,
+        VirtualDesktopSessionPhaseLiteral,
+    )
     from .virtual_machine_console_session_log import VirtualMachineConsoleSessionLog
+    from .virtual_machine_desktop_response import VirtualMachineDesktopResponse
     from .virtual_machine_disk_dto import VirtualMachineDiskDto
     from .virtual_machine_disk_state import (
         VirtualMachineDiskState,
@@ -2597,9 +2833,12 @@ if _t.TYPE_CHECKING:
     from .worker_auto_scaling_response import WorkerAutoScalingResponse
     from .workload_detail import WorkloadDetail
     from .workload_kind import WorkloadKind, WorkloadKindLiteral
+    from .workload_placement_group_ref import WorkloadPlacementGroupRef
+    from .workload_placement_view import WorkloadPlacementView
     from .workload_ref import WorkloadRef
     from .workload_row import WorkloadRow
     from .workload_scan_trigger import WorkloadScanTrigger, WorkloadScanTriggerLiteral
+    from .workload_spread_view import WorkloadSpreadView
     from .workspace_mode import WorkspaceMode, WorkspaceModeLiteral
     from .workstation_agent_request_log import WorkstationAgentRequestLog
     from .workstation_file import WorkstationFile
@@ -2647,6 +2886,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccessCheckRequestBody": "access_check_request_body",
     "AccessCheckRequestBodyParam": "access_check_request_body",
     "AccessCheckResult": "access_check_result",
+    "AccessRequestAppliedLog": "access_request_applied_log",
+    "AccessRequestApplyFailedLog": "access_request_apply_failed_log",
+    "AccessRequestApprovalInvalidatedLog": "access_request_approval_invalidated_log",
+    "AccessRequestApprovedLog": "access_request_approved_log",
+    "AccessRequestCancelledLog": "access_request_cancelled_log",
+    "AccessRequestCreatedLog": "access_request_created_log",
+    "AccessRequestEscalatedLog": "access_request_escalated_log",
+    "AccessRequestExpiredLog": "access_request_expired_log",
+    "AccessRequestListResponse": "access_request_list_response",
+    "AccessRequestPlatformApprovedLog": "access_request_platform_approved_log",
+    "AccessRequestRejectedLog": "access_request_rejected_log",
+    "AccessRequestResponse": "access_request_response",
+    "AccessRequestRetriedLog": "access_request_retried_log",
     "AccountCredential": "account_credential",
     "AccountIdentityProvider": "account_identity_provider",
     "AccountOverview": "account_overview",
@@ -2732,6 +2984,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AiEditRequest": "ai_edit_request",
     "AiEditRequestParam": "ai_edit_request",
     "AiEditResponse": "ai_edit_response",
+    "AiUsageBreakdownResponse": "ai_usage_breakdown_response",
+    "AiUsageBreakdownRow": "ai_usage_breakdown_row",
+    "AiUsageModelKind": "ai_usage_model_kind",
+    "AiUsageModelKindLiteral": "ai_usage_model_kind",
+    "AiUsagePoint": "ai_usage_point",
+    "AiUsagePrincipalType": "ai_usage_principal_type",
+    "AiUsagePrincipalTypeLiteral": "ai_usage_principal_type",
+    "AiUsageSeries": "ai_usage_series",
+    "AiUsageSummaryResponse": "ai_usage_summary_response",
+    "AiUsageTimeseriesResponse": "ai_usage_timeseries_response",
+    "AiUsageTotals": "ai_usage_totals",
     "AirflowConnectionConditionResponse": "airflow_connection_condition_response",
     "AirflowConnectionResponse": "airflow_connection_response",
     "AirflowConnectionS3Session": "airflow_connection_s3_session",
@@ -2770,8 +3033,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AppTemplateResponse": "app_template_response",
     "AppUsageRef": "app_usage_ref",
     "AppliedProposal": "applied_proposal",
+    "ApplyApprovalPresetResponse": "apply_approval_preset_response",
     "ApplyOntologyProposalRequest": "apply_ontology_proposal_request",
     "ApplyOntologyProposalRequestParam": "apply_ontology_proposal_request",
+    "ApprovalKind": "approval_kind",
+    "ApprovalKindLiteral": "approval_kind",
+    "ApprovalRule": "approval_rule",
+    "ApprovalRuleChangeRequest": "approval_rule_change_request",
+    "ApprovalRuleChangeRequestParam": "approval_rule_change_request",
+    "ApprovalRuleChangedLog": "approval_rule_changed_log",
+    "ApprovalRuleKey": "approval_rule_key",
+    "ApprovalRuleKeyLiteral": "approval_rule_key",
+    "ApprovalRulesResponse": "approval_rules_response",
+    "ApprovalView": "approval_view",
     "ArchiveDownloadResponse": "archive_download_response",
     "ArchiveExportRequest": "archive_export_request",
     "ArchiveExportRequestParam": "archive_export_request",
@@ -2826,7 +3100,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditEntryKind": "audit_entry_kind",
     "AuditEntryKindLiteral": "audit_entry_kind",
     "AuditLogEvent": "audit_log_event",
+    "AuditLogEventAccessRequestAppliedVariant": "audit_log_event_access_request_applied_variant",
+    "AuditLogEventAccessRequestApplyFailedVariant": "audit_log_event_access_request_apply_failed_variant",
+    "AuditLogEventAccessRequestApprovalInvalidatedVariant": "audit_log_event_access_request_approval_invalidated_variant",
+    "AuditLogEventAccessRequestApprovedVariant": "audit_log_event_access_request_approved_variant",
+    "AuditLogEventAccessRequestCancelledVariant": "audit_log_event_access_request_cancelled_variant",
+    "AuditLogEventAccessRequestCreatedVariant": "audit_log_event_access_request_created_variant",
+    "AuditLogEventAccessRequestEscalatedVariant": "audit_log_event_access_request_escalated_variant",
+    "AuditLogEventAccessRequestExpiredVariant": "audit_log_event_access_request_expired_variant",
+    "AuditLogEventAccessRequestPlatformApprovedVariant": "audit_log_event_access_request_platform_approved_variant",
+    "AuditLogEventAccessRequestRejectedVariant": "audit_log_event_access_request_rejected_variant",
+    "AuditLogEventAccessRequestRetriedVariant": "audit_log_event_access_request_retried_variant",
     "AuditLogEventAiAgentMatrixReloginRequestedVariant": "audit_log_event_ai_agent_matrix_relogin_requested_variant",
+    "AuditLogEventApprovalRuleChangedVariant": "audit_log_event_approval_rule_changed_variant",
     "AuditLogEventAuthzBreakGlassUsedVariant": "audit_log_event_authz_break_glass_used_variant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant": "audit_log_event_authz_organization_policy_revoked_variant",
     "AuditLogEventBucketCreatedVariant": "audit_log_event_bucket_created_variant",
@@ -2835,6 +3121,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
     "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
+    "AuditLogEventDirectAccessChangeBypassedRuleVariant": "audit_log_event_direct_access_change_bypassed_rule_variant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
     "AuditLogEventMatrixBotReloginRequestedVariant": "audit_log_event_matrix_bot_relogin_requested_variant",
     "AuditLogEventNetworkEdgeCutVariant": "audit_log_event_network_edge_cut_variant",
@@ -2864,9 +3151,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventServiceAccountCredentialsIssuedVariant": "audit_log_event_service_account_credentials_issued_variant",
     "AuditLogEventServiceLinkCreatedVariant": "audit_log_event_service_link_created_variant",
     "AuditLogEventServiceLinkDeletedVariant": "audit_log_event_service_link_deleted_variant",
+    "AuditLogEventSftpAccountCreatedVariant": "audit_log_event_sftp_account_created_variant",
+    "AuditLogEventSftpAccountDeletedVariant": "audit_log_event_sftp_account_deleted_variant",
+    "AuditLogEventSftpAccountUpdatedVariant": "audit_log_event_sftp_account_updated_variant",
+    "AuditLogEventSftpExposureChangedVariant": "audit_log_event_sftp_exposure_changed_variant",
+    "AuditLogEventSftpKeyAddedVariant": "audit_log_event_sftp_key_added_variant",
+    "AuditLogEventSftpKeyRevokedVariant": "audit_log_event_sftp_key_revoked_variant",
+    "AuditLogEventSftpSessionVariant": "audit_log_event_sftp_session_variant",
+    "AuditLogEventTemporaryGrantExpiredVariant": "audit_log_event_temporary_grant_expired_variant",
     "AuditLogEventTrinoQueryCompletedVariant": "audit_log_event_trino_query_completed_variant",
     "AuditLogEventType": "audit_log_event_type",
     "AuditLogEventTypeLiteral": "audit_log_event_type",
+    "AuditLogEventVirtualDesktopSessionVariant": "audit_log_event_virtual_desktop_session_variant",
     "AuditLogEventVirtualMachineConsoleSessionVariant": "audit_log_event_virtual_machine_console_session_variant",
     "AuditLogEventVolumeBackupActionVariant": "audit_log_event_volume_backup_action_variant",
     "AuditLogEventVolumeBackupWorkspaceAccessedVariant": "audit_log_event_volume_backup_workspace_accessed_variant",
@@ -2880,6 +3176,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogPageListAuditLogItemDataItem": "audit_log_page_list_audit_log_item_data_item",
     "AuditLogPageAuditEntry": "audit_log_page_audit_entry",
     "AuditLogPageListAuditLogItem": "audit_log_page_list_audit_log_item",
+    "AuditLogProtocol": "audit_log_protocol",
+    "AuditLogProtocolLiteral": "audit_log_protocol",
     "AuthorizePreviewResponse": "authorize_preview_response",
     "AuthzBreakGlassUsedLog": "authz_break_glass_used_log",
     "AuthzOrganizationPolicyRevokedLog": "authz_organization_policy_revoked_log",
@@ -3085,6 +3383,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CrdOwnerUiVariant": "crd_owner_ui_variant",
     "CrdOwnerUnknownVariant": "crd_owner_unknown_variant",
     "CrdStatusSnapshot": "crd_status_snapshot",
+    "CreateAccessRequestBody": "create_access_request_body",
+    "CreateAccessRequestBodyParam": "create_access_request_body",
     "CreateActionTypeRequest": "create_action_type_request",
     "CreateActionTypeRequestParam": "create_action_type_request",
     "CreateAiAgentRequest": "create_ai_agent_request",
@@ -3244,6 +3544,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateSessionRequest": "create_session_request",
     "CreateSessionRequestParam": "create_session_request",
     "CreateSessionResponse": "create_session_response",
+    "CreateSftpAccountRequest": "create_sftp_account_request",
+    "CreateSftpAccountRequestParam": "create_sftp_account_request",
     "CreateSharePointPipelineRequest": "create_share_point_pipeline_request",
     "CreateSignupRequestBody": "create_signup_request_body",
     "CreateSignupRequestBodyParam": "create_signup_request_body",
@@ -3263,6 +3565,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateUserParam": "create_user",
     "CreateVirtualMachineCrdRequestBody": "create_virtual_machine_crd_request_body",
     "CreateVirtualMachineCrdRequestBodyParam": "create_virtual_machine_crd_request_body",
+    "CreateVirtualMachineDesktopBody": "create_virtual_machine_desktop_body",
+    "CreateVirtualMachineDesktopBodyParam": "create_virtual_machine_desktop_body",
     "CreateVirtualMachineUserCrdRequestBody": "create_virtual_machine_user_crd_request_body",
     "CreateVirtualMachineUserCrdRequestBodyParam": "create_virtual_machine_user_crd_request_body",
     "CreateVolumeBackupRequest": "create_volume_backup_request",
@@ -3291,6 +3595,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CustomDomainTlsModeInput": "custom_domain_tls_mode_input",
     "CustomDomainTlsModeInputLiteral": "custom_domain_tls_mode_input",
     "CustomFlavorBoundsDto": "custom_flavor_bounds_dto",
+    "CustomLimitField": "custom_limit_field",
+    "CustomLimitFieldLiteral": "custom_limit_field",
     "CustomMetricNamesResponse": "custom_metric_names_response",
     "CustomMetricSeriesDto": "custom_metric_series_dto",
     "CustomMetricsQueryRequest": "custom_metrics_query_request",
@@ -3348,6 +3654,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DataVerb": "data_verb",
     "DataVerbLiteral": "data_verb",
     "DataVerbDecision": "data_verb_decision",
+    "DecideAccessRequestBody": "decide_access_request_body",
+    "DecideAccessRequestBodyParam": "decide_access_request_body",
     "DecideSensitivity": "decide_sensitivity",
     "DecideSensitivityParam": "decide_sensitivity",
     "DecideStepConfig": "decide_step_config",
@@ -3390,6 +3698,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DigestSignaturesRequest": "digest_signatures_request",
     "DigestSignaturesRequestParam": "digest_signatures_request",
     "DigestSignaturesResponse": "digest_signatures_response",
+    "DirectAccessChangeBypassedRuleLog": "direct_access_change_bypassed_rule_log",
     "DiscardRequest": "discard_request",
     "DiscardRequestParam": "discard_request",
     "DocumentKind": "document_kind",
@@ -3463,6 +3772,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FakerTableFieldsParam": "faker_table_fields",
     "FakerTableOverview": "faker_table_overview",
     "FakerTableTemplate": "faker_table_template",
+    "FeatureRequest": "feature_request",
+    "FeatureRequestParam": "feature_request",
     "FileContent": "file_content",
     "FileImportResult": "file_import_result",
     "FileMountInput": "file_mount_input",
@@ -3696,6 +4007,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ListConnectorsResponse": "list_connectors_response",
     "ListContextProvidersResponse": "list_context_providers_response",
     "ListContextualRestrictionsResponse": "list_contextual_restrictions_response",
+    "ListMyVirtualDesktopsResponse": "list_my_virtual_desktops_response",
     "ListQuotaProfilesResponse": "list_quota_profiles_response",
     "ListRolesResponseData": "list_roles_response_data",
     "ListRunsResponse": "list_runs_response",
@@ -3705,6 +4017,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ListTableClassificationsResponse": "list_table_classifications_response",
     "ListUserAttributesResponse": "list_user_attributes_response",
     "LiveAuditLog": "live_audit_log",
+    "LlmKeyLimit": "llm_key_limit",
+    "LlmKeyLimitParam": "llm_key_limit",
+    "LlmKeyLimitBudgetVariant": "llm_key_limit_budget_variant",
+    "LlmKeyLimitBudgetVariantParam": "llm_key_limit_budget_variant",
+    "LlmKeyLimitRateVariant": "llm_key_limit_rate_variant",
+    "LlmKeyLimitRateVariantParam": "llm_key_limit_rate_variant",
+    "LlmKeyLimitRequest": "llm_key_limit_request",
+    "LlmKeyLimitRequestParam": "llm_key_limit_request",
     "LocalCheck": "local_check",
     "LogEntryDto": "log_entry_dto",
     "LogLevel": "log_level",
@@ -3884,8 +4204,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpenDataDatasetResponse": "open_data_dataset_response",
     "OpenDataSourceConfig": "open_data_source_config",
     "OpenDataSourceConfigParam": "open_data_source_config",
+    "OpenVirtualDesktopSessionResponse": "open_virtual_desktop_session_response",
     "OptionAvailability": "option_availability",
     "Org": "org",
+    "OrgAiUsageGroupBy": "org_ai_usage_group_by",
+    "OrgAiUsageGroupByLiteral": "org_ai_usage_group_by",
     "OrgCvePolicyView": "org_cve_policy_view",
     "OrgFeature": "org_feature",
     "OrgFeatureLiteral": "org_feature",
@@ -3945,6 +4268,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PatchNextflowCrdRequestBodyParam": "patch_nextflow_crd_request_body",
     "PatchOrgStorageRequest": "patch_org_storage_request",
     "PatchOrgStorageRequestParam": "patch_org_storage_request",
+    "PatchSftpAccountRequest": "patch_sftp_account_request",
+    "PatchSftpAccountRequestParam": "patch_sftp_account_request",
+    "PatchSftpSettingsRequest": "patch_sftp_settings_request",
+    "PatchSftpSettingsRequestParam": "patch_sftp_settings_request",
     "PatchVirtualMachineCrdRequestBody": "patch_virtual_machine_crd_request_body",
     "PatchVirtualMachineCrdRequestBodyParam": "patch_virtual_machine_crd_request_body",
     "PatchVolumeCrdRequestBody": "patch_volume_crd_request_body",
@@ -3963,11 +4290,20 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PermissionReplyLiteral": "permission_reply",
     "PermissionReplyRequest": "permission_reply_request",
     "PermissionReplyRequestParam": "permission_reply_request",
+    "PermissionRequest": "permission_request",
+    "PermissionRequestParam": "permission_request",
+    "PermissionTarget": "permission_target",
+    "PermissionTargetParam": "permission_target",
+    "PermissionTargetPermissionVariant": "permission_target_permission_variant",
+    "PermissionTargetPermissionVariantParam": "permission_target_permission_variant",
+    "PermissionTargetRoleVariant": "permission_target_role_variant",
+    "PermissionTargetRoleVariantParam": "permission_target_role_variant",
     "PersistenceAccess": "persistence_access",
     "PersistenceAccessLiteral": "persistence_access",
     "PersistenceInput": "persistence_input",
     "PersistenceInputParam": "persistence_input",
     "PersistenceResponse": "persistence_response",
+    "PersonView": "person_view",
     "PipelineDetailField": "pipeline_detail_field",
     "PipelineDetailGroup": "pipeline_detail_group",
     "PipelineDetailResponse": "pipeline_detail_response",
@@ -3992,6 +4328,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PipelinesStats": "pipelines_stats",
     "PitrRequest": "pitr_request",
     "PitrRequestParam": "pitr_request",
+    "PlacementDefaultItem": "placement_default_item",
+    "PlacementDefaults": "placement_defaults",
+    "PlacementEditDto": "placement_edit_dto",
+    "PlacementEditDtoParam": "placement_edit_dto",
+    "PlacementGroupDefault": "placement_group_default",
+    "PlacementGroupListing": "placement_group_listing",
+    "PlacementGroupOption": "placement_group_option",
+    "PlacementProduct": "placement_product",
+    "PlacementProductLiteral": "placement_product",
+    "PlacementSource": "placement_source",
+    "PlacementSourceLiteral": "placement_source",
     "Platform": "platform",
     "PlatformAdminActionLog": "platform_admin_action_log",
     "PlatformUplinkAction": "platform_uplink_action",
@@ -4063,6 +4410,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "QuotaCapacityDimension": "quota_capacity_dimension",
     "QuotaCapacityDimensionLiteral": "quota_capacity_dimension",
     "QuotaProfileResponse": "quota_profile_response",
+    "QuotaRequest": "quota_request",
+    "QuotaRequestParam": "quota_request",
     "QuotaResourceType": "quota_resource_type",
     "QuotaResourceTypeLiteral": "quota_resource_type",
     "QuotaStatus": "quota_status",
@@ -4070,6 +4419,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "QuotaUsageItemResponse": "quota_usage_item_response",
     "RabbitMqPlugin": "rabbit_mq_plugin",
     "RabbitMqPluginLiteral": "rabbit_mq_plugin",
+    "RateAxis": "rate_axis",
+    "RateAxisLiteral": "rate_axis",
     "RedTeamActivityEventResponse": "red_team_activity_event_response",
     "RedTeamCondition": "red_team_condition",
     "RedTeamCoverageCounts": "red_team_coverage_counts",
@@ -4162,11 +4513,31 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegistryProxyResponse": "registry_proxy_response",
     "RegistryResponse": "registry_response",
     "RegistryUsageResponse": "registry_usage_response",
+    "RejectAccessRequestBody": "reject_access_request_body",
+    "RejectAccessRequestBodyParam": "reject_access_request_body",
     "Remediation": "remediation",
     "RenameTerminalRequest": "rename_terminal_request",
     "RenameTerminalRequestParam": "rename_terminal_request",
     "ReplaceWorkstationScmCredentialRequest": "replace_workstation_scm_credential_request",
     "ReplaceWorkstationScmCredentialRequestParam": "replace_workstation_scm_credential_request",
+    "RequestClosure": "request_closure",
+    "RequestClosureLiteral": "request_closure",
+    "RequestKind": "request_kind",
+    "RequestKindLiteral": "request_kind",
+    "RequestPayload": "request_payload",
+    "RequestPayloadParam": "request_payload",
+    "RequestPayloadApprovalRuleChangeVariant": "request_payload_approval_rule_change_variant",
+    "RequestPayloadApprovalRuleChangeVariantParam": "request_payload_approval_rule_change_variant",
+    "RequestPayloadFeatureVariant": "request_payload_feature_variant",
+    "RequestPayloadFeatureVariantParam": "request_payload_feature_variant",
+    "RequestPayloadLlmKeyLimitVariant": "request_payload_llm_key_limit_variant",
+    "RequestPayloadLlmKeyLimitVariantParam": "request_payload_llm_key_limit_variant",
+    "RequestPayloadPermissionVariant": "request_payload_permission_variant",
+    "RequestPayloadPermissionVariantParam": "request_payload_permission_variant",
+    "RequestPayloadQuotaVariant": "request_payload_quota_variant",
+    "RequestPayloadQuotaVariantParam": "request_payload_quota_variant",
+    "RequestState": "request_state",
+    "RequestStateLiteral": "request_state",
     "RequestedSize": "requested_size",
     "RequestedSizeLiteral": "requested_size",
     "RequesterKind": "requester_kind",
@@ -4377,6 +4748,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetOrgSettingsBodyParam": "set_org_settings_body",
     "SetOrganizationLogsRetentionRequestBody": "set_organization_logs_retention_request_body",
     "SetOrganizationLogsRetentionRequestBodyParam": "set_organization_logs_retention_request_body",
+    "SetPlacementDefaultRequest": "set_placement_default_request",
+    "SetPlacementDefaultRequestParam": "set_placement_default_request",
     "SetRolePermissionsRequestBody": "set_role_permissions_request_body",
     "SetRolePermissionsRequestBodyParam": "set_role_permissions_request_body",
     "SetServiceAccountAttributesRequest": "set_service_account_attributes_request",
@@ -4390,6 +4763,37 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Severity": "severity",
     "SeverityLiteral": "severity",
     "SeverityAssessment": "severity_assessment",
+    "SftpAccess": "sftp_access",
+    "SftpAccessLiteral": "sftp_access",
+    "SftpAccessChange": "sftp_access_change",
+    "SftpAccessSetting": "sftp_access_setting",
+    "SftpAccessSettingLiteral": "sftp_access_setting",
+    "SftpAccountCreatedLog": "sftp_account_created_log",
+    "SftpAccountDeletedLog": "sftp_account_deleted_log",
+    "SftpAccountUpdatedLog": "sftp_account_updated_log",
+    "SftpAccountView": "sftp_account_view",
+    "SftpBucketView": "sftp_bucket_view",
+    "SftpClientAddress": "sftp_client_address",
+    "SftpClientAddressLiteral": "sftp_client_address",
+    "SftpConditionView": "sftp_condition_view",
+    "SftpExposure": "sftp_exposure",
+    "SftpExposureLiteral": "sftp_exposure",
+    "SftpExposureChangedLog": "sftp_exposure_changed_log",
+    "SftpExposureSetting": "sftp_exposure_setting",
+    "SftpExposureSettingLiteral": "sftp_exposure_setting",
+    "SftpKeyAddedLog": "sftp_key_added_log",
+    "SftpKeyInput": "sftp_key_input",
+    "SftpKeyInputParam": "sftp_key_input",
+    "SftpKeyRevokedLog": "sftp_key_revoked_log",
+    "SftpKeyView": "sftp_key_view",
+    "SftpSessionEventKind": "sftp_session_event_kind",
+    "SftpSessionEventKindLiteral": "sftp_session_event_kind",
+    "SftpSessionEventLog": "sftp_session_event_log",
+    "SftpSettingsView": "sftp_settings_view",
+    "SftpSourceCidrsChange": "sftp_source_cidrs_change",
+    "SftpTextChange": "sftp_text_change",
+    "SftpZoneExposureChange": "sftp_zone_exposure_change",
+    "SftpZoneView": "sftp_zone_view",
     "Sha256HashDedupingStrategy": "sha256_hash_deduping_strategy",
     "Sha256HashDedupingStrategyParam": "sha256_hash_deduping_strategy",
     "SharePointSourceConfig": "share_point_source_config",
@@ -4417,6 +4821,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SpendBudget": "spend_budget",
     "SpendWindow": "spend_window",
     "SpendWindowLiteral": "spend_window",
+    "SpreadLevel": "spread_level",
+    "SpreadLevelLiteral": "spread_level",
     "SqlCopilotRepairContext": "sql_copilot_repair_context",
     "SqlCopilotRepairContextParam": "sql_copilot_repair_context",
     "SqlCopilotRequest": "sql_copilot_request",
@@ -4468,6 +4874,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TagResponse": "tag_response",
     "TagsResponse": "tags_response",
     "TemplateFakerField": "template_faker_field",
+    "TemporaryGrantExpiredLog": "temporary_grant_expired_log",
     "TestGitCredentialRequest": "test_git_credential_request",
     "TestGitCredentialRequestParam": "test_git_credential_request",
     "TestGitCredentialResponse": "test_git_credential_response",
@@ -4648,7 +5055,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VersionEntry": "version_entry",
     "VersionsResponse": "versions_response",
     "VettedBaseResponse": "vetted_base_response",
+    "VirtualDesktopEndReason": "virtual_desktop_end_reason",
+    "VirtualDesktopEndReasonLiteral": "virtual_desktop_end_reason",
+    "VirtualDesktopResponse": "virtual_desktop_response",
+    "VirtualDesktopSessionLog": "virtual_desktop_session_log",
+    "VirtualDesktopSessionPhase": "virtual_desktop_session_phase",
+    "VirtualDesktopSessionPhaseLiteral": "virtual_desktop_session_phase",
     "VirtualMachineConsoleSessionLog": "virtual_machine_console_session_log",
+    "VirtualMachineDesktopResponse": "virtual_machine_desktop_response",
     "VirtualMachineDiskDto": "virtual_machine_disk_dto",
     "VirtualMachineDiskState": "virtual_machine_disk_state",
     "VirtualMachineDiskStateLiteral": "virtual_machine_disk_state",
@@ -4726,10 +5140,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WorkloadDetail": "workload_detail",
     "WorkloadKind": "workload_kind",
     "WorkloadKindLiteral": "workload_kind",
+    "WorkloadPlacementGroupRef": "workload_placement_group_ref",
+    "WorkloadPlacementView": "workload_placement_view",
     "WorkloadRef": "workload_ref",
     "WorkloadRow": "workload_row",
     "WorkloadScanTrigger": "workload_scan_trigger",
     "WorkloadScanTriggerLiteral": "workload_scan_trigger",
+    "WorkloadSpreadView": "workload_spread_view",
     "WorkspaceMode": "workspace_mode",
     "WorkspaceModeLiteral": "workspace_mode",
     "WorkstationAgentRequestLog": "workstation_agent_request_log",
@@ -4791,6 +5208,19 @@ __all__ = [
     "AccessCheckRequestBody",
     "AccessCheckRequestBodyParam",
     "AccessCheckResult",
+    "AccessRequestAppliedLog",
+    "AccessRequestApplyFailedLog",
+    "AccessRequestApprovalInvalidatedLog",
+    "AccessRequestApprovedLog",
+    "AccessRequestCancelledLog",
+    "AccessRequestCreatedLog",
+    "AccessRequestEscalatedLog",
+    "AccessRequestExpiredLog",
+    "AccessRequestListResponse",
+    "AccessRequestPlatformApprovedLog",
+    "AccessRequestRejectedLog",
+    "AccessRequestResponse",
+    "AccessRequestRetriedLog",
     "AccountCredential",
     "AccountIdentityProvider",
     "AccountOverview",
@@ -4876,6 +5306,17 @@ __all__ = [
     "AiEditRequest",
     "AiEditRequestParam",
     "AiEditResponse",
+    "AiUsageBreakdownResponse",
+    "AiUsageBreakdownRow",
+    "AiUsageModelKind",
+    "AiUsageModelKindLiteral",
+    "AiUsagePoint",
+    "AiUsagePrincipalType",
+    "AiUsagePrincipalTypeLiteral",
+    "AiUsageSeries",
+    "AiUsageSummaryResponse",
+    "AiUsageTimeseriesResponse",
+    "AiUsageTotals",
     "AirflowConnectionConditionResponse",
     "AirflowConnectionResponse",
     "AirflowConnectionS3Session",
@@ -4914,8 +5355,19 @@ __all__ = [
     "AppTemplateResponse",
     "AppUsageRef",
     "AppliedProposal",
+    "ApplyApprovalPresetResponse",
     "ApplyOntologyProposalRequest",
     "ApplyOntologyProposalRequestParam",
+    "ApprovalKind",
+    "ApprovalKindLiteral",
+    "ApprovalRule",
+    "ApprovalRuleChangeRequest",
+    "ApprovalRuleChangeRequestParam",
+    "ApprovalRuleChangedLog",
+    "ApprovalRuleKey",
+    "ApprovalRuleKeyLiteral",
+    "ApprovalRulesResponse",
+    "ApprovalView",
     "ArchiveDownloadResponse",
     "ArchiveExportRequest",
     "ArchiveExportRequestParam",
@@ -4970,7 +5422,19 @@ __all__ = [
     "AuditEntryKind",
     "AuditEntryKindLiteral",
     "AuditLogEvent",
+    "AuditLogEventAccessRequestAppliedVariant",
+    "AuditLogEventAccessRequestApplyFailedVariant",
+    "AuditLogEventAccessRequestApprovalInvalidatedVariant",
+    "AuditLogEventAccessRequestApprovedVariant",
+    "AuditLogEventAccessRequestCancelledVariant",
+    "AuditLogEventAccessRequestCreatedVariant",
+    "AuditLogEventAccessRequestEscalatedVariant",
+    "AuditLogEventAccessRequestExpiredVariant",
+    "AuditLogEventAccessRequestPlatformApprovedVariant",
+    "AuditLogEventAccessRequestRejectedVariant",
+    "AuditLogEventAccessRequestRetriedVariant",
     "AuditLogEventAiAgentMatrixReloginRequestedVariant",
+    "AuditLogEventApprovalRuleChangedVariant",
     "AuditLogEventAuthzBreakGlassUsedVariant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant",
     "AuditLogEventBucketCreatedVariant",
@@ -4979,6 +5443,7 @@ __all__ = [
     "AuditLogEventConsoleAuthzDecisionVariant",
     "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
+    "AuditLogEventDirectAccessChangeBypassedRuleVariant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant",
     "AuditLogEventMatrixBotReloginRequestedVariant",
     "AuditLogEventNetworkEdgeCutVariant",
@@ -5008,9 +5473,18 @@ __all__ = [
     "AuditLogEventServiceAccountCredentialsIssuedVariant",
     "AuditLogEventServiceLinkCreatedVariant",
     "AuditLogEventServiceLinkDeletedVariant",
+    "AuditLogEventSftpAccountCreatedVariant",
+    "AuditLogEventSftpAccountDeletedVariant",
+    "AuditLogEventSftpAccountUpdatedVariant",
+    "AuditLogEventSftpExposureChangedVariant",
+    "AuditLogEventSftpKeyAddedVariant",
+    "AuditLogEventSftpKeyRevokedVariant",
+    "AuditLogEventSftpSessionVariant",
+    "AuditLogEventTemporaryGrantExpiredVariant",
     "AuditLogEventTrinoQueryCompletedVariant",
     "AuditLogEventType",
     "AuditLogEventTypeLiteral",
+    "AuditLogEventVirtualDesktopSessionVariant",
     "AuditLogEventVirtualMachineConsoleSessionVariant",
     "AuditLogEventVolumeBackupActionVariant",
     "AuditLogEventVolumeBackupWorkspaceAccessedVariant",
@@ -5024,6 +5498,8 @@ __all__ = [
     "AuditLogPageListAuditLogItemDataItem",
     "AuditLogPageAuditEntry",
     "AuditLogPageListAuditLogItem",
+    "AuditLogProtocol",
+    "AuditLogProtocolLiteral",
     "AuthorizePreviewResponse",
     "AuthzBreakGlassUsedLog",
     "AuthzOrganizationPolicyRevokedLog",
@@ -5229,6 +5705,8 @@ __all__ = [
     "CrdOwnerUiVariant",
     "CrdOwnerUnknownVariant",
     "CrdStatusSnapshot",
+    "CreateAccessRequestBody",
+    "CreateAccessRequestBodyParam",
     "CreateActionTypeRequest",
     "CreateActionTypeRequestParam",
     "CreateAiAgentRequest",
@@ -5388,6 +5866,8 @@ __all__ = [
     "CreateSessionRequest",
     "CreateSessionRequestParam",
     "CreateSessionResponse",
+    "CreateSftpAccountRequest",
+    "CreateSftpAccountRequestParam",
     "CreateSharePointPipelineRequest",
     "CreateSignupRequestBody",
     "CreateSignupRequestBodyParam",
@@ -5407,6 +5887,8 @@ __all__ = [
     "CreateUserParam",
     "CreateVirtualMachineCrdRequestBody",
     "CreateVirtualMachineCrdRequestBodyParam",
+    "CreateVirtualMachineDesktopBody",
+    "CreateVirtualMachineDesktopBodyParam",
     "CreateVirtualMachineUserCrdRequestBody",
     "CreateVirtualMachineUserCrdRequestBodyParam",
     "CreateVolumeBackupRequest",
@@ -5435,6 +5917,8 @@ __all__ = [
     "CustomDomainTlsModeInput",
     "CustomDomainTlsModeInputLiteral",
     "CustomFlavorBoundsDto",
+    "CustomLimitField",
+    "CustomLimitFieldLiteral",
     "CustomMetricNamesResponse",
     "CustomMetricSeriesDto",
     "CustomMetricsQueryRequest",
@@ -5492,6 +5976,8 @@ __all__ = [
     "DataVerb",
     "DataVerbLiteral",
     "DataVerbDecision",
+    "DecideAccessRequestBody",
+    "DecideAccessRequestBodyParam",
     "DecideSensitivity",
     "DecideSensitivityParam",
     "DecideStepConfig",
@@ -5534,6 +6020,7 @@ __all__ = [
     "DigestSignaturesRequest",
     "DigestSignaturesRequestParam",
     "DigestSignaturesResponse",
+    "DirectAccessChangeBypassedRuleLog",
     "DiscardRequest",
     "DiscardRequestParam",
     "DocumentKind",
@@ -5607,6 +6094,8 @@ __all__ = [
     "FakerTableFieldsParam",
     "FakerTableOverview",
     "FakerTableTemplate",
+    "FeatureRequest",
+    "FeatureRequestParam",
     "FileContent",
     "FileImportResult",
     "FileMountInput",
@@ -5840,6 +6329,7 @@ __all__ = [
     "ListConnectorsResponse",
     "ListContextProvidersResponse",
     "ListContextualRestrictionsResponse",
+    "ListMyVirtualDesktopsResponse",
     "ListQuotaProfilesResponse",
     "ListRolesResponseData",
     "ListRunsResponse",
@@ -5849,6 +6339,14 @@ __all__ = [
     "ListTableClassificationsResponse",
     "ListUserAttributesResponse",
     "LiveAuditLog",
+    "LlmKeyLimit",
+    "LlmKeyLimitParam",
+    "LlmKeyLimitBudgetVariant",
+    "LlmKeyLimitBudgetVariantParam",
+    "LlmKeyLimitRateVariant",
+    "LlmKeyLimitRateVariantParam",
+    "LlmKeyLimitRequest",
+    "LlmKeyLimitRequestParam",
     "LocalCheck",
     "LogEntryDto",
     "LogLevel",
@@ -6028,8 +6526,11 @@ __all__ = [
     "OpenDataDatasetResponse",
     "OpenDataSourceConfig",
     "OpenDataSourceConfigParam",
+    "OpenVirtualDesktopSessionResponse",
     "OptionAvailability",
     "Org",
+    "OrgAiUsageGroupBy",
+    "OrgAiUsageGroupByLiteral",
     "OrgCvePolicyView",
     "OrgFeature",
     "OrgFeatureLiteral",
@@ -6089,6 +6590,10 @@ __all__ = [
     "PatchNextflowCrdRequestBodyParam",
     "PatchOrgStorageRequest",
     "PatchOrgStorageRequestParam",
+    "PatchSftpAccountRequest",
+    "PatchSftpAccountRequestParam",
+    "PatchSftpSettingsRequest",
+    "PatchSftpSettingsRequestParam",
     "PatchVirtualMachineCrdRequestBody",
     "PatchVirtualMachineCrdRequestBodyParam",
     "PatchVolumeCrdRequestBody",
@@ -6107,11 +6612,20 @@ __all__ = [
     "PermissionReplyLiteral",
     "PermissionReplyRequest",
     "PermissionReplyRequestParam",
+    "PermissionRequest",
+    "PermissionRequestParam",
+    "PermissionTarget",
+    "PermissionTargetParam",
+    "PermissionTargetPermissionVariant",
+    "PermissionTargetPermissionVariantParam",
+    "PermissionTargetRoleVariant",
+    "PermissionTargetRoleVariantParam",
     "PersistenceAccess",
     "PersistenceAccessLiteral",
     "PersistenceInput",
     "PersistenceInputParam",
     "PersistenceResponse",
+    "PersonView",
     "PipelineDetailField",
     "PipelineDetailGroup",
     "PipelineDetailResponse",
@@ -6136,6 +6650,17 @@ __all__ = [
     "PipelinesStats",
     "PitrRequest",
     "PitrRequestParam",
+    "PlacementDefaultItem",
+    "PlacementDefaults",
+    "PlacementEditDto",
+    "PlacementEditDtoParam",
+    "PlacementGroupDefault",
+    "PlacementGroupListing",
+    "PlacementGroupOption",
+    "PlacementProduct",
+    "PlacementProductLiteral",
+    "PlacementSource",
+    "PlacementSourceLiteral",
     "Platform",
     "PlatformAdminActionLog",
     "PlatformUplinkAction",
@@ -6207,6 +6732,8 @@ __all__ = [
     "QuotaCapacityDimension",
     "QuotaCapacityDimensionLiteral",
     "QuotaProfileResponse",
+    "QuotaRequest",
+    "QuotaRequestParam",
     "QuotaResourceType",
     "QuotaResourceTypeLiteral",
     "QuotaStatus",
@@ -6214,6 +6741,8 @@ __all__ = [
     "QuotaUsageItemResponse",
     "RabbitMqPlugin",
     "RabbitMqPluginLiteral",
+    "RateAxis",
+    "RateAxisLiteral",
     "RedTeamActivityEventResponse",
     "RedTeamCondition",
     "RedTeamCoverageCounts",
@@ -6306,11 +6835,31 @@ __all__ = [
     "RegistryProxyResponse",
     "RegistryResponse",
     "RegistryUsageResponse",
+    "RejectAccessRequestBody",
+    "RejectAccessRequestBodyParam",
     "Remediation",
     "RenameTerminalRequest",
     "RenameTerminalRequestParam",
     "ReplaceWorkstationScmCredentialRequest",
     "ReplaceWorkstationScmCredentialRequestParam",
+    "RequestClosure",
+    "RequestClosureLiteral",
+    "RequestKind",
+    "RequestKindLiteral",
+    "RequestPayload",
+    "RequestPayloadParam",
+    "RequestPayloadApprovalRuleChangeVariant",
+    "RequestPayloadApprovalRuleChangeVariantParam",
+    "RequestPayloadFeatureVariant",
+    "RequestPayloadFeatureVariantParam",
+    "RequestPayloadLlmKeyLimitVariant",
+    "RequestPayloadLlmKeyLimitVariantParam",
+    "RequestPayloadPermissionVariant",
+    "RequestPayloadPermissionVariantParam",
+    "RequestPayloadQuotaVariant",
+    "RequestPayloadQuotaVariantParam",
+    "RequestState",
+    "RequestStateLiteral",
     "RequestedSize",
     "RequestedSizeLiteral",
     "RequesterKind",
@@ -6521,6 +7070,8 @@ __all__ = [
     "SetOrgSettingsBodyParam",
     "SetOrganizationLogsRetentionRequestBody",
     "SetOrganizationLogsRetentionRequestBodyParam",
+    "SetPlacementDefaultRequest",
+    "SetPlacementDefaultRequestParam",
     "SetRolePermissionsRequestBody",
     "SetRolePermissionsRequestBodyParam",
     "SetServiceAccountAttributesRequest",
@@ -6534,6 +7085,37 @@ __all__ = [
     "Severity",
     "SeverityLiteral",
     "SeverityAssessment",
+    "SftpAccess",
+    "SftpAccessLiteral",
+    "SftpAccessChange",
+    "SftpAccessSetting",
+    "SftpAccessSettingLiteral",
+    "SftpAccountCreatedLog",
+    "SftpAccountDeletedLog",
+    "SftpAccountUpdatedLog",
+    "SftpAccountView",
+    "SftpBucketView",
+    "SftpClientAddress",
+    "SftpClientAddressLiteral",
+    "SftpConditionView",
+    "SftpExposure",
+    "SftpExposureLiteral",
+    "SftpExposureChangedLog",
+    "SftpExposureSetting",
+    "SftpExposureSettingLiteral",
+    "SftpKeyAddedLog",
+    "SftpKeyInput",
+    "SftpKeyInputParam",
+    "SftpKeyRevokedLog",
+    "SftpKeyView",
+    "SftpSessionEventKind",
+    "SftpSessionEventKindLiteral",
+    "SftpSessionEventLog",
+    "SftpSettingsView",
+    "SftpSourceCidrsChange",
+    "SftpTextChange",
+    "SftpZoneExposureChange",
+    "SftpZoneView",
     "Sha256HashDedupingStrategy",
     "Sha256HashDedupingStrategyParam",
     "SharePointSourceConfig",
@@ -6561,6 +7143,8 @@ __all__ = [
     "SpendBudget",
     "SpendWindow",
     "SpendWindowLiteral",
+    "SpreadLevel",
+    "SpreadLevelLiteral",
     "SqlCopilotRepairContext",
     "SqlCopilotRepairContextParam",
     "SqlCopilotRequest",
@@ -6612,6 +7196,7 @@ __all__ = [
     "TagResponse",
     "TagsResponse",
     "TemplateFakerField",
+    "TemporaryGrantExpiredLog",
     "TestGitCredentialRequest",
     "TestGitCredentialRequestParam",
     "TestGitCredentialResponse",
@@ -6792,7 +7377,14 @@ __all__ = [
     "VersionEntry",
     "VersionsResponse",
     "VettedBaseResponse",
+    "VirtualDesktopEndReason",
+    "VirtualDesktopEndReasonLiteral",
+    "VirtualDesktopResponse",
+    "VirtualDesktopSessionLog",
+    "VirtualDesktopSessionPhase",
+    "VirtualDesktopSessionPhaseLiteral",
     "VirtualMachineConsoleSessionLog",
+    "VirtualMachineDesktopResponse",
     "VirtualMachineDiskDto",
     "VirtualMachineDiskState",
     "VirtualMachineDiskStateLiteral",
@@ -6870,10 +7462,13 @@ __all__ = [
     "WorkloadDetail",
     "WorkloadKind",
     "WorkloadKindLiteral",
+    "WorkloadPlacementGroupRef",
+    "WorkloadPlacementView",
     "WorkloadRef",
     "WorkloadRow",
     "WorkloadScanTrigger",
     "WorkloadScanTriggerLiteral",
+    "WorkloadSpreadView",
     "WorkspaceMode",
     "WorkspaceModeLiteral",
     "WorkstationAgentRequestLog",

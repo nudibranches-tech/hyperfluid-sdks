@@ -25,7 +25,13 @@ class SecurityPolicy(StrEnum):
     DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER = "dev_workstations_service_link_consumer"
     PORT_FORWARD = "port_forward"
     VIRTUAL_MACHINES_PORT_FORWARD = "virtual_machines_port_forward"
+    CONTAINER_APPS_PORT_FORWARD = "container_apps_port_forward"
+    MANAGED_POSTGRESQL_PORT_FORWARD = "managed_postgresql_port_forward"
+    KEY_VALUE_CACHES_PORT_FORWARD = "key_value_caches_port_forward"
     RED_TEAM_ALLOWED_MODELS = "red_team_allowed_models"
+    VIRTUAL_DESKTOPS_CLIPBOARD = "virtual_desktops_clipboard"
+    VIRTUAL_DESKTOPS_FILE_TRANSFER = "virtual_desktops_file_transfer"
+    VIRTUAL_DESKTOPS_RECORDING_REQUIRED = "virtual_desktops_recording_required"
     RED_TEAM_MAX_PROFILE = "red_team_max_profile"
     RED_TEAM_BRANCH_RUNS = "red_team_branch_runs"
     RED_TEAM_SCHEDULED_RUNS = "red_team_scheduled_runs"
@@ -48,7 +54,13 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "dev_workstations_service_link_consumer",
     "port_forward",
     "virtual_machines_port_forward",
+    "container_apps_port_forward",
+    "managed_postgresql_port_forward",
+    "key_value_caches_port_forward",
     "red_team_allowed_models",
+    "virtual_desktops_clipboard",
+    "virtual_desktops_file_transfer",
+    "virtual_desktops_recording_required",
     "red_team_max_profile",
     "red_team_branch_runs",
     "red_team_scheduled_runs",

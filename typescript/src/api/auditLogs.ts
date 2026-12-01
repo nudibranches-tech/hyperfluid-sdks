@@ -15,6 +15,7 @@ import {
   type AuditLogPageListAuditLogItem,
   AuditLogPageListAuditLogItemSerializer,
 } from "../models/auditLogPageListAuditLogItem.js";
+import type { AuditLogProtocol } from "../models/auditLogProtocol.js";
 import type { DataDockType } from "../models/dataDockType.js";
 import { type LiveAuditLog, LiveAuditLogSerializer } from "../models/liveAuditLog.js";
 import { AuditLogsSecurityDecisions } from "./auditLogsSecurityDecisions.js";
@@ -64,6 +65,14 @@ export interface AuditLogsGetAuditLogHandlerOptions {
   serviceAccountId?: string | undefined;
   /** Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set */
   platform?: boolean | undefined;
+  /** Only rows of this event type; any type but `data_dock_opa_evaluation` excludes query rows */
+  eventType?: AuditLogEventType | undefined;
+  /** Only object-storage gateway decisions served over this protocol (`s3` or `sftp`) */
+  protocol?: AuditLogProtocol | undefined;
+  /** Only SFTP session events and SFTP decisions of this login (as recorded, verified or not); empty is a 400 */
+  login?: string | undefined;
+  /** Only SFTP session events and SFTP decisions of this session; empty is a 400 */
+  sessionId?: string | undefined;
   /** Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied */
   from?: string | undefined;
   /** End of the time window (ISO 8601) */
@@ -197,6 +206,10 @@ export class AuditLogs {
     request.setQueryParam("user_id", options?.userId);
     request.setQueryParam("service_account_id", options?.serviceAccountId);
     request.setQueryParam("platform", options?.platform);
+    request.setQueryParam("event_type", options?.eventType);
+    request.setQueryParam("protocol", options?.protocol);
+    request.setQueryParam("login", options?.login);
+    request.setQueryParam("session_id", options?.sessionId);
     request.setQueryParam("from", options?.from);
     request.setQueryParam("to", options?.to);
     request.setQueryParam("cursor", options?.cursor);

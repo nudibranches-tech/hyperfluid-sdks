@@ -10,6 +10,9 @@ from ..serialization import BaseModel
 class ModelUsage(BaseModel):
     """Token totals grouped by model."""
 
+    audio_seconds: int
+    """Seconds of audio this model transcribed in the window."""
+
     decisions: int
     """Decisions this model answered in the window."""
 

@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodeString } from "../decode.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * A persisted authorization grant. Exactly one of `role_id` / `permission_id`
  * is set (role-bundle grant vs fine-grained grant). The resource *type* is not
@@ -12,6 +12,12 @@ export interface Grant {
   condition?: unknown | undefined;
   /** `"allow"` | `"deny"`. */
   effect: string;
+  /**
+   * When set, the grant is temporary: every reader ignores it from this
+   * instant on and a job deletes it afterwards. Only a plain, unconditional
+   * allow can expire (`grants_expiring_is_plain_allow`).
+   */
+  expiresAt?: Date | null | undefined;
   id: string;
   organizationId: string;
   permissionId?: string | null | undefined;
@@ -33,6 +39,8 @@ export interface Grant {
    * = org-wide. The enforcement key the OPA projection composes into an HRN.
    */
   scopePath?: string | null | undefined;
+  /** The access request (ADR-0077) that produced this grant, if any. */
+  sourceRequestId?: string | null | undefined;
 }
 
 /** Converts `Grant` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -43,6 +51,7 @@ export const GrantSerializer = {
       ...extraProperties(json, [
         "condition",
         "effect",
+        "expires_at",
         "id",
         "organization_id",
         "permission_id",
@@ -51,9 +60,14 @@ export const GrantSerializer = {
         "resource_uuid",
         "role_id",
         "scope_path",
+        "source_request_id",
       ]),
       condition: json["condition"],
       effect: decodeString(json["effect"], path, "effect"),
+      expiresAt:
+        json["expires_at"] != null
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
+          : json["expires_at"],
       id: decodeString(json["id"], path, "id"),
       organizationId: decodeString(json["organization_id"], path, "organization_id"),
       permissionId:
@@ -74,6 +88,10 @@ export const GrantSerializer = {
         json["scope_path"] != null
           ? decodeString(json["scope_path"], path, "scope_path")
           : json["scope_path"],
+      sourceRequestId:
+        json["source_request_id"] != null
+          ? decodeString(json["source_request_id"], path, "source_request_id")
+          : json["source_request_id"],
     };
   },
 
@@ -82,6 +100,7 @@ export const GrantSerializer = {
       ...extraProperties(value, [
         "condition",
         "effect",
+        "expiresAt",
         "id",
         "organizationId",
         "permissionId",
@@ -90,9 +109,11 @@ export const GrantSerializer = {
         "resourceUuid",
         "roleId",
         "scopePath",
+        "sourceRequestId",
       ]),
       condition: value.condition,
       effect: value.effect,
+      expires_at: value.expiresAt,
       id: value.id,
       organization_id: value.organizationId,
       permission_id: value.permissionId,
@@ -101,6 +122,7 @@ export const GrantSerializer = {
       resource_uuid: value.resourceUuid,
       role_id: value.roleId,
       scope_path: value.scopePath,
+      source_request_id: value.sourceRequestId,
     };
   },
 };

@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import BaseModel
+from ..serialization import UNSET, BaseModel, Unset
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -19,10 +19,14 @@ class AttachVirtualMachineDiskRequestBody(BaseModel):
     volume_name: str
     """Name of a volume of the virtual machine's environment."""
 
+    reason: str | None | Unset = UNSET
+    """Why the disk of a desktop that is not yours is changed (1 to 500
+    characters). Required when the virtual machine is a desktop and the
+    caller is not its owner, where the change is break-glass (ADR-0078,
+    C-BG-1) and is audited with it; ignored otherwise."""
 
-class AttachVirtualMachineDiskRequestBodyParam(t.TypedDict):
-    """The JSON of :class:`AttachVirtualMachineDiskRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
+class _AttachVirtualMachineDiskRequestBodyParamRequired(t.TypedDict):
     serial: str
     """What the guest finds the disk by, `/dev/disk/by-id/virtio-<serial>`:
     1 to 20 characters of letters, digits, `_`, `.`, `+` and `-`, unique on
@@ -30,3 +34,15 @@ class AttachVirtualMachineDiskRequestBodyParam(t.TypedDict):
 
     volume_name: str
     """Name of a volume of the virtual machine's environment."""
+
+
+class AttachVirtualMachineDiskRequestBodyParam(
+    _AttachVirtualMachineDiskRequestBodyParamRequired, total=False
+):
+    """The JSON of :class:`AttachVirtualMachineDiskRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    reason: str | None
+    """Why the disk of a desktop that is not yours is changed (1 to 500
+    characters). Required when the virtual machine is a desktop and the
+    caller is not its owner, where the change is break-glass (ADR-0078,
+    C-BG-1) and is audited with it; ignored otherwise."""

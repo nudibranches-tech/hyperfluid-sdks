@@ -5,12 +5,15 @@ import cloud.hyperfluid.models.BifrostEventStatus;
 import cloud.hyperfluid.models.BifrostProtocol;
 import cloud.hyperfluid.models.MetricsRange;
 
+import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.Optional;
 
 /** Optional parameters of {@code listEvents}, immutable: build them with {@link #builder()}. */
 public final class MonitoringBifrostListEventsOptions {
     private final MetricsRange range;
+    private final OffsetDateTime from;
+    private final OffsetDateTime to;
     private final String search;
     private final BifrostProtocol protocol;
     private final BifrostEventStatus status;
@@ -19,6 +22,8 @@ public final class MonitoringBifrostListEventsOptions {
 
     private MonitoringBifrostListEventsOptions(Builder builder) {
         this.range = builder.range;
+        this.from = builder.from;
+        this.to = builder.to;
         this.search = builder.search;
         this.protocol = builder.protocol;
         this.status = builder.status;
@@ -52,6 +57,8 @@ public final class MonitoringBifrostListEventsOptions {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.range = range;
+        builder.from = from;
+        builder.to = to;
         builder.search = search;
         builder.protocol = protocol;
         builder.status = status;
@@ -61,12 +68,32 @@ public final class MonitoringBifrostListEventsOptions {
     }
 
     /**
-     * The {@code range} parameter.
+     * Trailing window ending now (default <code>1h</code>). Not combined with <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, empty when unset
      */
     public Optional<MetricsRange> range() {
         return Optional.ofNullable(range);
+    }
+
+    /**
+     * Start of an explicit window, RFC 3339. Given with <code>to</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<OffsetDateTime> from() {
+        return Optional.ofNullable(from);
+    }
+
+    /**
+     * End of an explicit window, RFC 3339, after <code>from</code>. The window is fitted (read up
+     * to now, its newest 30 days, at least one step) and echoed.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<OffsetDateTime> to() {
+        return Optional.ofNullable(to);
     }
 
     /**
@@ -126,6 +153,8 @@ public final class MonitoringBifrostListEventsOptions {
         }
         MonitoringBifrostListEventsOptions that = (MonitoringBifrostListEventsOptions) o;
         return Objects.equals(range, that.range)
+                && Objects.equals(from, that.from)
+                && Objects.equals(to, that.to)
                 && Objects.equals(search, that.search)
                 && Objects.equals(protocol, that.protocol)
                 && Objects.equals(status, that.status)
@@ -135,7 +164,7 @@ public final class MonitoringBifrostListEventsOptions {
 
     @Override
     public int hashCode() {
-        return Objects.hash(range, search, protocol, status, cursor, limit);
+        return Objects.hash(range, from, to, search, protocol, status, cursor, limit);
     }
 
     @Override
@@ -143,6 +172,10 @@ public final class MonitoringBifrostListEventsOptions {
         return "MonitoringBifrostListEventsOptions{"
                 + "range="
                 + range
+                + ", from="
+                + from
+                + ", to="
+                + to
                 + ", search="
                 + search
                 + ", protocol="
@@ -159,6 +192,8 @@ public final class MonitoringBifrostListEventsOptions {
     /** Builds {@link MonitoringBifrostListEventsOptions}. */
     public static final class Builder {
         private MetricsRange range;
+        private OffsetDateTime from;
+        private OffsetDateTime to;
         private String search;
         private BifrostProtocol protocol;
         private BifrostEventStatus status;
@@ -168,13 +203,37 @@ public final class MonitoringBifrostListEventsOptions {
         private Builder() {}
 
         /**
-         * The {@code range} parameter.
+         * Trailing window ending now (default <code>1h</code>). Not combined with <code>from</code>
+         * /<code>to</code>.
          *
          * @param range the value, null to leave it out
          * @return this builder
          */
         public Builder range(MetricsRange range) {
             this.range = range;
+            return this;
+        }
+
+        /**
+         * Start of an explicit window, RFC 3339. Given with <code>to</code>.
+         *
+         * @param from the value, null to leave it out
+         * @return this builder
+         */
+        public Builder from(OffsetDateTime from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * End of an explicit window, RFC 3339, after <code>from</code>. The window is fitted (read
+         * up to now, its newest 30 days, at least one step) and echoed.
+         *
+         * @param to the value, null to leave it out
+         * @return this builder
+         */
+        public Builder to(OffsetDateTime to) {
+            this.to = to;
             return this;
         }
 

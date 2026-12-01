@@ -80,9 +80,25 @@ type CreateContainerAppCrdRequestBody struct {
 	// immutable after creation in v1 — volume expansion is not yet supported.
 	Persistence []PersistenceInput `json:"persistence,omitempty"`
 
+	// The placement group to run in (ADR-0070), `shared-pool` included: id
+	// from `GET .../placement-groups?product=ContainerApp`. Absent takes the
+	// defaults, resolved by the platform when the app is created and never
+	// written into the app. A group that does not exist or that the
+	// organization may not use is refused with 422
+	// `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not
+	// serving the group with 422 `STORAGE_NOT_SERVING`.
+	PlacementGroup *string `json:"placement_group,omitempty"`
+
 	// Deprecated — use `ports`. With `ports` omitted, it becomes the
 	// app's single `http` port; it is never written to the CR itself.
 	Port *int32 `json:"port,omitempty"`
+
+	// Port forwarding (ADR-0062): `true` lets principals holding
+	// `container_app:port_forward` on this app open tunnels to its TCP ports
+	// with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep
+	// it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+	// platform administrator keeps the `container_apps_port_forward` rule off.
+	PortForward *bool `json:"port_forward,omitempty"`
 
 	// Ports the container listens on. When present this replaces `port`.
 	// Omitted along with `port`, or empty, the app listens on no port, which
@@ -128,7 +144,7 @@ func (v *CreateContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "command", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "command", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
 	return nil
 }
 

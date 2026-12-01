@@ -12,6 +12,14 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>CreateModelServingRequest</c> object.</summary>
 public sealed partial record CreateModelServingRequest
 {
+    /// <summary>
+    /// CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent
+    /// requests 2 cores. A transcription model on CPU takes its thread count
+    /// from it.
+    /// </summary>
+    [JsonPropertyName("cpu")]
+    public string? Cpu { get; init; }
+
     /// <summary>The <c>decision</c> property.</summary>
     [JsonPropertyName("decision")]
     public DecisionServingConfig? Decision { get; init; }
@@ -63,6 +71,7 @@ public sealed partial record CreateModelServingRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateModelServingRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Cpu, other.Cpu)
         && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Gpu, other.Gpu)
@@ -77,6 +86,7 @@ public sealed partial record CreateModelServingRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Cpu));
         hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Gpu));

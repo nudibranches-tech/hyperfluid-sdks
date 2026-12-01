@@ -12,7 +12,9 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>ResourceMetricsResponse</c> object.</summary>
 public sealed partial record ResourceMetricsResponse
 {
-    /// <summary>The <c>end</c> property.</summary>
+    /// <summary>
+    /// End of the window read, unix seconds.
+    /// </summary>
     [JsonPropertyName("end")]
     public required long End { get; init; }
 
@@ -20,7 +22,9 @@ public sealed partial record ResourceMetricsResponse
     [JsonPropertyName("panels")]
     public required IReadOnlyList<MetricPanelDto> Panels { get; init; }
 
-    /// <summary>The <c>range</c> property.</summary>
+    /// <summary>
+    /// The preset read (<c>1h</c>…), or <c>custom</c> for an explicit <c>from</c>/<c>to</c>.
+    /// </summary>
     [JsonPropertyName("range")]
     public required string Range { get; init; }
 
@@ -32,7 +36,9 @@ public sealed partial record ResourceMetricsResponse
     [JsonPropertyName("resource_type")]
     public required string ResourceType { get; init; }
 
-    /// <summary>The <c>start</c> property.</summary>
+    /// <summary>
+    /// Start of the window read, unix seconds.
+    /// </summary>
     [JsonPropertyName("start")]
     public required long Start { get; init; }
 

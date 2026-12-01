@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -76,8 +77,8 @@ class AsyncMonitoringComputeDocks(ApiBaseAsync):
         :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
         :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
         :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
-        :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
-        :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
+        :param start: Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
+        :param end: Optional custom window end (unix epoch SECONDS). See `start`. The window is fitted: read up to now, to its newest 30 days, at least a minute.
         :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
         :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
         response = await self._request(
@@ -125,6 +126,8 @@ class AsyncMonitoringComputeDocks(ApiBaseAsync):
         compute_dock_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -135,7 +138,11 @@ class AsyncMonitoringComputeDocks(ApiBaseAsync):
 
         A dock spans many pods (login, REST API, slurmctld, worker `slurmd`), all
         stamped with the `hyperfluid.nudibranches.tech/compute-dock` pod label; the
-        PromQL panels join series against that label in the org namespace."""
+        PromQL panels join series against that label in the org namespace.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -151,6 +158,8 @@ class AsyncMonitoringComputeDocks(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -216,8 +225,8 @@ class MonitoringComputeDocks(ApiBaseSync):
         :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
         :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
         :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
-        :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
-        :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
+        :param start: Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
+        :param end: Optional custom window end (unix epoch SECONDS). See `start`. The window is fitted: read up to now, to its newest 30 days, at least a minute.
         :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500).
         :param include: Which parts of the answer to compute: `all` (default), `entries` (one query; `sources` and `histogram` are empty and `skipped`) or `facets` (the two facet queries; `entries` is empty and `skipped`). The answer's `parts` field says what each part holds (ADR-0064 §4.1)."""
         response = self._request(
@@ -265,6 +274,8 @@ class MonitoringComputeDocks(ApiBaseSync):
         compute_dock_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -275,7 +286,11 @@ class MonitoringComputeDocks(ApiBaseSync):
 
         A dock spans many pods (login, REST API, slurmctld, worker `slurmd`), all
         stamped with the `hyperfluid.nudibranches.tech/compute-dock` pod label; the
-        PromQL panels join series against that label in the org namespace."""
+        PromQL panels join series against that label in the org namespace.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -291,6 +306,8 @@ class MonitoringComputeDocks(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={

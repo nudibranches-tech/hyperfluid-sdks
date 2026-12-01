@@ -58,6 +58,24 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
 
     pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET
 
+    placement_group: str | None | Unset = UNSET
+    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
+    the defaults, resolved by the platform when the database is created and
+    never written into it. The instances and the connection pooler run
+    there; import and backup jobs run where the scheduler puts them. A
+    group that does not exist or that the organization may not use is
+    refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would
+    land on storage not serving the group with 422 `STORAGE_NOT_SERVING`."""
+
+    port_forward: bool | None | Unset = UNSET
+    """ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+    this database open `hfctl port-forward` tunnels to its PostgreSQL port.
+    Absent is off, and the field stays absent in the resource: it is never
+    defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+    platform administrator keeps the `managed_postgresql_port_forward`
+    security rule off."""
+
     restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET
 
     storage_capacity: int | None = None
@@ -122,6 +140,24 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
     node_tier: NodeTier | NodeTierLiteral
 
     pitr: PitrRequest | PitrRequestParam | None
+
+    placement_group: str | None
+    """The placement group to run in (ADR-0070), `shared-pool` included: id
+    from `GET .../placement-groups?product=ManagedPostgreSQL`. Absent takes
+    the defaults, resolved by the platform when the database is created and
+    never written into it. The instances and the connection pooler run
+    there; import and backup jobs run where the scheduler puts them. A
+    group that does not exist or that the organization may not use is
+    refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a data volume that would
+    land on storage not serving the group with 422 `STORAGE_NOT_SERVING`."""
+
+    port_forward: bool | None
+    """ADR-0062: lets principals holding `managed_postgresql:port_forward` on
+    this database open `hfctl port-forward` tunnels to its PostgreSQL port.
+    Absent is off, and the field stays absent in the resource: it is never
+    defaulted. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the
+    platform administrator keeps the `managed_postgresql_port_forward`
+    security rule off."""
 
     restore: RestoreFromBackup | RestoreFromBackupParam | None
 

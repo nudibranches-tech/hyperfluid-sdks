@@ -21,6 +21,7 @@ from ..models import (
     InitContainerInput,
     PatchContainerAppCrdRequestBody,
     PersistenceInput,
+    PlacementEditDto,
     ResourceMode,
     ResourceModeLiteral,
     ResourceTier,
@@ -52,6 +53,7 @@ if t.TYPE_CHECKING:
         ImageSourceParam,
         InitContainerInputParam,
         PersistenceInputParam,
+        PlacementEditDtoParam,
         SecretRefInputParam,
         VolumeBackupInputParam,
     )
@@ -179,7 +181,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
         | None
         | Unset = UNSET,
+        placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
         port: int | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
         | None
         | Unset = UNSET,
@@ -219,6 +223,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         :param init_containers: Init containers. PATCH semantics: `null` (omit) leaves existing entries alone, which is what protects a template-provisioned init container (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty array clears every entry; a non-empty array replaces the full list.
         :param persistence: Persistent volumes attached to the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array removes every entry from the spec; a non-empty array replaces the full list.  Note: removing an entry does NOT delete the underlying PVC. The operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`) listing the now-unreferenced PVCs and leaves them intact so data is never lost by accident. The only way to release the volumes is to delete the `ContainerApp` itself, at which point owner-reference GC releases the underlying PVs per the StorageClass `reclaimPolicy`.  `size` and `storageClass` are immutable per entry — the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`) and refuses to apply the workload until the change is reverted. Adding or removing entries is allowed (subject to the orphan behavior above).
         :param port: **Deprecated — use `ports`.** On an app without `ports` it becomes the app's single `http` port; once the app has `ports` it is ignored. It is never written to the CR itself.
+        :param port_forward: Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this app: while on, principals holding `container_app:port_forward` on it can open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit to leave it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps the `container_apps_port_forward` rule off, and with 400 for an app that backs a dev workstation; `false` is always accepted.
         :param ports: Ports the container listens on. PATCH semantics: `null` (omit) leaves existing entries alone; an array replaces the full list and drops the deprecated `port`, an empty one leaving the app listening on no port, which no other application or internet visitor can reach.
         :param resource_version: If set, the patch will be rejected with 409 Conflict when the live object's resourceVersion differs. Recommended for any UI-driven edit to prevent silent last-write-wins on concurrent modifications."""
         await self._request(
@@ -256,7 +261,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         init_containers=init_containers,
                         metrics=metrics,
                         persistence=persistence,
+                        placement=placement,
                         port=port,
+                        port_forward=port_forward,
                         ports=ports,
                         replicas=replicas,
                         resource_mode=resource_mode,
@@ -342,7 +349,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         | None = None,
         metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None,
+        placement_group: str | None | Unset = UNSET,
         port: int | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
         | None
         | Unset = UNSET,
@@ -377,7 +386,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         :param init_containers: Init containers, run to completion (in order) before the main container starts. Each inherits the app's resolved env and persistent volumes by default. Capped at 4 entries.
         :param name: Display name shown in the console, at most 255 characters. Several apps may share one; only `slug` is unique.
         :param persistence: Persistent volumes attached to the container. Each entry is reconciled into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8 entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable after creation in v1 — volume expansion is not yet supported.
+        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included: id from `GET .../placement-groups?product=ContainerApp`. Absent takes the defaults, resolved by the platform when the app is created and never written into the app. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
         :param port: **Deprecated — use `ports`.** With `ports` omitted, it becomes the app's single `http` port; it is never written to the CR itself.
+        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `container_app:port_forward` on this app open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `container_apps_port_forward` rule off.
         :param ports: Ports the container listens on. When present this replaces `port`. Omitted along with `port`, or empty, the app listens on no port, which no other application or internet visitor can reach; an empty array is refused beside `port`, and either is refused with a health check that has no port to probe. Only the primary port gets a public route; the others are reachable in-cluster through the app's Service.
         :param slug: The app's identifier, unique in its environment, used in its URL and Kubernetes resource names; it cannot change later. Lowercase letters, digits and single hyphens, not starting or ending with a hyphen, at most 49 characters. Derived from `name` when omitted, so a `name` that is already a valid slug is used as is.
         :param tags: Tags shown on the app: at most 20, none blank, each at most 64 characters."""
@@ -416,7 +427,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         metrics=metrics,
                         name=name,
                         persistence=persistence,
+                        placement_group=placement_group,
                         port=port,
+                        port_forward=port_forward,
                         ports=ports,
                         replicas=replicas,
                         resource_mode=resource_mode,
@@ -573,7 +586,9 @@ class ContainerAppsCrd(ApiBaseSync):
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
         | None
         | Unset = UNSET,
+        placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
         port: int | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
         | None
         | Unset = UNSET,
@@ -613,6 +628,7 @@ class ContainerAppsCrd(ApiBaseSync):
         :param init_containers: Init containers. PATCH semantics: `null` (omit) leaves existing entries alone, which is what protects a template-provisioned init container (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty array clears every entry; a non-empty array replaces the full list.
         :param persistence: Persistent volumes attached to the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array removes every entry from the spec; a non-empty array replaces the full list.  Note: removing an entry does NOT delete the underlying PVC. The operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`) listing the now-unreferenced PVCs and leaves them intact so data is never lost by accident. The only way to release the volumes is to delete the `ContainerApp` itself, at which point owner-reference GC releases the underlying PVs per the StorageClass `reclaimPolicy`.  `size` and `storageClass` are immutable per entry — the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`) and refuses to apply the workload until the change is reverted. Adding or removing entries is allowed (subject to the orphan behavior above).
         :param port: **Deprecated — use `ports`.** On an app without `ports` it becomes the app's single `http` port; once the app has `ports` it is ignored. It is never written to the CR itself.
+        :param port_forward: Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this app: while on, principals holding `container_app:port_forward` on it can open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit to leave it unchanged. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps the `container_apps_port_forward` rule off, and with 400 for an app that backs a dev workstation; `false` is always accepted.
         :param ports: Ports the container listens on. PATCH semantics: `null` (omit) leaves existing entries alone; an array replaces the full list and drops the deprecated `port`, an empty one leaving the app listening on no port, which no other application or internet visitor can reach.
         :param resource_version: If set, the patch will be rejected with 409 Conflict when the live object's resourceVersion differs. Recommended for any UI-driven edit to prevent silent last-write-wins on concurrent modifications."""
         self._request(
@@ -650,7 +666,9 @@ class ContainerAppsCrd(ApiBaseSync):
                         init_containers=init_containers,
                         metrics=metrics,
                         persistence=persistence,
+                        placement=placement,
                         port=port,
+                        port_forward=port_forward,
                         ports=ports,
                         replicas=replicas,
                         resource_mode=resource_mode,
@@ -736,7 +754,9 @@ class ContainerAppsCrd(ApiBaseSync):
         | None = None,
         metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
         persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None,
+        placement_group: str | None | Unset = UNSET,
         port: int | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
         | None
         | Unset = UNSET,
@@ -771,7 +791,9 @@ class ContainerAppsCrd(ApiBaseSync):
         :param init_containers: Init containers, run to completion (in order) before the main container starts. Each inherits the app's resolved env and persistent volumes by default. Capped at 4 entries.
         :param name: Display name shown in the console, at most 255 characters. Several apps may share one; only `slug` is unique.
         :param persistence: Persistent volumes attached to the container. Each entry is reconciled into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8 entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable after creation in v1 — volume expansion is not yet supported.
+        :param placement_group: The placement group to run in (ADR-0070), `shared-pool` included: id from `GET .../placement-groups?product=ContainerApp`. Absent takes the defaults, resolved by the platform when the app is created and never written into the app. A group that does not exist or that the organization may not use is refused with 422 `PLACEMENT_GROUP_NOT_USABLE`; a volume that would land on storage not serving the group with 422 `STORAGE_NOT_SERVING`.
         :param port: **Deprecated — use `ports`.** With `ports` omitted, it becomes the app's single `http` port; it is never written to the CR itself.
+        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `container_app:port_forward` on this app open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`. Omit, or `false`, to keep it off. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `container_apps_port_forward` rule off.
         :param ports: Ports the container listens on. When present this replaces `port`. Omitted along with `port`, or empty, the app listens on no port, which no other application or internet visitor can reach; an empty array is refused beside `port`, and either is refused with a health check that has no port to probe. Only the primary port gets a public route; the others are reachable in-cluster through the app's Service.
         :param slug: The app's identifier, unique in its environment, used in its URL and Kubernetes resource names; it cannot change later. Lowercase letters, digits and single hyphens, not starting or ending with a hyphen, at most 49 characters. Derived from `name` when omitted, so a `name` that is already a valid slug is used as is.
         :param tags: Tags shown on the app: at most 20, none blank, each at most 64 characters."""
@@ -810,7 +832,9 @@ class ContainerAppsCrd(ApiBaseSync):
                         metrics=metrics,
                         name=name,
                         persistence=persistence,
+                        placement_group=placement_group,
                         port=port,
+                        port_forward=port_forward,
                         ports=ports,
                         replicas=replicas,
                         resource_mode=resource_mode,

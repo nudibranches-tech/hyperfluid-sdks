@@ -26,9 +26,11 @@ public sealed partial record BifrostEventsResponse
     [JsonPropertyName("next_cursor")]
     public string? NextCursor { get; init; }
 
-    /// <summary>The <c>range</c> property.</summary>
+    /// <summary>
+    /// The preset read (<c>1h</c>…), or <c>custom</c> for an explicit <c>from</c>/<c>to</c>.
+    /// </summary>
     [JsonPropertyName("range")]
-    public required MetricsRange Range { get; init; }
+    public required string Range { get; init; }
 
     /// <summary>The <c>start</c> property.</summary>
     [JsonPropertyName("start")]

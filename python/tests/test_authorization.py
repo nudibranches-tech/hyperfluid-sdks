@@ -23,14 +23,13 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"action":"role:read","allowed":true,"resource_id":"sample"}]',
+            '[{"action":"managed_postgresql_import:delete","allowed":true,"resource_id":"sample"}]',
         )
         call(
             client.authorization.check_access,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                AccessCheckRequestBody,
-                '{"checks":[{"action":"virtual_machine_user:create"}]}',
+                AccessCheckRequestBody, '{"checks":[{"action":"organization:update"}]}'
             ),
         )
         self.assertEqual(
@@ -140,7 +139,7 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}]',
+            '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
         )
         call(
             client.authorization.list_organization_group_grants,
@@ -158,7 +157,7 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}',
+            '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
         )
         call(
             client.authorization.create_organization_group_grant,
@@ -352,7 +351,7 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}]',
+            '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
         )
         call(
             client.authorization.list_organization_service_account_grants,
@@ -370,7 +369,7 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}',
+            '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
         )
         call(
             client.authorization.create_organization_service_account_grant,
@@ -422,7 +421,7 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}]',
+            '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
         )
         call(
             client.authorization.list_organization_user_grants,
@@ -440,7 +439,7 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"effect":"sample","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","principal_type":"sample"}',
+            '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
         )
         call(
             client.authorization.create_organization_user_grant,

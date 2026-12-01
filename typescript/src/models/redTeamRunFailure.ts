@@ -19,6 +19,7 @@ export const RedTeamRunFailure = {
   BundleMissing: "bundle_missing",
   BundleTooLarge: "bundle_too_large",
   BundleRejected: "bundle_rejected",
+  OrganizationSuspended: "organization_suspended",
   CrCreateFailed: "cr_create_failed",
   RunLost: "run_lost",
 } as const;

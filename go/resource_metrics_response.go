@@ -6,16 +6,19 @@ import "encoding/json"
 
 // ResourceMetricsResponse is the ResourceMetricsResponse object of the Hyperfluid API.
 type ResourceMetricsResponse struct {
+	// End of the window read, unix seconds.
 	End int64 `json:"end"`
 
 	Panels RequiredSlice[MetricPanelDto] `json:"panels"`
 
+	// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
 	Range string `json:"range"`
 
 	ResourceID string `json:"resource_id"`
 
 	ResourceType string `json:"resource_type"`
 
+	// Start of the window read, unix seconds.
 	Start int64 `json:"start"`
 
 	StepSeconds int64 `json:"step_seconds"`

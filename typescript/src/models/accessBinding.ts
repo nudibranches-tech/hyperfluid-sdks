@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * One access binding at a resource scope, for the resource-anchored "Access"
  * view (who can do what *here*). A flattened `grants` row joined with the
@@ -11,6 +11,8 @@ import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 export interface AccessBinding {
   /** `"allow"` | `"deny"`. */
   effect: string;
+  /** When set, the binding is temporary and ends at this instant. */
+  expiresAt?: Date | null | undefined;
   /** The `grants` row id — pass to the delete-grant endpoint to revoke. */
   grantId: string;
   /**
@@ -45,6 +47,8 @@ export interface AccessBinding {
   roleName?: string | null | undefined;
   /** The resource path the binding is scoped to (matches the query `scope_path`). */
   scopePath?: string | null | undefined;
+  /** The access request (ADR-0077) that produced the binding, if any. */
+  sourceRequestId?: string | null | undefined;
 }
 
 /** Converts `AccessBinding` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -54,6 +58,7 @@ export const AccessBindingSerializer = {
     return {
       ...extraProperties(json, [
         "effect",
+        "expires_at",
         "grant_id",
         "inherited",
         "permission_id",
@@ -65,8 +70,13 @@ export const AccessBindingSerializer = {
         "role_id",
         "role_name",
         "scope_path",
+        "source_request_id",
       ]),
       effect: decodeString(json["effect"], path, "effect"),
+      expiresAt:
+        json["expires_at"] != null
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
+          : json["expires_at"],
       grantId: decodeString(json["grant_id"], path, "grant_id"),
       inherited:
         json["inherited"] != null
@@ -99,6 +109,10 @@ export const AccessBindingSerializer = {
         json["scope_path"] != null
           ? decodeString(json["scope_path"], path, "scope_path")
           : json["scope_path"],
+      sourceRequestId:
+        json["source_request_id"] != null
+          ? decodeString(json["source_request_id"], path, "source_request_id")
+          : json["source_request_id"],
     };
   },
 
@@ -106,6 +120,7 @@ export const AccessBindingSerializer = {
     return {
       ...extraProperties(value, [
         "effect",
+        "expiresAt",
         "grantId",
         "inherited",
         "permissionId",
@@ -117,8 +132,10 @@ export const AccessBindingSerializer = {
         "roleId",
         "roleName",
         "scopePath",
+        "sourceRequestId",
       ]),
       effect: value.effect,
+      expires_at: value.expiresAt,
       grant_id: value.grantId,
       inherited: value.inherited,
       permission_id: value.permissionId,
@@ -130,6 +147,7 @@ export const AccessBindingSerializer = {
       role_id: value.roleId,
       role_name: value.roleName,
       scope_path: value.scopePath,
+      source_request_id: value.sourceRequestId,
     };
   },
 };

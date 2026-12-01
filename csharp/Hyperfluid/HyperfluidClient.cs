@@ -15,6 +15,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>accept_invitation</c> operations.</summary>
     IAcceptInvitationApi AcceptInvitation { get; }
 
+    /// <summary>The <c>access_requests</c> operations.</summary>
+    IAccessRequestsApi AccessRequests { get; }
+
     /// <summary>The <c>account</c> operations.</summary>
     IAccountApi Account { get; }
 
@@ -339,6 +342,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>pipelines</c> operations.</summary>
     IPipelinesApi Pipelines { get; }
 
+    /// <summary>The <c>placement_groups</c> operations.</summary>
+    IPlacementGroupsApi PlacementGroups { get; }
+
     /// <summary>The <c>postgresql_create_postgresql_data_container</c> operations.</summary>
     IPostgresqlCreatePostgresqlDataContainerApi PostgresqlCreatePostgresqlDataContainer { get; }
 
@@ -396,6 +402,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>service_links</c> operations.</summary>
     IServiceLinksApi ServiceLinks { get; }
 
+    /// <summary>The <c>sftp</c> operations.</summary>
+    ISftpApi Sftp { get; }
+
     /// <summary>The <c>shared_models</c> operations.</summary>
     ISharedModelsApi SharedModels { get; }
 
@@ -443,6 +452,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>verify_signup_request</c> operations.</summary>
     IVerifySignupRequestApi VerifySignupRequest { get; }
+
+    /// <summary>The <c>virtual_desktops</c> operations.</summary>
+    IVirtualDesktopsApi VirtualDesktops { get; }
 
     /// <summary>The <c>virtual_machine_users</c> operations.</summary>
     IVirtualMachineUsersApi VirtualMachineUsers { get; }
@@ -493,6 +505,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     {
         _transport = CreateTransport(token, options ?? new(), http: null);
         AcceptInvitation = new(_transport);
+        AccessRequests = new(_transport);
         Account = new(_transport);
         AgentVerdicts = new(_transport);
         AiAgents = new(_transport);
@@ -601,6 +614,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         Orgs = new(_transport);
         PetiteRequete = new(_transport);
         Pipelines = new(_transport);
+        PlacementGroups = new(_transport);
         PostgresqlCreatePostgresqlDataContainer = new(_transport);
         PostgresqlGetPostgresqlDataContainer = new(_transport);
         Quotas = new(_transport);
@@ -620,6 +634,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         SecurityPolicies = new(_transport);
         ServiceAccounts = new(_transport);
         ServiceLinks = new(_transport);
+        Sftp = new(_transport);
         SharedModels = new(_transport);
         SuperCatalogExposureHandlers = new(_transport);
         SuperCatalogHandlers = new(_transport);
@@ -636,6 +651,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         UnifiedCatalog = new(_transport);
         UserAttributes = new(_transport);
         VerifySignupRequest = new(_transport);
+        VirtualDesktops = new(_transport);
         VirtualMachineUsers = new(_transport);
         VirtualMachines = new(_transport);
         VolumeBackends = new(_transport);
@@ -657,6 +673,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ArgumentNullException.ThrowIfNull(httpClient);
         _transport = CreateTransport(token, options ?? new(), httpClient);
         AcceptInvitation = new(_transport);
+        AccessRequests = new(_transport);
         Account = new(_transport);
         AgentVerdicts = new(_transport);
         AiAgents = new(_transport);
@@ -765,6 +782,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         Orgs = new(_transport);
         PetiteRequete = new(_transport);
         Pipelines = new(_transport);
+        PlacementGroups = new(_transport);
         PostgresqlCreatePostgresqlDataContainer = new(_transport);
         PostgresqlGetPostgresqlDataContainer = new(_transport);
         Quotas = new(_transport);
@@ -784,6 +802,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         SecurityPolicies = new(_transport);
         ServiceAccounts = new(_transport);
         ServiceLinks = new(_transport);
+        Sftp = new(_transport);
         SharedModels = new(_transport);
         SuperCatalogExposureHandlers = new(_transport);
         SuperCatalogHandlers = new(_transport);
@@ -800,6 +819,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         UnifiedCatalog = new(_transport);
         UserAttributes = new(_transport);
         VerifySignupRequest = new(_transport);
+        VirtualDesktops = new(_transport);
         VirtualMachineUsers = new(_transport);
         VirtualMachines = new(_transport);
         VolumeBackends = new(_transport);
@@ -824,6 +844,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public AcceptInvitationApi AcceptInvitation { get; }
 
     IAcceptInvitationApi IHyperfluidClient.AcceptInvitation => AcceptInvitation;
+
+    /// <summary>The <c>access_requests</c> operations.</summary>
+    public AccessRequestsApi AccessRequests { get; }
+
+    IAccessRequestsApi IHyperfluidClient.AccessRequests => AccessRequests;
 
     /// <summary>The <c>account</c> operations.</summary>
     public AccountApi Account { get; }
@@ -1371,6 +1396,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IPipelinesApi IHyperfluidClient.Pipelines => Pipelines;
 
+    /// <summary>The <c>placement_groups</c> operations.</summary>
+    public PlacementGroupsApi PlacementGroups { get; }
+
+    IPlacementGroupsApi IHyperfluidClient.PlacementGroups => PlacementGroups;
+
     /// <summary>The <c>postgresql_create_postgresql_data_container</c> operations.</summary>
     public PostgresqlCreatePostgresqlDataContainerApi PostgresqlCreatePostgresqlDataContainer { get; }
 
@@ -1468,6 +1498,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IServiceLinksApi IHyperfluidClient.ServiceLinks => ServiceLinks;
 
+    /// <summary>The <c>sftp</c> operations.</summary>
+    public SftpApi Sftp { get; }
+
+    ISftpApi IHyperfluidClient.Sftp => Sftp;
+
     /// <summary>The <c>shared_models</c> operations.</summary>
     public SharedModelsApi SharedModels { get; }
 
@@ -1547,6 +1582,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public VerifySignupRequestApi VerifySignupRequest { get; }
 
     IVerifySignupRequestApi IHyperfluidClient.VerifySignupRequest => VerifySignupRequest;
+
+    /// <summary>The <c>virtual_desktops</c> operations.</summary>
+    public VirtualDesktopsApi VirtualDesktops { get; }
+
+    IVirtualDesktopsApi IHyperfluidClient.VirtualDesktops => VirtualDesktops;
 
     /// <summary>The <c>virtual_machine_users</c> operations.</summary>
     public VirtualMachineUsersApi VirtualMachineUsers { get; }

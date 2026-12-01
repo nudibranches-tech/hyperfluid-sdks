@@ -109,10 +109,30 @@ pub struct ContainerAppCrdSpecResponse {
 
     pub persistence: Vec<PersistenceResponse>,
 
+    /// The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+    /// `None`: the app takes the defaults (where it runs is in the app's
+    /// `placement`).
+    pub placement_group: Option<String>,
+
     /// **Deprecated — read `ports`.** The primary port, or the raw
     /// `network.port` for an app that predates `ports`. `null` once neither
     /// exists — a raw TCP/UDP app has no port to single out.
     pub port: Option<i32>,
+
+    /// Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
+    /// app: principals holding `container_app:port_forward` on it can open
+    /// tunnels to its TCP ports. Tunnels open only while the platform's rules
+    /// allow them too (`port_forward_allowed`). Absent (an older console)
+    /// reads as off.
+    pub port_forward: Option<bool>,
+
+    /// Whether the platform allows port forwarding for this app's
+    /// organization: the effective `container_apps_port_forward` security
+    /// rule, which folds in the platform-wide `port_forward` rule and the
+    /// availability. Off means a platform administrator must allow it before
+    /// the owner's flag (`port_forward`) can take effect. Read-only, never
+    /// accepted as input. An older console does not send it.
+    pub port_forward_allowed: Option<bool>,
 
     /// Every port the app publishes, with the deprecated single-`port` form
     /// already folded in — an app that has never been edited since `ports`
@@ -216,7 +236,10 @@ impl ContainerAppCrdSpecResponse {
             memory_request_bytes: None,
             metrics: None,
             persistence,
+            placement_group: None,
             port: None,
+            port_forward: None,
+            port_forward_allowed: None,
             ports,
             replicas,
             resource_mode: resource_mode.into(),
@@ -264,17 +287,20 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
         let field_26 = fields.optional("memory_request_bytes")?;
         let field_27 = fields.optional("metrics")?;
         let field_28 = fields.required("persistence")?;
-        let field_29 = fields.optional("port")?;
-        let field_30 = fields.required("ports")?;
-        let field_31 = fields.required("replicas")?;
-        let field_32 = fields.required("resource_mode")?;
-        let field_33 = fields.optional("resource_tier")?;
-        let field_34 = fields.required("resource_version")?;
-        let field_35 = fields.optional("rightsizing")?;
-        let field_36 = fields.required("secret_refs")?;
-        let field_37 = fields.required("tag_is_floating")?;
-        let field_38 = fields.optional("volume_backup_enabled")?;
-        let field_39 = fields.optional("volume_backup_target")?;
+        let field_29 = fields.optional("placement_group")?;
+        let field_30 = fields.optional("port")?;
+        let field_31 = fields.optional("port_forward")?;
+        let field_32 = fields.optional("port_forward_allowed")?;
+        let field_33 = fields.required("ports")?;
+        let field_34 = fields.required("replicas")?;
+        let field_35 = fields.required("resource_mode")?;
+        let field_36 = fields.optional("resource_tier")?;
+        let field_37 = fields.required("resource_version")?;
+        let field_38 = fields.optional("rightsizing")?;
+        let field_39 = fields.required("secret_refs")?;
+        let field_40 = fields.required("tag_is_floating")?;
+        let field_41 = fields.optional("volume_backup_enabled")?;
+        let field_42 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
@@ -306,17 +332,20 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
             memory_request_bytes: field_26,
             metrics: field_27,
             persistence: field_28,
-            port: field_29,
-            ports: field_30,
-            replicas: field_31,
-            resource_mode: field_32,
-            resource_tier: field_33,
-            resource_version: field_34,
-            rightsizing: field_35,
-            secret_refs: field_36,
-            tag_is_floating: field_37,
-            volume_backup_enabled: field_38,
-            volume_backup_target: field_39,
+            placement_group: field_29,
+            port: field_30,
+            port_forward: field_31,
+            port_forward_allowed: field_32,
+            ports: field_33,
+            replicas: field_34,
+            resource_mode: field_35,
+            resource_tier: field_36,
+            resource_version: field_37,
+            rightsizing: field_38,
+            secret_refs: field_39,
+            tag_is_floating: field_40,
+            volume_backup_enabled: field_41,
+            volume_backup_target: field_42,
             extra: rest,
         })
     }
@@ -360,7 +389,10 @@ impl crate::models::codec::Encode for ContainerAppCrdSpecResponse {
         crate::models::codec::put_some(out, "memory_request_bytes", &self.memory_request_bytes)?;
         crate::models::codec::put_some(out, "metrics", &self.metrics)?;
         out.put("persistence", &self.persistence)?;
+        crate::models::codec::put_some(out, "placement_group", &self.placement_group)?;
         crate::models::codec::put_some(out, "port", &self.port)?;
+        crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
+        crate::models::codec::put_some(out, "port_forward_allowed", &self.port_forward_allowed)?;
         out.put("ports", &self.ports)?;
         out.put("replicas", &self.replicas)?;
         out.put("resource_mode", &self.resource_mode)?;

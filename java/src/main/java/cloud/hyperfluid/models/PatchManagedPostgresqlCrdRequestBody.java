@@ -62,6 +62,14 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<PitrRequest> pitr = JsonField.missing();
 
+    @JsonProperty("placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PlacementEditDto> placement = JsonField.missing();
+
+    @JsonProperty("port_forward")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> portForward = JsonField.missing();
+
     @JsonProperty("storage_capacity")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> storageCapacity = JsonField.missing();
@@ -83,6 +91,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         this.exposeToInternet = builder.exposeToInternet;
         this.nodeTier = builder.nodeTier;
         this.pitr = builder.pitr;
+        this.placement = builder.placement;
+        this.portForward = builder.portForward;
         this.storageCapacity = builder.storageCapacity;
         this.tags = builder.tags.map(Utils::copyList);
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -112,6 +122,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         builder.exposeToInternet = exposeToInternet;
         builder.nodeTier = nodeTier;
         builder.pitr = pitr;
+        builder.placement = placement;
+        builder.portForward = portForward;
         builder.storageCapacity = storageCapacity;
         builder.tags = tags.map(Utils::mutableList);
         builder.additionalProperties.putAll(additionalProperties);
@@ -195,6 +207,30 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     }
 
     /**
+     * The {@code placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PlacementEditDto> placement() {
+        return placement.asOptional();
+    }
+
+    /**
+     * ADR-0062: <code>true</code> lets principals holding <code>managed_postgresql:port_forward
+     * </code> on this database open <code>hfctl port-forward</code> tunnels to its PostgreSQL port;
+     * <code>false</code> turns it off (written to the resource as <code>false</code>). <code>None
+     * </code> leaves it unchanged. <code>true</code> is refused with 403 <code>
+     * PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
+     * managed_postgresql_port_forward</code> security rule off; <code>false</code> is always
+     * accepted.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> portForward() {
+        return portForward.asOptional();
+    }
+
+    /**
      * Storage capacity in GB (1-30)
      *
      * @return the value, empty when unset or null
@@ -248,6 +284,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
                 && Objects.equals(nodeTier, that.nodeTier)
                 && Objects.equals(pitr, that.pitr)
+                && Objects.equals(placement, that.placement)
+                && Objects.equals(portForward, that.portForward)
                 && Objects.equals(storageCapacity, that.storageCapacity)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -264,6 +302,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
                 exposeToInternet,
                 nodeTier,
                 pitr,
+                placement,
+                portForward,
                 storageCapacity,
                 tags,
                 additionalProperties);
@@ -288,6 +328,10 @@ public final class PatchManagedPostgresqlCrdRequestBody {
                 + nodeTier
                 + ", pitr="
                 + pitr
+                + ", placement="
+                + placement
+                + ", portForward="
+                + portForward
                 + ", storageCapacity="
                 + storageCapacity
                 + ", tags="
@@ -307,6 +351,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         private JsonField<Boolean> exposeToInternet = JsonField.missing();
         private JsonField<NodeTier> nodeTier = JsonField.missing();
         private JsonField<PitrRequest> pitr = JsonField.missing();
+        private JsonField<PlacementEditDto> placement = JsonField.missing();
+        private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<Integer> storageCapacity = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -402,6 +448,34 @@ public final class PatchManagedPostgresqlCrdRequestBody {
          */
         public Builder pitr(PitrRequest pitr) {
             this.pitr = JsonField.ofNullable(pitr);
+            return this;
+        }
+
+        /**
+         * The {@code placement} property.
+         *
+         * @param placement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placement(PlacementEditDto placement) {
+            this.placement = JsonField.ofNullable(placement);
+            return this;
+        }
+
+        /**
+         * ADR-0062: <code>true</code> lets principals holding <code>managed_postgresql:port_forward
+         * </code> on this database open <code>hfctl port-forward</code> tunnels to its PostgreSQL
+         * port; <code>false</code> turns it off (written to the resource as <code>false</code>).
+         * <code>None</code> leaves it unchanged. <code>true</code> is refused with 403 <code>
+         * PORT_FORWARD_DISABLED</code> while the platform administrator keeps the <code>
+         * managed_postgresql_port_forward</code> security rule off; <code>false</code> is always
+         * accepted.
+         *
+         * @param portForward the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder portForward(Boolean portForward) {
+            this.portForward = JsonField.ofNullable(portForward);
             return this;
         }
 

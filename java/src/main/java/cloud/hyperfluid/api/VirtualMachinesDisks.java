@@ -112,11 +112,13 @@ public final class VirtualMachinesDisks {
                 .json(attachVirtualMachineDiskRequestBody)
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
                         "403",
                         "404",
                         "409",
                         "422",
-                        "500")
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returning(VirtualMachineResponse.class);
     }
@@ -132,7 +134,30 @@ public final class VirtualMachinesDisks {
      */
     public VirtualMachineResponse detach(
             final UUID organizationId, final UUID instanceId, final String volumeName) {
-        return detach(organizationId, instanceId, volumeName, RequestOptions.none());
+        return detach(
+                organizationId,
+                instanceId,
+                volumeName,
+                VirtualMachinesDisksDetachOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param volumeName the {@code volume_name} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public VirtualMachineResponse detach(
+            final UUID organizationId,
+            final UUID instanceId,
+            final String volumeName,
+            final VirtualMachinesDisksDetachOptions options) {
+        return detach(organizationId, instanceId, volumeName, options, RequestOptions.none());
     }
 
     /**
@@ -150,18 +175,46 @@ public final class VirtualMachinesDisks {
             final UUID instanceId,
             final String volumeName,
             final RequestOptions requestOptions) {
-        return exchangeDetach(organizationId, instanceId, volumeName, requestOptions).send();
+        return detach(
+                organizationId,
+                instanceId,
+                volumeName,
+                VirtualMachinesDisksDetachOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param volumeName the {@code volume_name} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public VirtualMachineResponse detach(
+            final UUID organizationId,
+            final UUID instanceId,
+            final String volumeName,
+            final VirtualMachinesDisksDetachOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeDetach(organizationId, instanceId, volumeName, options, requestOptions)
+                .send();
     }
 
     HyperfluidHttpClient.Exchange<VirtualMachineResponse> exchangeDetach(
             final UUID organizationId,
             final UUID instanceId,
             final String volumeName,
+            final VirtualMachinesDisksDetachOptions options,
             final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(instanceId, "instance_id");
         Objects.requireNonNull(volumeName, "volume_name");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
                         .addEncodedPathSegment(
@@ -179,10 +232,20 @@ public final class VirtualMachinesDisks {
                                         Utils.encodePathParam(
                                                 "instance_id", instanceId, "simple", false)))
                         .addPathSegments("disks")
-                        .addPathSegment(Utils.pathSegment("volume_name", volumeName))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                        .addPathSegment(Utils.pathSegment("volume_name", volumeName));
+        String value1 = options.reason().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("reason", value1);
+        }
+        return client.call("DELETE", url.build())
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "500",
+                        "503")
                 .options(requestOptions)
                 .returning(VirtualMachineResponse.class);
     }
@@ -246,7 +309,30 @@ public final class VirtualMachinesDisks {
          */
         public ApiResponse<VirtualMachineResponse> detach(
                 final UUID organizationId, final UUID instanceId, final String volumeName) {
-            return detach(organizationId, instanceId, volumeName, RequestOptions.none());
+            return detach(
+                    organizationId,
+                    instanceId,
+                    volumeName,
+                    VirtualMachinesDisksDetachOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param volumeName the {@code volume_name} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachineResponse> detach(
+                final UUID organizationId,
+                final UUID instanceId,
+                final String volumeName,
+                final VirtualMachinesDisksDetachOptions options) {
+            return detach(organizationId, instanceId, volumeName, options, RequestOptions.none());
         }
 
         /**
@@ -264,8 +350,33 @@ public final class VirtualMachinesDisks {
                 final UUID instanceId,
                 final String volumeName,
                 final RequestOptions requestOptions) {
+            return detach(
+                    organizationId,
+                    instanceId,
+                    volumeName,
+                    VirtualMachinesDisksDetachOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param volumeName the {@code volume_name} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachineResponse> detach(
+                final UUID organizationId,
+                final UUID instanceId,
+                final String volumeName,
+                final VirtualMachinesDisksDetachOptions options,
+                final RequestOptions requestOptions) {
             return VirtualMachinesDisks.this
-                    .exchangeDetach(organizationId, instanceId, volumeName, requestOptions)
+                    .exchangeDetach(organizationId, instanceId, volumeName, options, requestOptions)
                     .sendRaw();
         }
     }

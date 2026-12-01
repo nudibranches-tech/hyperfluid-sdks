@@ -23,6 +23,12 @@ if t.TYPE_CHECKING:
         AsyncAcceptInvitation,
         AsyncAcceptInvitationWithRawResponse,
     )
+    from .access_requests import (
+        AccessRequests,
+        AccessRequestsWithRawResponse,
+        AsyncAccessRequests,
+        AsyncAccessRequestsWithRawResponse,
+    )
     from .account import (
         Account,
         AccountWithRawResponse,
@@ -671,6 +677,12 @@ if t.TYPE_CHECKING:
         Pipelines,
         PipelinesWithRawResponse,
     )
+    from .placement_groups import (
+        AsyncPlacementGroups,
+        AsyncPlacementGroupsWithRawResponse,
+        PlacementGroups,
+        PlacementGroupsWithRawResponse,
+    )
     from .postgresql_create_postgresql_data_container import (
         AsyncPostgresqlCreatePostgresqlDataContainer,
         AsyncPostgresqlCreatePostgresqlDataContainerWithRawResponse,
@@ -785,6 +797,12 @@ if t.TYPE_CHECKING:
         ServiceLinks,
         ServiceLinksWithRawResponse,
     )
+    from .sftp import (
+        AsyncSftp,
+        AsyncSftpWithRawResponse,
+        Sftp,
+        SftpWithRawResponse,
+    )
     from .shared_models import (
         AsyncSharedModels,
         AsyncSharedModelsWithRawResponse,
@@ -880,6 +898,12 @@ if t.TYPE_CHECKING:
         AsyncVerifySignupRequestWithRawResponse,
         VerifySignupRequest,
         VerifySignupRequestWithRawResponse,
+    )
+    from .virtual_desktops import (
+        AsyncVirtualDesktops,
+        AsyncVirtualDesktopsWithRawResponse,
+        VirtualDesktops,
+        VirtualDesktopsWithRawResponse,
     )
     from .virtual_machine_users import (
         AsyncVirtualMachineUsers,
@@ -1078,6 +1102,13 @@ class Hyperfluid:
         from .accept_invitation import AcceptInvitation
 
         return AcceptInvitation(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def access_requests(self) -> AccessRequests:
+        """The access requests API."""
+        from .access_requests import AccessRequests
+
+        return AccessRequests(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def account(self) -> Account:
@@ -1852,6 +1883,13 @@ class Hyperfluid:
         return Pipelines(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def placement_groups(self) -> PlacementGroups:
+        """The placement groups API."""
+        from .placement_groups import PlacementGroups
+
+        return PlacementGroups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def postgresql_create_postgresql_data_container(
         self,
     ) -> PostgresqlCreatePostgresqlDataContainer:
@@ -1993,6 +2031,13 @@ class Hyperfluid:
         return ServiceLinks(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def sftp(self) -> Sftp:
+        """The sftp API."""
+        from .sftp import Sftp
+
+        return Sftp(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def shared_models(self) -> SharedModels:
         """The shared models API."""
         from .shared_models import SharedModels
@@ -2105,6 +2150,13 @@ class Hyperfluid:
         return VerifySignupRequest(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def virtual_desktops(self) -> VirtualDesktops:
+        """The virtual desktops API."""
+        from .virtual_desktops import VirtualDesktops
+
+        return VirtualDesktops(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def virtual_machine_users(self) -> VirtualMachineUsers:
         """The virtual machine users API."""
         from .virtual_machine_users import VirtualMachineUsers
@@ -2166,6 +2218,13 @@ class HyperfluidWithRawResponse:
         from .accept_invitation import AcceptInvitationWithRawResponse
 
         return AcceptInvitationWithRawResponse(self._client.accept_invitation)
+
+    @property
+    def access_requests(self) -> AccessRequestsWithRawResponse:
+        """The access requests API."""
+        from .access_requests import AccessRequestsWithRawResponse
+
+        return AccessRequestsWithRawResponse(self._client.access_requests)
 
     @property
     def account(self) -> AccountWithRawResponse:
@@ -3026,6 +3085,13 @@ class HyperfluidWithRawResponse:
         return PipelinesWithRawResponse(self._client.pipelines)
 
     @property
+    def placement_groups(self) -> PlacementGroupsWithRawResponse:
+        """The placement groups API."""
+        from .placement_groups import PlacementGroupsWithRawResponse
+
+        return PlacementGroupsWithRawResponse(self._client.placement_groups)
+
+    @property
     def postgresql_create_postgresql_data_container(
         self,
     ) -> PostgresqlCreatePostgresqlDataContainerWithRawResponse:
@@ -3171,6 +3237,13 @@ class HyperfluidWithRawResponse:
         return ServiceLinksWithRawResponse(self._client.service_links)
 
     @property
+    def sftp(self) -> SftpWithRawResponse:
+        """The sftp API."""
+        from .sftp import SftpWithRawResponse
+
+        return SftpWithRawResponse(self._client.sftp)
+
+    @property
     def shared_models(self) -> SharedModelsWithRawResponse:
         """The shared models API."""
         from .shared_models import SharedModelsWithRawResponse
@@ -3307,6 +3380,13 @@ class HyperfluidWithRawResponse:
         from .verify_signup_request import VerifySignupRequestWithRawResponse
 
         return VerifySignupRequestWithRawResponse(self._client.verify_signup_request)
+
+    @property
+    def virtual_desktops(self) -> VirtualDesktopsWithRawResponse:
+        """The virtual desktops API."""
+        from .virtual_desktops import VirtualDesktopsWithRawResponse
+
+        return VirtualDesktopsWithRawResponse(self._client.virtual_desktops)
 
     @property
     def virtual_machine_users(self) -> VirtualMachineUsersWithRawResponse:
@@ -3470,6 +3550,13 @@ class AsyncHyperfluid:
         from .accept_invitation import AsyncAcceptInvitation
 
         return AsyncAcceptInvitation(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def access_requests(self) -> AsyncAccessRequests:
+        """The access requests API."""
+        from .access_requests import AsyncAccessRequests
+
+        return AsyncAccessRequests(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def account(self) -> AsyncAccount:
@@ -4252,6 +4339,13 @@ class AsyncHyperfluid:
         return AsyncPipelines(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def placement_groups(self) -> AsyncPlacementGroups:
+        """The placement groups API."""
+        from .placement_groups import AsyncPlacementGroups
+
+        return AsyncPlacementGroups(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def postgresql_create_postgresql_data_container(
         self,
     ) -> AsyncPostgresqlCreatePostgresqlDataContainer:
@@ -4395,6 +4489,13 @@ class AsyncHyperfluid:
         return AsyncServiceLinks(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def sftp(self) -> AsyncSftp:
+        """The sftp API."""
+        from .sftp import AsyncSftp
+
+        return AsyncSftp(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def shared_models(self) -> AsyncSharedModels:
         """The shared models API."""
         from .shared_models import AsyncSharedModels
@@ -4507,6 +4608,13 @@ class AsyncHyperfluid:
         return AsyncVerifySignupRequest(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def virtual_desktops(self) -> AsyncVirtualDesktops:
+        """The virtual desktops API."""
+        from .virtual_desktops import AsyncVirtualDesktops
+
+        return AsyncVirtualDesktops(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def virtual_machine_users(self) -> AsyncVirtualMachineUsers:
         """The virtual machine users API."""
         from .virtual_machine_users import AsyncVirtualMachineUsers
@@ -4568,6 +4676,13 @@ class AsyncHyperfluidWithRawResponse:
         from .accept_invitation import AsyncAcceptInvitationWithRawResponse
 
         return AsyncAcceptInvitationWithRawResponse(self._client.accept_invitation)
+
+    @property
+    def access_requests(self) -> AsyncAccessRequestsWithRawResponse:
+        """The access requests API."""
+        from .access_requests import AsyncAccessRequestsWithRawResponse
+
+        return AsyncAccessRequestsWithRawResponse(self._client.access_requests)
 
     @property
     def account(self) -> AsyncAccountWithRawResponse:
@@ -5470,6 +5585,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncPipelinesWithRawResponse(self._client.pipelines)
 
     @property
+    def placement_groups(self) -> AsyncPlacementGroupsWithRawResponse:
+        """The placement groups API."""
+        from .placement_groups import AsyncPlacementGroupsWithRawResponse
+
+        return AsyncPlacementGroupsWithRawResponse(self._client.placement_groups)
+
+    @property
     def postgresql_create_postgresql_data_container(
         self,
     ) -> AsyncPostgresqlCreatePostgresqlDataContainerWithRawResponse:
@@ -5613,6 +5735,13 @@ class AsyncHyperfluidWithRawResponse:
         from .service_links import AsyncServiceLinksWithRawResponse
 
         return AsyncServiceLinksWithRawResponse(self._client.service_links)
+
+    @property
+    def sftp(self) -> AsyncSftpWithRawResponse:
+        """The sftp API."""
+        from .sftp import AsyncSftpWithRawResponse
+
+        return AsyncSftpWithRawResponse(self._client.sftp)
 
     @property
     def shared_models(self) -> AsyncSharedModelsWithRawResponse:
@@ -5761,6 +5890,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncVerifySignupRequestWithRawResponse(
             self._client.verify_signup_request
         )
+
+    @property
+    def virtual_desktops(self) -> AsyncVirtualDesktopsWithRawResponse:
+        """The virtual desktops API."""
+        from .virtual_desktops import AsyncVirtualDesktopsWithRawResponse
+
+        return AsyncVirtualDesktopsWithRawResponse(self._client.virtual_desktops)
 
     @property
     def virtual_machine_users(self) -> AsyncVirtualMachineUsersWithRawResponse:

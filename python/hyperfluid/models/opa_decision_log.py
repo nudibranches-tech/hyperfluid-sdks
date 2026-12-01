@@ -47,6 +47,8 @@ class OpaDecisionLog(BaseModel):
 
     result: dict[str, t.Any] | None = None
 
+    session_event: dict[str, t.Any] | None = None
+
     span_id: str | None = None
 
     trace_id: str | None = None

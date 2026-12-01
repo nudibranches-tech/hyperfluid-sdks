@@ -8,8 +8,12 @@ use crate::{error::Result, models::*, Configuration};
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
-    /// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+    /// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
     pub time_range: Option<String>,
+    /// Start of an explicit window, RFC 3339. Given with `to`
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
     /// Filter by Data Dock
     pub data_dock_id: Option<uuid::Uuid>,
     /// Max results (default 10, max 50)
@@ -24,6 +28,8 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
     pub fn new() -> Self {
         Self {
             time_range: None,
+            from: None,
+            to: None,
             data_dock_id: None,
             limit: None,
             sort_by: None,
@@ -41,6 +47,34 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
     #[must_use]
     pub fn maybe_time_range(mut self, time_range: Option<String>) -> Self {
         self.time_range = time_range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -91,8 +125,12 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
-    /// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+    /// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
     pub time_range: Option<String>,
+    /// Start of an explicit window, RFC 3339. Given with `to`
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
     /// Filter by Data Dock
     pub data_dock_id: Option<uuid::Uuid>,
 }
@@ -103,6 +141,8 @@ impl PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
     pub fn new() -> Self {
         Self {
             time_range: None,
+            from: None,
+            to: None,
             data_dock_id: None,
         }
     }
@@ -118,6 +158,34 @@ impl PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
     #[must_use]
     pub fn maybe_time_range(mut self, time_range: Option<String>) -> Self {
         self.time_range = time_range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -140,8 +208,12 @@ impl PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
 pub struct PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
-    /// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+    /// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with `from`/`to`
     pub time_range: Option<String>,
+    /// Start of an explicit window, RFC 3339. Given with `to`
+    pub from: Option<chrono::DateTime<chrono::Utc>>,
+    /// End of an explicit window (exclusive), RFC 3339, after `from`, used as sent. `from` is fitted to the newest 30 days before it and to at least one step
+    pub to: Option<chrono::DateTime<chrono::Utc>>,
     /// Filter by Data Dock
     pub data_dock_id: Option<uuid::Uuid>,
 }
@@ -152,6 +224,8 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
     pub fn new() -> Self {
         Self {
             time_range: None,
+            from: None,
+            to: None,
             data_dock_id: None,
         }
     }
@@ -167,6 +241,34 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
     #[must_use]
     pub fn maybe_time_range(mut self, time_range: Option<String>) -> Self {
         self.time_range = time_range;
+        self
+    }
+
+    /// Sets the `from` query parameter.
+    #[must_use]
+    pub fn from(mut self, from: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.from = from;
+        self
+    }
+
+    /// Sets the `to` query parameter.
+    #[must_use]
+    pub fn to(mut self, to: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = Some(to.into());
+        self
+    }
+
+    /// Sets the `to` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_to(mut self, to: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.to = to;
         self
     }
 
@@ -687,7 +789,7 @@ impl PetiteRequete {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
     pub fn list_harbor_tiny_query_analytics_slow_queries(
         &self,
         harbor_id: uuid::Uuid,
@@ -695,6 +797,8 @@ impl PetiteRequete {
     ) -> crate::api::Call<Vec<crate::models::QueryHistoryEntry>> {
         let PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
             time_range,
+            from,
+            to,
             data_dock_id,
             limit,
             sort_by,
@@ -706,6 +810,8 @@ impl PetiteRequete {
         )
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("time_range", time_range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("sort_by", sort_by)
@@ -717,7 +823,7 @@ impl PetiteRequete {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
     pub fn retrieve_harbor_tiny_query_analytics_summary(
         &self,
         harbor_id: uuid::Uuid,
@@ -725,6 +831,8 @@ impl PetiteRequete {
     ) -> crate::api::Call<crate::models::AnalyticsSummary> {
         let PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
             time_range,
+            from,
+            to,
             data_dock_id,
         } = options.into().unwrap_or_default();
 
@@ -734,6 +842,8 @@ impl PetiteRequete {
         )
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("time_range", time_range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -743,7 +853,7 @@ impl PetiteRequete {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
     pub fn list_harbor_tiny_query_analytics_trends(
         &self,
         harbor_id: uuid::Uuid,
@@ -751,6 +861,8 @@ impl PetiteRequete {
     ) -> crate::api::Call<crate::models::AnalyticsTrends> {
         let PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
             time_range,
+            from,
+            to,
             data_dock_id,
         } = options.into().unwrap_or_default();
 
@@ -760,6 +872,8 @@ impl PetiteRequete {
         )
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("time_range", time_range)
+        .with_optional_query_param("from", from)
+        .with_optional_query_param("to", to)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_options(&self.options)
         .json(&self.cfg)

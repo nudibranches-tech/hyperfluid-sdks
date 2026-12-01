@@ -34,7 +34,7 @@ public class ModelServingTests
         await mock.Client.ModelServing.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateModelServingRequest>(
-                "{\"display_name\":\"sample\",\"model_id\":\"sample\",\"model_type\":\"embedding\",\"runtime\":\"vllm\"}"
+                "{\"display_name\":\"sample\",\"model_id\":\"sample\",\"model_type\":\"generation\",\"runtime\":\"encoder\"}"
             )
         );
         Assert.Equal(

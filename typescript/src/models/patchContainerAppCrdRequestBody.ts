@@ -33,6 +33,7 @@ import {
   InitContainerInputSerializer,
 } from "./initContainerInput.js";
 import { type PersistenceInput, PersistenceInputSerializer } from "./persistenceInput.js";
+import { type PlacementEditDto, PlacementEditDtoSerializer } from "./placementEditDto.js";
 import { type ResourceMode, ResourceModeSerializer } from "./resourceMode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 import { type SecretRefInput, SecretRefInputSerializer } from "./secretRefInput.js";
@@ -149,12 +150,23 @@ export interface PatchContainerAppCrdRequestBody {
    * or removing entries is allowed (subject to the orphan behavior above).
    */
   persistence?: PersistenceInput[] | null | undefined;
+  placement?: PlacementEditDto | null | undefined;
   /**
    * **Deprecated — use `ports`.** On an app without `ports` it becomes the
    * app's single `http` port; once the app has `ports` it is ignored. It is
    * never written to the CR itself.
    */
   port?: number | null | undefined;
+  /**
+   * Turn port forwarding (ADR-0062) on (`true`) or off (`false`) for this
+   * app: while on, principals holding `container_app:port_forward` on it can
+   * open tunnels to its TCP ports with `hfctl port-forward app/<slug> <port>`.
+   * Omit to leave it unchanged. `true` is refused with 403
+   * `PORT_FORWARD_DISABLED` while the platform keeps the
+   * `container_apps_port_forward` rule off, and with 400 for an app that
+   * backs a dev workstation; `false` is always accepted.
+   */
+  portForward?: boolean | null | undefined;
   /**
    * Ports the container listens on. PATCH semantics: `null` (omit) leaves
    * existing entries alone; an array replaces the full list and drops the
@@ -204,7 +216,9 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "init_containers",
         "metrics",
         "persistence",
+        "placement",
         "port",
+        "port_forward",
         "ports",
         "replicas",
         "resource_mode",
@@ -359,8 +373,19 @@ export const PatchContainerAppCrdRequestBodySerializer = {
                 PersistenceInputSerializer.parse(item, decodePath(p, i))
             )
           : json["persistence"],
+      placement:
+        json["placement"] != null
+          ? PlacementEditDtoSerializer.parse(
+              json["placement"],
+              decodePath(path, "placement")
+            )
+          : json["placement"],
       port:
         json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : json["port_forward"],
       ports:
         json["ports"] != null
           ? decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
@@ -435,7 +460,9 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "initContainers",
         "metrics",
         "persistence",
+        "placement",
         "port",
+        "portForward",
         "ports",
         "replicas",
         "resourceMode",
@@ -500,7 +527,12 @@ export const PatchContainerAppCrdRequestBodySerializer = {
               PersistenceInputSerializer.serialize(item)
             )
           : value.persistence,
+      placement:
+        value.placement != null
+          ? PlacementEditDtoSerializer.serialize(value.placement)
+          : value.placement,
       port: value.port,
+      port_forward: value.portForward,
       ports:
         value.ports != null
           ? value.ports.map((item: any) =>

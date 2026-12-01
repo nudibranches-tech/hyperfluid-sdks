@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import dataclasses
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from ..serialization import BaseModel
@@ -30,6 +31,11 @@ class Grant(BaseModel):
     condition: t.Any = None
     """Optional principal-attribute condition (JSONB), echoed verbatim."""
 
+    expires_at: datetime | None = None
+    """When set, the grant is temporary: every reader ignores it from this
+    instant on and a job deletes it afterwards. Only a plain, unconditional
+    allow can expire (`grants_expiring_is_plain_allow`)."""
+
     permission_id: UUID | None = None
 
     resource_uuid: UUID | None = None
@@ -45,3 +51,6 @@ class Grant(BaseModel):
     """A path in the org's resource tree the grant is scoped to: exact, an
     ancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`
     = org-wide. The enforcement key the OPA projection composes into an HRN."""
+
+    source_request_id: UUID | None = None
+    """The access request (ADR-0077) that produced this grant, if any."""

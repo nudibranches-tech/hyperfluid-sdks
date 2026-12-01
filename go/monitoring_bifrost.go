@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -13,7 +14,15 @@ import (
 // MonitoringBifrostListEventsOptions carries the optional query and header parameters of
 // [MonitoringBifrost.ListEvents]. Leave a field nil to omit it.
 type MonitoringBifrostListEventsOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 
 	// Free-text search, matched case-insensitively as a substring against
 	// the raw event line (fingerprint/table/principal — whichever field the
@@ -35,19 +44,43 @@ type MonitoringBifrostListEventsOptions struct {
 // MonitoringBifrostRetrieveOverviewOptions carries the optional query and header parameters of
 // [MonitoringBifrost.RetrieveOverview]. Leave a field nil to omit it.
 type MonitoringBifrostRetrieveOverviewOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringBifrostListTimeseriesOptions carries the optional query and header parameters of
 // [MonitoringBifrost.ListTimeseries]. Leave a field nil to omit it.
 type MonitoringBifrostListTimeseriesOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringBifrostRetrieveTopOptions carries the optional query and header parameters of
 // [MonitoringBifrost.RetrieveTop]. Leave a field nil to omit it.
 type MonitoringBifrostRetrieveTopOptions struct {
+	// Trailing window ending now (default `1h`). Not combined with `from`/`to`.
 	Range *MetricsRange
+
+	// Start of an explicit window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of an explicit window, RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 30 days, at least one step) and echoed.
+	To *time.Time
 }
 
 // MonitoringBifrost groups the monitoring bifrost operations of the Hyperfluid API.
@@ -68,6 +101,12 @@ func (a *MonitoringBifrost) fetchListEvents(ctx context.Context, organizationID 
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.Search != nil {
 		req.SetQueryParam("search", *options.Search)
@@ -183,6 +222,12 @@ func (a *MonitoringBifrost) RetrieveOverview(ctx context.Context, organizationID
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
 	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
+	}
 	var out BifrostOverviewResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
@@ -205,6 +250,12 @@ func (a *MonitoringBifrost) ListTimeseries(ctx context.Context, organizationID u
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	req.SetQueryParam("metric", formatValue(metric))
 	var out BifrostTimeseriesResponse
@@ -236,6 +287,12 @@ func (a *MonitoringBifrost) RetrieveTop(ctx context.Context, organizationID uuid
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	req.SetQueryParam("dimension", formatValue(dimension))
 	var out BifrostTopResponse

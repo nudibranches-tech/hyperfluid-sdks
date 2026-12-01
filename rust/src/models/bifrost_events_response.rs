@@ -1,5 +1,5 @@
 // this file is @generated
-use super::{bifrost_event_dto::BifrostEventDto, metrics_range::MetricsRange};
+use super::bifrost_event_dto::BifrostEventDto;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -11,7 +11,8 @@ pub struct BifrostEventsResponse {
     /// Opaque cursor for the next page; `None` when this was the last page.
     pub next_cursor: Option<String>,
 
-    pub range: MetricsRange,
+    /// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+    pub range: String,
 
     pub start: i64,
 
@@ -25,7 +26,7 @@ impl BifrostEventsResponse {
     pub fn new(
         end: i64,
         events: Vec<BifrostEventDto>,
-        range: impl Into<MetricsRange>,
+        range: impl Into<String>,
         start: i64,
     ) -> Self {
         Self {

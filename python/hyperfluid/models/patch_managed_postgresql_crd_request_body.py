@@ -13,6 +13,7 @@ if t.TYPE_CHECKING:
     from .configuration_model import ConfigurationModel, ConfigurationModelLiteral
     from .node_tier import NodeTier, NodeTierLiteral
     from .pitr_request import PitrRequest, PitrRequestParam
+    from .placement_edit_dto import PlacementEditDto, PlacementEditDtoParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -41,6 +42,17 @@ class PatchManagedPostgresqlCrdRequestBody(BaseModel):
     node_tier: NodeTier | NodeTierLiteral | None | Unset = UNSET
 
     pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET
+
+    placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET
+
+    port_forward: bool | None | Unset = UNSET
+    """ADR-0062: `true` lets principals holding
+    `managed_postgresql:port_forward` on this database open
+    `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
+    off (written to the resource as `false`). `None` leaves it unchanged.
+    `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
+    administrator keeps the `managed_postgresql_port_forward` security rule
+    off; `false` is always accepted."""
 
     storage_capacity: int | None | Unset = UNSET
     """Storage capacity in GB (1-30)"""
@@ -74,6 +86,17 @@ class PatchManagedPostgresqlCrdRequestBodyParam(t.TypedDict, total=False):
     node_tier: NodeTier | NodeTierLiteral | None
 
     pitr: PitrRequest | PitrRequestParam | None
+
+    placement: PlacementEditDto | PlacementEditDtoParam | None
+
+    port_forward: bool | None
+    """ADR-0062: `true` lets principals holding
+    `managed_postgresql:port_forward` on this database open
+    `hfctl port-forward` tunnels to its PostgreSQL port; `false` turns it
+    off (written to the resource as `false`). `None` leaves it unchanged.
+    `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform
+    administrator keeps the `managed_postgresql_port_forward` security rule
+    off; `false` is always accepted."""
 
     storage_capacity: int | None
     """Storage capacity in GB (1-30)"""

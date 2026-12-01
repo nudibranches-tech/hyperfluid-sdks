@@ -35,6 +35,14 @@ class CreateHfKeyValueCacheCrdRequestBody(BaseModel):
     maxmemory_policy: str | None | Unset = UNSET
     """Valkey eviction policy."""
 
+    port_forward: bool | None | Unset = UNSET
+    """Port forwarding (ADR-0062): `true` lets principals holding
+    `hf_key_value_cache:port_forward` on this cache open tunnels to its
+    port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
+    keep it off (it is never defaulted). `true` is refused with 403
+    `PORT_FORWARD_DISABLED` while the platform administrator keeps the
+    `key_value_caches_port_forward` rule off."""
+
     resources: (
         ResourceRequirementsSpec | ResourceRequirementsSpecParam | None | Unset
     ) = UNSET
@@ -67,6 +75,14 @@ class CreateHfKeyValueCacheCrdRequestBodyParam(
 
     maxmemory_policy: str | None
     """Valkey eviction policy."""
+
+    port_forward: bool | None
+    """Port forwarding (ADR-0062): `true` lets principals holding
+    `hf_key_value_cache:port_forward` on this cache open tunnels to its
+    port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to
+    keep it off (it is never defaulted). `true` is refused with 403
+    `PORT_FORWARD_DISABLED` while the platform administrator keeps the
+    `key_value_caches_port_forward` rule off."""
 
     resources: ResourceRequirementsSpec | ResourceRequirementsSpecParam | None
 

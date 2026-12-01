@@ -37,7 +37,8 @@ public interface ILlmCreditsBudgetsApi
     /// <remarks>
     /// Refused when it exceeds the organization's own ceiling for the same window:
     /// a key that could out-spend its organization would make the platform's
-    /// ceiling a suggestion.
+    /// ceiling a suggestion. A ceiling the platform set on the key is not the
+    /// organization's to change: a higher one goes through an access request.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="setKeyBudgetBody">The request body.</param>

@@ -24,6 +24,10 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>The <c>desktop</c> property.</summary>
+    [JsonPropertyName("desktop")]
+    public CreateVirtualMachineDesktopBody? Desktop { get; init; }
+
     /// <summary>
     /// Root disk size, e.g. "40Gi".
     /// </summary>
@@ -66,12 +70,31 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
     public IReadOnlyList<VirtualMachinePortDto>? NetworkPorts { get; init; }
 
     /// <summary>
+    /// The placement group to run in (ADR-0070), <c>shared-pool</c> included.
+    /// Absent takes the defaults, resolved by the platform when the VM is
+    /// created and never written into the VM. A group that does not exist or
+    /// that the organization may not use is refused with 422
+    /// <c>PLACEMENT_GROUP_NOT_USABLE</c>; a root disk that could only land on
+    /// storage not serving the group with 422 <c>STORAGE_NOT_SERVING</c>.
+    /// </summary>
+    [JsonPropertyName("placement_group")]
+    public string? PlacementGroup { get; init; }
+
+    /// <summary>
     /// Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
     /// into the spec, which reads as off. <c>true</c> is refused with 403
     /// <c>PORT_FORWARD_DISABLED</c> while the platform keeps port forwarding off.
     /// </summary>
     [JsonPropertyName("port_forward")]
     public bool? PortForward { get; init; }
+
+    /// <summary>
+    /// The volume backend of the root disk. Absent lets the platform choose
+    /// (the environment, organization or platform default, else the cluster's
+    /// default storage class). Fixed at creation.
+    /// </summary>
+    [JsonPropertyName("root_disk_volume_backend")]
+    public string? RootDiskVolumeBackend { get; init; }
 
     /// <summary>
     /// Whether the VM should be running after creation.
@@ -107,13 +130,16 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         other is not null
         && global::Hyperfluid.Equality.Equal(Cpu, other.Cpu)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Desktop, other.Desktop)
         && global::Hyperfluid.Equality.Equal(Disk, other.Disk)
         && global::Hyperfluid.Equality.Equal(ImageKey, other.ImageKey)
         && global::Hyperfluid.Equality.Equal(ImageSourceRef, other.ImageSourceRef)
         && global::Hyperfluid.Equality.Equal(Memory, other.Memory)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(NetworkPorts, other.NetworkPorts)
+        && global::Hyperfluid.Equality.Equal(PlacementGroup, other.PlacementGroup)
         && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
+        && global::Hyperfluid.Equality.Equal(RootDiskVolumeBackend, other.RootDiskVolumeBackend)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(UserDataSecretName, other.UserDataSecretName)
@@ -126,13 +152,16 @@ public sealed partial record CreateVirtualMachineCrdRequestBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Cpu));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Desktop));
         hash.Add(global::Hyperfluid.Equality.Hash(Disk));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageKey));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageSourceRef));
         hash.Add(global::Hyperfluid.Equality.Hash(Memory));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(NetworkPorts));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlacementGroup));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
+        hash.Add(global::Hyperfluid.Equality.Hash(RootDiskVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(UserDataSecretName));

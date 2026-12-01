@@ -139,11 +139,34 @@ export interface ContainerAppCrdSpecResponse {
   metrics?: ContainerAppMetrics | null | undefined;
   persistence: PersistenceResponse[];
   /**
+   * The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+   * `None`: the app takes the defaults (where it runs is in the app's
+   * `placement`).
+   */
+  placementGroup?: string | null | undefined;
+  /**
    * **Deprecated — read `ports`.** The primary port, or the raw
    * `network.port` for an app that predates `ports`. `null` once neither
    * exists — a raw TCP/UDP app has no port to single out.
    */
   port?: number | null | undefined;
+  /**
+   * Whether port forwarding (`spec.portForward`, ADR-0062) is on for this
+   * app: principals holding `container_app:port_forward` on it can open
+   * tunnels to its TCP ports. Tunnels open only while the platform's rules
+   * allow them too (`port_forward_allowed`). Absent (an older console)
+   * reads as off.
+   */
+  portForward?: boolean | undefined;
+  /**
+   * Whether the platform allows port forwarding for this app's
+   * organization: the effective `container_apps_port_forward` security
+   * rule, which folds in the platform-wide `port_forward` rule and the
+   * availability. Off means a platform administrator must allow it before
+   * the owner's flag (`port_forward`) can take effect. Read-only, never
+   * accepted as input. An older console does not send it.
+   */
+  portForwardAllowed?: boolean | undefined;
   /**
    * Every port the app publishes, with the deprecated single-`port` form
    * already folded in — an app that has never been edited since `ports`
@@ -228,7 +251,10 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "memory_request_bytes",
         "metrics",
         "persistence",
+        "placement_group",
         "port",
+        "port_forward",
+        "port_forward_allowed",
         "ports",
         "replicas",
         "resource_mode",
@@ -386,8 +412,20 @@ export const ContainerAppCrdSpecResponseSerializer = {
         (item: any, p: string, i: number) =>
           PersistenceResponseSerializer.parse(item, decodePath(p, i))
       ),
+      placementGroup:
+        json["placement_group"] != null
+          ? decodeString(json["placement_group"], path, "placement_group")
+          : json["placement_group"],
       port:
         json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
+      portForward:
+        json["port_forward"] != null
+          ? decodeBoolean(json["port_forward"], path, "port_forward")
+          : undefined,
+      portForwardAllowed:
+        json["port_forward_allowed"] != null
+          ? decodeBoolean(json["port_forward_allowed"], path, "port_forward_allowed")
+          : undefined,
       ports: decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
         ContainerAppPortResponseSerializer.parse(item, decodePath(p, i))
       ),
@@ -462,7 +500,10 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "memoryRequestBytes",
         "metrics",
         "persistence",
+        "placementGroup",
         "port",
+        "portForward",
+        "portForwardAllowed",
         "ports",
         "replicas",
         "resourceMode",
@@ -528,7 +569,10 @@ export const ContainerAppCrdSpecResponseSerializer = {
       persistence: value.persistence.map((item: any) =>
         PersistenceResponseSerializer.serialize(item)
       ),
+      placement_group: value.placementGroup,
       port: value.port,
+      port_forward: value.portForward,
+      port_forward_allowed: value.portForwardAllowed,
       ports: value.ports.map((item: any) =>
         ContainerAppPortResponseSerializer.serialize(item)
       ),

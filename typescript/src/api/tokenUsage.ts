@@ -1,7 +1,21 @@
 // this file is @generated
 
+import {
+  type AiUsageBreakdownResponse,
+  AiUsageBreakdownResponseSerializer,
+} from "../models/aiUsageBreakdownResponse.js";
+import type { AiUsagePrincipalType } from "../models/aiUsagePrincipalType.js";
+import {
+  type AiUsageSummaryResponse,
+  AiUsageSummaryResponseSerializer,
+} from "../models/aiUsageSummaryResponse.js";
+import {
+  type AiUsageTimeseriesResponse,
+  AiUsageTimeseriesResponseSerializer,
+} from "../models/aiUsageTimeseriesResponse.js";
 import type { MetricsRange } from "../models/metricsRange.js";
 import { type ModelUsage, ModelUsageSerializer } from "../models/modelUsage.js";
+import type { OrgAiUsageGroupBy } from "../models/orgAiUsageGroupBy.js";
 import {
   type PrincipalUsage,
   PrincipalUsageSerializer,
@@ -16,28 +30,115 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
-import type { BinaryResponse } from "../streaming.js";
+
+/** The query and header parameters of `retrieveOrganizationSapienceAiUsageBreakdown`. */
+export interface TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions {
+  /** Start of the window, RFC 3339. */
+  from: Date;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to: Date;
+  /** Comma-separated model names, matched exactly. */
+  models?: string | undefined;
+  /** With `principal_id`: restrict to one principal. */
+  principalType?: AiUsagePrincipalType | undefined;
+  principalId?: string | undefined;
+  groupBy: OrgAiUsageGroupBy;
+}
+
+/** The query and header parameters of `retrieveOrganizationSapienceAiUsageSummary`. */
+export interface TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions {
+  /** Start of the window, RFC 3339. */
+  from: Date;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to: Date;
+  /** Comma-separated model names, matched exactly. */
+  models?: string | undefined;
+  /** With `principal_id`: restrict to one principal. */
+  principalType?: AiUsagePrincipalType | undefined;
+  principalId?: string | undefined;
+  /** Also answer for the window of the same length ending at `from`. */
+  compare?: boolean | undefined;
+}
+
+/** The query and header parameters of `listOrganizationSapienceAiUsageTimeseries`. */
+export interface TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions {
+  /** Start of the window, RFC 3339. */
+  from: Date;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to: Date;
+  /** Comma-separated model names, matched exactly. */
+  models?: string | undefined;
+  /** With `principal_id`: restrict to one principal. */
+  principalType?: AiUsagePrincipalType | undefined;
+  principalId?: string | undefined;
+  groupBy: OrgAiUsageGroupBy;
+  /**
+   * Series kept before the rest is summed into `__other__`: 1 to 20,
+   * default 8.
+   */
+  limit?: number | undefined;
+}
 
 /** The query and header parameters of `listByModel`. */
 export interface TokenUsageListByModelOptions {
+  /** Trailing window ending now. Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of the window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to?: Date | undefined;
+  /**
+   * Force a store. Without it, the live one answers when it still holds the
+   * whole window, the hourly rollup otherwise.
+   */
   source?: UsageSource | undefined;
 }
 
 /** The query and header parameters of `listByPrincipal`. */
 export interface TokenUsageListByPrincipalOptions {
+  /** Trailing window ending now. Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of the window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to?: Date | undefined;
+  /**
+   * Force a store. Without it, the live one answers when it still holds the
+   * whole window, the hourly rollup otherwise.
+   */
   source?: UsageSource | undefined;
-}
-
-/** The query and header parameters of `retrieveReport`. */
-export interface TokenUsageRetrieveReportOptions {
-  range?: MetricsRange | undefined;
 }
 
 /** The query and header parameters of `retrieveSummary`. */
 export interface TokenUsageRetrieveSummaryOptions {
+  /** Trailing window ending now. Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of the window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 400 days) and echoed by the answer.
+   */
+  to?: Date | undefined;
+  /**
+   * Force a store. Without it, the live one answers when it still holds the
+   * whole window, the hourly rollup otherwise.
+   */
   source?: UsageSource | undefined;
 }
 
@@ -53,6 +154,99 @@ export class TokenUsage {
     return this._timeseries;
   }
 
+  /**
+   * The organization's AI usage over a window, one row per model or principal.
+   *
+   * Sorted by total tokens, at most 500 rows.
+   */
+  public retrieveOrganizationSapienceAiUsageBreakdown(
+    organizationId: string,
+    options: TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AiUsageBreakdownResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("from", options.from);
+    request.setQueryParam("to", options.to);
+    request.setQueryParam("models", options?.models);
+    request.setQueryParam("principal_type", options?.principalType);
+    request.setQueryParam("principal_id", options?.principalId);
+    request.setQueryParam("group_by", options.groupBy);
+    return request.send(
+      this.requestCtx,
+      AiUsageBreakdownResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Totals of the organization's AI usage over a window.
+   *
+   * Answered from the live metrics store when it holds the whole window, from the
+   * hourly rollup otherwise (`source`). On the rollup the error count and the
+   * latency figures are `null`. With `compare=true`, `previous` holds the same
+   * totals for the window of equal length that ends at `from`.
+   */
+  public retrieveOrganizationSapienceAiUsageSummary(
+    organizationId: string,
+    options: TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AiUsageSummaryResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/sapience/ai-usage/summary"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("from", options.from);
+    request.setQueryParam("to", options.to);
+    request.setQueryParam("models", options?.models);
+    request.setQueryParam("principal_type", options?.principalType);
+    request.setQueryParam("principal_id", options?.principalId);
+    request.setQueryParam("compare", options?.compare);
+    return request.send(
+      this.requestCtx,
+      AiUsageSummaryResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * The organization's AI usage over time, one series per model or principal.
+   *
+   * The `limit` largest series by total tokens are returned, the rest summed into
+   * one `__other__` series. Every series has a point for every step, ascending,
+   * zero-filled. A point's `ts` is the start of its step.
+   */
+  public listOrganizationSapienceAiUsageTimeseries(
+    organizationId: string,
+    options: TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AiUsageTimeseriesResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("from", options.from);
+    request.setQueryParam("to", options.to);
+    request.setQueryParam("models", options?.models);
+    request.setQueryParam("principal_type", options?.principalType);
+    request.setQueryParam("principal_id", options?.principalId);
+    request.setQueryParam("group_by", options.groupBy);
+    request.setQueryParam("limit", options?.limit);
+    return request.send(
+      this.requestCtx,
+      AiUsageTimeseriesResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
   /** Token totals broken down by model. */
   public listByModel(
     organizationId: string,
@@ -66,6 +260,8 @@ export class TokenUsage {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("source", options?.source);
     return request.send(
       this.requestCtx,
@@ -90,6 +286,8 @@ export class TokenUsage {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("source", options?.source);
     return request.send(
       this.requestCtx,
@@ -101,26 +299,7 @@ export class TokenUsage {
     );
   }
 
-  /**
-   * Accounting report as a downloadable PDF (totals + by-model + by-principal
-   * tables) for the range.
-   */
-  public retrieveReport(
-    organizationId: string,
-    options?: TokenUsageRetrieveReportOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<BinaryResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setQueryParam("range", options?.range);
-    return request.sendBinary(this.requestCtx, requestOptions);
-  }
-
-  /** Org-wide token totals for the range. */
+  /** Org-wide token totals for the window. */
   public retrieveSummary(
     organizationId: string,
     options?: TokenUsageRetrieveSummaryOptions,
@@ -133,6 +312,8 @@ export class TokenUsage {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     request.setQueryParam("source", options?.source);
     return request.send(this.requestCtx, UsageSummarySerializer.parse, requestOptions);
   }

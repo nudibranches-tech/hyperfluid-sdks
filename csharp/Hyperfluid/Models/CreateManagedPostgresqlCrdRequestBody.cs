@@ -79,6 +79,30 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     [JsonPropertyName("pitr")]
     public PitrRequest? Pitr { get; init; }
 
+    /// <summary>
+    /// The placement group to run in (ADR-0070), <c>shared-pool</c> included: id
+    /// from <c>GET .../placement-groups?product=ManagedPostgreSQL</c>. Absent takes
+    /// the defaults, resolved by the platform when the database is created and
+    /// never written into it. The instances and the connection pooler run
+    /// there; import and backup jobs run where the scheduler puts them. A
+    /// group that does not exist or that the organization may not use is
+    /// refused with 422 <c>PLACEMENT_GROUP_NOT_USABLE</c>; a data volume that would
+    /// land on storage not serving the group with 422 <c>STORAGE_NOT_SERVING</c>.
+    /// </summary>
+    [JsonPropertyName("placement_group")]
+    public string? PlacementGroup { get; init; }
+
+    /// <summary>
+    /// ADR-0062: lets principals holding <c>managed_postgresql:port_forward</c> on
+    /// this database open <c>hfctl port-forward</c> tunnels to its PostgreSQL port.
+    /// Absent is off, and the field stays absent in the resource: it is never
+    /// defaulted. <c>true</c> is refused with 403 <c>PORT_FORWARD_DISABLED</c> while the
+    /// platform administrator keeps the <c>managed_postgresql_port_forward</c>
+    /// security rule off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
+
     /// <summary>The <c>restore</c> property.</summary>
     [JsonPropertyName("restore")]
     public RestoreFromBackup? Restore { get; init; }
@@ -134,6 +158,8 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(NodeTier, other.NodeTier)
         && global::Hyperfluid.Equality.Equal(Pitr, other.Pitr)
+        && global::Hyperfluid.Equality.Equal(PlacementGroup, other.PlacementGroup)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(Restore, other.Restore)
         && global::Hyperfluid.Equality.Equal(StorageCapacity, other.StorageCapacity)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
@@ -157,6 +183,8 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(NodeTier));
         hash.Add(global::Hyperfluid.Equality.Hash(Pitr));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlacementGroup));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(Restore));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageCapacity));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));

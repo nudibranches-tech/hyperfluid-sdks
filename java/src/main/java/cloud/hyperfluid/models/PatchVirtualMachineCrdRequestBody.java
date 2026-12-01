@@ -37,6 +37,10 @@ public final class PatchVirtualMachineCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
 
+    @JsonProperty("placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PlacementEditDto> placement = JsonField.missing();
+
     @JsonProperty("port_forward")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> portForward = JsonField.missing();
@@ -53,6 +57,10 @@ public final class PatchVirtualMachineCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<String>> tags = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private PatchVirtualMachineCrdRequestBody() {}
@@ -60,10 +68,12 @@ public final class PatchVirtualMachineCrdRequestBody {
     private PatchVirtualMachineCrdRequestBody(Builder builder) {
         this.description = builder.description;
         this.networkPorts = builder.networkPorts.map(Utils::copyList);
+        this.placement = builder.placement;
         this.portForward = builder.portForward;
         this.removeInstallMedia = builder.removeInstallMedia;
         this.running = builder.running;
         this.tags = builder.tags.map(Utils::copyList);
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -85,10 +95,12 @@ public final class PatchVirtualMachineCrdRequestBody {
         Builder builder = new Builder();
         builder.description = description;
         builder.networkPorts = networkPorts.map(Utils::mutableList);
+        builder.placement = placement;
         builder.portForward = portForward;
         builder.removeInstallMedia = removeInstallMedia;
         builder.running = running;
         builder.tags = tags.map(Utils::mutableList);
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -111,6 +123,15 @@ public final class PatchVirtualMachineCrdRequestBody {
      */
     public Optional<List<VirtualMachinePortDto>> networkPorts() {
         return networkPorts.asOptional();
+    }
+
+    /**
+     * The {@code placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PlacementEditDto> placement() {
+        return placement.asOptional();
     }
 
     /**
@@ -153,6 +174,15 @@ public final class PatchVirtualMachineCrdRequestBody {
     }
 
     /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -182,10 +212,12 @@ public final class PatchVirtualMachineCrdRequestBody {
         PatchVirtualMachineCrdRequestBody that = (PatchVirtualMachineCrdRequestBody) o;
         return Objects.equals(description, that.description)
                 && Objects.equals(networkPorts, that.networkPorts)
+                && Objects.equals(placement, that.placement)
                 && Objects.equals(portForward, that.portForward)
                 && Objects.equals(removeInstallMedia, that.removeInstallMedia)
                 && Objects.equals(running, that.running)
                 && Objects.equals(tags, that.tags)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -194,10 +226,12 @@ public final class PatchVirtualMachineCrdRequestBody {
         return Objects.hash(
                 description,
                 networkPorts,
+                placement,
                 portForward,
                 removeInstallMedia,
                 running,
                 tags,
+                volumeBackup,
                 additionalProperties);
     }
 
@@ -208,6 +242,8 @@ public final class PatchVirtualMachineCrdRequestBody {
                 + description
                 + ", networkPorts="
                 + networkPorts
+                + ", placement="
+                + placement
                 + ", portForward="
                 + portForward
                 + ", removeInstallMedia="
@@ -216,6 +252,8 @@ public final class PatchVirtualMachineCrdRequestBody {
                 + running
                 + ", tags="
                 + tags
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -225,10 +263,12 @@ public final class PatchVirtualMachineCrdRequestBody {
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
         private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
+        private JsonField<PlacementEditDto> placement = JsonField.missing();
         private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<Boolean> removeInstallMedia = JsonField.missing();
         private JsonField<Boolean> running = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -270,6 +310,17 @@ public final class PatchVirtualMachineCrdRequestBody {
                 this.networkPorts = JsonField.ofNullable(items);
             }
             items.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code placement} property.
+         *
+         * @param placement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder placement(PlacementEditDto placement) {
+            this.placement = JsonField.ofNullable(placement);
             return this;
         }
 
@@ -333,6 +384,17 @@ public final class PatchVirtualMachineCrdRequestBody {
                 this.tags = JsonField.ofNullable(items);
             }
             items.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

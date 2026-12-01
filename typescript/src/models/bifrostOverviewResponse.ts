@@ -1,7 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeNumber, decodeObject, decodePath } from "../decode.js";
-import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
+import { decodeInteger, decodeNumber, decodeObject, decodeString } from "../decode.js";
 
 export interface BifrostOverviewResponse {
   distinctPrincipals: number;
@@ -11,7 +10,8 @@ export interface BifrostOverviewResponse {
   p50DurationMs?: number | null | undefined;
   p95DurationMs?: number | null | undefined;
   p99DurationMs?: number | null | undefined;
-  range: MetricsRange | (string & {});
+  /** The preset read (`1h`…), or `custom` for an explicit `from`/`to`. */
+  range: string;
   start: number;
   /**
    * `None` under the same empty-window rule as `total_rows`; also honestly
@@ -64,7 +64,7 @@ export const BifrostOverviewResponseSerializer = {
         json["p99_duration_ms"] != null
           ? decodeNumber(json["p99_duration_ms"], path, "p99_duration_ms")
           : json["p99_duration_ms"],
-      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      range: decodeString(json["range"], path, "range"),
       start: decodeInteger(json["start"], path, "start"),
       totalBytes:
         json["total_bytes"] != null
@@ -101,7 +101,7 @@ export const BifrostOverviewResponseSerializer = {
       p50_duration_ms: value.p50DurationMs,
       p95_duration_ms: value.p95DurationMs,
       p99_duration_ms: value.p99DurationMs,
-      range: MetricsRangeSerializer.serialize(value.range),
+      range: value.range,
       start: value.start,
       total_bytes: value.totalBytes,
       total_queries: value.totalQueries,

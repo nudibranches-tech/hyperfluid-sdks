@@ -45,6 +45,17 @@ public sealed partial record CreateHfKeyValueCacheCrdRequestBody
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>
+    /// Port forwarding (ADR-0062): <c>true</c> lets principals holding
+    /// <c>hf_key_value_cache:port_forward</c> on this cache open tunnels to its
+    /// port with <c>hfctl port-forward cache/&lt;name&gt; 6379</c>. Omit, or <c>false</c>, to
+    /// keep it off (it is never defaulted). <c>true</c> is refused with 403
+    /// <c>PORT_FORWARD_DISABLED</c> while the platform administrator keeps the
+    /// <c>key_value_caches_port_forward</c> rule off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
+
     /// <summary>The <c>resources</c> property.</summary>
     [JsonPropertyName("resources")]
     public ResourceRequirementsSpec? Resources { get; init; }
@@ -69,6 +80,7 @@ public sealed partial record CreateHfKeyValueCacheCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Maxmemory, other.Maxmemory)
         && global::Hyperfluid.Equality.Equal(MaxmemoryPolicy, other.MaxmemoryPolicy)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(Resources, other.Resources)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -82,6 +94,7 @@ public sealed partial record CreateHfKeyValueCacheCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Maxmemory));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxmemoryPolicy));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(Resources));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

@@ -1,5 +1,6 @@
 // this file is @generated
 import { AcceptInvitation } from "./api/acceptInvitation.js";
+import { AccessRequests } from "./api/accessRequests.js";
 import { Account } from "./api/account.js";
 import { AgentVerdicts } from "./api/agentVerdicts.js";
 import { AiAgents } from "./api/aiAgents.js";
@@ -108,6 +109,7 @@ import { Organizations } from "./api/organizations.js";
 import { Orgs } from "./api/orgs.js";
 import { PetiteRequete } from "./api/petiteRequete.js";
 import { Pipelines } from "./api/pipelines.js";
+import { PlacementGroups } from "./api/placementGroups.js";
 import { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
 import { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
 import { Quotas } from "./api/quotas.js";
@@ -127,6 +129,7 @@ import { SecurityApi } from "./api/securityApi.js";
 import { SecurityPolicies } from "./api/securityPolicies.js";
 import { ServiceAccounts } from "./api/serviceAccounts.js";
 import { ServiceLinks } from "./api/serviceLinks.js";
+import { Sftp } from "./api/sftp.js";
 import { SharedModels } from "./api/sharedModels.js";
 import { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
 import { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
@@ -143,6 +146,7 @@ import { TrinoConnectors } from "./api/trinoConnectors.js";
 import { UnifiedCatalog } from "./api/unifiedCatalog.js";
 import { UserAttributes } from "./api/userAttributes.js";
 import { VerifySignupRequest } from "./api/verifySignupRequest.js";
+import { VirtualDesktops } from "./api/virtualDesktops.js";
 import { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 import { VirtualMachines } from "./api/virtualMachines.js";
 import { VolumeBackends } from "./api/volumeBackends.js";
@@ -201,6 +205,10 @@ export * from "./models/index.js";
 export type { SseEvent, Upload, UploadBody } from "./streaming.js";
 
 export { AcceptInvitation } from "./api/acceptInvitation.js";
+export { AccessRequests } from "./api/accessRequests.js";
+export { AccessRequestsApprovalRules } from "./api/accessRequestsApprovalRules.js";
+export { AccessRequestsRequests } from "./api/accessRequestsRequests.js";
+export type { AccessRequestsRequestsListMineOptions } from "./api/accessRequestsRequests.js";
 export { Account } from "./api/account.js";
 export { AgentVerdicts } from "./api/agentVerdicts.js";
 export { AiAgents } from "./api/aiAgents.js";
@@ -405,6 +413,7 @@ export { ManagedPostgreSqLsHarbors } from "./api/managedPostgreSqLsHarbors.js";
 export { ManagedPostgreSqLsHarborsManagedPostgresqls } from "./api/managedPostgreSqLsHarborsManagedPostgresqls.js";
 export { ManagedPostgreSqLsManagedPostgresqls } from "./api/managedPostgreSqLsManagedPostgresqls.js";
 export type { ManagedPostgreSqLsManagedPostgresqlsListLogsOptions } from "./api/managedPostgreSqLsManagedPostgresqls.js";
+export { ManagedPostgreSqLsManagedPostgresqlsCrd } from "./api/managedPostgreSqLsManagedPostgresqlsCrd.js";
 export { ManagedPostgreSqLsManagedPostgresqlsExtensions } from "./api/managedPostgreSqLsManagedPostgresqlsExtensions.js";
 export { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 export { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
@@ -508,6 +517,9 @@ export { PipelinesRuns } from "./api/pipelinesRuns.js";
 export type { PipelinesRunsListLogsOptions } from "./api/pipelinesRuns.js";
 export { PipelinesStatsApi } from "./api/pipelinesStatsApi.js";
 export type { PipelinesStatsApiGetPipelinesStatsOptions } from "./api/pipelinesStatsApi.js";
+export { PlacementGroups } from "./api/placementGroups.js";
+export type { PlacementGroupsListOptions } from "./api/placementGroups.js";
+export { PlacementGroupsDefaults } from "./api/placementGroupsDefaults.js";
 export { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
 export { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
 export { Quotas } from "./api/quotas.js";
@@ -556,6 +568,7 @@ export type { ServiceAccountsListOptions } from "./api/serviceAccounts.js";
 export { ServiceAccountsAttributes } from "./api/serviceAccountsAttributes.js";
 export { ServiceAccountsCrd } from "./api/serviceAccountsCrd.js";
 export { ServiceLinks } from "./api/serviceLinks.js";
+export { Sftp } from "./api/sftp.js";
 export { SharedModels } from "./api/sharedModels.js";
 export { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
 export { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
@@ -572,9 +585,11 @@ export { SupportTicketsMessages } from "./api/supportTicketsMessages.js";
 export { TableClassifications } from "./api/tableClassifications.js";
 export { TerraformRegistry } from "./api/terraformRegistry.js";
 export { TokenUsage } from "./api/tokenUsage.js";
+export type { TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions } from "./api/tokenUsage.js";
+export type { TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions } from "./api/tokenUsage.js";
+export type { TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions } from "./api/tokenUsage.js";
 export type { TokenUsageListByModelOptions } from "./api/tokenUsage.js";
 export type { TokenUsageListByPrincipalOptions } from "./api/tokenUsage.js";
-export type { TokenUsageRetrieveReportOptions } from "./api/tokenUsage.js";
 export type { TokenUsageRetrieveSummaryOptions } from "./api/tokenUsage.js";
 export { TokenUsageTimeseries } from "./api/tokenUsageTimeseries.js";
 export type { TokenUsageTimeseriesListByModelOptions } from "./api/tokenUsageTimeseries.js";
@@ -584,11 +599,13 @@ export { UnifiedCatalog } from "./api/unifiedCatalog.js";
 export type { UnifiedCatalogRetrieveOptions } from "./api/unifiedCatalog.js";
 export { UserAttributes } from "./api/userAttributes.js";
 export { VerifySignupRequest } from "./api/verifySignupRequest.js";
+export { VirtualDesktops } from "./api/virtualDesktops.js";
 export { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 export type { VirtualMachineUsersListOrganizationVirtualMachineUsersOptions } from "./api/virtualMachineUsers.js";
 export { VirtualMachines } from "./api/virtualMachines.js";
 export type { VirtualMachinesListOptions } from "./api/virtualMachines.js";
 export { VirtualMachinesDisks } from "./api/virtualMachinesDisks.js";
+export type { VirtualMachinesDisksDetachOptions } from "./api/virtualMachinesDisks.js";
 export { VolumeBackends } from "./api/volumeBackends.js";
 export type { VolumeBackendsListOptions } from "./api/volumeBackends.js";
 export { VolumeBackups } from "./api/volumeBackups.js";
@@ -681,6 +698,7 @@ export class Hyperfluid {
   private readonly requestCtx: HyperfluidRequestContext;
   readonly #options: HyperfluidOptions;
   private _acceptInvitation?: AcceptInvitation;
+  private _accessRequests?: AccessRequests;
   private _account?: Account;
   private _agentVerdicts?: AgentVerdicts;
   private _aiAgents?: AiAgents;
@@ -789,6 +807,7 @@ export class Hyperfluid {
   private _orgs?: Orgs;
   private _petiteRequete?: PetiteRequete;
   private _pipelines?: Pipelines;
+  private _placementGroups?: PlacementGroups;
   private _postgresqlCreatePostgresqlDataContainer?: PostgresqlCreatePostgresqlDataContainer;
   private _postgresqlGetPostgresqlDataContainer?: PostgresqlGetPostgresqlDataContainer;
   private _quotas?: Quotas;
@@ -808,6 +827,7 @@ export class Hyperfluid {
   private _securityPolicies?: SecurityPolicies;
   private _serviceAccounts?: ServiceAccounts;
   private _serviceLinks?: ServiceLinks;
+  private _sftp?: Sftp;
   private _sharedModels?: SharedModels;
   private _superCatalogExposureHandlers?: SuperCatalogExposureHandlers;
   private _superCatalogHandlers?: SuperCatalogHandlers;
@@ -824,6 +844,7 @@ export class Hyperfluid {
   private _unifiedCatalog?: UnifiedCatalog;
   private _userAttributes?: UserAttributes;
   private _verifySignupRequest?: VerifySignupRequest;
+  private _virtualDesktops?: VirtualDesktops;
   private _virtualMachineUsers?: VirtualMachineUsers;
   private _virtualMachines?: VirtualMachines;
   private _volumeBackends?: VolumeBackends;
@@ -872,6 +893,12 @@ export class Hyperfluid {
   public get acceptInvitation(): AcceptInvitation {
     this._acceptInvitation ??= new AcceptInvitation(this.requestCtx);
     return this._acceptInvitation;
+  }
+
+  /** The access requests API. */
+  public get accessRequests(): AccessRequests {
+    this._accessRequests ??= new AccessRequests(this.requestCtx);
+    return this._accessRequests;
   }
 
   /** The account API. */
@@ -1544,6 +1571,12 @@ export class Hyperfluid {
     return this._pipelines;
   }
 
+  /** The placement groups API. */
+  public get placementGroups(): PlacementGroups {
+    this._placementGroups ??= new PlacementGroups(this.requestCtx);
+    return this._placementGroups;
+  }
+
   /** The postgresql create postgresql data container API. */
   public get postgresqlCreatePostgresqlDataContainer(): PostgresqlCreatePostgresqlDataContainer {
     this._postgresqlCreatePostgresqlDataContainer ??=
@@ -1660,6 +1693,12 @@ export class Hyperfluid {
     return this._serviceLinks;
   }
 
+  /** The sftp API. */
+  public get sftp(): Sftp {
+    this._sftp ??= new Sftp(this.requestCtx);
+    return this._sftp;
+  }
+
   /** The shared models API. */
   public get sharedModels(): SharedModels {
     this._sharedModels ??= new SharedModels(this.requestCtx);
@@ -1762,6 +1801,12 @@ export class Hyperfluid {
   public get verifySignupRequest(): VerifySignupRequest {
     this._verifySignupRequest ??= new VerifySignupRequest(this.requestCtx);
     return this._verifySignupRequest;
+  }
+
+  /** The virtual desktops API. */
+  public get virtualDesktops(): VirtualDesktops {
+    this._virtualDesktops ??= new VirtualDesktops(this.requestCtx);
+    return this._virtualDesktops;
   }
 
   /** The virtual machine users API. */

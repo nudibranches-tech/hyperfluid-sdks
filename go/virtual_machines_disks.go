@@ -9,6 +9,16 @@ import (
 	"github.com/google/uuid"
 )
 
+// VirtualMachinesDisksDetachOptions carries the optional query and header parameters of
+// [VirtualMachinesDisks.Detach]. Leave a field nil to omit it.
+type VirtualMachinesDisksDetachOptions struct {
+	// Why the disk of a desktop that is not yours is detached (1 to 500
+	// characters). Required when the virtual machine is a desktop and the
+	// caller is not its owner, where the change is break-glass (ADR-0078,
+	// C-BG-1) and is audited with it; ignored otherwise.
+	Reason *string
+}
+
 // VirtualMachinesDisks groups the virtual machines disks operations of the Hyperfluid API.
 type VirtualMachinesDisks struct {
 	client *Client
@@ -20,11 +30,13 @@ func (a *VirtualMachinesDisks) Attach(ctx context.Context, organizationID uuid.U
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(attachVirtualMachineDiskRequestBody)
 	var out VirtualMachineResponse
@@ -35,16 +47,21 @@ func (a *VirtualMachinesDisks) Attach(ctx context.Context, organizationID uuid.U
 }
 
 // Detach sends DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}.
-func (a *VirtualMachinesDisks) Detach(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, volumeName string, opts ...RequestOption) (*VirtualMachineResponse, error) {
+func (a *VirtualMachinesDisks) Detach(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, volumeName string, options *VirtualMachinesDisksDetachOptions, opts ...RequestOption) (*VirtualMachineResponse, error) {
 	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
 	req.SetPathParam("volume_name", volumeName)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Reason != nil {
+		req.SetQueryParam("reason", *options.Reason)
 	}
 	var out VirtualMachineResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

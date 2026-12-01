@@ -72,11 +72,39 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
     public string? MemoryRequest { get; init; }
 
     /// <summary>
+    /// The placement group the owner chose (ADR-0070 D5), <c>spec.placementGroup</c>.
+    /// <c>None</c>: the database takes the defaults (where it runs is in the
+    /// instance's <c>placement</c>).
+    /// </summary>
+    [JsonPropertyName("placement_group")]
+    public string? PlacementGroup { get; init; }
+
+    /// <summary>
     /// The platform chooses its backup target (<c>spec.backupPlacement:
     /// platform</c>), whether or not it has placed it on one yet.
     /// </summary>
     [JsonPropertyName("platform_placed")]
     public required bool PlatformPlaced { get; init; }
+
+    /// <summary>
+    /// ADR-0062: <c>spec.portForward</c> is on, so principals holding
+    /// <c>managed_postgresql:port_forward</c> on this database may open
+    /// <c>hfctl port-forward</c> tunnels to its PostgreSQL port. <c>false</c> when the
+    /// owner never set it. Absent (an older console) reads as off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
+
+    /// <summary>
+    /// Whether the effective <c>managed_postgresql_port_forward</c> security rule
+    /// lets the flag take effect for this organization (it folds in the
+    /// platform-wide <c>port_forward</c> rule and the availability). Off means
+    /// port forwarding is disabled by the platform administrator, whatever
+    /// <c>port_forward</c> says. Read-only, never accepted as input. An older
+    /// console does not send it.
+    /// </summary>
+    [JsonPropertyName("port_forward_allowed")]
+    public bool? PortForwardAllowed { get; init; }
 
     /// <summary>The <c>storage_class</c> property.</summary>
     [JsonPropertyName("storage_class")]
@@ -113,7 +141,10 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(Instances, other.Instances)
         && global::Hyperfluid.Equality.Equal(MemoryLimit, other.MemoryLimit)
         && global::Hyperfluid.Equality.Equal(MemoryRequest, other.MemoryRequest)
+        && global::Hyperfluid.Equality.Equal(PlacementGroup, other.PlacementGroup)
         && global::Hyperfluid.Equality.Equal(PlatformPlaced, other.PlatformPlaced)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
+        && global::Hyperfluid.Equality.Equal(PortForwardAllowed, other.PortForwardAllowed)
         && global::Hyperfluid.Equality.Equal(StorageClass, other.StorageClass)
         && global::Hyperfluid.Equality.Equal(StorageSize, other.StorageSize)
         && global::Hyperfluid.Equality.Equal(Version, other.Version)
@@ -137,7 +168,10 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Instances));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryRequest));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlacementGroup));
         hash.Add(global::Hyperfluid.Equality.Hash(PlatformPlaced));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForwardAllowed));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageClass));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageSize));
         hash.Add(global::Hyperfluid.Equality.Hash(Version));

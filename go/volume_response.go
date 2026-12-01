@@ -46,6 +46,13 @@ type VolumeResponse struct {
 	// RFC 3339 timestamp.
 	UpdatedAt time.Time `json:"updated_at"`
 
+	// Whether the volume is backed up (`spec.volumeBackup`). Set by the single-volume read
+	// and the patch only; `null` in lists or when the resource could not be read.
+	VolumeBackupEnabled *bool `json:"volume_backup_enabled,omitempty"`
+
+	// The backup target (its name) the volume's points go to, `null` for the platform's.
+	VolumeBackupTarget *string `json:"volume_backup_target,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -61,7 +68,7 @@ func (v *VolumeResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "attachment", "capacity_bytes", "conditions", "created_at", "description", "effective_volume_backend", "expandable", "harbor_id", "id", "name", "organization_id", "phase", "size_gib", "updated_at")
+	v.ExtraFields = extraFields(fields, "attachment", "capacity_bytes", "conditions", "created_at", "description", "effective_volume_backend", "expandable", "harbor_id", "id", "name", "organization_id", "phase", "size_gib", "updated_at", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

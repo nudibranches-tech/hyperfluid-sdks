@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"data":[{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"Refused","volume_name":"sample"}],"harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":2147483647,"name":"sample"}],"service_state":"NameConflict"},"organization_id":"00000000-0000-0000-0000-000000000000","running":false,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}"#,
+        r#"{"data":[{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"PendingRestart","volume_name":"sample"}],"harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":-123456789,"name":"sample"}],"service_state":"Ready"},"organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}"#,
     );
     client
         .virtual_machines()
@@ -25,7 +25,7 @@ async fn create_crd() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"PendingRestart","volume_name":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":123456789,"name":"sample"}],"service_state":"NotRequired"},"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":false,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
+        r#"{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"Attaching","volume_name":"sample"}],"harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":123456789,"name":"sample"}],"service_state":"Ready"},"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":true,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}"#,
     );
     client.virtual_machines().create_crd("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), decode::<hyperfluid::models::CreateVirtualMachineCrdRequestBody>(r#"{"cpu":"sample","disk":"sample","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample"}"#)).await.unwrap();
     assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/crd"]);
@@ -54,7 +54,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"PendingRestart","volume_name":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":123456789,"name":"sample"}],"service_state":"NotRequired"},"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":false,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}"#,
+        r#"{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"Attaching","volume_name":"sample"}],"harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":123456789,"name":"sample"}],"service_state":"Ready"},"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":true,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}"#,
     );
     client
         .virtual_machines()

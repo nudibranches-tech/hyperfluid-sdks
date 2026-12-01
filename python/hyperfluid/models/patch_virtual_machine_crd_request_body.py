@@ -7,10 +7,12 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
+    from .placement_edit_dto import PlacementEditDto, PlacementEditDtoParam
     from .virtual_machine_port_dto import (
         VirtualMachinePortDto,
         VirtualMachinePortDtoParam,
     )
+    from .volume_backup_input import VolumeBackupInput, VolumeBackupInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -28,6 +30,8 @@ class PatchVirtualMachineCrdRequestBody(BaseModel):
     declaration untouched; an empty list closes every port. Takes effect
     within seconds, without a restart."""
 
+    placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET
+
     port_forward: bool | None | Unset = UNSET
     """Turn port forwarding on (`true`) or off (`false`) for this VM
     (ADR-0062). Absent leaves it untouched. `true` is refused with 403
@@ -43,6 +47,8 @@ class PatchVirtualMachineCrdRequestBody(BaseModel):
     tags: list[str] | None | Unset = UNSET
     """User-defined tags (DB-only, not stored in CRD)."""
 
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None | Unset = UNSET
+
 
 class PatchVirtualMachineCrdRequestBodyParam(t.TypedDict, total=False):
     """The JSON of :class:`PatchVirtualMachineCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
@@ -55,6 +61,8 @@ class PatchVirtualMachineCrdRequestBodyParam(t.TypedDict, total=False):
     ports are reachable from the rest of the environment. Absent leaves the
     declaration untouched; an empty list closes every port. Takes effect
     within seconds, without a restart."""
+
+    placement: PlacementEditDto | PlacementEditDtoParam | None
 
     port_forward: bool | None
     """Turn port forwarding on (`true`) or off (`false`) for this VM
@@ -70,3 +78,5 @@ class PatchVirtualMachineCrdRequestBodyParam(t.TypedDict, total=False):
 
     tags: list[str] | None
     """User-defined tags (DB-only, not stored in CRD)."""
+
+    volume_backup: VolumeBackupInput | VolumeBackupInputParam | None

@@ -5,37 +5,105 @@ package hyperfluid
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
 
+// TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions carries the optional query and header parameters of
+// [TokenUsage.RetrieveOrganizationSapienceAiUsageBreakdown]. Leave a field nil to omit it.
+type TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions struct {
+	// Comma-separated model names, matched exactly.
+	Models *string
+
+	// With `principal_id`: restrict to one principal.
+	PrincipalType *AiUsagePrincipalType
+
+	PrincipalID *string
+}
+
+// TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions carries the optional query and header parameters of
+// [TokenUsage.RetrieveOrganizationSapienceAiUsageSummary]. Leave a field nil to omit it.
+type TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions struct {
+	// Comma-separated model names, matched exactly.
+	Models *string
+
+	// With `principal_id`: restrict to one principal.
+	PrincipalType *AiUsagePrincipalType
+
+	PrincipalID *string
+
+	// Also answer for the window of the same length ending at `from`.
+	Compare *bool
+}
+
+// TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions carries the optional query and header parameters of
+// [TokenUsage.ListOrganizationSapienceAiUsageTimeseries]. Leave a field nil to omit it.
+type TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions struct {
+	// Comma-separated model names, matched exactly.
+	Models *string
+
+	// With `principal_id`: restrict to one principal.
+	PrincipalType *AiUsagePrincipalType
+
+	PrincipalID *string
+
+	// Series kept before the rest is summed into `__other__`: 1 to 20,
+	// default 8.
+	Limit *int32
+}
+
 // TokenUsageListByModelOptions carries the optional query and header parameters of
 // [TokenUsage.ListByModel]. Leave a field nil to omit it.
 type TokenUsageListByModelOptions struct {
+	// Trailing window ending now. Not combined with `from`/`to`.
 	Range *MetricsRange
 
+	// Start of the window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 400 days) and echoed by the answer.
+	To *time.Time
+
+	// Force a store. Without it, the live one answers when it still holds the
+	// whole window, the hourly rollup otherwise.
 	Source *UsageSource
 }
 
 // TokenUsageListByPrincipalOptions carries the optional query and header parameters of
 // [TokenUsage.ListByPrincipal]. Leave a field nil to omit it.
 type TokenUsageListByPrincipalOptions struct {
+	// Trailing window ending now. Not combined with `from`/`to`.
 	Range *MetricsRange
 
+	// Start of the window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 400 days) and echoed by the answer.
+	To *time.Time
+
+	// Force a store. Without it, the live one answers when it still holds the
+	// whole window, the hourly rollup otherwise.
 	Source *UsageSource
-}
-
-// TokenUsageRetrieveReportOptions carries the optional query and header parameters of
-// [TokenUsage.RetrieveReport]. Leave a field nil to omit it.
-type TokenUsageRetrieveReportOptions struct {
-	Range *MetricsRange
 }
 
 // TokenUsageRetrieveSummaryOptions carries the optional query and header parameters of
 // [TokenUsage.RetrieveSummary]. Leave a field nil to omit it.
 type TokenUsageRetrieveSummaryOptions struct {
+	// Trailing window ending now. Not combined with `from`/`to`.
 	Range *MetricsRange
 
+	// Start of the window, RFC 3339. Given with `to`.
+	From *time.Time
+
+	// End of the window (exclusive), RFC 3339, after `from`. The window is fitted
+	// (read up to now, its newest 400 days) and echoed by the answer.
+	To *time.Time
+
+	// Force a store. Without it, the live one answers when it still holds the
+	// whole window, the hourly rollup otherwise.
 	Source *UsageSource
 }
 
@@ -49,6 +117,115 @@ func (a *TokenUsage) Timeseries() *TokenUsageTimeseries {
 	return &TokenUsageTimeseries{client: a.client}
 }
 
+// RetrieveOrganizationSapienceAiUsageBreakdown sends GET /api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown.
+//
+// The organization's AI usage over a window, one row per model or principal.
+//
+// Sorted by total tokens, at most 500 rows.
+func (a *TokenUsage) RetrieveOrganizationSapienceAiUsageBreakdown(ctx context.Context, organizationID uuid.UUID, from time.Time, to time.Time, groupBy OrgAiUsageGroupBy, options *TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions, opts ...RequestOption) (*AiUsageBreakdownResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/ai-usage/breakdown", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("from", formatTime(from))
+	req.SetQueryParam("to", formatTime(to))
+	if options != nil && options.Models != nil {
+		req.SetQueryParam("models", *options.Models)
+	}
+	if options != nil && options.PrincipalType != nil {
+		req.SetQueryParam("principal_type", formatValue(*options.PrincipalType))
+	}
+	if options != nil && options.PrincipalID != nil {
+		req.SetQueryParam("principal_id", *options.PrincipalID)
+	}
+	req.SetQueryParam("group_by", formatValue(groupBy))
+	var out AiUsageBreakdownResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveOrganizationSapienceAiUsageSummary sends GET /api/v1/organizations/{organization_id}/sapience/ai-usage/summary.
+//
+// Totals of the organization's AI usage over a window.
+//
+// Answered from the live metrics store when it holds the whole window, from the
+// hourly rollup otherwise (`source`). On the rollup the error count and the
+// latency figures are `null`. With `compare=true`, `previous` holds the same
+// totals for the window of equal length that ends at `from`.
+func (a *TokenUsage) RetrieveOrganizationSapienceAiUsageSummary(ctx context.Context, organizationID uuid.UUID, from time.Time, to time.Time, options *TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions, opts ...RequestOption) (*AiUsageSummaryResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/ai-usage/summary", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("from", formatTime(from))
+	req.SetQueryParam("to", formatTime(to))
+	if options != nil && options.Models != nil {
+		req.SetQueryParam("models", *options.Models)
+	}
+	if options != nil && options.PrincipalType != nil {
+		req.SetQueryParam("principal_type", formatValue(*options.PrincipalType))
+	}
+	if options != nil && options.PrincipalID != nil {
+		req.SetQueryParam("principal_id", *options.PrincipalID)
+	}
+	if options != nil && options.Compare != nil {
+		req.SetQueryParam("compare", formatBool(*options.Compare))
+	}
+	var out AiUsageSummaryResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListOrganizationSapienceAiUsageTimeseries sends GET /api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries.
+//
+// The organization's AI usage over time, one series per model or principal.
+//
+// The `limit` largest series by total tokens are returned, the rest summed into
+// one `__other__` series. Every series has a point for every step, ascending,
+// zero-filled. A point's `ts` is the start of its step.
+func (a *TokenUsage) ListOrganizationSapienceAiUsageTimeseries(ctx context.Context, organizationID uuid.UUID, from time.Time, to time.Time, groupBy OrgAiUsageGroupBy, options *TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions, opts ...RequestOption) (*AiUsageTimeseriesResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/ai-usage/timeseries", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("from", formatTime(from))
+	req.SetQueryParam("to", formatTime(to))
+	if options != nil && options.Models != nil {
+		req.SetQueryParam("models", *options.Models)
+	}
+	if options != nil && options.PrincipalType != nil {
+		req.SetQueryParam("principal_type", formatValue(*options.PrincipalType))
+	}
+	if options != nil && options.PrincipalID != nil {
+		req.SetQueryParam("principal_id", *options.PrincipalID)
+	}
+	req.SetQueryParam("group_by", formatValue(groupBy))
+	if options != nil && options.Limit != nil {
+		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	var out AiUsageTimeseriesResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListByModel sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/by-model.
 //
 // Token totals broken down by model.
@@ -56,11 +233,18 @@ func (a *TokenUsage) ListByModel(ctx context.Context, organizationID uuid.UUID, 
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/by-model", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.Source != nil {
 		req.SetQueryParam("source", formatValue(*options.Source))
@@ -79,11 +263,18 @@ func (a *TokenUsage) ListByPrincipal(ctx context.Context, organizationID uuid.UU
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/by-principal", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.Source != nil {
 		req.SetQueryParam("source", formatValue(*options.Source))
@@ -95,38 +286,25 @@ func (a *TokenUsage) ListByPrincipal(ctx context.Context, organizationID uuid.UU
 	return out, nil
 }
 
-// RetrieveReport sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf.
-//
-// Accounting report as a downloadable PDF (totals + by-model + by-principal
-// tables) for the range.
-//
-// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
-// and close it.
-func (a *TokenUsage) RetrieveReport(ctx context.Context, organizationID uuid.UUID, options *TokenUsageRetrieveReportOptions, opts ...RequestOption) (*BinaryResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"401": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Range != nil {
-		req.SetQueryParam("range", formatValue(*options.Range))
-	}
-	return a.client.executeBinary(ctx, req)
-}
-
 // RetrieveSummary sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/summary.
 //
-// Org-wide token totals for the range.
+// Org-wide token totals for the window.
 func (a *TokenUsage) RetrieveSummary(ctx context.Context, organizationID uuid.UUID, options *TokenUsageRetrieveSummaryOptions, opts ...RequestOption) (*UsageSummary, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/summary", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Range != nil {
 		req.SetQueryParam("range", formatValue(*options.Range))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
 	}
 	if options != nil && options.Source != nil {
 		req.SetQueryParam("source", formatValue(*options.Source))

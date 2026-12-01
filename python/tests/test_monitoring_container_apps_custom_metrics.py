@@ -37,7 +37,7 @@ class MonitoringContainerAppsCustomMetricsTest(unittest.TestCase):
             client.monitoring.container_apps.custom_metrics.query,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(CustomMetricsQueryRequest, '{"query":"sample","range":"6h"}'),
+            body=decode(CustomMetricsQueryRequest, '{"query":"sample"}'),
         )
         self.assertEqual(
             requests,

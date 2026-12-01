@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -46,6 +47,8 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
         app_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -56,7 +59,11 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
 
         Names come from the app's own `spec.metrics` endpoint, as collected by the
         `tenant-apps` scrape job. Empty when the app declares no metrics endpoint or
-        has not been scraped in the window."""
+        has not been scraped in the window.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -70,6 +77,8 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -90,7 +99,9 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
         app_id: UUID,
         *,
         query: str,
-        range: MetricsRange | MetricsRangeLiteral,
+        from_: datetime | None | Unset = UNSET,
+        range: MetricsRange | MetricsRangeLiteral | None | Unset = UNSET,
+        to: datetime | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -104,7 +115,9 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
         applies `{job="tenant-apps",namespace=…,container_app=…}` to every selector
         of the query. Malformed PromQL is a 400 carrying the store's message.
 
-        :param query: A PromQL expression, at most 2000 characters. Every series selector in it is confined, server-side, to this app's own series."""
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param query: A PromQL expression, at most 2000 characters. Every series selector in it is confined, server-side, to this app's own series.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -117,8 +130,10 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CustomMetricsQueryRequest(
+                        from_=from_,
                         query=query,
                         range=range,
+                        to=to,
                     ),
                     CustomMetricsQueryRequest,
                 ),
@@ -157,6 +172,8 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
         app_id: UUID,
         *,
         range: MetricsRange | MetricsRangeLiteral | None = None,
+        from_: datetime | None = None,
+        to: datetime | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -167,7 +184,11 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
 
         Names come from the app's own `spec.metrics` endpoint, as collected by the
         `tenant-apps` scrape job. Empty when the app declares no metrics endpoint or
-        has not been scraped in the window."""
+        has not been scraped in the window.
+
+        :param range: Trailing window ending now (default `1h`). Not combined with `from`/`to`.
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -181,6 +202,8 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "range": range,
+                        "from": from_,
+                        "to": to,
                     },
                 ),
                 error_types={
@@ -201,7 +224,9 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
         app_id: UUID,
         *,
         query: str,
-        range: MetricsRange | MetricsRangeLiteral,
+        from_: datetime | None | Unset = UNSET,
+        range: MetricsRange | MetricsRangeLiteral | None | Unset = UNSET,
+        to: datetime | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -215,7 +240,9 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
         applies `{job="tenant-apps",namespace=…,container_app=…}` to every selector
         of the query. Malformed PromQL is a 400 carrying the store's message.
 
-        :param query: A PromQL expression, at most 2000 characters. Every series selector in it is confined, server-side, to this app's own series."""
+        :param from_: Start of an explicit window, RFC 3339. Given with `to`.
+        :param query: A PromQL expression, at most 2000 characters. Every series selector in it is confined, server-side, to this app's own series.
+        :param to: End of an explicit window, RFC 3339, after `from`. The window is fitted (read up to now, its newest 30 days, at least one step) and echoed."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -228,8 +255,10 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CustomMetricsQueryRequest(
+                        from_=from_,
                         query=query,
                         range=range,
+                        to=to,
                     ),
                     CustomMetricsQueryRequest,
                 ),

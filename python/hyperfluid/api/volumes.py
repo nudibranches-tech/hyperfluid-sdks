@@ -243,6 +243,10 @@ class AsyncVolumes(ApiBaseAsync):
         *,
         description: str | None | Unset = UNSET,
         size_gib: int | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -269,6 +273,7 @@ class AsyncVolumes(ApiBaseAsync):
                     PatchVolumeCrdRequestBody(
                         description=description,
                         size_gib=size_gib,
+                        volume_backup=volume_backup,
                     ),
                     PatchVolumeCrdRequestBody,
                 ),
@@ -499,6 +504,10 @@ class Volumes(ApiBaseSync):
         *,
         description: str | None | Unset = UNSET,
         size_gib: int | None | Unset = UNSET,
+        volume_backup: VolumeBackupInput
+        | VolumeBackupInputParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -525,6 +534,7 @@ class Volumes(ApiBaseSync):
                     PatchVolumeCrdRequestBody(
                         description=description,
                         size_gib=size_gib,
+                        volume_backup=volume_backup,
                     ),
                     PatchVolumeCrdRequestBody,
                 ),

@@ -10,53 +10,75 @@ type AuditLogEventType string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	AuditLogEventTypeDataDockOpaEvaluation           AuditLogEventType = "data_dock_opa_evaluation"
-	AuditLogEventTypeSecurityDecision                AuditLogEventType = "security_decision"
-	AuditLogEventTypeConsoleAuthzDecision            AuditLogEventType = "console_authz_decision"
-	AuditLogEventTypeS3GatewayDecision               AuditLogEventType = "s3_gateway_decision"
-	AuditLogEventTypeAuthzOrganizationPolicyRevoked  AuditLogEventType = "authz_organization_policy_revoked"
-	AuditLogEventTypeAuthzBreakGlassUsed             AuditLogEventType = "authz_break_glass_used"
-	AuditLogEventTypeS3GatewaySessionIssued          AuditLogEventType = "s3_gateway_session_issued"
-	AuditLogEventTypeS3GatewayGateDenied             AuditLogEventType = "s3_gateway_gate_denied"
-	AuditLogEventTypeS3GatewayAccessSummary          AuditLogEventType = "s3_gateway_access_summary"
-	AuditLogEventTypeS3GatewayDelegated              AuditLogEventType = "s3_gateway_delegated"
-	AuditLogEventTypePlatformAdminAction             AuditLogEventType = "platform_admin_action"
-	AuditLogEventTypeRuntimeSecurityAlert            AuditLogEventType = "runtime_security_alert"
-	AuditLogEventTypeTrinoQueryCompleted             AuditLogEventType = "trino_query_completed"
-	AuditLogEventTypeWorkstationAgentRequest         AuditLogEventType = "workstation_agent_request"
-	AuditLogEventTypeWorkstationTerminalCommand      AuditLogEventType = "workstation_terminal_command"
-	AuditLogEventTypeWorkstationPreviewSession       AuditLogEventType = "workstation_preview_session"
-	AuditLogEventTypeWorkstationFileAccess           AuditLogEventType = "workstation_file_access"
-	AuditLogEventTypeManagedPostgresqlImportCreated  AuditLogEventType = "managed_postgresql_import_created"
-	AuditLogEventTypeVirtualMachineConsoleSession    AuditLogEventType = "virtual_machine_console_session"
-	AuditLogEventTypeContainerAppImageSynced         AuditLogEventType = "container_app_image_synced"
-	AuditLogEventTypeObjectStorageOwnerKeyRevealed   AuditLogEventType = "object_storage_owner_key_revealed"
-	AuditLogEventTypeObjectStorageUsageCollected     AuditLogEventType = "object_storage_usage_collected"
-	AuditLogEventTypeObjectStorageReplicated         AuditLogEventType = "object_storage_replicated"
-	AuditLogEventTypeScmCredentialChanged            AuditLogEventType = "scm_credential_changed"
-	AuditLogEventTypeAiAgentMatrixReloginRequested   AuditLogEventType = "ai_agent_matrix_relogin_requested"
-	AuditLogEventTypeMatrixBotReloginRequested       AuditLogEventType = "matrix_bot_relogin_requested"
-	AuditLogEventTypeVolumeBackupWorkspaceAccessed   AuditLogEventType = "volume_backup_workspace_accessed"
-	AuditLogEventTypeVolumeBackupAction              AuditLogEventType = "volume_backup_action"
-	AuditLogEventTypeServiceLinkCreated              AuditLogEventType = "service_link_created"
-	AuditLogEventTypeServiceLinkDeleted              AuditLogEventType = "service_link_deleted"
-	AuditLogEventTypeNetworkEdgeCut                  AuditLogEventType = "network_edge_cut"
-	AuditLogEventTypeNetworkEdgeRestored             AuditLogEventType = "network_edge_restored"
-	AuditLogEventTypeVolumeLifecycle                 AuditLogEventType = "volume_lifecycle"
-	AuditLogEventTypePortForward                     AuditLogEventType = "port_forward"
-	AuditLogEventTypePlatformUplinkEvent             AuditLogEventType = "platform_uplink_event"
-	AuditLogEventTypeServiceAccountCredentialsIssued AuditLogEventType = "service_account_credentials_issued"
-	AuditLogEventTypeRedTeamRepositoryRegistered     AuditLogEventType = "red_team_repository_registered"
-	AuditLogEventTypeRedTeamRunRequested             AuditLogEventType = "red_team_run_requested"
-	AuditLogEventTypeRedTeamRunCancelled             AuditLogEventType = "red_team_run_cancelled"
-	AuditLogEventTypeRedTeamFindingTriaged           AuditLogEventType = "red_team_finding_triaged"
-	AuditLogEventTypeRedTeamFindingsExported         AuditLogEventType = "red_team_findings_exported"
-	AuditLogEventTypeRedTeamFindingHandedOff         AuditLogEventType = "red_team_finding_handed_off"
-	AuditLogEventTypeRedTeamSettingsChanged          AuditLogEventType = "red_team_settings_changed"
-	AuditLogEventTypeRedTeamScheduleDisabled         AuditLogEventType = "red_team_schedule_disabled"
-	AuditLogEventTypeBucketCreated                   AuditLogEventType = "bucket_created"
-	AuditLogEventTypeBucketObjectLockUpdated         AuditLogEventType = "bucket_object_lock_updated"
-	AuditLogEventTypeBucketLifecycleUpdated          AuditLogEventType = "bucket_lifecycle_updated"
+	AuditLogEventTypeDataDockOpaEvaluation            AuditLogEventType = "data_dock_opa_evaluation"
+	AuditLogEventTypeSecurityDecision                 AuditLogEventType = "security_decision"
+	AuditLogEventTypeConsoleAuthzDecision             AuditLogEventType = "console_authz_decision"
+	AuditLogEventTypeS3GatewayDecision                AuditLogEventType = "s3_gateway_decision"
+	AuditLogEventTypeAuthzOrganizationPolicyRevoked   AuditLogEventType = "authz_organization_policy_revoked"
+	AuditLogEventTypeAuthzBreakGlassUsed              AuditLogEventType = "authz_break_glass_used"
+	AuditLogEventTypeS3GatewaySessionIssued           AuditLogEventType = "s3_gateway_session_issued"
+	AuditLogEventTypeS3GatewayGateDenied              AuditLogEventType = "s3_gateway_gate_denied"
+	AuditLogEventTypeS3GatewayAccessSummary           AuditLogEventType = "s3_gateway_access_summary"
+	AuditLogEventTypeS3GatewayDelegated               AuditLogEventType = "s3_gateway_delegated"
+	AuditLogEventTypeSftpSession                      AuditLogEventType = "sftp_session"
+	AuditLogEventTypePlatformAdminAction              AuditLogEventType = "platform_admin_action"
+	AuditLogEventTypeRuntimeSecurityAlert             AuditLogEventType = "runtime_security_alert"
+	AuditLogEventTypeTrinoQueryCompleted              AuditLogEventType = "trino_query_completed"
+	AuditLogEventTypeWorkstationAgentRequest          AuditLogEventType = "workstation_agent_request"
+	AuditLogEventTypeWorkstationTerminalCommand       AuditLogEventType = "workstation_terminal_command"
+	AuditLogEventTypeWorkstationPreviewSession        AuditLogEventType = "workstation_preview_session"
+	AuditLogEventTypeWorkstationFileAccess            AuditLogEventType = "workstation_file_access"
+	AuditLogEventTypeManagedPostgresqlImportCreated   AuditLogEventType = "managed_postgresql_import_created"
+	AuditLogEventTypeVirtualMachineConsoleSession     AuditLogEventType = "virtual_machine_console_session"
+	AuditLogEventTypeContainerAppImageSynced          AuditLogEventType = "container_app_image_synced"
+	AuditLogEventTypeObjectStorageOwnerKeyRevealed    AuditLogEventType = "object_storage_owner_key_revealed"
+	AuditLogEventTypeObjectStorageUsageCollected      AuditLogEventType = "object_storage_usage_collected"
+	AuditLogEventTypeObjectStorageReplicated          AuditLogEventType = "object_storage_replicated"
+	AuditLogEventTypeScmCredentialChanged             AuditLogEventType = "scm_credential_changed"
+	AuditLogEventTypeAiAgentMatrixReloginRequested    AuditLogEventType = "ai_agent_matrix_relogin_requested"
+	AuditLogEventTypeMatrixBotReloginRequested        AuditLogEventType = "matrix_bot_relogin_requested"
+	AuditLogEventTypeVolumeBackupWorkspaceAccessed    AuditLogEventType = "volume_backup_workspace_accessed"
+	AuditLogEventTypeVolumeBackupAction               AuditLogEventType = "volume_backup_action"
+	AuditLogEventTypeServiceLinkCreated               AuditLogEventType = "service_link_created"
+	AuditLogEventTypeServiceLinkDeleted               AuditLogEventType = "service_link_deleted"
+	AuditLogEventTypeNetworkEdgeCut                   AuditLogEventType = "network_edge_cut"
+	AuditLogEventTypeNetworkEdgeRestored              AuditLogEventType = "network_edge_restored"
+	AuditLogEventTypeVolumeLifecycle                  AuditLogEventType = "volume_lifecycle"
+	AuditLogEventTypePortForward                      AuditLogEventType = "port_forward"
+	AuditLogEventTypePlatformUplinkEvent              AuditLogEventType = "platform_uplink_event"
+	AuditLogEventTypeServiceAccountCredentialsIssued  AuditLogEventType = "service_account_credentials_issued"
+	AuditLogEventTypeRedTeamRepositoryRegistered      AuditLogEventType = "red_team_repository_registered"
+	AuditLogEventTypeRedTeamRunRequested              AuditLogEventType = "red_team_run_requested"
+	AuditLogEventTypeRedTeamRunCancelled              AuditLogEventType = "red_team_run_cancelled"
+	AuditLogEventTypeRedTeamFindingTriaged            AuditLogEventType = "red_team_finding_triaged"
+	AuditLogEventTypeRedTeamFindingsExported          AuditLogEventType = "red_team_findings_exported"
+	AuditLogEventTypeRedTeamFindingHandedOff          AuditLogEventType = "red_team_finding_handed_off"
+	AuditLogEventTypeRedTeamSettingsChanged           AuditLogEventType = "red_team_settings_changed"
+	AuditLogEventTypeRedTeamScheduleDisabled          AuditLogEventType = "red_team_schedule_disabled"
+	AuditLogEventTypeBucketCreated                    AuditLogEventType = "bucket_created"
+	AuditLogEventTypeBucketObjectLockUpdated          AuditLogEventType = "bucket_object_lock_updated"
+	AuditLogEventTypeBucketLifecycleUpdated           AuditLogEventType = "bucket_lifecycle_updated"
+	AuditLogEventTypeSftpExposureChanged              AuditLogEventType = "sftp_exposure_changed"
+	AuditLogEventTypeSftpAccountCreated               AuditLogEventType = "sftp_account_created"
+	AuditLogEventTypeSftpAccountDeleted               AuditLogEventType = "sftp_account_deleted"
+	AuditLogEventTypeSftpAccountUpdated               AuditLogEventType = "sftp_account_updated"
+	AuditLogEventTypeSftpKeyAdded                     AuditLogEventType = "sftp_key_added"
+	AuditLogEventTypeSftpKeyRevoked                   AuditLogEventType = "sftp_key_revoked"
+	AuditLogEventTypeVirtualDesktopSession            AuditLogEventType = "virtual_desktop_session"
+	AuditLogEventTypeAccessRequestCreated             AuditLogEventType = "access_request_created"
+	AuditLogEventTypeAccessRequestApproved            AuditLogEventType = "access_request_approved"
+	AuditLogEventTypeAccessRequestApprovalInvalidated AuditLogEventType = "access_request_approval_invalidated"
+	AuditLogEventTypeAccessRequestRejected            AuditLogEventType = "access_request_rejected"
+	AuditLogEventTypeAccessRequestCancelled           AuditLogEventType = "access_request_cancelled"
+	AuditLogEventTypeAccessRequestExpired             AuditLogEventType = "access_request_expired"
+	AuditLogEventTypeAccessRequestApplied             AuditLogEventType = "access_request_applied"
+	AuditLogEventTypeAccessRequestApplyFailed         AuditLogEventType = "access_request_apply_failed"
+	AuditLogEventTypeAccessRequestRetried             AuditLogEventType = "access_request_retried"
+	AuditLogEventTypeAccessRequestEscalated           AuditLogEventType = "access_request_escalated"
+	AuditLogEventTypeAccessRequestPlatformApproved    AuditLogEventType = "access_request_platform_approved"
+	AuditLogEventTypeApprovalRuleChanged              AuditLogEventType = "approval_rule_changed"
+	AuditLogEventTypeTemporaryGrantExpired            AuditLogEventType = "temporary_grant_expired"
+	AuditLogEventTypeDirectAccessChangeBypassedRule   AuditLogEventType = "direct_access_change_bypassed_rule"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -71,6 +93,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeS3GatewayGateDenied,
 	AuditLogEventTypeS3GatewayAccessSummary,
 	AuditLogEventTypeS3GatewayDelegated,
+	AuditLogEventTypeSftpSession,
 	AuditLogEventTypePlatformAdminAction,
 	AuditLogEventTypeRuntimeSecurityAlert,
 	AuditLogEventTypeTrinoQueryCompleted,
@@ -108,6 +131,27 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeBucketCreated,
 	AuditLogEventTypeBucketObjectLockUpdated,
 	AuditLogEventTypeBucketLifecycleUpdated,
+	AuditLogEventTypeSftpExposureChanged,
+	AuditLogEventTypeSftpAccountCreated,
+	AuditLogEventTypeSftpAccountDeleted,
+	AuditLogEventTypeSftpAccountUpdated,
+	AuditLogEventTypeSftpKeyAdded,
+	AuditLogEventTypeSftpKeyRevoked,
+	AuditLogEventTypeVirtualDesktopSession,
+	AuditLogEventTypeAccessRequestCreated,
+	AuditLogEventTypeAccessRequestApproved,
+	AuditLogEventTypeAccessRequestApprovalInvalidated,
+	AuditLogEventTypeAccessRequestRejected,
+	AuditLogEventTypeAccessRequestCancelled,
+	AuditLogEventTypeAccessRequestExpired,
+	AuditLogEventTypeAccessRequestApplied,
+	AuditLogEventTypeAccessRequestApplyFailed,
+	AuditLogEventTypeAccessRequestRetried,
+	AuditLogEventTypeAccessRequestEscalated,
+	AuditLogEventTypeAccessRequestPlatformApproved,
+	AuditLogEventTypeApprovalRuleChanged,
+	AuditLogEventTypeTemporaryGrantExpired,
+	AuditLogEventTypeDirectAccessChangeBypassedRule,
 }
 
 // String returns the wire representation of the value.

@@ -4,6 +4,9 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ModelUsage {
+    /// Seconds of audio this model transcribed in the window.
+    pub audio_seconds: i64,
+
     /// Decisions this model answered in the window.
     pub decisions: i64,
 
@@ -23,6 +26,7 @@ impl ModelUsage {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
+        audio_seconds: i64,
         decisions: i64,
         input_tokens: i64,
         model: impl Into<String>,
@@ -30,6 +34,7 @@ impl ModelUsage {
         request_count: i64,
     ) -> Self {
         Self {
+            audio_seconds,
             decisions,
             input_tokens,
             model: model.into(),
@@ -43,18 +48,20 @@ impl ModelUsage {
 impl crate::models::codec::Decode for ModelUsage {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("decisions")?;
-        let field_1 = fields.required("input_tokens")?;
-        let field_2 = fields.required("model")?;
-        let field_3 = fields.required("output_tokens")?;
-        let field_4 = fields.required("request_count")?;
+        let field_0 = fields.required("audio_seconds")?;
+        let field_1 = fields.required("decisions")?;
+        let field_2 = fields.required("input_tokens")?;
+        let field_3 = fields.required("model")?;
+        let field_4 = fields.required("output_tokens")?;
+        let field_5 = fields.required("request_count")?;
         let rest = fields.rest()?;
         Ok(Self {
-            decisions: field_0,
-            input_tokens: field_1,
-            model: field_2,
-            output_tokens: field_3,
-            request_count: field_4,
+            audio_seconds: field_0,
+            decisions: field_1,
+            input_tokens: field_2,
+            model: field_3,
+            output_tokens: field_4,
+            request_count: field_5,
             extra: rest,
         })
     }
@@ -65,6 +72,7 @@ impl crate::models::codec::Encode for ModelUsage {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        out.put("audio_seconds", &self.audio_seconds)?;
         out.put("decisions", &self.decisions)?;
         out.put("input_tokens", &self.input_tokens)?;
         out.put("model", &self.model)?;

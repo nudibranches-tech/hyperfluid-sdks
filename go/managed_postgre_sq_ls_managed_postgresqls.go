@@ -24,6 +24,11 @@ type ManagedPostgreSqLsManagedPostgresqls struct {
 	client *Client
 }
 
+// Crd returns the crd API.
+func (a *ManagedPostgreSqLsManagedPostgresqls) Crd() *ManagedPostgreSqLsManagedPostgresqlsCrd {
+	return &ManagedPostgreSqLsManagedPostgresqlsCrd{client: a.client}
+}
+
 // Extensions returns the extensions API.
 func (a *ManagedPostgreSqLsManagedPostgresqls) Extensions() *ManagedPostgreSqLsManagedPostgresqlsExtensions {
 	return &ManagedPostgreSqLsManagedPostgresqlsExtensions{client: a.client}
@@ -44,54 +49,6 @@ func (a *ManagedPostgreSqLsManagedPostgresqls) Retrieve(ctx context.Context, org
 		return nil, err
 	}
 	return &out, nil
-}
-
-// RetrieveCrd sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd.
-func (a *ManagedPostgreSqLsManagedPostgresqls) RetrieveCrd(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) (*ManagedPostgresqlCrdSpecResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out ManagedPostgresqlCrdSpecResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteCrd sends DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd.
-func (a *ManagedPostgreSqLsManagedPostgresqls) DeleteCrd(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// UpdateCrd sends PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd.
-func (a *ManagedPostgreSqLsManagedPostgresqls) UpdateCrd(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, patchManagedPostgresqlCrdRequestBody PatchManagedPostgresqlCrdRequestBody, opts ...RequestOption) error {
-	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"422": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(patchManagedPostgresqlCrdRequestBody)
-	return a.client.execute(ctx, req, nil)
 }
 
 // ListLogs sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs and streams its events.

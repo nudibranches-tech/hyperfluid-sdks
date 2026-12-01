@@ -13,7 +13,8 @@ type BifrostEventsResponse struct {
 	// Opaque cursor for the next page; `None` when this was the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
-	Range MetricsRange `json:"range"`
+	// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+	Range string `json:"range"`
 
 	Start int64 `json:"start"`
 

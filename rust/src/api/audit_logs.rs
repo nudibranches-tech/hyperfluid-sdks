@@ -207,6 +207,14 @@ pub struct AuditLogsGetAuditLogHandlerOptions {
     pub service_account_id: Option<uuid::Uuid>,
     /// Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
     pub platform: Option<bool>,
+    /// Only rows of this event type; any type but `data_dock_opa_evaluation` excludes query rows
+    pub event_type: Option<AuditLogEventType>,
+    /// Only object-storage gateway decisions served over this protocol (`s3` or `sftp`)
+    pub protocol: Option<AuditLogProtocol>,
+    /// Only SFTP session events and SFTP decisions of this login (as recorded, verified or not); empty is a 400
+    pub login: Option<String>,
+    /// Only SFTP session events and SFTP decisions of this session; empty is a 400
+    pub session_id: Option<String>,
     /// Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
     pub from: Option<String>,
     /// End of the time window (ISO 8601)
@@ -227,6 +235,10 @@ impl AuditLogsGetAuditLogHandlerOptions {
             user_id: None,
             service_account_id: None,
             platform: None,
+            event_type: None,
+            protocol: None,
+            login: None,
+            session_id: None,
             from: None,
             to: None,
             cursor: None,
@@ -301,6 +313,62 @@ impl AuditLogsGetAuditLogHandlerOptions {
     #[must_use]
     pub fn maybe_platform(mut self, platform: Option<bool>) -> Self {
         self.platform = platform;
+        self
+    }
+
+    /// Sets the `event_type` query parameter.
+    #[must_use]
+    pub fn event_type(mut self, event_type: impl Into<AuditLogEventType>) -> Self {
+        self.event_type = Some(event_type.into());
+        self
+    }
+
+    /// Sets the `event_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_event_type(mut self, event_type: Option<AuditLogEventType>) -> Self {
+        self.event_type = event_type;
+        self
+    }
+
+    /// Sets the `protocol` query parameter.
+    #[must_use]
+    pub fn protocol(mut self, protocol: impl Into<AuditLogProtocol>) -> Self {
+        self.protocol = Some(protocol.into());
+        self
+    }
+
+    /// Sets the `protocol` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_protocol(mut self, protocol: Option<AuditLogProtocol>) -> Self {
+        self.protocol = protocol;
+        self
+    }
+
+    /// Sets the `login` query parameter.
+    #[must_use]
+    pub fn login(mut self, login: impl Into<String>) -> Self {
+        self.login = Some(login.into());
+        self
+    }
+
+    /// Sets the `login` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_login(mut self, login: Option<String>) -> Self {
+        self.login = login;
+        self
+    }
+
+    /// Sets the `session_id` query parameter.
+    #[must_use]
+    pub fn session_id(mut self, session_id: impl Into<String>) -> Self {
+        self.session_id = Some(session_id.into());
+        self
+    }
+
+    /// Sets the `session_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_session_id(mut self, session_id: Option<String>) -> Self {
+        self.session_id = session_id;
         self
     }
 
@@ -579,6 +647,10 @@ impl AuditLogs {
             user_id,
             service_account_id,
             platform,
+            event_type,
+            protocol,
+            login,
+            session_id,
             from,
             to,
             cursor,
@@ -595,6 +667,10 @@ impl AuditLogs {
         .with_optional_query_param("user_id", user_id)
         .with_optional_query_param("service_account_id", service_account_id)
         .with_optional_query_param("platform", platform)
+        .with_optional_query_param("event_type", event_type)
+        .with_optional_query_param("protocol", protocol)
+        .with_optional_query_param("login", login)
+        .with_optional_query_param("session_id", session_id)
         .with_optional_query_param("from", from)
         .with_optional_query_param("to", to)
         .with_optional_query_param("cursor", cursor)

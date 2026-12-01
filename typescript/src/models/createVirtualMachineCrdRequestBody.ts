@@ -8,6 +8,10 @@ import {
   decodeString,
 } from "../decode.js";
 import {
+  type CreateVirtualMachineDesktopBody,
+  CreateVirtualMachineDesktopBodySerializer,
+} from "./createVirtualMachineDesktopBody.js";
+import {
   type VirtualMachinePortDto,
   VirtualMachinePortDtoSerializer,
 } from "./virtualMachinePortDto.js";
@@ -21,6 +25,7 @@ export interface CreateVirtualMachineCrdRequestBody {
   cpu: string;
   /** Optional description (DB-only). */
   description?: string | null | undefined;
+  desktop?: CreateVirtualMachineDesktopBody | null | undefined;
   /** Root disk size, e.g. "40Gi". */
   disk: string;
   /** Object key of an enabled image of that source, from the image catalog. */
@@ -43,11 +48,26 @@ export interface CreateVirtualMachineCrdRequestBody {
    */
   networkPorts?: VirtualMachinePortDto[] | null | undefined;
   /**
+   * The placement group to run in (ADR-0070), `shared-pool` included.
+   * Absent takes the defaults, resolved by the platform when the VM is
+   * created and never written into the VM. A group that does not exist or
+   * that the organization may not use is refused with 422
+   * `PLACEMENT_GROUP_NOT_USABLE`; a root disk that could only land on
+   * storage not serving the group with 422 `STORAGE_NOT_SERVING`.
+   */
+  placementGroup?: string | null | undefined;
+  /**
    * Turn port forwarding on for this VM (ADR-0062). Absent writes nothing
    * into the spec, which reads as off. `true` is refused with 403
    * `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
    */
   portForward?: boolean | null | undefined;
+  /**
+   * The volume backend of the root disk. Absent lets the platform choose
+   * (the environment, organization or platform default, else the cluster's
+   * default storage class). Fixed at creation.
+   */
+  rootDiskVolumeBackend?: string | null | undefined;
   /** Whether the VM should be running after creation. */
   running?: boolean | undefined;
   /** User-defined tags (DB-only). */
@@ -68,13 +88,16 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
       ...extraProperties(json, [
         "cpu",
         "description",
+        "desktop",
         "disk",
         "image_key",
         "image_source_ref",
         "memory",
         "name",
         "network_ports",
+        "placement_group",
         "port_forward",
+        "root_disk_volume_backend",
         "running",
         "tags",
         "user_data_secret_name",
@@ -85,6 +108,13 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      desktop:
+        json["desktop"] != null
+          ? CreateVirtualMachineDesktopBodySerializer.parse(
+              json["desktop"],
+              decodePath(path, "desktop")
+            )
+          : json["desktop"],
       disk: decodeString(json["disk"], path, "disk"),
       imageKey: decodeString(json["image_key"], path, "image_key"),
       imageSourceRef: decodeString(json["image_source_ref"], path, "image_source_ref"),
@@ -100,10 +130,22 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
                 VirtualMachinePortDtoSerializer.parse(item, decodePath(p, i))
             )
           : json["network_ports"],
+      placementGroup:
+        json["placement_group"] != null
+          ? decodeString(json["placement_group"], path, "placement_group")
+          : json["placement_group"],
       portForward:
         json["port_forward"] != null
           ? decodeBoolean(json["port_forward"], path, "port_forward")
           : json["port_forward"],
+      rootDiskVolumeBackend:
+        json["root_disk_volume_backend"] != null
+          ? decodeString(
+              json["root_disk_volume_backend"],
+              path,
+              "root_disk_volume_backend"
+            )
+          : json["root_disk_volume_backend"],
       running:
         json["running"] != null
           ? decodeBoolean(json["running"], path, "running")
@@ -133,13 +175,16 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
       ...extraProperties(value, [
         "cpu",
         "description",
+        "desktop",
         "disk",
         "imageKey",
         "imageSourceRef",
         "memory",
         "name",
         "networkPorts",
+        "placementGroup",
         "portForward",
+        "rootDiskVolumeBackend",
         "running",
         "tags",
         "userDataSecretName",
@@ -147,6 +192,10 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
       ]),
       cpu: value.cpu,
       description: value.description,
+      desktop:
+        value.desktop != null
+          ? CreateVirtualMachineDesktopBodySerializer.serialize(value.desktop)
+          : value.desktop,
       disk: value.disk,
       image_key: value.imageKey,
       image_source_ref: value.imageSourceRef,
@@ -158,7 +207,9 @@ export const CreateVirtualMachineCrdRequestBodySerializer = {
               VirtualMachinePortDtoSerializer.serialize(item)
             )
           : value.networkPorts,
+      placement_group: value.placementGroup,
       port_forward: value.portForward,
+      root_disk_volume_backend: value.rootDiskVolumeBackend,
       running: value.running,
       tags: value.tags,
       user_data_secret_name: value.userDataSecretName,

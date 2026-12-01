@@ -4,8 +4,44 @@ from __future__ import annotations
 import typing as t
 
 from ..serialization import Discriminator, UnknownVariant
+from .audit_log_event_access_request_applied_variant import (
+    AuditLogEventAccessRequestAppliedVariant,
+)
+from .audit_log_event_access_request_apply_failed_variant import (
+    AuditLogEventAccessRequestApplyFailedVariant,
+)
+from .audit_log_event_access_request_approval_invalidated_variant import (
+    AuditLogEventAccessRequestApprovalInvalidatedVariant,
+)
+from .audit_log_event_access_request_approved_variant import (
+    AuditLogEventAccessRequestApprovedVariant,
+)
+from .audit_log_event_access_request_cancelled_variant import (
+    AuditLogEventAccessRequestCancelledVariant,
+)
+from .audit_log_event_access_request_created_variant import (
+    AuditLogEventAccessRequestCreatedVariant,
+)
+from .audit_log_event_access_request_escalated_variant import (
+    AuditLogEventAccessRequestEscalatedVariant,
+)
+from .audit_log_event_access_request_expired_variant import (
+    AuditLogEventAccessRequestExpiredVariant,
+)
+from .audit_log_event_access_request_platform_approved_variant import (
+    AuditLogEventAccessRequestPlatformApprovedVariant,
+)
+from .audit_log_event_access_request_rejected_variant import (
+    AuditLogEventAccessRequestRejectedVariant,
+)
+from .audit_log_event_access_request_retried_variant import (
+    AuditLogEventAccessRequestRetriedVariant,
+)
 from .audit_log_event_ai_agent_matrix_relogin_requested_variant import (
     AuditLogEventAiAgentMatrixReloginRequestedVariant,
+)
+from .audit_log_event_approval_rule_changed_variant import (
+    AuditLogEventApprovalRuleChangedVariant,
 )
 from .audit_log_event_authz_break_glass_used_variant import (
     AuditLogEventAuthzBreakGlassUsedVariant,
@@ -28,6 +64,9 @@ from .audit_log_event_container_app_image_synced_variant import (
 )
 from .audit_log_event_data_dock_opa_evaluation_variant import (
     AuditLogEventDataDockOpaEvaluationVariant,
+)
+from .audit_log_event_direct_access_change_bypassed_rule_variant import (
+    AuditLogEventDirectAccessChangeBypassedRuleVariant,
 )
 from .audit_log_event_managed_postgresql_import_created_variant import (
     AuditLogEventManagedPostgresqlImportCreatedVariant,
@@ -112,8 +151,29 @@ from .audit_log_event_service_link_created_variant import (
 from .audit_log_event_service_link_deleted_variant import (
     AuditLogEventServiceLinkDeletedVariant,
 )
+from .audit_log_event_sftp_account_created_variant import (
+    AuditLogEventSftpAccountCreatedVariant,
+)
+from .audit_log_event_sftp_account_deleted_variant import (
+    AuditLogEventSftpAccountDeletedVariant,
+)
+from .audit_log_event_sftp_account_updated_variant import (
+    AuditLogEventSftpAccountUpdatedVariant,
+)
+from .audit_log_event_sftp_exposure_changed_variant import (
+    AuditLogEventSftpExposureChangedVariant,
+)
+from .audit_log_event_sftp_key_added_variant import AuditLogEventSftpKeyAddedVariant
+from .audit_log_event_sftp_key_revoked_variant import AuditLogEventSftpKeyRevokedVariant
+from .audit_log_event_sftp_session_variant import AuditLogEventSftpSessionVariant
+from .audit_log_event_temporary_grant_expired_variant import (
+    AuditLogEventTemporaryGrantExpiredVariant,
+)
 from .audit_log_event_trino_query_completed_variant import (
     AuditLogEventTrinoQueryCompletedVariant,
+)
+from .audit_log_event_virtual_desktop_session_variant import (
+    AuditLogEventVirtualDesktopSessionVariant,
 )
 from .audit_log_event_virtual_machine_console_session_variant import (
     AuditLogEventVirtualMachineConsoleSessionVariant,
@@ -149,6 +209,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventS3GatewayGateDeniedVariant
     | AuditLogEventS3GatewayAccessSummaryVariant
     | AuditLogEventS3GatewayDelegatedVariant
+    | AuditLogEventSftpSessionVariant
     | AuditLogEventAuthzOrganizationPolicyRevokedVariant
     | AuditLogEventAuthzBreakGlassUsedVariant
     | AuditLogEventPlatformAdminActionVariant
@@ -188,6 +249,27 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventBucketCreatedVariant
     | AuditLogEventBucketObjectLockUpdatedVariant
     | AuditLogEventBucketLifecycleUpdatedVariant
+    | AuditLogEventSftpExposureChangedVariant
+    | AuditLogEventSftpAccountCreatedVariant
+    | AuditLogEventSftpAccountDeletedVariant
+    | AuditLogEventSftpAccountUpdatedVariant
+    | AuditLogEventSftpKeyAddedVariant
+    | AuditLogEventSftpKeyRevokedVariant
+    | AuditLogEventVirtualDesktopSessionVariant
+    | AuditLogEventAccessRequestCreatedVariant
+    | AuditLogEventAccessRequestApprovedVariant
+    | AuditLogEventAccessRequestApprovalInvalidatedVariant
+    | AuditLogEventAccessRequestRejectedVariant
+    | AuditLogEventAccessRequestCancelledVariant
+    | AuditLogEventAccessRequestExpiredVariant
+    | AuditLogEventAccessRequestAppliedVariant
+    | AuditLogEventAccessRequestApplyFailedVariant
+    | AuditLogEventAccessRequestRetriedVariant
+    | AuditLogEventAccessRequestEscalatedVariant
+    | AuditLogEventAccessRequestPlatformApprovedVariant
+    | AuditLogEventApprovalRuleChangedVariant
+    | AuditLogEventTemporaryGrantExpiredVariant
+    | AuditLogEventDirectAccessChangeBypassedRuleVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -200,6 +282,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "s3_gateway_gate_denied": AuditLogEventS3GatewayGateDeniedVariant,
             "s3_gateway_access_summary": AuditLogEventS3GatewayAccessSummaryVariant,
             "s3_gateway_delegated": AuditLogEventS3GatewayDelegatedVariant,
+            "sftp_session": AuditLogEventSftpSessionVariant,
             "authz_organization_policy_revoked": AuditLogEventAuthzOrganizationPolicyRevokedVariant,
             "authz_break_glass_used": AuditLogEventAuthzBreakGlassUsedVariant,
             "platform_admin_action": AuditLogEventPlatformAdminActionVariant,
@@ -239,6 +322,27 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "bucket_created": AuditLogEventBucketCreatedVariant,
             "bucket_object_lock_updated": AuditLogEventBucketObjectLockUpdatedVariant,
             "bucket_lifecycle_updated": AuditLogEventBucketLifecycleUpdatedVariant,
+            "sftp_exposure_changed": AuditLogEventSftpExposureChangedVariant,
+            "sftp_account_created": AuditLogEventSftpAccountCreatedVariant,
+            "sftp_account_deleted": AuditLogEventSftpAccountDeletedVariant,
+            "sftp_account_updated": AuditLogEventSftpAccountUpdatedVariant,
+            "sftp_key_added": AuditLogEventSftpKeyAddedVariant,
+            "sftp_key_revoked": AuditLogEventSftpKeyRevokedVariant,
+            "virtual_desktop_session": AuditLogEventVirtualDesktopSessionVariant,
+            "access_request_created": AuditLogEventAccessRequestCreatedVariant,
+            "access_request_approved": AuditLogEventAccessRequestApprovedVariant,
+            "access_request_approval_invalidated": AuditLogEventAccessRequestApprovalInvalidatedVariant,
+            "access_request_rejected": AuditLogEventAccessRequestRejectedVariant,
+            "access_request_cancelled": AuditLogEventAccessRequestCancelledVariant,
+            "access_request_expired": AuditLogEventAccessRequestExpiredVariant,
+            "access_request_applied": AuditLogEventAccessRequestAppliedVariant,
+            "access_request_apply_failed": AuditLogEventAccessRequestApplyFailedVariant,
+            "access_request_retried": AuditLogEventAccessRequestRetriedVariant,
+            "access_request_escalated": AuditLogEventAccessRequestEscalatedVariant,
+            "access_request_platform_approved": AuditLogEventAccessRequestPlatformApprovedVariant,
+            "approval_rule_changed": AuditLogEventApprovalRuleChangedVariant,
+            "temporary_grant_expired": AuditLogEventTemporaryGrantExpiredVariant,
+            "direct_access_change_bypassed_rule": AuditLogEventDirectAccessChangeBypassedRuleVariant,
         },
     ),
 ]

@@ -104,6 +104,14 @@ export interface SharedModelResponse {
   /** Flavor-only: whether the active target advertises tool calling. */
   toolCalling?: boolean | null | undefined;
   /**
+   * Price of one second of transcribed audio in micro-credits, as the
+   * gateway bills it: the serving's own price, else the gateway default.
+   * `null` on every row that is not a transcription model, and on a
+   * transcription row of a gateway that predates the field. `0` is a price:
+   * it means the model is free, not that none applies.
+   */
+  transcriptionPriceMicroCreditsPerSecond?: number | null | undefined;
+  /**
    * Free-text detail for an administrator, when the platform has something
    * specific to add beyond the code. `null` unless the gateway filled it in.
    */
@@ -141,6 +149,7 @@ export const SharedModelResponseSerializer = {
         "servable",
         "served_model_name",
         "tool_calling",
+        "transcription_price_micro_credits_per_second",
         "unservable_detail",
         "unservable_reason",
       ]),
@@ -206,6 +215,14 @@ export const SharedModelResponseSerializer = {
         json["tool_calling"] != null
           ? decodeBoolean(json["tool_calling"], path, "tool_calling")
           : json["tool_calling"],
+      transcriptionPriceMicroCreditsPerSecond:
+        json["transcription_price_micro_credits_per_second"] != null
+          ? decodeInteger(
+              json["transcription_price_micro_credits_per_second"],
+              path,
+              "transcription_price_micro_credits_per_second"
+            )
+          : json["transcription_price_micro_credits_per_second"],
       unservableDetail:
         json["unservable_detail"] != null
           ? decodeString(json["unservable_detail"], path, "unservable_detail")
@@ -239,6 +256,7 @@ export const SharedModelResponseSerializer = {
         "servable",
         "servedModelName",
         "toolCalling",
+        "transcriptionPriceMicroCreditsPerSecond",
         "unservableDetail",
         "unservableReason",
       ]),
@@ -269,6 +287,8 @@ export const SharedModelResponseSerializer = {
       servable: value.servable,
       served_model_name: value.servedModelName,
       tool_calling: value.toolCalling,
+      transcription_price_micro_credits_per_second:
+        value.transcriptionPriceMicroCreditsPerSecond,
       unservable_detail: value.unservableDetail,
       unservable_reason: value.unservableReason,
     };

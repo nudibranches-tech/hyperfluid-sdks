@@ -70,6 +70,26 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<PitrRequest?>))]
     public MaybeUnset<PitrRequest?> Pitr { get; init; }
 
+    /// <summary>The <c>placement</c> property.</summary>
+    [JsonPropertyName("placement")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<PlacementEditDto?>))]
+    public MaybeUnset<PlacementEditDto?> Placement { get; init; }
+
+    /// <summary>
+    /// ADR-0062: <c>true</c> lets principals holding
+    /// <c>managed_postgresql:port_forward</c> on this database open
+    /// <c>hfctl port-forward</c> tunnels to its PostgreSQL port; <c>false</c> turns it
+    /// off (written to the resource as <c>false</c>). <c>None</c> leaves it unchanged.
+    /// <c>true</c> is refused with 403 <c>PORT_FORWARD_DISABLED</c> while the platform
+    /// administrator keeps the <c>managed_postgresql_port_forward</c> security rule
+    /// off; <c>false</c> is always accepted.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> PortForward { get; init; }
+
     /// <summary>
     /// Storage capacity in GB (1-30)
     /// </summary>
@@ -103,6 +123,8 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
         && global::Hyperfluid.Equality.Equal(NodeTier, other.NodeTier)
         && global::Hyperfluid.Equality.Equal(Pitr, other.Pitr)
+        && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(StorageCapacity, other.StorageCapacity)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -119,6 +141,8 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));
         hash.Add(global::Hyperfluid.Equality.Hash(NodeTier));
         hash.Add(global::Hyperfluid.Equality.Hash(Pitr));
+        hash.Add(global::Hyperfluid.Equality.Hash(Placement));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageCapacity));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

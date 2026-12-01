@@ -24,11 +24,18 @@ export interface S3GatewayDecisionLog {
   deniedKeys: string[];
   /** The subset of `versions` a multi-delete's policy refused. */
   deniedVersions?: S3VersionedKey[] | undefined;
+  /** `gateway.session.login`: the login of the SFTP session the decision belongs to. */
+  login?: string | null | undefined;
   object?: string | null | undefined;
   obligations: { [key: string]: unknown };
   organizationId: string;
   outcome: string;
   prefix?: string | null | undefined;
+  /**
+   * `input.request.protocol`: `sftp` for a decision of the SFTP front; on an S3
+   * record `s3`, or absent from a gateway that predates the SFTP front.
+   */
+  protocol?: string | null | undefined;
   reason: string;
   /**
    * The Object Lock state the request asked for (`mode`, `retain_until`,
@@ -37,6 +44,10 @@ export interface S3GatewayDecisionLog {
    * lock headers, so the record names the hold or the period.
    */
   requestedRetention?: { [key: string]: unknown } | null | undefined;
+  /** `gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows. */
+  sessionId?: string | null | undefined;
+  /** `gateway.session.sftp_op`: the SFTP request (`OPEN`, `RENAME`…). */
+  sftpOp?: string | null | undefined;
   spanId?: string | null | undefined;
   subject: string;
   tenant: string;
@@ -62,13 +73,17 @@ export const S3GatewayDecisionLogSerializer = {
         "delete_keys",
         "denied_keys",
         "denied_versions",
+        "login",
         "object",
         "obligations",
         "organization_id",
         "outcome",
         "prefix",
+        "protocol",
         "reason",
         "requested_retention",
+        "session_id",
+        "sftp_op",
         "span_id",
         "subject",
         "tenant",
@@ -114,6 +129,10 @@ export const S3GatewayDecisionLogSerializer = {
                 S3VersionedKeySerializer.parse(item, decodePath(p, i))
             )
           : undefined,
+      login:
+        json["login"] != null
+          ? decodeString(json["login"], path, "login")
+          : json["login"],
       object:
         json["object"] != null
           ? decodeString(json["object"], path, "object")
@@ -130,6 +149,10 @@ export const S3GatewayDecisionLogSerializer = {
         json["prefix"] != null
           ? decodeString(json["prefix"], path, "prefix")
           : json["prefix"],
+      protocol:
+        json["protocol"] != null
+          ? decodeString(json["protocol"], path, "protocol")
+          : json["protocol"],
       reason: decodeString(json["reason"], path, "reason"),
       requestedRetention:
         json["requested_retention"] != null
@@ -140,6 +163,14 @@ export const S3GatewayDecisionLogSerializer = {
               (entry: any) => entry
             )
           : json["requested_retention"],
+      sessionId:
+        json["session_id"] != null
+          ? decodeString(json["session_id"], path, "session_id")
+          : json["session_id"],
+      sftpOp:
+        json["sftp_op"] != null
+          ? decodeString(json["sftp_op"], path, "sftp_op")
+          : json["sftp_op"],
       spanId:
         json["span_id"] != null
           ? decodeString(json["span_id"], path, "span_id")
@@ -177,13 +208,17 @@ export const S3GatewayDecisionLogSerializer = {
         "deleteKeys",
         "deniedKeys",
         "deniedVersions",
+        "login",
         "object",
         "obligations",
         "organizationId",
         "outcome",
         "prefix",
+        "protocol",
         "reason",
         "requestedRetention",
+        "sessionId",
+        "sftpOp",
         "spanId",
         "subject",
         "tenant",
@@ -206,13 +241,17 @@ export const S3GatewayDecisionLogSerializer = {
               S3VersionedKeySerializer.serialize(item)
             )
           : undefined,
+      login: value.login,
       object: value.object,
       obligations: value.obligations,
       organization_id: value.organizationId,
       outcome: value.outcome,
       prefix: value.prefix,
+      protocol: value.protocol,
       reason: value.reason,
       requested_retention: value.requestedRetention,
+      session_id: value.sessionId,
+      sftp_op: value.sftpOp,
       span_id: value.spanId,
       subject: value.subject,
       tenant: value.tenant,

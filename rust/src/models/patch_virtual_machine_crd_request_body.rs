@@ -1,5 +1,8 @@
 // this file is @generated
-use super::virtual_machine_port_dto::VirtualMachinePortDto;
+use super::{
+    placement_edit_dto::PlacementEditDto, virtual_machine_port_dto::VirtualMachinePortDto,
+    volume_backup_input::VolumeBackupInput,
+};
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchVirtualMachineCrdRequestBody {
@@ -11,6 +14,8 @@ pub struct PatchVirtualMachineCrdRequestBody {
     /// declaration untouched; an empty list closes every port. Takes effect
     /// within seconds, without a restart.
     pub network_ports: Option<Option<Vec<VirtualMachinePortDto>>>,
+
+    pub placement: Option<Option<PlacementEditDto>>,
 
     /// Turn port forwarding on (`true`) or off (`false`) for this VM
     /// (ADR-0062). Absent leaves it untouched. `true` is refused with 403
@@ -27,6 +32,8 @@ pub struct PatchVirtualMachineCrdRequestBody {
     /// User-defined tags (DB-only, not stored in CRD).
     pub tags: Option<Option<Vec<String>>>,
 
+    pub volume_backup: Option<Option<VolumeBackupInput>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -38,10 +45,12 @@ impl PatchVirtualMachineCrdRequestBody {
         Self {
             description: None,
             network_ports: None,
+            placement: None,
             port_forward: None,
             remove_install_media: None,
             running: None,
             tags: None,
+            volume_backup: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -71,6 +80,20 @@ impl PatchVirtualMachineCrdRequestBody {
     #[must_use]
     pub fn clear_network_ports(mut self) -> Self {
         self.network_ports = Some(None);
+        self
+    }
+
+    /// Sets `placement`.
+    #[must_use]
+    pub fn placement(mut self, placement: impl Into<PlacementEditDto>) -> Self {
+        self.placement = Some(Some(placement.into()));
+        self
+    }
+
+    /// Sends `placement` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_placement(mut self) -> Self {
+        self.placement = Some(None);
         self
     }
 
@@ -129,6 +152,20 @@ impl PatchVirtualMachineCrdRequestBody {
         self.tags = Some(None);
         self
     }
+
+    /// Sets `volume_backup`.
+    #[must_use]
+    pub fn volume_backup(mut self, volume_backup: impl Into<VolumeBackupInput>) -> Self {
+        self.volume_backup = Some(Some(volume_backup.into()));
+        self
+    }
+
+    /// Sends `volume_backup` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backup(mut self) -> Self {
+        self.volume_backup = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for PatchVirtualMachineCrdRequestBody {
@@ -136,18 +173,22 @@ impl crate::models::codec::Decode for PatchVirtualMachineCrdRequestBody {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("description")?;
         let field_1 = fields.nullable("network_ports")?;
-        let field_2 = fields.nullable("port_forward")?;
-        let field_3 = fields.nullable("remove_install_media")?;
-        let field_4 = fields.nullable("running")?;
-        let field_5 = fields.nullable("tags")?;
+        let field_2 = fields.nullable("placement")?;
+        let field_3 = fields.nullable("port_forward")?;
+        let field_4 = fields.nullable("remove_install_media")?;
+        let field_5 = fields.nullable("running")?;
+        let field_6 = fields.nullable("tags")?;
+        let field_7 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
             network_ports: field_1,
-            port_forward: field_2,
-            remove_install_media: field_3,
-            running: field_4,
-            tags: field_5,
+            placement: field_2,
+            port_forward: field_3,
+            remove_install_media: field_4,
+            running: field_5,
+            tags: field_6,
+            volume_backup: field_7,
             extra: rest,
         })
     }
@@ -160,10 +201,12 @@ impl crate::models::codec::Encode for PatchVirtualMachineCrdRequestBody {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "network_ports", &self.network_ports)?;
+        crate::models::codec::put_some(out, "placement", &self.placement)?;
         crate::models::codec::put_some(out, "port_forward", &self.port_forward)?;
         crate::models::codec::put_some(out, "remove_install_media", &self.remove_install_media)?;
         crate::models::codec::put_some(out, "running", &self.running)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::put_some(out, "volume_backup", &self.volume_backup)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

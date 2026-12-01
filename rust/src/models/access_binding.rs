@@ -11,6 +11,9 @@ pub struct AccessBinding {
     /// `"allow"` | `"deny"`.
     pub effect: String,
 
+    /// When set, the binding is temporary and ends at this instant.
+    pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
+
     /// The `grants` row id — pass to the delete-grant endpoint to revoke.
     pub grant_id: uuid::Uuid,
 
@@ -48,6 +51,9 @@ pub struct AccessBinding {
     /// The resource path the binding is scoped to (matches the query `scope_path`).
     pub scope_path: Option<String>,
 
+    /// The access request (ADR-0077) that produced the binding, if any.
+    pub source_request_id: Option<uuid::Uuid>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -64,6 +70,7 @@ impl AccessBinding {
     ) -> Self {
         Self {
             effect: effect.into(),
+            expires_at: None,
             grant_id,
             inherited: None,
             permission_id: None,
@@ -75,6 +82,7 @@ impl AccessBinding {
             role_id: None,
             role_name: None,
             scope_path: None,
+            source_request_id: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -84,31 +92,35 @@ impl crate::models::codec::Decode for AccessBinding {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("effect")?;
-        let field_1 = fields.required("grant_id")?;
-        let field_2 = fields.optional("inherited")?;
-        let field_3 = fields.optional("permission_id")?;
-        let field_4 = fields.optional("permission_key")?;
-        let field_5 = fields.required("principal_id")?;
-        let field_6 = fields.required("principal_name")?;
-        let field_7 = fields.required("principal_type")?;
-        let field_8 = fields.optional("resource_uuid")?;
-        let field_9 = fields.optional("role_id")?;
-        let field_10 = fields.optional("role_name")?;
-        let field_11 = fields.optional("scope_path")?;
+        let field_1 = fields.optional("expires_at")?;
+        let field_2 = fields.required("grant_id")?;
+        let field_3 = fields.optional("inherited")?;
+        let field_4 = fields.optional("permission_id")?;
+        let field_5 = fields.optional("permission_key")?;
+        let field_6 = fields.required("principal_id")?;
+        let field_7 = fields.required("principal_name")?;
+        let field_8 = fields.required("principal_type")?;
+        let field_9 = fields.optional("resource_uuid")?;
+        let field_10 = fields.optional("role_id")?;
+        let field_11 = fields.optional("role_name")?;
+        let field_12 = fields.optional("scope_path")?;
+        let field_13 = fields.optional("source_request_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             effect: field_0,
-            grant_id: field_1,
-            inherited: field_2,
-            permission_id: field_3,
-            permission_key: field_4,
-            principal_id: field_5,
-            principal_name: field_6,
-            principal_type: field_7,
-            resource_uuid: field_8,
-            role_id: field_9,
-            role_name: field_10,
-            scope_path: field_11,
+            expires_at: field_1,
+            grant_id: field_2,
+            inherited: field_3,
+            permission_id: field_4,
+            permission_key: field_5,
+            principal_id: field_6,
+            principal_name: field_7,
+            principal_type: field_8,
+            resource_uuid: field_9,
+            role_id: field_10,
+            role_name: field_11,
+            scope_path: field_12,
+            source_request_id: field_13,
             extra: rest,
         })
     }
@@ -120,6 +132,7 @@ impl crate::models::codec::Encode for AccessBinding {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("effect", &self.effect)?;
+        crate::models::codec::put_some(out, "expires_at", &self.expires_at)?;
         out.put("grant_id", &self.grant_id)?;
         crate::models::codec::put_some(out, "inherited", &self.inherited)?;
         crate::models::codec::put_some(out, "permission_id", &self.permission_id)?;
@@ -131,6 +144,7 @@ impl crate::models::codec::Encode for AccessBinding {
         crate::models::codec::put_some(out, "role_id", &self.role_id)?;
         crate::models::codec::put_some(out, "role_name", &self.role_name)?;
         crate::models::codec::put_some(out, "scope_path", &self.scope_path)?;
+        crate::models::codec::put_some(out, "source_request_id", &self.source_request_id)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

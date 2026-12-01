@@ -8,6 +8,9 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct PrincipalUsage {
+    /// Seconds of audio this principal sent in the window.
+    pub audio_seconds: i64,
+
     /// Decisions this principal asked in the window.
     pub decisions: i64,
 
@@ -33,6 +36,7 @@ impl PrincipalUsage {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
+        audio_seconds: i64,
         decisions: i64,
         input_tokens: i64,
         output_tokens: i64,
@@ -41,6 +45,7 @@ impl PrincipalUsage {
         request_count: i64,
     ) -> Self {
         Self {
+            audio_seconds,
             decisions,
             input_tokens,
             key_prefix: None,
@@ -57,24 +62,26 @@ impl PrincipalUsage {
 impl crate::models::codec::Decode for PrincipalUsage {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("decisions")?;
-        let field_1 = fields.required("input_tokens")?;
-        let field_2 = fields.optional("key_prefix")?;
-        let field_3 = fields.optional("name")?;
-        let field_4 = fields.required("output_tokens")?;
-        let field_5 = fields.required("principal_id")?;
-        let field_6 = fields.required("principal_type")?;
-        let field_7 = fields.required("request_count")?;
+        let field_0 = fields.required("audio_seconds")?;
+        let field_1 = fields.required("decisions")?;
+        let field_2 = fields.required("input_tokens")?;
+        let field_3 = fields.optional("key_prefix")?;
+        let field_4 = fields.optional("name")?;
+        let field_5 = fields.required("output_tokens")?;
+        let field_6 = fields.required("principal_id")?;
+        let field_7 = fields.required("principal_type")?;
+        let field_8 = fields.required("request_count")?;
         let rest = fields.rest()?;
         Ok(Self {
-            decisions: field_0,
-            input_tokens: field_1,
-            key_prefix: field_2,
-            name: field_3,
-            output_tokens: field_4,
-            principal_id: field_5,
-            principal_type: field_6,
-            request_count: field_7,
+            audio_seconds: field_0,
+            decisions: field_1,
+            input_tokens: field_2,
+            key_prefix: field_3,
+            name: field_4,
+            output_tokens: field_5,
+            principal_id: field_6,
+            principal_type: field_7,
+            request_count: field_8,
             extra: rest,
         })
     }
@@ -85,6 +92,7 @@ impl crate::models::codec::Encode for PrincipalUsage {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        out.put("audio_seconds", &self.audio_seconds)?;
         out.put("decisions", &self.decisions)?;
         out.put("input_tokens", &self.input_tokens)?;
         crate::models::codec::put_some(out, "key_prefix", &self.key_prefix)?;

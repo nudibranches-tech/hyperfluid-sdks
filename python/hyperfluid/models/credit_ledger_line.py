@@ -26,6 +26,10 @@ class CreditLedgerLine(BaseModel):
     """Who authorised it. `None` for machine-written spend lines, which are
     attributed by principal instead."""
 
+    audio_seconds: int | None = None
+    """Seconds of audio a transcription debit paid for (ADR-0075). `None` on
+    every other line."""
+
     completion_tokens: int | None = None
 
     decisions: int | None = None

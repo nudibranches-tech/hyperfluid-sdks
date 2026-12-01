@@ -315,6 +315,10 @@ public sealed class AuditLogsApiWithRawResponse : IAuditLogsApiWithRawResponse
         request.AddQuery("user_id", options?.UserId);
         request.AddQuery("service_account_id", options?.ServiceAccountId);
         request.AddQuery("platform", options?.Platform);
+        request.AddQuery("event_type", options?.EventType);
+        request.AddQuery("protocol", options?.Protocol);
+        request.AddQuery("login", options?.Login);
+        request.AddQuery("session_id", options?.SessionId);
         request.AddQuery("from", options?.From);
         request.AddQuery("to", options?.To);
         request.AddQuery("cursor", options?.Cursor);

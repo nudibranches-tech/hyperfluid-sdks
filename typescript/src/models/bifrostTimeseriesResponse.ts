@@ -1,18 +1,26 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type BifrostTimeseriesPointDto,
   BifrostTimeseriesPointDtoSerializer,
 } from "./bifrostTimeseriesPointDto.js";
-import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 import { type TimeseriesMetric, TimeseriesMetricSerializer } from "./timeseriesMetric.js";
 
 export interface BifrostTimeseriesResponse {
+  /** Seconds one point covers: each `ts` is the start of a bucket this long. */
+  bucketSeconds: number;
   end: number;
   metric: TimeseriesMetric | (string & {});
   points: BifrostTimeseriesPointDto[];
-  range: MetricsRange | (string & {});
+  /** The preset read (`1h`…), or `custom` for an explicit `from`/`to`. */
+  range: string;
   start: number;
 }
 
@@ -21,7 +29,15 @@ export const BifrostTimeseriesResponseSerializer = {
   parse(json: any, path = "$"): BifrostTimeseriesResponse {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["end", "metric", "points", "range", "start"]),
+      ...extraProperties(json, [
+        "bucket_seconds",
+        "end",
+        "metric",
+        "points",
+        "range",
+        "start",
+      ]),
+      bucketSeconds: decodeInteger(json["bucket_seconds"], path, "bucket_seconds"),
       end: decodeInteger(json["end"], path, "end"),
       metric: TimeseriesMetricSerializer.parse(
         json["metric"],
@@ -34,20 +50,28 @@ export const BifrostTimeseriesResponseSerializer = {
         (item: any, p: string, i: number) =>
           BifrostTimeseriesPointDtoSerializer.parse(item, decodePath(p, i))
       ),
-      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      range: decodeString(json["range"], path, "range"),
       start: decodeInteger(json["start"], path, "start"),
     };
   },
 
   serialize(value: BifrostTimeseriesResponse): any {
     return {
-      ...extraProperties(value, ["end", "metric", "points", "range", "start"]),
+      ...extraProperties(value, [
+        "bucketSeconds",
+        "end",
+        "metric",
+        "points",
+        "range",
+        "start",
+      ]),
+      bucket_seconds: value.bucketSeconds,
       end: value.end,
       metric: TimeseriesMetricSerializer.serialize(value.metric),
       points: value.points.map((item: any) =>
         BifrostTimeseriesPointDtoSerializer.serialize(item)
       ),
-      range: MetricsRangeSerializer.serialize(value.range),
+      range: value.range,
       start: value.start,
     };
   },

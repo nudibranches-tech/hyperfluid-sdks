@@ -12,7 +12,7 @@ test("api_keys.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","key_prefix":"sample","name":"sample","scopes":["sample"]}]',
+    body: '[{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}]',
   });
   await client.apiKeys.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -54,7 +54,7 @@ test("api_keys.update_rate_limits", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","key_prefix":"sample","name":"sample","scopes":["sample"]}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}',
   });
   await client.apiKeys.updateRateLimits(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

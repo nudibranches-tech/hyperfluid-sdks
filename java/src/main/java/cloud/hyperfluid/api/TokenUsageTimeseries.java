@@ -14,6 +14,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 import okhttp3.HttpUrl;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -46,7 +47,7 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -60,7 +61,7 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -73,7 +74,7 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -87,7 +88,7 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
+     * Token consumption over the window, one point per (bucket, model) — the trend chart draws a
      * series per model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -124,19 +125,27 @@ public final class TokenUsageTimeseries {
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
         }
-        UsageSource value2 = options.source().orElse(null);
+        OffsetDateTime value2 = options.from().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("source", Utils.serializeQueryParam(value2));
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
+        UsageSource value4 = options.source().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("source", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "401", "403")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ModelUsageTimePoint>>() {});
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body
@@ -149,8 +158,8 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -162,8 +171,8 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -176,8 +185,8 @@ public final class TokenUsageTimeseries {
     }
 
     /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
+     * Token consumption over the window, one point per (bucket, principal) — the trend chart draws
+     * a series per api key / service account / user.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -213,12 +222,20 @@ public final class TokenUsageTimeseries {
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
         }
-        UsageSource value2 = options.source().orElse(null);
+        OffsetDateTime value2 = options.from().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("source", Utils.serializeQueryParam(value2));
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
+        UsageSource value4 = options.source().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("source", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "401", "403")
                 .options(requestOptions)
                 .returning(new TypeReference<List<PrincipalUsageTimePoint>>() {});
     }
@@ -228,8 +245,8 @@ public final class TokenUsageTimeseries {
         private WithRawResponse() {}
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body
@@ -242,8 +259,8 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -255,8 +272,8 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -269,8 +286,8 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
+         * Token consumption over the window, one point per (bucket, model) — the trend chart draws
+         * a series per model.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -287,7 +304,7 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -302,7 +319,7 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -316,7 +333,7 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -332,7 +349,7 @@ public final class TokenUsageTimeseries {
         }
 
         /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
+         * Token consumption over the window, one point per (bucket, principal) — the trend chart
          * draws a series per api key / service account / user.
          *
          * @param organizationId the {@code organization_id} path parameter

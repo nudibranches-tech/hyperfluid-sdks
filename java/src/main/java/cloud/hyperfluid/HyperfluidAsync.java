@@ -2,6 +2,7 @@
 package cloud.hyperfluid;
 
 import cloud.hyperfluid.api.AcceptInvitationAsync;
+import cloud.hyperfluid.api.AccessRequestsAsync;
 import cloud.hyperfluid.api.AccountAsync;
 import cloud.hyperfluid.api.AgentVerdictsAsync;
 import cloud.hyperfluid.api.AiAgentsAsync;
@@ -110,6 +111,7 @@ import cloud.hyperfluid.api.OrganizationsAsync;
 import cloud.hyperfluid.api.OrgsAsync;
 import cloud.hyperfluid.api.PetiteRequeteAsync;
 import cloud.hyperfluid.api.PipelinesAsync;
+import cloud.hyperfluid.api.PlacementGroupsAsync;
 import cloud.hyperfluid.api.PostgresqlCreatePostgresqlDataContainerAsync;
 import cloud.hyperfluid.api.PostgresqlGetPostgresqlDataContainerAsync;
 import cloud.hyperfluid.api.QuotasAsync;
@@ -129,6 +131,7 @@ import cloud.hyperfluid.api.SecurityAsync;
 import cloud.hyperfluid.api.SecurityPoliciesAsync;
 import cloud.hyperfluid.api.ServiceAccountsAsync;
 import cloud.hyperfluid.api.ServiceLinksAsync;
+import cloud.hyperfluid.api.SftpAsync;
 import cloud.hyperfluid.api.SharedModelsAsync;
 import cloud.hyperfluid.api.SuperCatalogExposureHandlersAsync;
 import cloud.hyperfluid.api.SuperCatalogHandlersAsync;
@@ -145,6 +148,7 @@ import cloud.hyperfluid.api.TrinoConnectorsAsync;
 import cloud.hyperfluid.api.UnifiedCatalogAsync;
 import cloud.hyperfluid.api.UserAttributesAsync;
 import cloud.hyperfluid.api.VerifySignupRequestAsync;
+import cloud.hyperfluid.api.VirtualDesktopsAsync;
 import cloud.hyperfluid.api.VirtualMachineUsersAsync;
 import cloud.hyperfluid.api.VirtualMachinesAsync;
 import cloud.hyperfluid.api.VolumeBackendsAsync;
@@ -162,6 +166,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final Hyperfluid sync;
     private final WithRawResponse withRawResponse;
     private final AcceptInvitationAsync acceptInvitation;
+    private final AccessRequestsAsync accessRequests;
     private final AccountAsync account;
     private final AgentVerdictsAsync agentVerdicts;
     private final AiAgentsAsync aiAgents;
@@ -272,6 +277,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final OrgsAsync orgs;
     private final PetiteRequeteAsync petiteRequete;
     private final PipelinesAsync pipelines;
+    private final PlacementGroupsAsync placementGroups;
     private final PostgresqlCreatePostgresqlDataContainerAsync
             postgresqlCreatePostgresqlDataContainer;
     private final PostgresqlGetPostgresqlDataContainerAsync postgresqlGetPostgresqlDataContainer;
@@ -292,6 +298,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final SecurityPoliciesAsync securityPolicies;
     private final ServiceAccountsAsync serviceAccounts;
     private final ServiceLinksAsync serviceLinks;
+    private final SftpAsync sftp;
     private final SharedModelsAsync sharedModels;
     private final SuperCatalogExposureHandlersAsync superCatalogExposureHandlers;
     private final SuperCatalogHandlersAsync superCatalogHandlers;
@@ -308,6 +315,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final UnifiedCatalogAsync unifiedCatalog;
     private final UserAttributesAsync userAttributes;
     private final VerifySignupRequestAsync verifySignupRequest;
+    private final VirtualDesktopsAsync virtualDesktops;
     private final VirtualMachineUsersAsync virtualMachineUsers;
     private final VirtualMachinesAsync virtualMachines;
     private final VolumeBackendsAsync volumeBackends;
@@ -319,6 +327,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     HyperfluidAsync(Hyperfluid sync) {
         this.sync = sync;
         this.acceptInvitation = new AcceptInvitationAsync(sync.acceptInvitation());
+        this.accessRequests = new AccessRequestsAsync(sync.accessRequests());
         this.account = new AccountAsync(sync.account());
         this.agentVerdicts = new AgentVerdictsAsync(sync.agentVerdicts());
         this.aiAgents = new AiAgentsAsync(sync.aiAgents());
@@ -452,6 +461,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.orgs = new OrgsAsync(sync.orgs());
         this.petiteRequete = new PetiteRequeteAsync(sync.petiteRequete());
         this.pipelines = new PipelinesAsync(sync.pipelines());
+        this.placementGroups = new PlacementGroupsAsync(sync.placementGroups());
         this.postgresqlCreatePostgresqlDataContainer =
                 new PostgresqlCreatePostgresqlDataContainerAsync(
                         sync.postgresqlCreatePostgresqlDataContainer());
@@ -475,6 +485,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.securityPolicies = new SecurityPoliciesAsync(sync.securityPolicies());
         this.serviceAccounts = new ServiceAccountsAsync(sync.serviceAccounts());
         this.serviceLinks = new ServiceLinksAsync(sync.serviceLinks());
+        this.sftp = new SftpAsync(sync.sftp());
         this.sharedModels = new SharedModelsAsync(sync.sharedModels());
         this.superCatalogExposureHandlers =
                 new SuperCatalogExposureHandlersAsync(sync.superCatalogExposureHandlers());
@@ -496,6 +507,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.unifiedCatalog = new UnifiedCatalogAsync(sync.unifiedCatalog());
         this.userAttributes = new UserAttributesAsync(sync.userAttributes());
         this.verifySignupRequest = new VerifySignupRequestAsync(sync.verifySignupRequest());
+        this.virtualDesktops = new VirtualDesktopsAsync(sync.virtualDesktops());
         this.virtualMachineUsers = new VirtualMachineUsersAsync(sync.virtualMachineUsers());
         this.virtualMachines = new VirtualMachinesAsync(sync.virtualMachines());
         this.volumeBackends = new VolumeBackendsAsync(sync.volumeBackends());
@@ -531,6 +543,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public AcceptInvitationAsync acceptInvitation() {
         return acceptInvitation;
+    }
+
+    /**
+     * The {@code access_requests} operations.
+     *
+     * @return the operations
+     */
+    public AccessRequestsAsync accessRequests() {
+        return accessRequests;
     }
 
     /**
@@ -1510,6 +1531,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code placement_groups} operations.
+     *
+     * @return the operations
+     */
+    public PlacementGroupsAsync placementGroups() {
+        return placementGroups;
+    }
+
+    /**
      * The {@code postgresql_create_postgresql_data_container} operations.
      *
      * @return the operations
@@ -1681,6 +1711,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code sftp} operations.
+     *
+     * @return the operations
+     */
+    public SftpAsync sftp() {
+        return sftp;
+    }
+
+    /**
      * The {@code shared_models} operations.
      *
      * @return the operations
@@ -1825,6 +1864,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code virtual_desktops} operations.
+     *
+     * @return the operations
+     */
+    public VirtualDesktopsAsync virtualDesktops() {
+        return virtualDesktops;
+    }
+
+    /**
      * The {@code virtual_machine_users} operations.
      *
      * @return the operations
@@ -1904,6 +1952,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public AcceptInvitationAsync.WithRawResponse acceptInvitation() {
             return acceptInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code access_requests} operations.
+         *
+         * @return the operations
+         */
+        public AccessRequestsAsync.WithRawResponse accessRequests() {
+            return accessRequests.withRawResponse();
         }
 
         /**
@@ -2889,6 +2946,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code placement_groups} operations.
+         *
+         * @return the operations
+         */
+        public PlacementGroupsAsync.WithRawResponse placementGroups() {
+            return placementGroups.withRawResponse();
+        }
+
+        /**
          * The {@code postgresql_create_postgresql_data_container} operations.
          *
          * @return the operations
@@ -3062,6 +3128,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code sftp} operations.
+         *
+         * @return the operations
+         */
+        public SftpAsync.WithRawResponse sftp() {
+            return sftp.withRawResponse();
+        }
+
+        /**
          * The {@code shared_models} operations.
          *
          * @return the operations
@@ -3203,6 +3278,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public VerifySignupRequestAsync.WithRawResponse verifySignupRequest() {
             return verifySignupRequest.withRawResponse();
+        }
+
+        /**
+         * The {@code virtual_desktops} operations.
+         *
+         * @return the operations
+         */
+        public VirtualDesktopsAsync.WithRawResponse virtualDesktops() {
+            return virtualDesktops.withRawResponse();
         }
 
         /**

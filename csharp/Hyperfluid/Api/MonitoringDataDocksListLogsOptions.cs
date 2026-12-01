@@ -55,17 +55,17 @@ public sealed record MonitoringDataDocksListLogsOptions
     public LogLevel? Level { get; init; }
 
     /// <summary>
-    /// Optional custom window start (unix epoch SECONDS). When BOTH <c>start</c>
-    /// and <c>end</c> are provided they define the query window and <c>range</c> is
-    /// ignored; otherwise <c>range</c> applies. The effective (possibly
-    /// org-retention-clamped) window is echoed back in the response
+    /// Optional custom window start (unix epoch SECONDS, 1970 to the year
+    /// 3000). When BOTH <c>start</c> and <c>end</c> are provided they define the query
+    /// window and <c>range</c> is ignored; otherwise <c>range</c> applies. The effective
+    /// (possibly org-retention-clamped) window is echoed back in the response
     /// <c>start</c>/<c>end</c> fields.
     /// </summary>
     public long? Start { get; init; }
 
     /// <summary>
-    /// Optional custom window end (unix epoch SECONDS). See <c>start</c>. May be
-    /// slightly in the future (client clock slack); it is clamped to "now".
+    /// Optional custom window end (unix epoch SECONDS). See <c>start</c>. The window
+    /// is fitted: read up to now, to its newest 30 days, at least a minute.
     /// </summary>
     public long? End { get; init; }
 

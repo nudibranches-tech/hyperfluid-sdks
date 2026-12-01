@@ -52,6 +52,7 @@ class PermissionKey(StrEnum):
     BUCKET_READ_OBJECTS = "bucket:read_objects"
     BUCKET_LIST_OBJECTS = "bucket:list_objects"
     BUCKET_WRITE_OBJECTS = "bucket:write_objects"
+    BUCKET_CREATE_OBJECTS = "bucket:create_objects"
     BUCKET_DELETE_OBJECTS = "bucket:delete_objects"
     BUCKET_DELETE_OBJECT_VERSIONS = "bucket:delete_object_versions"
     BUCKET_WRITE_OBJECT_TAGS = "bucket:write_object_tags"
@@ -71,6 +72,7 @@ class PermissionKey(StrEnum):
     MANAGED_POSTGRESQL_READ = "managed_postgresql:read"
     MANAGED_POSTGRESQL_UPDATE = "managed_postgresql:update"
     MANAGED_POSTGRESQL_DELETE = "managed_postgresql:delete"
+    MANAGED_POSTGRESQL_PORT_FORWARD = "managed_postgresql:port_forward"
     MANAGED_POSTGRESQL_USER_CREATE = "managed_postgresql_user:create"
     MANAGED_POSTGRESQL_USER_READ = "managed_postgresql_user:read"
     MANAGED_POSTGRESQL_USER_UPDATE = "managed_postgresql_user:update"
@@ -91,6 +93,8 @@ class PermissionKey(StrEnum):
     VIRTUAL_MACHINE_DELETE = "virtual_machine:delete"
     VIRTUAL_MACHINE_CONSOLE = "virtual_machine:console"
     VIRTUAL_MACHINE_PORT_FORWARD = "virtual_machine:port_forward"
+    VIRTUAL_MACHINE_DESKTOP = "virtual_machine:desktop"
+    VIRTUAL_MACHINE_DESKTOP_BREAK_GLASS = "virtual_machine:desktop_break_glass"
     VIRTUAL_MACHINE_USER_CREATE = "virtual_machine_user:create"
     VIRTUAL_MACHINE_USER_READ = "virtual_machine_user:read"
     VIRTUAL_MACHINE_USER_UPDATE = "virtual_machine_user:update"
@@ -118,6 +122,7 @@ class PermissionKey(StrEnum):
     CONTAINER_APP_UPDATE = "container_app:update"
     CONTAINER_APP_RESTART = "container_app:restart"
     CONTAINER_APP_DELETE = "container_app:delete"
+    CONTAINER_APP_PORT_FORWARD = "container_app:port_forward"
     COMPUTE_DOCK_CREATE = "compute_dock:create"
     COMPUTE_DOCK_READ = "compute_dock:read"
     COMPUTE_DOCK_UPDATE = "compute_dock:update"
@@ -193,6 +198,8 @@ class PermissionKey(StrEnum):
     SUPPORT_READ = "support:read"
     SUPPORT_READ_ALL = "support:read_all"
     SUPPORT_WRITE = "support:write"
+    REQUEST_READ = "request:read"
+    REQUEST_WRITE = "request:write"
     DOCS_READ = "docs:read"
     DOCS_MANAGE = "docs:manage"
     REGISTRY_PULL = "registry:pull"
@@ -205,6 +212,7 @@ class PermissionKey(StrEnum):
     FORGEJO_RUNNER_MANAGE = "forgejo_runner:manage"
     HF_KEY_VALUE_CACHE_READ = "hf_key_value_cache:read"
     HF_KEY_VALUE_CACHE_MANAGE = "hf_key_value_cache:manage"
+    HF_KEY_VALUE_CACHE_PORT_FORWARD = "hf_key_value_cache:port_forward"
     HF_RABBITMQ_READ = "hf_rabbitmq:read"
     HF_RABBITMQ_MANAGE = "hf_rabbitmq:manage"
     SERVICE_LINK_READ = "service_link:read"
@@ -280,6 +288,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "bucket:read_objects",
     "bucket:list_objects",
     "bucket:write_objects",
+    "bucket:create_objects",
     "bucket:delete_objects",
     "bucket:delete_object_versions",
     "bucket:write_object_tags",
@@ -299,6 +308,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "managed_postgresql:read",
     "managed_postgresql:update",
     "managed_postgresql:delete",
+    "managed_postgresql:port_forward",
     "managed_postgresql_user:create",
     "managed_postgresql_user:read",
     "managed_postgresql_user:update",
@@ -319,6 +329,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "virtual_machine:delete",
     "virtual_machine:console",
     "virtual_machine:port_forward",
+    "virtual_machine:desktop",
+    "virtual_machine:desktop_break_glass",
     "virtual_machine_user:create",
     "virtual_machine_user:read",
     "virtual_machine_user:update",
@@ -346,6 +358,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "container_app:update",
     "container_app:restart",
     "container_app:delete",
+    "container_app:port_forward",
     "compute_dock:create",
     "compute_dock:read",
     "compute_dock:update",
@@ -421,6 +434,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "support:read",
     "support:read_all",
     "support:write",
+    "request:read",
+    "request:write",
     "docs:read",
     "docs:manage",
     "registry:pull",
@@ -433,6 +448,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "forgejo_runner:manage",
     "hf_key_value_cache:read",
     "hf_key_value_cache:manage",
+    "hf_key_value_cache:port_forward",
     "hf_rabbitmq:read",
     "hf_rabbitmq:manage",
     "service_link:read",

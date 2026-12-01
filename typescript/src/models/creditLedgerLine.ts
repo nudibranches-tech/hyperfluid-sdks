@@ -9,6 +9,11 @@ export interface CreditLedgerLine {
    */
   actor?: string | null | undefined;
   amountMicroCredits: number;
+  /**
+   * Seconds of audio a transcription debit paid for (ADR-0075). `None` on
+   * every other line.
+   */
+  audioSeconds?: number | null | undefined;
   balanceAfterMicroCredits: number;
   completionTokens?: number | null | undefined;
   createdAt: Date;
@@ -34,6 +39,7 @@ export const CreditLedgerLineSerializer = {
       ...extraProperties(json, [
         "actor",
         "amount_micro_credits",
+        "audio_seconds",
         "balance_after_micro_credits",
         "completion_tokens",
         "created_at",
@@ -55,6 +61,10 @@ export const CreditLedgerLineSerializer = {
         path,
         "amount_micro_credits"
       ),
+      audioSeconds:
+        json["audio_seconds"] != null
+          ? decodeInteger(json["audio_seconds"], path, "audio_seconds")
+          : json["audio_seconds"],
       balanceAfterMicroCredits: decodeInteger(
         json["balance_after_micro_credits"],
         path,
@@ -97,6 +107,7 @@ export const CreditLedgerLineSerializer = {
       ...extraProperties(value, [
         "actor",
         "amountMicroCredits",
+        "audioSeconds",
         "balanceAfterMicroCredits",
         "completionTokens",
         "createdAt",
@@ -111,6 +122,7 @@ export const CreditLedgerLineSerializer = {
       ]),
       actor: value.actor,
       amount_micro_credits: value.amountMicroCredits,
+      audio_seconds: value.audioSeconds,
       balance_after_micro_credits: value.balanceAfterMicroCredits,
       completion_tokens: value.completionTokens,
       created_at: value.createdAt,

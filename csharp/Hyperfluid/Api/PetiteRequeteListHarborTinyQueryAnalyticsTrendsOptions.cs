@@ -12,9 +12,19 @@ namespace Hyperfluid;
 public sealed record PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions
 {
     /// <summary>
-    /// Time range: 1h, 6h, 24h, 7d, 30d (default 24h)
+    /// Trailing window: 1h, 6h, 24h, 7d, 30d (default 24h). Not combined with <c>from</c>/<c>to</c>
     /// </summary>
     public string? TimeRange { get; init; }
+
+    /// <summary>
+    /// Start of an explicit window, RFC 3339. Given with <c>to</c>
+    /// </summary>
+    public DateTimeOffset? From { get; init; }
+
+    /// <summary>
+    /// End of an explicit window (exclusive), RFC 3339, after <c>from</c>, used as sent. <c>from</c> is fitted to the newest 30 days before it and to at least one step
+    /// </summary>
+    public DateTimeOffset? To { get; init; }
 
     /// <summary>
     /// Filter by Data Dock

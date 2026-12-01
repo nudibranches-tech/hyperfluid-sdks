@@ -34,7 +34,15 @@ import {
 
 /** The query and header parameters of `listAiAgentMetrics`. */
 export interface MonitoringListAiAgentMetricsOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The query and header parameters of `listAirflowLogs`. */
@@ -75,16 +83,16 @@ export interface MonitoringListAirflowLogsOptions {
    */
   level?: LogLevel | undefined;
   /**
-   * Optional custom window start (unix epoch SECONDS). When BOTH `start`
-   * and `end` are provided they define the query window and `range` is
-   * ignored; otherwise `range` applies. The effective (possibly
-   * org-retention-clamped) window is echoed back in the response
+   * Optional custom window start (unix epoch SECONDS, 1970 to the year
+   * 3000). When BOTH `start` and `end` are provided they define the query
+   * window and `range` is ignored; otherwise `range` applies. The effective
+   * (possibly org-retention-clamped) window is echoed back in the response
    * `start`/`end` fields.
    */
   start?: number | undefined;
   /**
-   * Optional custom window end (unix epoch SECONDS). See `start`. May be
-   * slightly in the future (client clock slack); it is clamped to "now".
+   * Optional custom window end (unix epoch SECONDS). See `start`. The window
+   * is fitted: read up to now, to its newest 30 days, at least a minute.
    */
   end?: number | undefined;
   /** Maximum number of entries to return (clamped to 1..=1000, default 500). */
@@ -136,16 +144,16 @@ export interface MonitoringListLogsOptions {
    */
   level?: LogLevel | undefined;
   /**
-   * Optional custom window start (unix epoch SECONDS). When BOTH `start`
-   * and `end` are provided they define the query window and `range` is
-   * ignored; otherwise `range` applies. The effective (possibly
-   * org-retention-clamped) window is echoed back in the response
+   * Optional custom window start (unix epoch SECONDS, 1970 to the year
+   * 3000). When BOTH `start` and `end` are provided they define the query
+   * window and `range` is ignored; otherwise `range` applies. The effective
+   * (possibly org-retention-clamped) window is echoed back in the response
    * `start`/`end` fields.
    */
   start?: number | undefined;
   /**
-   * Optional custom window end (unix epoch SECONDS). See `start`. May be
-   * slightly in the future (client clock slack); it is clamped to "now".
+   * Optional custom window end (unix epoch SECONDS). See `start`. The window
+   * is fitted: read up to now, to its newest 30 days, at least a minute.
    */
   end?: number | undefined;
   /** Maximum number of entries to return (clamped to 1..=1000, default 500). */
@@ -197,16 +205,16 @@ export interface MonitoringListNextflowRunLogsOptions {
    */
   level?: LogLevel | undefined;
   /**
-   * Optional custom window start (unix epoch SECONDS). When BOTH `start`
-   * and `end` are provided they define the query window and `range` is
-   * ignored; otherwise `range` applies. The effective (possibly
-   * org-retention-clamped) window is echoed back in the response
+   * Optional custom window start (unix epoch SECONDS, 1970 to the year
+   * 3000). When BOTH `start` and `end` are provided they define the query
+   * window and `range` is ignored; otherwise `range` applies. The effective
+   * (possibly org-retention-clamped) window is echoed back in the response
    * `start`/`end` fields.
    */
   start?: number | undefined;
   /**
-   * Optional custom window end (unix epoch SECONDS). See `start`. May be
-   * slightly in the future (client clock slack); it is clamped to "now".
+   * Optional custom window end (unix epoch SECONDS). See `start`. The window
+   * is fitted: read up to now, to its newest 30 days, at least a minute.
    */
   end?: number | undefined;
   /** Maximum number of entries to return (clamped to 1..=1000, default 500). */
@@ -227,12 +235,28 @@ export interface MonitoringListNextflowRunLogsOptions {
 
 /** The query and header parameters of `retrieveOverview`. */
 export interface MonitoringRetrieveOverviewOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The query and header parameters of `listScheduledQueryMetrics`. */
 export interface MonitoringListScheduledQueryMetricsOptions {
+  /** Trailing window ending now (default `1h`). Not combined with `from`/`to`. */
   range?: MetricsRange | undefined;
+  /** Start of an explicit window, RFC 3339. Given with `to`. */
+  from?: Date | undefined;
+  /**
+   * End of an explicit window, RFC 3339, after `from`. The window is fitted
+   * (read up to now, its newest 30 days, at least one step) and echoed.
+   */
+  to?: Date | undefined;
 }
 
 /** The monitoring operations, reached through the client's `monitoring`. */
@@ -343,6 +367,8 @@ export class Monitoring {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("agent_id", agentId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       ResourceMetricsResponseSerializer.parse,
@@ -477,6 +503,8 @@ export class Monitoring {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       ResourceMetricsResponseSerializer.parse,
@@ -505,6 +533,8 @@ export class Monitoring {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("query_id", queryId, "simple", false);
     request.setQueryParam("range", options?.range);
+    request.setQueryParam("from", options?.from);
+    request.setQueryParam("to", options?.to);
     return request.send(
       this.requestCtx,
       ResourceMetricsResponseSerializer.parse,

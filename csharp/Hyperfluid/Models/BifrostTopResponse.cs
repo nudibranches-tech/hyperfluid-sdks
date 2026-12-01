@@ -20,9 +20,11 @@ public sealed partial record BifrostTopResponse
     [JsonPropertyName("end")]
     public required long End { get; init; }
 
-    /// <summary>The <c>range</c> property.</summary>
+    /// <summary>
+    /// The preset read (<c>1h</c>…), or <c>custom</c> for an explicit <c>from</c>/<c>to</c>.
+    /// </summary>
     [JsonPropertyName("range")]
-    public required MetricsRange Range { get; init; }
+    public required string Range { get; init; }
 
     /// <summary>The <c>rows</c> property.</summary>
     [JsonPropertyName("rows")]

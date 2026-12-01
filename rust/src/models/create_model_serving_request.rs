@@ -6,6 +6,11 @@ use super::{
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateModelServingRequest {
+    /// CPU request as a Kubernetes quantity (e.g. "4" or "500m"). Absent
+    /// requests 2 cores. A transcription model on CPU takes its thread count
+    /// from it.
+    pub cpu: Option<Option<String>>,
+
     pub decision: Option<Option<DecisionServingConfig>>,
 
     /// Human-readable display name
@@ -41,6 +46,7 @@ impl CreateModelServingRequest {
         runtime: impl Into<ModelRuntime>,
     ) -> Self {
         Self {
+            cpu: None,
             decision: None,
             display_name: display_name.into(),
             gpu: None,
@@ -51,6 +57,20 @@ impl CreateModelServingRequest {
             runtime: runtime.into(),
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `cpu`.
+    #[must_use]
+    pub fn cpu(mut self, cpu: impl Into<String>) -> Self {
+        self.cpu = Some(Some(cpu.into()));
+        self
+    }
+
+    /// Sends `cpu` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_cpu(mut self) -> Self {
+        self.cpu = Some(None);
+        self
     }
 
     /// Sets `decision`.
@@ -99,24 +119,26 @@ impl CreateModelServingRequest {
 impl crate::models::codec::Decode for CreateModelServingRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.nullable("decision")?;
-        let field_1 = fields.required("display_name")?;
-        let field_2 = fields.optional("gpu")?;
-        let field_3 = fields.nullable("max_model_len")?;
-        let field_4 = fields.optional("memory")?;
-        let field_5 = fields.required("model_id")?;
-        let field_6 = fields.required("model_type")?;
-        let field_7 = fields.required("runtime")?;
+        let field_0 = fields.nullable("cpu")?;
+        let field_1 = fields.nullable("decision")?;
+        let field_2 = fields.required("display_name")?;
+        let field_3 = fields.optional("gpu")?;
+        let field_4 = fields.nullable("max_model_len")?;
+        let field_5 = fields.optional("memory")?;
+        let field_6 = fields.required("model_id")?;
+        let field_7 = fields.required("model_type")?;
+        let field_8 = fields.required("runtime")?;
         let rest = fields.rest()?;
         Ok(Self {
-            decision: field_0,
-            display_name: field_1,
-            gpu: field_2,
-            max_model_len: field_3,
-            memory: field_4,
-            model_id: field_5,
-            model_type: field_6,
-            runtime: field_7,
+            cpu: field_0,
+            decision: field_1,
+            display_name: field_2,
+            gpu: field_3,
+            max_model_len: field_4,
+            memory: field_5,
+            model_id: field_6,
+            model_type: field_7,
+            runtime: field_8,
             extra: rest,
         })
     }
@@ -127,6 +149,7 @@ impl crate::models::codec::Encode for CreateModelServingRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "cpu", &self.cpu)?;
         crate::models::codec::put_some(out, "decision", &self.decision)?;
         out.put("display_name", &self.display_name)?;
         crate::models::codec::put_some(out, "gpu", &self.gpu)?;

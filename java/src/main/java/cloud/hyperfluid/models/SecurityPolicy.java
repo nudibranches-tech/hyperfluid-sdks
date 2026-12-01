@@ -55,9 +55,38 @@ public final class SecurityPolicy implements ToQueryParam {
             new SecurityPolicy(
                     "virtual_machines_port_forward", Value.VIRTUAL_MACHINES_PORT_FORWARD);
 
+    /** The value {@code "container_apps_port_forward"}. */
+    public static final SecurityPolicy CONTAINER_APPS_PORT_FORWARD =
+            new SecurityPolicy("container_apps_port_forward", Value.CONTAINER_APPS_PORT_FORWARD);
+
+    /** The value {@code "managed_postgresql_port_forward"}. */
+    public static final SecurityPolicy MANAGED_POSTGRESQL_PORT_FORWARD =
+            new SecurityPolicy(
+                    "managed_postgresql_port_forward", Value.MANAGED_POSTGRESQL_PORT_FORWARD);
+
+    /** The value {@code "key_value_caches_port_forward"}. */
+    public static final SecurityPolicy KEY_VALUE_CACHES_PORT_FORWARD =
+            new SecurityPolicy(
+                    "key_value_caches_port_forward", Value.KEY_VALUE_CACHES_PORT_FORWARD);
+
     /** The value {@code "red_team_allowed_models"}. */
     public static final SecurityPolicy RED_TEAM_ALLOWED_MODELS =
             new SecurityPolicy("red_team_allowed_models", Value.RED_TEAM_ALLOWED_MODELS);
+
+    /** The value {@code "virtual_desktops_clipboard"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_CLIPBOARD =
+            new SecurityPolicy("virtual_desktops_clipboard", Value.VIRTUAL_DESKTOPS_CLIPBOARD);
+
+    /** The value {@code "virtual_desktops_file_transfer"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_FILE_TRANSFER =
+            new SecurityPolicy(
+                    "virtual_desktops_file_transfer", Value.VIRTUAL_DESKTOPS_FILE_TRANSFER);
+
+    /** The value {@code "virtual_desktops_recording_required"}. */
+    public static final SecurityPolicy VIRTUAL_DESKTOPS_RECORDING_REQUIRED =
+            new SecurityPolicy(
+                    "virtual_desktops_recording_required",
+                    Value.VIRTUAL_DESKTOPS_RECORDING_REQUIRED);
 
     /** The value {@code "red_team_max_profile"}. */
     public static final SecurityPolicy RED_TEAM_MAX_PROFILE =
@@ -121,7 +150,15 @@ public final class SecurityPolicy implements ToQueryParam {
                             DEV_WORKSTATIONS_SERVICE_LINK_CONSUMER),
                     Map.entry("port_forward", PORT_FORWARD),
                     Map.entry("virtual_machines_port_forward", VIRTUAL_MACHINES_PORT_FORWARD),
+                    Map.entry("container_apps_port_forward", CONTAINER_APPS_PORT_FORWARD),
+                    Map.entry("managed_postgresql_port_forward", MANAGED_POSTGRESQL_PORT_FORWARD),
+                    Map.entry("key_value_caches_port_forward", KEY_VALUE_CACHES_PORT_FORWARD),
                     Map.entry("red_team_allowed_models", RED_TEAM_ALLOWED_MODELS),
+                    Map.entry("virtual_desktops_clipboard", VIRTUAL_DESKTOPS_CLIPBOARD),
+                    Map.entry("virtual_desktops_file_transfer", VIRTUAL_DESKTOPS_FILE_TRANSFER),
+                    Map.entry(
+                            "virtual_desktops_recording_required",
+                            VIRTUAL_DESKTOPS_RECORDING_REQUIRED),
                     Map.entry("red_team_max_profile", RED_TEAM_MAX_PROFILE),
                     Map.entry("red_team_branch_runs", RED_TEAM_BRANCH_RUNS),
                     Map.entry("red_team_scheduled_runs", RED_TEAM_SCHEDULED_RUNS),
@@ -233,8 +270,20 @@ public final class SecurityPolicy implements ToQueryParam {
         PORT_FORWARD,
         /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
         VIRTUAL_MACHINES_PORT_FORWARD,
+        /** The {@code CONTAINER_APPS_PORT_FORWARD} constant. */
+        CONTAINER_APPS_PORT_FORWARD,
+        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
+        MANAGED_POSTGRESQL_PORT_FORWARD,
+        /** The {@code KEY_VALUE_CACHES_PORT_FORWARD} constant. */
+        KEY_VALUE_CACHES_PORT_FORWARD,
         /** The {@code RED_TEAM_ALLOWED_MODELS} constant. */
         RED_TEAM_ALLOWED_MODELS,
+        /** The {@code VIRTUAL_DESKTOPS_CLIPBOARD} constant. */
+        VIRTUAL_DESKTOPS_CLIPBOARD,
+        /** The {@code VIRTUAL_DESKTOPS_FILE_TRANSFER} constant. */
+        VIRTUAL_DESKTOPS_FILE_TRANSFER,
+        /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
+        VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
         /** The {@code RED_TEAM_MAX_PROFILE} constant. */
         RED_TEAM_MAX_PROFILE,
         /** The {@code RED_TEAM_BRANCH_RUNS} constant. */
@@ -277,8 +326,20 @@ public final class SecurityPolicy implements ToQueryParam {
         PORT_FORWARD,
         /** The {@code VIRTUAL_MACHINES_PORT_FORWARD} constant. */
         VIRTUAL_MACHINES_PORT_FORWARD,
+        /** The {@code CONTAINER_APPS_PORT_FORWARD} constant. */
+        CONTAINER_APPS_PORT_FORWARD,
+        /** The {@code MANAGED_POSTGRESQL_PORT_FORWARD} constant. */
+        MANAGED_POSTGRESQL_PORT_FORWARD,
+        /** The {@code KEY_VALUE_CACHES_PORT_FORWARD} constant. */
+        KEY_VALUE_CACHES_PORT_FORWARD,
         /** The {@code RED_TEAM_ALLOWED_MODELS} constant. */
         RED_TEAM_ALLOWED_MODELS,
+        /** The {@code VIRTUAL_DESKTOPS_CLIPBOARD} constant. */
+        VIRTUAL_DESKTOPS_CLIPBOARD,
+        /** The {@code VIRTUAL_DESKTOPS_FILE_TRANSFER} constant. */
+        VIRTUAL_DESKTOPS_FILE_TRANSFER,
+        /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
+        VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
         /** The {@code RED_TEAM_MAX_PROFILE} constant. */
         RED_TEAM_MAX_PROFILE,
         /** The {@code RED_TEAM_BRANCH_RUNS} constant. */

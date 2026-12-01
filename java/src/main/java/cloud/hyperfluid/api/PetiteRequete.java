@@ -28,6 +28,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 
 import okhttp3.HttpUrl;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -136,20 +137,28 @@ public final class PetiteRequete {
         if (value1 != null) {
             url.addQueryParameter("time_range", value1);
         }
-        UUID value2 = options.dataDockId().orElse(null);
+        OffsetDateTime value2 = options.from().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value2));
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
         }
-        Long value3 = options.limit().orElse(null);
+        OffsetDateTime value3 = options.to().orElse(null);
         if (value3 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value3));
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
         }
-        String value4 = options.sortBy().orElse(null);
+        UUID value4 = options.dataDockId().orElse(null);
         if (value4 != null) {
-            url.addQueryParameter("sort_by", value4);
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value4));
+        }
+        Long value5 = options.limit().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value5));
+        }
+        String value6 = options.sortBy().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("sort_by", value6);
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
                 .options(requestOptions)
                 .returning(new TypeReference<List<QueryHistoryEntry>>() {});
     }
@@ -230,12 +239,20 @@ public final class PetiteRequete {
         if (value1 != null) {
             url.addQueryParameter("time_range", value1);
         }
-        UUID value2 = options.dataDockId().orElse(null);
+        OffsetDateTime value2 = options.from().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value2));
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
+        UUID value4 = options.dataDockId().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
                 .options(requestOptions)
                 .returning(AnalyticsSummary.class);
     }
@@ -315,12 +332,20 @@ public final class PetiteRequete {
         if (value1 != null) {
             url.addQueryParameter("time_range", value1);
         }
-        UUID value2 = options.dataDockId().orElse(null);
+        OffsetDateTime value2 = options.from().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value2));
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
+        UUID value4 = options.dataDockId().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
                 .options(requestOptions)
                 .returning(AnalyticsTrends.class);
     }

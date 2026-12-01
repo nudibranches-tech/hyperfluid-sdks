@@ -25,6 +25,12 @@ public sealed partial record AccessBinding
     public required string Effect { get; init; }
 
     /// <summary>
+    /// When set, the binding is temporary and ends at this instant.
+    /// </summary>
+    [JsonPropertyName("expires_at")]
+    public DateTimeOffset? ExpiresAt { get; init; }
+
+    /// <summary>
     /// The <c>grants</c> row id — pass to the delete-grant endpoint to revoke.
     /// </summary>
     [JsonPropertyName("grant_id")]
@@ -91,6 +97,12 @@ public sealed partial record AccessBinding
     [JsonPropertyName("scope_path")]
     public string? ScopePath { get; init; }
 
+    /// <summary>
+    /// The access request (ADR-0077) that produced the binding, if any.
+    /// </summary>
+    [JsonPropertyName("source_request_id")]
+    public Guid? SourceRequestId { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -101,6 +113,7 @@ public sealed partial record AccessBinding
     public bool Equals(AccessBinding? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Effect, other.Effect)
+        && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(GrantId, other.GrantId)
         && global::Hyperfluid.Equality.Equal(Inherited, other.Inherited)
         && global::Hyperfluid.Equality.Equal(PermissionId, other.PermissionId)
@@ -112,6 +125,7 @@ public sealed partial record AccessBinding
         && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
         && global::Hyperfluid.Equality.Equal(RoleName, other.RoleName)
         && global::Hyperfluid.Equality.Equal(ScopePath, other.ScopePath)
+        && global::Hyperfluid.Equality.Equal(SourceRequestId, other.SourceRequestId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -119,6 +133,7 @@ public sealed partial record AccessBinding
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Effect));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(GrantId));
         hash.Add(global::Hyperfluid.Equality.Hash(Inherited));
         hash.Add(global::Hyperfluid.Equality.Hash(PermissionId));
@@ -130,6 +145,7 @@ public sealed partial record AccessBinding
         hash.Add(global::Hyperfluid.Equality.Hash(RoleId));
         hash.Add(global::Hyperfluid.Equality.Hash(RoleName));
         hash.Add(global::Hyperfluid.Equality.Hash(ScopePath));
+        hash.Add(global::Hyperfluid.Equality.Hash(SourceRequestId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

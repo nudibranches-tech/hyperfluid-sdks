@@ -14,6 +14,11 @@ class ApiKeyResponse(BaseModel):
 
     created_at: datetime
 
+    created_by: UUID
+    """The Keycloak subject of the member who created the key. Only the
+    creator may ask for a higher limit on it (ADR-0077,
+    `API_KEY_NOT_OWNED`), so the console compares it with the reader's."""
+
     id: UUID
 
     key_prefix: str

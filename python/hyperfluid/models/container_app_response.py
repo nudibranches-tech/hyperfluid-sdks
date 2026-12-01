@@ -10,6 +10,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .resource_origin import ResourceOrigin
+    from .workload_placement_view import WorkloadPlacementView
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -68,5 +69,7 @@ class ContainerAppResponse(BaseModel):
     back to the CRD status (that id is what the CRD is matched on)."""
 
     phase: str | None = None
+
+    placement: WorkloadPlacementView | None = None
 
     source: ResourceOrigin | None = None

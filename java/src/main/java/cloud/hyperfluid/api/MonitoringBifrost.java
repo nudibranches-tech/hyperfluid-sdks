@@ -18,6 +18,7 @@ import cloud.hyperfluid.models.TopDimension;
 
 import okhttp3.HttpUrl;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -134,25 +135,33 @@ public final class MonitoringBifrost {
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
         }
-        String value2 = options.search().orElse(null);
+        OffsetDateTime value2 = options.from().orElse(null);
         if (value2 != null) {
-            url.addQueryParameter("search", value2);
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
         }
-        BifrostProtocol value3 = options.protocol().orElse(null);
+        OffsetDateTime value3 = options.to().orElse(null);
         if (value3 != null) {
-            url.addQueryParameter("protocol", Utils.serializeQueryParam(value3));
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
         }
-        BifrostEventStatus value4 = options.status().orElse(null);
+        String value4 = options.search().orElse(null);
         if (value4 != null) {
-            url.addQueryParameter("status", Utils.serializeQueryParam(value4));
+            url.addQueryParameter("search", value4);
         }
-        String value5 = options.cursor().orElse(null);
+        BifrostProtocol value5 = options.protocol().orElse(null);
         if (value5 != null) {
-            url.addQueryParameter("cursor", value5);
+            url.addQueryParameter("protocol", Utils.serializeQueryParam(value5));
         }
-        Integer value6 = options.limit().orElse(null);
+        BifrostEventStatus value6 = options.status().orElse(null);
         if (value6 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value6));
+            url.addQueryParameter("status", Utils.serializeQueryParam(value6));
+        }
+        String value7 = options.cursor().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("cursor", value7);
+        }
+        Integer value8 = options.limit().orElse(null);
+        if (value8 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value8));
         }
         return client.call("GET", url.build())
                 .errors(
@@ -274,6 +283,14 @@ public final class MonitoringBifrost {
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
         }
+        OffsetDateTime value2 = options.from().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
+        }
         return client.call("GET", url.build())
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
@@ -376,6 +393,14 @@ public final class MonitoringBifrost {
         MetricsRange value1 = options.range().orElse(null);
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        OffsetDateTime value2 = options.from().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
         }
         url.addQueryParameter("metric", Utils.serializeQueryParam(metric));
         return client.call("GET", url.build())
@@ -499,6 +524,14 @@ public final class MonitoringBifrost {
         MetricsRange value1 = options.range().orElse(null);
         if (value1 != null) {
             url.addQueryParameter("range", Utils.serializeQueryParam(value1));
+        }
+        OffsetDateTime value2 = options.from().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("from", Utils.serializeQueryParam(value2));
+        }
+        OffsetDateTime value3 = options.to().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("to", Utils.serializeQueryParam(value3));
         }
         url.addQueryParameter("dimension", Utils.serializeQueryParam(dimension));
         return client.call("GET", url.build())

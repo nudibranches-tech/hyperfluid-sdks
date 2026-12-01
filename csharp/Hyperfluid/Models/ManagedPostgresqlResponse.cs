@@ -129,6 +129,10 @@ public sealed partial record ManagedPostgresqlResponse
     [JsonPropertyName("phase")]
     public string? Phase { get; init; }
 
+    /// <summary>The <c>placement</c> property.</summary>
+    [JsonPropertyName("placement")]
+    public WorkloadPlacementView? Placement { get; init; }
+
     /// <summary>The <c>read_endpoint</c> property.</summary>
     [JsonPropertyName("read_endpoint")]
     public string? ReadEndpoint { get; init; }
@@ -198,6 +202,7 @@ public sealed partial record ManagedPostgresqlResponse
         && global::Hyperfluid.Equality.Equal(NodeTier, other.NodeTier)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
+        && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(ReadEndpoint, other.ReadEndpoint)
         && global::Hyperfluid.Equality.Equal(ReadyInstances, other.ReadyInstances)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
@@ -237,6 +242,7 @@ public sealed partial record ManagedPostgresqlResponse
         hash.Add(global::Hyperfluid.Equality.Hash(NodeTier));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
+        hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadyInstances));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));

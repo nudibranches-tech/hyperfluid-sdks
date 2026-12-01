@@ -3,11 +3,15 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.AiUsageBreakdownResponse;
+import cloud.hyperfluid.models.AiUsageSummaryResponse;
+import cloud.hyperfluid.models.AiUsageTimeseriesResponse;
 import cloud.hyperfluid.models.ModelUsage;
+import cloud.hyperfluid.models.OrgAiUsageGroupBy;
 import cloud.hyperfluid.models.PrincipalUsage;
 import cloud.hyperfluid.models.UsageSummary;
-import cloud.hyperfluid.streaming.BinaryResponse;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -50,6 +54,311 @@ public final class TokenUsageAsync {
      */
     public TokenUsageTimeseriesAsync timeseries() {
         return timeseries;
+    }
+
+    /**
+     * The organization's AI usage over a window, one row per model or principal.
+     *
+     * <p>Sorted by total tokens, at most 500 rows.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageBreakdownResponse> retrieveOrganizationSapienceAiUsageBreakdown(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy) {
+        return retrieveOrganizationSapienceAiUsageBreakdown(
+                organizationId,
+                from,
+                to,
+                groupBy,
+                TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * The organization's AI usage over a window, one row per model or principal.
+     *
+     * <p>Sorted by total tokens, at most 500 rows.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageBreakdownResponse> retrieveOrganizationSapienceAiUsageBreakdown(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy,
+            final TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options) {
+        return retrieveOrganizationSapienceAiUsageBreakdown(
+                organizationId, from, to, groupBy, options, RequestOptions.none());
+    }
+
+    /**
+     * The organization's AI usage over a window, one row per model or principal.
+     *
+     * <p>Sorted by total tokens, at most 500 rows.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageBreakdownResponse> retrieveOrganizationSapienceAiUsageBreakdown(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy,
+            final RequestOptions requestOptions) {
+        return retrieveOrganizationSapienceAiUsageBreakdown(
+                organizationId,
+                from,
+                to,
+                groupBy,
+                TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * The organization's AI usage over a window, one row per model or principal.
+     *
+     * <p>Sorted by total tokens, at most 500 rows.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageBreakdownResponse> retrieveOrganizationSapienceAiUsageBreakdown(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy,
+            final TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveOrganizationSapienceAiUsageBreakdown(
+                        organizationId, from, to, groupBy, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Totals of the organization's AI usage over a window.
+     *
+     * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+     * rollup otherwise (<code>source</code>). On the rollup the error count and the latency figures
+     * are <code>null</code>. With <code>compare=true</code>, <code>previous</code> holds the same
+     * totals for the window of equal length that ends at <code>from</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageSummaryResponse> retrieveOrganizationSapienceAiUsageSummary(
+            final UUID organizationId, final OffsetDateTime from, final OffsetDateTime to) {
+        return retrieveOrganizationSapienceAiUsageSummary(
+                organizationId,
+                from,
+                to,
+                TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Totals of the organization's AI usage over a window.
+     *
+     * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+     * rollup otherwise (<code>source</code>). On the rollup the error count and the latency figures
+     * are <code>null</code>. With <code>compare=true</code>, <code>previous</code> holds the same
+     * totals for the window of equal length that ends at <code>from</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageSummaryResponse> retrieveOrganizationSapienceAiUsageSummary(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options) {
+        return retrieveOrganizationSapienceAiUsageSummary(
+                organizationId, from, to, options, RequestOptions.none());
+    }
+
+    /**
+     * Totals of the organization's AI usage over a window.
+     *
+     * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+     * rollup otherwise (<code>source</code>). On the rollup the error count and the latency figures
+     * are <code>null</code>. With <code>compare=true</code>, <code>previous</code> holds the same
+     * totals for the window of equal length that ends at <code>from</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageSummaryResponse> retrieveOrganizationSapienceAiUsageSummary(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final RequestOptions requestOptions) {
+        return retrieveOrganizationSapienceAiUsageSummary(
+                organizationId,
+                from,
+                to,
+                TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Totals of the organization's AI usage over a window.
+     *
+     * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+     * rollup otherwise (<code>source</code>). On the rollup the error count and the latency figures
+     * are <code>null</code>. With <code>compare=true</code>, <code>previous</code> holds the same
+     * totals for the window of equal length that ends at <code>from</code>.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageSummaryResponse> retrieveOrganizationSapienceAiUsageSummary(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveOrganizationSapienceAiUsageSummary(
+                        organizationId, from, to, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * The organization's AI usage over time, one series per model or principal.
+     *
+     * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed into
+     * one <code>__other__</code> series. Every series has a point for every step, ascending,
+     * zero-filled. A point's <code>ts</code> is the start of its step.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageTimeseriesResponse> listOrganizationSapienceAiUsageTimeseries(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy) {
+        return listOrganizationSapienceAiUsageTimeseries(
+                organizationId,
+                from,
+                to,
+                groupBy,
+                TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * The organization's AI usage over time, one series per model or principal.
+     *
+     * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed into
+     * one <code>__other__</code> series. Every series has a point for every step, ascending,
+     * zero-filled. A point's <code>ts</code> is the start of its step.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageTimeseriesResponse> listOrganizationSapienceAiUsageTimeseries(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy,
+            final TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options) {
+        return listOrganizationSapienceAiUsageTimeseries(
+                organizationId, from, to, groupBy, options, RequestOptions.none());
+    }
+
+    /**
+     * The organization's AI usage over time, one series per model or principal.
+     *
+     * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed into
+     * one <code>__other__</code> series. Every series has a point for every step, ascending,
+     * zero-filled. A point's <code>ts</code> is the start of its step.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageTimeseriesResponse> listOrganizationSapienceAiUsageTimeseries(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy,
+            final RequestOptions requestOptions) {
+        return listOrganizationSapienceAiUsageTimeseries(
+                organizationId,
+                from,
+                to,
+                groupBy,
+                TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * The organization's AI usage over time, one series per model or principal.
+     *
+     * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed into
+     * one <code>__other__</code> series. Every series has a point for every step, ascending,
+     * zero-filled. A point's <code>ts</code> is the start of its step.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param from the {@code from} required parameter
+     * @param to the {@code to} required parameter
+     * @param groupBy the {@code group_by} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<AiUsageTimeseriesResponse> listOrganizationSapienceAiUsageTimeseries(
+            final UUID organizationId,
+            final OffsetDateTime from,
+            final OffsetDateTime to,
+            final OrgAiUsageGroupBy groupBy,
+            final TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationSapienceAiUsageTimeseries(
+                        organizationId, from, to, groupBy, options, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -154,62 +463,7 @@ public final class TokenUsageAsync {
     }
 
     /**
-     * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-     * range.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, streamed as it arrives: close it, once received
-     */
-    public CompletableFuture<BinaryResponse> retrieveReport(final UUID organizationId) {
-        return retrieveReport(
-                organizationId, TokenUsageRetrieveReportOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-     * range.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, streamed as it arrives: close it, once received
-     */
-    public CompletableFuture<BinaryResponse> retrieveReport(
-            final UUID organizationId, final TokenUsageRetrieveReportOptions options) {
-        return retrieveReport(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-     * range.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, streamed as it arrives: close it, once received
-     */
-    public CompletableFuture<BinaryResponse> retrieveReport(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return retrieveReport(
-                organizationId, TokenUsageRetrieveReportOptions.none(), requestOptions);
-    }
-
-    /**
-     * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-     * range.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, streamed as it arrives: close it, once received
-     */
-    public CompletableFuture<BinaryResponse> retrieveReport(
-            final UUID organizationId,
-            final TokenUsageRetrieveReportOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveReport(organizationId, options, requestOptions).sendAsync();
-    }
-
-    /**
-     * Org-wide token totals for the range.
+     * Org-wide token totals for the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body, once received
@@ -220,7 +474,7 @@ public final class TokenUsageAsync {
     }
 
     /**
-     * Org-wide token totals for the range.
+     * Org-wide token totals for the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -232,7 +486,7 @@ public final class TokenUsageAsync {
     }
 
     /**
-     * Org-wide token totals for the range.
+     * Org-wide token totals for the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -245,7 +499,7 @@ public final class TokenUsageAsync {
     }
 
     /**
-     * Org-wide token totals for the range.
+     * Org-wide token totals for the window.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -270,6 +524,326 @@ public final class TokenUsageAsync {
          */
         public TokenUsageTimeseriesAsync.WithRawResponse timeseries() {
             return TokenUsageAsync.this.timeseries.withRawResponse();
+        }
+
+        /**
+         * The organization's AI usage over a window, one row per model or principal.
+         *
+         * <p>Sorted by total tokens, at most 500 rows.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageBreakdownResponse>>
+                retrieveOrganizationSapienceAiUsageBreakdown(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy) {
+            return retrieveOrganizationSapienceAiUsageBreakdown(
+                    organizationId,
+                    from,
+                    to,
+                    groupBy,
+                    TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * The organization's AI usage over a window, one row per model or principal.
+         *
+         * <p>Sorted by total tokens, at most 500 rows.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageBreakdownResponse>>
+                retrieveOrganizationSapienceAiUsageBreakdown(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy,
+                        final TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions
+                                options) {
+            return retrieveOrganizationSapienceAiUsageBreakdown(
+                    organizationId, from, to, groupBy, options, RequestOptions.none());
+        }
+
+        /**
+         * The organization's AI usage over a window, one row per model or principal.
+         *
+         * <p>Sorted by total tokens, at most 500 rows.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageBreakdownResponse>>
+                retrieveOrganizationSapienceAiUsageBreakdown(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy,
+                        final RequestOptions requestOptions) {
+            return retrieveOrganizationSapienceAiUsageBreakdown(
+                    organizationId,
+                    from,
+                    to,
+                    groupBy,
+                    TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * The organization's AI usage over a window, one row per model or principal.
+         *
+         * <p>Sorted by total tokens, at most 500 rows.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageBreakdownResponse>>
+                retrieveOrganizationSapienceAiUsageBreakdown(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy,
+                        final TokenUsageRetrieveOrganizationSapienceAiUsageBreakdownOptions options,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveOrganizationSapienceAiUsageBreakdown(
+                            organizationId, from, to, groupBy, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Totals of the organization's AI usage over a window.
+         *
+         * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+         * rollup otherwise (<code>source</code>). On the rollup the error count and the latency
+         * figures are <code>null</code>. With <code>compare=true</code>, <code>previous</code>
+         * holds the same totals for the window of equal length that ends at <code>from</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageSummaryResponse>>
+                retrieveOrganizationSapienceAiUsageSummary(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to) {
+            return retrieveOrganizationSapienceAiUsageSummary(
+                    organizationId,
+                    from,
+                    to,
+                    TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Totals of the organization's AI usage over a window.
+         *
+         * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+         * rollup otherwise (<code>source</code>). On the rollup the error count and the latency
+         * figures are <code>null</code>. With <code>compare=true</code>, <code>previous</code>
+         * holds the same totals for the window of equal length that ends at <code>from</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageSummaryResponse>>
+                retrieveOrganizationSapienceAiUsageSummary(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options) {
+            return retrieveOrganizationSapienceAiUsageSummary(
+                    organizationId, from, to, options, RequestOptions.none());
+        }
+
+        /**
+         * Totals of the organization's AI usage over a window.
+         *
+         * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+         * rollup otherwise (<code>source</code>). On the rollup the error count and the latency
+         * figures are <code>null</code>. With <code>compare=true</code>, <code>previous</code>
+         * holds the same totals for the window of equal length that ends at <code>from</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageSummaryResponse>>
+                retrieveOrganizationSapienceAiUsageSummary(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final RequestOptions requestOptions) {
+            return retrieveOrganizationSapienceAiUsageSummary(
+                    organizationId,
+                    from,
+                    to,
+                    TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * Totals of the organization's AI usage over a window.
+         *
+         * <p>Answered from the live metrics store when it holds the whole window, from the hourly
+         * rollup otherwise (<code>source</code>). On the rollup the error count and the latency
+         * figures are <code>null</code>. With <code>compare=true</code>, <code>previous</code>
+         * holds the same totals for the window of equal length that ends at <code>from</code>.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageSummaryResponse>>
+                retrieveOrganizationSapienceAiUsageSummary(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final TokenUsageRetrieveOrganizationSapienceAiUsageSummaryOptions options,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveOrganizationSapienceAiUsageSummary(
+                            organizationId, from, to, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * The organization's AI usage over time, one series per model or principal.
+         *
+         * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed
+         * into one <code>__other__</code> series. Every series has a point for every step,
+         * ascending, zero-filled. A point's <code>ts</code> is the start of its step.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageTimeseriesResponse>>
+                listOrganizationSapienceAiUsageTimeseries(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy) {
+            return listOrganizationSapienceAiUsageTimeseries(
+                    organizationId,
+                    from,
+                    to,
+                    groupBy,
+                    TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * The organization's AI usage over time, one series per model or principal.
+         *
+         * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed
+         * into one <code>__other__</code> series. Every series has a point for every step,
+         * ascending, zero-filled. A point's <code>ts</code> is the start of its step.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageTimeseriesResponse>>
+                listOrganizationSapienceAiUsageTimeseries(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy,
+                        final TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options) {
+            return listOrganizationSapienceAiUsageTimeseries(
+                    organizationId, from, to, groupBy, options, RequestOptions.none());
+        }
+
+        /**
+         * The organization's AI usage over time, one series per model or principal.
+         *
+         * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed
+         * into one <code>__other__</code> series. Every series has a point for every step,
+         * ascending, zero-filled. A point's <code>ts</code> is the start of its step.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageTimeseriesResponse>>
+                listOrganizationSapienceAiUsageTimeseries(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy,
+                        final RequestOptions requestOptions) {
+            return listOrganizationSapienceAiUsageTimeseries(
+                    organizationId,
+                    from,
+                    to,
+                    groupBy,
+                    TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * The organization's AI usage over time, one series per model or principal.
+         *
+         * <p>The <code>limit</code> largest series by total tokens are returned, the rest summed
+         * into one <code>__other__</code> series. Every series has a point for every step,
+         * ascending, zero-filled. A point's <code>ts</code> is the start of its step.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param from the {@code from} required parameter
+         * @param to the {@code to} required parameter
+         * @param groupBy the {@code group_by} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<AiUsageTimeseriesResponse>>
+                listOrganizationSapienceAiUsageTimeseries(
+                        final UUID organizationId,
+                        final OffsetDateTime from,
+                        final OffsetDateTime to,
+                        final OrgAiUsageGroupBy groupBy,
+                        final TokenUsageListOrganizationSapienceAiUsageTimeseriesOptions options,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationSapienceAiUsageTimeseries(
+                            organizationId, from, to, groupBy, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**
@@ -377,64 +951,7 @@ public final class TokenUsageAsync {
         }
 
         /**
-         * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-         * range.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
-                final UUID organizationId) {
-            return retrieveReport(
-                    organizationId, TokenUsageRetrieveReportOptions.none(), RequestOptions.none());
-        }
-
-        /**
-         * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-         * range.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
-                final UUID organizationId, final TokenUsageRetrieveReportOptions options) {
-            return retrieveReport(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-         * range.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return retrieveReport(
-                    organizationId, TokenUsageRetrieveReportOptions.none(), requestOptions);
-        }
-
-        /**
-         * Accounting report as a downloadable PDF (totals + by-model + by-principal tables) for the
-         * range.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
-                final UUID organizationId,
-                final TokenUsageRetrieveReportOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveReport(organizationId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Org-wide token totals for the range.
+         * Org-wide token totals for the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body, once received
@@ -446,7 +963,7 @@ public final class TokenUsageAsync {
         }
 
         /**
-         * Org-wide token totals for the range.
+         * Org-wide token totals for the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -458,7 +975,7 @@ public final class TokenUsageAsync {
         }
 
         /**
-         * Org-wide token totals for the range.
+         * Org-wide token totals for the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -471,7 +988,7 @@ public final class TokenUsageAsync {
         }
 
         /**
-         * Org-wide token totals for the range.
+         * Org-wide token totals for the window.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

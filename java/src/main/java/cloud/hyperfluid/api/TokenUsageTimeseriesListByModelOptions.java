@@ -4,16 +4,21 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.UsageSource;
 
+import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.Optional;
 
 /** Optional parameters of {@code listByModel}, immutable: build them with {@link #builder()}. */
 public final class TokenUsageTimeseriesListByModelOptions {
     private final MetricsRange range;
+    private final OffsetDateTime from;
+    private final OffsetDateTime to;
     private final UsageSource source;
 
     private TokenUsageTimeseriesListByModelOptions(Builder builder) {
         this.range = builder.range;
+        this.from = builder.from;
+        this.to = builder.to;
         this.source = builder.source;
     }
 
@@ -43,12 +48,14 @@ public final class TokenUsageTimeseriesListByModelOptions {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.range = range;
+        builder.from = from;
+        builder.to = to;
         builder.source = source;
         return builder;
     }
 
     /**
-     * The {@code range} parameter.
+     * Trailing window ending now. Not combined with <code>from</code>/<code>to</code>.
      *
      * @return the value, empty when unset
      */
@@ -57,7 +64,27 @@ public final class TokenUsageTimeseriesListByModelOptions {
     }
 
     /**
-     * The {@code source} parameter.
+     * Start of the window, RFC 3339. Given with <code>to</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<OffsetDateTime> from() {
+        return Optional.ofNullable(from);
+    }
+
+    /**
+     * End of the window (exclusive), RFC 3339, after <code>from</code>. The window is fitted (read
+     * up to now, its newest 400 days) and echoed by the answer.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<OffsetDateTime> to() {
+        return Optional.ofNullable(to);
+    }
+
+    /**
+     * Force a store. Without it, the live one answers when it still holds the whole window, the
+     * hourly rollup otherwise.
      *
      * @return the value, empty when unset
      */
@@ -74,12 +101,15 @@ public final class TokenUsageTimeseriesListByModelOptions {
             return false;
         }
         TokenUsageTimeseriesListByModelOptions that = (TokenUsageTimeseriesListByModelOptions) o;
-        return Objects.equals(range, that.range) && Objects.equals(source, that.source);
+        return Objects.equals(range, that.range)
+                && Objects.equals(from, that.from)
+                && Objects.equals(to, that.to)
+                && Objects.equals(source, that.source);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(range, source);
+        return Objects.hash(range, from, to, source);
     }
 
     @Override
@@ -87,6 +117,10 @@ public final class TokenUsageTimeseriesListByModelOptions {
         return "TokenUsageTimeseriesListByModelOptions{"
                 + "range="
                 + range
+                + ", from="
+                + from
+                + ", to="
+                + to
                 + ", source="
                 + source
                 + "}";
@@ -95,12 +129,14 @@ public final class TokenUsageTimeseriesListByModelOptions {
     /** Builds {@link TokenUsageTimeseriesListByModelOptions}. */
     public static final class Builder {
         private MetricsRange range;
+        private OffsetDateTime from;
+        private OffsetDateTime to;
         private UsageSource source;
 
         private Builder() {}
 
         /**
-         * The {@code range} parameter.
+         * Trailing window ending now. Not combined with <code>from</code>/<code>to</code>.
          *
          * @param range the value, null to leave it out
          * @return this builder
@@ -111,7 +147,31 @@ public final class TokenUsageTimeseriesListByModelOptions {
         }
 
         /**
-         * The {@code source} parameter.
+         * Start of the window, RFC 3339. Given with <code>to</code>.
+         *
+         * @param from the value, null to leave it out
+         * @return this builder
+         */
+        public Builder from(OffsetDateTime from) {
+            this.from = from;
+            return this;
+        }
+
+        /**
+         * End of the window (exclusive), RFC 3339, after <code>from</code>. The window is fitted
+         * (read up to now, its newest 400 days) and echoed by the answer.
+         *
+         * @param to the value, null to leave it out
+         * @return this builder
+         */
+        public Builder to(OffsetDateTime to) {
+            this.to = to;
+            return this;
+        }
+
+        /**
+         * Force a store. Without it, the live one answers when it still holds the whole window, the
+         * hourly rollup otherwise.
          *
          * @param source the value, null to leave it out
          * @return this builder

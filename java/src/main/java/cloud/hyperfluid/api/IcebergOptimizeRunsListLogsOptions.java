@@ -150,10 +150,11 @@ public final class IcebergOptimizeRunsListLogsOptions {
     }
 
     /**
-     * Optional custom window start (unix epoch SECONDS). When BOTH <code>start</code> and <code>end
-     * </code> are provided they define the query window and <code>range</code> is ignored;
-     * otherwise <code>range</code> applies. The effective (possibly org-retention-clamped) window
-     * is echoed back in the response <code>start</code>/<code>end</code> fields.
+     * Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH <code>
+     * start</code> and <code>end</code> are provided they define the query window and <code>range
+     * </code> is ignored; otherwise <code>range</code> applies. The effective (possibly
+     * org-retention-clamped) window is echoed back in the response <code>start</code>/<code>end
+     * </code> fields.
      *
      * @return the value, empty when unset
      */
@@ -162,8 +163,8 @@ public final class IcebergOptimizeRunsListLogsOptions {
     }
 
     /**
-     * Optional custom window end (unix epoch SECONDS). See <code>start</code>. May be slightly in
-     * the future (client clock slack); it is clamped to "now".
+     * Optional custom window end (unix epoch SECONDS). See <code>start</code>. The window is
+     * fitted: read up to now, to its newest 30 days, at least a minute.
      *
      * @return the value, empty when unset
      */
@@ -362,11 +363,11 @@ public final class IcebergOptimizeRunsListLogsOptions {
         }
 
         /**
-         * Optional custom window start (unix epoch SECONDS). When BOTH <code>start</code> and
-         * <code>end</code> are provided they define the query window and <code>range</code> is
-         * ignored; otherwise <code>range</code> applies. The effective (possibly
-         * org-retention-clamped) window is echoed back in the response <code>start</code>/<code>end
-         * </code> fields.
+         * Optional custom window start (unix epoch SECONDS, 1970 to the year 3000). When BOTH
+         * <code>start</code> and <code>end</code> are provided they define the query window and
+         * <code>range</code> is ignored; otherwise <code>range</code> applies. The effective
+         * (possibly org-retention-clamped) window is echoed back in the response <code>start</code>
+         * /<code>end</code> fields.
          *
          * @param start the value, null to leave it out
          * @return this builder
@@ -377,8 +378,8 @@ public final class IcebergOptimizeRunsListLogsOptions {
         }
 
         /**
-         * Optional custom window end (unix epoch SECONDS). See <code>start</code>. May be slightly
-         * in the future (client clock slack); it is clamped to "now".
+         * Optional custom window end (unix epoch SECONDS). See <code>start</code>. The window is
+         * fitted: read up to now, to its newest 30 days, at least a minute.
          *
          * @param end the value, null to leave it out
          * @return this builder

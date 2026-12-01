@@ -176,12 +176,41 @@ public sealed partial record ContainerAppCrdSpecResponse
     public required IReadOnlyList<PersistenceResponse> Persistence { get; init; }
 
     /// <summary>
+    /// The placement group the owner chose (ADR-0070 D5), <c>spec.placementGroup</c>.
+    /// <c>None</c>: the app takes the defaults (where it runs is in the app's
+    /// <c>placement</c>).
+    /// </summary>
+    [JsonPropertyName("placement_group")]
+    public string? PlacementGroup { get; init; }
+
+    /// <summary>
     /// **Deprecated — read <c>ports</c>.** The primary port, or the raw
     /// <c>network.port</c> for an app that predates <c>ports</c>. <c>null</c> once neither
     /// exists — a raw TCP/UDP app has no port to single out.
     /// </summary>
     [JsonPropertyName("port")]
     public int? Port { get; init; }
+
+    /// <summary>
+    /// Whether port forwarding (<c>spec.portForward</c>, ADR-0062) is on for this
+    /// app: principals holding <c>container_app:port_forward</c> on it can open
+    /// tunnels to its TCP ports. Tunnels open only while the platform's rules
+    /// allow them too (<c>port_forward_allowed</c>). Absent (an older console)
+    /// reads as off.
+    /// </summary>
+    [JsonPropertyName("port_forward")]
+    public bool? PortForward { get; init; }
+
+    /// <summary>
+    /// Whether the platform allows port forwarding for this app's
+    /// organization: the effective <c>container_apps_port_forward</c> security
+    /// rule, which folds in the platform-wide <c>port_forward</c> rule and the
+    /// availability. Off means a platform administrator must allow it before
+    /// the owner's flag (<c>port_forward</c>) can take effect. Read-only, never
+    /// accepted as input. An older console does not send it.
+    /// </summary>
+    [JsonPropertyName("port_forward_allowed")]
+    public bool? PortForwardAllowed { get; init; }
 
     /// <summary>
     /// Every port the app publishes, with the deprecated single-<c>port</c> form
@@ -294,7 +323,10 @@ public sealed partial record ContainerAppCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(MemoryRequestBytes, other.MemoryRequestBytes)
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
+        && global::Hyperfluid.Equality.Equal(PlacementGroup, other.PlacementGroup)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
+        && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
+        && global::Hyperfluid.Equality.Equal(PortForwardAllowed, other.PortForwardAllowed)
         && global::Hyperfluid.Equality.Equal(Ports, other.Ports)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
         && global::Hyperfluid.Equality.Equal(ResourceMode, other.ResourceMode)
@@ -340,7 +372,10 @@ public sealed partial record ContainerAppCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryRequestBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlacementGroup));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
+        hash.Add(global::Hyperfluid.Equality.Hash(PortForwardAllowed));
         hash.Add(global::Hyperfluid.Equality.Hash(Ports));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceMode));

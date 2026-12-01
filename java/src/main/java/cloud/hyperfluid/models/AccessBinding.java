@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -38,6 +39,10 @@ import java.util.UUID;
 public final class AccessBinding {
     @JsonProperty("effect")
     private String effect;
+
+    @JsonProperty("expires_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
 
     @JsonProperty("grant_id")
     private UUID grantId;
@@ -78,12 +83,17 @@ public final class AccessBinding {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> scopePath = JsonField.missing();
 
+    @JsonProperty("source_request_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> sourceRequestId = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private AccessBinding() {}
 
     private AccessBinding(Builder builder) {
         this.effect = builder.effect;
+        this.expiresAt = builder.expiresAt;
         this.grantId = builder.grantId;
         this.inherited = builder.inherited;
         this.permissionId = builder.permissionId;
@@ -95,6 +105,7 @@ public final class AccessBinding {
         this.roleId = builder.roleId;
         this.roleName = builder.roleName;
         this.scopePath = builder.scopePath;
+        this.sourceRequestId = builder.sourceRequestId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -115,6 +126,7 @@ public final class AccessBinding {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.effect = effect;
+        builder.expiresAt = expiresAt;
         builder.grantId = grantId;
         builder.inherited = inherited;
         builder.permissionId = permissionId;
@@ -126,6 +138,7 @@ public final class AccessBinding {
         builder.roleId = roleId;
         builder.roleName = roleName;
         builder.scopePath = scopePath;
+        builder.sourceRequestId = sourceRequestId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -137,6 +150,15 @@ public final class AccessBinding {
      */
     public String effect() {
         return Utils.required(effect, "effect");
+    }
+
+    /**
+     * When set, the binding is temporary and ends at this instant.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> expiresAt() {
+        return expiresAt.asOptional();
     }
 
     /**
@@ -246,6 +268,15 @@ public final class AccessBinding {
     }
 
     /**
+     * The access request (ADR-0077) that produced the binding, if any.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> sourceRequestId() {
+        return sourceRequestId.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -274,6 +305,7 @@ public final class AccessBinding {
         }
         AccessBinding that = (AccessBinding) o;
         return Objects.equals(effect, that.effect)
+                && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(grantId, that.grantId)
                 && Objects.equals(inherited, that.inherited)
                 && Objects.equals(permissionId, that.permissionId)
@@ -285,6 +317,7 @@ public final class AccessBinding {
                 && Objects.equals(roleId, that.roleId)
                 && Objects.equals(roleName, that.roleName)
                 && Objects.equals(scopePath, that.scopePath)
+                && Objects.equals(sourceRequestId, that.sourceRequestId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -292,6 +325,7 @@ public final class AccessBinding {
     public int hashCode() {
         return Objects.hash(
                 effect,
+                expiresAt,
                 grantId,
                 inherited,
                 permissionId,
@@ -303,6 +337,7 @@ public final class AccessBinding {
                 roleId,
                 roleName,
                 scopePath,
+                sourceRequestId,
                 additionalProperties);
     }
 
@@ -311,6 +346,8 @@ public final class AccessBinding {
         return "AccessBinding{"
                 + "effect="
                 + effect
+                + ", expiresAt="
+                + expiresAt
                 + ", grantId="
                 + grantId
                 + ", inherited="
@@ -333,6 +370,8 @@ public final class AccessBinding {
                 + roleName
                 + ", scopePath="
                 + scopePath
+                + ", sourceRequestId="
+                + sourceRequestId
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -341,6 +380,7 @@ public final class AccessBinding {
     /** Builds {@link AccessBinding}. */
     public static final class Builder {
         private String effect;
+        private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
         private UUID grantId;
         private Boolean inherited;
         private JsonField<UUID> permissionId = JsonField.missing();
@@ -352,6 +392,7 @@ public final class AccessBinding {
         private JsonField<UUID> roleId = JsonField.missing();
         private JsonField<String> roleName = JsonField.missing();
         private JsonField<String> scopePath = JsonField.missing();
+        private JsonField<UUID> sourceRequestId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -364,6 +405,17 @@ public final class AccessBinding {
          */
         public Builder effect(String effect) {
             this.effect = effect;
+            return this;
+        }
+
+        /**
+         * When set, the binding is temporary and ends at this instant.
+         *
+         * @param expiresAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder expiresAt(OffsetDateTime expiresAt) {
+            this.expiresAt = JsonField.ofNullable(expiresAt);
             return this;
         }
 
@@ -492,6 +544,17 @@ public final class AccessBinding {
          */
         public Builder scopePath(String scopePath) {
             this.scopePath = JsonField.ofNullable(scopePath);
+            return this;
+        }
+
+        /**
+         * The access request (ADR-0077) that produced the binding, if any.
+         *
+         * @param sourceRequestId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sourceRequestId(UUID sourceRequestId) {
+            this.sourceRequestId = JsonField.ofNullable(sourceRequestId);
             return this;
         }
 

@@ -35,6 +35,10 @@ public final class PatchVolumeCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> sizeGib = JsonField.missing();
 
+    @JsonProperty("volume_backup")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private PatchVolumeCrdRequestBody() {}
@@ -42,6 +46,7 @@ public final class PatchVolumeCrdRequestBody {
     private PatchVolumeCrdRequestBody(Builder builder) {
         this.description = builder.description;
         this.sizeGib = builder.sizeGib;
+        this.volumeBackup = builder.volumeBackup;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -63,6 +68,7 @@ public final class PatchVolumeCrdRequestBody {
         Builder builder = new Builder();
         builder.description = description;
         builder.sizeGib = sizeGib;
+        builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -84,6 +90,15 @@ public final class PatchVolumeCrdRequestBody {
      */
     public Optional<Integer> sizeGib() {
         return sizeGib.asOptional();
+    }
+
+    /**
+     * The {@code volume_backup} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VolumeBackupInput> volumeBackup() {
+        return volumeBackup.asOptional();
     }
 
     /**
@@ -116,12 +131,13 @@ public final class PatchVolumeCrdRequestBody {
         PatchVolumeCrdRequestBody that = (PatchVolumeCrdRequestBody) o;
         return Objects.equals(description, that.description)
                 && Objects.equals(sizeGib, that.sizeGib)
+                && Objects.equals(volumeBackup, that.volumeBackup)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(description, sizeGib, additionalProperties);
+        return Objects.hash(description, sizeGib, volumeBackup, additionalProperties);
     }
 
     @Override
@@ -131,6 +147,8 @@ public final class PatchVolumeCrdRequestBody {
                 + description
                 + ", sizeGib="
                 + sizeGib
+                + ", volumeBackup="
+                + volumeBackup
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -140,6 +158,7 @@ public final class PatchVolumeCrdRequestBody {
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
         private JsonField<Integer> sizeGib = JsonField.missing();
+        private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -164,6 +183,17 @@ public final class PatchVolumeCrdRequestBody {
          */
         public Builder sizeGib(Integer sizeGib) {
             this.sizeGib = JsonField.ofNullable(sizeGib);
+            return this;
+        }
+
+        /**
+         * The {@code volume_backup} property.
+         *
+         * @param volumeBackup the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackup(VolumeBackupInput volumeBackup) {
+            this.volumeBackup = JsonField.ofNullable(volumeBackup);
             return this;
         }
 

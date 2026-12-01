@@ -12,10 +12,11 @@ type ModelType string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	ModelTypeGeneration ModelType = "generation"
-	ModelTypeEmbedding  ModelType = "embedding"
-	ModelTypeOcr        ModelType = "ocr"
-	ModelTypeDecision   ModelType = "decision"
+	ModelTypeGeneration    ModelType = "generation"
+	ModelTypeEmbedding     ModelType = "embedding"
+	ModelTypeOcr           ModelType = "ocr"
+	ModelTypeDecision      ModelType = "decision"
+	ModelTypeTranscription ModelType = "transcription"
 )
 
 // AllModelTypeValues lists every ModelType value known to this SDK version.
@@ -24,6 +25,7 @@ var AllModelTypeValues = []ModelType{
 	ModelTypeEmbedding,
 	ModelTypeOcr,
 	ModelTypeDecision,
+	ModelTypeTranscription,
 }
 
 // String returns the wire representation of the value.

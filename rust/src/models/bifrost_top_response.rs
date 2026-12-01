@@ -1,7 +1,5 @@
 // this file is @generated
-use super::{
-    bifrost_top_row_dto::BifrostTopRowDto, metrics_range::MetricsRange, top_dimension::TopDimension,
-};
+use super::{bifrost_top_row_dto::BifrostTopRowDto, top_dimension::TopDimension};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -10,7 +8,8 @@ pub struct BifrostTopResponse {
 
     pub end: i64,
 
-    pub range: MetricsRange,
+    /// The preset read (`1h`…), or `custom` for an explicit `from`/`to`.
+    pub range: String,
 
     pub rows: Vec<BifrostTopRowDto>,
 
@@ -26,7 +25,7 @@ impl BifrostTopResponse {
     pub fn new(
         dimension: impl Into<TopDimension>,
         end: i64,
-        range: impl Into<MetricsRange>,
+        range: impl Into<String>,
         rows: Vec<BifrostTopRowDto>,
         start: i64,
     ) -> Self {

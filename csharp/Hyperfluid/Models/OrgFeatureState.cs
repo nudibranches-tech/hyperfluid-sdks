@@ -12,6 +12,15 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>OrgFeatureState</c> object.</summary>
 public sealed partial record OrgFeatureState
 {
+    /// <summary>
+    /// Whether this deployment ships the product at all: its own Helm switch
+    /// and every switch of what it requires, transitively, are on. A product
+    /// that is not <c>available</c> cannot be requested (<c>FEATURE_UNAVAILABLE</c>);
+    /// one that is <c>available</c> but not <c>enabled</c> can (ADR-0077).
+    /// </summary>
+    [JsonPropertyName("available")]
+    public required bool Available { get; init; }
+
     /// <summary>The <c>enabled</c> property.</summary>
     [JsonPropertyName("enabled")]
     public required bool Enabled { get; init; }
@@ -29,6 +38,7 @@ public sealed partial record OrgFeatureState
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(OrgFeatureState? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Available, other.Available)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Feature, other.Feature)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -37,6 +47,7 @@ public sealed partial record OrgFeatureState
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Available));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Feature));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

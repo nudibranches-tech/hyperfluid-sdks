@@ -91,6 +91,10 @@ public final class OpaDecisionLog {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Map<String, Object>> result = JsonField.missing();
 
+    @JsonProperty("session_event")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Map<String, Object>> sessionEvent = JsonField.missing();
+
     @JsonProperty("span_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> spanId = JsonField.missing();
@@ -124,6 +128,7 @@ public final class OpaDecisionLog {
         this.requestContext = builder.requestContext.map(Utils::copyMap);
         this.requestedBy = builder.requestedBy;
         this.result = builder.result.map(Utils::copyMap);
+        this.sessionEvent = builder.sessionEvent.map(Utils::copyMap);
         this.spanId = builder.spanId;
         this.timestamp = builder.timestamp;
         this.traceId = builder.traceId;
@@ -163,6 +168,7 @@ public final class OpaDecisionLog {
         builder.requestContext = requestContext.map(Utils::mutableMap);
         builder.requestedBy = requestedBy;
         builder.result = result.map(Utils::mutableMap);
+        builder.sessionEvent = sessionEvent.map(Utils::mutableMap);
         builder.spanId = spanId;
         builder.timestamp = timestamp;
         builder.traceId = traceId;
@@ -324,6 +330,15 @@ public final class OpaDecisionLog {
     }
 
     /**
+     * The {@code session_event} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Map<String, Object>> sessionEvent() {
+        return sessionEvent.asOptional();
+    }
+
+    /**
      * The {@code span_id} property.
      *
      * @return the value, empty when unset or null
@@ -395,6 +410,7 @@ public final class OpaDecisionLog {
                 && Objects.equals(requestContext, that.requestContext)
                 && Objects.equals(requestedBy, that.requestedBy)
                 && Objects.equals(result, that.result)
+                && Objects.equals(sessionEvent, that.sessionEvent)
                 && Objects.equals(spanId, that.spanId)
                 && Objects.equals(timestamp, that.timestamp)
                 && Objects.equals(traceId, that.traceId)
@@ -421,6 +437,7 @@ public final class OpaDecisionLog {
                 requestContext,
                 requestedBy,
                 result,
+                sessionEvent,
                 spanId,
                 timestamp,
                 traceId,
@@ -464,6 +481,8 @@ public final class OpaDecisionLog {
                 + requestedBy
                 + ", result="
                 + result
+                + ", sessionEvent="
+                + sessionEvent
                 + ", spanId="
                 + spanId
                 + ", timestamp="
@@ -494,6 +513,7 @@ public final class OpaDecisionLog {
         private JsonField<Map<String, Object>> requestContext = JsonField.missing();
         private String requestedBy;
         private JsonField<Map<String, Object>> result = JsonField.missing();
+        private JsonField<Map<String, Object>> sessionEvent = JsonField.missing();
         private JsonField<String> spanId = JsonField.missing();
         private String timestamp;
         private JsonField<String> traceId = JsonField.missing();
@@ -862,6 +882,34 @@ public final class OpaDecisionLog {
             if (items == null) {
                 items = new LinkedHashMap<>();
                 this.result = JsonField.ofNullable(items);
+            }
+            items.put(key, item);
+            return this;
+        }
+
+        /**
+         * The {@code session_event} property.
+         *
+         * @param sessionEvent the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sessionEvent(Map<String, Object> sessionEvent) {
+            this.sessionEvent = JsonField.ofNullable(Utils.mutableMap(sessionEvent));
+            return this;
+        }
+
+        /**
+         * Puts an entry in {@code session_event}.
+         *
+         * @param key the key
+         * @param item the item
+         * @return this builder
+         */
+        public Builder putSessionEventItem(String key, Object item) {
+            Map<String, Object> items = this.sessionEvent.orNull();
+            if (items == null) {
+                items = new LinkedHashMap<>();
+                this.sessionEvent = JsonField.ofNullable(items);
             }
             items.put(key, item);
             return this;

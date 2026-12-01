@@ -10,6 +10,12 @@ import {
 
 export interface ApiKeyResponse {
   createdAt: Date;
+  /**
+   * The Keycloak subject of the member who created the key. Only the
+   * creator may ask for a higher limit on it (ADR-0077,
+   * `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
+   */
+  createdBy: string;
   /** What the gateway enforces: the tighter of the two above, per axis. */
   effectiveMaxLlmRpm?: number | null | undefined;
   effectiveMaxLlmTpm?: number | null | undefined;
@@ -38,6 +44,7 @@ export const ApiKeyResponseSerializer = {
     return {
       ...extraProperties(json, [
         "created_at",
+        "created_by",
         "effective_max_llm_rpm",
         "effective_max_llm_tpm",
         "expires_at",
@@ -52,6 +59,7 @@ export const ApiKeyResponseSerializer = {
         "scopes",
       ]),
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdBy: decodeString(json["created_by"], path, "created_by"),
       effectiveMaxLlmRpm:
         json["effective_max_llm_rpm"] != null
           ? decodeInteger(json["effective_max_llm_rpm"], path, "effective_max_llm_rpm")
@@ -100,6 +108,7 @@ export const ApiKeyResponseSerializer = {
     return {
       ...extraProperties(value, [
         "createdAt",
+        "createdBy",
         "effectiveMaxLlmRpm",
         "effectiveMaxLlmTpm",
         "expiresAt",
@@ -114,6 +123,7 @@ export const ApiKeyResponseSerializer = {
         "scopes",
       ]),
       created_at: value.createdAt,
+      created_by: value.createdBy,
       effective_max_llm_rpm: value.effectiveMaxLlmRpm,
       effective_max_llm_tpm: value.effectiveMaxLlmTpm,
       expires_at: value.expiresAt,

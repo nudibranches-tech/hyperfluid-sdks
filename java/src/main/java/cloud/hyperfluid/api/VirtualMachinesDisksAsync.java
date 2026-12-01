@@ -88,7 +88,30 @@ public final class VirtualMachinesDisksAsync {
      */
     public CompletableFuture<VirtualMachineResponse> detach(
             final UUID organizationId, final UUID instanceId, final String volumeName) {
-        return detach(organizationId, instanceId, volumeName, RequestOptions.none());
+        return detach(
+                organizationId,
+                instanceId,
+                volumeName,
+                VirtualMachinesDisksDetachOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param volumeName the {@code volume_name} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachineResponse> detach(
+            final UUID organizationId,
+            final UUID instanceId,
+            final String volumeName,
+            final VirtualMachinesDisksDetachOptions options) {
+        return detach(organizationId, instanceId, volumeName, options, RequestOptions.none());
     }
 
     /**
@@ -106,7 +129,32 @@ public final class VirtualMachinesDisksAsync {
             final UUID instanceId,
             final String volumeName,
             final RequestOptions requestOptions) {
-        return sync.exchangeDetach(organizationId, instanceId, volumeName, requestOptions)
+        return detach(
+                organizationId,
+                instanceId,
+                volumeName,
+                VirtualMachinesDisksDetachOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param volumeName the {@code volume_name} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachineResponse> detach(
+            final UUID organizationId,
+            final UUID instanceId,
+            final String volumeName,
+            final VirtualMachinesDisksDetachOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDetach(organizationId, instanceId, volumeName, options, requestOptions)
                 .sendAsync();
     }
 
@@ -168,7 +216,30 @@ public final class VirtualMachinesDisksAsync {
          */
         public CompletableFuture<ApiResponse<VirtualMachineResponse>> detach(
                 final UUID organizationId, final UUID instanceId, final String volumeName) {
-            return detach(organizationId, instanceId, volumeName, RequestOptions.none());
+            return detach(
+                    organizationId,
+                    instanceId,
+                    volumeName,
+                    VirtualMachinesDisksDetachOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param volumeName the {@code volume_name} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachineResponse>> detach(
+                final UUID organizationId,
+                final UUID instanceId,
+                final String volumeName,
+                final VirtualMachinesDisksDetachOptions options) {
+            return detach(organizationId, instanceId, volumeName, options, RequestOptions.none());
         }
 
         /**
@@ -186,7 +257,33 @@ public final class VirtualMachinesDisksAsync {
                 final UUID instanceId,
                 final String volumeName,
                 final RequestOptions requestOptions) {
-            return sync.exchangeDetach(organizationId, instanceId, volumeName, requestOptions)
+            return detach(
+                    organizationId,
+                    instanceId,
+                    volumeName,
+                    VirtualMachinesDisksDetachOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param volumeName the {@code volume_name} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachineResponse>> detach(
+                final UUID organizationId,
+                final UUID instanceId,
+                final String volumeName,
+                final VirtualMachinesDisksDetachOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDetach(
+                            organizationId, instanceId, volumeName, options, requestOptions)
                     .sendRawAsync();
         }
     }

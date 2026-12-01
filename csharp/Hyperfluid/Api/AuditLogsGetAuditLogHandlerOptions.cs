@@ -37,6 +37,26 @@ public sealed record AuditLogsGetAuditLogHandlerOptions
     public bool? Platform { get; init; }
 
     /// <summary>
+    /// Only rows of this event type; any type but <c>data_dock_opa_evaluation</c> excludes query rows
+    /// </summary>
+    public AuditLogEventType? EventType { get; init; }
+
+    /// <summary>
+    /// Only object-storage gateway decisions served over this protocol (<c>s3</c> or <c>sftp</c>)
+    /// </summary>
+    public AuditLogProtocol? Protocol { get; init; }
+
+    /// <summary>
+    /// Only SFTP session events and SFTP decisions of this login (as recorded, verified or not); empty is a 400
+    /// </summary>
+    public string? Login { get; init; }
+
+    /// <summary>
+    /// Only SFTP session events and SFTP decisions of this session; empty is a 400
+    /// </summary>
+    public string? SessionId { get; init; }
+
+    /// <summary>
     /// Start of the time window (ISO 8601). Defaults to 7 days before <c>to</c> (or now); the response's <c>window_start</c> says what was applied
     /// </summary>
     public string? From { get; init; }

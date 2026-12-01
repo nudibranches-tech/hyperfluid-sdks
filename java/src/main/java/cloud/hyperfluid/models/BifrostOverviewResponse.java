@@ -52,7 +52,7 @@ public final class BifrostOverviewResponse {
     private JsonField<Double> p99DurationMs = JsonField.missing();
 
     @JsonProperty("range")
-    private MetricsRange range;
+    private String range;
 
     @JsonProperty("start")
     private Long start;
@@ -184,11 +184,12 @@ public final class BifrostOverviewResponse {
     }
 
     /**
-     * The {@code range} property.
+     * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, never null
      */
-    public MetricsRange range() {
+    public String range() {
         return Utils.required(range, "range");
     }
 
@@ -333,7 +334,7 @@ public final class BifrostOverviewResponse {
         private JsonField<Double> p50DurationMs = JsonField.missing();
         private JsonField<Double> p95DurationMs = JsonField.missing();
         private JsonField<Double> p99DurationMs = JsonField.missing();
-        private MetricsRange range;
+        private String range;
         private Long start;
         private JsonField<Long> totalBytes = JsonField.missing();
         private Long totalQueries;
@@ -420,12 +421,13 @@ public final class BifrostOverviewResponse {
         }
 
         /**
-         * The {@code range} property.
+         * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from
+         * </code>/<code>to</code>.
          *
          * @param range the value
          * @return this builder
          */
-        public Builder range(MetricsRange range) {
+        public Builder range(String range) {
             this.range = range;
             return this;
         }

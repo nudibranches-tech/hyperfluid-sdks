@@ -16,6 +16,8 @@ from ..models import (
     AuditLogPageAuditEntryDataItem,
     AuditLogPageListAuditLogItem,
     AuditLogPageListAuditLogItemDataItem,
+    AuditLogProtocol,
+    AuditLogProtocolLiteral,
     DataDockType,
     DataDockTypeLiteral,
     LiveAuditLog,
@@ -149,6 +151,10 @@ class AsyncAuditLogs(ApiBaseAsync):
         user_id: UUID | None = None,
         service_account_id: UUID | None = None,
         platform: bool | None = None,
+        event_type: AuditLogEventType | AuditLogEventTypeLiteral | None = None,
+        protocol: AuditLogProtocol | AuditLogProtocolLiteral | None = None,
+        login: str | None = None,
+        session_id: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         cursor: str | None = None,
@@ -168,6 +174,10 @@ class AsyncAuditLogs(ApiBaseAsync):
         :param user_id: Actor, as a console user id (not an OIDC subject)
         :param service_account_id: Actor, as a console service_accounts id; ignored if `user_id` is also set
         :param platform: Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
+        :param event_type: Only rows of this event type; any type but `data_dock_opa_evaluation` excludes query rows
+        :param protocol: Only object-storage gateway decisions served over this protocol (`s3` or `sftp`)
+        :param login: Only SFTP session events and SFTP decisions of this login (as recorded, verified or not); empty is a 400
+        :param session_id: Only SFTP session events and SFTP decisions of this session; empty is a 400
         :param from_: Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
         :param to: End of the time window (ISO 8601)
         :param cursor: The `next_cursor` of the previous page, unchanged; omit for the newest page
@@ -190,6 +200,10 @@ class AsyncAuditLogs(ApiBaseAsync):
                             "user_id": user_id,
                             "service_account_id": service_account_id,
                             "platform": platform,
+                            "event_type": event_type,
+                            "protocol": protocol,
+                            "login": login,
+                            "session_id": session_id,
                             "from": from_,
                             "to": to,
                             "cursor": page_param,
@@ -421,6 +435,10 @@ class AuditLogs(ApiBaseSync):
         user_id: UUID | None = None,
         service_account_id: UUID | None = None,
         platform: bool | None = None,
+        event_type: AuditLogEventType | AuditLogEventTypeLiteral | None = None,
+        protocol: AuditLogProtocol | AuditLogProtocolLiteral | None = None,
+        login: str | None = None,
+        session_id: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         cursor: str | None = None,
@@ -438,6 +456,10 @@ class AuditLogs(ApiBaseSync):
         :param user_id: Actor, as a console user id (not an OIDC subject)
         :param service_account_id: Actor, as a console service_accounts id; ignored if `user_id` is also set
         :param platform: Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
+        :param event_type: Only rows of this event type; any type but `data_dock_opa_evaluation` excludes query rows
+        :param protocol: Only object-storage gateway decisions served over this protocol (`s3` or `sftp`)
+        :param login: Only SFTP session events and SFTP decisions of this login (as recorded, verified or not); empty is a 400
+        :param session_id: Only SFTP session events and SFTP decisions of this session; empty is a 400
         :param from_: Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
         :param to: End of the time window (ISO 8601)
         :param cursor: The `next_cursor` of the previous page, unchanged; omit for the newest page
@@ -460,6 +482,10 @@ class AuditLogs(ApiBaseSync):
                             "user_id": user_id,
                             "service_account_id": service_account_id,
                             "platform": platform,
+                            "event_type": event_type,
+                            "protocol": protocol,
+                            "login": login,
+                            "session_id": session_id,
                             "from": from_,
                             "to": to,
                             "cursor": page_param,

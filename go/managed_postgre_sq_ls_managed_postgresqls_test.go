@@ -4,33 +4,13 @@ package hyperfluid_test
 
 import (
 	"testing"
-
-	"github.com/nudibranches-tech/hyperfluid-sdks/go"
 )
 import "github.com/google/uuid"
 
 func TestManagedPostgreSqLsManagedPostgresqls_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"backup_policy":"sample","backup_schedule_suspend":true,"configuration":"sample","created_at":"2024-03-15T10:30:45.123+02:00","database_name":"sample","engine":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","instances":2147483647,"name":"sample","node_tier":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ready_instances":-2147483648,"slug":"sample","storage_size":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","version":"sample"}`)
+	client, requests := mock(200, "application/json", `{"backup_policy":"sample","backup_schedule_suspend":true,"configuration":"sample","created_at":"2024-03-15T10:30:45.123+02:00","database_name":"sample","engine":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","instances":2147483647,"name":"sample","node_tier":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ready_instances":123456789,"slug":"sample","storage_size":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30","version":"sample"}`)
 	call(t, client.ManagedPostgreSqLs().ManagedPostgresqls().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestManagedPostgreSqLsManagedPostgresqls_RetrieveCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":2147483647,"platform_placed":false,"storage_size":"sample","version":"sample"}`)
-	call(t, client.ManagedPostgreSqLs().ManagedPostgresqls().RetrieveCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
-}
-
-func TestManagedPostgreSqLsManagedPostgresqls_DeleteCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ManagedPostgreSqLs().ManagedPostgresqls().DeleteCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
-}
-
-func TestManagedPostgreSqLsManagedPostgresqls_UpdateCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ManagedPostgreSqLs().ManagedPostgresqls().UpdateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.PatchManagedPostgresqlCrdRequestBody](t, `{}`))
-	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresqls/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
 
 func TestManagedPostgreSqLsManagedPostgresqls_ListLogs(t *testing.T) {

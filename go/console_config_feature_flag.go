@@ -10,37 +10,40 @@ type ConsoleConfigFeatureFlag string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	ConsoleConfigFeatureFlagShowDemoBanner           ConsoleConfigFeatureFlag = "show_demo_banner"
-	ConsoleConfigFeatureFlagAirflowEnabled           ConsoleConfigFeatureFlag = "airflow_enabled"
-	ConsoleConfigFeatureFlagShowMarketing            ConsoleConfigFeatureFlag = "show_marketing"
-	ConsoleConfigFeatureFlagSapienceAgentEnabled     ConsoleConfigFeatureFlag = "sapience_agent_enabled"
-	ConsoleConfigFeatureFlagSapienceResourcesEnabled ConsoleConfigFeatureFlag = "sapience_resources_enabled"
-	ConsoleConfigFeatureFlagOntologyEnabled          ConsoleConfigFeatureFlag = "ontology_enabled"
-	ConsoleConfigFeatureFlagAlertingEnabled          ConsoleConfigFeatureFlag = "alerting_enabled"
-	ConsoleConfigFeatureFlagModelServingEnabled      ConsoleConfigFeatureFlag = "model_serving_enabled"
-	ConsoleConfigFeatureFlagCiFarmEnabled            ConsoleConfigFeatureFlag = "ci_farm_enabled"
-	ConsoleConfigFeatureFlagKafkaEnabled             ConsoleConfigFeatureFlag = "kafka_enabled"
-	ConsoleConfigFeatureFlagScheduledQueriesEnabled  ConsoleConfigFeatureFlag = "scheduled_queries_enabled"
-	ConsoleConfigFeatureFlagComputeDocksEnabled      ConsoleConfigFeatureFlag = "compute_docks_enabled"
-	ConsoleConfigFeatureFlagNextflowEnabled          ConsoleConfigFeatureFlag = "nextflow_enabled"
-	ConsoleConfigFeatureFlagModelCatalogEnabled      ConsoleConfigFeatureFlag = "model_catalog_enabled"
-	ConsoleConfigFeatureFlagVirtualMachinesEnabled   ConsoleConfigFeatureFlag = "virtual_machines_enabled"
-	ConsoleConfigFeatureFlagDecisionModelsEnabled    ConsoleConfigFeatureFlag = "decision_models_enabled"
-	ConsoleConfigFeatureFlagObjectStorageEnabled     ConsoleConfigFeatureFlag = "object_storage_enabled"
-	ConsoleConfigFeatureFlagSQLEngineEnabled         ConsoleConfigFeatureFlag = "sql_engine_enabled"
-	ConsoleConfigFeatureFlagTinyQueryEnabled         ConsoleConfigFeatureFlag = "tiny_query_enabled"
-	ConsoleConfigFeatureFlagDashboardsEnabled        ConsoleConfigFeatureFlag = "dashboards_enabled"
-	ConsoleConfigFeatureFlagPipelinesEnabled         ConsoleConfigFeatureFlag = "pipelines_enabled"
-	ConsoleConfigFeatureFlagContainerAppsEnabled     ConsoleConfigFeatureFlag = "container_apps_enabled"
-	ConsoleConfigFeatureFlagRegistryEnabled          ConsoleConfigFeatureFlag = "registry_enabled"
-	ConsoleConfigFeatureFlagManagedPostgresqlEnabled ConsoleConfigFeatureFlag = "managed_postgresql_enabled"
-	ConsoleConfigFeatureFlagKvCacheEnabled           ConsoleConfigFeatureFlag = "kv_cache_enabled"
-	ConsoleConfigFeatureFlagDevWorkstationsEnabled   ConsoleConfigFeatureFlag = "dev_workstations_enabled"
-	ConsoleConfigFeatureFlagSourceControlEnabled     ConsoleConfigFeatureFlag = "source_control_enabled"
-	ConsoleConfigFeatureFlagAiGatewayEnabled         ConsoleConfigFeatureFlag = "ai_gateway_enabled"
-	ConsoleConfigFeatureFlagRabbitmqEnabled          ConsoleConfigFeatureFlag = "rabbitmq_enabled"
-	ConsoleConfigFeatureFlagRedTeamEnabled           ConsoleConfigFeatureFlag = "red_team_enabled"
-	ConsoleConfigFeatureFlagShowSignupPage           ConsoleConfigFeatureFlag = "show_signup_page"
+	ConsoleConfigFeatureFlagShowDemoBanner             ConsoleConfigFeatureFlag = "show_demo_banner"
+	ConsoleConfigFeatureFlagAirflowEnabled             ConsoleConfigFeatureFlag = "airflow_enabled"
+	ConsoleConfigFeatureFlagShowMarketing              ConsoleConfigFeatureFlag = "show_marketing"
+	ConsoleConfigFeatureFlagSapienceAgentEnabled       ConsoleConfigFeatureFlag = "sapience_agent_enabled"
+	ConsoleConfigFeatureFlagSapienceResourcesEnabled   ConsoleConfigFeatureFlag = "sapience_resources_enabled"
+	ConsoleConfigFeatureFlagOntologyEnabled            ConsoleConfigFeatureFlag = "ontology_enabled"
+	ConsoleConfigFeatureFlagAlertingEnabled            ConsoleConfigFeatureFlag = "alerting_enabled"
+	ConsoleConfigFeatureFlagModelServingEnabled        ConsoleConfigFeatureFlag = "model_serving_enabled"
+	ConsoleConfigFeatureFlagCiFarmEnabled              ConsoleConfigFeatureFlag = "ci_farm_enabled"
+	ConsoleConfigFeatureFlagKafkaEnabled               ConsoleConfigFeatureFlag = "kafka_enabled"
+	ConsoleConfigFeatureFlagScheduledQueriesEnabled    ConsoleConfigFeatureFlag = "scheduled_queries_enabled"
+	ConsoleConfigFeatureFlagComputeDocksEnabled        ConsoleConfigFeatureFlag = "compute_docks_enabled"
+	ConsoleConfigFeatureFlagNextflowEnabled            ConsoleConfigFeatureFlag = "nextflow_enabled"
+	ConsoleConfigFeatureFlagModelCatalogEnabled        ConsoleConfigFeatureFlag = "model_catalog_enabled"
+	ConsoleConfigFeatureFlagVirtualMachinesEnabled     ConsoleConfigFeatureFlag = "virtual_machines_enabled"
+	ConsoleConfigFeatureFlagDecisionModelsEnabled      ConsoleConfigFeatureFlag = "decision_models_enabled"
+	ConsoleConfigFeatureFlagObjectStorageEnabled       ConsoleConfigFeatureFlag = "object_storage_enabled"
+	ConsoleConfigFeatureFlagSQLEngineEnabled           ConsoleConfigFeatureFlag = "sql_engine_enabled"
+	ConsoleConfigFeatureFlagTinyQueryEnabled           ConsoleConfigFeatureFlag = "tiny_query_enabled"
+	ConsoleConfigFeatureFlagDashboardsEnabled          ConsoleConfigFeatureFlag = "dashboards_enabled"
+	ConsoleConfigFeatureFlagPipelinesEnabled           ConsoleConfigFeatureFlag = "pipelines_enabled"
+	ConsoleConfigFeatureFlagContainerAppsEnabled       ConsoleConfigFeatureFlag = "container_apps_enabled"
+	ConsoleConfigFeatureFlagRegistryEnabled            ConsoleConfigFeatureFlag = "registry_enabled"
+	ConsoleConfigFeatureFlagManagedPostgresqlEnabled   ConsoleConfigFeatureFlag = "managed_postgresql_enabled"
+	ConsoleConfigFeatureFlagKvCacheEnabled             ConsoleConfigFeatureFlag = "kv_cache_enabled"
+	ConsoleConfigFeatureFlagDevWorkstationsEnabled     ConsoleConfigFeatureFlag = "dev_workstations_enabled"
+	ConsoleConfigFeatureFlagSourceControlEnabled       ConsoleConfigFeatureFlag = "source_control_enabled"
+	ConsoleConfigFeatureFlagAiGatewayEnabled           ConsoleConfigFeatureFlag = "ai_gateway_enabled"
+	ConsoleConfigFeatureFlagRabbitmqEnabled            ConsoleConfigFeatureFlag = "rabbitmq_enabled"
+	ConsoleConfigFeatureFlagRedTeamEnabled             ConsoleConfigFeatureFlag = "red_team_enabled"
+	ConsoleConfigFeatureFlagSftpEnabled                ConsoleConfigFeatureFlag = "sftp_enabled"
+	ConsoleConfigFeatureFlagVirtualDesktopsEnabled     ConsoleConfigFeatureFlag = "virtual_desktops_enabled"
+	ConsoleConfigFeatureFlagTranscriptionModelsEnabled ConsoleConfigFeatureFlag = "transcription_models_enabled"
+	ConsoleConfigFeatureFlagShowSignupPage             ConsoleConfigFeatureFlag = "show_signup_page"
 )
 
 // AllConsoleConfigFeatureFlagValues lists every ConsoleConfigFeatureFlag value known to this SDK version.
@@ -75,6 +78,9 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagAiGatewayEnabled,
 	ConsoleConfigFeatureFlagRabbitmqEnabled,
 	ConsoleConfigFeatureFlagRedTeamEnabled,
+	ConsoleConfigFeatureFlagSftpEnabled,
+	ConsoleConfigFeatureFlagVirtualDesktopsEnabled,
+	ConsoleConfigFeatureFlagTranscriptionModelsEnabled,
 	ConsoleConfigFeatureFlagShowSignupPage,
 }
 

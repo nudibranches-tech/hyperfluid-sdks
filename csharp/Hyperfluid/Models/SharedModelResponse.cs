@@ -161,6 +161,16 @@ public sealed partial record SharedModelResponse
     public bool? ToolCalling { get; init; }
 
     /// <summary>
+    /// Price of one second of transcribed audio in micro-credits, as the
+    /// gateway bills it: the serving's own price, else the gateway default.
+    /// <c>null</c> on every row that is not a transcription model, and on a
+    /// transcription row of a gateway that predates the field. <c>0</c> is a price:
+    /// it means the model is free, not that none applies.
+    /// </summary>
+    [JsonPropertyName("transcription_price_micro_credits_per_second")]
+    public long? TranscriptionPriceMicroCreditsPerSecond { get; init; }
+
+    /// <summary>
     /// Free-text detail for an administrator, when the platform has something
     /// specific to add beyond the code. <c>null</c> unless the gateway filled it in.
     /// </summary>
@@ -203,6 +213,10 @@ public sealed partial record SharedModelResponse
         && global::Hyperfluid.Equality.Equal(Servable, other.Servable)
         && global::Hyperfluid.Equality.Equal(ServedModelName, other.ServedModelName)
         && global::Hyperfluid.Equality.Equal(ToolCalling, other.ToolCalling)
+        && global::Hyperfluid.Equality.Equal(
+            TranscriptionPriceMicroCreditsPerSecond,
+            other.TranscriptionPriceMicroCreditsPerSecond
+        )
         && global::Hyperfluid.Equality.Equal(UnservableDetail, other.UnservableDetail)
         && global::Hyperfluid.Equality.Equal(UnservableReason, other.UnservableReason)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -230,6 +244,7 @@ public sealed partial record SharedModelResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Servable));
         hash.Add(global::Hyperfluid.Equality.Hash(ServedModelName));
         hash.Add(global::Hyperfluid.Equality.Hash(ToolCalling));
+        hash.Add(global::Hyperfluid.Equality.Hash(TranscriptionPriceMicroCreditsPerSecond));
         hash.Add(global::Hyperfluid.Equality.Hash(UnservableDetail));
         hash.Add(global::Hyperfluid.Equality.Hash(UnservableReason));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

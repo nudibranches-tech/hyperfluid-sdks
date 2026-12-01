@@ -14,6 +14,11 @@ type APIKeyResponse struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
+	// The Keycloak subject of the member who created the key. Only the
+	// creator may ask for a higher limit on it (ADR-0077,
+	// `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
+	CreatedBy uuid.UUID `json:"created_by"`
+
 	// What the gateway enforces: the tighter of the two above, per axis.
 	EffectiveMaxLlmRpm *int32 `json:"effective_max_llm_rpm,omitempty"`
 
@@ -56,11 +61,11 @@ func (v *APIKeyResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "APIKeyResponse", "created_at", "id", "key_prefix", "name", "scopes")
+	fields, err := objectFields(data, "APIKeyResponse", "created_at", "created_by", "id", "key_prefix", "name", "scopes")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes")
+	v.ExtraFields = extraFields(fields, "created_at", "created_by", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes")
 	return nil
 }
 

@@ -86,6 +86,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         resources: ResourceRequirementsSpec
         | ResourceRequirementsSpecParam
         | None
@@ -104,6 +105,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         :param maxmemory: Valkey maxmemory setting (e.g. "256mb").
         :param maxmemory_policy: Valkey eviction policy.
         :param name: Must be a valid RFC 1035 label: lowercase, starts with a letter, ends with a letter or digit, only letters/digits/hyphens in between.
+        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `hf_key_value_cache:port_forward` on this cache open tunnels to its port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to keep it off (it is never defaulted). `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
         :param tags: User-defined tags (DB-only)."""
         response = await self._request(
             ApiRequest(
@@ -124,6 +126,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
                         name=name,
+                        port_forward=port_forward,
                         resources=resources,
                         tags=tags,
                     ),
@@ -257,6 +260,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         resources: ResourceRequirementsSpec
         | ResourceRequirementsSpecParam
         | None
@@ -274,6 +278,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         :param image: Valkey container image.
         :param maxmemory: Valkey maxmemory setting.
         :param maxmemory_policy: Valkey eviction policy.
+        :param port_forward: Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v` (`false` is written, not dropped); absent leaves it as it is. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
         :param tags: User-defined tags (DB-only, not in CRD)."""
         await self._request(
             ApiRequest(
@@ -293,6 +298,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
                         image=image,
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
+                        port_forward=port_forward,
                         resources=resources,
                         tags=tags,
                     ),
@@ -376,6 +382,7 @@ class HfKeyValueCaches(ApiBaseSync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         resources: ResourceRequirementsSpec
         | ResourceRequirementsSpecParam
         | None
@@ -394,6 +401,7 @@ class HfKeyValueCaches(ApiBaseSync):
         :param maxmemory: Valkey maxmemory setting (e.g. "256mb").
         :param maxmemory_policy: Valkey eviction policy.
         :param name: Must be a valid RFC 1035 label: lowercase, starts with a letter, ends with a letter or digit, only letters/digits/hyphens in between.
+        :param port_forward: Port forwarding (ADR-0062): `true` lets principals holding `hf_key_value_cache:port_forward` on this cache open tunnels to its port with `hfctl port-forward cache/<name> 6379`. Omit, or `false`, to keep it off (it is never defaulted). `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
         :param tags: User-defined tags (DB-only)."""
         response = self._request(
             ApiRequest(
@@ -414,6 +422,7 @@ class HfKeyValueCaches(ApiBaseSync):
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
                         name=name,
+                        port_forward=port_forward,
                         resources=resources,
                         tags=tags,
                     ),
@@ -547,6 +556,7 @@ class HfKeyValueCaches(ApiBaseSync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
+        port_forward: bool | None | Unset = UNSET,
         resources: ResourceRequirementsSpec
         | ResourceRequirementsSpecParam
         | None
@@ -564,6 +574,7 @@ class HfKeyValueCaches(ApiBaseSync):
         :param image: Valkey container image.
         :param maxmemory: Valkey maxmemory setting.
         :param maxmemory_policy: Valkey eviction policy.
+        :param port_forward: Port forwarding (ADR-0062). `Some(v)` sets `spec.portForward` to `v` (`false` is written, not dropped); absent leaves it as it is. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform administrator keeps the `key_value_caches_port_forward` rule off.
         :param tags: User-defined tags (DB-only, not in CRD)."""
         self._request(
             ApiRequest(
@@ -583,6 +594,7 @@ class HfKeyValueCaches(ApiBaseSync):
                         image=image,
                         maxmemory=maxmemory,
                         maxmemory_policy=maxmemory_policy,
+                        port_forward=port_forward,
                         resources=resources,
                         tags=tags,
                     ),

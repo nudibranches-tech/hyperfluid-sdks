@@ -27,6 +27,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class BifrostTimeseriesResponse {
+    @JsonProperty("bucket_seconds")
+    private Long bucketSeconds;
+
     @JsonProperty("end")
     private Long end;
 
@@ -37,7 +40,7 @@ public final class BifrostTimeseriesResponse {
     private List<BifrostTimeseriesPointDto> points;
 
     @JsonProperty("range")
-    private MetricsRange range;
+    private String range;
 
     @JsonProperty("start")
     private Long start;
@@ -47,6 +50,7 @@ public final class BifrostTimeseriesResponse {
     private BifrostTimeseriesResponse() {}
 
     private BifrostTimeseriesResponse(Builder builder) {
+        this.bucketSeconds = builder.bucketSeconds;
         this.end = builder.end;
         this.metric = builder.metric;
         this.points = Utils.copyList(builder.points);
@@ -71,6 +75,7 @@ public final class BifrostTimeseriesResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.bucketSeconds = bucketSeconds;
         builder.end = end;
         builder.metric = metric;
         builder.points = Utils.mutableList(points);
@@ -78,6 +83,15 @@ public final class BifrostTimeseriesResponse {
         builder.start = start;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Seconds one point covers: each <code>ts</code> is the start of a bucket this long.
+     *
+     * @return the value, never null
+     */
+    public Long bucketSeconds() {
+        return Utils.required(bucketSeconds, "bucket_seconds");
     }
 
     /**
@@ -108,11 +122,12 @@ public final class BifrostTimeseriesResponse {
     }
 
     /**
-     * The {@code range} property.
+     * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, never null
      */
-    public MetricsRange range() {
+    public String range() {
         return Utils.required(range, "range");
     }
 
@@ -153,7 +168,8 @@ public final class BifrostTimeseriesResponse {
             return false;
         }
         BifrostTimeseriesResponse that = (BifrostTimeseriesResponse) o;
-        return Objects.equals(end, that.end)
+        return Objects.equals(bucketSeconds, that.bucketSeconds)
+                && Objects.equals(end, that.end)
                 && Objects.equals(metric, that.metric)
                 && Objects.equals(points, that.points)
                 && Objects.equals(range, that.range)
@@ -163,13 +179,15 @@ public final class BifrostTimeseriesResponse {
 
     @Override
     public int hashCode() {
-        return Objects.hash(end, metric, points, range, start, additionalProperties);
+        return Objects.hash(bucketSeconds, end, metric, points, range, start, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "BifrostTimeseriesResponse{"
-                + "end="
+                + "bucketSeconds="
+                + bucketSeconds
+                + ", end="
                 + end
                 + ", metric="
                 + metric
@@ -186,14 +204,26 @@ public final class BifrostTimeseriesResponse {
 
     /** Builds {@link BifrostTimeseriesResponse}. */
     public static final class Builder {
+        private Long bucketSeconds;
         private Long end;
         private TimeseriesMetric metric;
         private List<BifrostTimeseriesPointDto> points;
-        private MetricsRange range;
+        private String range;
         private Long start;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Seconds one point covers: each <code>ts</code> is the start of a bucket this long.
+         *
+         * @param bucketSeconds the value
+         * @return this builder
+         */
+        public Builder bucketSeconds(Long bucketSeconds) {
+            this.bucketSeconds = bucketSeconds;
+            return this;
+        }
 
         /**
          * The {@code end} property.
@@ -243,12 +273,13 @@ public final class BifrostTimeseriesResponse {
         }
 
         /**
-         * The {@code range} property.
+         * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from
+         * </code>/<code>to</code>.
          *
          * @param range the value
          * @return this builder
          */
-        public Builder range(MetricsRange range) {
+        public Builder range(String range) {
             this.range = range;
             return this;
         }
@@ -305,6 +336,7 @@ public final class BifrostTimeseriesResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public BifrostTimeseriesResponse build() {
+            Utils.checkRequired(bucketSeconds, "bucket_seconds");
             Utils.checkRequired(end, "end");
             Utils.checkRequired(metric, "metric");
             Utils.checkRequired(points, "points");

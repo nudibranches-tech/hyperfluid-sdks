@@ -36,9 +36,28 @@ type ManagedPostgresqlCrdSpecResponse struct {
 
 	MemoryRequest *string `json:"memory_request,omitempty"`
 
+	// The placement group the owner chose (ADR-0070 D5), `spec.placementGroup`.
+	// `None`: the database takes the defaults (where it runs is in the
+	// instance's `placement`).
+	PlacementGroup *string `json:"placement_group,omitempty"`
+
 	// The platform chooses its backup target (`spec.backupPlacement:
 	// platform`), whether or not it has placed it on one yet.
 	PlatformPlaced bool `json:"platform_placed"`
+
+	// ADR-0062: `spec.portForward` is on, so principals holding
+	// `managed_postgresql:port_forward` on this database may open
+	// `hfctl port-forward` tunnels to its PostgreSQL port. `false` when the
+	// owner never set it. Absent (an older console) reads as off.
+	PortForward *bool `json:"port_forward,omitempty"`
+
+	// Whether the effective `managed_postgresql_port_forward` security rule
+	// lets the flag take effect for this organization (it folds in the
+	// platform-wide `port_forward` rule and the availability). Off means
+	// port forwarding is disabled by the platform administrator, whatever
+	// `port_forward` says. Read-only, never accepted as input. An older
+	// console does not send it.
+	PortForwardAllowed *bool `json:"port_forward_allowed,omitempty"`
 
 	StorageClass *string `json:"storage_class,omitempty"`
 
@@ -61,7 +80,7 @@ func (v *ManagedPostgresqlCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "effective_volume_backend", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_backup_target", "has_pooler", "instances", "memory_limit", "memory_request", "platform_placed", "storage_class", "storage_size", "version")
+	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "effective_volume_backend", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_backup_target", "has_pooler", "instances", "memory_limit", "memory_request", "placement_group", "platform_placed", "port_forward", "port_forward_allowed", "storage_class", "storage_size", "version")
 	return nil
 }
 

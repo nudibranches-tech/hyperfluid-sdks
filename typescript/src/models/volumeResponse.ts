@@ -40,6 +40,13 @@ export interface VolumeResponse {
   /** The size the volume was created or last grown to, in GiB. */
   sizeGib: number;
   updatedAt: Date;
+  /**
+   * Whether the volume is backed up (`spec.volumeBackup`). Set by the single-volume read
+   * and the patch only; `null` in lists or when the resource could not be read.
+   */
+  volumeBackupEnabled?: boolean | null | undefined;
+  /** The backup target (its name) the volume's points go to, `null` for the platform's. */
+  volumeBackupTarget?: string | null | undefined;
 }
 
 /** Converts `VolumeResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -62,6 +69,8 @@ export const VolumeResponseSerializer = {
         "phase",
         "size_gib",
         "updated_at",
+        "volume_backup_enabled",
+        "volume_backup_target",
       ]),
       attachment:
         json["attachment"] != null
@@ -98,6 +107,14 @@ export const VolumeResponseSerializer = {
       phase: HfVolumePhaseSerializer.parse(json["phase"], decodePath(path, "phase")),
       sizeGib: decodeInteger(json["size_gib"], path, "size_gib"),
       updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      volumeBackupEnabled:
+        json["volume_backup_enabled"] != null
+          ? decodeBoolean(json["volume_backup_enabled"], path, "volume_backup_enabled")
+          : json["volume_backup_enabled"],
+      volumeBackupTarget:
+        json["volume_backup_target"] != null
+          ? decodeString(json["volume_backup_target"], path, "volume_backup_target")
+          : json["volume_backup_target"],
     };
   },
 
@@ -118,6 +135,8 @@ export const VolumeResponseSerializer = {
         "phase",
         "sizeGib",
         "updatedAt",
+        "volumeBackupEnabled",
+        "volumeBackupTarget",
       ]),
       attachment:
         value.attachment != null
@@ -139,6 +158,8 @@ export const VolumeResponseSerializer = {
       phase: HfVolumePhaseSerializer.serialize(value.phase),
       size_gib: value.sizeGib,
       updated_at: value.updatedAt,
+      volume_backup_enabled: value.volumeBackupEnabled,
+      volume_backup_target: value.volumeBackupTarget,
     };
   },
 };

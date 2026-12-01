@@ -34,7 +34,7 @@ public final class BifrostTopResponse {
     private Long end;
 
     @JsonProperty("range")
-    private MetricsRange range;
+    private String range;
 
     @JsonProperty("rows")
     private List<BifrostTopRowDto> rows;
@@ -99,11 +99,12 @@ public final class BifrostTopResponse {
     }
 
     /**
-     * The {@code range} property.
+     * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from</code>/
+     * <code>to</code>.
      *
      * @return the value, never null
      */
-    public MetricsRange range() {
+    public String range() {
         return Utils.required(range, "range");
     }
 
@@ -188,7 +189,7 @@ public final class BifrostTopResponse {
     public static final class Builder {
         private TopDimension dimension;
         private Long end;
-        private MetricsRange range;
+        private String range;
         private List<BifrostTopRowDto> rows;
         private Long start;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -218,12 +219,13 @@ public final class BifrostTopResponse {
         }
 
         /**
-         * The {@code range} property.
+         * The preset read (<code>1h</code>…), or <code>custom</code> for an explicit <code>from
+         * </code>/<code>to</code>.
          *
          * @param range the value
          * @return this builder
          */
-        public Builder range(MetricsRange range) {
+        public Builder range(String range) {
             this.range = range;
             return this;
         }

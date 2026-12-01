@@ -14,6 +14,12 @@ if t.TYPE_CHECKING:
 class OrgFeatureState(BaseModel):
     """The `OrgFeatureState` object."""
 
+    available: bool
+    """Whether this deployment ships the product at all: its own Helm switch
+    and every switch of what it requires, transitively, are on. A product
+    that is not `available` cannot be requested (`FEATURE_UNAVAILABLE`);
+    one that is `available` but not `enabled` can (ADR-0077)."""
+
     enabled: bool
 
     feature: OrgFeature

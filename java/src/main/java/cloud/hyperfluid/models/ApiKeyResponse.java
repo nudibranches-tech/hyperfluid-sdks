@@ -34,6 +34,9 @@ public final class ApiKeyResponse {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("created_by")
+    private UUID createdBy;
+
     @JsonProperty("effective_max_llm_rpm")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> effectiveMaxLlmRpm = JsonField.missing();
@@ -84,6 +87,7 @@ public final class ApiKeyResponse {
 
     private ApiKeyResponse(Builder builder) {
         this.createdAt = builder.createdAt;
+        this.createdBy = builder.createdBy;
         this.effectiveMaxLlmRpm = builder.effectiveMaxLlmRpm;
         this.effectiveMaxLlmTpm = builder.effectiveMaxLlmTpm;
         this.expiresAt = builder.expiresAt;
@@ -116,6 +120,7 @@ public final class ApiKeyResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
+        builder.createdBy = createdBy;
         builder.effectiveMaxLlmRpm = effectiveMaxLlmRpm;
         builder.effectiveMaxLlmTpm = effectiveMaxLlmTpm;
         builder.expiresAt = expiresAt;
@@ -139,6 +144,17 @@ public final class ApiKeyResponse {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The Keycloak subject of the member who created the key. Only the creator may ask for a higher
+     * limit on it (ADR-0077, <code>API_KEY_NOT_OWNED</code>), so the console compares it with the
+     * reader's.
+     *
+     * @return the value, never null
+     */
+    public UUID createdBy() {
+        return Utils.required(createdBy, "created_by");
     }
 
     /**
@@ -280,6 +296,7 @@ public final class ApiKeyResponse {
         }
         ApiKeyResponse that = (ApiKeyResponse) o;
         return Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(createdBy, that.createdBy)
                 && Objects.equals(effectiveMaxLlmRpm, that.effectiveMaxLlmRpm)
                 && Objects.equals(effectiveMaxLlmTpm, that.effectiveMaxLlmTpm)
                 && Objects.equals(expiresAt, that.expiresAt)
@@ -299,6 +316,7 @@ public final class ApiKeyResponse {
     public int hashCode() {
         return Objects.hash(
                 createdAt,
+                createdBy,
                 effectiveMaxLlmRpm,
                 effectiveMaxLlmTpm,
                 expiresAt,
@@ -319,6 +337,8 @@ public final class ApiKeyResponse {
         return "ApiKeyResponse{"
                 + "createdAt="
                 + createdAt
+                + ", createdBy="
+                + createdBy
                 + ", effectiveMaxLlmRpm="
                 + effectiveMaxLlmRpm
                 + ", effectiveMaxLlmTpm="
@@ -351,6 +371,7 @@ public final class ApiKeyResponse {
     /** Builds {@link ApiKeyResponse}. */
     public static final class Builder {
         private OffsetDateTime createdAt;
+        private UUID createdBy;
         private JsonField<Integer> effectiveMaxLlmRpm = JsonField.missing();
         private JsonField<Long> effectiveMaxLlmTpm = JsonField.missing();
         private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
@@ -375,6 +396,19 @@ public final class ApiKeyResponse {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The Keycloak subject of the member who created the key. Only the creator may ask for a
+         * higher limit on it (ADR-0077, <code>API_KEY_NOT_OWNED</code>), so the console compares it
+         * with the reader's.
+         *
+         * @param createdBy the value
+         * @return this builder
+         */
+        public Builder createdBy(UUID createdBy) {
+            this.createdBy = createdBy;
             return this;
         }
 
@@ -568,6 +602,7 @@ public final class ApiKeyResponse {
          */
         public ApiKeyResponse build() {
             Utils.checkRequired(createdAt, "created_at");
+            Utils.checkRequired(createdBy, "created_by");
             Utils.checkRequired(id, "id");
             Utils.checkRequired(keyPrefix, "key_prefix");
             Utils.checkRequired(name, "name");
