@@ -71,6 +71,7 @@ export const AuditLogEventType = {
   ApprovalRuleChanged: "approval_rule_changed",
   TemporaryGrantExpired: "temporary_grant_expired",
   DirectAccessChangeBypassedRule: "direct_access_change_bypassed_rule",
+  CodeSessionAction: "code_session_action",
 } as const;
 export type AuditLogEventType =
   (typeof AuditLogEventType)[keyof typeof AuditLogEventType];

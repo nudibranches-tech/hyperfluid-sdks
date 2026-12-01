@@ -10,7 +10,7 @@ class SharedModelsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"cpu":"sample","gpu":-123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}]',
+            '[{"cpu":"sample","gpu":123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}]',
         )
         call(client.shared_models.list)
         self.assertEqual(requests, ["GET /api/v1/shared-models"])
@@ -19,7 +19,7 @@ class SharedModelsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"cpu":"sample","gpu":-123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}',
+            '{"cpu":"sample","gpu":123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}',
         )
         call(client.shared_models.retrieve, "name")
         self.assertEqual(requests, ["GET /api/v1/shared-models/name"])

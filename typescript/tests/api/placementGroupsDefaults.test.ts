@@ -24,9 +24,7 @@ test("placement_groups.defaults.update", async () => {
   });
   await client.placementGroups.defaults.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    SetPlacementDefaultRequestSerializer.parse(
-      parseJson('{"product":"ManagedPostgreSQL"}')
-    )
+    SetPlacementDefaultRequestSerializer.parse(parseJson('{"product":"CodeSession"}'))
   );
   assert.deepEqual(requests, [
     "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/placement-groups/defaults",

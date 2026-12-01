@@ -14,7 +14,7 @@ public class DevWorkstationsAgentChatSessionsMessagesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"completed\":false,\"content\":\"sample\",\"created_at\":\"sample\",\"id\":\"sample\",\"parts\":[{\"kind\":\"text\",\"text\":\"sample\"}],\"role\":\"user\",\"session_id\":\"sample\"}]"
+            "[{\"completed\":false,\"content\":\"sample\",\"created_at\":\"sample\",\"id\":\"sample\",\"parts\":[{\"kind\":\"text\",\"text\":\"sample\"}],\"role\":\"assistant\",\"session_id\":\"sample\"}]"
         );
         await mock.Client.DevWorkstationsAgentChat.Sessions.Messages.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

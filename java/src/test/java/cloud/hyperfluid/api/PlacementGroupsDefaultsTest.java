@@ -36,7 +36,7 @@ class PlacementGroupsDefaultsTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.SetPlacementDefaultRequest.class,
-                                "{\"product\":\"ManagedPostgreSQL\"}"));
+                                "{\"product\":\"CodeSession\"}"));
         assertEquals(
                 List.of(
                         "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/placement-groups/defaults"),

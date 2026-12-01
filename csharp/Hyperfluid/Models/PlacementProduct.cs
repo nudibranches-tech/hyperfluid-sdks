@@ -24,8 +24,12 @@ public readonly partial record struct PlacementProduct(string Value) : IStringEn
     /// <summary><c>ManagedPostgreSQL</c></summary>
     public static PlacementProduct ManagedPostgreSql { get; } = new("ManagedPostgreSQL");
 
+    /// <summary><c>CodeSession</c></summary>
+    public static PlacementProduct CodeSession { get; } = new("CodeSession");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "VirtualMachine" or "DevWorkstation" or "ContainerApp" or "ManagedPostgreSQL";
+    public bool IsKnown =>
+        Value is "VirtualMachine" or "DevWorkstation" or "ContainerApp" or "ManagedPostgreSQL" or "CodeSession";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -41,6 +45,9 @@ public readonly partial record struct PlacementProduct(string Value) : IStringEn
 
         /// <summary><c>ManagedPostgreSQL</c></summary>
         public const string ManagedPostgreSql = "ManagedPostgreSQL";
+
+        /// <summary><c>CodeSession</c></summary>
+        public const string CodeSession = "CodeSession";
     }
 
     static PlacementProduct IStringEnum<PlacementProduct>.FromValue(string value) => new(value);

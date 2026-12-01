@@ -4,6 +4,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use super::{
     security_policy_value_bool_variant::SecurityPolicyValueBoolVariant,
     security_policy_value_choice_variant::SecurityPolicyValueChoiceVariant,
+    security_policy_value_integer_variant::SecurityPolicyValueIntegerVariant,
     security_policy_value_string_list_variant::SecurityPolicyValueStringListVariant,
 };
 use crate::models::codec;
@@ -18,6 +19,7 @@ pub enum SecurityPolicyValue {
     Bool(SecurityPolicyValueBoolVariant),
     Choice(SecurityPolicyValueChoiceVariant),
     StringList(SecurityPolicyValueStringListVariant),
+    Integer(SecurityPolicyValueIntegerVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -30,6 +32,7 @@ impl SecurityPolicyValue {
             Self::Bool(_) => Some("bool"),
             Self::Choice(_) => Some("choice"),
             Self::StringList(_) => Some("string_list"),
+            Self::Integer(_) => Some("integer"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -53,6 +56,12 @@ impl From<SecurityPolicyValueStringListVariant> for SecurityPolicyValue {
     }
 }
 
+impl From<SecurityPolicyValueIntegerVariant> for SecurityPolicyValue {
+    fn from(value: SecurityPolicyValueIntegerVariant) -> Self {
+        Self::Integer(value)
+    }
+}
+
 impl Serialize for SecurityPolicyValue {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -61,6 +70,7 @@ impl Serialize for SecurityPolicyValue {
             Self::StringList(value) => {
                 codec::internally_tagged(serializer, "type", "string_list", value)
             }
+            Self::Integer(value) => codec::internally_tagged(serializer, "type", "integer", value),
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -73,6 +83,7 @@ impl<'de> Deserialize<'de> for SecurityPolicyValue {
             "bool" => Self::Bool(codec::from_value(value)?),
             "choice" => Self::Choice(codec::from_value(value)?),
             "string_list" => Self::StringList(codec::from_value(value)?),
+            "integer" => Self::Integer(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

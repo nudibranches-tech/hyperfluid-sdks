@@ -37,6 +37,8 @@ export const SecurityPolicy = {
   RedTeamFindingsExport: "red_team_findings_export",
   RedTeamFixHandoff: "red_team_fix_handoff",
   VolumeBackupsRequired: "volume_backups_required",
+  CodeExternalModelProviders: "code_external_model_providers",
+  CodeSessionRetentionDays: "code_session_retention_days",
   DatabasesInternetExposure: "databases_internet_exposure",
   SignedImagesOnly: "signed_images_only",
   CrdDocs: "crd_docs",

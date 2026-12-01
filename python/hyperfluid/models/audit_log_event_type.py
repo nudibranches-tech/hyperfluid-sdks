@@ -76,6 +76,7 @@ class AuditLogEventType(StrEnum):
     APPROVAL_RULE_CHANGED = "approval_rule_changed"
     TEMPORARY_GRANT_EXPIRED = "temporary_grant_expired"
     DIRECT_ACCESS_CHANGE_BYPASSED_RULE = "direct_access_change_bypassed_rule"
+    CODE_SESSION_ACTION = "code_session_action"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -148,5 +149,6 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "approval_rule_changed",
     "temporary_grant_expired",
     "direct_access_change_bypassed_rule",
+    "code_session_action",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

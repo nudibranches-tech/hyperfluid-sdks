@@ -6,6 +6,7 @@ import typing as t
 from ..serialization import Discriminator, UnknownVariant
 from .security_policy_value_bool_variant import SecurityPolicyValueBoolVariant
 from .security_policy_value_choice_variant import SecurityPolicyValueChoiceVariant
+from .security_policy_value_integer_variant import SecurityPolicyValueIntegerVariant
 from .security_policy_value_string_list_variant import (
     SecurityPolicyValueStringListVariant,
 )
@@ -14,6 +15,7 @@ SecurityPolicyValue: t.TypeAlias = t.Annotated[
     SecurityPolicyValueBoolVariant
     | SecurityPolicyValueChoiceVariant
     | SecurityPolicyValueStringListVariant
+    | SecurityPolicyValueIntegerVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -21,6 +23,7 @@ SecurityPolicyValue: t.TypeAlias = t.Annotated[
             "bool": SecurityPolicyValueBoolVariant,
             "choice": SecurityPolicyValueChoiceVariant,
             "string_list": SecurityPolicyValueStringListVariant,
+            "integer": SecurityPolicyValueIntegerVariant,
         },
     ),
 ]

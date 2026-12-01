@@ -63,6 +63,10 @@ public final class VolumeProduct implements ToQueryParam {
     public static final VolumeProduct VIRTUAL_MACHINE_VOLUME =
             new VolumeProduct("VirtualMachineVolume", Value.VIRTUAL_MACHINE_VOLUME);
 
+    /** The value {@code "CodeSession"}. */
+    public static final VolumeProduct CODE_SESSION =
+            new VolumeProduct("CodeSession", Value.CODE_SESSION);
+
     private static final Map<String, VolumeProduct> constants =
             Map.ofEntries(
                     Map.entry("ContainerApp", CONTAINER_APP),
@@ -76,7 +80,8 @@ public final class VolumeProduct implements ToQueryParam {
                     Map.entry("DevWorkstation", DEV_WORKSTATION),
                     Map.entry("DevWorkstationOci", DEV_WORKSTATION_OCI),
                     Map.entry("CiRunner", CI_RUNNER),
-                    Map.entry("VirtualMachineVolume", VIRTUAL_MACHINE_VOLUME));
+                    Map.entry("VirtualMachineVolume", VIRTUAL_MACHINE_VOLUME),
+                    Map.entry("CodeSession", CODE_SESSION));
 
     private final String value;
     private final Value variant;
@@ -186,7 +191,9 @@ public final class VolumeProduct implements ToQueryParam {
         /** The {@code CI_RUNNER} constant. */
         CI_RUNNER,
         /** The {@code VIRTUAL_MACHINE_VOLUME} constant. */
-        VIRTUAL_MACHINE_VOLUME
+        VIRTUAL_MACHINE_VOLUME,
+        /** The {@code CODE_SESSION} constant. */
+        CODE_SESSION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -215,6 +222,8 @@ public final class VolumeProduct implements ToQueryParam {
         CI_RUNNER,
         /** The {@code VIRTUAL_MACHINE_VOLUME} constant. */
         VIRTUAL_MACHINE_VOLUME,
+        /** The {@code CODE_SESSION} constant. */
+        CODE_SESSION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

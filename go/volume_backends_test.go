@@ -34,7 +34,7 @@ func TestVolumeBackends_ListOrganizationStorageBudgets(t *testing.T) {
 }
 
 func TestVolumeBackends_ListOrganizationStorageLimits(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"backends":["sample"],"cells":[{"inert":false,"key":"sample","over_limit":true,"scope":"backend_product","status":"ok","unit":"sample"}],"harbors":[{"budget":{},"cells":[{"budget":-9007199254740993,"clipped":true,"effective":-9007199254740993,"key":"sample","over_limit":false,"scope":"total","status":"ok","usage":9007199254740993}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","harbor_slug":"sample"}],"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","products":["VirtualMachine"],"unplaced_gib":9007199254740993}`)
+	client, requests := mock(200, "application/json", `{"backends":["sample"],"cells":[{"inert":false,"key":"sample","over_limit":true,"scope":"backend_product","status":"ok","unit":"sample"}],"harbors":[{"budget":{},"cells":[{"budget":-9007199254740993,"clipped":true,"effective":-9007199254740993,"key":"sample","over_limit":false,"scope":"total","status":"ok","usage":9007199254740993}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","harbor_slug":"sample"}],"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","products":["Trino"],"unplaced_gib":9007199254740993}`)
 	call(t, client.VolumeBackends().ListOrganizationStorageLimits, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/storage-limits")
 }

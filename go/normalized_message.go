@@ -40,6 +40,8 @@ type NormalizedMessage struct {
 	// Ordered agentic parts: prose, reasoning, tool calls, patches.
 	Parts RequiredSlice[MessagePart] `json:"parts"`
 
+	Retry *MessageRetry `json:"retry,omitempty"`
+
 	Role MessageRole `json:"role"`
 
 	SessionID string `json:"session_id"`
@@ -62,7 +64,7 @@ func (v *NormalizedMessage) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "completed", "content", "cost", "created_at", "error", "id", "parts", "role", "session_id", "tokens")
+	v.ExtraFields = extraFields(fields, "completed", "content", "cost", "created_at", "error", "id", "parts", "retry", "role", "session_id", "tokens")
 	return nil
 }
 

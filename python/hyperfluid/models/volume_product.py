@@ -20,6 +20,7 @@ class VolumeProduct(StrEnum):
     DEV_WORKSTATION_OCI = "DevWorkstationOci"
     CI_RUNNER = "CiRunner"
     VIRTUAL_MACHINE_VOLUME = "VirtualMachineVolume"
+    CODE_SESSION = "CodeSession"
 
 
 VolumeProductLiteral: t.TypeAlias = t.Literal[
@@ -35,5 +36,6 @@ VolumeProductLiteral: t.TypeAlias = t.Literal[
     "DevWorkstationOci",
     "CiRunner",
     "VirtualMachineVolume",
+    "CodeSession",
 ]
 """The values of :class:`VolumeProduct`, which arguments take as plain strings too."""

@@ -7,13 +7,13 @@ import (
 )
 
 func TestSharedModels_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"cpu":"sample","gpu":-123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"cpu":"sample","gpu":123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}]`)
 	call(t, client.SharedModels().List)
 	expect(t, requests, "GET /api/v1/shared-models")
 }
 
 func TestSharedModels_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"cpu":"sample","gpu":-123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}`)
+	client, requests := mock(200, "application/json", `{"cpu":"sample","gpu":123456789,"kind":"sample","memory":"sample","model_type":"sample","name":"sample","phase":"sample","runtime":"sample"}`)
 	call(t, client.SharedModels().Retrieve, "name")
 	expect(t, requests, "GET /api/v1/shared-models/name")
 }

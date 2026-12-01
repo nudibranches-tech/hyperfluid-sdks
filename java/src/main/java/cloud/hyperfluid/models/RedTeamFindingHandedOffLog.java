@@ -34,6 +34,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class RedTeamFindingHandedOffLog {
+    @JsonProperty("code_session_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> codeSessionId = JsonField.missing();
+
     @JsonProperty("finding_id")
     private UUID findingId;
 
@@ -51,13 +55,15 @@ public final class RedTeamFindingHandedOffLog {
     private UUID runId;
 
     @JsonProperty("workstation_id")
-    private UUID workstationId;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> workstationId = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private RedTeamFindingHandedOffLog() {}
 
     private RedTeamFindingHandedOffLog(Builder builder) {
+        this.codeSessionId = builder.codeSessionId;
         this.findingId = builder.findingId;
         this.harborId = builder.harborId;
         this.identityId = builder.identityId;
@@ -83,6 +89,7 @@ public final class RedTeamFindingHandedOffLog {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.codeSessionId = codeSessionId;
         builder.findingId = findingId;
         builder.harborId = harborId;
         builder.identityId = identityId;
@@ -91,6 +98,15 @@ public final class RedTeamFindingHandedOffLog {
         builder.workstationId = workstationId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The Code session started from the finding.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> codeSessionId() {
+        return codeSessionId.asOptional();
     }
 
     /**
@@ -139,12 +155,12 @@ public final class RedTeamFindingHandedOffLog {
     }
 
     /**
-     * The {@code workstation_id} property.
+     * The caller's workstation the prompt was placed in.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public UUID workstationId() {
-        return Utils.required(workstationId, "workstation_id");
+    public Optional<UUID> workstationId() {
+        return workstationId.asOptional();
     }
 
     /**
@@ -175,7 +191,8 @@ public final class RedTeamFindingHandedOffLog {
             return false;
         }
         RedTeamFindingHandedOffLog that = (RedTeamFindingHandedOffLog) o;
-        return Objects.equals(findingId, that.findingId)
+        return Objects.equals(codeSessionId, that.codeSessionId)
+                && Objects.equals(findingId, that.findingId)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(identityId, that.identityId)
                 && Objects.equals(repositoryId, that.repositoryId)
@@ -187,6 +204,7 @@ public final class RedTeamFindingHandedOffLog {
     @Override
     public int hashCode() {
         return Objects.hash(
+                codeSessionId,
                 findingId,
                 harborId,
                 identityId,
@@ -199,7 +217,9 @@ public final class RedTeamFindingHandedOffLog {
     @Override
     public String toString() {
         return "RedTeamFindingHandedOffLog{"
-                + "findingId="
+                + "codeSessionId="
+                + codeSessionId
+                + ", findingId="
                 + findingId
                 + ", harborId="
                 + harborId
@@ -218,15 +238,27 @@ public final class RedTeamFindingHandedOffLog {
 
     /** Builds {@link RedTeamFindingHandedOffLog}. */
     public static final class Builder {
+        private JsonField<UUID> codeSessionId = JsonField.missing();
         private UUID findingId;
         private UUID harborId;
         private JsonField<UUID> identityId = JsonField.missing();
         private UUID repositoryId;
         private UUID runId;
-        private UUID workstationId;
+        private JsonField<UUID> workstationId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The Code session started from the finding.
+         *
+         * @param codeSessionId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder codeSessionId(UUID codeSessionId) {
+            this.codeSessionId = JsonField.ofNullable(codeSessionId);
+            return this;
+        }
 
         /**
          * The record (<code>red_team_findings.id</code>).
@@ -284,13 +316,13 @@ public final class RedTeamFindingHandedOffLog {
         }
 
         /**
-         * The {@code workstation_id} property.
+         * The caller's workstation the prompt was placed in.
          *
-         * @param workstationId the value
+         * @param workstationId the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder workstationId(UUID workstationId) {
-            this.workstationId = workstationId;
+            this.workstationId = JsonField.ofNullable(workstationId);
             return this;
         }
 
@@ -339,7 +371,6 @@ public final class RedTeamFindingHandedOffLog {
             Utils.checkRequired(harborId, "harbor_id");
             Utils.checkRequired(repositoryId, "repository_id");
             Utils.checkRequired(runId, "run_id");
-            Utils.checkRequired(workstationId, "workstation_id");
             return new RedTeamFindingHandedOffLog(this);
         }
     }

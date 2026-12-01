@@ -75,6 +75,28 @@ impl RedTeamRunsFindings {
         .json(&self.cfg)
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
+    pub fn retrieve_code_handoff(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        run_id: uuid::Uuid,
+        finding_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::RedTeamCodeHandoffResponse> {
+        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("run_id", run_id, "simple", false)
+            .with_styled_path_param("finding_id", finding_id, "simple", false)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/handoff-prompt`.
     ///
     /// # Errors

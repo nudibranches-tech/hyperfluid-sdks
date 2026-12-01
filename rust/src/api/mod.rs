@@ -74,6 +74,15 @@ mod changelogs;
 mod check_name_availability;
 mod ci_runners;
 mod cli;
+mod code;
+mod code_profiles;
+mod code_sessions;
+mod code_sessions_by_name;
+mod code_sessions_files;
+mod code_sessions_messages;
+mod code_sessions_permissions;
+mod code_sessions_questions;
+mod code_sessions_queue;
 mod compute_docks;
 mod console_config;
 mod container_apps;
@@ -351,6 +360,20 @@ pub use self::{
     ci_runners::CiRunners,
     cli::Cli,
     client::{Hyperfluid, HyperfluidBuilder},
+    code::Code,
+    code_profiles::CodeProfiles,
+    code_sessions::{
+        CodeSessions, CodeSessionsListChangesOptions, CodeSessionsListOptions,
+        CodeSessionsRetrieveNetworkOptions,
+    },
+    code_sessions_by_name::CodeSessionsByName,
+    code_sessions_files::{
+        CodeSessionsFiles, CodeSessionsFilesListOptions, CodeSessionsFilesRetrieveOptions,
+    },
+    code_sessions_messages::CodeSessionsMessages,
+    code_sessions_permissions::CodeSessionsPermissions,
+    code_sessions_questions::CodeSessionsQuestions,
+    code_sessions_queue::CodeSessionsQueue,
     compute_docks::ComputeDocks,
     console_config::ConsoleConfig,
     container_apps::{

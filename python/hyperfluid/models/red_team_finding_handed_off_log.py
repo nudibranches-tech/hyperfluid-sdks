@@ -22,7 +22,11 @@ class RedTeamFindingHandedOffLog(BaseModel):
 
     run_id: UUID
 
-    workstation_id: UUID
+    code_session_id: UUID | None = None
+    """The Code session started from the finding."""
 
     identity_id: UUID | None = None
     """Its identity, absent on an ad hoc run's record."""
+
+    workstation_id: UUID | None = None
+    """The caller's workstation the prompt was placed in."""

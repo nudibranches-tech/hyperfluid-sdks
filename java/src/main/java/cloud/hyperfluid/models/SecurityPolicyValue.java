@@ -37,7 +37,8 @@ import java.util.Objects;
 @JsonSubTypes({
     @JsonSubTypes.Type(value = SecurityPolicyValue.Bool.class, name = "bool"),
     @JsonSubTypes.Type(value = SecurityPolicyValue.Choice.class, name = "choice"),
-    @JsonSubTypes.Type(value = SecurityPolicyValue.StringList.class, name = "string_list")
+    @JsonSubTypes.Type(value = SecurityPolicyValue.StringList.class, name = "string_list"),
+    @JsonSubTypes.Type(value = SecurityPolicyValue.Integer.class, name = "integer")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -124,6 +125,28 @@ public abstract class SecurityPolicyValue {
     }
 
     /**
+     * Whether this is the {@code integer} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isInteger() {
+        return this instanceof Integer;
+    }
+
+    /**
+     * This value as the {@code integer} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final Integer asInteger() {
+        if (this instanceof Integer) {
+            return (Integer) this;
+        }
+        throw new IllegalStateException("not the integer variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -183,6 +206,14 @@ public abstract class SecurityPolicyValue {
          * @return the result
          */
         R visitStringList(SecurityPolicyValueStringListVariant value);
+
+        /**
+         * Visits the {@code integer} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitInteger(SecurityPolicyValueIntegerVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -428,6 +459,77 @@ public abstract class SecurityPolicyValue {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitStringList(data);
+        }
+    }
+
+    /** The {@code integer} variant. */
+    @JsonTypeName("integer")
+    public static final class Integer extends SecurityPolicyValue {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private SecurityPolicyValueIntegerVariant data;
+
+        private Integer() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public Integer(SecurityPolicyValueIntegerVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static Integer of(SecurityPolicyValueIntegerVariant data) {
+            return new Integer(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "integer";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public SecurityPolicyValueIntegerVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            Integer that = (Integer) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "Integer{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitInteger(data);
         }
     }
 

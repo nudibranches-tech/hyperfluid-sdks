@@ -24,6 +24,7 @@ import cloud.hyperfluid.api.ChangelogsAsync;
 import cloud.hyperfluid.api.CheckNameAvailabilityAsync;
 import cloud.hyperfluid.api.CiRunnersAsync;
 import cloud.hyperfluid.api.CliAsync;
+import cloud.hyperfluid.api.CodeAsync;
 import cloud.hyperfluid.api.ComputeDocksAsync;
 import cloud.hyperfluid.api.ConsoleConfigAsync;
 import cloud.hyperfluid.api.ContainerAppsAsync;
@@ -188,6 +189,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final CheckNameAvailabilityAsync checkNameAvailability;
     private final CiRunnersAsync ciRunners;
     private final CliAsync cli;
+    private final CodeAsync code;
     private final ComputeDocksAsync computeDocks;
     private final ConsoleConfigAsync consoleConfig;
     private final ContainerAppsAsync containerApps;
@@ -349,6 +351,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.checkNameAvailability = new CheckNameAvailabilityAsync(sync.checkNameAvailability());
         this.ciRunners = new CiRunnersAsync(sync.ciRunners());
         this.cli = new CliAsync(sync.cli());
+        this.code = new CodeAsync(sync.code());
         this.computeDocks = new ComputeDocksAsync(sync.computeDocks());
         this.consoleConfig = new ConsoleConfigAsync(sync.consoleConfig());
         this.containerApps = new ContainerAppsAsync(sync.containerApps());
@@ -741,6 +744,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public CliAsync cli() {
         return cli;
+    }
+
+    /**
+     * The {@code code} operations.
+     *
+     * @return the operations
+     */
+    public CodeAsync code() {
+        return code;
     }
 
     /**
@@ -2150,6 +2162,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public CliAsync.WithRawResponse cli() {
             return cli.withRawResponse();
+        }
+
+        /**
+         * The {@code code} operations.
+         *
+         * @return the operations
+         */
+        public CodeAsync.WithRawResponse code() {
+            return code.withRawResponse();
         }
 
         /**

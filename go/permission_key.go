@@ -153,6 +153,13 @@ const (
 	PermissionKeyDevWorkstationUpdate            PermissionKey = "dev_workstation:update"
 	PermissionKeyDevWorkstationDelete            PermissionKey = "dev_workstation:delete"
 	PermissionKeyDevWorkstationAuditRead         PermissionKey = "dev_workstation:audit_read"
+	PermissionKeyCodeSessionRead                 PermissionKey = "code_session:read"
+	PermissionKeyCodeSessionCreate               PermissionKey = "code_session:create"
+	PermissionKeyCodeSessionUpdate               PermissionKey = "code_session:update"
+	PermissionKeyCodeSessionDelete               PermissionKey = "code_session:delete"
+	PermissionKeyCodeProfileCreate               PermissionKey = "code_profile:create"
+	PermissionKeyCodeProfileUpdate               PermissionKey = "code_profile:update"
+	PermissionKeyCodeProfileDelete               PermissionKey = "code_profile:delete"
 	PermissionKeyAgentVerdictsRead               PermissionKey = "agent_verdicts:read"
 	PermissionKeyAgentVerdictsLift               PermissionKey = "agent_verdicts:lift"
 	PermissionKeyAiAgentCreate                   PermissionKey = "ai_agent:create"
@@ -390,6 +397,13 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyDevWorkstationUpdate,
 	PermissionKeyDevWorkstationDelete,
 	PermissionKeyDevWorkstationAuditRead,
+	PermissionKeyCodeSessionRead,
+	PermissionKeyCodeSessionCreate,
+	PermissionKeyCodeSessionUpdate,
+	PermissionKeyCodeSessionDelete,
+	PermissionKeyCodeProfileCreate,
+	PermissionKeyCodeProfileUpdate,
+	PermissionKeyCodeProfileDelete,
 	PermissionKeyAgentVerdictsRead,
 	PermissionKeyAgentVerdictsLift,
 	PermissionKeyAiAgentCreate,

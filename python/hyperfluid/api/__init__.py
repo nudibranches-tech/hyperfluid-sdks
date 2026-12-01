@@ -160,6 +160,21 @@ if _t.TYPE_CHECKING:
     )
     from .ci_runners import AsyncCiRunners, CiRunners
     from .cli import AsyncCli, Cli
+    from .code import AsyncCode, Code
+    from .code_profiles import AsyncCodeProfiles, CodeProfiles
+    from .code_sessions import AsyncCodeSessions, CodeSessions
+    from .code_sessions_by_name import AsyncCodeSessionsByName, CodeSessionsByName
+    from .code_sessions_files import AsyncCodeSessionsFiles, CodeSessionsFiles
+    from .code_sessions_messages import AsyncCodeSessionsMessages, CodeSessionsMessages
+    from .code_sessions_permissions import (
+        AsyncCodeSessionsPermissions,
+        CodeSessionsPermissions,
+    )
+    from .code_sessions_questions import (
+        AsyncCodeSessionsQuestions,
+        CodeSessionsQuestions,
+    )
+    from .code_sessions_queue import AsyncCodeSessionsQueue, CodeSessionsQueue
     from .compute_docks import AsyncComputeDocks, ComputeDocks
     from .console_config import AsyncConsoleConfig, ConsoleConfig
     from .container_apps import AsyncContainerApps, ContainerApps
@@ -666,6 +681,24 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CiRunners": "ci_runners",
     "AsyncCli": "cli",
     "Cli": "cli",
+    "AsyncCode": "code",
+    "Code": "code",
+    "AsyncCodeProfiles": "code_profiles",
+    "CodeProfiles": "code_profiles",
+    "AsyncCodeSessions": "code_sessions",
+    "CodeSessions": "code_sessions",
+    "AsyncCodeSessionsByName": "code_sessions_by_name",
+    "CodeSessionsByName": "code_sessions_by_name",
+    "AsyncCodeSessionsFiles": "code_sessions_files",
+    "CodeSessionsFiles": "code_sessions_files",
+    "AsyncCodeSessionsMessages": "code_sessions_messages",
+    "CodeSessionsMessages": "code_sessions_messages",
+    "AsyncCodeSessionsPermissions": "code_sessions_permissions",
+    "CodeSessionsPermissions": "code_sessions_permissions",
+    "AsyncCodeSessionsQuestions": "code_sessions_questions",
+    "CodeSessionsQuestions": "code_sessions_questions",
+    "AsyncCodeSessionsQueue": "code_sessions_queue",
+    "CodeSessionsQueue": "code_sessions_queue",
     "AsyncComputeDocks": "compute_docks",
     "ComputeDocks": "compute_docks",
     "AsyncConsoleConfig": "console_config",
@@ -1248,6 +1281,24 @@ __all__ = [
     "CiRunners",
     "AsyncCli",
     "Cli",
+    "AsyncCode",
+    "Code",
+    "AsyncCodeProfiles",
+    "CodeProfiles",
+    "AsyncCodeSessions",
+    "CodeSessions",
+    "AsyncCodeSessionsByName",
+    "CodeSessionsByName",
+    "AsyncCodeSessionsFiles",
+    "CodeSessionsFiles",
+    "AsyncCodeSessionsMessages",
+    "CodeSessionsMessages",
+    "AsyncCodeSessionsPermissions",
+    "CodeSessionsPermissions",
+    "AsyncCodeSessionsQuestions",
+    "CodeSessionsQuestions",
+    "AsyncCodeSessionsQueue",
+    "CodeSessionsQueue",
     "AsyncComputeDocks",
     "ComputeDocks",
     "AsyncConsoleConfig",

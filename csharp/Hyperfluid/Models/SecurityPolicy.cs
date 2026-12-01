@@ -88,6 +88,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>volume_backups_required</c></summary>
     public static SecurityPolicy VolumeBackupsRequired { get; } = new("volume_backups_required");
 
+    /// <summary><c>code_external_model_providers</c></summary>
+    public static SecurityPolicy CodeExternalModelProviders { get; } = new("code_external_model_providers");
+
+    /// <summary><c>code_session_retention_days</c></summary>
+    public static SecurityPolicy CodeSessionRetentionDays { get; } = new("code_session_retention_days");
+
     /// <summary><c>databases_internet_exposure</c></summary>
     public static SecurityPolicy DatabasesInternetExposure { get; } = new("databases_internet_exposure");
 
@@ -127,6 +133,8 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "red_team_findings_export"
                 or "red_team_fix_handoff"
                 or "volume_backups_required"
+                or "code_external_model_providers"
+                or "code_session_retention_days"
                 or "databases_internet_exposure"
                 or "signed_images_only"
                 or "crd_docs"
@@ -198,6 +206,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>volume_backups_required</c></summary>
         public const string VolumeBackupsRequired = "volume_backups_required";
+
+        /// <summary><c>code_external_model_providers</c></summary>
+        public const string CodeExternalModelProviders = "code_external_model_providers";
+
+        /// <summary><c>code_session_retention_days</c></summary>
+        public const string CodeSessionRetentionDays = "code_session_retention_days";
 
         /// <summary><c>databases_internet_exposure</c></summary>
         public const string DatabasesInternetExposure = "databases_internet_exposure";

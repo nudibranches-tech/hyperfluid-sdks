@@ -24,6 +24,7 @@ import cloud.hyperfluid.api.Changelogs;
 import cloud.hyperfluid.api.CheckNameAvailability;
 import cloud.hyperfluid.api.CiRunners;
 import cloud.hyperfluid.api.Cli;
+import cloud.hyperfluid.api.Code;
 import cloud.hyperfluid.api.ComputeDocks;
 import cloud.hyperfluid.api.ConsoleConfig;
 import cloud.hyperfluid.api.ContainerApps;
@@ -211,6 +212,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final CheckNameAvailability checkNameAvailability;
     private final CiRunners ciRunners;
     private final Cli cli;
+    private final Code code;
     private final ComputeDocks computeDocks;
     private final ConsoleConfig consoleConfig;
     private final ContainerApps containerApps;
@@ -425,6 +427,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.checkNameAvailability = new CheckNameAvailability(httpClient);
         this.ciRunners = new CiRunners(httpClient);
         this.cli = new Cli(httpClient);
+        this.code = new Code(httpClient);
         this.computeDocks = new ComputeDocks(httpClient);
         this.consoleConfig = new ConsoleConfig(httpClient);
         this.containerApps = new ContainerApps(httpClient);
@@ -811,6 +814,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public Cli cli() {
         return cli;
+    }
+
+    /**
+     * The {@code code} operations.
+     *
+     * @return the operations
+     */
+    public Code code() {
+        return code;
     }
 
     /**
@@ -2214,6 +2226,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public Cli.WithRawResponse cli() {
             return cli.withRawResponse();
+        }
+
+        /**
+         * The {@code code} operations.
+         *
+         * @return the operations
+         */
+        public Code.WithRawResponse code() {
+            return code.withRawResponse();
         }
 
         /**

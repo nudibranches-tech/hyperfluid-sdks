@@ -148,6 +148,13 @@ class PermissionKey(StrEnum):
     DEV_WORKSTATION_UPDATE = "dev_workstation:update"
     DEV_WORKSTATION_DELETE = "dev_workstation:delete"
     DEV_WORKSTATION_AUDIT_READ = "dev_workstation:audit_read"
+    CODE_SESSION_READ = "code_session:read"
+    CODE_SESSION_CREATE = "code_session:create"
+    CODE_SESSION_UPDATE = "code_session:update"
+    CODE_SESSION_DELETE = "code_session:delete"
+    CODE_PROFILE_CREATE = "code_profile:create"
+    CODE_PROFILE_UPDATE = "code_profile:update"
+    CODE_PROFILE_DELETE = "code_profile:delete"
     AGENT_VERDICTS_READ = "agent_verdicts:read"
     AGENT_VERDICTS_LIFT = "agent_verdicts:lift"
     AI_AGENT_CREATE = "ai_agent:create"
@@ -384,6 +391,13 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "dev_workstation:update",
     "dev_workstation:delete",
     "dev_workstation:audit_read",
+    "code_session:read",
+    "code_session:create",
+    "code_session:update",
+    "code_session:delete",
+    "code_profile:create",
+    "code_profile:update",
+    "code_profile:delete",
     "agent_verdicts:read",
     "agent_verdicts:lift",
     "ai_agent:create",

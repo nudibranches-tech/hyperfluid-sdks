@@ -13,7 +13,7 @@ class DevWorkstationsAgentChatSessionsMessagesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"user","session_id":"sample"}]',
+            '[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"assistant","session_id":"sample"}]',
         )
         call(
             client.dev_workstations_agent_chat.sessions.messages.list,

@@ -40,6 +40,8 @@ class SecurityPolicy(StrEnum):
     RED_TEAM_FINDINGS_EXPORT = "red_team_findings_export"
     RED_TEAM_FIX_HANDOFF = "red_team_fix_handoff"
     VOLUME_BACKUPS_REQUIRED = "volume_backups_required"
+    CODE_EXTERNAL_MODEL_PROVIDERS = "code_external_model_providers"
+    CODE_SESSION_RETENTION_DAYS = "code_session_retention_days"
     DATABASES_INTERNET_EXPOSURE = "databases_internet_exposure"
     SIGNED_IMAGES_ONLY = "signed_images_only"
     CRD_DOCS = "crd_docs"
@@ -69,6 +71,8 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "red_team_findings_export",
     "red_team_fix_handoff",
     "volume_backups_required",
+    "code_external_model_providers",
+    "code_session_retention_days",
     "databases_internet_exposure",
     "signed_images_only",
     "crd_docs",

@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .message_part import MessagePart
+    from .message_retry import MessageRetry
     from .message_role import MessageRole
 
 
@@ -50,6 +51,8 @@ class NormalizedMessage(BaseModel):
     as an error callout in the assistant bubble — without this, a failed
     turn shows as an EMPTY assistant message and looks like a mystery
     instead of an actionable error."""
+
+    retry: MessageRetry | None = None
 
     tokens: int | None = None
     """Total tokens for the turn, if opencode reported a step-finish."""

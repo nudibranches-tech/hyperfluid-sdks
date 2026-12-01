@@ -19,10 +19,22 @@ export interface MessagePartToolVariant {
   output: string;
   /** pending | running | completed | error */
   status: string;
+  /**
+   * One line saying what the call does (the command, the file, the
+   * pattern), for a row's label.
+   */
+  summary?: string | null | undefined;
   /** Human title opencode renders (e.g. "Read README.md"). */
   title: string;
   /** Tool name (e.g. "read", "edit", "bash"). */
   tool: string;
+  /**
+   * What the tool does, whatever the engine names it: `shell`, `read`,
+   * `edit`, `write`, `grep`, `glob`, `fetch`, `search`, `subagent`,
+   * `question`, `skill`, `execute` or `other`. Absent on engines that
+   * do not say; the UI then reads `tool`.
+   */
+  toolKind?: string | null | undefined;
 }
 
 /** Converts `MessagePartToolVariant` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -37,8 +49,10 @@ export const MessagePartToolVariantSerializer = {
         "kind",
         "output",
         "status",
+        "summary",
         "title",
         "tool",
+        "tool_kind",
       ]),
       callId:
         json["call_id"] != null
@@ -52,8 +66,16 @@ export const MessagePartToolVariantSerializer = {
           : "tool",
       output: decodeString(json["output"], path, "output"),
       status: decodeString(json["status"], path, "status"),
+      summary:
+        json["summary"] != null
+          ? decodeString(json["summary"], path, "summary")
+          : json["summary"],
       title: decodeString(json["title"], path, "title"),
       tool: decodeString(json["tool"], path, "tool"),
+      toolKind:
+        json["tool_kind"] != null
+          ? decodeString(json["tool_kind"], path, "tool_kind")
+          : json["tool_kind"],
     };
   },
 
@@ -66,8 +88,10 @@ export const MessagePartToolVariantSerializer = {
         "kind",
         "output",
         "status",
+        "summary",
         "title",
         "tool",
+        "toolKind",
       ]),
       call_id: value.callId,
       id: value.id,
@@ -75,8 +99,10 @@ export const MessagePartToolVariantSerializer = {
       kind: value.kind ?? "tool",
       output: value.output,
       status: value.status,
+      summary: value.summary,
       title: value.title,
       tool: value.tool,
+      tool_kind: value.toolKind,
     };
   },
 };

@@ -47,6 +47,10 @@ public final class SharedModelResponse {
     @JsonProperty("decision_surfaces")
     private List<DecisionSurface> decisionSurfaces;
 
+    @JsonProperty("default_reasoning_effort")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> defaultReasoningEffort = JsonField.missing();
+
     @JsonProperty("endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> endpoint = JsonField.missing();
@@ -56,6 +60,10 @@ public final class SharedModelResponse {
 
     @JsonProperty("kind")
     private String kind;
+
+    @JsonProperty("max_output_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> maxOutputTokens = JsonField.missing();
 
     @JsonProperty("max_replicas")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -75,6 +83,13 @@ public final class SharedModelResponse {
 
     @JsonProperty("protocol")
     private ModelProtocol protocol;
+
+    @JsonProperty("reasoning_efforts")
+    private List<String> reasoningEfforts;
+
+    @JsonProperty("reasoning_kind")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ReasoningKind> reasoningKind = JsonField.missing();
 
     @JsonProperty("replicas")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -116,15 +131,19 @@ public final class SharedModelResponse {
         this.cpu = builder.cpu;
         this.decisionPriceMicroCredits = builder.decisionPriceMicroCredits;
         this.decisionSurfaces = Utils.copyList(builder.decisionSurfaces);
+        this.defaultReasoningEffort = builder.defaultReasoningEffort;
         this.endpoint = builder.endpoint;
         this.gpu = builder.gpu;
         this.kind = builder.kind;
+        this.maxOutputTokens = builder.maxOutputTokens;
         this.maxReplicas = builder.maxReplicas;
         this.memory = builder.memory;
         this.modelType = builder.modelType;
         this.name = builder.name;
         this.phase = builder.phase;
         this.protocol = builder.protocol;
+        this.reasoningEfforts = Utils.copyList(builder.reasoningEfforts);
+        this.reasoningKind = builder.reasoningKind;
         this.replicas = builder.replicas;
         this.runtime = builder.runtime;
         this.servable = builder.servable;
@@ -158,15 +177,19 @@ public final class SharedModelResponse {
         builder.cpu = cpu;
         builder.decisionPriceMicroCredits = decisionPriceMicroCredits;
         builder.decisionSurfaces = Utils.mutableList(decisionSurfaces);
+        builder.defaultReasoningEffort = defaultReasoningEffort;
         builder.endpoint = endpoint;
         builder.gpu = gpu;
         builder.kind = kind;
+        builder.maxOutputTokens = maxOutputTokens;
         builder.maxReplicas = maxReplicas;
         builder.memory = memory;
         builder.modelType = modelType;
         builder.name = name;
         builder.phase = phase;
         builder.protocol = protocol;
+        builder.reasoningEfforts = Utils.mutableList(reasoningEfforts);
+        builder.reasoningKind = reasoningKind;
         builder.replicas = replicas;
         builder.runtime = runtime;
         builder.servable = servable;
@@ -232,6 +255,17 @@ public final class SharedModelResponse {
     }
 
     /**
+     * The effort that runs when a request names none, one of <code>reasoning_efforts</code>; a
+     * flavor carries its active target's. <code>null</code> when the model declares no default.
+     * <code>serde(default)</code> for a gateway that predates the field.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> defaultReasoningEffort() {
+        return defaultReasoningEffort.asOptional();
+    }
+
+    /**
      * Endpoint URL
      *
      * @return the value, empty when unset or null
@@ -260,6 +294,16 @@ public final class SharedModelResponse {
      */
     public String kind() {
         return Utils.required(kind, "kind");
+    }
+
+    /**
+     * Output limit the serving reports to clients (a flavor carries its active target's); <code>
+     * null</code> when unknown. <code>serde(default)</code> for a gateway that predates the field.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> maxOutputTokens() {
+        return maxOutputTokens.asOptional();
     }
 
     /**
@@ -317,6 +361,25 @@ public final class SharedModelResponse {
      */
     public Optional<ModelProtocol> protocol() {
         return Optional.ofNullable(protocol);
+    }
+
+    /**
+     * Reasoning efforts the serving declares (a flavor carries its active target's); empty = no
+     * effort menu. <code>serde(default)</code> for a gateway that predates the field.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> reasoningEfforts() {
+        return Optional.ofNullable(reasoningEfforts);
+    }
+
+    /**
+     * The {@code reasoning_kind} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ReasoningKind> reasoningKind() {
+        return reasoningKind.asOptional();
     }
 
     /**
@@ -445,15 +508,19 @@ public final class SharedModelResponse {
                 && Objects.equals(cpu, that.cpu)
                 && Objects.equals(decisionPriceMicroCredits, that.decisionPriceMicroCredits)
                 && Objects.equals(decisionSurfaces, that.decisionSurfaces)
+                && Objects.equals(defaultReasoningEffort, that.defaultReasoningEffort)
                 && Objects.equals(endpoint, that.endpoint)
                 && Objects.equals(gpu, that.gpu)
                 && Objects.equals(kind, that.kind)
+                && Objects.equals(maxOutputTokens, that.maxOutputTokens)
                 && Objects.equals(maxReplicas, that.maxReplicas)
                 && Objects.equals(memory, that.memory)
                 && Objects.equals(modelType, that.modelType)
                 && Objects.equals(name, that.name)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(protocol, that.protocol)
+                && Objects.equals(reasoningEfforts, that.reasoningEfforts)
+                && Objects.equals(reasoningKind, that.reasoningKind)
                 && Objects.equals(replicas, that.replicas)
                 && Objects.equals(runtime, that.runtime)
                 && Objects.equals(servable, that.servable)
@@ -475,15 +542,19 @@ public final class SharedModelResponse {
                 cpu,
                 decisionPriceMicroCredits,
                 decisionSurfaces,
+                defaultReasoningEffort,
                 endpoint,
                 gpu,
                 kind,
+                maxOutputTokens,
                 maxReplicas,
                 memory,
                 modelType,
                 name,
                 phase,
                 protocol,
+                reasoningEfforts,
+                reasoningKind,
                 replicas,
                 runtime,
                 servable,
@@ -508,12 +579,16 @@ public final class SharedModelResponse {
                 + decisionPriceMicroCredits
                 + ", decisionSurfaces="
                 + decisionSurfaces
+                + ", defaultReasoningEffort="
+                + defaultReasoningEffort
                 + ", endpoint="
                 + endpoint
                 + ", gpu="
                 + gpu
                 + ", kind="
                 + kind
+                + ", maxOutputTokens="
+                + maxOutputTokens
                 + ", maxReplicas="
                 + maxReplicas
                 + ", memory="
@@ -526,6 +601,10 @@ public final class SharedModelResponse {
                 + phase
                 + ", protocol="
                 + protocol
+                + ", reasoningEfforts="
+                + reasoningEfforts
+                + ", reasoningKind="
+                + reasoningKind
                 + ", replicas="
                 + replicas
                 + ", runtime="
@@ -554,15 +633,19 @@ public final class SharedModelResponse {
         private String cpu;
         private JsonField<Long> decisionPriceMicroCredits = JsonField.missing();
         private List<DecisionSurface> decisionSurfaces;
+        private JsonField<String> defaultReasoningEffort = JsonField.missing();
         private JsonField<String> endpoint = JsonField.missing();
         private Integer gpu;
         private String kind;
+        private JsonField<Integer> maxOutputTokens = JsonField.missing();
         private JsonField<Integer> maxReplicas = JsonField.missing();
         private String memory;
         private String modelType;
         private String name;
         private String phase;
         private ModelProtocol protocol;
+        private List<String> reasoningEfforts;
+        private JsonField<ReasoningKind> reasoningKind = JsonField.missing();
         private JsonField<Integer> replicas = JsonField.missing();
         private String runtime;
         private Boolean servable;
@@ -652,6 +735,19 @@ public final class SharedModelResponse {
         }
 
         /**
+         * The effort that runs when a request names none, one of <code>reasoning_efforts</code>; a
+         * flavor carries its active target's. <code>null</code> when the model declares no default.
+         * <code>serde(default)</code> for a gateway that predates the field.
+         *
+         * @param defaultReasoningEffort the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder defaultReasoningEffort(String defaultReasoningEffort) {
+            this.defaultReasoningEffort = JsonField.ofNullable(defaultReasoningEffort);
+            return this;
+        }
+
+        /**
          * Endpoint URL
          *
          * @param endpoint the value, null to send an explicit {@code null}
@@ -685,6 +781,19 @@ public final class SharedModelResponse {
          */
         public Builder kind(String kind) {
             this.kind = kind;
+            return this;
+        }
+
+        /**
+         * Output limit the serving reports to clients (a flavor carries its active target's);
+         * <code>null</code> when unknown. <code>serde(default)</code> for a gateway that predates
+         * the field.
+         *
+         * @param maxOutputTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder maxOutputTokens(Integer maxOutputTokens) {
+            this.maxOutputTokens = JsonField.ofNullable(maxOutputTokens);
             return this;
         }
 
@@ -755,6 +864,43 @@ public final class SharedModelResponse {
          */
         public Builder protocol(ModelProtocol protocol) {
             this.protocol = protocol;
+            return this;
+        }
+
+        /**
+         * Reasoning efforts the serving declares (a flavor carries its active target's); empty = no
+         * effort menu. <code>serde(default)</code> for a gateway that predates the field.
+         *
+         * @param reasoningEfforts the value
+         * @return this builder
+         */
+        public Builder reasoningEfforts(List<String> reasoningEfforts) {
+            this.reasoningEfforts = Utils.mutableList(reasoningEfforts);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code reasoning_efforts}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addReasoningEffortsItem(String item) {
+            if (this.reasoningEfforts == null) {
+                this.reasoningEfforts = new ArrayList<>();
+            }
+            this.reasoningEfforts.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code reasoning_kind} property.
+         *
+         * @param reasoningKind the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder reasoningKind(ReasoningKind reasoningKind) {
+            this.reasoningKind = JsonField.ofNullable(reasoningKind);
             return this;
         }
 

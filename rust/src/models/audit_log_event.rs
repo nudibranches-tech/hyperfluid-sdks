@@ -20,6 +20,7 @@ use super::{
     audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
     audit_log_event_bucket_lifecycle_updated_variant::AuditLogEventBucketLifecycleUpdatedVariant,
     audit_log_event_bucket_object_lock_updated_variant::AuditLogEventBucketObjectLockUpdatedVariant,
+    audit_log_event_code_session_action_variant::AuditLogEventCodeSessionActionVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
@@ -147,6 +148,7 @@ pub enum AuditLogEvent {
     ApprovalRuleChanged(AuditLogEventApprovalRuleChangedVariant),
     TemporaryGrantExpired(AuditLogEventTemporaryGrantExpiredVariant),
     DirectAccessChangeBypassedRule(AuditLogEventDirectAccessChangeBypassedRuleVariant),
+    CodeSessionAction(AuditLogEventCodeSessionActionVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -227,6 +229,7 @@ impl AuditLogEvent {
             Self::ApprovalRuleChanged(_) => Some("approval_rule_changed"),
             Self::TemporaryGrantExpired(_) => Some("temporary_grant_expired"),
             Self::DirectAccessChangeBypassedRule(_) => Some("direct_access_change_bypassed_rule"),
+            Self::CodeSessionAction(_) => Some("code_session_action"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -646,6 +649,12 @@ impl From<AuditLogEventDirectAccessChangeBypassedRuleVariant> for AuditLogEvent 
     }
 }
 
+impl From<AuditLogEventCodeSessionActionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventCodeSessionActionVariant) -> Self {
+        Self::CodeSessionAction(value)
+    }
+}
+
 impl Serialize for AuditLogEvent {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -892,6 +901,9 @@ impl Serialize for AuditLogEvent {
                 "direct_access_change_bypassed_rule",
                 value,
             ),
+            Self::CodeSessionAction(value) => {
+                codec::internally_tagged(serializer, "type", "code_session_action", value)
+            }
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -1012,6 +1024,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "direct_access_change_bypassed_rule" => {
                 Self::DirectAccessChangeBypassedRule(codec::from_value(value)?)
             }
+            "code_session_action" => Self::CodeSessionAction(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

@@ -220,6 +220,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>direct_access_change_bypassed_rule</c></summary>
     public static AuditLogEventType DirectAccessChangeBypassedRule { get; } = new("direct_access_change_bypassed_rule");
 
+    /// <summary><c>code_session_action</c></summary>
+    public static AuditLogEventType CodeSessionAction { get; } = new("code_session_action");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -291,7 +294,8 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "access_request_platform_approved"
                 or "approval_rule_changed"
                 or "temporary_grant_expired"
-                or "direct_access_change_bypassed_rule";
+                or "direct_access_change_bypassed_rule"
+                or "code_session_action";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -502,6 +506,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>direct_access_change_bypassed_rule</c></summary>
         public const string DirectAccessChangeBypassedRule = "direct_access_change_bypassed_rule";
+
+        /// <summary><c>code_session_action</c></summary>
+        public const string CodeSessionAction = "code_session_action";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

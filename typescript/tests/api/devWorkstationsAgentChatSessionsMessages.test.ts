@@ -8,7 +8,7 @@ test("dev_workstations_agent_chat.sessions.messages.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"user","session_id":"sample"}]',
+    body: '[{"completed":false,"content":"sample","created_at":"sample","id":"sample","parts":[{"kind":"text","text":"sample"}],"role":"assistant","session_id":"sample"}]',
   });
   await client.devWorkstationsAgentChat.sessions.messages.list(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

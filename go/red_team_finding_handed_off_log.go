@@ -14,6 +14,9 @@ import (
 // caller's workstation (ADR-0066 S10). Ids only: never the finding's text,
 // never the prompt. The actor is the enclosing request's `oauth_id`.
 type RedTeamFindingHandedOffLog struct {
+	// The Code session started from the finding.
+	CodeSessionID *uuid.UUID `json:"code_session_id,omitempty"`
+
 	// The record (`red_team_findings.id`).
 	FindingID uuid.UUID `json:"finding_id"`
 
@@ -26,7 +29,8 @@ type RedTeamFindingHandedOffLog struct {
 
 	RunID uuid.UUID `json:"run_id"`
 
-	WorkstationID uuid.UUID `json:"workstation_id"`
+	// The caller's workstation the prompt was placed in.
+	WorkstationID *uuid.UUID `json:"workstation_id,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -39,11 +43,11 @@ func (v *RedTeamFindingHandedOffLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "RedTeamFindingHandedOffLog", "finding_id", "harbor_id", "repository_id", "run_id", "workstation_id")
+	fields, err := objectFields(data, "RedTeamFindingHandedOffLog", "finding_id", "harbor_id", "repository_id", "run_id")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "finding_id", "harbor_id", "identity_id", "repository_id", "run_id", "workstation_id")
+	v.ExtraFields = extraFields(fields, "code_session_id", "finding_id", "harbor_id", "identity_id", "repository_id", "run_id", "workstation_id")
 	return nil
 }
 

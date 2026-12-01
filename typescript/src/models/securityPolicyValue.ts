@@ -9,6 +9,10 @@ import {
   SecurityPolicyValueChoiceVariantSerializer,
 } from "./securityPolicyValueChoiceVariant.js";
 import {
+  type SecurityPolicyValueIntegerVariant,
+  SecurityPolicyValueIntegerVariantSerializer,
+} from "./securityPolicyValueIntegerVariant.js";
+import {
   type SecurityPolicyValueStringListVariant,
   SecurityPolicyValueStringListVariantSerializer,
 } from "./securityPolicyValueStringListVariant.js";
@@ -23,6 +27,9 @@ export interface SecurityPolicyValueStringList
   extends SecurityPolicyValueStringListVariant {
   type: "string_list";
 }
+export interface SecurityPolicyValueInteger extends SecurityPolicyValueIntegerVariant {
+  type: "integer";
+}
 
 /**
  * A policy value, tagged with its kind so a stored value that no longer
@@ -31,7 +38,8 @@ export interface SecurityPolicyValueStringList
 export type SecurityPolicyValue =
   | SecurityPolicyValueBool
   | SecurityPolicyValueChoice
-  | SecurityPolicyValueStringList;
+  | SecurityPolicyValueStringList
+  | SecurityPolicyValueInteger;
 
 /** Converts `SecurityPolicyValue` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecurityPolicyValueSerializer = {
@@ -52,6 +60,11 @@ export const SecurityPolicyValueSerializer = {
         return {
           ...SecurityPolicyValueStringListVariantSerializer.parse(json, path),
           type: "string_list",
+        };
+      case "integer":
+        return {
+          ...SecurityPolicyValueIntegerVariantSerializer.parse(json, path),
+          type: "integer",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -75,6 +88,11 @@ export const SecurityPolicyValueSerializer = {
         return {
           ...SecurityPolicyValueStringListVariantSerializer.serialize(value),
           type: "string_list",
+        };
+      case "integer":
+        return {
+          ...SecurityPolicyValueIntegerVariantSerializer.serialize(value),
+          type: "integer",
         };
       default:
         return value;

@@ -25,3 +25,23 @@ class RedTeamRunsFindingsTest(unittest.TestCase):
                 "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/red-team/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/findings"
             ],
         )
+
+    def test_retrieve_code_handoff(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"finding_id":"00000000-0000-0000-0000-000000000000","prompt":"sample","repository_provider":"sample","repository_url":"sample","run_id":"00000000-0000-0000-0000-000000000000"}',
+        )
+        call(
+            client.red_team.runs.findings.retrieve_code_handoff,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/red-team/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/findings/3fa85f64-5717-4562-b3fc-2c963f66afa6/code-handoff"
+            ],
+        )

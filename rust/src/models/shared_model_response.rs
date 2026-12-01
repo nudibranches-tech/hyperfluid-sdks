@@ -1,5 +1,7 @@
 // this file is @generated
-use super::{decision_surface::DecisionSurface, model_protocol::ModelProtocol};
+use super::{
+    decision_surface::DecisionSurface, model_protocol::ModelProtocol, reasoning_kind::ReasoningKind,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -27,6 +29,12 @@ pub struct SharedModelResponse {
     /// gateway that predates decision models parses as "none declared".
     pub decision_surfaces: Option<Vec<DecisionSurface>>,
 
+    /// The effort that runs when a request names none, one of
+    /// `reasoning_efforts`; a flavor carries its active target's. `null` when
+    /// the model declares no default. `serde(default)` for a gateway that
+    /// predates the field.
+    pub default_reasoning_effort: Option<String>,
+
     /// Endpoint URL
     pub endpoint: Option<String>,
 
@@ -39,6 +47,11 @@ pub struct SharedModelResponse {
     /// "model"` and `None` for the fields below, so this stays
     /// backward-compatible for callers that don't know about flavors yet.
     pub kind: String,
+
+    /// Output limit the serving reports to clients (a flavor carries its
+    /// active target's); `null` when unknown. `serde(default)` for a gateway
+    /// that predates the field.
+    pub max_output_tokens: Option<i32>,
 
     /// Autoscaler ceiling (`spec.scaling.maxReplicas`, or a classic
     /// InferenceService's `predictor.maxReplicas`); `null` when the pod count
@@ -60,6 +73,13 @@ pub struct SharedModelResponse {
     pub phase: String,
 
     pub protocol: Option<ModelProtocol>,
+
+    /// Reasoning efforts the serving declares (a flavor carries its active
+    /// target's); empty = no effort menu. `serde(default)` for a gateway that
+    /// predates the field.
+    pub reasoning_efforts: Option<Vec<String>>,
+
+    pub reasoning_kind: Option<ReasoningKind>,
 
     /// Pods behind the serving: `1` for the ordinary single-pod serving, `0`
     /// for one scaled to zero, the autoscaler's floor when `max_replicas` is
@@ -131,15 +151,19 @@ impl SharedModelResponse {
             cpu: cpu.into(),
             decision_price_micro_credits: None,
             decision_surfaces: None,
+            default_reasoning_effort: None,
             endpoint: None,
             gpu,
             kind: kind.into(),
+            max_output_tokens: None,
             max_replicas: None,
             memory: memory.into(),
             model_type: model_type.into(),
             name: name.into(),
             phase: phase.into(),
             protocol: None,
+            reasoning_efforts: None,
+            reasoning_kind: None,
             replicas: None,
             runtime: runtime.into(),
             servable: None,
@@ -161,23 +185,27 @@ impl crate::models::codec::Decode for SharedModelResponse {
         let field_2 = fields.required("cpu")?;
         let field_3 = fields.optional("decision_price_micro_credits")?;
         let field_4 = fields.optional("decision_surfaces")?;
-        let field_5 = fields.optional("endpoint")?;
-        let field_6 = fields.required("gpu")?;
-        let field_7 = fields.required("kind")?;
-        let field_8 = fields.optional("max_replicas")?;
-        let field_9 = fields.required("memory")?;
-        let field_10 = fields.required("model_type")?;
-        let field_11 = fields.required("name")?;
-        let field_12 = fields.required("phase")?;
-        let field_13 = fields.optional("protocol")?;
-        let field_14 = fields.optional("replicas")?;
-        let field_15 = fields.required("runtime")?;
-        let field_16 = fields.optional("servable")?;
-        let field_17 = fields.optional("served_model_name")?;
-        let field_18 = fields.optional("tool_calling")?;
-        let field_19 = fields.optional("transcription_price_micro_credits_per_second")?;
-        let field_20 = fields.optional("unservable_detail")?;
-        let field_21 = fields.optional("unservable_reason")?;
+        let field_5 = fields.optional("default_reasoning_effort")?;
+        let field_6 = fields.optional("endpoint")?;
+        let field_7 = fields.required("gpu")?;
+        let field_8 = fields.required("kind")?;
+        let field_9 = fields.optional("max_output_tokens")?;
+        let field_10 = fields.optional("max_replicas")?;
+        let field_11 = fields.required("memory")?;
+        let field_12 = fields.required("model_type")?;
+        let field_13 = fields.required("name")?;
+        let field_14 = fields.required("phase")?;
+        let field_15 = fields.optional("protocol")?;
+        let field_16 = fields.optional("reasoning_efforts")?;
+        let field_17 = fields.optional("reasoning_kind")?;
+        let field_18 = fields.optional("replicas")?;
+        let field_19 = fields.required("runtime")?;
+        let field_20 = fields.optional("servable")?;
+        let field_21 = fields.optional("served_model_name")?;
+        let field_22 = fields.optional("tool_calling")?;
+        let field_23 = fields.optional("transcription_price_micro_credits_per_second")?;
+        let field_24 = fields.optional("unservable_detail")?;
+        let field_25 = fields.optional("unservable_reason")?;
         let rest = fields.rest()?;
         Ok(Self {
             active_model: field_0,
@@ -185,23 +213,27 @@ impl crate::models::codec::Decode for SharedModelResponse {
             cpu: field_2,
             decision_price_micro_credits: field_3,
             decision_surfaces: field_4,
-            endpoint: field_5,
-            gpu: field_6,
-            kind: field_7,
-            max_replicas: field_8,
-            memory: field_9,
-            model_type: field_10,
-            name: field_11,
-            phase: field_12,
-            protocol: field_13,
-            replicas: field_14,
-            runtime: field_15,
-            servable: field_16,
-            served_model_name: field_17,
-            tool_calling: field_18,
-            transcription_price_micro_credits_per_second: field_19,
-            unservable_detail: field_20,
-            unservable_reason: field_21,
+            default_reasoning_effort: field_5,
+            endpoint: field_6,
+            gpu: field_7,
+            kind: field_8,
+            max_output_tokens: field_9,
+            max_replicas: field_10,
+            memory: field_11,
+            model_type: field_12,
+            name: field_13,
+            phase: field_14,
+            protocol: field_15,
+            reasoning_efforts: field_16,
+            reasoning_kind: field_17,
+            replicas: field_18,
+            runtime: field_19,
+            servable: field_20,
+            served_model_name: field_21,
+            tool_calling: field_22,
+            transcription_price_micro_credits_per_second: field_23,
+            unservable_detail: field_24,
+            unservable_reason: field_25,
             extra: rest,
         })
     }
@@ -221,15 +253,23 @@ impl crate::models::codec::Encode for SharedModelResponse {
             &self.decision_price_micro_credits,
         )?;
         crate::models::codec::put_some(out, "decision_surfaces", &self.decision_surfaces)?;
+        crate::models::codec::put_some(
+            out,
+            "default_reasoning_effort",
+            &self.default_reasoning_effort,
+        )?;
         crate::models::codec::put_some(out, "endpoint", &self.endpoint)?;
         out.put("gpu", &self.gpu)?;
         out.put("kind", &self.kind)?;
+        crate::models::codec::put_some(out, "max_output_tokens", &self.max_output_tokens)?;
         crate::models::codec::put_some(out, "max_replicas", &self.max_replicas)?;
         out.put("memory", &self.memory)?;
         out.put("model_type", &self.model_type)?;
         out.put("name", &self.name)?;
         out.put("phase", &self.phase)?;
         crate::models::codec::put_some(out, "protocol", &self.protocol)?;
+        crate::models::codec::put_some(out, "reasoning_efforts", &self.reasoning_efforts)?;
+        crate::models::codec::put_some(out, "reasoning_kind", &self.reasoning_kind)?;
         crate::models::codec::put_some(out, "replicas", &self.replicas)?;
         out.put("runtime", &self.runtime)?;
         crate::models::codec::put_some(out, "servable", &self.servable)?;

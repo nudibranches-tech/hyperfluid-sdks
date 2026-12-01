@@ -1,6 +1,10 @@
 // this file is @generated
 
 import {
+  type RedTeamCodeHandoffResponse,
+  RedTeamCodeHandoffResponseSerializer,
+} from "../models/redTeamCodeHandoffResponse.js";
+import {
   type RedTeamFindingResponse,
   RedTeamFindingResponseSerializer,
 } from "../models/redTeamFindingResponse.js";
@@ -48,6 +52,30 @@ export class RedTeamRunsFindings {
         decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
           RedTeamFindingResponseSerializer.parse(item, decodePath(p, i))
         ),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff`. */
+  public retrieveCodeHandoff(
+    organizationId: string,
+    harborId: string,
+    runId: string,
+    findingId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<RedTeamCodeHandoffResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings/{finding_id}/code-handoff"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("run_id", runId, "simple", false);
+    request.setStyledPathParam("finding_id", findingId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      RedTeamCodeHandoffResponseSerializer.parse,
       requestOptions
     );
   }

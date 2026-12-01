@@ -36,3 +36,13 @@ class MessagePartToolVariant(BaseModel):
 
     id: str | None = None
     """opencode part id (`prt_...`); see `Text::id`."""
+
+    summary: str | None = None
+    """One line saying what the call does (the command, the file, the
+    pattern), for a row's label."""
+
+    tool_kind: str | None = None
+    """What the tool does, whatever the engine names it: `shell`, `read`,
+    `edit`, `write`, `grep`, `glob`, `fetch`, `search`, `subagent`,
+    `question`, `skill`, `execute` or `other`. Absent on engines that
+    do not say; the UI then reads `tool`."""

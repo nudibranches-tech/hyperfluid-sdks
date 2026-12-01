@@ -25,6 +25,7 @@ const (
 	VolumeProductDevWorkstationOci    VolumeProduct = "DevWorkstationOci"
 	VolumeProductCiRunner             VolumeProduct = "CiRunner"
 	VolumeProductVirtualMachineVolume VolumeProduct = "VirtualMachineVolume"
+	VolumeProductCodeSession          VolumeProduct = "CodeSession"
 )
 
 // AllVolumeProductValues lists every VolumeProduct value known to this SDK version.
@@ -41,6 +42,7 @@ var AllVolumeProductValues = []VolumeProduct{
 	VolumeProductDevWorkstationOci,
 	VolumeProductCiRunner,
 	VolumeProductVirtualMachineVolume,
+	VolumeProductCodeSession,
 }
 
 // String returns the wire representation of the value.

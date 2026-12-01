@@ -81,6 +81,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>cli</c> operations.</summary>
     ICliApi Cli { get; }
 
+    /// <summary>The <c>code</c> operations.</summary>
+    ICodeApi Code { get; }
+
     /// <summary>The <c>compute_docks</c> operations.</summary>
     IComputeDocksApi ComputeDocks { get; }
 
@@ -527,6 +530,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         CheckNameAvailability = new(_transport);
         CiRunners = new(_transport);
         Cli = new(_transport);
+        Code = new(_transport);
         ComputeDocks = new(_transport);
         ConsoleConfig = new(_transport);
         ContainerApps = new(_transport);
@@ -695,6 +699,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         CheckNameAvailability = new(_transport);
         CiRunners = new(_transport);
         Cli = new(_transport);
+        Code = new(_transport);
         ComputeDocks = new(_transport);
         ConsoleConfig = new(_transport);
         ContainerApps = new(_transport);
@@ -954,6 +959,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public CliApi Cli { get; }
 
     ICliApi IHyperfluidClient.Cli => Cli;
+
+    /// <summary>The <c>code</c> operations.</summary>
+    public CodeApi Code { get; }
+
+    ICodeApi IHyperfluidClient.Code => Code;
 
     /// <summary>The <c>compute_docks</c> operations.</summary>
     public ComputeDocksApi ComputeDocks { get; }

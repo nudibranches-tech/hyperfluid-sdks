@@ -51,6 +51,8 @@ const (
 	SecurityPolicyRedTeamFindingsExport              SecurityPolicy = "red_team_findings_export"
 	SecurityPolicyRedTeamFixHandoff                  SecurityPolicy = "red_team_fix_handoff"
 	SecurityPolicyVolumeBackupsRequired              SecurityPolicy = "volume_backups_required"
+	SecurityPolicyCodeExternalModelProviders         SecurityPolicy = "code_external_model_providers"
+	SecurityPolicyCodeSessionRetentionDays           SecurityPolicy = "code_session_retention_days"
 	SecurityPolicyDatabasesInternetExposure          SecurityPolicy = "databases_internet_exposure"
 	SecurityPolicySignedImagesOnly                   SecurityPolicy = "signed_images_only"
 	SecurityPolicyCrdDocs                            SecurityPolicy = "crd_docs"
@@ -81,6 +83,8 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyRedTeamFindingsExport,
 	SecurityPolicyRedTeamFixHandoff,
 	SecurityPolicyVolumeBackupsRequired,
+	SecurityPolicyCodeExternalModelProviders,
+	SecurityPolicyCodeSessionRetentionDays,
 	SecurityPolicyDatabasesInternetExposure,
 	SecurityPolicySignedImagesOnly,
 	SecurityPolicyCrdDocs,

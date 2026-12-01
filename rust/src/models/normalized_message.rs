@@ -1,5 +1,5 @@
 // this file is @generated
-use super::{message_part::MessagePart, message_role::MessageRole};
+use super::{message_part::MessagePart, message_retry::MessageRetry, message_role::MessageRole};
 
 /// A chat message in the stable shape the React panel renders. The BFF
 /// normalizes opencode's `{ info, parts }` envelope into this so the frontend
@@ -37,6 +37,8 @@ pub struct NormalizedMessage {
     /// Ordered agentic parts: prose, reasoning, tool calls, patches.
     pub parts: Vec<MessagePart>,
 
+    pub retry: Option<MessageRetry>,
+
     pub role: MessageRole,
 
     pub session_id: String,
@@ -68,6 +70,7 @@ impl NormalizedMessage {
             error: None,
             id: id.into(),
             parts,
+            retry: None,
             role: role.into(),
             session_id: session_id.into(),
             tokens: None,
@@ -86,9 +89,10 @@ impl crate::models::codec::Decode for NormalizedMessage {
         let field_4 = fields.optional("error")?;
         let field_5 = fields.required("id")?;
         let field_6 = fields.required("parts")?;
-        let field_7 = fields.required("role")?;
-        let field_8 = fields.required("session_id")?;
-        let field_9 = fields.optional("tokens")?;
+        let field_7 = fields.optional("retry")?;
+        let field_8 = fields.required("role")?;
+        let field_9 = fields.required("session_id")?;
+        let field_10 = fields.optional("tokens")?;
         let rest = fields.rest()?;
         Ok(Self {
             completed: field_0,
@@ -98,9 +102,10 @@ impl crate::models::codec::Decode for NormalizedMessage {
             error: field_4,
             id: field_5,
             parts: field_6,
-            role: field_7,
-            session_id: field_8,
-            tokens: field_9,
+            retry: field_7,
+            role: field_8,
+            session_id: field_9,
+            tokens: field_10,
             extra: rest,
         })
     }
@@ -118,6 +123,7 @@ impl crate::models::codec::Encode for NormalizedMessage {
         crate::models::codec::put_some(out, "error", &self.error)?;
         out.put("id", &self.id)?;
         out.put("parts", &self.parts)?;
+        crate::models::codec::put_some(out, "retry", &self.retry)?;
         out.put("role", &self.role)?;
         out.put("session_id", &self.session_id)?;
         crate::models::codec::put_some(out, "tokens", &self.tokens)?;

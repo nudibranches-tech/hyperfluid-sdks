@@ -9,6 +9,7 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .decision_surface import DecisionSurface
     from .model_protocol import ModelProtocol
+    from .reasoning_kind import ReasoningKind
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -66,8 +67,19 @@ class SharedModelResponse(BaseModel):
     through `chat-logprobs` without declaring it. `serde(default)` so a
     gateway that predates decision models parses as "none declared"."""
 
+    default_reasoning_effort: str | None = None
+    """The effort that runs when a request names none, one of
+    `reasoning_efforts`; a flavor carries its active target's. `null` when
+    the model declares no default. `serde(default)` for a gateway that
+    predates the field."""
+
     endpoint: str | None = None
     """Endpoint URL"""
+
+    max_output_tokens: int | None = None
+    """Output limit the serving reports to clients (a flavor carries its
+    active target's); `null` when unknown. `serde(default)` for a gateway
+    that predates the field."""
 
     max_replicas: int | None = None
     """Autoscaler ceiling (`spec.scaling.maxReplicas`, or a classic
@@ -75,6 +87,13 @@ class SharedModelResponse(BaseModel):
     is fixed."""
 
     protocol: ModelProtocol | None = None
+
+    reasoning_efforts: list[str] | None = None
+    """Reasoning efforts the serving declares (a flavor carries its active
+    target's); empty = no effort menu. `serde(default)` for a gateway that
+    predates the field."""
+
+    reasoning_kind: ReasoningKind | None = None
 
     replicas: int | None = None
     """Pods behind the serving: `1` for the ordinary single-pod serving, `0`

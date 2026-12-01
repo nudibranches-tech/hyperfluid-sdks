@@ -79,6 +79,7 @@ const (
 	AuditLogEventTypeApprovalRuleChanged              AuditLogEventType = "approval_rule_changed"
 	AuditLogEventTypeTemporaryGrantExpired            AuditLogEventType = "temporary_grant_expired"
 	AuditLogEventTypeDirectAccessChangeBypassedRule   AuditLogEventType = "direct_access_change_bypassed_rule"
+	AuditLogEventTypeCodeSessionAction                AuditLogEventType = "code_session_action"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -152,6 +153,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeApprovalRuleChanged,
 	AuditLogEventTypeTemporaryGrantExpired,
 	AuditLogEventTypeDirectAccessChangeBypassedRule,
+	AuditLogEventTypeCodeSessionAction,
 }
 
 // String returns the wire representation of the value.

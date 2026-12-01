@@ -24,11 +24,21 @@ pub struct MessagePartToolVariant {
     /// pending | running | completed | error
     pub status: String,
 
+    /// One line saying what the call does (the command, the file, the
+    /// pattern), for a row's label.
+    pub summary: Option<String>,
+
     /// Human title opencode renders (e.g. "Read README.md").
     pub title: String,
 
     /// Tool name (e.g. "read", "edit", "bash").
     pub tool: String,
+
+    /// What the tool does, whatever the engine names it: `shell`, `read`,
+    /// `edit`, `write`, `grep`, `glob`, `fetch`, `search`, `subagent`,
+    /// `question`, `skill`, `execute` or `other`. Absent on engines that
+    /// do not say; the UI then reads `tool`.
+    pub tool_kind: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -51,8 +61,10 @@ impl MessagePartToolVariant {
             kind: "tool".into(),
             output: output.into(),
             status: status.into(),
+            summary: None,
             title: title.into(),
             tool: tool.into(),
+            tool_kind: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -67,8 +79,10 @@ impl crate::models::codec::Decode for MessagePartToolVariant {
         let field_3 = fields.required("kind")?;
         let field_4 = fields.required("output")?;
         let field_5 = fields.required("status")?;
-        let field_6 = fields.required("title")?;
-        let field_7 = fields.required("tool")?;
+        let field_6 = fields.optional("summary")?;
+        let field_7 = fields.required("title")?;
+        let field_8 = fields.required("tool")?;
+        let field_9 = fields.optional("tool_kind")?;
         let rest = fields.rest()?;
         Ok(Self {
             call_id: field_0,
@@ -77,8 +91,10 @@ impl crate::models::codec::Decode for MessagePartToolVariant {
             kind: field_3,
             output: field_4,
             status: field_5,
-            title: field_6,
-            tool: field_7,
+            summary: field_6,
+            title: field_7,
+            tool: field_8,
+            tool_kind: field_9,
             extra: rest,
         })
     }
@@ -95,8 +111,10 @@ impl crate::models::codec::Encode for MessagePartToolVariant {
         out.put("kind", &self.kind)?;
         out.put("output", &self.output)?;
         out.put("status", &self.status)?;
+        crate::models::codec::put_some(out, "summary", &self.summary)?;
         out.put("title", &self.title)?;
         out.put("tool", &self.tool)?;
+        crate::models::codec::put_some(out, "tool_kind", &self.tool_kind)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }
