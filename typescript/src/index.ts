@@ -12,6 +12,7 @@ import { AlertingSettings } from "./api/alertingSettings.js";
 import { ApiKeys } from "./api/apiKeys.js";
 import { AppInstances } from "./api/appInstances.js";
 import { AppTemplates } from "./api/appTemplates.js";
+import { ArgoCd } from "./api/argoCd.js";
 import { Atlas } from "./api/atlas.js";
 import { AuditLogs } from "./api/auditLogs.js";
 import { Authorization } from "./api/authorization.js";
@@ -73,6 +74,7 @@ import { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
 import { GitHubRunners } from "./api/gitHubRunners.js";
 import { Handlers } from "./api/handlers.js";
 import { Harbors } from "./api/harbors.js";
+import { HelmConversion } from "./api/helmConversion.js";
 import { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
 import { HfRabbitMqs } from "./api/hfRabbitMqs.js";
 import { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
@@ -97,6 +99,7 @@ import { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
 import { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 import { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
 import { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
+import { Manifests } from "./api/manifests.js";
 import { ModelCatalog } from "./api/modelCatalog.js";
 import { ModelServing } from "./api/modelServing.js";
 import { Monitoring } from "./api/monitoring.js";
@@ -235,6 +238,13 @@ export { AlertingSettingsThresholds } from "./api/alertingSettingsThresholds.js"
 export { ApiKeys } from "./api/apiKeys.js";
 export { AppInstances } from "./api/appInstances.js";
 export { AppTemplates } from "./api/appTemplates.js";
+export { ArgoCd } from "./api/argoCd.js";
+export { ArgoCdApplications } from "./api/argoCdApplications.js";
+export type { ArgoCdApplicationsDeleteOptions } from "./api/argoCdApplications.js";
+export { ArgoCdApplicationsRevisions } from "./api/argoCdApplicationsRevisions.js";
+export { ArgoCdConnection } from "./api/argoCdConnection.js";
+export type { ArgoCdConnectionUpdateOptions } from "./api/argoCdConnection.js";
+export type { ArgoCdConnectionDeleteOptions } from "./api/argoCdConnection.js";
 export { Atlas } from "./api/atlas.js";
 export type { AtlasRetrieveOrganizationDocArticleOptions } from "./api/atlas.js";
 export type { AtlasRetrieveOrganizationDocsManifestOptions } from "./api/atlas.js";
@@ -395,6 +405,11 @@ export { Harbors } from "./api/harbors.js";
 export type { HarborsListDataDocksOptions } from "./api/harbors.js";
 export type { HarborsListOptions } from "./api/harbors.js";
 export { HarborsCrd } from "./api/harborsCrd.js";
+export { HelmConversion } from "./api/helmConversion.js";
+export { HelmConversionRepositories } from "./api/helmConversionRepositories.js";
+export { HelmConversionRuns } from "./api/helmConversionRuns.js";
+export type { HelmConversionRunsListOptions } from "./api/helmConversionRuns.js";
+export { HelmConversionSettings } from "./api/helmConversionSettings.js";
 export { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
 export { HfRabbitMqs } from "./api/hfRabbitMqs.js";
 export { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
@@ -436,6 +451,8 @@ export type { ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOp
 export { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
 export type { ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions } from "./api/managedPostgresqlImports.js";
 export type { ManagedPostgresqlImportsUploadOptions } from "./api/managedPostgresqlImports.js";
+export { Manifests } from "./api/manifests.js";
+export type { ManifestsApplyOptions } from "./api/manifests.js";
 export { ModelCatalog } from "./api/modelCatalog.js";
 export type { ModelCatalogRetrieveOptions } from "./api/modelCatalog.js";
 export { ModelServing } from "./api/modelServing.js";
@@ -726,6 +743,7 @@ export class Hyperfluid {
   private _apiKeys?: ApiKeys;
   private _appInstances?: AppInstances;
   private _appTemplates?: AppTemplates;
+  private _argoCd?: ArgoCd;
   private _atlas?: Atlas;
   private _auditLogs?: AuditLogs;
   private _authorization?: Authorization;
@@ -787,6 +805,7 @@ export class Hyperfluid {
   private _gitHubRunners?: GitHubRunners;
   private _handlers?: Handlers;
   private _harbors?: Harbors;
+  private _helmConversion?: HelmConversion;
   private _hfKeyValueCaches?: HfKeyValueCaches;
   private _hfRabbitMqs?: HfRabbitMqs;
   private _icebergCreateIcebergDataContainer?: IcebergCreateIcebergDataContainer;
@@ -811,6 +830,7 @@ export class Hyperfluid {
   private _managedPostgreSqlUsers?: ManagedPostgreSqlUsers;
   private _managedPostgresqlBackups?: ManagedPostgresqlBackups;
   private _managedPostgresqlImports?: ManagedPostgresqlImports;
+  private _manifests?: Manifests;
   private _modelCatalog?: ModelCatalog;
   private _modelServing?: ModelServing;
   private _monitoring?: Monitoring;
@@ -982,6 +1002,12 @@ export class Hyperfluid {
   public get appTemplates(): AppTemplates {
     this._appTemplates ??= new AppTemplates(this.requestCtx);
     return this._appTemplates;
+  }
+
+  /** The argo cd API. */
+  public get argoCd(): ArgoCd {
+    this._argoCd ??= new ArgoCd(this.requestCtx);
+    return this._argoCd;
   }
 
   /** The atlas API. */
@@ -1368,6 +1394,12 @@ export class Hyperfluid {
     return this._harbors;
   }
 
+  /** The helm conversion API. */
+  public get helmConversion(): HelmConversion {
+    this._helmConversion ??= new HelmConversion(this.requestCtx);
+    return this._helmConversion;
+  }
+
   /** The hf key value caches API. */
   public get hfKeyValueCaches(): HfKeyValueCaches {
     this._hfKeyValueCaches ??= new HfKeyValueCaches(this.requestCtx);
@@ -1514,6 +1546,12 @@ export class Hyperfluid {
   public get managedPostgresqlImports(): ManagedPostgresqlImports {
     this._managedPostgresqlImports ??= new ManagedPostgresqlImports(this.requestCtx);
     return this._managedPostgresqlImports;
+  }
+
+  /** The manifests API. */
+  public get manifests(): Manifests {
+    this._manifests ??= new Manifests(this.requestCtx);
+    return this._manifests;
   }
 
   /** The model catalog API. */

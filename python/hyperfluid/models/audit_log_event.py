@@ -43,6 +43,24 @@ from .audit_log_event_ai_agent_matrix_relogin_requested_variant import (
 from .audit_log_event_approval_rule_changed_variant import (
     AuditLogEventApprovalRuleChangedVariant,
 )
+from .audit_log_event_argocd_application_deleted_variant import (
+    AuditLogEventArgocdApplicationDeletedVariant,
+)
+from .audit_log_event_argocd_auto_sync_paused_variant import (
+    AuditLogEventArgocdAutoSyncPausedVariant,
+)
+from .audit_log_event_argocd_auto_sync_resumed_variant import (
+    AuditLogEventArgocdAutoSyncResumedVariant,
+)
+from .audit_log_event_argocd_connection_changed_variant import (
+    AuditLogEventArgocdConnectionChangedVariant,
+)
+from .audit_log_event_argocd_revision_changed_variant import (
+    AuditLogEventArgocdRevisionChangedVariant,
+)
+from .audit_log_event_argocd_sync_requested_variant import (
+    AuditLogEventArgocdSyncRequestedVariant,
+)
 from .audit_log_event_authz_break_glass_used_variant import (
     AuditLogEventAuthzBreakGlassUsedVariant,
 )
@@ -71,8 +89,41 @@ from .audit_log_event_data_dock_opa_evaluation_variant import (
 from .audit_log_event_direct_access_change_bypassed_rule_variant import (
     AuditLogEventDirectAccessChangeBypassedRuleVariant,
 )
+from .audit_log_event_helm_conversion_branch_pushed_variant import (
+    AuditLogEventHelmConversionBranchPushedVariant,
+)
+from .audit_log_event_helm_conversion_delivery_attempted_variant import (
+    AuditLogEventHelmConversionDeliveryAttemptedVariant,
+)
+from .audit_log_event_helm_conversion_delivery_failed_variant import (
+    AuditLogEventHelmConversionDeliveryFailedVariant,
+)
+from .audit_log_event_helm_conversion_pull_request_opened_variant import (
+    AuditLogEventHelmConversionPullRequestOpenedVariant,
+)
+from .audit_log_event_helm_conversion_pull_requests_consent_variant import (
+    AuditLogEventHelmConversionPullRequestsConsentVariant,
+)
+from .audit_log_event_helm_conversion_repository_deleted_variant import (
+    AuditLogEventHelmConversionRepositoryDeletedVariant,
+)
+from .audit_log_event_helm_conversion_repository_registered_variant import (
+    AuditLogEventHelmConversionRepositoryRegisteredVariant,
+)
+from .audit_log_event_helm_conversion_run_cancelled_variant import (
+    AuditLogEventHelmConversionRunCancelledVariant,
+)
+from .audit_log_event_helm_conversion_run_started_variant import (
+    AuditLogEventHelmConversionRunStartedVariant,
+)
+from .audit_log_event_helm_conversion_settings_updated_variant import (
+    AuditLogEventHelmConversionSettingsUpdatedVariant,
+)
 from .audit_log_event_managed_postgresql_import_created_variant import (
     AuditLogEventManagedPostgresqlImportCreatedVariant,
+)
+from .audit_log_event_manifests_applied_variant import (
+    AuditLogEventManifestsAppliedVariant,
 )
 from .audit_log_event_matrix_bot_relogin_requested_variant import (
     AuditLogEventMatrixBotReloginRequestedVariant,
@@ -249,6 +300,17 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventRedTeamFindingHandedOffVariant
     | AuditLogEventRedTeamSettingsChangedVariant
     | AuditLogEventRedTeamScheduleDisabledVariant
+    | AuditLogEventManifestsAppliedVariant
+    | AuditLogEventHelmConversionRepositoryRegisteredVariant
+    | AuditLogEventHelmConversionRepositoryDeletedVariant
+    | AuditLogEventHelmConversionPullRequestsConsentVariant
+    | AuditLogEventHelmConversionSettingsUpdatedVariant
+    | AuditLogEventHelmConversionRunStartedVariant
+    | AuditLogEventHelmConversionRunCancelledVariant
+    | AuditLogEventHelmConversionDeliveryAttemptedVariant
+    | AuditLogEventHelmConversionBranchPushedVariant
+    | AuditLogEventHelmConversionPullRequestOpenedVariant
+    | AuditLogEventHelmConversionDeliveryFailedVariant
     | AuditLogEventBucketCreatedVariant
     | AuditLogEventBucketObjectLockUpdatedVariant
     | AuditLogEventBucketLifecycleUpdatedVariant
@@ -274,6 +336,12 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventTemporaryGrantExpiredVariant
     | AuditLogEventDirectAccessChangeBypassedRuleVariant
     | AuditLogEventCodeSessionActionVariant
+    | AuditLogEventArgocdConnectionChangedVariant
+    | AuditLogEventArgocdSyncRequestedVariant
+    | AuditLogEventArgocdAutoSyncPausedVariant
+    | AuditLogEventArgocdAutoSyncResumedVariant
+    | AuditLogEventArgocdRevisionChangedVariant
+    | AuditLogEventArgocdApplicationDeletedVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -323,6 +391,17 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "red_team_finding_handed_off": AuditLogEventRedTeamFindingHandedOffVariant,
             "red_team_settings_changed": AuditLogEventRedTeamSettingsChangedVariant,
             "red_team_schedule_disabled": AuditLogEventRedTeamScheduleDisabledVariant,
+            "manifests_applied": AuditLogEventManifestsAppliedVariant,
+            "helm_conversion_repository_registered": AuditLogEventHelmConversionRepositoryRegisteredVariant,
+            "helm_conversion_repository_deleted": AuditLogEventHelmConversionRepositoryDeletedVariant,
+            "helm_conversion_pull_requests_consent": AuditLogEventHelmConversionPullRequestsConsentVariant,
+            "helm_conversion_settings_updated": AuditLogEventHelmConversionSettingsUpdatedVariant,
+            "helm_conversion_run_started": AuditLogEventHelmConversionRunStartedVariant,
+            "helm_conversion_run_cancelled": AuditLogEventHelmConversionRunCancelledVariant,
+            "helm_conversion_delivery_attempted": AuditLogEventHelmConversionDeliveryAttemptedVariant,
+            "helm_conversion_branch_pushed": AuditLogEventHelmConversionBranchPushedVariant,
+            "helm_conversion_pull_request_opened": AuditLogEventHelmConversionPullRequestOpenedVariant,
+            "helm_conversion_delivery_failed": AuditLogEventHelmConversionDeliveryFailedVariant,
             "bucket_created": AuditLogEventBucketCreatedVariant,
             "bucket_object_lock_updated": AuditLogEventBucketObjectLockUpdatedVariant,
             "bucket_lifecycle_updated": AuditLogEventBucketLifecycleUpdatedVariant,
@@ -348,6 +427,12 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "temporary_grant_expired": AuditLogEventTemporaryGrantExpiredVariant,
             "direct_access_change_bypassed_rule": AuditLogEventDirectAccessChangeBypassedRuleVariant,
             "code_session_action": AuditLogEventCodeSessionActionVariant,
+            "argocd_connection_changed": AuditLogEventArgocdConnectionChangedVariant,
+            "argocd_sync_requested": AuditLogEventArgocdSyncRequestedVariant,
+            "argocd_auto_sync_paused": AuditLogEventArgocdAutoSyncPausedVariant,
+            "argocd_auto_sync_resumed": AuditLogEventArgocdAutoSyncResumedVariant,
+            "argocd_revision_changed": AuditLogEventArgocdRevisionChangedVariant,
+            "argocd_application_deleted": AuditLogEventArgocdApplicationDeletedVariant,
         },
     ),
 ]

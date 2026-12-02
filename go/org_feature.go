@@ -47,9 +47,11 @@ const (
 	OrgFeatureAiGatewayEnabled           OrgFeature = "ai_gateway_enabled"
 	OrgFeatureRabbitmqEnabled            OrgFeature = "rabbitmq_enabled"
 	OrgFeatureRedTeamEnabled             OrgFeature = "red_team_enabled"
+	OrgFeatureHelmConversionEnabled      OrgFeature = "helm_conversion_enabled"
 	OrgFeatureSftpEnabled                OrgFeature = "sftp_enabled"
 	OrgFeatureVirtualDesktopsEnabled     OrgFeature = "virtual_desktops_enabled"
 	OrgFeatureTranscriptionModelsEnabled OrgFeature = "transcription_models_enabled"
+	OrgFeatureArgocdEnabled              OrgFeature = "argocd_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
@@ -82,9 +84,11 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureAiGatewayEnabled,
 	OrgFeatureRabbitmqEnabled,
 	OrgFeatureRedTeamEnabled,
+	OrgFeatureHelmConversionEnabled,
 	OrgFeatureSftpEnabled,
 	OrgFeatureVirtualDesktopsEnabled,
 	OrgFeatureTranscriptionModelsEnabled,
+	OrgFeatureArgocdEnabled,
 }
 
 // String returns the wire representation of the value.

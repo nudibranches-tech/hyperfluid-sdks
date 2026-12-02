@@ -116,6 +116,11 @@ func (c *Client) AppTemplates() *AppTemplates {
 	return &AppTemplates{client: c}
 }
 
+// ArgoCd returns the argo cd API.
+func (c *Client) ArgoCd() *ArgoCd {
+	return &ArgoCd{client: c}
+}
+
 // Atlas returns the atlas API.
 func (c *Client) Atlas() *Atlas {
 	return &Atlas{client: c}
@@ -421,6 +426,11 @@ func (c *Client) Harbors() *Harbors {
 	return &Harbors{client: c}
 }
 
+// HelmConversion returns the helm conversion API.
+func (c *Client) HelmConversion() *HelmConversion {
+	return &HelmConversion{client: c}
+}
+
 // HfKeyValueCaches returns the hf key value caches API.
 func (c *Client) HfKeyValueCaches() *HfKeyValueCaches {
 	return &HfKeyValueCaches{client: c}
@@ -539,6 +549,11 @@ func (c *Client) ManagedPostgresqlBackups() *ManagedPostgresqlBackups {
 // ManagedPostgresqlImports returns the managed postgresql imports API.
 func (c *Client) ManagedPostgresqlImports() *ManagedPostgresqlImports {
 	return &ManagedPostgresqlImports{client: c}
+}
+
+// Manifests returns the manifests API.
+func (c *Client) Manifests() *Manifests {
+	return &Manifests{client: c}
 }
 
 // ModelCatalog returns the model catalog API.

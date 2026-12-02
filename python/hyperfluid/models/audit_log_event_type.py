@@ -52,6 +52,17 @@ class AuditLogEventType(StrEnum):
     RED_TEAM_FINDING_HANDED_OFF = "red_team_finding_handed_off"
     RED_TEAM_SETTINGS_CHANGED = "red_team_settings_changed"
     RED_TEAM_SCHEDULE_DISABLED = "red_team_schedule_disabled"
+    MANIFESTS_APPLIED = "manifests_applied"
+    HELM_CONVERSION_REPOSITORY_REGISTERED = "helm_conversion_repository_registered"
+    HELM_CONVERSION_REPOSITORY_DELETED = "helm_conversion_repository_deleted"
+    HELM_CONVERSION_PULL_REQUESTS_CONSENT = "helm_conversion_pull_requests_consent"
+    HELM_CONVERSION_SETTINGS_UPDATED = "helm_conversion_settings_updated"
+    HELM_CONVERSION_RUN_STARTED = "helm_conversion_run_started"
+    HELM_CONVERSION_RUN_CANCELLED = "helm_conversion_run_cancelled"
+    HELM_CONVERSION_DELIVERY_ATTEMPTED = "helm_conversion_delivery_attempted"
+    HELM_CONVERSION_BRANCH_PUSHED = "helm_conversion_branch_pushed"
+    HELM_CONVERSION_PULL_REQUEST_OPENED = "helm_conversion_pull_request_opened"
+    HELM_CONVERSION_DELIVERY_FAILED = "helm_conversion_delivery_failed"
     BUCKET_CREATED = "bucket_created"
     BUCKET_OBJECT_LOCK_UPDATED = "bucket_object_lock_updated"
     BUCKET_LIFECYCLE_UPDATED = "bucket_lifecycle_updated"
@@ -77,6 +88,12 @@ class AuditLogEventType(StrEnum):
     TEMPORARY_GRANT_EXPIRED = "temporary_grant_expired"
     DIRECT_ACCESS_CHANGE_BYPASSED_RULE = "direct_access_change_bypassed_rule"
     CODE_SESSION_ACTION = "code_session_action"
+    ARGOCD_CONNECTION_CHANGED = "argocd_connection_changed"
+    ARGOCD_SYNC_REQUESTED = "argocd_sync_requested"
+    ARGOCD_AUTO_SYNC_PAUSED = "argocd_auto_sync_paused"
+    ARGOCD_AUTO_SYNC_RESUMED = "argocd_auto_sync_resumed"
+    ARGOCD_REVISION_CHANGED = "argocd_revision_changed"
+    ARGOCD_APPLICATION_DELETED = "argocd_application_deleted"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -125,6 +142,17 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "red_team_finding_handed_off",
     "red_team_settings_changed",
     "red_team_schedule_disabled",
+    "manifests_applied",
+    "helm_conversion_repository_registered",
+    "helm_conversion_repository_deleted",
+    "helm_conversion_pull_requests_consent",
+    "helm_conversion_settings_updated",
+    "helm_conversion_run_started",
+    "helm_conversion_run_cancelled",
+    "helm_conversion_delivery_attempted",
+    "helm_conversion_branch_pushed",
+    "helm_conversion_pull_request_opened",
+    "helm_conversion_delivery_failed",
     "bucket_created",
     "bucket_object_lock_updated",
     "bucket_lifecycle_updated",
@@ -150,5 +178,11 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "temporary_grant_expired",
     "direct_access_change_bypassed_rule",
     "code_session_action",
+    "argocd_connection_changed",
+    "argocd_sync_requested",
+    "argocd_auto_sync_paused",
+    "argocd_auto_sync_resumed",
+    "argocd_revision_changed",
+    "argocd_application_deleted",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

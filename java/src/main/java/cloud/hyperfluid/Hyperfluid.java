@@ -14,6 +14,7 @@ import cloud.hyperfluid.api.AlertingSettings;
 import cloud.hyperfluid.api.ApiKeys;
 import cloud.hyperfluid.api.AppInstances;
 import cloud.hyperfluid.api.AppTemplates;
+import cloud.hyperfluid.api.ArgoCd;
 import cloud.hyperfluid.api.Atlas;
 import cloud.hyperfluid.api.AuditLogs;
 import cloud.hyperfluid.api.Authorization;
@@ -75,6 +76,7 @@ import cloud.hyperfluid.api.GetSignupPageCopy;
 import cloud.hyperfluid.api.GitHubRunners;
 import cloud.hyperfluid.api.Handlers;
 import cloud.hyperfluid.api.Harbors;
+import cloud.hyperfluid.api.HelmConversion;
 import cloud.hyperfluid.api.HfKeyValueCaches;
 import cloud.hyperfluid.api.HfRabbitMqs;
 import cloud.hyperfluid.api.IcebergCreateIcebergDataContainer;
@@ -99,6 +101,7 @@ import cloud.hyperfluid.api.ManagedPostgreSqLs;
 import cloud.hyperfluid.api.ManagedPostgreSqlUsers;
 import cloud.hyperfluid.api.ManagedPostgresqlBackups;
 import cloud.hyperfluid.api.ManagedPostgresqlImports;
+import cloud.hyperfluid.api.Manifests;
 import cloud.hyperfluid.api.ModelCatalog;
 import cloud.hyperfluid.api.ModelServing;
 import cloud.hyperfluid.api.Monitoring;
@@ -202,6 +205,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final ApiKeys apiKeys;
     private final AppInstances appInstances;
     private final AppTemplates appTemplates;
+    private final ArgoCd argoCd;
     private final Atlas atlas;
     private final AuditLogs auditLogs;
     private final Authorization authorization;
@@ -265,6 +269,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final GitHubRunners gitHubRunners;
     private final Handlers handlers;
     private final Harbors harbors;
+    private final HelmConversion helmConversion;
     private final HfKeyValueCaches hfKeyValueCaches;
     private final HfRabbitMqs hfRabbitMqs;
     private final IcebergCreateIcebergDataContainer icebergCreateIcebergDataContainer;
@@ -289,6 +294,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final ManagedPostgreSqlUsers managedPostgreSqlUsers;
     private final ManagedPostgresqlBackups managedPostgresqlBackups;
     private final ManagedPostgresqlImports managedPostgresqlImports;
+    private final Manifests manifests;
     private final ModelCatalog modelCatalog;
     private final ModelServing modelServing;
     private final Monitoring monitoring;
@@ -417,6 +423,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.apiKeys = new ApiKeys(httpClient);
         this.appInstances = new AppInstances(httpClient);
         this.appTemplates = new AppTemplates(httpClient);
+        this.argoCd = new ArgoCd(httpClient);
         this.atlas = new Atlas(httpClient);
         this.auditLogs = new AuditLogs(httpClient);
         this.authorization = new Authorization(httpClient);
@@ -480,6 +487,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.gitHubRunners = new GitHubRunners(httpClient);
         this.handlers = new Handlers(httpClient);
         this.harbors = new Harbors(httpClient);
+        this.helmConversion = new HelmConversion(httpClient);
         this.hfKeyValueCaches = new HfKeyValueCaches(httpClient);
         this.hfRabbitMqs = new HfRabbitMqs(httpClient);
         this.icebergCreateIcebergDataContainer = new IcebergCreateIcebergDataContainer(httpClient);
@@ -504,6 +512,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.managedPostgreSqlUsers = new ManagedPostgreSqlUsers(httpClient);
         this.managedPostgresqlBackups = new ManagedPostgresqlBackups(httpClient);
         this.managedPostgresqlImports = new ManagedPostgresqlImports(httpClient);
+        this.manifests = new Manifests(httpClient);
         this.modelCatalog = new ModelCatalog(httpClient);
         this.modelServing = new ModelServing(httpClient);
         this.monitoring = new Monitoring(httpClient);
@@ -724,6 +733,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public AppTemplates appTemplates() {
         return appTemplates;
+    }
+
+    /**
+     * The {@code argo_cd} operations.
+     *
+     * @return the operations
+     */
+    public ArgoCd argoCd() {
+        return argoCd;
     }
 
     /**
@@ -1280,6 +1298,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code helm_conversion} operations.
+     *
+     * @return the operations
+     */
+    public HelmConversion helmConversion() {
+        return helmConversion;
+    }
+
+    /**
      * The {@code hf_key_value_caches} operations.
      *
      * @return the operations
@@ -1493,6 +1520,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public ManagedPostgresqlImports managedPostgresqlImports() {
         return managedPostgresqlImports;
+    }
+
+    /**
+     * The {@code manifests} operations.
+     *
+     * @return the operations
+     */
+    public Manifests manifests() {
+        return manifests;
     }
 
     /**
@@ -2139,6 +2175,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code argo_cd} operations.
+         *
+         * @return the operations
+         */
+        public ArgoCd.WithRawResponse argoCd() {
+            return argoCd.withRawResponse();
+        }
+
+        /**
          * The {@code atlas} operations.
          *
          * @return the operations
@@ -2694,6 +2739,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code helm_conversion} operations.
+         *
+         * @return the operations
+         */
+        public HelmConversion.WithRawResponse helmConversion() {
+            return helmConversion.withRawResponse();
+        }
+
+        /**
          * The {@code hf_key_value_caches} operations.
          *
          * @return the operations
@@ -2908,6 +2962,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public ManagedPostgresqlImports.WithRawResponse managedPostgresqlImports() {
             return managedPostgresqlImports.withRawResponse();
+        }
+
+        /**
+         * The {@code manifests} operations.
+         *
+         * @return the operations
+         */
+        public Manifests.WithRawResponse manifests() {
+            return manifests.withRawResponse();
         }
 
         /**

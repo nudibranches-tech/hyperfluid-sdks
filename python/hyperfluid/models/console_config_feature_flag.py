@@ -37,9 +37,11 @@ class ConsoleConfigFeatureFlag(StrEnum):
     AI_GATEWAY_ENABLED = "ai_gateway_enabled"
     RABBITMQ_ENABLED = "rabbitmq_enabled"
     RED_TEAM_ENABLED = "red_team_enabled"
+    HELM_CONVERSION_ENABLED = "helm_conversion_enabled"
     SFTP_ENABLED = "sftp_enabled"
     VIRTUAL_DESKTOPS_ENABLED = "virtual_desktops_enabled"
     TRANSCRIPTION_MODELS_ENABLED = "transcription_models_enabled"
+    ARGOCD_ENABLED = "argocd_enabled"
     SHOW_SIGNUP_PAGE = "show_signup_page"
 
 
@@ -74,9 +76,11 @@ ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "ai_gateway_enabled",
     "rabbitmq_enabled",
     "red_team_enabled",
+    "helm_conversion_enabled",
     "sftp_enabled",
     "virtual_desktops_enabled",
     "transcription_models_enabled",
+    "argocd_enabled",
     "show_signup_page",
 ]
 """The values of :class:`ConsoleConfigFeatureFlag`, which arguments take as plain strings too."""

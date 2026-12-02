@@ -51,6 +51,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>app_templates</c> operations.</summary>
     IAppTemplatesApi AppTemplates { get; }
 
+    /// <summary>The <c>argo_cd</c> operations.</summary>
+    IArgoCdApi ArgoCd { get; }
+
     /// <summary>The <c>atlas</c> operations.</summary>
     IAtlasApi Atlas { get; }
 
@@ -234,6 +237,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>harbors</c> operations.</summary>
     IHarborsApi Harbors { get; }
 
+    /// <summary>The <c>helm_conversion</c> operations.</summary>
+    IHelmConversionApi HelmConversion { get; }
+
     /// <summary>The <c>hf_key_value_caches</c> operations.</summary>
     IHfKeyValueCachesApi HfKeyValueCaches { get; }
 
@@ -305,6 +311,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>managed_postgresql_imports</c> operations.</summary>
     IManagedPostgresqlImportsApi ManagedPostgresqlImports { get; }
+
+    /// <summary>The <c>manifests</c> operations.</summary>
+    IManifestsApi Manifests { get; }
 
     /// <summary>The <c>model_catalog</c> operations.</summary>
     IModelCatalogApi ModelCatalog { get; }
@@ -520,6 +529,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ApiKeys = new(_transport);
         AppInstances = new(_transport);
         AppTemplates = new(_transport);
+        ArgoCd = new(_transport);
         Atlas = new(_transport);
         AuditLogs = new(_transport);
         Authorization = new(_transport);
@@ -581,6 +591,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         GitHubRunners = new(_transport);
         Handlers = new(_transport);
         Harbors = new(_transport);
+        HelmConversion = new(_transport);
         HfKeyValueCaches = new(_transport);
         HfRabbitMqs = new(_transport);
         IcebergCreateIcebergDataContainer = new(_transport);
@@ -605,6 +616,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ManagedPostgreSqlUsers = new(_transport);
         ManagedPostgresqlBackups = new(_transport);
         ManagedPostgresqlImports = new(_transport);
+        Manifests = new(_transport);
         ModelCatalog = new(_transport);
         ModelServing = new(_transport);
         Monitoring = new(_transport);
@@ -689,6 +701,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ApiKeys = new(_transport);
         AppInstances = new(_transport);
         AppTemplates = new(_transport);
+        ArgoCd = new(_transport);
         Atlas = new(_transport);
         AuditLogs = new(_transport);
         Authorization = new(_transport);
@@ -750,6 +763,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         GitHubRunners = new(_transport);
         Handlers = new(_transport);
         Harbors = new(_transport);
+        HelmConversion = new(_transport);
         HfKeyValueCaches = new(_transport);
         HfRabbitMqs = new(_transport);
         IcebergCreateIcebergDataContainer = new(_transport);
@@ -774,6 +788,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ManagedPostgreSqlUsers = new(_transport);
         ManagedPostgresqlBackups = new(_transport);
         ManagedPostgresqlImports = new(_transport);
+        Manifests = new(_transport);
         ModelCatalog = new(_transport);
         ModelServing = new(_transport);
         Monitoring = new(_transport);
@@ -909,6 +924,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public AppTemplatesApi AppTemplates { get; }
 
     IAppTemplatesApi IHyperfluidClient.AppTemplates => AppTemplates;
+
+    /// <summary>The <c>argo_cd</c> operations.</summary>
+    public ArgoCdApi ArgoCd { get; }
+
+    IArgoCdApi IHyperfluidClient.ArgoCd => ArgoCd;
 
     /// <summary>The <c>atlas</c> operations.</summary>
     public AtlasApi Atlas { get; }
@@ -1219,6 +1239,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IHarborsApi IHyperfluidClient.Harbors => Harbors;
 
+    /// <summary>The <c>helm_conversion</c> operations.</summary>
+    public HelmConversionApi HelmConversion { get; }
+
+    IHelmConversionApi IHyperfluidClient.HelmConversion => HelmConversion;
+
     /// <summary>The <c>hf_key_value_caches</c> operations.</summary>
     public HfKeyValueCachesApi HfKeyValueCaches { get; }
 
@@ -1340,6 +1365,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public ManagedPostgresqlImportsApi ManagedPostgresqlImports { get; }
 
     IManagedPostgresqlImportsApi IHyperfluidClient.ManagedPostgresqlImports => ManagedPostgresqlImports;
+
+    /// <summary>The <c>manifests</c> operations.</summary>
+    public ManifestsApi Manifests { get; }
+
+    IManifestsApi IHyperfluidClient.Manifests => Manifests;
 
     /// <summary>The <c>model_catalog</c> operations.</summary>
     public ModelCatalogApi ModelCatalog { get; }

@@ -40,9 +40,11 @@ const (
 	ConsoleConfigFeatureFlagAiGatewayEnabled           ConsoleConfigFeatureFlag = "ai_gateway_enabled"
 	ConsoleConfigFeatureFlagRabbitmqEnabled            ConsoleConfigFeatureFlag = "rabbitmq_enabled"
 	ConsoleConfigFeatureFlagRedTeamEnabled             ConsoleConfigFeatureFlag = "red_team_enabled"
+	ConsoleConfigFeatureFlagHelmConversionEnabled      ConsoleConfigFeatureFlag = "helm_conversion_enabled"
 	ConsoleConfigFeatureFlagSftpEnabled                ConsoleConfigFeatureFlag = "sftp_enabled"
 	ConsoleConfigFeatureFlagVirtualDesktopsEnabled     ConsoleConfigFeatureFlag = "virtual_desktops_enabled"
 	ConsoleConfigFeatureFlagTranscriptionModelsEnabled ConsoleConfigFeatureFlag = "transcription_models_enabled"
+	ConsoleConfigFeatureFlagArgocdEnabled              ConsoleConfigFeatureFlag = "argocd_enabled"
 	ConsoleConfigFeatureFlagShowSignupPage             ConsoleConfigFeatureFlag = "show_signup_page"
 )
 
@@ -78,9 +80,11 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagAiGatewayEnabled,
 	ConsoleConfigFeatureFlagRabbitmqEnabled,
 	ConsoleConfigFeatureFlagRedTeamEnabled,
+	ConsoleConfigFeatureFlagHelmConversionEnabled,
 	ConsoleConfigFeatureFlagSftpEnabled,
 	ConsoleConfigFeatureFlagVirtualDesktopsEnabled,
 	ConsoleConfigFeatureFlagTranscriptionModelsEnabled,
+	ConsoleConfigFeatureFlagArgocdEnabled,
 	ConsoleConfigFeatureFlagShowSignupPage,
 }
 

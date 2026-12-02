@@ -103,6 +103,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
     /// <summary><c>red_team_enabled</c></summary>
     public static OrgFeature RedTeamEnabled { get; } = new("red_team_enabled");
 
+    /// <summary><c>helm_conversion_enabled</c></summary>
+    public static OrgFeature HelmConversionEnabled { get; } = new("helm_conversion_enabled");
+
     /// <summary><c>sftp_enabled</c></summary>
     public static OrgFeature SftpEnabled { get; } = new("sftp_enabled");
 
@@ -111,6 +114,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
 
     /// <summary><c>transcription_models_enabled</c></summary>
     public static OrgFeature TranscriptionModelsEnabled { get; } = new("transcription_models_enabled");
+
+    /// <summary><c>argocd_enabled</c></summary>
+    public static OrgFeature ArgocdEnabled { get; } = new("argocd_enabled");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -143,9 +149,11 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
                 or "ai_gateway_enabled"
                 or "rabbitmq_enabled"
                 or "red_team_enabled"
+                or "helm_conversion_enabled"
                 or "sftp_enabled"
                 or "virtual_desktops_enabled"
-                or "transcription_models_enabled";
+                or "transcription_models_enabled"
+                or "argocd_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -234,6 +242,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
         /// <summary><c>red_team_enabled</c></summary>
         public const string RedTeamEnabled = "red_team_enabled";
 
+        /// <summary><c>helm_conversion_enabled</c></summary>
+        public const string HelmConversionEnabled = "helm_conversion_enabled";
+
         /// <summary><c>sftp_enabled</c></summary>
         public const string SftpEnabled = "sftp_enabled";
 
@@ -242,6 +253,9 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
 
         /// <summary><c>transcription_models_enabled</c></summary>
         public const string TranscriptionModelsEnabled = "transcription_models_enabled";
+
+        /// <summary><c>argocd_enabled</c></summary>
+        public const string ArgocdEnabled = "argocd_enabled";
     }
 
     static OrgFeature IStringEnum<OrgFeature>.FromValue(string value) => new(value);

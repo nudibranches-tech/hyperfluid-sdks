@@ -155,6 +155,37 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.RedTeamScheduleDisabled.class,
             name = "red_team_schedule_disabled"),
+    @JsonSubTypes.Type(value = AuditLogEvent.ManifestsApplied.class, name = "manifests_applied"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionRepositoryRegistered.class,
+            name = "helm_conversion_repository_registered"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionRepositoryDeleted.class,
+            name = "helm_conversion_repository_deleted"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionPullRequestsConsent.class,
+            name = "helm_conversion_pull_requests_consent"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionSettingsUpdated.class,
+            name = "helm_conversion_settings_updated"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionRunStarted.class,
+            name = "helm_conversion_run_started"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionRunCancelled.class,
+            name = "helm_conversion_run_cancelled"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionDeliveryAttempted.class,
+            name = "helm_conversion_delivery_attempted"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionBranchPushed.class,
+            name = "helm_conversion_branch_pushed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionPullRequestOpened.class,
+            name = "helm_conversion_pull_request_opened"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.HelmConversionDeliveryFailed.class,
+            name = "helm_conversion_delivery_failed"),
     @JsonSubTypes.Type(value = AuditLogEvent.BucketCreated.class, name = "bucket_created"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.BucketObjectLockUpdated.class,
@@ -221,7 +252,25 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.DirectAccessChangeBypassedRule.class,
             name = "direct_access_change_bypassed_rule"),
-    @JsonSubTypes.Type(value = AuditLogEvent.CodeSessionAction.class, name = "code_session_action")
+    @JsonSubTypes.Type(value = AuditLogEvent.CodeSessionAction.class, name = "code_session_action"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ArgocdConnectionChanged.class,
+            name = "argocd_connection_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ArgocdSyncRequested.class,
+            name = "argocd_sync_requested"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ArgocdAutoSyncPaused.class,
+            name = "argocd_auto_sync_paused"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ArgocdAutoSyncResumed.class,
+            name = "argocd_auto_sync_resumed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ArgocdRevisionChanged.class,
+            name = "argocd_revision_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ArgocdApplicationDeleted.class,
+            name = "argocd_application_deleted")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -1241,6 +1290,255 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code manifests_applied} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isManifestsApplied() {
+        return this instanceof ManifestsApplied;
+    }
+
+    /**
+     * This value as the {@code manifests_applied} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ManifestsApplied asManifestsApplied() {
+        if (this instanceof ManifestsApplied) {
+            return (ManifestsApplied) this;
+        }
+        throw new IllegalStateException("not the manifests_applied variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_repository_registered} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionRepositoryRegistered() {
+        return this instanceof HelmConversionRepositoryRegistered;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_repository_registered} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionRepositoryRegistered asHelmConversionRepositoryRegistered() {
+        if (this instanceof HelmConversionRepositoryRegistered) {
+            return (HelmConversionRepositoryRegistered) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_repository_registered variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_repository_deleted} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionRepositoryDeleted() {
+        return this instanceof HelmConversionRepositoryDeleted;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_repository_deleted} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionRepositoryDeleted asHelmConversionRepositoryDeleted() {
+        if (this instanceof HelmConversionRepositoryDeleted) {
+            return (HelmConversionRepositoryDeleted) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_repository_deleted variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_pull_requests_consent} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionPullRequestsConsent() {
+        return this instanceof HelmConversionPullRequestsConsent;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_pull_requests_consent} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionPullRequestsConsent asHelmConversionPullRequestsConsent() {
+        if (this instanceof HelmConversionPullRequestsConsent) {
+            return (HelmConversionPullRequestsConsent) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_pull_requests_consent variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_settings_updated} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionSettingsUpdated() {
+        return this instanceof HelmConversionSettingsUpdated;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_settings_updated} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionSettingsUpdated asHelmConversionSettingsUpdated() {
+        if (this instanceof HelmConversionSettingsUpdated) {
+            return (HelmConversionSettingsUpdated) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_settings_updated variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_run_started} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionRunStarted() {
+        return this instanceof HelmConversionRunStarted;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_run_started} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionRunStarted asHelmConversionRunStarted() {
+        if (this instanceof HelmConversionRunStarted) {
+            return (HelmConversionRunStarted) this;
+        }
+        throw new IllegalStateException("not the helm_conversion_run_started variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_run_cancelled} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionRunCancelled() {
+        return this instanceof HelmConversionRunCancelled;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_run_cancelled} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionRunCancelled asHelmConversionRunCancelled() {
+        if (this instanceof HelmConversionRunCancelled) {
+            return (HelmConversionRunCancelled) this;
+        }
+        throw new IllegalStateException("not the helm_conversion_run_cancelled variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_delivery_attempted} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionDeliveryAttempted() {
+        return this instanceof HelmConversionDeliveryAttempted;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_delivery_attempted} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionDeliveryAttempted asHelmConversionDeliveryAttempted() {
+        if (this instanceof HelmConversionDeliveryAttempted) {
+            return (HelmConversionDeliveryAttempted) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_delivery_attempted variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_branch_pushed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionBranchPushed() {
+        return this instanceof HelmConversionBranchPushed;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_branch_pushed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionBranchPushed asHelmConversionBranchPushed() {
+        if (this instanceof HelmConversionBranchPushed) {
+            return (HelmConversionBranchPushed) this;
+        }
+        throw new IllegalStateException("not the helm_conversion_branch_pushed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_pull_request_opened} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionPullRequestOpened() {
+        return this instanceof HelmConversionPullRequestOpened;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_pull_request_opened} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionPullRequestOpened asHelmConversionPullRequestOpened() {
+        if (this instanceof HelmConversionPullRequestOpened) {
+            return (HelmConversionPullRequestOpened) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_pull_request_opened variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code helm_conversion_delivery_failed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isHelmConversionDeliveryFailed() {
+        return this instanceof HelmConversionDeliveryFailed;
+    }
+
+    /**
+     * This value as the {@code helm_conversion_delivery_failed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final HelmConversionDeliveryFailed asHelmConversionDeliveryFailed() {
+        if (this instanceof HelmConversionDeliveryFailed) {
+            return (HelmConversionDeliveryFailed) this;
+        }
+        throw new IllegalStateException(
+                "not the helm_conversion_delivery_failed variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code bucket_created} variant.
      *
      * @return whether it is
@@ -1794,6 +2092,138 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code argocd_connection_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArgocdConnectionChanged() {
+        return this instanceof ArgocdConnectionChanged;
+    }
+
+    /**
+     * This value as the {@code argocd_connection_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArgocdConnectionChanged asArgocdConnectionChanged() {
+        if (this instanceof ArgocdConnectionChanged) {
+            return (ArgocdConnectionChanged) this;
+        }
+        throw new IllegalStateException("not the argocd_connection_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code argocd_sync_requested} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArgocdSyncRequested() {
+        return this instanceof ArgocdSyncRequested;
+    }
+
+    /**
+     * This value as the {@code argocd_sync_requested} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArgocdSyncRequested asArgocdSyncRequested() {
+        if (this instanceof ArgocdSyncRequested) {
+            return (ArgocdSyncRequested) this;
+        }
+        throw new IllegalStateException("not the argocd_sync_requested variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code argocd_auto_sync_paused} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArgocdAutoSyncPaused() {
+        return this instanceof ArgocdAutoSyncPaused;
+    }
+
+    /**
+     * This value as the {@code argocd_auto_sync_paused} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArgocdAutoSyncPaused asArgocdAutoSyncPaused() {
+        if (this instanceof ArgocdAutoSyncPaused) {
+            return (ArgocdAutoSyncPaused) this;
+        }
+        throw new IllegalStateException("not the argocd_auto_sync_paused variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code argocd_auto_sync_resumed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArgocdAutoSyncResumed() {
+        return this instanceof ArgocdAutoSyncResumed;
+    }
+
+    /**
+     * This value as the {@code argocd_auto_sync_resumed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArgocdAutoSyncResumed asArgocdAutoSyncResumed() {
+        if (this instanceof ArgocdAutoSyncResumed) {
+            return (ArgocdAutoSyncResumed) this;
+        }
+        throw new IllegalStateException("not the argocd_auto_sync_resumed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code argocd_revision_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArgocdRevisionChanged() {
+        return this instanceof ArgocdRevisionChanged;
+    }
+
+    /**
+     * This value as the {@code argocd_revision_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArgocdRevisionChanged asArgocdRevisionChanged() {
+        if (this instanceof ArgocdRevisionChanged) {
+            return (ArgocdRevisionChanged) this;
+        }
+        throw new IllegalStateException("not the argocd_revision_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code argocd_application_deleted} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isArgocdApplicationDeleted() {
+        return this instanceof ArgocdApplicationDeleted;
+    }
+
+    /**
+     * This value as the {@code argocd_application_deleted} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ArgocdApplicationDeleted asArgocdApplicationDeleted() {
+        if (this instanceof ArgocdApplicationDeleted) {
+            return (ArgocdApplicationDeleted) this;
+        }
+        throw new IllegalStateException("not the argocd_application_deleted variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -2197,6 +2627,100 @@ public abstract class AuditLogEvent {
         R visitRedTeamScheduleDisabled(AuditLogEventRedTeamScheduleDisabledVariant value);
 
         /**
+         * Visits the {@code manifests_applied} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitManifestsApplied(AuditLogEventManifestsAppliedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_repository_registered} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionRepositoryRegistered(
+                AuditLogEventHelmConversionRepositoryRegisteredVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_repository_deleted} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionRepositoryDeleted(
+                AuditLogEventHelmConversionRepositoryDeletedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_pull_requests_consent} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionPullRequestsConsent(
+                AuditLogEventHelmConversionPullRequestsConsentVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_settings_updated} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionSettingsUpdated(
+                AuditLogEventHelmConversionSettingsUpdatedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_run_started} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionRunStarted(AuditLogEventHelmConversionRunStartedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_run_cancelled} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionRunCancelled(AuditLogEventHelmConversionRunCancelledVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_delivery_attempted} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionDeliveryAttempted(
+                AuditLogEventHelmConversionDeliveryAttemptedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_branch_pushed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionBranchPushed(AuditLogEventHelmConversionBranchPushedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_pull_request_opened} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionPullRequestOpened(
+                AuditLogEventHelmConversionPullRequestOpenedVariant value);
+
+        /**
+         * Visits the {@code helm_conversion_delivery_failed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitHelmConversionDeliveryFailed(AuditLogEventHelmConversionDeliveryFailedVariant value);
+
+        /**
          * Visits the {@code bucket_created} variant.
          *
          * @param value the variant
@@ -2398,6 +2922,54 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitCodeSessionAction(AuditLogEventCodeSessionActionVariant value);
+
+        /**
+         * Visits the {@code argocd_connection_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArgocdConnectionChanged(AuditLogEventArgocdConnectionChangedVariant value);
+
+        /**
+         * Visits the {@code argocd_sync_requested} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArgocdSyncRequested(AuditLogEventArgocdSyncRequestedVariant value);
+
+        /**
+         * Visits the {@code argocd_auto_sync_paused} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArgocdAutoSyncPaused(AuditLogEventArgocdAutoSyncPausedVariant value);
+
+        /**
+         * Visits the {@code argocd_auto_sync_resumed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArgocdAutoSyncResumed(AuditLogEventArgocdAutoSyncResumedVariant value);
+
+        /**
+         * Visits the {@code argocd_revision_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArgocdRevisionChanged(AuditLogEventArgocdRevisionChangedVariant value);
+
+        /**
+         * Visits the {@code argocd_application_deleted} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -5646,6 +6218,803 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code manifests_applied} variant. */
+    @JsonTypeName("manifests_applied")
+    public static final class ManifestsApplied extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventManifestsAppliedVariant data;
+
+        private ManifestsApplied() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ManifestsApplied(AuditLogEventManifestsAppliedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ManifestsApplied of(AuditLogEventManifestsAppliedVariant data) {
+            return new ManifestsApplied(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "manifests_applied";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventManifestsAppliedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ManifestsApplied that = (ManifestsApplied) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ManifestsApplied{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitManifestsApplied(data);
+        }
+    }
+
+    /** The {@code helm_conversion_repository_registered} variant. */
+    @JsonTypeName("helm_conversion_repository_registered")
+    public static final class HelmConversionRepositoryRegistered extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionRepositoryRegisteredVariant data;
+
+        private HelmConversionRepositoryRegistered() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionRepositoryRegistered(
+                AuditLogEventHelmConversionRepositoryRegisteredVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionRepositoryRegistered of(
+                AuditLogEventHelmConversionRepositoryRegisteredVariant data) {
+            return new HelmConversionRepositoryRegistered(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_repository_registered";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionRepositoryRegisteredVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionRepositoryRegistered that = (HelmConversionRepositoryRegistered) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionRepositoryRegistered{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionRepositoryRegistered(data);
+        }
+    }
+
+    /** The {@code helm_conversion_repository_deleted} variant. */
+    @JsonTypeName("helm_conversion_repository_deleted")
+    public static final class HelmConversionRepositoryDeleted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionRepositoryDeletedVariant data;
+
+        private HelmConversionRepositoryDeleted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionRepositoryDeleted(
+                AuditLogEventHelmConversionRepositoryDeletedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionRepositoryDeleted of(
+                AuditLogEventHelmConversionRepositoryDeletedVariant data) {
+            return new HelmConversionRepositoryDeleted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_repository_deleted";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionRepositoryDeletedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionRepositoryDeleted that = (HelmConversionRepositoryDeleted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionRepositoryDeleted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionRepositoryDeleted(data);
+        }
+    }
+
+    /** The {@code helm_conversion_pull_requests_consent} variant. */
+    @JsonTypeName("helm_conversion_pull_requests_consent")
+    public static final class HelmConversionPullRequestsConsent extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionPullRequestsConsentVariant data;
+
+        private HelmConversionPullRequestsConsent() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionPullRequestsConsent(
+                AuditLogEventHelmConversionPullRequestsConsentVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionPullRequestsConsent of(
+                AuditLogEventHelmConversionPullRequestsConsentVariant data) {
+            return new HelmConversionPullRequestsConsent(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_pull_requests_consent";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionPullRequestsConsentVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionPullRequestsConsent that = (HelmConversionPullRequestsConsent) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionPullRequestsConsent{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionPullRequestsConsent(data);
+        }
+    }
+
+    /** The {@code helm_conversion_settings_updated} variant. */
+    @JsonTypeName("helm_conversion_settings_updated")
+    public static final class HelmConversionSettingsUpdated extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionSettingsUpdatedVariant data;
+
+        private HelmConversionSettingsUpdated() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionSettingsUpdated(
+                AuditLogEventHelmConversionSettingsUpdatedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionSettingsUpdated of(
+                AuditLogEventHelmConversionSettingsUpdatedVariant data) {
+            return new HelmConversionSettingsUpdated(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_settings_updated";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionSettingsUpdatedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionSettingsUpdated that = (HelmConversionSettingsUpdated) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionSettingsUpdated{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionSettingsUpdated(data);
+        }
+    }
+
+    /** The {@code helm_conversion_run_started} variant. */
+    @JsonTypeName("helm_conversion_run_started")
+    public static final class HelmConversionRunStarted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionRunStartedVariant data;
+
+        private HelmConversionRunStarted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionRunStarted(AuditLogEventHelmConversionRunStartedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionRunStarted of(
+                AuditLogEventHelmConversionRunStartedVariant data) {
+            return new HelmConversionRunStarted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_run_started";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionRunStartedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionRunStarted that = (HelmConversionRunStarted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionRunStarted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionRunStarted(data);
+        }
+    }
+
+    /** The {@code helm_conversion_run_cancelled} variant. */
+    @JsonTypeName("helm_conversion_run_cancelled")
+    public static final class HelmConversionRunCancelled extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionRunCancelledVariant data;
+
+        private HelmConversionRunCancelled() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionRunCancelled(AuditLogEventHelmConversionRunCancelledVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionRunCancelled of(
+                AuditLogEventHelmConversionRunCancelledVariant data) {
+            return new HelmConversionRunCancelled(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_run_cancelled";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionRunCancelledVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionRunCancelled that = (HelmConversionRunCancelled) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionRunCancelled{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionRunCancelled(data);
+        }
+    }
+
+    /** The {@code helm_conversion_delivery_attempted} variant. */
+    @JsonTypeName("helm_conversion_delivery_attempted")
+    public static final class HelmConversionDeliveryAttempted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionDeliveryAttemptedVariant data;
+
+        private HelmConversionDeliveryAttempted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionDeliveryAttempted(
+                AuditLogEventHelmConversionDeliveryAttemptedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionDeliveryAttempted of(
+                AuditLogEventHelmConversionDeliveryAttemptedVariant data) {
+            return new HelmConversionDeliveryAttempted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_delivery_attempted";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionDeliveryAttemptedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionDeliveryAttempted that = (HelmConversionDeliveryAttempted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionDeliveryAttempted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionDeliveryAttempted(data);
+        }
+    }
+
+    /** The {@code helm_conversion_branch_pushed} variant. */
+    @JsonTypeName("helm_conversion_branch_pushed")
+    public static final class HelmConversionBranchPushed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionBranchPushedVariant data;
+
+        private HelmConversionBranchPushed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionBranchPushed(AuditLogEventHelmConversionBranchPushedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionBranchPushed of(
+                AuditLogEventHelmConversionBranchPushedVariant data) {
+            return new HelmConversionBranchPushed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_branch_pushed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionBranchPushedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionBranchPushed that = (HelmConversionBranchPushed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionBranchPushed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionBranchPushed(data);
+        }
+    }
+
+    /** The {@code helm_conversion_pull_request_opened} variant. */
+    @JsonTypeName("helm_conversion_pull_request_opened")
+    public static final class HelmConversionPullRequestOpened extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionPullRequestOpenedVariant data;
+
+        private HelmConversionPullRequestOpened() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionPullRequestOpened(
+                AuditLogEventHelmConversionPullRequestOpenedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionPullRequestOpened of(
+                AuditLogEventHelmConversionPullRequestOpenedVariant data) {
+            return new HelmConversionPullRequestOpened(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_pull_request_opened";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionPullRequestOpenedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionPullRequestOpened that = (HelmConversionPullRequestOpened) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionPullRequestOpened{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionPullRequestOpened(data);
+        }
+    }
+
+    /** The {@code helm_conversion_delivery_failed} variant. */
+    @JsonTypeName("helm_conversion_delivery_failed")
+    public static final class HelmConversionDeliveryFailed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventHelmConversionDeliveryFailedVariant data;
+
+        private HelmConversionDeliveryFailed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public HelmConversionDeliveryFailed(AuditLogEventHelmConversionDeliveryFailedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static HelmConversionDeliveryFailed of(
+                AuditLogEventHelmConversionDeliveryFailedVariant data) {
+            return new HelmConversionDeliveryFailed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "helm_conversion_delivery_failed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventHelmConversionDeliveryFailedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            HelmConversionDeliveryFailed that = (HelmConversionDeliveryFailed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "HelmConversionDeliveryFailed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitHelmConversionDeliveryFailed(data);
+        }
+    }
+
     /** The {@code bucket_created} variant. */
     @JsonTypeName("bucket_created")
     public static final class BucketCreated extends AuditLogEvent {
@@ -7425,6 +8794,433 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitCodeSessionAction(data);
+        }
+    }
+
+    /** The {@code argocd_connection_changed} variant. */
+    @JsonTypeName("argocd_connection_changed")
+    public static final class ArgocdConnectionChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArgocdConnectionChangedVariant data;
+
+        private ArgocdConnectionChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArgocdConnectionChanged(AuditLogEventArgocdConnectionChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArgocdConnectionChanged of(AuditLogEventArgocdConnectionChangedVariant data) {
+            return new ArgocdConnectionChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "argocd_connection_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArgocdConnectionChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArgocdConnectionChanged that = (ArgocdConnectionChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArgocdConnectionChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArgocdConnectionChanged(data);
+        }
+    }
+
+    /** The {@code argocd_sync_requested} variant. */
+    @JsonTypeName("argocd_sync_requested")
+    public static final class ArgocdSyncRequested extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArgocdSyncRequestedVariant data;
+
+        private ArgocdSyncRequested() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArgocdSyncRequested(AuditLogEventArgocdSyncRequestedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArgocdSyncRequested of(AuditLogEventArgocdSyncRequestedVariant data) {
+            return new ArgocdSyncRequested(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "argocd_sync_requested";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArgocdSyncRequestedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArgocdSyncRequested that = (ArgocdSyncRequested) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArgocdSyncRequested{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArgocdSyncRequested(data);
+        }
+    }
+
+    /** The {@code argocd_auto_sync_paused} variant. */
+    @JsonTypeName("argocd_auto_sync_paused")
+    public static final class ArgocdAutoSyncPaused extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArgocdAutoSyncPausedVariant data;
+
+        private ArgocdAutoSyncPaused() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArgocdAutoSyncPaused(AuditLogEventArgocdAutoSyncPausedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArgocdAutoSyncPaused of(AuditLogEventArgocdAutoSyncPausedVariant data) {
+            return new ArgocdAutoSyncPaused(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "argocd_auto_sync_paused";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArgocdAutoSyncPausedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArgocdAutoSyncPaused that = (ArgocdAutoSyncPaused) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArgocdAutoSyncPaused{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArgocdAutoSyncPaused(data);
+        }
+    }
+
+    /** The {@code argocd_auto_sync_resumed} variant. */
+    @JsonTypeName("argocd_auto_sync_resumed")
+    public static final class ArgocdAutoSyncResumed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArgocdAutoSyncResumedVariant data;
+
+        private ArgocdAutoSyncResumed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArgocdAutoSyncResumed(AuditLogEventArgocdAutoSyncResumedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArgocdAutoSyncResumed of(AuditLogEventArgocdAutoSyncResumedVariant data) {
+            return new ArgocdAutoSyncResumed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "argocd_auto_sync_resumed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArgocdAutoSyncResumedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArgocdAutoSyncResumed that = (ArgocdAutoSyncResumed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArgocdAutoSyncResumed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArgocdAutoSyncResumed(data);
+        }
+    }
+
+    /** The {@code argocd_revision_changed} variant. */
+    @JsonTypeName("argocd_revision_changed")
+    public static final class ArgocdRevisionChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArgocdRevisionChangedVariant data;
+
+        private ArgocdRevisionChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArgocdRevisionChanged(AuditLogEventArgocdRevisionChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArgocdRevisionChanged of(AuditLogEventArgocdRevisionChangedVariant data) {
+            return new ArgocdRevisionChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "argocd_revision_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArgocdRevisionChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArgocdRevisionChanged that = (ArgocdRevisionChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArgocdRevisionChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArgocdRevisionChanged(data);
+        }
+    }
+
+    /** The {@code argocd_application_deleted} variant. */
+    @JsonTypeName("argocd_application_deleted")
+    public static final class ArgocdApplicationDeleted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventArgocdApplicationDeletedVariant data;
+
+        private ArgocdApplicationDeleted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ArgocdApplicationDeleted of(
+                AuditLogEventArgocdApplicationDeletedVariant data) {
+            return new ArgocdApplicationDeleted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "argocd_application_deleted";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventArgocdApplicationDeletedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ArgocdApplicationDeleted that = (ArgocdApplicationDeleted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ArgocdApplicationDeleted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitArgocdApplicationDeleted(data);
         }
     }
 

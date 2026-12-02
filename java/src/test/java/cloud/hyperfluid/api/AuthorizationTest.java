@@ -15,14 +15,14 @@ class AuthorizationTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"action\":\"grant:read\",\"allowed\":true,\"resource_id\":\"sample\"}]");
+                        "[{\"action\":\"vauban_rule:delete\",\"allowed\":true,\"resource_id\":\"sample\"}]");
         mock.client
                 .authorization()
                 .checkAccess(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.AccessCheckRequestBody.class,
-                                "{\"checks\":[{\"action\":\"data_dock:delete\"}]}"));
+                                "{\"checks\":[{\"action\":\"virtual_machine:read\"}]}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check"),

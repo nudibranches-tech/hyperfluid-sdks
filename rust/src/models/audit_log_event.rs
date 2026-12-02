@@ -15,6 +15,12 @@ use super::{
     audit_log_event_access_request_retried_variant::AuditLogEventAccessRequestRetriedVariant,
     audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_approval_rule_changed_variant::AuditLogEventApprovalRuleChangedVariant,
+    audit_log_event_argocd_application_deleted_variant::AuditLogEventArgocdApplicationDeletedVariant,
+    audit_log_event_argocd_auto_sync_paused_variant::AuditLogEventArgocdAutoSyncPausedVariant,
+    audit_log_event_argocd_auto_sync_resumed_variant::AuditLogEventArgocdAutoSyncResumedVariant,
+    audit_log_event_argocd_connection_changed_variant::AuditLogEventArgocdConnectionChangedVariant,
+    audit_log_event_argocd_revision_changed_variant::AuditLogEventArgocdRevisionChangedVariant,
+    audit_log_event_argocd_sync_requested_variant::AuditLogEventArgocdSyncRequestedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
     audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
@@ -25,7 +31,18 @@ use super::{
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
     audit_log_event_direct_access_change_bypassed_rule_variant::AuditLogEventDirectAccessChangeBypassedRuleVariant,
+    audit_log_event_helm_conversion_branch_pushed_variant::AuditLogEventHelmConversionBranchPushedVariant,
+    audit_log_event_helm_conversion_delivery_attempted_variant::AuditLogEventHelmConversionDeliveryAttemptedVariant,
+    audit_log_event_helm_conversion_delivery_failed_variant::AuditLogEventHelmConversionDeliveryFailedVariant,
+    audit_log_event_helm_conversion_pull_request_opened_variant::AuditLogEventHelmConversionPullRequestOpenedVariant,
+    audit_log_event_helm_conversion_pull_requests_consent_variant::AuditLogEventHelmConversionPullRequestsConsentVariant,
+    audit_log_event_helm_conversion_repository_deleted_variant::AuditLogEventHelmConversionRepositoryDeletedVariant,
+    audit_log_event_helm_conversion_repository_registered_variant::AuditLogEventHelmConversionRepositoryRegisteredVariant,
+    audit_log_event_helm_conversion_run_cancelled_variant::AuditLogEventHelmConversionRunCancelledVariant,
+    audit_log_event_helm_conversion_run_started_variant::AuditLogEventHelmConversionRunStartedVariant,
+    audit_log_event_helm_conversion_settings_updated_variant::AuditLogEventHelmConversionSettingsUpdatedVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
+    audit_log_event_manifests_applied_variant::AuditLogEventManifestsAppliedVariant,
     audit_log_event_matrix_bot_relogin_requested_variant::AuditLogEventMatrixBotReloginRequestedVariant,
     audit_log_event_network_edge_cut_variant::AuditLogEventNetworkEdgeCutVariant,
     audit_log_event_network_edge_restored_variant::AuditLogEventNetworkEdgeRestoredVariant,
@@ -124,6 +141,17 @@ pub enum AuditLogEvent {
     RedTeamFindingHandedOff(AuditLogEventRedTeamFindingHandedOffVariant),
     RedTeamSettingsChanged(AuditLogEventRedTeamSettingsChangedVariant),
     RedTeamScheduleDisabled(AuditLogEventRedTeamScheduleDisabledVariant),
+    ManifestsApplied(AuditLogEventManifestsAppliedVariant),
+    HelmConversionRepositoryRegistered(AuditLogEventHelmConversionRepositoryRegisteredVariant),
+    HelmConversionRepositoryDeleted(AuditLogEventHelmConversionRepositoryDeletedVariant),
+    HelmConversionPullRequestsConsent(AuditLogEventHelmConversionPullRequestsConsentVariant),
+    HelmConversionSettingsUpdated(AuditLogEventHelmConversionSettingsUpdatedVariant),
+    HelmConversionRunStarted(AuditLogEventHelmConversionRunStartedVariant),
+    HelmConversionRunCancelled(AuditLogEventHelmConversionRunCancelledVariant),
+    HelmConversionDeliveryAttempted(AuditLogEventHelmConversionDeliveryAttemptedVariant),
+    HelmConversionBranchPushed(AuditLogEventHelmConversionBranchPushedVariant),
+    HelmConversionPullRequestOpened(AuditLogEventHelmConversionPullRequestOpenedVariant),
+    HelmConversionDeliveryFailed(AuditLogEventHelmConversionDeliveryFailedVariant),
     BucketCreated(AuditLogEventBucketCreatedVariant),
     BucketObjectLockUpdated(AuditLogEventBucketObjectLockUpdatedVariant),
     BucketLifecycleUpdated(AuditLogEventBucketLifecycleUpdatedVariant),
@@ -149,6 +177,12 @@ pub enum AuditLogEvent {
     TemporaryGrantExpired(AuditLogEventTemporaryGrantExpiredVariant),
     DirectAccessChangeBypassedRule(AuditLogEventDirectAccessChangeBypassedRuleVariant),
     CodeSessionAction(AuditLogEventCodeSessionActionVariant),
+    ArgocdConnectionChanged(AuditLogEventArgocdConnectionChangedVariant),
+    ArgocdSyncRequested(AuditLogEventArgocdSyncRequestedVariant),
+    ArgocdAutoSyncPaused(AuditLogEventArgocdAutoSyncPausedVariant),
+    ArgocdAutoSyncResumed(AuditLogEventArgocdAutoSyncResumedVariant),
+    ArgocdRevisionChanged(AuditLogEventArgocdRevisionChangedVariant),
+    ArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -203,6 +237,21 @@ impl AuditLogEvent {
             Self::RedTeamFindingHandedOff(_) => Some("red_team_finding_handed_off"),
             Self::RedTeamSettingsChanged(_) => Some("red_team_settings_changed"),
             Self::RedTeamScheduleDisabled(_) => Some("red_team_schedule_disabled"),
+            Self::ManifestsApplied(_) => Some("manifests_applied"),
+            Self::HelmConversionRepositoryRegistered(_) => {
+                Some("helm_conversion_repository_registered")
+            }
+            Self::HelmConversionRepositoryDeleted(_) => Some("helm_conversion_repository_deleted"),
+            Self::HelmConversionPullRequestsConsent(_) => {
+                Some("helm_conversion_pull_requests_consent")
+            }
+            Self::HelmConversionSettingsUpdated(_) => Some("helm_conversion_settings_updated"),
+            Self::HelmConversionRunStarted(_) => Some("helm_conversion_run_started"),
+            Self::HelmConversionRunCancelled(_) => Some("helm_conversion_run_cancelled"),
+            Self::HelmConversionDeliveryAttempted(_) => Some("helm_conversion_delivery_attempted"),
+            Self::HelmConversionBranchPushed(_) => Some("helm_conversion_branch_pushed"),
+            Self::HelmConversionPullRequestOpened(_) => Some("helm_conversion_pull_request_opened"),
+            Self::HelmConversionDeliveryFailed(_) => Some("helm_conversion_delivery_failed"),
             Self::BucketCreated(_) => Some("bucket_created"),
             Self::BucketObjectLockUpdated(_) => Some("bucket_object_lock_updated"),
             Self::BucketLifecycleUpdated(_) => Some("bucket_lifecycle_updated"),
@@ -230,6 +279,12 @@ impl AuditLogEvent {
             Self::TemporaryGrantExpired(_) => Some("temporary_grant_expired"),
             Self::DirectAccessChangeBypassedRule(_) => Some("direct_access_change_bypassed_rule"),
             Self::CodeSessionAction(_) => Some("code_session_action"),
+            Self::ArgocdConnectionChanged(_) => Some("argocd_connection_changed"),
+            Self::ArgocdSyncRequested(_) => Some("argocd_sync_requested"),
+            Self::ArgocdAutoSyncPaused(_) => Some("argocd_auto_sync_paused"),
+            Self::ArgocdAutoSyncResumed(_) => Some("argocd_auto_sync_resumed"),
+            Self::ArgocdRevisionChanged(_) => Some("argocd_revision_changed"),
+            Self::ArgocdApplicationDeleted(_) => Some("argocd_application_deleted"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -505,6 +560,72 @@ impl From<AuditLogEventRedTeamScheduleDisabledVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventManifestsAppliedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventManifestsAppliedVariant) -> Self {
+        Self::ManifestsApplied(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionRepositoryRegisteredVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionRepositoryRegisteredVariant) -> Self {
+        Self::HelmConversionRepositoryRegistered(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionRepositoryDeletedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionRepositoryDeletedVariant) -> Self {
+        Self::HelmConversionRepositoryDeleted(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionPullRequestsConsentVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionPullRequestsConsentVariant) -> Self {
+        Self::HelmConversionPullRequestsConsent(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionSettingsUpdatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionSettingsUpdatedVariant) -> Self {
+        Self::HelmConversionSettingsUpdated(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionRunStartedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionRunStartedVariant) -> Self {
+        Self::HelmConversionRunStarted(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionRunCancelledVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionRunCancelledVariant) -> Self {
+        Self::HelmConversionRunCancelled(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionDeliveryAttemptedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionDeliveryAttemptedVariant) -> Self {
+        Self::HelmConversionDeliveryAttempted(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionBranchPushedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionBranchPushedVariant) -> Self {
+        Self::HelmConversionBranchPushed(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionPullRequestOpenedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionPullRequestOpenedVariant) -> Self {
+        Self::HelmConversionPullRequestOpened(value)
+    }
+}
+
+impl From<AuditLogEventHelmConversionDeliveryFailedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventHelmConversionDeliveryFailedVariant) -> Self {
+        Self::HelmConversionDeliveryFailed(value)
+    }
+}
+
 impl From<AuditLogEventBucketCreatedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventBucketCreatedVariant) -> Self {
         Self::BucketCreated(value)
@@ -652,6 +773,42 @@ impl From<AuditLogEventDirectAccessChangeBypassedRuleVariant> for AuditLogEvent 
 impl From<AuditLogEventCodeSessionActionVariant> for AuditLogEvent {
     fn from(value: AuditLogEventCodeSessionActionVariant) -> Self {
         Self::CodeSessionAction(value)
+    }
+}
+
+impl From<AuditLogEventArgocdConnectionChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventArgocdConnectionChangedVariant) -> Self {
+        Self::ArgocdConnectionChanged(value)
+    }
+}
+
+impl From<AuditLogEventArgocdSyncRequestedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventArgocdSyncRequestedVariant) -> Self {
+        Self::ArgocdSyncRequested(value)
+    }
+}
+
+impl From<AuditLogEventArgocdAutoSyncPausedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventArgocdAutoSyncPausedVariant) -> Self {
+        Self::ArgocdAutoSyncPaused(value)
+    }
+}
+
+impl From<AuditLogEventArgocdAutoSyncResumedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventArgocdAutoSyncResumedVariant) -> Self {
+        Self::ArgocdAutoSyncResumed(value)
+    }
+}
+
+impl From<AuditLogEventArgocdRevisionChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventArgocdRevisionChangedVariant) -> Self {
+        Self::ArgocdRevisionChanged(value)
+    }
+}
+
+impl From<AuditLogEventArgocdApplicationDeletedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventArgocdApplicationDeletedVariant) -> Self {
+        Self::ArgocdApplicationDeleted(value)
     }
 }
 
@@ -820,6 +977,60 @@ impl Serialize for AuditLogEvent {
             Self::RedTeamScheduleDisabled(value) => {
                 codec::internally_tagged(serializer, "type", "red_team_schedule_disabled", value)
             }
+            Self::ManifestsApplied(value) => {
+                codec::internally_tagged(serializer, "type", "manifests_applied", value)
+            }
+            Self::HelmConversionRepositoryRegistered(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_repository_registered",
+                value,
+            ),
+            Self::HelmConversionRepositoryDeleted(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_repository_deleted",
+                value,
+            ),
+            Self::HelmConversionPullRequestsConsent(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_pull_requests_consent",
+                value,
+            ),
+            Self::HelmConversionSettingsUpdated(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_settings_updated",
+                value,
+            ),
+            Self::HelmConversionRunStarted(value) => {
+                codec::internally_tagged(serializer, "type", "helm_conversion_run_started", value)
+            }
+            Self::HelmConversionRunCancelled(value) => {
+                codec::internally_tagged(serializer, "type", "helm_conversion_run_cancelled", value)
+            }
+            Self::HelmConversionDeliveryAttempted(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_delivery_attempted",
+                value,
+            ),
+            Self::HelmConversionBranchPushed(value) => {
+                codec::internally_tagged(serializer, "type", "helm_conversion_branch_pushed", value)
+            }
+            Self::HelmConversionPullRequestOpened(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_pull_request_opened",
+                value,
+            ),
+            Self::HelmConversionDeliveryFailed(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "helm_conversion_delivery_failed",
+                value,
+            ),
             Self::BucketCreated(value) => {
                 codec::internally_tagged(serializer, "type", "bucket_created", value)
             }
@@ -903,6 +1114,24 @@ impl Serialize for AuditLogEvent {
             ),
             Self::CodeSessionAction(value) => {
                 codec::internally_tagged(serializer, "type", "code_session_action", value)
+            }
+            Self::ArgocdConnectionChanged(value) => {
+                codec::internally_tagged(serializer, "type", "argocd_connection_changed", value)
+            }
+            Self::ArgocdSyncRequested(value) => {
+                codec::internally_tagged(serializer, "type", "argocd_sync_requested", value)
+            }
+            Self::ArgocdAutoSyncPaused(value) => {
+                codec::internally_tagged(serializer, "type", "argocd_auto_sync_paused", value)
+            }
+            Self::ArgocdAutoSyncResumed(value) => {
+                codec::internally_tagged(serializer, "type", "argocd_auto_sync_resumed", value)
+            }
+            Self::ArgocdRevisionChanged(value) => {
+                codec::internally_tagged(serializer, "type", "argocd_revision_changed", value)
+            }
+            Self::ArgocdApplicationDeleted(value) => {
+                codec::internally_tagged(serializer, "type", "argocd_application_deleted", value)
             }
             Self::Unknown(value) => value.serialize(serializer),
         }
@@ -990,6 +1219,37 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "red_team_schedule_disabled" => {
                 Self::RedTeamScheduleDisabled(codec::from_value(value)?)
             }
+            "manifests_applied" => Self::ManifestsApplied(codec::from_value(value)?),
+            "helm_conversion_repository_registered" => {
+                Self::HelmConversionRepositoryRegistered(codec::from_value(value)?)
+            }
+            "helm_conversion_repository_deleted" => {
+                Self::HelmConversionRepositoryDeleted(codec::from_value(value)?)
+            }
+            "helm_conversion_pull_requests_consent" => {
+                Self::HelmConversionPullRequestsConsent(codec::from_value(value)?)
+            }
+            "helm_conversion_settings_updated" => {
+                Self::HelmConversionSettingsUpdated(codec::from_value(value)?)
+            }
+            "helm_conversion_run_started" => {
+                Self::HelmConversionRunStarted(codec::from_value(value)?)
+            }
+            "helm_conversion_run_cancelled" => {
+                Self::HelmConversionRunCancelled(codec::from_value(value)?)
+            }
+            "helm_conversion_delivery_attempted" => {
+                Self::HelmConversionDeliveryAttempted(codec::from_value(value)?)
+            }
+            "helm_conversion_branch_pushed" => {
+                Self::HelmConversionBranchPushed(codec::from_value(value)?)
+            }
+            "helm_conversion_pull_request_opened" => {
+                Self::HelmConversionPullRequestOpened(codec::from_value(value)?)
+            }
+            "helm_conversion_delivery_failed" => {
+                Self::HelmConversionDeliveryFailed(codec::from_value(value)?)
+            }
             "bucket_created" => Self::BucketCreated(codec::from_value(value)?),
             "bucket_object_lock_updated" => {
                 Self::BucketObjectLockUpdated(codec::from_value(value)?)
@@ -1025,6 +1285,14 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
                 Self::DirectAccessChangeBypassedRule(codec::from_value(value)?)
             }
             "code_session_action" => Self::CodeSessionAction(codec::from_value(value)?),
+            "argocd_connection_changed" => Self::ArgocdConnectionChanged(codec::from_value(value)?),
+            "argocd_sync_requested" => Self::ArgocdSyncRequested(codec::from_value(value)?),
+            "argocd_auto_sync_paused" => Self::ArgocdAutoSyncPaused(codec::from_value(value)?),
+            "argocd_auto_sync_resumed" => Self::ArgocdAutoSyncResumed(codec::from_value(value)?),
+            "argocd_revision_changed" => Self::ArgocdRevisionChanged(codec::from_value(value)?),
+            "argocd_application_deleted" => {
+                Self::ArgocdApplicationDeleted(codec::from_value(value)?)
+            }
             _ => Self::Unknown(value),
         })
     }

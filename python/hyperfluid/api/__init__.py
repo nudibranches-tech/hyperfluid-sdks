@@ -133,6 +133,13 @@ if _t.TYPE_CHECKING:
     from .api_keys import ApiKeys, AsyncApiKeys
     from .app_instances import AppInstances, AsyncAppInstances
     from .app_templates import AppTemplates, AsyncAppTemplates
+    from .argo_cd import ArgoCd, AsyncArgoCd
+    from .argo_cd_applications import ArgoCdApplications, AsyncArgoCdApplications
+    from .argo_cd_applications_revisions import (
+        ArgoCdApplicationsRevisions,
+        AsyncArgoCdApplicationsRevisions,
+    )
+    from .argo_cd_connection import ArgoCdConnection, AsyncArgoCdConnection
     from .atlas import AsyncAtlas, Atlas
     from .atlas_entries import AsyncAtlasEntries, AtlasEntries
     from .audit_logs import AsyncAuditLogs, AuditLogs
@@ -333,6 +340,16 @@ if _t.TYPE_CHECKING:
     from .handlers import AsyncHandlers, Handlers
     from .harbors import AsyncHarbors, Harbors
     from .harbors_crd import AsyncHarborsCrd, HarborsCrd
+    from .helm_conversion import AsyncHelmConversion, HelmConversion
+    from .helm_conversion_repositories import (
+        AsyncHelmConversionRepositories,
+        HelmConversionRepositories,
+    )
+    from .helm_conversion_runs import AsyncHelmConversionRuns, HelmConversionRuns
+    from .helm_conversion_settings import (
+        AsyncHelmConversionSettings,
+        HelmConversionSettings,
+    )
     from .hf_key_value_caches import AsyncHfKeyValueCaches, HfKeyValueCaches
     from .hf_rabbit_mqs import AsyncHfRabbitMqs, HfRabbitMqs
     from .iceberg_create_iceberg_data_container import (
@@ -401,6 +418,7 @@ if _t.TYPE_CHECKING:
         AsyncManagedPostgresqlImports,
         ManagedPostgresqlImports,
     )
+    from .manifests import AsyncManifests, Manifests
     from .model_catalog import AsyncModelCatalog, ModelCatalog
     from .model_serving import AsyncModelServing, ModelServing
     from .monitoring import AsyncMonitoring, Monitoring
@@ -651,6 +669,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AppInstances": "app_instances",
     "AsyncAppTemplates": "app_templates",
     "AppTemplates": "app_templates",
+    "AsyncArgoCd": "argo_cd",
+    "ArgoCd": "argo_cd",
+    "AsyncArgoCdApplications": "argo_cd_applications",
+    "ArgoCdApplications": "argo_cd_applications",
+    "AsyncArgoCdApplicationsRevisions": "argo_cd_applications_revisions",
+    "ArgoCdApplicationsRevisions": "argo_cd_applications_revisions",
+    "AsyncArgoCdConnection": "argo_cd_connection",
+    "ArgoCdConnection": "argo_cd_connection",
     "AsyncAtlas": "atlas",
     "Atlas": "atlas",
     "AsyncAtlasEntries": "atlas_entries",
@@ -835,6 +861,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Harbors": "harbors",
     "AsyncHarborsCrd": "harbors_crd",
     "HarborsCrd": "harbors_crd",
+    "AsyncHelmConversion": "helm_conversion",
+    "HelmConversion": "helm_conversion",
+    "AsyncHelmConversionRepositories": "helm_conversion_repositories",
+    "HelmConversionRepositories": "helm_conversion_repositories",
+    "AsyncHelmConversionRuns": "helm_conversion_runs",
+    "HelmConversionRuns": "helm_conversion_runs",
+    "AsyncHelmConversionSettings": "helm_conversion_settings",
+    "HelmConversionSettings": "helm_conversion_settings",
     "AsyncHfKeyValueCaches": "hf_key_value_caches",
     "HfKeyValueCaches": "hf_key_value_caches",
     "AsyncHfRabbitMqs": "hf_rabbit_mqs",
@@ -899,6 +933,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgresqlBackups": "managed_postgresql_backups",
     "AsyncManagedPostgresqlImports": "managed_postgresql_imports",
     "ManagedPostgresqlImports": "managed_postgresql_imports",
+    "AsyncManifests": "manifests",
+    "Manifests": "manifests",
     "AsyncModelCatalog": "model_catalog",
     "ModelCatalog": "model_catalog",
     "AsyncModelServing": "model_serving",
@@ -1251,6 +1287,14 @@ __all__ = [
     "AppInstances",
     "AsyncAppTemplates",
     "AppTemplates",
+    "AsyncArgoCd",
+    "ArgoCd",
+    "AsyncArgoCdApplications",
+    "ArgoCdApplications",
+    "AsyncArgoCdApplicationsRevisions",
+    "ArgoCdApplicationsRevisions",
+    "AsyncArgoCdConnection",
+    "ArgoCdConnection",
     "AsyncAtlas",
     "Atlas",
     "AsyncAtlasEntries",
@@ -1435,6 +1479,14 @@ __all__ = [
     "Harbors",
     "AsyncHarborsCrd",
     "HarborsCrd",
+    "AsyncHelmConversion",
+    "HelmConversion",
+    "AsyncHelmConversionRepositories",
+    "HelmConversionRepositories",
+    "AsyncHelmConversionRuns",
+    "HelmConversionRuns",
+    "AsyncHelmConversionSettings",
+    "HelmConversionSettings",
     "AsyncHfKeyValueCaches",
     "HfKeyValueCaches",
     "AsyncHfRabbitMqs",
@@ -1499,6 +1551,8 @@ __all__ = [
     "ManagedPostgresqlBackups",
     "AsyncManagedPostgresqlImports",
     "ManagedPostgresqlImports",
+    "AsyncManifests",
+    "Manifests",
     "AsyncModelCatalog",
     "ModelCatalog",
     "AsyncModelServing",

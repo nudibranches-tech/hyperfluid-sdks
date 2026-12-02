@@ -954,6 +954,18 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey RED_TEAM_MANAGE =
             new PermissionKey("red_team:manage", Value.RED_TEAM_MANAGE);
 
+    /** The value {@code "helm_conversion:read"}. */
+    public static final PermissionKey HELM_CONVERSION_READ =
+            new PermissionKey("helm_conversion:read", Value.HELM_CONVERSION_READ);
+
+    /** The value {@code "helm_conversion:run"}. */
+    public static final PermissionKey HELM_CONVERSION_RUN =
+            new PermissionKey("helm_conversion:run", Value.HELM_CONVERSION_RUN);
+
+    /** The value {@code "helm_conversion:manage"}. */
+    public static final PermissionKey HELM_CONVERSION_MANAGE =
+            new PermissionKey("helm_conversion:manage", Value.HELM_CONVERSION_MANAGE);
+
     /** The value {@code "sql_engine_table:describe"}. */
     public static final PermissionKey SQL_ENGINE_TABLE_DESCRIBE =
             new PermissionKey("sql_engine_table:describe", Value.SQL_ENGINE_TABLE_DESCRIBE);
@@ -989,6 +1001,18 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "sql_engine_table:drop"}. */
     public static final PermissionKey SQL_ENGINE_TABLE_DROP =
             new PermissionKey("sql_engine_table:drop", Value.SQL_ENGINE_TABLE_DROP);
+
+    /** The value {@code "argocd:read"}. */
+    public static final PermissionKey ARGOCD_READ =
+            new PermissionKey("argocd:read", Value.ARGOCD_READ);
+
+    /** The value {@code "argocd:operate"}. */
+    public static final PermissionKey ARGOCD_OPERATE =
+            new PermissionKey("argocd:operate", Value.ARGOCD_OPERATE);
+
+    /** The value {@code "argocd:delete"}. */
+    public static final PermissionKey ARGOCD_DELETE =
+            new PermissionKey("argocd:delete", Value.ARGOCD_DELETE);
 
     private static final Map<String, PermissionKey> constants =
             Map.ofEntries(
@@ -1227,6 +1251,9 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("red_team:findings_read", RED_TEAM_FINDINGS_READ),
                     Map.entry("red_team:triage", RED_TEAM_TRIAGE),
                     Map.entry("red_team:manage", RED_TEAM_MANAGE),
+                    Map.entry("helm_conversion:read", HELM_CONVERSION_READ),
+                    Map.entry("helm_conversion:run", HELM_CONVERSION_RUN),
+                    Map.entry("helm_conversion:manage", HELM_CONVERSION_MANAGE),
                     Map.entry("sql_engine_table:describe", SQL_ENGINE_TABLE_DESCRIBE),
                     Map.entry("sql_engine_table:select", SQL_ENGINE_TABLE_SELECT),
                     Map.entry("sql_engine_table:insert", SQL_ENGINE_TABLE_INSERT),
@@ -1235,7 +1262,10 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("sql_engine_table:annotate", SQL_ENGINE_TABLE_ANNOTATE),
                     Map.entry("sql_engine_table:alter", SQL_ENGINE_TABLE_ALTER),
                     Map.entry("sql_engine_table:create", SQL_ENGINE_TABLE_CREATE),
-                    Map.entry("sql_engine_table:drop", SQL_ENGINE_TABLE_DROP));
+                    Map.entry("sql_engine_table:drop", SQL_ENGINE_TABLE_DROP),
+                    Map.entry("argocd:read", ARGOCD_READ),
+                    Map.entry("argocd:operate", ARGOCD_OPERATE),
+                    Map.entry("argocd:delete", ARGOCD_DELETE));
 
     private final String value;
     private final Value variant;
@@ -1784,6 +1814,12 @@ public final class PermissionKey implements ToQueryParam {
         RED_TEAM_TRIAGE,
         /** The {@code RED_TEAM_MANAGE} constant. */
         RED_TEAM_MANAGE,
+        /** The {@code HELM_CONVERSION_READ} constant. */
+        HELM_CONVERSION_READ,
+        /** The {@code HELM_CONVERSION_RUN} constant. */
+        HELM_CONVERSION_RUN,
+        /** The {@code HELM_CONVERSION_MANAGE} constant. */
+        HELM_CONVERSION_MANAGE,
         /** The {@code SQL_ENGINE_TABLE_DESCRIBE} constant. */
         SQL_ENGINE_TABLE_DESCRIBE,
         /** The {@code SQL_ENGINE_TABLE_SELECT} constant. */
@@ -1801,7 +1837,13 @@ public final class PermissionKey implements ToQueryParam {
         /** The {@code SQL_ENGINE_TABLE_CREATE} constant. */
         SQL_ENGINE_TABLE_CREATE,
         /** The {@code SQL_ENGINE_TABLE_DROP} constant. */
-        SQL_ENGINE_TABLE_DROP
+        SQL_ENGINE_TABLE_DROP,
+        /** The {@code ARGOCD_READ} constant. */
+        ARGOCD_READ,
+        /** The {@code ARGOCD_OPERATE} constant. */
+        ARGOCD_OPERATE,
+        /** The {@code ARGOCD_DELETE} constant. */
+        ARGOCD_DELETE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -2268,6 +2310,12 @@ public final class PermissionKey implements ToQueryParam {
         RED_TEAM_TRIAGE,
         /** The {@code RED_TEAM_MANAGE} constant. */
         RED_TEAM_MANAGE,
+        /** The {@code HELM_CONVERSION_READ} constant. */
+        HELM_CONVERSION_READ,
+        /** The {@code HELM_CONVERSION_RUN} constant. */
+        HELM_CONVERSION_RUN,
+        /** The {@code HELM_CONVERSION_MANAGE} constant. */
+        HELM_CONVERSION_MANAGE,
         /** The {@code SQL_ENGINE_TABLE_DESCRIBE} constant. */
         SQL_ENGINE_TABLE_DESCRIBE,
         /** The {@code SQL_ENGINE_TABLE_SELECT} constant. */
@@ -2286,6 +2334,12 @@ public final class PermissionKey implements ToQueryParam {
         SQL_ENGINE_TABLE_CREATE,
         /** The {@code SQL_ENGINE_TABLE_DROP} constant. */
         SQL_ENGINE_TABLE_DROP,
+        /** The {@code ARGOCD_READ} constant. */
+        ARGOCD_READ,
+        /** The {@code ARGOCD_OPERATE} constant. */
+        ARGOCD_OPERATE,
+        /** The {@code ARGOCD_DELETE} constant. */
+        ARGOCD_DELETE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

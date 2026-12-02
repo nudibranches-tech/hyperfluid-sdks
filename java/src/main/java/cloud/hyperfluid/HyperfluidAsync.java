@@ -14,6 +14,7 @@ import cloud.hyperfluid.api.AlertingSettingsAsync;
 import cloud.hyperfluid.api.ApiKeysAsync;
 import cloud.hyperfluid.api.AppInstancesAsync;
 import cloud.hyperfluid.api.AppTemplatesAsync;
+import cloud.hyperfluid.api.ArgoCdAsync;
 import cloud.hyperfluid.api.AtlasAsync;
 import cloud.hyperfluid.api.AuditLogsAsync;
 import cloud.hyperfluid.api.AuthorizationAsync;
@@ -75,6 +76,7 @@ import cloud.hyperfluid.api.GetSignupPageCopyAsync;
 import cloud.hyperfluid.api.GitHubRunnersAsync;
 import cloud.hyperfluid.api.HandlersAsync;
 import cloud.hyperfluid.api.HarborsAsync;
+import cloud.hyperfluid.api.HelmConversionAsync;
 import cloud.hyperfluid.api.HfKeyValueCachesAsync;
 import cloud.hyperfluid.api.HfRabbitMqsAsync;
 import cloud.hyperfluid.api.IcebergCreateIcebergDataContainerAsync;
@@ -99,6 +101,7 @@ import cloud.hyperfluid.api.ManagedPostgreSqLsAsync;
 import cloud.hyperfluid.api.ManagedPostgreSqlUsersAsync;
 import cloud.hyperfluid.api.ManagedPostgresqlBackupsAsync;
 import cloud.hyperfluid.api.ManagedPostgresqlImportsAsync;
+import cloud.hyperfluid.api.ManifestsAsync;
 import cloud.hyperfluid.api.ModelCatalogAsync;
 import cloud.hyperfluid.api.ModelServingAsync;
 import cloud.hyperfluid.api.MonitoringAsync;
@@ -179,6 +182,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final ApiKeysAsync apiKeys;
     private final AppInstancesAsync appInstances;
     private final AppTemplatesAsync appTemplates;
+    private final ArgoCdAsync argoCd;
     private final AtlasAsync atlas;
     private final AuditLogsAsync auditLogs;
     private final AuthorizationAsync authorization;
@@ -242,6 +246,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final GitHubRunnersAsync gitHubRunners;
     private final HandlersAsync handlers;
     private final HarborsAsync harbors;
+    private final HelmConversionAsync helmConversion;
     private final HfKeyValueCachesAsync hfKeyValueCaches;
     private final HfRabbitMqsAsync hfRabbitMqs;
     private final IcebergCreateIcebergDataContainerAsync icebergCreateIcebergDataContainer;
@@ -266,6 +271,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final ManagedPostgreSqlUsersAsync managedPostgreSqlUsers;
     private final ManagedPostgresqlBackupsAsync managedPostgresqlBackups;
     private final ManagedPostgresqlImportsAsync managedPostgresqlImports;
+    private final ManifestsAsync manifests;
     private final ModelCatalogAsync modelCatalog;
     private final ModelServingAsync modelServing;
     private final MonitoringAsync monitoring;
@@ -341,6 +347,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.apiKeys = new ApiKeysAsync(sync.apiKeys());
         this.appInstances = new AppInstancesAsync(sync.appInstances());
         this.appTemplates = new AppTemplatesAsync(sync.appTemplates());
+        this.argoCd = new ArgoCdAsync(sync.argoCd());
         this.atlas = new AtlasAsync(sync.atlas());
         this.auditLogs = new AuditLogsAsync(sync.auditLogs());
         this.authorization = new AuthorizationAsync(sync.authorization());
@@ -420,6 +427,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.gitHubRunners = new GitHubRunnersAsync(sync.gitHubRunners());
         this.handlers = new HandlersAsync(sync.handlers());
         this.harbors = new HarborsAsync(sync.harbors());
+        this.helmConversion = new HelmConversionAsync(sync.helmConversion());
         this.hfKeyValueCaches = new HfKeyValueCachesAsync(sync.hfKeyValueCaches());
         this.hfRabbitMqs = new HfRabbitMqsAsync(sync.hfRabbitMqs());
         this.icebergCreateIcebergDataContainer =
@@ -451,6 +459,7 @@ public final class HyperfluidAsync implements AutoCloseable {
                 new ManagedPostgresqlBackupsAsync(sync.managedPostgresqlBackups());
         this.managedPostgresqlImports =
                 new ManagedPostgresqlImportsAsync(sync.managedPostgresqlImports());
+        this.manifests = new ManifestsAsync(sync.manifests());
         this.modelCatalog = new ModelCatalogAsync(sync.modelCatalog());
         this.modelServing = new ModelServingAsync(sync.modelServing());
         this.monitoring = new MonitoringAsync(sync.monitoring());
@@ -654,6 +663,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public AppTemplatesAsync appTemplates() {
         return appTemplates;
+    }
+
+    /**
+     * The {@code argo_cd} operations.
+     *
+     * @return the operations
+     */
+    public ArgoCdAsync argoCd() {
+        return argoCd;
     }
 
     /**
@@ -1210,6 +1228,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code helm_conversion} operations.
+     *
+     * @return the operations
+     */
+    public HelmConversionAsync helmConversion() {
+        return helmConversion;
+    }
+
+    /**
      * The {@code hf_key_value_caches} operations.
      *
      * @return the operations
@@ -1423,6 +1450,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public ManagedPostgresqlImportsAsync managedPostgresqlImports() {
         return managedPostgresqlImports;
+    }
+
+    /**
+     * The {@code manifests} operations.
+     *
+     * @return the operations
+     */
+    public ManifestsAsync manifests() {
+        return manifests;
     }
 
     /**
@@ -2075,6 +2111,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code argo_cd} operations.
+         *
+         * @return the operations
+         */
+        public ArgoCdAsync.WithRawResponse argoCd() {
+            return argoCd.withRawResponse();
+        }
+
+        /**
          * The {@code atlas} operations.
          *
          * @return the operations
@@ -2632,6 +2677,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code helm_conversion} operations.
+         *
+         * @return the operations
+         */
+        public HelmConversionAsync.WithRawResponse helmConversion() {
+            return helmConversion.withRawResponse();
+        }
+
+        /**
          * The {@code hf_key_value_caches} operations.
          *
          * @return the operations
@@ -2847,6 +2901,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public ManagedPostgresqlImportsAsync.WithRawResponse managedPostgresqlImports() {
             return managedPostgresqlImports.withRawResponse();
+        }
+
+        /**
+         * The {@code manifests} operations.
+         *
+         * @return the operations
+         */
+        public ManifestsAsync.WithRawResponse manifests() {
+            return manifests.withRawResponse();
         }
 
         /**

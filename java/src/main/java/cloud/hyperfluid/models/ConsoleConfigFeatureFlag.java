@@ -139,6 +139,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag RED_TEAM_ENABLED =
             new ConsoleConfigFeatureFlag("red_team_enabled", Value.RED_TEAM_ENABLED);
 
+    /** The value {@code "helm_conversion_enabled"}. */
+    public static final ConsoleConfigFeatureFlag HELM_CONVERSION_ENABLED =
+            new ConsoleConfigFeatureFlag("helm_conversion_enabled", Value.HELM_CONVERSION_ENABLED);
+
     /** The value {@code "sftp_enabled"}. */
     public static final ConsoleConfigFeatureFlag SFTP_ENABLED =
             new ConsoleConfigFeatureFlag("sftp_enabled", Value.SFTP_ENABLED);
@@ -152,6 +156,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag TRANSCRIPTION_MODELS_ENABLED =
             new ConsoleConfigFeatureFlag(
                     "transcription_models_enabled", Value.TRANSCRIPTION_MODELS_ENABLED);
+
+    /** The value {@code "argocd_enabled"}. */
+    public static final ConsoleConfigFeatureFlag ARGOCD_ENABLED =
+            new ConsoleConfigFeatureFlag("argocd_enabled", Value.ARGOCD_ENABLED);
 
     /** The value {@code "show_signup_page"}. */
     public static final ConsoleConfigFeatureFlag SHOW_SIGNUP_PAGE =
@@ -189,9 +197,11 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
                     Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED),
                     Map.entry("red_team_enabled", RED_TEAM_ENABLED),
+                    Map.entry("helm_conversion_enabled", HELM_CONVERSION_ENABLED),
                     Map.entry("sftp_enabled", SFTP_ENABLED),
                     Map.entry("virtual_desktops_enabled", VIRTUAL_DESKTOPS_ENABLED),
                     Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
+                    Map.entry("argocd_enabled", ARGOCD_ENABLED),
                     Map.entry("show_signup_page", SHOW_SIGNUP_PAGE));
 
     private final String value;
@@ -340,12 +350,16 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code HELM_CONVERSION_ENABLED} constant. */
+        HELM_CONVERSION_ENABLED,
         /** The {@code SFTP_ENABLED} constant. */
         SFTP_ENABLED,
         /** The {@code VIRTUAL_DESKTOPS_ENABLED} constant. */
         VIRTUAL_DESKTOPS_ENABLED,
         /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
         TRANSCRIPTION_MODELS_ENABLED,
+        /** The {@code ARGOCD_ENABLED} constant. */
+        ARGOCD_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE
     }
@@ -412,12 +426,16 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code HELM_CONVERSION_ENABLED} constant. */
+        HELM_CONVERSION_ENABLED,
         /** The {@code SFTP_ENABLED} constant. */
         SFTP_ENABLED,
         /** The {@code VIRTUAL_DESKTOPS_ENABLED} constant. */
         VIRTUAL_DESKTOPS_ENABLED,
         /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
         TRANSCRIPTION_MODELS_ENABLED,
+        /** The {@code ARGOCD_ENABLED} constant. */
+        ARGOCD_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE,
         /** A value this version of the SDK does not know. */

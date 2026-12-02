@@ -16,6 +16,12 @@ type OrgFeatureState struct {
 
 	Feature OrgFeature `json:"feature"`
 
+	// Whether the organization may ask for the product through an access
+	// request (ADR-0077): false for a product only a platform admin turns on
+	// from the cockpit, or one that needs such a product the org lacks. The
+	// console shows no request form and no locked entry for it.
+	Requestable bool `json:"requestable"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -27,11 +33,11 @@ func (v *OrgFeatureState) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "OrgFeatureState", "available", "enabled", "feature")
+	fields, err := objectFields(data, "OrgFeatureState", "available", "enabled", "feature", "requestable")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "available", "enabled", "feature")
+	v.ExtraFields = extraFields(fields, "available", "enabled", "feature", "requestable")
 	return nil
 }
 

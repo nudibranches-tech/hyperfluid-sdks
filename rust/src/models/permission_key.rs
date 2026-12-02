@@ -238,6 +238,9 @@ pub enum PermissionKey {
     RedTeamFindingsRead,
     RedTeamTriage,
     RedTeamManage,
+    HelmConversionRead,
+    HelmConversionRun,
+    HelmConversionManage,
     SqlEngineTableDescribe,
     SqlEngineTableSelect,
     SqlEngineTableInsert,
@@ -247,6 +250,9 @@ pub enum PermissionKey {
     SqlEngineTableAlter,
     SqlEngineTableCreate,
     SqlEngineTableDrop,
+    ArgocdRead,
+    ArgocdOperate,
+    ArgocdDelete,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -487,6 +493,9 @@ impl PermissionKey {
             Self::RedTeamFindingsRead => "red_team:findings_read",
             Self::RedTeamTriage => "red_team:triage",
             Self::RedTeamManage => "red_team:manage",
+            Self::HelmConversionRead => "helm_conversion:read",
+            Self::HelmConversionRun => "helm_conversion:run",
+            Self::HelmConversionManage => "helm_conversion:manage",
             Self::SqlEngineTableDescribe => "sql_engine_table:describe",
             Self::SqlEngineTableSelect => "sql_engine_table:select",
             Self::SqlEngineTableInsert => "sql_engine_table:insert",
@@ -496,6 +505,9 @@ impl PermissionKey {
             Self::SqlEngineTableAlter => "sql_engine_table:alter",
             Self::SqlEngineTableCreate => "sql_engine_table:create",
             Self::SqlEngineTableDrop => "sql_engine_table:drop",
+            Self::ArgocdRead => "argocd:read",
+            Self::ArgocdOperate => "argocd:operate",
+            Self::ArgocdDelete => "argocd:delete",
             Self::Unknown(value) => value,
         }
     }
@@ -735,6 +747,9 @@ impl From<&str> for PermissionKey {
             "red_team:findings_read" => Self::RedTeamFindingsRead,
             "red_team:triage" => Self::RedTeamTriage,
             "red_team:manage" => Self::RedTeamManage,
+            "helm_conversion:read" => Self::HelmConversionRead,
+            "helm_conversion:run" => Self::HelmConversionRun,
+            "helm_conversion:manage" => Self::HelmConversionManage,
             "sql_engine_table:describe" => Self::SqlEngineTableDescribe,
             "sql_engine_table:select" => Self::SqlEngineTableSelect,
             "sql_engine_table:insert" => Self::SqlEngineTableInsert,
@@ -744,6 +759,9 @@ impl From<&str> for PermissionKey {
             "sql_engine_table:alter" => Self::SqlEngineTableAlter,
             "sql_engine_table:create" => Self::SqlEngineTableCreate,
             "sql_engine_table:drop" => Self::SqlEngineTableDrop,
+            "argocd:read" => Self::ArgocdRead,
+            "argocd:operate" => Self::ArgocdOperate,
+            "argocd:delete" => Self::ArgocdDelete,
             other => Self::Unknown(other.to_owned()),
         }
     }
