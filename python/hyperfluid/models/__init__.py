@@ -202,6 +202,11 @@ if _t.TYPE_CHECKING:
     from .app_usage_ref import AppUsageRef
     from .applied_proposal import AppliedProposal
     from .apply_approval_preset_response import ApplyApprovalPresetResponse
+    from .apply_manifests_request import (
+        ApplyManifestsRequest,
+        ApplyManifestsRequestParam,
+    )
+    from .apply_manifests_response import ApplyManifestsResponse
     from .apply_ontology_proposal_request import (
         ApplyOntologyProposalRequest,
         ApplyOntologyProposalRequestParam,
@@ -227,6 +232,98 @@ if _t.TYPE_CHECKING:
     from .archive_operation_type import (
         ArchiveOperationType,
         ArchiveOperationTypeLiteral,
+    )
+    from .argocd_application_deleted_log import ArgocdApplicationDeletedLog
+    from .argocd_application_detail import ArgocdApplicationDetail
+    from .argocd_application_list_response import ArgocdApplicationListResponse
+    from .argocd_application_summary import ArgocdApplicationSummary
+    from .argocd_auto_sync import ArgocdAutoSync
+    from .argocd_auto_sync_paused_log import ArgocdAutoSyncPausedLog
+    from .argocd_auto_sync_resumed_log import ArgocdAutoSyncResumedLog
+    from .argocd_auto_sync_state import ArgocdAutoSyncState, ArgocdAutoSyncStateLiteral
+    from .argocd_change_revision_request import (
+        ArgocdChangeRevisionRequest,
+        ArgocdChangeRevisionRequestParam,
+    )
+    from .argocd_connection_action import (
+        ArgocdConnectionAction,
+        ArgocdConnectionActionLiteral,
+    )
+    from .argocd_connection_changed_log import ArgocdConnectionChangedLog
+    from .argocd_connection_response import ArgocdConnectionResponse
+    from .argocd_connection_summary import ArgocdConnectionSummary
+    from .argocd_connection_test_response import ArgocdConnectionTestResponse
+    from .argocd_counters import ArgocdCounters
+    from .argocd_deployed_container_app import ArgocdDeployedContainerApp
+    from .argocd_error_code import ArgocdErrorCode, ArgocdErrorCodeLiteral
+    from .argocd_field_change import ArgocdFieldChange
+    from .argocd_generator_kind import ArgocdGeneratorKind, ArgocdGeneratorKindLiteral
+    from .argocd_health_status import ArgocdHealthStatus, ArgocdHealthStatusLiteral
+    from .argocd_last_sync import ArgocdLastSync
+    from .argocd_live_diff_response import ArgocdLiveDiffResponse
+    from .argocd_notice import ArgocdNotice
+    from .argocd_notice_auto_sync_reenabled_outside_variant import (
+        ArgocdNoticeAutoSyncReenabledOutsideVariant,
+    )
+    from .argocd_notice_paused_outside_hyperfluid_variant import (
+        ArgocdNoticePausedOutsideHyperfluidVariant,
+    )
+    from .argocd_notice_revision_reverted_variant import (
+        ArgocdNoticeRevisionRevertedVariant,
+    )
+    from .argocd_notice_sync_deferred_variant import ArgocdNoticeSyncDeferredVariant
+    from .argocd_open_record import ArgocdOpenRecord
+    from .argocd_open_record_kind import (
+        ArgocdOpenRecordKind,
+        ArgocdOpenRecordKindLiteral,
+    )
+    from .argocd_operation_info import ArgocdOperationInfo
+    from .argocd_operation_phase import (
+        ArgocdOperationPhase,
+        ArgocdOperationPhaseLiteral,
+    )
+    from .argocd_origin import ArgocdOrigin
+    from .argocd_origin_app_of_apps_variant import ArgocdOriginAppOfAppsVariant
+    from .argocd_origin_application_set_variant import ArgocdOriginApplicationSetVariant
+    from .argocd_origin_standalone_variant import ArgocdOriginStandaloneVariant
+    from .argocd_pause_info import ArgocdPauseInfo
+    from .argocd_pause_request import ArgocdPauseRequest, ArgocdPauseRequestParam
+    from .argocd_project_warning import ArgocdProjectWarning
+    from .argocd_project_warning_cluster_resources_allowed_variant import (
+        ArgocdProjectWarningClusterResourcesAllowedVariant,
+    )
+    from .argocd_project_warning_destination_outside_environments_variant import (
+        ArgocdProjectWarningDestinationOutsideEnvironmentsVariant,
+    )
+    from .argocd_project_warning_project_unreadable_variant import (
+        ArgocdProjectWarningProjectUnreadableVariant,
+    )
+    from .argocd_read_only_reason import (
+        ArgocdReadOnlyReason,
+        ArgocdReadOnlyReasonLiteral,
+    )
+    from .argocd_refresh_request import ArgocdRefreshRequest, ArgocdRefreshRequestParam
+    from .argocd_resource_diff import ArgocdResourceDiff
+    from .argocd_resume_request import ArgocdResumeRequest, ArgocdResumeRequestParam
+    from .argocd_revision_changed_log import ArgocdRevisionChangedLog
+    from .argocd_revision_locked_reason import (
+        ArgocdRevisionLockedReason,
+        ArgocdRevisionLockedReasonLiteral,
+    )
+    from .argocd_revision_options_response import ArgocdRevisionOptionsResponse
+    from .argocd_revision_override import ArgocdRevisionOverride
+    from .argocd_source_info import ArgocdSourceInfo
+    from .argocd_source_kind import ArgocdSourceKind, ArgocdSourceKindLiteral
+    from .argocd_sync_request import ArgocdSyncRequest, ArgocdSyncRequestParam
+    from .argocd_sync_requested_log import ArgocdSyncRequestedLog
+    from .argocd_sync_status import ArgocdSyncStatus, ArgocdSyncStatusLiteral
+    from .argocd_unresolved_reason import (
+        ArgocdUnresolvedReason,
+        ArgocdUnresolvedReasonLiteral,
+    )
+    from .argocd_version_warning import (
+        ArgocdVersionWarning,
+        ArgocdVersionWarningLiteral,
     )
     from .ask_ai_agent_request import AskAiAgentRequest, AskAiAgentRequestParam
     from .ask_ai_agent_response import AskAiAgentResponse
@@ -306,6 +403,24 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_approval_rule_changed_variant import (
         AuditLogEventApprovalRuleChangedVariant,
     )
+    from .audit_log_event_argocd_application_deleted_variant import (
+        AuditLogEventArgocdApplicationDeletedVariant,
+    )
+    from .audit_log_event_argocd_auto_sync_paused_variant import (
+        AuditLogEventArgocdAutoSyncPausedVariant,
+    )
+    from .audit_log_event_argocd_auto_sync_resumed_variant import (
+        AuditLogEventArgocdAutoSyncResumedVariant,
+    )
+    from .audit_log_event_argocd_connection_changed_variant import (
+        AuditLogEventArgocdConnectionChangedVariant,
+    )
+    from .audit_log_event_argocd_revision_changed_variant import (
+        AuditLogEventArgocdRevisionChangedVariant,
+    )
+    from .audit_log_event_argocd_sync_requested_variant import (
+        AuditLogEventArgocdSyncRequestedVariant,
+    )
     from .audit_log_event_authz_break_glass_used_variant import (
         AuditLogEventAuthzBreakGlassUsedVariant,
     )
@@ -336,8 +451,41 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_direct_access_change_bypassed_rule_variant import (
         AuditLogEventDirectAccessChangeBypassedRuleVariant,
     )
+    from .audit_log_event_helm_conversion_branch_pushed_variant import (
+        AuditLogEventHelmConversionBranchPushedVariant,
+    )
+    from .audit_log_event_helm_conversion_delivery_attempted_variant import (
+        AuditLogEventHelmConversionDeliveryAttemptedVariant,
+    )
+    from .audit_log_event_helm_conversion_delivery_failed_variant import (
+        AuditLogEventHelmConversionDeliveryFailedVariant,
+    )
+    from .audit_log_event_helm_conversion_pull_request_opened_variant import (
+        AuditLogEventHelmConversionPullRequestOpenedVariant,
+    )
+    from .audit_log_event_helm_conversion_pull_requests_consent_variant import (
+        AuditLogEventHelmConversionPullRequestsConsentVariant,
+    )
+    from .audit_log_event_helm_conversion_repository_deleted_variant import (
+        AuditLogEventHelmConversionRepositoryDeletedVariant,
+    )
+    from .audit_log_event_helm_conversion_repository_registered_variant import (
+        AuditLogEventHelmConversionRepositoryRegisteredVariant,
+    )
+    from .audit_log_event_helm_conversion_run_cancelled_variant import (
+        AuditLogEventHelmConversionRunCancelledVariant,
+    )
+    from .audit_log_event_helm_conversion_run_started_variant import (
+        AuditLogEventHelmConversionRunStartedVariant,
+    )
+    from .audit_log_event_helm_conversion_settings_updated_variant import (
+        AuditLogEventHelmConversionSettingsUpdatedVariant,
+    )
     from .audit_log_event_managed_postgresql_import_created_variant import (
         AuditLogEventManagedPostgresqlImportCreatedVariant,
+    )
+    from .audit_log_event_manifests_applied_variant import (
+        AuditLogEventManifestsAppliedVariant,
     )
     from .audit_log_event_matrix_bot_relogin_requested_variant import (
         AuditLogEventMatrixBotReloginRequestedVariant,
@@ -724,6 +872,11 @@ if _t.TYPE_CHECKING:
         ConsoleConfigFeatureFlagLiteral,
     )
     from .console_session_phase import ConsoleSessionPhase, ConsoleSessionPhaseLiteral
+    from .container_app_argocd_response import ContainerAppArgocdResponse
+    from .container_app_argocd_state import (
+        ContainerAppArgocdState,
+        ContainerAppArgocdStateLiteral,
+    )
     from .container_app_crd_spec_response import ContainerAppCrdSpecResponse
     from .container_app_image_synced_log import ContainerAppImageSyncedLog
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
@@ -1469,6 +1622,64 @@ if _t.TYPE_CHECKING:
     from .harbor_storage_binding_view import HarborStorageBindingView
     from .harbor_storage_budget import HarborStorageBudget, HarborStorageBudgetParam
     from .health_thresholds import HealthThresholds
+    from .helm_conversion_branch_pushed_log import HelmConversionBranchPushedLog
+    from .helm_conversion_delivery_attempted_log import (
+        HelmConversionDeliveryAttemptedLog,
+    )
+    from .helm_conversion_delivery_failed_log import HelmConversionDeliveryFailedLog
+    from .helm_conversion_delivery_outcome import (
+        HelmConversionDeliveryOutcome,
+        HelmConversionDeliveryOutcomeLiteral,
+    )
+    from .helm_conversion_delivery_response import HelmConversionDeliveryResponse
+    from .helm_conversion_engine import (
+        HelmConversionEngine,
+        HelmConversionEngineLiteral,
+    )
+    from .helm_conversion_inference_key_kind import (
+        HelmConversionInferenceKeyKind,
+        HelmConversionInferenceKeyKindLiteral,
+    )
+    from .helm_conversion_ledger_entry import HelmConversionLedgerEntry
+    from .helm_conversion_ledger_response import HelmConversionLedgerResponse
+    from .helm_conversion_ledger_secret import HelmConversionLedgerSecret
+    from .helm_conversion_masked_value import HelmConversionMaskedValue
+    from .helm_conversion_object_ref import HelmConversionObjectRef
+    from .helm_conversion_pull_request_opened_log import (
+        HelmConversionPullRequestOpenedLog,
+    )
+    from .helm_conversion_pull_requests_consent_log import (
+        HelmConversionPullRequestsConsentLog,
+    )
+    from .helm_conversion_pull_requests_request import (
+        HelmConversionPullRequestsRequest,
+        HelmConversionPullRequestsRequestParam,
+    )
+    from .helm_conversion_render_response import HelmConversionRenderResponse
+    from .helm_conversion_repository_deleted_log import (
+        HelmConversionRepositoryDeletedLog,
+    )
+    from .helm_conversion_repository_registered_log import (
+        HelmConversionRepositoryRegisteredLog,
+    )
+    from .helm_conversion_repository_response import HelmConversionRepositoryResponse
+    from .helm_conversion_run_cancelled_log import HelmConversionRunCancelledLog
+    from .helm_conversion_run_failure_reason import (
+        HelmConversionRunFailureReason,
+        HelmConversionRunFailureReasonLiteral,
+    )
+    from .helm_conversion_run_file_response import HelmConversionRunFileResponse
+    from .helm_conversion_run_response import HelmConversionRunResponse
+    from .helm_conversion_run_started_log import HelmConversionRunStartedLog
+    from .helm_conversion_run_state import (
+        HelmConversionRunState,
+        HelmConversionRunStateLiteral,
+    )
+    from .helm_conversion_settings_response import HelmConversionSettingsResponse
+    from .helm_conversion_settings_updated_log import HelmConversionSettingsUpdatedLog
+    from .helm_conversion_usage_response import HelmConversionUsageResponse
+    from .helm_conversion_validation_error import HelmConversionValidationError
+    from .helm_conversion_validation_errors import HelmConversionValidationErrors
     from .hf_bucket_detail import HfBucketDetail
     from .hf_bucket_view import HfBucketView
     from .hf_collumn import HfCollumn
@@ -1694,6 +1905,9 @@ if _t.TYPE_CHECKING:
         ManagedPostgresqlUserCrdSpecResponse,
     )
     from .managed_postgresql_user_response import ManagedPostgresqlUserResponse
+    from .manifest_outcome import ManifestOutcome, ManifestOutcomeLiteral
+    from .manifest_result import ManifestResult
+    from .manifests_applied_log import ManifestsAppliedLog
     from .map_badge import MapBadge
     from .matched_finding import MatchedFinding
     from .matching_tag import MatchingTag
@@ -2061,6 +2275,10 @@ if _t.TYPE_CHECKING:
     from .proposed_object_type import ProposedObjectType, ProposedObjectTypeParam
     from .proposed_property import ProposedProperty, ProposedPropertyParam
     from .public_signup_page_copy import PublicSignupPageCopy
+    from .put_argocd_connection_request import (
+        PutArgocdConnectionRequest,
+        PutArgocdConnectionRequestParam,
+    )
     from .query_history_entry import QueryHistoryEntry
     from .query_history_page import QueryHistoryPage
     from .query_result import QueryResult
@@ -2168,6 +2386,10 @@ if _t.TYPE_CHECKING:
         RefreshWorkstationScmCredentialRequestParam,
     )
     from .refusal_reason import RefusalReason, RefusalReasonLiteral
+    from .register_helm_conversion_repository_request import (
+        RegisterHelmConversionRepositoryRequest,
+        RegisterHelmConversionRepositoryRequestParam,
+    )
     from .register_invitation_request import (
         RegisterInvitationRequest,
         RegisterInvitationRequestParam,
@@ -2520,6 +2742,10 @@ if _t.TYPE_CHECKING:
     from .sql_copilot_request import SqlCopilotRequest, SqlCopilotRequestParam
     from .sql_copilot_response import SqlCopilotResponse
     from .start_health_scan_response import StartHealthScanResponse
+    from .start_helm_conversion_run_request import (
+        StartHelmConversionRunRequest,
+        StartHelmConversionRunRequestParam,
+    )
     from .start_red_team_run_request import (
         StartRedTeamRunRequest,
         StartRedTeamRunRequestParam,
@@ -2573,6 +2799,10 @@ if _t.TYPE_CHECKING:
     from .tags_response import TagsResponse
     from .template_faker_field import TemplateFakerField
     from .temporary_grant_expired_log import TemporaryGrantExpiredLog
+    from .test_argocd_connection_request import (
+        TestArgocdConnectionRequest,
+        TestArgocdConnectionRequestParam,
+    )
     from .test_git_credential_request import (
         TestGitCredentialRequest,
         TestGitCredentialRequestParam,
@@ -2716,6 +2946,10 @@ if _t.TYPE_CHECKING:
     from .update_group_request_body import (
         UpdateGroupRequestBody,
         UpdateGroupRequestBodyParam,
+    )
+    from .update_helm_conversion_settings_request import (
+        UpdateHelmConversionSettingsRequest,
+        UpdateHelmConversionSettingsRequestParam,
     )
     from .update_identity_provider_request import (
         UpdateIdentityProviderRequest,
@@ -3156,6 +3390,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AppUsageRef": "app_usage_ref",
     "AppliedProposal": "applied_proposal",
     "ApplyApprovalPresetResponse": "apply_approval_preset_response",
+    "ApplyManifestsRequest": "apply_manifests_request",
+    "ApplyManifestsRequestParam": "apply_manifests_request",
+    "ApplyManifestsResponse": "apply_manifests_response",
     "ApplyOntologyProposalRequest": "apply_ontology_proposal_request",
     "ApplyOntologyProposalRequestParam": "apply_ontology_proposal_request",
     "ApprovalKind": "approval_kind",
@@ -3179,6 +3416,80 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ArchiveOperationStatusLiteral": "archive_operation_status",
     "ArchiveOperationType": "archive_operation_type",
     "ArchiveOperationTypeLiteral": "archive_operation_type",
+    "ArgocdApplicationDeletedLog": "argocd_application_deleted_log",
+    "ArgocdApplicationDetail": "argocd_application_detail",
+    "ArgocdApplicationListResponse": "argocd_application_list_response",
+    "ArgocdApplicationSummary": "argocd_application_summary",
+    "ArgocdAutoSync": "argocd_auto_sync",
+    "ArgocdAutoSyncPausedLog": "argocd_auto_sync_paused_log",
+    "ArgocdAutoSyncResumedLog": "argocd_auto_sync_resumed_log",
+    "ArgocdAutoSyncState": "argocd_auto_sync_state",
+    "ArgocdAutoSyncStateLiteral": "argocd_auto_sync_state",
+    "ArgocdChangeRevisionRequest": "argocd_change_revision_request",
+    "ArgocdChangeRevisionRequestParam": "argocd_change_revision_request",
+    "ArgocdConnectionAction": "argocd_connection_action",
+    "ArgocdConnectionActionLiteral": "argocd_connection_action",
+    "ArgocdConnectionChangedLog": "argocd_connection_changed_log",
+    "ArgocdConnectionResponse": "argocd_connection_response",
+    "ArgocdConnectionSummary": "argocd_connection_summary",
+    "ArgocdConnectionTestResponse": "argocd_connection_test_response",
+    "ArgocdCounters": "argocd_counters",
+    "ArgocdDeployedContainerApp": "argocd_deployed_container_app",
+    "ArgocdErrorCode": "argocd_error_code",
+    "ArgocdErrorCodeLiteral": "argocd_error_code",
+    "ArgocdFieldChange": "argocd_field_change",
+    "ArgocdGeneratorKind": "argocd_generator_kind",
+    "ArgocdGeneratorKindLiteral": "argocd_generator_kind",
+    "ArgocdHealthStatus": "argocd_health_status",
+    "ArgocdHealthStatusLiteral": "argocd_health_status",
+    "ArgocdLastSync": "argocd_last_sync",
+    "ArgocdLiveDiffResponse": "argocd_live_diff_response",
+    "ArgocdNotice": "argocd_notice",
+    "ArgocdNoticeAutoSyncReenabledOutsideVariant": "argocd_notice_auto_sync_reenabled_outside_variant",
+    "ArgocdNoticePausedOutsideHyperfluidVariant": "argocd_notice_paused_outside_hyperfluid_variant",
+    "ArgocdNoticeRevisionRevertedVariant": "argocd_notice_revision_reverted_variant",
+    "ArgocdNoticeSyncDeferredVariant": "argocd_notice_sync_deferred_variant",
+    "ArgocdOpenRecord": "argocd_open_record",
+    "ArgocdOpenRecordKind": "argocd_open_record_kind",
+    "ArgocdOpenRecordKindLiteral": "argocd_open_record_kind",
+    "ArgocdOperationInfo": "argocd_operation_info",
+    "ArgocdOperationPhase": "argocd_operation_phase",
+    "ArgocdOperationPhaseLiteral": "argocd_operation_phase",
+    "ArgocdOrigin": "argocd_origin",
+    "ArgocdOriginAppOfAppsVariant": "argocd_origin_app_of_apps_variant",
+    "ArgocdOriginApplicationSetVariant": "argocd_origin_application_set_variant",
+    "ArgocdOriginStandaloneVariant": "argocd_origin_standalone_variant",
+    "ArgocdPauseInfo": "argocd_pause_info",
+    "ArgocdPauseRequest": "argocd_pause_request",
+    "ArgocdPauseRequestParam": "argocd_pause_request",
+    "ArgocdProjectWarning": "argocd_project_warning",
+    "ArgocdProjectWarningClusterResourcesAllowedVariant": "argocd_project_warning_cluster_resources_allowed_variant",
+    "ArgocdProjectWarningDestinationOutsideEnvironmentsVariant": "argocd_project_warning_destination_outside_environments_variant",
+    "ArgocdProjectWarningProjectUnreadableVariant": "argocd_project_warning_project_unreadable_variant",
+    "ArgocdReadOnlyReason": "argocd_read_only_reason",
+    "ArgocdReadOnlyReasonLiteral": "argocd_read_only_reason",
+    "ArgocdRefreshRequest": "argocd_refresh_request",
+    "ArgocdRefreshRequestParam": "argocd_refresh_request",
+    "ArgocdResourceDiff": "argocd_resource_diff",
+    "ArgocdResumeRequest": "argocd_resume_request",
+    "ArgocdResumeRequestParam": "argocd_resume_request",
+    "ArgocdRevisionChangedLog": "argocd_revision_changed_log",
+    "ArgocdRevisionLockedReason": "argocd_revision_locked_reason",
+    "ArgocdRevisionLockedReasonLiteral": "argocd_revision_locked_reason",
+    "ArgocdRevisionOptionsResponse": "argocd_revision_options_response",
+    "ArgocdRevisionOverride": "argocd_revision_override",
+    "ArgocdSourceInfo": "argocd_source_info",
+    "ArgocdSourceKind": "argocd_source_kind",
+    "ArgocdSourceKindLiteral": "argocd_source_kind",
+    "ArgocdSyncRequest": "argocd_sync_request",
+    "ArgocdSyncRequestParam": "argocd_sync_request",
+    "ArgocdSyncRequestedLog": "argocd_sync_requested_log",
+    "ArgocdSyncStatus": "argocd_sync_status",
+    "ArgocdSyncStatusLiteral": "argocd_sync_status",
+    "ArgocdUnresolvedReason": "argocd_unresolved_reason",
+    "ArgocdUnresolvedReasonLiteral": "argocd_unresolved_reason",
+    "ArgocdVersionWarning": "argocd_version_warning",
+    "ArgocdVersionWarningLiteral": "argocd_version_warning",
     "AskAiAgentRequest": "ask_ai_agent_request",
     "AskAiAgentRequestParam": "ask_ai_agent_request",
     "AskAiAgentResponse": "ask_ai_agent_response",
@@ -3235,6 +3546,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventAccessRequestRetriedVariant": "audit_log_event_access_request_retried_variant",
     "AuditLogEventAiAgentMatrixReloginRequestedVariant": "audit_log_event_ai_agent_matrix_relogin_requested_variant",
     "AuditLogEventApprovalRuleChangedVariant": "audit_log_event_approval_rule_changed_variant",
+    "AuditLogEventArgocdApplicationDeletedVariant": "audit_log_event_argocd_application_deleted_variant",
+    "AuditLogEventArgocdAutoSyncPausedVariant": "audit_log_event_argocd_auto_sync_paused_variant",
+    "AuditLogEventArgocdAutoSyncResumedVariant": "audit_log_event_argocd_auto_sync_resumed_variant",
+    "AuditLogEventArgocdConnectionChangedVariant": "audit_log_event_argocd_connection_changed_variant",
+    "AuditLogEventArgocdRevisionChangedVariant": "audit_log_event_argocd_revision_changed_variant",
+    "AuditLogEventArgocdSyncRequestedVariant": "audit_log_event_argocd_sync_requested_variant",
     "AuditLogEventAuthzBreakGlassUsedVariant": "audit_log_event_authz_break_glass_used_variant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant": "audit_log_event_authz_organization_policy_revoked_variant",
     "AuditLogEventBucketCreatedVariant": "audit_log_event_bucket_created_variant",
@@ -3245,7 +3562,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
     "AuditLogEventDirectAccessChangeBypassedRuleVariant": "audit_log_event_direct_access_change_bypassed_rule_variant",
+    "AuditLogEventHelmConversionBranchPushedVariant": "audit_log_event_helm_conversion_branch_pushed_variant",
+    "AuditLogEventHelmConversionDeliveryAttemptedVariant": "audit_log_event_helm_conversion_delivery_attempted_variant",
+    "AuditLogEventHelmConversionDeliveryFailedVariant": "audit_log_event_helm_conversion_delivery_failed_variant",
+    "AuditLogEventHelmConversionPullRequestOpenedVariant": "audit_log_event_helm_conversion_pull_request_opened_variant",
+    "AuditLogEventHelmConversionPullRequestsConsentVariant": "audit_log_event_helm_conversion_pull_requests_consent_variant",
+    "AuditLogEventHelmConversionRepositoryDeletedVariant": "audit_log_event_helm_conversion_repository_deleted_variant",
+    "AuditLogEventHelmConversionRepositoryRegisteredVariant": "audit_log_event_helm_conversion_repository_registered_variant",
+    "AuditLogEventHelmConversionRunCancelledVariant": "audit_log_event_helm_conversion_run_cancelled_variant",
+    "AuditLogEventHelmConversionRunStartedVariant": "audit_log_event_helm_conversion_run_started_variant",
+    "AuditLogEventHelmConversionSettingsUpdatedVariant": "audit_log_event_helm_conversion_settings_updated_variant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
+    "AuditLogEventManifestsAppliedVariant": "audit_log_event_manifests_applied_variant",
     "AuditLogEventMatrixBotReloginRequestedVariant": "audit_log_event_matrix_bot_relogin_requested_variant",
     "AuditLogEventNetworkEdgeCutVariant": "audit_log_event_network_edge_cut_variant",
     "AuditLogEventNetworkEdgeRestoredVariant": "audit_log_event_network_edge_restored_variant",
@@ -3533,6 +3861,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ConsoleConfigFeatureFlagLiteral": "console_config_feature_flag",
     "ConsoleSessionPhase": "console_session_phase",
     "ConsoleSessionPhaseLiteral": "console_session_phase",
+    "ContainerAppArgocdResponse": "container_app_argocd_response",
+    "ContainerAppArgocdState": "container_app_argocd_state",
+    "ContainerAppArgocdStateLiteral": "container_app_argocd_state",
     "ContainerAppCrdSpecResponse": "container_app_crd_spec_response",
     "ContainerAppImageSyncedLog": "container_app_image_synced_log",
     "ContainerAppMetrics": "container_app_metrics",
@@ -4093,6 +4424,42 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "HarborStorageBudget": "harbor_storage_budget",
     "HarborStorageBudgetParam": "harbor_storage_budget",
     "HealthThresholds": "health_thresholds",
+    "HelmConversionBranchPushedLog": "helm_conversion_branch_pushed_log",
+    "HelmConversionDeliveryAttemptedLog": "helm_conversion_delivery_attempted_log",
+    "HelmConversionDeliveryFailedLog": "helm_conversion_delivery_failed_log",
+    "HelmConversionDeliveryOutcome": "helm_conversion_delivery_outcome",
+    "HelmConversionDeliveryOutcomeLiteral": "helm_conversion_delivery_outcome",
+    "HelmConversionDeliveryResponse": "helm_conversion_delivery_response",
+    "HelmConversionEngine": "helm_conversion_engine",
+    "HelmConversionEngineLiteral": "helm_conversion_engine",
+    "HelmConversionInferenceKeyKind": "helm_conversion_inference_key_kind",
+    "HelmConversionInferenceKeyKindLiteral": "helm_conversion_inference_key_kind",
+    "HelmConversionLedgerEntry": "helm_conversion_ledger_entry",
+    "HelmConversionLedgerResponse": "helm_conversion_ledger_response",
+    "HelmConversionLedgerSecret": "helm_conversion_ledger_secret",
+    "HelmConversionMaskedValue": "helm_conversion_masked_value",
+    "HelmConversionObjectRef": "helm_conversion_object_ref",
+    "HelmConversionPullRequestOpenedLog": "helm_conversion_pull_request_opened_log",
+    "HelmConversionPullRequestsConsentLog": "helm_conversion_pull_requests_consent_log",
+    "HelmConversionPullRequestsRequest": "helm_conversion_pull_requests_request",
+    "HelmConversionPullRequestsRequestParam": "helm_conversion_pull_requests_request",
+    "HelmConversionRenderResponse": "helm_conversion_render_response",
+    "HelmConversionRepositoryDeletedLog": "helm_conversion_repository_deleted_log",
+    "HelmConversionRepositoryRegisteredLog": "helm_conversion_repository_registered_log",
+    "HelmConversionRepositoryResponse": "helm_conversion_repository_response",
+    "HelmConversionRunCancelledLog": "helm_conversion_run_cancelled_log",
+    "HelmConversionRunFailureReason": "helm_conversion_run_failure_reason",
+    "HelmConversionRunFailureReasonLiteral": "helm_conversion_run_failure_reason",
+    "HelmConversionRunFileResponse": "helm_conversion_run_file_response",
+    "HelmConversionRunResponse": "helm_conversion_run_response",
+    "HelmConversionRunStartedLog": "helm_conversion_run_started_log",
+    "HelmConversionRunState": "helm_conversion_run_state",
+    "HelmConversionRunStateLiteral": "helm_conversion_run_state",
+    "HelmConversionSettingsResponse": "helm_conversion_settings_response",
+    "HelmConversionSettingsUpdatedLog": "helm_conversion_settings_updated_log",
+    "HelmConversionUsageResponse": "helm_conversion_usage_response",
+    "HelmConversionValidationError": "helm_conversion_validation_error",
+    "HelmConversionValidationErrors": "helm_conversion_validation_errors",
     "HfCollumn": "hf_collumn",
     "HfDataType": "hf_data_type",
     "HfDataTypeLiteral": "hf_data_type",
@@ -4270,6 +4637,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgresqlResponse": "managed_postgresql_response",
     "ManagedPostgresqlUserCrdSpecResponse": "managed_postgresql_user_crd_spec_response",
     "ManagedPostgresqlUserResponse": "managed_postgresql_user_response",
+    "ManifestOutcome": "manifest_outcome",
+    "ManifestOutcomeLiteral": "manifest_outcome",
+    "ManifestResult": "manifest_result",
+    "ManifestsAppliedLog": "manifests_applied_log",
     "MapBadge": "map_badge",
     "MatchedFinding": "matched_finding",
     "MatchingTag": "matching_tag",
@@ -4610,6 +4981,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ProposedProperty": "proposed_property",
     "ProposedPropertyParam": "proposed_property",
     "PublicSignupPageCopy": "public_signup_page_copy",
+    "PutArgocdConnectionRequest": "put_argocd_connection_request",
+    "PutArgocdConnectionRequestParam": "put_argocd_connection_request",
     "QueryHistoryEntry": "query_history_entry",
     "QueryHistoryPage": "query_history_page",
     "QueryResult": "query_result",
@@ -4719,6 +5092,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RefreshWorkstationScmCredentialRequestParam": "refresh_workstation_scm_credential_request",
     "RefusalReason": "refusal_reason",
     "RefusalReasonLiteral": "refusal_reason",
+    "RegisterHelmConversionRepositoryRequest": "register_helm_conversion_repository_request",
+    "RegisterHelmConversionRepositoryRequestParam": "register_helm_conversion_repository_request",
     "RegisterInvitationRequest": "register_invitation_request",
     "RegisterInvitationRequestParam": "register_invitation_request",
     "RegisterRedTeamRepositoryRequest": "register_red_team_repository_request",
@@ -5048,6 +5423,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SqlCopilotRequestParam": "sql_copilot_request",
     "SqlCopilotResponse": "sql_copilot_response",
     "StartHealthScanResponse": "start_health_scan_response",
+    "StartHelmConversionRunRequest": "start_helm_conversion_run_request",
+    "StartHelmConversionRunRequestParam": "start_helm_conversion_run_request",
     "StartRedTeamRunRequest": "start_red_team_run_request",
     "StartRedTeamRunRequestParam": "start_red_team_run_request",
     "StorageLimitCell": "storage_limit_cell",
@@ -5094,6 +5471,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TagsResponse": "tags_response",
     "TemplateFakerField": "template_faker_field",
     "TemporaryGrantExpiredLog": "temporary_grant_expired_log",
+    "TestArgocdConnectionRequest": "test_argocd_connection_request",
+    "TestArgocdConnectionRequestParam": "test_argocd_connection_request",
     "TestGitCredentialRequest": "test_git_credential_request",
     "TestGitCredentialRequestParam": "test_git_credential_request",
     "TestGitCredentialResponse": "test_git_credential_response",
@@ -5197,6 +5576,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateGithubRunnerRequestParam": "update_github_runner_request",
     "UpdateGroupRequestBody": "update_group_request_body",
     "UpdateGroupRequestBodyParam": "update_group_request_body",
+    "UpdateHelmConversionSettingsRequest": "update_helm_conversion_settings_request",
+    "UpdateHelmConversionSettingsRequestParam": "update_helm_conversion_settings_request",
     "UpdateIdentityProviderRequest": "update_identity_provider_request",
     "UpdateIdentityProviderRequestParam": "update_identity_provider_request",
     "UpdateKafkaHfServiceRequest": "update_kafka_hf_service_request",
@@ -5582,6 +5963,9 @@ __all__ = [
     "AppUsageRef",
     "AppliedProposal",
     "ApplyApprovalPresetResponse",
+    "ApplyManifestsRequest",
+    "ApplyManifestsRequestParam",
+    "ApplyManifestsResponse",
     "ApplyOntologyProposalRequest",
     "ApplyOntologyProposalRequestParam",
     "ApprovalKind",
@@ -5605,6 +5989,80 @@ __all__ = [
     "ArchiveOperationStatusLiteral",
     "ArchiveOperationType",
     "ArchiveOperationTypeLiteral",
+    "ArgocdApplicationDeletedLog",
+    "ArgocdApplicationDetail",
+    "ArgocdApplicationListResponse",
+    "ArgocdApplicationSummary",
+    "ArgocdAutoSync",
+    "ArgocdAutoSyncPausedLog",
+    "ArgocdAutoSyncResumedLog",
+    "ArgocdAutoSyncState",
+    "ArgocdAutoSyncStateLiteral",
+    "ArgocdChangeRevisionRequest",
+    "ArgocdChangeRevisionRequestParam",
+    "ArgocdConnectionAction",
+    "ArgocdConnectionActionLiteral",
+    "ArgocdConnectionChangedLog",
+    "ArgocdConnectionResponse",
+    "ArgocdConnectionSummary",
+    "ArgocdConnectionTestResponse",
+    "ArgocdCounters",
+    "ArgocdDeployedContainerApp",
+    "ArgocdErrorCode",
+    "ArgocdErrorCodeLiteral",
+    "ArgocdFieldChange",
+    "ArgocdGeneratorKind",
+    "ArgocdGeneratorKindLiteral",
+    "ArgocdHealthStatus",
+    "ArgocdHealthStatusLiteral",
+    "ArgocdLastSync",
+    "ArgocdLiveDiffResponse",
+    "ArgocdNotice",
+    "ArgocdNoticeAutoSyncReenabledOutsideVariant",
+    "ArgocdNoticePausedOutsideHyperfluidVariant",
+    "ArgocdNoticeRevisionRevertedVariant",
+    "ArgocdNoticeSyncDeferredVariant",
+    "ArgocdOpenRecord",
+    "ArgocdOpenRecordKind",
+    "ArgocdOpenRecordKindLiteral",
+    "ArgocdOperationInfo",
+    "ArgocdOperationPhase",
+    "ArgocdOperationPhaseLiteral",
+    "ArgocdOrigin",
+    "ArgocdOriginAppOfAppsVariant",
+    "ArgocdOriginApplicationSetVariant",
+    "ArgocdOriginStandaloneVariant",
+    "ArgocdPauseInfo",
+    "ArgocdPauseRequest",
+    "ArgocdPauseRequestParam",
+    "ArgocdProjectWarning",
+    "ArgocdProjectWarningClusterResourcesAllowedVariant",
+    "ArgocdProjectWarningDestinationOutsideEnvironmentsVariant",
+    "ArgocdProjectWarningProjectUnreadableVariant",
+    "ArgocdReadOnlyReason",
+    "ArgocdReadOnlyReasonLiteral",
+    "ArgocdRefreshRequest",
+    "ArgocdRefreshRequestParam",
+    "ArgocdResourceDiff",
+    "ArgocdResumeRequest",
+    "ArgocdResumeRequestParam",
+    "ArgocdRevisionChangedLog",
+    "ArgocdRevisionLockedReason",
+    "ArgocdRevisionLockedReasonLiteral",
+    "ArgocdRevisionOptionsResponse",
+    "ArgocdRevisionOverride",
+    "ArgocdSourceInfo",
+    "ArgocdSourceKind",
+    "ArgocdSourceKindLiteral",
+    "ArgocdSyncRequest",
+    "ArgocdSyncRequestParam",
+    "ArgocdSyncRequestedLog",
+    "ArgocdSyncStatus",
+    "ArgocdSyncStatusLiteral",
+    "ArgocdUnresolvedReason",
+    "ArgocdUnresolvedReasonLiteral",
+    "ArgocdVersionWarning",
+    "ArgocdVersionWarningLiteral",
     "AskAiAgentRequest",
     "AskAiAgentRequestParam",
     "AskAiAgentResponse",
@@ -5661,6 +6119,12 @@ __all__ = [
     "AuditLogEventAccessRequestRetriedVariant",
     "AuditLogEventAiAgentMatrixReloginRequestedVariant",
     "AuditLogEventApprovalRuleChangedVariant",
+    "AuditLogEventArgocdApplicationDeletedVariant",
+    "AuditLogEventArgocdAutoSyncPausedVariant",
+    "AuditLogEventArgocdAutoSyncResumedVariant",
+    "AuditLogEventArgocdConnectionChangedVariant",
+    "AuditLogEventArgocdRevisionChangedVariant",
+    "AuditLogEventArgocdSyncRequestedVariant",
     "AuditLogEventAuthzBreakGlassUsedVariant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant",
     "AuditLogEventBucketCreatedVariant",
@@ -5671,7 +6135,18 @@ __all__ = [
     "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
     "AuditLogEventDirectAccessChangeBypassedRuleVariant",
+    "AuditLogEventHelmConversionBranchPushedVariant",
+    "AuditLogEventHelmConversionDeliveryAttemptedVariant",
+    "AuditLogEventHelmConversionDeliveryFailedVariant",
+    "AuditLogEventHelmConversionPullRequestOpenedVariant",
+    "AuditLogEventHelmConversionPullRequestsConsentVariant",
+    "AuditLogEventHelmConversionRepositoryDeletedVariant",
+    "AuditLogEventHelmConversionRepositoryRegisteredVariant",
+    "AuditLogEventHelmConversionRunCancelledVariant",
+    "AuditLogEventHelmConversionRunStartedVariant",
+    "AuditLogEventHelmConversionSettingsUpdatedVariant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant",
+    "AuditLogEventManifestsAppliedVariant",
     "AuditLogEventMatrixBotReloginRequestedVariant",
     "AuditLogEventNetworkEdgeCutVariant",
     "AuditLogEventNetworkEdgeRestoredVariant",
@@ -5959,6 +6434,9 @@ __all__ = [
     "ConsoleConfigFeatureFlagLiteral",
     "ConsoleSessionPhase",
     "ConsoleSessionPhaseLiteral",
+    "ContainerAppArgocdResponse",
+    "ContainerAppArgocdState",
+    "ContainerAppArgocdStateLiteral",
     "ContainerAppCrdSpecResponse",
     "ContainerAppImageSyncedLog",
     "ContainerAppMetrics",
@@ -6519,6 +6997,42 @@ __all__ = [
     "HarborStorageBudget",
     "HarborStorageBudgetParam",
     "HealthThresholds",
+    "HelmConversionBranchPushedLog",
+    "HelmConversionDeliveryAttemptedLog",
+    "HelmConversionDeliveryFailedLog",
+    "HelmConversionDeliveryOutcome",
+    "HelmConversionDeliveryOutcomeLiteral",
+    "HelmConversionDeliveryResponse",
+    "HelmConversionEngine",
+    "HelmConversionEngineLiteral",
+    "HelmConversionInferenceKeyKind",
+    "HelmConversionInferenceKeyKindLiteral",
+    "HelmConversionLedgerEntry",
+    "HelmConversionLedgerResponse",
+    "HelmConversionLedgerSecret",
+    "HelmConversionMaskedValue",
+    "HelmConversionObjectRef",
+    "HelmConversionPullRequestOpenedLog",
+    "HelmConversionPullRequestsConsentLog",
+    "HelmConversionPullRequestsRequest",
+    "HelmConversionPullRequestsRequestParam",
+    "HelmConversionRenderResponse",
+    "HelmConversionRepositoryDeletedLog",
+    "HelmConversionRepositoryRegisteredLog",
+    "HelmConversionRepositoryResponse",
+    "HelmConversionRunCancelledLog",
+    "HelmConversionRunFailureReason",
+    "HelmConversionRunFailureReasonLiteral",
+    "HelmConversionRunFileResponse",
+    "HelmConversionRunResponse",
+    "HelmConversionRunStartedLog",
+    "HelmConversionRunState",
+    "HelmConversionRunStateLiteral",
+    "HelmConversionSettingsResponse",
+    "HelmConversionSettingsUpdatedLog",
+    "HelmConversionUsageResponse",
+    "HelmConversionValidationError",
+    "HelmConversionValidationErrors",
     "HfCollumn",
     "HfDataType",
     "HfDataTypeLiteral",
@@ -6696,6 +7210,10 @@ __all__ = [
     "ManagedPostgresqlResponse",
     "ManagedPostgresqlUserCrdSpecResponse",
     "ManagedPostgresqlUserResponse",
+    "ManifestOutcome",
+    "ManifestOutcomeLiteral",
+    "ManifestResult",
+    "ManifestsAppliedLog",
     "MapBadge",
     "MatchedFinding",
     "MatchingTag",
@@ -7036,6 +7554,8 @@ __all__ = [
     "ProposedProperty",
     "ProposedPropertyParam",
     "PublicSignupPageCopy",
+    "PutArgocdConnectionRequest",
+    "PutArgocdConnectionRequestParam",
     "QueryHistoryEntry",
     "QueryHistoryPage",
     "QueryResult",
@@ -7145,6 +7665,8 @@ __all__ = [
     "RefreshWorkstationScmCredentialRequestParam",
     "RefusalReason",
     "RefusalReasonLiteral",
+    "RegisterHelmConversionRepositoryRequest",
+    "RegisterHelmConversionRepositoryRequestParam",
     "RegisterInvitationRequest",
     "RegisterInvitationRequestParam",
     "RegisterRedTeamRepositoryRequest",
@@ -7474,6 +7996,8 @@ __all__ = [
     "SqlCopilotRequestParam",
     "SqlCopilotResponse",
     "StartHealthScanResponse",
+    "StartHelmConversionRunRequest",
+    "StartHelmConversionRunRequestParam",
     "StartRedTeamRunRequest",
     "StartRedTeamRunRequestParam",
     "StorageLimitCell",
@@ -7520,6 +8044,8 @@ __all__ = [
     "TagsResponse",
     "TemplateFakerField",
     "TemporaryGrantExpiredLog",
+    "TestArgocdConnectionRequest",
+    "TestArgocdConnectionRequestParam",
     "TestGitCredentialRequest",
     "TestGitCredentialRequestParam",
     "TestGitCredentialResponse",
@@ -7623,6 +8149,8 @@ __all__ = [
     "UpdateGithubRunnerRequestParam",
     "UpdateGroupRequestBody",
     "UpdateGroupRequestBodyParam",
+    "UpdateHelmConversionSettingsRequest",
+    "UpdateHelmConversionSettingsRequestParam",
     "UpdateIdentityProviderRequest",
     "UpdateIdentityProviderRequestParam",
     "UpdateKafkaHfServiceRequest",

@@ -121,6 +121,16 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy VOLUME_BACKUPS_REQUIRED =
             new SecurityPolicy("volume_backups_required", Value.VOLUME_BACKUPS_REQUIRED);
 
+    /** The value {@code "helm_conversion_external_engine"}. */
+    public static final SecurityPolicy HELM_CONVERSION_EXTERNAL_ENGINE =
+            new SecurityPolicy(
+                    "helm_conversion_external_engine", Value.HELM_CONVERSION_EXTERNAL_ENGINE);
+
+    /** The value {@code "helm_conversion_pull_requests"}. */
+    public static final SecurityPolicy HELM_CONVERSION_PULL_REQUESTS =
+            new SecurityPolicy(
+                    "helm_conversion_pull_requests", Value.HELM_CONVERSION_PULL_REQUESTS);
+
     /** The value {@code "code_external_model_providers"}. */
     public static final SecurityPolicy CODE_EXTERNAL_MODEL_PROVIDERS =
             new SecurityPolicy(
@@ -176,6 +186,8 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("red_team_findings_export", RED_TEAM_FINDINGS_EXPORT),
                     Map.entry("red_team_fix_handoff", RED_TEAM_FIX_HANDOFF),
                     Map.entry("volume_backups_required", VOLUME_BACKUPS_REQUIRED),
+                    Map.entry("helm_conversion_external_engine", HELM_CONVERSION_EXTERNAL_ENGINE),
+                    Map.entry("helm_conversion_pull_requests", HELM_CONVERSION_PULL_REQUESTS),
                     Map.entry("code_external_model_providers", CODE_EXTERNAL_MODEL_PROVIDERS),
                     Map.entry("code_session_retention_days", CODE_SESSION_RETENTION_DAYS),
                     Map.entry("databases_internet_exposure", DATABASES_INTERNET_EXPOSURE),
@@ -311,6 +323,10 @@ public final class SecurityPolicy implements ToQueryParam {
         RED_TEAM_FIX_HANDOFF,
         /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
         VOLUME_BACKUPS_REQUIRED,
+        /** The {@code HELM_CONVERSION_EXTERNAL_ENGINE} constant. */
+        HELM_CONVERSION_EXTERNAL_ENGINE,
+        /** The {@code HELM_CONVERSION_PULL_REQUESTS} constant. */
+        HELM_CONVERSION_PULL_REQUESTS,
         /** The {@code CODE_EXTERNAL_MODEL_PROVIDERS} constant. */
         CODE_EXTERNAL_MODEL_PROVIDERS,
         /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
@@ -371,6 +387,10 @@ public final class SecurityPolicy implements ToQueryParam {
         RED_TEAM_FIX_HANDOFF,
         /** The {@code VOLUME_BACKUPS_REQUIRED} constant. */
         VOLUME_BACKUPS_REQUIRED,
+        /** The {@code HELM_CONVERSION_EXTERNAL_ENGINE} constant. */
+        HELM_CONVERSION_EXTERNAL_ENGINE,
+        /** The {@code HELM_CONVERSION_PULL_REQUESTS} constant. */
+        HELM_CONVERSION_PULL_REQUESTS,
         /** The {@code CODE_EXTERNAL_MODEL_PROVIDERS} constant. */
         CODE_EXTERNAL_MODEL_PROVIDERS,
         /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */

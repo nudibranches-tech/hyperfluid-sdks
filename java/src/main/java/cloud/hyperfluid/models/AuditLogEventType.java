@@ -205,6 +205,62 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType RED_TEAM_SCHEDULE_DISABLED =
             new AuditLogEventType("red_team_schedule_disabled", Value.RED_TEAM_SCHEDULE_DISABLED);
 
+    /** The value {@code "manifests_applied"}. */
+    public static final AuditLogEventType MANIFESTS_APPLIED =
+            new AuditLogEventType("manifests_applied", Value.MANIFESTS_APPLIED);
+
+    /** The value {@code "helm_conversion_repository_registered"}. */
+    public static final AuditLogEventType HELM_CONVERSION_REPOSITORY_REGISTERED =
+            new AuditLogEventType(
+                    "helm_conversion_repository_registered",
+                    Value.HELM_CONVERSION_REPOSITORY_REGISTERED);
+
+    /** The value {@code "helm_conversion_repository_deleted"}. */
+    public static final AuditLogEventType HELM_CONVERSION_REPOSITORY_DELETED =
+            new AuditLogEventType(
+                    "helm_conversion_repository_deleted", Value.HELM_CONVERSION_REPOSITORY_DELETED);
+
+    /** The value {@code "helm_conversion_pull_requests_consent"}. */
+    public static final AuditLogEventType HELM_CONVERSION_PULL_REQUESTS_CONSENT =
+            new AuditLogEventType(
+                    "helm_conversion_pull_requests_consent",
+                    Value.HELM_CONVERSION_PULL_REQUESTS_CONSENT);
+
+    /** The value {@code "helm_conversion_settings_updated"}. */
+    public static final AuditLogEventType HELM_CONVERSION_SETTINGS_UPDATED =
+            new AuditLogEventType(
+                    "helm_conversion_settings_updated", Value.HELM_CONVERSION_SETTINGS_UPDATED);
+
+    /** The value {@code "helm_conversion_run_started"}. */
+    public static final AuditLogEventType HELM_CONVERSION_RUN_STARTED =
+            new AuditLogEventType("helm_conversion_run_started", Value.HELM_CONVERSION_RUN_STARTED);
+
+    /** The value {@code "helm_conversion_run_cancelled"}. */
+    public static final AuditLogEventType HELM_CONVERSION_RUN_CANCELLED =
+            new AuditLogEventType(
+                    "helm_conversion_run_cancelled", Value.HELM_CONVERSION_RUN_CANCELLED);
+
+    /** The value {@code "helm_conversion_delivery_attempted"}. */
+    public static final AuditLogEventType HELM_CONVERSION_DELIVERY_ATTEMPTED =
+            new AuditLogEventType(
+                    "helm_conversion_delivery_attempted", Value.HELM_CONVERSION_DELIVERY_ATTEMPTED);
+
+    /** The value {@code "helm_conversion_branch_pushed"}. */
+    public static final AuditLogEventType HELM_CONVERSION_BRANCH_PUSHED =
+            new AuditLogEventType(
+                    "helm_conversion_branch_pushed", Value.HELM_CONVERSION_BRANCH_PUSHED);
+
+    /** The value {@code "helm_conversion_pull_request_opened"}. */
+    public static final AuditLogEventType HELM_CONVERSION_PULL_REQUEST_OPENED =
+            new AuditLogEventType(
+                    "helm_conversion_pull_request_opened",
+                    Value.HELM_CONVERSION_PULL_REQUEST_OPENED);
+
+    /** The value {@code "helm_conversion_delivery_failed"}. */
+    public static final AuditLogEventType HELM_CONVERSION_DELIVERY_FAILED =
+            new AuditLogEventType(
+                    "helm_conversion_delivery_failed", Value.HELM_CONVERSION_DELIVERY_FAILED);
+
     /** The value {@code "bucket_created"}. */
     public static final AuditLogEventType BUCKET_CREATED =
             new AuditLogEventType("bucket_created", Value.BUCKET_CREATED);
@@ -309,6 +365,30 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType CODE_SESSION_ACTION =
             new AuditLogEventType("code_session_action", Value.CODE_SESSION_ACTION);
 
+    /** The value {@code "argocd_connection_changed"}. */
+    public static final AuditLogEventType ARGOCD_CONNECTION_CHANGED =
+            new AuditLogEventType("argocd_connection_changed", Value.ARGOCD_CONNECTION_CHANGED);
+
+    /** The value {@code "argocd_sync_requested"}. */
+    public static final AuditLogEventType ARGOCD_SYNC_REQUESTED =
+            new AuditLogEventType("argocd_sync_requested", Value.ARGOCD_SYNC_REQUESTED);
+
+    /** The value {@code "argocd_auto_sync_paused"}. */
+    public static final AuditLogEventType ARGOCD_AUTO_SYNC_PAUSED =
+            new AuditLogEventType("argocd_auto_sync_paused", Value.ARGOCD_AUTO_SYNC_PAUSED);
+
+    /** The value {@code "argocd_auto_sync_resumed"}. */
+    public static final AuditLogEventType ARGOCD_AUTO_SYNC_RESUMED =
+            new AuditLogEventType("argocd_auto_sync_resumed", Value.ARGOCD_AUTO_SYNC_RESUMED);
+
+    /** The value {@code "argocd_revision_changed"}. */
+    public static final AuditLogEventType ARGOCD_REVISION_CHANGED =
+            new AuditLogEventType("argocd_revision_changed", Value.ARGOCD_REVISION_CHANGED);
+
+    /** The value {@code "argocd_application_deleted"}. */
+    public static final AuditLogEventType ARGOCD_APPLICATION_DELETED =
+            new AuditLogEventType("argocd_application_deleted", Value.ARGOCD_APPLICATION_DELETED);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -362,6 +442,27 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("red_team_finding_handed_off", RED_TEAM_FINDING_HANDED_OFF),
                     Map.entry("red_team_settings_changed", RED_TEAM_SETTINGS_CHANGED),
                     Map.entry("red_team_schedule_disabled", RED_TEAM_SCHEDULE_DISABLED),
+                    Map.entry("manifests_applied", MANIFESTS_APPLIED),
+                    Map.entry(
+                            "helm_conversion_repository_registered",
+                            HELM_CONVERSION_REPOSITORY_REGISTERED),
+                    Map.entry(
+                            "helm_conversion_repository_deleted",
+                            HELM_CONVERSION_REPOSITORY_DELETED),
+                    Map.entry(
+                            "helm_conversion_pull_requests_consent",
+                            HELM_CONVERSION_PULL_REQUESTS_CONSENT),
+                    Map.entry("helm_conversion_settings_updated", HELM_CONVERSION_SETTINGS_UPDATED),
+                    Map.entry("helm_conversion_run_started", HELM_CONVERSION_RUN_STARTED),
+                    Map.entry("helm_conversion_run_cancelled", HELM_CONVERSION_RUN_CANCELLED),
+                    Map.entry(
+                            "helm_conversion_delivery_attempted",
+                            HELM_CONVERSION_DELIVERY_ATTEMPTED),
+                    Map.entry("helm_conversion_branch_pushed", HELM_CONVERSION_BRANCH_PUSHED),
+                    Map.entry(
+                            "helm_conversion_pull_request_opened",
+                            HELM_CONVERSION_PULL_REQUEST_OPENED),
+                    Map.entry("helm_conversion_delivery_failed", HELM_CONVERSION_DELIVERY_FAILED),
                     Map.entry("bucket_created", BUCKET_CREATED),
                     Map.entry("bucket_object_lock_updated", BUCKET_OBJECT_LOCK_UPDATED),
                     Map.entry("bucket_lifecycle_updated", BUCKET_LIFECYCLE_UPDATED),
@@ -390,7 +491,13 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry(
                             "direct_access_change_bypassed_rule",
                             DIRECT_ACCESS_CHANGE_BYPASSED_RULE),
-                    Map.entry("code_session_action", CODE_SESSION_ACTION));
+                    Map.entry("code_session_action", CODE_SESSION_ACTION),
+                    Map.entry("argocd_connection_changed", ARGOCD_CONNECTION_CHANGED),
+                    Map.entry("argocd_sync_requested", ARGOCD_SYNC_REQUESTED),
+                    Map.entry("argocd_auto_sync_paused", ARGOCD_AUTO_SYNC_PAUSED),
+                    Map.entry("argocd_auto_sync_resumed", ARGOCD_AUTO_SYNC_RESUMED),
+                    Map.entry("argocd_revision_changed", ARGOCD_REVISION_CHANGED),
+                    Map.entry("argocd_application_deleted", ARGOCD_APPLICATION_DELETED));
 
     private final String value;
     private final Value variant;
@@ -568,6 +675,28 @@ public final class AuditLogEventType implements ToQueryParam {
         RED_TEAM_SETTINGS_CHANGED,
         /** The {@code RED_TEAM_SCHEDULE_DISABLED} constant. */
         RED_TEAM_SCHEDULE_DISABLED,
+        /** The {@code MANIFESTS_APPLIED} constant. */
+        MANIFESTS_APPLIED,
+        /** The {@code HELM_CONVERSION_REPOSITORY_REGISTERED} constant. */
+        HELM_CONVERSION_REPOSITORY_REGISTERED,
+        /** The {@code HELM_CONVERSION_REPOSITORY_DELETED} constant. */
+        HELM_CONVERSION_REPOSITORY_DELETED,
+        /** The {@code HELM_CONVERSION_PULL_REQUESTS_CONSENT} constant. */
+        HELM_CONVERSION_PULL_REQUESTS_CONSENT,
+        /** The {@code HELM_CONVERSION_SETTINGS_UPDATED} constant. */
+        HELM_CONVERSION_SETTINGS_UPDATED,
+        /** The {@code HELM_CONVERSION_RUN_STARTED} constant. */
+        HELM_CONVERSION_RUN_STARTED,
+        /** The {@code HELM_CONVERSION_RUN_CANCELLED} constant. */
+        HELM_CONVERSION_RUN_CANCELLED,
+        /** The {@code HELM_CONVERSION_DELIVERY_ATTEMPTED} constant. */
+        HELM_CONVERSION_DELIVERY_ATTEMPTED,
+        /** The {@code HELM_CONVERSION_BRANCH_PUSHED} constant. */
+        HELM_CONVERSION_BRANCH_PUSHED,
+        /** The {@code HELM_CONVERSION_PULL_REQUEST_OPENED} constant. */
+        HELM_CONVERSION_PULL_REQUEST_OPENED,
+        /** The {@code HELM_CONVERSION_DELIVERY_FAILED} constant. */
+        HELM_CONVERSION_DELIVERY_FAILED,
         /** The {@code BUCKET_CREATED} constant. */
         BUCKET_CREATED,
         /** The {@code BUCKET_OBJECT_LOCK_UPDATED} constant. */
@@ -617,7 +746,19 @@ public final class AuditLogEventType implements ToQueryParam {
         /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
         DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
         /** The {@code CODE_SESSION_ACTION} constant. */
-        CODE_SESSION_ACTION
+        CODE_SESSION_ACTION,
+        /** The {@code ARGOCD_CONNECTION_CHANGED} constant. */
+        ARGOCD_CONNECTION_CHANGED,
+        /** The {@code ARGOCD_SYNC_REQUESTED} constant. */
+        ARGOCD_SYNC_REQUESTED,
+        /** The {@code ARGOCD_AUTO_SYNC_PAUSED} constant. */
+        ARGOCD_AUTO_SYNC_PAUSED,
+        /** The {@code ARGOCD_AUTO_SYNC_RESUMED} constant. */
+        ARGOCD_AUTO_SYNC_RESUMED,
+        /** The {@code ARGOCD_REVISION_CHANGED} constant. */
+        ARGOCD_REVISION_CHANGED,
+        /** The {@code ARGOCD_APPLICATION_DELETED} constant. */
+        ARGOCD_APPLICATION_DELETED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -712,6 +853,28 @@ public final class AuditLogEventType implements ToQueryParam {
         RED_TEAM_SETTINGS_CHANGED,
         /** The {@code RED_TEAM_SCHEDULE_DISABLED} constant. */
         RED_TEAM_SCHEDULE_DISABLED,
+        /** The {@code MANIFESTS_APPLIED} constant. */
+        MANIFESTS_APPLIED,
+        /** The {@code HELM_CONVERSION_REPOSITORY_REGISTERED} constant. */
+        HELM_CONVERSION_REPOSITORY_REGISTERED,
+        /** The {@code HELM_CONVERSION_REPOSITORY_DELETED} constant. */
+        HELM_CONVERSION_REPOSITORY_DELETED,
+        /** The {@code HELM_CONVERSION_PULL_REQUESTS_CONSENT} constant. */
+        HELM_CONVERSION_PULL_REQUESTS_CONSENT,
+        /** The {@code HELM_CONVERSION_SETTINGS_UPDATED} constant. */
+        HELM_CONVERSION_SETTINGS_UPDATED,
+        /** The {@code HELM_CONVERSION_RUN_STARTED} constant. */
+        HELM_CONVERSION_RUN_STARTED,
+        /** The {@code HELM_CONVERSION_RUN_CANCELLED} constant. */
+        HELM_CONVERSION_RUN_CANCELLED,
+        /** The {@code HELM_CONVERSION_DELIVERY_ATTEMPTED} constant. */
+        HELM_CONVERSION_DELIVERY_ATTEMPTED,
+        /** The {@code HELM_CONVERSION_BRANCH_PUSHED} constant. */
+        HELM_CONVERSION_BRANCH_PUSHED,
+        /** The {@code HELM_CONVERSION_PULL_REQUEST_OPENED} constant. */
+        HELM_CONVERSION_PULL_REQUEST_OPENED,
+        /** The {@code HELM_CONVERSION_DELIVERY_FAILED} constant. */
+        HELM_CONVERSION_DELIVERY_FAILED,
         /** The {@code BUCKET_CREATED} constant. */
         BUCKET_CREATED,
         /** The {@code BUCKET_OBJECT_LOCK_UPDATED} constant. */
@@ -762,6 +925,18 @@ public final class AuditLogEventType implements ToQueryParam {
         DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
         /** The {@code CODE_SESSION_ACTION} constant. */
         CODE_SESSION_ACTION,
+        /** The {@code ARGOCD_CONNECTION_CHANGED} constant. */
+        ARGOCD_CONNECTION_CHANGED,
+        /** The {@code ARGOCD_SYNC_REQUESTED} constant. */
+        ARGOCD_SYNC_REQUESTED,
+        /** The {@code ARGOCD_AUTO_SYNC_PAUSED} constant. */
+        ARGOCD_AUTO_SYNC_PAUSED,
+        /** The {@code ARGOCD_AUTO_SYNC_RESUMED} constant. */
+        ARGOCD_AUTO_SYNC_RESUMED,
+        /** The {@code ARGOCD_REVISION_CHANGED} constant. */
+        ARGOCD_REVISION_CHANGED,
+        /** The {@code ARGOCD_APPLICATION_DELETED} constant. */
+        ARGOCD_APPLICATION_DELETED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

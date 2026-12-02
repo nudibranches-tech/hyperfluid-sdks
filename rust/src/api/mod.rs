@@ -59,6 +59,10 @@ mod alerting_settings_thresholds;
 mod api_keys;
 mod app_instances;
 mod app_templates;
+mod argo_cd;
+mod argo_cd_applications;
+mod argo_cd_applications_revisions;
+mod argo_cd_connection;
 mod atlas;
 mod atlas_entries;
 mod audit_logs;
@@ -151,6 +155,10 @@ mod git_hub_runners;
 mod handlers;
 mod harbors;
 mod harbors_crd;
+mod helm_conversion;
+mod helm_conversion_repositories;
+mod helm_conversion_runs;
+mod helm_conversion_settings;
 mod hf_key_value_caches;
 mod hf_rabbit_mqs;
 mod iceberg_create_iceberg_data_container;
@@ -183,6 +191,7 @@ mod managed_postgre_sq_ls_managed_postgresqls_extensions;
 mod managed_postgre_sql_users;
 mod managed_postgresql_backups;
 mod managed_postgresql_imports;
+mod manifests;
 mod model_catalog;
 mod model_serving;
 mod monitoring;
@@ -319,6 +328,12 @@ pub use self::{
     api_keys::ApiKeys,
     app_instances::AppInstances,
     app_templates::AppTemplates,
+    argo_cd::ArgoCd,
+    argo_cd_applications::{ArgoCdApplications, ArgoCdApplicationsDeleteOptions},
+    argo_cd_applications_revisions::ArgoCdApplicationsRevisions,
+    argo_cd_connection::{
+        ArgoCdConnection, ArgoCdConnectionDeleteOptions, ArgoCdConnectionUpdateOptions,
+    },
     atlas::{
         Atlas, AtlasRetrieveOrganizationDocArticleOptions,
         AtlasRetrieveOrganizationDocsManifestOptions,
@@ -480,6 +495,10 @@ pub use self::{
     handlers::Handlers,
     harbors::{Harbors, HarborsListDataDocksOptions, HarborsListOptions},
     harbors_crd::HarborsCrd,
+    helm_conversion::HelmConversion,
+    helm_conversion_repositories::HelmConversionRepositories,
+    helm_conversion_runs::{HelmConversionRuns, HelmConversionRunsListOptions},
+    helm_conversion_settings::HelmConversionSettings,
     hf_key_value_caches::HfKeyValueCaches,
     hf_rabbit_mqs::HfRabbitMqs,
     iceberg_create_iceberg_data_container::IcebergCreateIcebergDataContainer,
@@ -521,6 +540,7 @@ pub use self::{
         ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions,
         ManagedPostgresqlImportsUploadOptions,
     },
+    manifests::{Manifests, ManifestsApplyOptions},
     model_catalog::{ModelCatalog, ModelCatalogRetrieveOptions},
     model_serving::ModelServing,
     monitoring::{

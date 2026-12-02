@@ -13,6 +13,13 @@ export interface OrgFeatureState {
   available: boolean;
   enabled: boolean;
   feature: OrgFeature | (string & {});
+  /**
+   * Whether the organization may ask for the product through an access
+   * request (ADR-0077): false for a product only a platform admin turns on
+   * from the cockpit, or one that needs such a product the org lacks. The
+   * console shows no request form and no locked entry for it.
+   */
+  requestable: boolean;
 }
 
 /** Converts `OrgFeatureState` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -20,19 +27,21 @@ export const OrgFeatureStateSerializer = {
   parse(json: any, path = "$"): OrgFeatureState {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["available", "enabled", "feature"]),
+      ...extraProperties(json, ["available", "enabled", "feature", "requestable"]),
       available: decodeBoolean(json["available"], path, "available"),
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       feature: OrgFeatureSerializer.parse(json["feature"], decodePath(path, "feature")),
+      requestable: decodeBoolean(json["requestable"], path, "requestable"),
     };
   },
 
   serialize(value: OrgFeatureState): any {
     return {
-      ...extraProperties(value, ["available", "enabled", "feature"]),
+      ...extraProperties(value, ["available", "enabled", "feature", "requestable"]),
       available: value.available,
       enabled: value.enabled,
       feature: OrgFeatureSerializer.serialize(value.feature),
+      requestable: value.requestable,
     };
   },
 };

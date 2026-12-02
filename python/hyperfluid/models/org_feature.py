@@ -42,9 +42,11 @@ class OrgFeature(StrEnum):
     AI_GATEWAY_ENABLED = "ai_gateway_enabled"
     RABBITMQ_ENABLED = "rabbitmq_enabled"
     RED_TEAM_ENABLED = "red_team_enabled"
+    HELM_CONVERSION_ENABLED = "helm_conversion_enabled"
     SFTP_ENABLED = "sftp_enabled"
     VIRTUAL_DESKTOPS_ENABLED = "virtual_desktops_enabled"
     TRANSCRIPTION_MODELS_ENABLED = "transcription_models_enabled"
+    ARGOCD_ENABLED = "argocd_enabled"
 
 
 OrgFeatureLiteral: t.TypeAlias = t.Literal[
@@ -76,8 +78,10 @@ OrgFeatureLiteral: t.TypeAlias = t.Literal[
     "ai_gateway_enabled",
     "rabbitmq_enabled",
     "red_team_enabled",
+    "helm_conversion_enabled",
     "sftp_enabled",
     "virtual_desktops_enabled",
     "transcription_models_enabled",
+    "argocd_enabled",
 ]
 """The values of :class:`OrgFeature`, which arguments take as plain strings too."""

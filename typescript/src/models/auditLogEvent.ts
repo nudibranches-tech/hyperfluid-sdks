@@ -53,6 +53,30 @@ import {
   AuditLogEventApprovalRuleChangedVariantSerializer,
 } from "./auditLogEventApprovalRuleChangedVariant.js";
 import {
+  type AuditLogEventArgocdApplicationDeletedVariant,
+  AuditLogEventArgocdApplicationDeletedVariantSerializer,
+} from "./auditLogEventArgocdApplicationDeletedVariant.js";
+import {
+  type AuditLogEventArgocdAutoSyncPausedVariant,
+  AuditLogEventArgocdAutoSyncPausedVariantSerializer,
+} from "./auditLogEventArgocdAutoSyncPausedVariant.js";
+import {
+  type AuditLogEventArgocdAutoSyncResumedVariant,
+  AuditLogEventArgocdAutoSyncResumedVariantSerializer,
+} from "./auditLogEventArgocdAutoSyncResumedVariant.js";
+import {
+  type AuditLogEventArgocdConnectionChangedVariant,
+  AuditLogEventArgocdConnectionChangedVariantSerializer,
+} from "./auditLogEventArgocdConnectionChangedVariant.js";
+import {
+  type AuditLogEventArgocdRevisionChangedVariant,
+  AuditLogEventArgocdRevisionChangedVariantSerializer,
+} from "./auditLogEventArgocdRevisionChangedVariant.js";
+import {
+  type AuditLogEventArgocdSyncRequestedVariant,
+  AuditLogEventArgocdSyncRequestedVariantSerializer,
+} from "./auditLogEventArgocdSyncRequestedVariant.js";
+import {
   type AuditLogEventAuthzBreakGlassUsedVariant,
   AuditLogEventAuthzBreakGlassUsedVariantSerializer,
 } from "./auditLogEventAuthzBreakGlassUsedVariant.js";
@@ -93,9 +117,53 @@ import {
   AuditLogEventDirectAccessChangeBypassedRuleVariantSerializer,
 } from "./auditLogEventDirectAccessChangeBypassedRuleVariant.js";
 import {
+  type AuditLogEventHelmConversionBranchPushedVariant,
+  AuditLogEventHelmConversionBranchPushedVariantSerializer,
+} from "./auditLogEventHelmConversionBranchPushedVariant.js";
+import {
+  type AuditLogEventHelmConversionDeliveryAttemptedVariant,
+  AuditLogEventHelmConversionDeliveryAttemptedVariantSerializer,
+} from "./auditLogEventHelmConversionDeliveryAttemptedVariant.js";
+import {
+  type AuditLogEventHelmConversionDeliveryFailedVariant,
+  AuditLogEventHelmConversionDeliveryFailedVariantSerializer,
+} from "./auditLogEventHelmConversionDeliveryFailedVariant.js";
+import {
+  type AuditLogEventHelmConversionPullRequestOpenedVariant,
+  AuditLogEventHelmConversionPullRequestOpenedVariantSerializer,
+} from "./auditLogEventHelmConversionPullRequestOpenedVariant.js";
+import {
+  type AuditLogEventHelmConversionPullRequestsConsentVariant,
+  AuditLogEventHelmConversionPullRequestsConsentVariantSerializer,
+} from "./auditLogEventHelmConversionPullRequestsConsentVariant.js";
+import {
+  type AuditLogEventHelmConversionRepositoryDeletedVariant,
+  AuditLogEventHelmConversionRepositoryDeletedVariantSerializer,
+} from "./auditLogEventHelmConversionRepositoryDeletedVariant.js";
+import {
+  type AuditLogEventHelmConversionRepositoryRegisteredVariant,
+  AuditLogEventHelmConversionRepositoryRegisteredVariantSerializer,
+} from "./auditLogEventHelmConversionRepositoryRegisteredVariant.js";
+import {
+  type AuditLogEventHelmConversionRunCancelledVariant,
+  AuditLogEventHelmConversionRunCancelledVariantSerializer,
+} from "./auditLogEventHelmConversionRunCancelledVariant.js";
+import {
+  type AuditLogEventHelmConversionRunStartedVariant,
+  AuditLogEventHelmConversionRunStartedVariantSerializer,
+} from "./auditLogEventHelmConversionRunStartedVariant.js";
+import {
+  type AuditLogEventHelmConversionSettingsUpdatedVariant,
+  AuditLogEventHelmConversionSettingsUpdatedVariantSerializer,
+} from "./auditLogEventHelmConversionSettingsUpdatedVariant.js";
+import {
   type AuditLogEventManagedPostgresqlImportCreatedVariant,
   AuditLogEventManagedPostgresqlImportCreatedVariantSerializer,
 } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
+import {
+  type AuditLogEventManifestsAppliedVariant,
+  AuditLogEventManifestsAppliedVariantSerializer,
+} from "./auditLogEventManifestsAppliedVariant.js";
 import {
   type AuditLogEventMatrixBotReloginRequestedVariant,
   AuditLogEventMatrixBotReloginRequestedVariantSerializer,
@@ -458,6 +526,50 @@ export interface AuditLogEventRedTeamScheduleDisabled
   extends AuditLogEventRedTeamScheduleDisabledVariant {
   type: "red_team_schedule_disabled";
 }
+export interface AuditLogEventManifestsApplied
+  extends AuditLogEventManifestsAppliedVariant {
+  type: "manifests_applied";
+}
+export interface AuditLogEventHelmConversionRepositoryRegistered
+  extends AuditLogEventHelmConversionRepositoryRegisteredVariant {
+  type: "helm_conversion_repository_registered";
+}
+export interface AuditLogEventHelmConversionRepositoryDeleted
+  extends AuditLogEventHelmConversionRepositoryDeletedVariant {
+  type: "helm_conversion_repository_deleted";
+}
+export interface AuditLogEventHelmConversionPullRequestsConsent
+  extends AuditLogEventHelmConversionPullRequestsConsentVariant {
+  type: "helm_conversion_pull_requests_consent";
+}
+export interface AuditLogEventHelmConversionSettingsUpdated
+  extends AuditLogEventHelmConversionSettingsUpdatedVariant {
+  type: "helm_conversion_settings_updated";
+}
+export interface AuditLogEventHelmConversionRunStarted
+  extends AuditLogEventHelmConversionRunStartedVariant {
+  type: "helm_conversion_run_started";
+}
+export interface AuditLogEventHelmConversionRunCancelled
+  extends AuditLogEventHelmConversionRunCancelledVariant {
+  type: "helm_conversion_run_cancelled";
+}
+export interface AuditLogEventHelmConversionDeliveryAttempted
+  extends AuditLogEventHelmConversionDeliveryAttemptedVariant {
+  type: "helm_conversion_delivery_attempted";
+}
+export interface AuditLogEventHelmConversionBranchPushed
+  extends AuditLogEventHelmConversionBranchPushedVariant {
+  type: "helm_conversion_branch_pushed";
+}
+export interface AuditLogEventHelmConversionPullRequestOpened
+  extends AuditLogEventHelmConversionPullRequestOpenedVariant {
+  type: "helm_conversion_pull_request_opened";
+}
+export interface AuditLogEventHelmConversionDeliveryFailed
+  extends AuditLogEventHelmConversionDeliveryFailedVariant {
+  type: "helm_conversion_delivery_failed";
+}
 export interface AuditLogEventBucketCreated extends AuditLogEventBucketCreatedVariant {
   type: "bucket_created";
 }
@@ -555,6 +667,30 @@ export interface AuditLogEventCodeSessionAction
   extends AuditLogEventCodeSessionActionVariant {
   type: "code_session_action";
 }
+export interface AuditLogEventArgocdConnectionChanged
+  extends AuditLogEventArgocdConnectionChangedVariant {
+  type: "argocd_connection_changed";
+}
+export interface AuditLogEventArgocdSyncRequested
+  extends AuditLogEventArgocdSyncRequestedVariant {
+  type: "argocd_sync_requested";
+}
+export interface AuditLogEventArgocdAutoSyncPaused
+  extends AuditLogEventArgocdAutoSyncPausedVariant {
+  type: "argocd_auto_sync_paused";
+}
+export interface AuditLogEventArgocdAutoSyncResumed
+  extends AuditLogEventArgocdAutoSyncResumedVariant {
+  type: "argocd_auto_sync_resumed";
+}
+export interface AuditLogEventArgocdRevisionChanged
+  extends AuditLogEventArgocdRevisionChangedVariant {
+  type: "argocd_revision_changed";
+}
+export interface AuditLogEventArgocdApplicationDeleted
+  extends AuditLogEventArgocdApplicationDeletedVariant {
+  type: "argocd_application_deleted";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -602,6 +738,17 @@ export type AuditLogEvent =
   | AuditLogEventRedTeamFindingHandedOff
   | AuditLogEventRedTeamSettingsChanged
   | AuditLogEventRedTeamScheduleDisabled
+  | AuditLogEventManifestsApplied
+  | AuditLogEventHelmConversionRepositoryRegistered
+  | AuditLogEventHelmConversionRepositoryDeleted
+  | AuditLogEventHelmConversionPullRequestsConsent
+  | AuditLogEventHelmConversionSettingsUpdated
+  | AuditLogEventHelmConversionRunStarted
+  | AuditLogEventHelmConversionRunCancelled
+  | AuditLogEventHelmConversionDeliveryAttempted
+  | AuditLogEventHelmConversionBranchPushed
+  | AuditLogEventHelmConversionPullRequestOpened
+  | AuditLogEventHelmConversionDeliveryFailed
   | AuditLogEventBucketCreated
   | AuditLogEventBucketObjectLockUpdated
   | AuditLogEventBucketLifecycleUpdated
@@ -626,7 +773,13 @@ export type AuditLogEvent =
   | AuditLogEventApprovalRuleChanged
   | AuditLogEventTemporaryGrantExpired
   | AuditLogEventDirectAccessChangeBypassedRule
-  | AuditLogEventCodeSessionAction;
+  | AuditLogEventCodeSessionAction
+  | AuditLogEventArgocdConnectionChanged
+  | AuditLogEventArgocdSyncRequested
+  | AuditLogEventArgocdAutoSyncPaused
+  | AuditLogEventArgocdAutoSyncResumed
+  | AuditLogEventArgocdRevisionChanged
+  | AuditLogEventArgocdApplicationDeleted;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -876,6 +1029,79 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventRedTeamScheduleDisabledVariantSerializer.parse(json, path),
           type: "red_team_schedule_disabled",
         };
+      case "manifests_applied":
+        return {
+          ...AuditLogEventManifestsAppliedVariantSerializer.parse(json, path),
+          type: "manifests_applied",
+        };
+      case "helm_conversion_repository_registered":
+        return {
+          ...AuditLogEventHelmConversionRepositoryRegisteredVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "helm_conversion_repository_registered",
+        };
+      case "helm_conversion_repository_deleted":
+        return {
+          ...AuditLogEventHelmConversionRepositoryDeletedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "helm_conversion_repository_deleted",
+        };
+      case "helm_conversion_pull_requests_consent":
+        return {
+          ...AuditLogEventHelmConversionPullRequestsConsentVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "helm_conversion_pull_requests_consent",
+        };
+      case "helm_conversion_settings_updated":
+        return {
+          ...AuditLogEventHelmConversionSettingsUpdatedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "helm_conversion_settings_updated",
+        };
+      case "helm_conversion_run_started":
+        return {
+          ...AuditLogEventHelmConversionRunStartedVariantSerializer.parse(json, path),
+          type: "helm_conversion_run_started",
+        };
+      case "helm_conversion_run_cancelled":
+        return {
+          ...AuditLogEventHelmConversionRunCancelledVariantSerializer.parse(json, path),
+          type: "helm_conversion_run_cancelled",
+        };
+      case "helm_conversion_delivery_attempted":
+        return {
+          ...AuditLogEventHelmConversionDeliveryAttemptedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "helm_conversion_delivery_attempted",
+        };
+      case "helm_conversion_branch_pushed":
+        return {
+          ...AuditLogEventHelmConversionBranchPushedVariantSerializer.parse(json, path),
+          type: "helm_conversion_branch_pushed",
+        };
+      case "helm_conversion_pull_request_opened":
+        return {
+          ...AuditLogEventHelmConversionPullRequestOpenedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "helm_conversion_pull_request_opened",
+        };
+      case "helm_conversion_delivery_failed":
+        return {
+          ...AuditLogEventHelmConversionDeliveryFailedVariantSerializer.parse(json, path),
+          type: "helm_conversion_delivery_failed",
+        };
       case "bucket_created":
         return {
           ...AuditLogEventBucketCreatedVariantSerializer.parse(json, path),
@@ -1009,6 +1235,36 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventCodeSessionActionVariantSerializer.parse(json, path),
           type: "code_session_action",
+        };
+      case "argocd_connection_changed":
+        return {
+          ...AuditLogEventArgocdConnectionChangedVariantSerializer.parse(json, path),
+          type: "argocd_connection_changed",
+        };
+      case "argocd_sync_requested":
+        return {
+          ...AuditLogEventArgocdSyncRequestedVariantSerializer.parse(json, path),
+          type: "argocd_sync_requested",
+        };
+      case "argocd_auto_sync_paused":
+        return {
+          ...AuditLogEventArgocdAutoSyncPausedVariantSerializer.parse(json, path),
+          type: "argocd_auto_sync_paused",
+        };
+      case "argocd_auto_sync_resumed":
+        return {
+          ...AuditLogEventArgocdAutoSyncResumedVariantSerializer.parse(json, path),
+          type: "argocd_auto_sync_resumed",
+        };
+      case "argocd_revision_changed":
+        return {
+          ...AuditLogEventArgocdRevisionChangedVariantSerializer.parse(json, path),
+          type: "argocd_revision_changed",
+        };
+      case "argocd_application_deleted":
+        return {
+          ...AuditLogEventArgocdApplicationDeletedVariantSerializer.parse(json, path),
+          type: "argocd_application_deleted",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -1249,6 +1505,71 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventRedTeamScheduleDisabledVariantSerializer.serialize(value),
           type: "red_team_schedule_disabled",
         };
+      case "manifests_applied":
+        return {
+          ...AuditLogEventManifestsAppliedVariantSerializer.serialize(value),
+          type: "manifests_applied",
+        };
+      case "helm_conversion_repository_registered":
+        return {
+          ...AuditLogEventHelmConversionRepositoryRegisteredVariantSerializer.serialize(
+            value
+          ),
+          type: "helm_conversion_repository_registered",
+        };
+      case "helm_conversion_repository_deleted":
+        return {
+          ...AuditLogEventHelmConversionRepositoryDeletedVariantSerializer.serialize(
+            value
+          ),
+          type: "helm_conversion_repository_deleted",
+        };
+      case "helm_conversion_pull_requests_consent":
+        return {
+          ...AuditLogEventHelmConversionPullRequestsConsentVariantSerializer.serialize(
+            value
+          ),
+          type: "helm_conversion_pull_requests_consent",
+        };
+      case "helm_conversion_settings_updated":
+        return {
+          ...AuditLogEventHelmConversionSettingsUpdatedVariantSerializer.serialize(value),
+          type: "helm_conversion_settings_updated",
+        };
+      case "helm_conversion_run_started":
+        return {
+          ...AuditLogEventHelmConversionRunStartedVariantSerializer.serialize(value),
+          type: "helm_conversion_run_started",
+        };
+      case "helm_conversion_run_cancelled":
+        return {
+          ...AuditLogEventHelmConversionRunCancelledVariantSerializer.serialize(value),
+          type: "helm_conversion_run_cancelled",
+        };
+      case "helm_conversion_delivery_attempted":
+        return {
+          ...AuditLogEventHelmConversionDeliveryAttemptedVariantSerializer.serialize(
+            value
+          ),
+          type: "helm_conversion_delivery_attempted",
+        };
+      case "helm_conversion_branch_pushed":
+        return {
+          ...AuditLogEventHelmConversionBranchPushedVariantSerializer.serialize(value),
+          type: "helm_conversion_branch_pushed",
+        };
+      case "helm_conversion_pull_request_opened":
+        return {
+          ...AuditLogEventHelmConversionPullRequestOpenedVariantSerializer.serialize(
+            value
+          ),
+          type: "helm_conversion_pull_request_opened",
+        };
+      case "helm_conversion_delivery_failed":
+        return {
+          ...AuditLogEventHelmConversionDeliveryFailedVariantSerializer.serialize(value),
+          type: "helm_conversion_delivery_failed",
+        };
       case "bucket_created":
         return {
           ...AuditLogEventBucketCreatedVariantSerializer.serialize(value),
@@ -1377,6 +1698,36 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventCodeSessionActionVariantSerializer.serialize(value),
           type: "code_session_action",
+        };
+      case "argocd_connection_changed":
+        return {
+          ...AuditLogEventArgocdConnectionChangedVariantSerializer.serialize(value),
+          type: "argocd_connection_changed",
+        };
+      case "argocd_sync_requested":
+        return {
+          ...AuditLogEventArgocdSyncRequestedVariantSerializer.serialize(value),
+          type: "argocd_sync_requested",
+        };
+      case "argocd_auto_sync_paused":
+        return {
+          ...AuditLogEventArgocdAutoSyncPausedVariantSerializer.serialize(value),
+          type: "argocd_auto_sync_paused",
+        };
+      case "argocd_auto_sync_resumed":
+        return {
+          ...AuditLogEventArgocdAutoSyncResumedVariantSerializer.serialize(value),
+          type: "argocd_auto_sync_resumed",
+        };
+      case "argocd_revision_changed":
+        return {
+          ...AuditLogEventArgocdRevisionChangedVariantSerializer.serialize(value),
+          type: "argocd_revision_changed",
+        };
+      case "argocd_application_deleted":
+        return {
+          ...AuditLogEventArgocdApplicationDeletedVariantSerializer.serialize(value),
+          type: "argocd_application_deleted",
         };
       default:
         return value;

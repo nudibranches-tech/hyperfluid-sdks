@@ -135,6 +135,10 @@ public final class OrgFeature implements ToQueryParam {
     public static final OrgFeature RED_TEAM_ENABLED =
             new OrgFeature("red_team_enabled", Value.RED_TEAM_ENABLED);
 
+    /** The value {@code "helm_conversion_enabled"}. */
+    public static final OrgFeature HELM_CONVERSION_ENABLED =
+            new OrgFeature("helm_conversion_enabled", Value.HELM_CONVERSION_ENABLED);
+
     /** The value {@code "sftp_enabled"}. */
     public static final OrgFeature SFTP_ENABLED =
             new OrgFeature("sftp_enabled", Value.SFTP_ENABLED);
@@ -146,6 +150,10 @@ public final class OrgFeature implements ToQueryParam {
     /** The value {@code "transcription_models_enabled"}. */
     public static final OrgFeature TRANSCRIPTION_MODELS_ENABLED =
             new OrgFeature("transcription_models_enabled", Value.TRANSCRIPTION_MODELS_ENABLED);
+
+    /** The value {@code "argocd_enabled"}. */
+    public static final OrgFeature ARGOCD_ENABLED =
+            new OrgFeature("argocd_enabled", Value.ARGOCD_ENABLED);
 
     private static final Map<String, OrgFeature> constants =
             Map.ofEntries(
@@ -177,9 +185,11 @@ public final class OrgFeature implements ToQueryParam {
                     Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
                     Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED),
                     Map.entry("red_team_enabled", RED_TEAM_ENABLED),
+                    Map.entry("helm_conversion_enabled", HELM_CONVERSION_ENABLED),
                     Map.entry("sftp_enabled", SFTP_ENABLED),
                     Map.entry("virtual_desktops_enabled", VIRTUAL_DESKTOPS_ENABLED),
-                    Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED));
+                    Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
+                    Map.entry("argocd_enabled", ARGOCD_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -322,12 +332,16 @@ public final class OrgFeature implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code HELM_CONVERSION_ENABLED} constant. */
+        HELM_CONVERSION_ENABLED,
         /** The {@code SFTP_ENABLED} constant. */
         SFTP_ENABLED,
         /** The {@code VIRTUAL_DESKTOPS_ENABLED} constant. */
         VIRTUAL_DESKTOPS_ENABLED,
         /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
-        TRANSCRIPTION_MODELS_ENABLED
+        TRANSCRIPTION_MODELS_ENABLED,
+        /** The {@code ARGOCD_ENABLED} constant. */
+        ARGOCD_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -388,12 +402,16 @@ public final class OrgFeature implements ToQueryParam {
         RABBITMQ_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
+        /** The {@code HELM_CONVERSION_ENABLED} constant. */
+        HELM_CONVERSION_ENABLED,
         /** The {@code SFTP_ENABLED} constant. */
         SFTP_ENABLED,
         /** The {@code VIRTUAL_DESKTOPS_ENABLED} constant. */
         VIRTUAL_DESKTOPS_ENABLED,
         /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
         TRANSCRIPTION_MODELS_ENABLED,
+        /** The {@code ARGOCD_ENABLED} constant. */
+        ARGOCD_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

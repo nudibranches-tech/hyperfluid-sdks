@@ -147,6 +147,44 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>red_team_schedule_disabled</c></summary>
     public static AuditLogEventType RedTeamScheduleDisabled { get; } = new("red_team_schedule_disabled");
 
+    /// <summary><c>manifests_applied</c></summary>
+    public static AuditLogEventType ManifestsApplied { get; } = new("manifests_applied");
+
+    /// <summary><c>helm_conversion_repository_registered</c></summary>
+    public static AuditLogEventType HelmConversionRepositoryRegistered { get; } =
+        new("helm_conversion_repository_registered");
+
+    /// <summary><c>helm_conversion_repository_deleted</c></summary>
+    public static AuditLogEventType HelmConversionRepositoryDeleted { get; } =
+        new("helm_conversion_repository_deleted");
+
+    /// <summary><c>helm_conversion_pull_requests_consent</c></summary>
+    public static AuditLogEventType HelmConversionPullRequestsConsent { get; } =
+        new("helm_conversion_pull_requests_consent");
+
+    /// <summary><c>helm_conversion_settings_updated</c></summary>
+    public static AuditLogEventType HelmConversionSettingsUpdated { get; } = new("helm_conversion_settings_updated");
+
+    /// <summary><c>helm_conversion_run_started</c></summary>
+    public static AuditLogEventType HelmConversionRunStarted { get; } = new("helm_conversion_run_started");
+
+    /// <summary><c>helm_conversion_run_cancelled</c></summary>
+    public static AuditLogEventType HelmConversionRunCancelled { get; } = new("helm_conversion_run_cancelled");
+
+    /// <summary><c>helm_conversion_delivery_attempted</c></summary>
+    public static AuditLogEventType HelmConversionDeliveryAttempted { get; } =
+        new("helm_conversion_delivery_attempted");
+
+    /// <summary><c>helm_conversion_branch_pushed</c></summary>
+    public static AuditLogEventType HelmConversionBranchPushed { get; } = new("helm_conversion_branch_pushed");
+
+    /// <summary><c>helm_conversion_pull_request_opened</c></summary>
+    public static AuditLogEventType HelmConversionPullRequestOpened { get; } =
+        new("helm_conversion_pull_request_opened");
+
+    /// <summary><c>helm_conversion_delivery_failed</c></summary>
+    public static AuditLogEventType HelmConversionDeliveryFailed { get; } = new("helm_conversion_delivery_failed");
+
     /// <summary><c>bucket_created</c></summary>
     public static AuditLogEventType BucketCreated { get; } = new("bucket_created");
 
@@ -223,6 +261,24 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>code_session_action</c></summary>
     public static AuditLogEventType CodeSessionAction { get; } = new("code_session_action");
 
+    /// <summary><c>argocd_connection_changed</c></summary>
+    public static AuditLogEventType ArgocdConnectionChanged { get; } = new("argocd_connection_changed");
+
+    /// <summary><c>argocd_sync_requested</c></summary>
+    public static AuditLogEventType ArgocdSyncRequested { get; } = new("argocd_sync_requested");
+
+    /// <summary><c>argocd_auto_sync_paused</c></summary>
+    public static AuditLogEventType ArgocdAutoSyncPaused { get; } = new("argocd_auto_sync_paused");
+
+    /// <summary><c>argocd_auto_sync_resumed</c></summary>
+    public static AuditLogEventType ArgocdAutoSyncResumed { get; } = new("argocd_auto_sync_resumed");
+
+    /// <summary><c>argocd_revision_changed</c></summary>
+    public static AuditLogEventType ArgocdRevisionChanged { get; } = new("argocd_revision_changed");
+
+    /// <summary><c>argocd_application_deleted</c></summary>
+    public static AuditLogEventType ArgocdApplicationDeleted { get; } = new("argocd_application_deleted");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -271,6 +327,17 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "red_team_finding_handed_off"
                 or "red_team_settings_changed"
                 or "red_team_schedule_disabled"
+                or "manifests_applied"
+                or "helm_conversion_repository_registered"
+                or "helm_conversion_repository_deleted"
+                or "helm_conversion_pull_requests_consent"
+                or "helm_conversion_settings_updated"
+                or "helm_conversion_run_started"
+                or "helm_conversion_run_cancelled"
+                or "helm_conversion_delivery_attempted"
+                or "helm_conversion_branch_pushed"
+                or "helm_conversion_pull_request_opened"
+                or "helm_conversion_delivery_failed"
                 or "bucket_created"
                 or "bucket_object_lock_updated"
                 or "bucket_lifecycle_updated"
@@ -295,7 +362,13 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "approval_rule_changed"
                 or "temporary_grant_expired"
                 or "direct_access_change_bypassed_rule"
-                or "code_session_action";
+                or "code_session_action"
+                or "argocd_connection_changed"
+                or "argocd_sync_requested"
+                or "argocd_auto_sync_paused"
+                or "argocd_auto_sync_resumed"
+                or "argocd_revision_changed"
+                or "argocd_application_deleted";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -435,6 +508,39 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>red_team_schedule_disabled</c></summary>
         public const string RedTeamScheduleDisabled = "red_team_schedule_disabled";
 
+        /// <summary><c>manifests_applied</c></summary>
+        public const string ManifestsApplied = "manifests_applied";
+
+        /// <summary><c>helm_conversion_repository_registered</c></summary>
+        public const string HelmConversionRepositoryRegistered = "helm_conversion_repository_registered";
+
+        /// <summary><c>helm_conversion_repository_deleted</c></summary>
+        public const string HelmConversionRepositoryDeleted = "helm_conversion_repository_deleted";
+
+        /// <summary><c>helm_conversion_pull_requests_consent</c></summary>
+        public const string HelmConversionPullRequestsConsent = "helm_conversion_pull_requests_consent";
+
+        /// <summary><c>helm_conversion_settings_updated</c></summary>
+        public const string HelmConversionSettingsUpdated = "helm_conversion_settings_updated";
+
+        /// <summary><c>helm_conversion_run_started</c></summary>
+        public const string HelmConversionRunStarted = "helm_conversion_run_started";
+
+        /// <summary><c>helm_conversion_run_cancelled</c></summary>
+        public const string HelmConversionRunCancelled = "helm_conversion_run_cancelled";
+
+        /// <summary><c>helm_conversion_delivery_attempted</c></summary>
+        public const string HelmConversionDeliveryAttempted = "helm_conversion_delivery_attempted";
+
+        /// <summary><c>helm_conversion_branch_pushed</c></summary>
+        public const string HelmConversionBranchPushed = "helm_conversion_branch_pushed";
+
+        /// <summary><c>helm_conversion_pull_request_opened</c></summary>
+        public const string HelmConversionPullRequestOpened = "helm_conversion_pull_request_opened";
+
+        /// <summary><c>helm_conversion_delivery_failed</c></summary>
+        public const string HelmConversionDeliveryFailed = "helm_conversion_delivery_failed";
+
         /// <summary><c>bucket_created</c></summary>
         public const string BucketCreated = "bucket_created";
 
@@ -509,6 +615,24 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>code_session_action</c></summary>
         public const string CodeSessionAction = "code_session_action";
+
+        /// <summary><c>argocd_connection_changed</c></summary>
+        public const string ArgocdConnectionChanged = "argocd_connection_changed";
+
+        /// <summary><c>argocd_sync_requested</c></summary>
+        public const string ArgocdSyncRequested = "argocd_sync_requested";
+
+        /// <summary><c>argocd_auto_sync_paused</c></summary>
+        public const string ArgocdAutoSyncPaused = "argocd_auto_sync_paused";
+
+        /// <summary><c>argocd_auto_sync_resumed</c></summary>
+        public const string ArgocdAutoSyncResumed = "argocd_auto_sync_resumed";
+
+        /// <summary><c>argocd_revision_changed</c></summary>
+        public const string ArgocdRevisionChanged = "argocd_revision_changed";
+
+        /// <summary><c>argocd_application_deleted</c></summary>
+        public const string ArgocdApplicationDeleted = "argocd_application_deleted";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

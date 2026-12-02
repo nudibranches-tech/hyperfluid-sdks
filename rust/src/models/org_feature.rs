@@ -42,9 +42,11 @@ pub enum OrgFeature {
     AiGatewayEnabled,
     RabbitmqEnabled,
     RedTeamEnabled,
+    HelmConversionEnabled,
     SftpEnabled,
     VirtualDesktopsEnabled,
     TranscriptionModelsEnabled,
+    ArgocdEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -82,9 +84,11 @@ impl OrgFeature {
             Self::AiGatewayEnabled => "ai_gateway_enabled",
             Self::RabbitmqEnabled => "rabbitmq_enabled",
             Self::RedTeamEnabled => "red_team_enabled",
+            Self::HelmConversionEnabled => "helm_conversion_enabled",
             Self::SftpEnabled => "sftp_enabled",
             Self::VirtualDesktopsEnabled => "virtual_desktops_enabled",
             Self::TranscriptionModelsEnabled => "transcription_models_enabled",
+            Self::ArgocdEnabled => "argocd_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -121,9 +125,11 @@ impl From<&str> for OrgFeature {
             "ai_gateway_enabled" => Self::AiGatewayEnabled,
             "rabbitmq_enabled" => Self::RabbitmqEnabled,
             "red_team_enabled" => Self::RedTeamEnabled,
+            "helm_conversion_enabled" => Self::HelmConversionEnabled,
             "sftp_enabled" => Self::SftpEnabled,
             "virtual_desktops_enabled" => Self::VirtualDesktopsEnabled,
             "transcription_models_enabled" => Self::TranscriptionModelsEnabled,
+            "argocd_enabled" => Self::ArgocdEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

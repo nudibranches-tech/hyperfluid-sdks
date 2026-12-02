@@ -1,0 +1,19 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using Hyperfluid.Models;
+
+namespace Hyperfluid;
+
+/// <summary>Query and header parameters of <see cref="ArgoCdApplicationsApi.DeleteAsync"/>.</summary>
+public sealed record ArgoCdApplicationsDeleteOptions
+{
+    /// <summary>
+    /// Delete what the application deployed too. Without it, the resources
+    /// stay and only the Argo CD application goes.
+    /// </summary>
+    public bool? Cascade { get; init; }
+}

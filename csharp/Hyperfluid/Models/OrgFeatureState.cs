@@ -29,6 +29,15 @@ public sealed partial record OrgFeatureState
     [JsonPropertyName("feature")]
     public required OrgFeature Feature { get; init; }
 
+    /// <summary>
+    /// Whether the organization may ask for the product through an access
+    /// request (ADR-0077): false for a product only a platform admin turns on
+    /// from the cockpit, or one that needs such a product the org lacks. The
+    /// console shows no request form and no locked entry for it.
+    /// </summary>
+    [JsonPropertyName("requestable")]
+    public required bool Requestable { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -41,6 +50,7 @@ public sealed partial record OrgFeatureState
         && global::Hyperfluid.Equality.Equal(Available, other.Available)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Feature, other.Feature)
+        && global::Hyperfluid.Equality.Equal(Requestable, other.Requestable)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -50,6 +60,7 @@ public sealed partial record OrgFeatureState
         hash.Add(global::Hyperfluid.Equality.Hash(Available));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Feature));
+        hash.Add(global::Hyperfluid.Equality.Hash(Requestable));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

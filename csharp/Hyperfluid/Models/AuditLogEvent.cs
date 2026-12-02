@@ -614,6 +614,159 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventRedTeamScheduleDisabledVariant value) =>
         new RedTeamScheduleDisabled(value);
 
+    /// <summary>The <c>manifests_applied</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ManifestsApplied(AuditLogEventManifestsAppliedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "manifests_applied";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManifestsApplied"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventManifestsAppliedVariant value) =>
+        new ManifestsApplied(value);
+
+    /// <summary>The <c>helm_conversion_repository_registered</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionRepositoryRegistered(
+        AuditLogEventHelmConversionRepositoryRegisteredVariant Value
+    ) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_repository_registered";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionRepositoryRegistered"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionRepositoryRegisteredVariant value) =>
+        new HelmConversionRepositoryRegistered(value);
+
+    /// <summary>The <c>helm_conversion_repository_deleted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionRepositoryDeleted(AuditLogEventHelmConversionRepositoryDeletedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_repository_deleted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionRepositoryDeleted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionRepositoryDeletedVariant value) =>
+        new HelmConversionRepositoryDeleted(value);
+
+    /// <summary>The <c>helm_conversion_pull_requests_consent</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionPullRequestsConsent(AuditLogEventHelmConversionPullRequestsConsentVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_pull_requests_consent";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionPullRequestsConsent"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionPullRequestsConsentVariant value) =>
+        new HelmConversionPullRequestsConsent(value);
+
+    /// <summary>The <c>helm_conversion_settings_updated</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionSettingsUpdated(AuditLogEventHelmConversionSettingsUpdatedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_settings_updated";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionSettingsUpdated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionSettingsUpdatedVariant value) =>
+        new HelmConversionSettingsUpdated(value);
+
+    /// <summary>The <c>helm_conversion_run_started</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionRunStarted(AuditLogEventHelmConversionRunStartedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_run_started";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionRunStarted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionRunStartedVariant value) =>
+        new HelmConversionRunStarted(value);
+
+    /// <summary>The <c>helm_conversion_run_cancelled</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionRunCancelled(AuditLogEventHelmConversionRunCancelledVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_run_cancelled";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionRunCancelled"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionRunCancelledVariant value) =>
+        new HelmConversionRunCancelled(value);
+
+    /// <summary>The <c>helm_conversion_delivery_attempted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionDeliveryAttempted(AuditLogEventHelmConversionDeliveryAttemptedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_delivery_attempted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionDeliveryAttempted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionDeliveryAttemptedVariant value) =>
+        new HelmConversionDeliveryAttempted(value);
+
+    /// <summary>The <c>helm_conversion_branch_pushed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionBranchPushed(AuditLogEventHelmConversionBranchPushedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_branch_pushed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionBranchPushed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionBranchPushedVariant value) =>
+        new HelmConversionBranchPushed(value);
+
+    /// <summary>The <c>helm_conversion_pull_request_opened</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionPullRequestOpened(AuditLogEventHelmConversionPullRequestOpenedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_pull_request_opened";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionPullRequestOpened"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionPullRequestOpenedVariant value) =>
+        new HelmConversionPullRequestOpened(value);
+
+    /// <summary>The <c>helm_conversion_delivery_failed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record HelmConversionDeliveryFailed(AuditLogEventHelmConversionDeliveryFailedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "helm_conversion_delivery_failed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HelmConversionDeliveryFailed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventHelmConversionDeliveryFailedVariant value) =>
+        new HelmConversionDeliveryFailed(value);
+
     /// <summary>The <c>bucket_created</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record BucketCreated(AuditLogEventBucketCreatedVariant Value) : AuditLogEvent
@@ -940,6 +1093,84 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventCodeSessionActionVariant value) =>
         new CodeSessionAction(value);
 
+    /// <summary>The <c>argocd_connection_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArgocdConnectionChanged(AuditLogEventArgocdConnectionChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "argocd_connection_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArgocdConnectionChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArgocdConnectionChangedVariant value) =>
+        new ArgocdConnectionChanged(value);
+
+    /// <summary>The <c>argocd_sync_requested</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArgocdSyncRequested(AuditLogEventArgocdSyncRequestedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "argocd_sync_requested";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArgocdSyncRequested"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArgocdSyncRequestedVariant value) =>
+        new ArgocdSyncRequested(value);
+
+    /// <summary>The <c>argocd_auto_sync_paused</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArgocdAutoSyncPaused(AuditLogEventArgocdAutoSyncPausedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "argocd_auto_sync_paused";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArgocdAutoSyncPaused"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArgocdAutoSyncPausedVariant value) =>
+        new ArgocdAutoSyncPaused(value);
+
+    /// <summary>The <c>argocd_auto_sync_resumed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArgocdAutoSyncResumed(AuditLogEventArgocdAutoSyncResumedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "argocd_auto_sync_resumed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArgocdAutoSyncResumed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArgocdAutoSyncResumedVariant value) =>
+        new ArgocdAutoSyncResumed(value);
+
+    /// <summary>The <c>argocd_revision_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArgocdRevisionChanged(AuditLogEventArgocdRevisionChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "argocd_revision_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArgocdRevisionChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArgocdRevisionChangedVariant value) =>
+        new ArgocdRevisionChanged(value);
+
+    /// <summary>The <c>argocd_application_deleted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "argocd_application_deleted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ArgocdApplicationDeleted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventArgocdApplicationDeletedVariant value) =>
+        new ArgocdApplicationDeleted(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -1103,6 +1334,39 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "red_team_schedule_disabled" => new AuditLogEvent.RedTeamScheduleDisabled(
                 Json.Deserialize<AuditLogEventRedTeamScheduleDisabledVariant>(root, options)
             ),
+            "manifests_applied" => new AuditLogEvent.ManifestsApplied(
+                Json.Deserialize<AuditLogEventManifestsAppliedVariant>(root, options)
+            ),
+            "helm_conversion_repository_registered" => new AuditLogEvent.HelmConversionRepositoryRegistered(
+                Json.Deserialize<AuditLogEventHelmConversionRepositoryRegisteredVariant>(root, options)
+            ),
+            "helm_conversion_repository_deleted" => new AuditLogEvent.HelmConversionRepositoryDeleted(
+                Json.Deserialize<AuditLogEventHelmConversionRepositoryDeletedVariant>(root, options)
+            ),
+            "helm_conversion_pull_requests_consent" => new AuditLogEvent.HelmConversionPullRequestsConsent(
+                Json.Deserialize<AuditLogEventHelmConversionPullRequestsConsentVariant>(root, options)
+            ),
+            "helm_conversion_settings_updated" => new AuditLogEvent.HelmConversionSettingsUpdated(
+                Json.Deserialize<AuditLogEventHelmConversionSettingsUpdatedVariant>(root, options)
+            ),
+            "helm_conversion_run_started" => new AuditLogEvent.HelmConversionRunStarted(
+                Json.Deserialize<AuditLogEventHelmConversionRunStartedVariant>(root, options)
+            ),
+            "helm_conversion_run_cancelled" => new AuditLogEvent.HelmConversionRunCancelled(
+                Json.Deserialize<AuditLogEventHelmConversionRunCancelledVariant>(root, options)
+            ),
+            "helm_conversion_delivery_attempted" => new AuditLogEvent.HelmConversionDeliveryAttempted(
+                Json.Deserialize<AuditLogEventHelmConversionDeliveryAttemptedVariant>(root, options)
+            ),
+            "helm_conversion_branch_pushed" => new AuditLogEvent.HelmConversionBranchPushed(
+                Json.Deserialize<AuditLogEventHelmConversionBranchPushedVariant>(root, options)
+            ),
+            "helm_conversion_pull_request_opened" => new AuditLogEvent.HelmConversionPullRequestOpened(
+                Json.Deserialize<AuditLogEventHelmConversionPullRequestOpenedVariant>(root, options)
+            ),
+            "helm_conversion_delivery_failed" => new AuditLogEvent.HelmConversionDeliveryFailed(
+                Json.Deserialize<AuditLogEventHelmConversionDeliveryFailedVariant>(root, options)
+            ),
             "bucket_created" => new AuditLogEvent.BucketCreated(
                 Json.Deserialize<AuditLogEventBucketCreatedVariant>(root, options)
             ),
@@ -1177,6 +1441,24 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "code_session_action" => new AuditLogEvent.CodeSessionAction(
                 Json.Deserialize<AuditLogEventCodeSessionActionVariant>(root, options)
+            ),
+            "argocd_connection_changed" => new AuditLogEvent.ArgocdConnectionChanged(
+                Json.Deserialize<AuditLogEventArgocdConnectionChangedVariant>(root, options)
+            ),
+            "argocd_sync_requested" => new AuditLogEvent.ArgocdSyncRequested(
+                Json.Deserialize<AuditLogEventArgocdSyncRequestedVariant>(root, options)
+            ),
+            "argocd_auto_sync_paused" => new AuditLogEvent.ArgocdAutoSyncPaused(
+                Json.Deserialize<AuditLogEventArgocdAutoSyncPausedVariant>(root, options)
+            ),
+            "argocd_auto_sync_resumed" => new AuditLogEvent.ArgocdAutoSyncResumed(
+                Json.Deserialize<AuditLogEventArgocdAutoSyncResumedVariant>(root, options)
+            ),
+            "argocd_revision_changed" => new AuditLogEvent.ArgocdRevisionChanged(
+                Json.Deserialize<AuditLogEventArgocdRevisionChangedVariant>(root, options)
+            ),
+            "argocd_application_deleted" => new AuditLogEvent.ArgocdApplicationDeleted(
+                Json.Deserialize<AuditLogEventArgocdApplicationDeletedVariant>(root, options)
             ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
@@ -1327,6 +1609,39 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.RedTeamScheduleDisabled variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.ManifestsApplied variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionRepositoryRegistered variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionRepositoryDeleted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionPullRequestsConsent variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionSettingsUpdated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionRunStarted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionRunCancelled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionDeliveryAttempted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionBranchPushed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionPullRequestOpened variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.HelmConversionDeliveryFailed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.BucketCreated variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
@@ -1400,6 +1715,24 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.CodeSessionAction variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ArgocdConnectionChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ArgocdSyncRequested variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ArgocdAutoSyncPaused variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ArgocdAutoSyncResumed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ArgocdRevisionChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ArgocdApplicationDeleted variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

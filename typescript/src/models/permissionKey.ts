@@ -233,6 +233,9 @@ export const PermissionKey = {
   RedTeamFindingsRead: "red_team:findings_read",
   RedTeamTriage: "red_team:triage",
   RedTeamManage: "red_team:manage",
+  HelmConversionRead: "helm_conversion:read",
+  HelmConversionRun: "helm_conversion:run",
+  HelmConversionManage: "helm_conversion:manage",
   SqlEngineTableDescribe: "sql_engine_table:describe",
   SqlEngineTableSelect: "sql_engine_table:select",
   SqlEngineTableInsert: "sql_engine_table:insert",
@@ -242,6 +245,9 @@ export const PermissionKey = {
   SqlEngineTableAlter: "sql_engine_table:alter",
   SqlEngineTableCreate: "sql_engine_table:create",
   SqlEngineTableDrop: "sql_engine_table:drop",
+  ArgocdRead: "argocd:read",
+  ArgocdOperate: "argocd:operate",
+  ArgocdDelete: "argocd:delete",
 } as const;
 export type PermissionKey = (typeof PermissionKey)[keyof typeof PermissionKey];
 

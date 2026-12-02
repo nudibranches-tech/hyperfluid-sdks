@@ -34,6 +34,9 @@ public final class OrgFeatureState {
     @JsonProperty("feature")
     private OrgFeature feature;
 
+    @JsonProperty("requestable")
+    private Boolean requestable;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private OrgFeatureState() {}
@@ -42,6 +45,7 @@ public final class OrgFeatureState {
         this.available = builder.available;
         this.enabled = builder.enabled;
         this.feature = builder.feature;
+        this.requestable = builder.requestable;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -64,6 +68,7 @@ public final class OrgFeatureState {
         builder.available = available;
         builder.enabled = enabled;
         builder.feature = feature;
+        builder.requestable = requestable;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -99,6 +104,17 @@ public final class OrgFeatureState {
     }
 
     /**
+     * Whether the organization may ask for the product through an access request (ADR-0077): false
+     * for a product only a platform admin turns on from the cockpit, or one that needs such a
+     * product the org lacks. The console shows no request form and no locked entry for it.
+     *
+     * @return the value, never null
+     */
+    public Boolean requestable() {
+        return Utils.required(requestable, "requestable");
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -129,12 +145,13 @@ public final class OrgFeatureState {
         return Objects.equals(available, that.available)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(feature, that.feature)
+                && Objects.equals(requestable, that.requestable)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(available, enabled, feature, additionalProperties);
+        return Objects.hash(available, enabled, feature, requestable, additionalProperties);
     }
 
     @Override
@@ -146,6 +163,8 @@ public final class OrgFeatureState {
                 + enabled
                 + ", feature="
                 + feature
+                + ", requestable="
+                + requestable
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -156,6 +175,7 @@ public final class OrgFeatureState {
         private Boolean available;
         private Boolean enabled;
         private OrgFeature feature;
+        private Boolean requestable;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -193,6 +213,20 @@ public final class OrgFeatureState {
          */
         public Builder feature(OrgFeature feature) {
             this.feature = feature;
+            return this;
+        }
+
+        /**
+         * Whether the organization may ask for the product through an access request (ADR-0077):
+         * false for a product only a platform admin turns on from the cockpit, or one that needs
+         * such a product the org lacks. The console shows no request form and no locked entry for
+         * it.
+         *
+         * @param requestable the value
+         * @return this builder
+         */
+        public Builder requestable(Boolean requestable) {
+            this.requestable = requestable;
             return this;
         }
 
@@ -240,6 +274,7 @@ public final class OrgFeatureState {
             Utils.checkRequired(available, "available");
             Utils.checkRequired(enabled, "enabled");
             Utils.checkRequired(feature, "feature");
+            Utils.checkRequired(requestable, "requestable");
             return new OrgFeatureState(this);
         }
     }

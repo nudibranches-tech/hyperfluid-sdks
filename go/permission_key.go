@@ -243,6 +243,9 @@ const (
 	PermissionKeyRedTeamFindingsRead             PermissionKey = "red_team:findings_read"
 	PermissionKeyRedTeamTriage                   PermissionKey = "red_team:triage"
 	PermissionKeyRedTeamManage                   PermissionKey = "red_team:manage"
+	PermissionKeyHelmConversionRead              PermissionKey = "helm_conversion:read"
+	PermissionKeyHelmConversionRun               PermissionKey = "helm_conversion:run"
+	PermissionKeyHelmConversionManage            PermissionKey = "helm_conversion:manage"
 	PermissionKeySQLEngineTableDescribe          PermissionKey = "sql_engine_table:describe"
 	PermissionKeySQLEngineTableSelect            PermissionKey = "sql_engine_table:select"
 	PermissionKeySQLEngineTableInsert            PermissionKey = "sql_engine_table:insert"
@@ -252,6 +255,9 @@ const (
 	PermissionKeySQLEngineTableAlter             PermissionKey = "sql_engine_table:alter"
 	PermissionKeySQLEngineTableCreate            PermissionKey = "sql_engine_table:create"
 	PermissionKeySQLEngineTableDrop              PermissionKey = "sql_engine_table:drop"
+	PermissionKeyArgocdRead                      PermissionKey = "argocd:read"
+	PermissionKeyArgocdOperate                   PermissionKey = "argocd:operate"
+	PermissionKeyArgocdDelete                    PermissionKey = "argocd:delete"
 )
 
 // AllPermissionKeyValues lists every PermissionKey value known to this SDK version.
@@ -487,6 +493,9 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyRedTeamFindingsRead,
 	PermissionKeyRedTeamTriage,
 	PermissionKeyRedTeamManage,
+	PermissionKeyHelmConversionRead,
+	PermissionKeyHelmConversionRun,
+	PermissionKeyHelmConversionManage,
 	PermissionKeySQLEngineTableDescribe,
 	PermissionKeySQLEngineTableSelect,
 	PermissionKeySQLEngineTableInsert,
@@ -496,6 +505,9 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeySQLEngineTableAlter,
 	PermissionKeySQLEngineTableCreate,
 	PermissionKeySQLEngineTableDrop,
+	PermissionKeyArgocdRead,
+	PermissionKeyArgocdOperate,
+	PermissionKeyArgocdDelete,
 }
 
 // String returns the wire representation of the value.

@@ -245,6 +245,10 @@ export type { AppliedProposal } from "./appliedProposal.js";
 export { AppliedProposalSerializer } from "./appliedProposal.js";
 export type { ApplyApprovalPresetResponse } from "./applyApprovalPresetResponse.js";
 export { ApplyApprovalPresetResponseSerializer } from "./applyApprovalPresetResponse.js";
+export type { ApplyManifestsRequest } from "./applyManifestsRequest.js";
+export { ApplyManifestsRequestSerializer } from "./applyManifestsRequest.js";
+export type { ApplyManifestsResponse } from "./applyManifestsResponse.js";
+export { ApplyManifestsResponseSerializer } from "./applyManifestsResponse.js";
 export type { ApplyOntologyProposalRequest } from "./applyOntologyProposalRequest.js";
 export { ApplyOntologyProposalRequestSerializer } from "./applyOntologyProposalRequest.js";
 export { ApprovalKind, ApprovalKindSerializer } from "./approvalKind.js";
@@ -274,6 +278,135 @@ export {
   ArchiveOperationType,
   ArchiveOperationTypeSerializer,
 } from "./archiveOperationType.js";
+export type { ArgocdApplicationDeletedLog } from "./argocdApplicationDeletedLog.js";
+export { ArgocdApplicationDeletedLogSerializer } from "./argocdApplicationDeletedLog.js";
+export type { ArgocdApplicationDetail } from "./argocdApplicationDetail.js";
+export { ArgocdApplicationDetailSerializer } from "./argocdApplicationDetail.js";
+export type { ArgocdApplicationListResponse } from "./argocdApplicationListResponse.js";
+export { ArgocdApplicationListResponseSerializer } from "./argocdApplicationListResponse.js";
+export type { ArgocdApplicationSummary } from "./argocdApplicationSummary.js";
+export { ArgocdApplicationSummarySerializer } from "./argocdApplicationSummary.js";
+export type { ArgocdAutoSync } from "./argocdAutoSync.js";
+export { ArgocdAutoSyncSerializer } from "./argocdAutoSync.js";
+export type { ArgocdAutoSyncPausedLog } from "./argocdAutoSyncPausedLog.js";
+export { ArgocdAutoSyncPausedLogSerializer } from "./argocdAutoSyncPausedLog.js";
+export type { ArgocdAutoSyncResumedLog } from "./argocdAutoSyncResumedLog.js";
+export { ArgocdAutoSyncResumedLogSerializer } from "./argocdAutoSyncResumedLog.js";
+export {
+  ArgocdAutoSyncState,
+  ArgocdAutoSyncStateSerializer,
+} from "./argocdAutoSyncState.js";
+export type { ArgocdChangeRevisionRequest } from "./argocdChangeRevisionRequest.js";
+export { ArgocdChangeRevisionRequestSerializer } from "./argocdChangeRevisionRequest.js";
+export {
+  ArgocdConnectionAction,
+  ArgocdConnectionActionSerializer,
+} from "./argocdConnectionAction.js";
+export type { ArgocdConnectionChangedLog } from "./argocdConnectionChangedLog.js";
+export { ArgocdConnectionChangedLogSerializer } from "./argocdConnectionChangedLog.js";
+export type { ArgocdConnectionResponse } from "./argocdConnectionResponse.js";
+export { ArgocdConnectionResponseSerializer } from "./argocdConnectionResponse.js";
+export type { ArgocdConnectionSummary } from "./argocdConnectionSummary.js";
+export { ArgocdConnectionSummarySerializer } from "./argocdConnectionSummary.js";
+export type { ArgocdConnectionTestResponse } from "./argocdConnectionTestResponse.js";
+export { ArgocdConnectionTestResponseSerializer } from "./argocdConnectionTestResponse.js";
+export type { ArgocdCounters } from "./argocdCounters.js";
+export { ArgocdCountersSerializer } from "./argocdCounters.js";
+export type { ArgocdDeployedContainerApp } from "./argocdDeployedContainerApp.js";
+export { ArgocdDeployedContainerAppSerializer } from "./argocdDeployedContainerApp.js";
+export { ArgocdErrorCode, ArgocdErrorCodeSerializer } from "./argocdErrorCode.js";
+export type { ArgocdFieldChange } from "./argocdFieldChange.js";
+export { ArgocdFieldChangeSerializer } from "./argocdFieldChange.js";
+export {
+  ArgocdGeneratorKind,
+  ArgocdGeneratorKindSerializer,
+} from "./argocdGeneratorKind.js";
+export {
+  ArgocdHealthStatus,
+  ArgocdHealthStatusSerializer,
+} from "./argocdHealthStatus.js";
+export type { ArgocdLastSync } from "./argocdLastSync.js";
+export { ArgocdLastSyncSerializer } from "./argocdLastSync.js";
+export type { ArgocdLiveDiffResponse } from "./argocdLiveDiffResponse.js";
+export { ArgocdLiveDiffResponseSerializer } from "./argocdLiveDiffResponse.js";
+export type { ArgocdNotice } from "./argocdNotice.js";
+export { ArgocdNoticeSerializer } from "./argocdNotice.js";
+export type { ArgocdNoticeAutoSyncReenabledOutsideVariant } from "./argocdNoticeAutoSyncReenabledOutsideVariant.js";
+export { ArgocdNoticeAutoSyncReenabledOutsideVariantSerializer } from "./argocdNoticeAutoSyncReenabledOutsideVariant.js";
+export type { ArgocdNoticePausedOutsideHyperfluidVariant } from "./argocdNoticePausedOutsideHyperfluidVariant.js";
+export { ArgocdNoticePausedOutsideHyperfluidVariantSerializer } from "./argocdNoticePausedOutsideHyperfluidVariant.js";
+export type { ArgocdNoticeRevisionRevertedVariant } from "./argocdNoticeRevisionRevertedVariant.js";
+export { ArgocdNoticeRevisionRevertedVariantSerializer } from "./argocdNoticeRevisionRevertedVariant.js";
+export type { ArgocdNoticeSyncDeferredVariant } from "./argocdNoticeSyncDeferredVariant.js";
+export { ArgocdNoticeSyncDeferredVariantSerializer } from "./argocdNoticeSyncDeferredVariant.js";
+export type { ArgocdOpenRecord } from "./argocdOpenRecord.js";
+export { ArgocdOpenRecordSerializer } from "./argocdOpenRecord.js";
+export {
+  ArgocdOpenRecordKind,
+  ArgocdOpenRecordKindSerializer,
+} from "./argocdOpenRecordKind.js";
+export type { ArgocdOperationInfo } from "./argocdOperationInfo.js";
+export { ArgocdOperationInfoSerializer } from "./argocdOperationInfo.js";
+export {
+  ArgocdOperationPhase,
+  ArgocdOperationPhaseSerializer,
+} from "./argocdOperationPhase.js";
+export type { ArgocdOrigin } from "./argocdOrigin.js";
+export { ArgocdOriginSerializer } from "./argocdOrigin.js";
+export type { ArgocdOriginAppOfAppsVariant } from "./argocdOriginAppOfAppsVariant.js";
+export { ArgocdOriginAppOfAppsVariantSerializer } from "./argocdOriginAppOfAppsVariant.js";
+export type { ArgocdOriginApplicationSetVariant } from "./argocdOriginApplicationSetVariant.js";
+export { ArgocdOriginApplicationSetVariantSerializer } from "./argocdOriginApplicationSetVariant.js";
+export type { ArgocdOriginStandaloneVariant } from "./argocdOriginStandaloneVariant.js";
+export { ArgocdOriginStandaloneVariantSerializer } from "./argocdOriginStandaloneVariant.js";
+export type { ArgocdPauseInfo } from "./argocdPauseInfo.js";
+export { ArgocdPauseInfoSerializer } from "./argocdPauseInfo.js";
+export type { ArgocdPauseRequest } from "./argocdPauseRequest.js";
+export { ArgocdPauseRequestSerializer } from "./argocdPauseRequest.js";
+export type { ArgocdProjectWarning } from "./argocdProjectWarning.js";
+export { ArgocdProjectWarningSerializer } from "./argocdProjectWarning.js";
+export type { ArgocdProjectWarningClusterResourcesAllowedVariant } from "./argocdProjectWarningClusterResourcesAllowedVariant.js";
+export { ArgocdProjectWarningClusterResourcesAllowedVariantSerializer } from "./argocdProjectWarningClusterResourcesAllowedVariant.js";
+export type { ArgocdProjectWarningDestinationOutsideEnvironmentsVariant } from "./argocdProjectWarningDestinationOutsideEnvironmentsVariant.js";
+export { ArgocdProjectWarningDestinationOutsideEnvironmentsVariantSerializer } from "./argocdProjectWarningDestinationOutsideEnvironmentsVariant.js";
+export type { ArgocdProjectWarningProjectUnreadableVariant } from "./argocdProjectWarningProjectUnreadableVariant.js";
+export { ArgocdProjectWarningProjectUnreadableVariantSerializer } from "./argocdProjectWarningProjectUnreadableVariant.js";
+export {
+  ArgocdReadOnlyReason,
+  ArgocdReadOnlyReasonSerializer,
+} from "./argocdReadOnlyReason.js";
+export type { ArgocdRefreshRequest } from "./argocdRefreshRequest.js";
+export { ArgocdRefreshRequestSerializer } from "./argocdRefreshRequest.js";
+export type { ArgocdResourceDiff } from "./argocdResourceDiff.js";
+export { ArgocdResourceDiffSerializer } from "./argocdResourceDiff.js";
+export type { ArgocdResumeRequest } from "./argocdResumeRequest.js";
+export { ArgocdResumeRequestSerializer } from "./argocdResumeRequest.js";
+export type { ArgocdRevisionChangedLog } from "./argocdRevisionChangedLog.js";
+export { ArgocdRevisionChangedLogSerializer } from "./argocdRevisionChangedLog.js";
+export {
+  ArgocdRevisionLockedReason,
+  ArgocdRevisionLockedReasonSerializer,
+} from "./argocdRevisionLockedReason.js";
+export type { ArgocdRevisionOptionsResponse } from "./argocdRevisionOptionsResponse.js";
+export { ArgocdRevisionOptionsResponseSerializer } from "./argocdRevisionOptionsResponse.js";
+export type { ArgocdRevisionOverride } from "./argocdRevisionOverride.js";
+export { ArgocdRevisionOverrideSerializer } from "./argocdRevisionOverride.js";
+export type { ArgocdSourceInfo } from "./argocdSourceInfo.js";
+export { ArgocdSourceInfoSerializer } from "./argocdSourceInfo.js";
+export { ArgocdSourceKind, ArgocdSourceKindSerializer } from "./argocdSourceKind.js";
+export type { ArgocdSyncRequest } from "./argocdSyncRequest.js";
+export { ArgocdSyncRequestSerializer } from "./argocdSyncRequest.js";
+export type { ArgocdSyncRequestedLog } from "./argocdSyncRequestedLog.js";
+export { ArgocdSyncRequestedLogSerializer } from "./argocdSyncRequestedLog.js";
+export { ArgocdSyncStatus, ArgocdSyncStatusSerializer } from "./argocdSyncStatus.js";
+export {
+  ArgocdUnresolvedReason,
+  ArgocdUnresolvedReasonSerializer,
+} from "./argocdUnresolvedReason.js";
+export {
+  ArgocdVersionWarning,
+  ArgocdVersionWarningSerializer,
+} from "./argocdVersionWarning.js";
 export type { AskAiAgentRequest } from "./askAiAgentRequest.js";
 export { AskAiAgentRequestSerializer } from "./askAiAgentRequest.js";
 export type { AskAiAgentResponse } from "./askAiAgentResponse.js";
@@ -356,6 +489,18 @@ export type { AuditLogEventAiAgentMatrixReloginRequestedVariant } from "./auditL
 export { AuditLogEventAiAgentMatrixReloginRequestedVariantSerializer } from "./auditLogEventAiAgentMatrixReloginRequestedVariant.js";
 export type { AuditLogEventApprovalRuleChangedVariant } from "./auditLogEventApprovalRuleChangedVariant.js";
 export { AuditLogEventApprovalRuleChangedVariantSerializer } from "./auditLogEventApprovalRuleChangedVariant.js";
+export type { AuditLogEventArgocdApplicationDeletedVariant } from "./auditLogEventArgocdApplicationDeletedVariant.js";
+export { AuditLogEventArgocdApplicationDeletedVariantSerializer } from "./auditLogEventArgocdApplicationDeletedVariant.js";
+export type { AuditLogEventArgocdAutoSyncPausedVariant } from "./auditLogEventArgocdAutoSyncPausedVariant.js";
+export { AuditLogEventArgocdAutoSyncPausedVariantSerializer } from "./auditLogEventArgocdAutoSyncPausedVariant.js";
+export type { AuditLogEventArgocdAutoSyncResumedVariant } from "./auditLogEventArgocdAutoSyncResumedVariant.js";
+export { AuditLogEventArgocdAutoSyncResumedVariantSerializer } from "./auditLogEventArgocdAutoSyncResumedVariant.js";
+export type { AuditLogEventArgocdConnectionChangedVariant } from "./auditLogEventArgocdConnectionChangedVariant.js";
+export { AuditLogEventArgocdConnectionChangedVariantSerializer } from "./auditLogEventArgocdConnectionChangedVariant.js";
+export type { AuditLogEventArgocdRevisionChangedVariant } from "./auditLogEventArgocdRevisionChangedVariant.js";
+export { AuditLogEventArgocdRevisionChangedVariantSerializer } from "./auditLogEventArgocdRevisionChangedVariant.js";
+export type { AuditLogEventArgocdSyncRequestedVariant } from "./auditLogEventArgocdSyncRequestedVariant.js";
+export { AuditLogEventArgocdSyncRequestedVariantSerializer } from "./auditLogEventArgocdSyncRequestedVariant.js";
 export type { AuditLogEventAuthzBreakGlassUsedVariant } from "./auditLogEventAuthzBreakGlassUsedVariant.js";
 export { AuditLogEventAuthzBreakGlassUsedVariantSerializer } from "./auditLogEventAuthzBreakGlassUsedVariant.js";
 export type { AuditLogEventAuthzOrganizationPolicyRevokedVariant } from "./auditLogEventAuthzOrganizationPolicyRevokedVariant.js";
@@ -376,8 +521,30 @@ export type { AuditLogEventDataDockOpaEvaluationVariant } from "./auditLogEventD
 export { AuditLogEventDataDockOpaEvaluationVariantSerializer } from "./auditLogEventDataDockOpaEvaluationVariant.js";
 export type { AuditLogEventDirectAccessChangeBypassedRuleVariant } from "./auditLogEventDirectAccessChangeBypassedRuleVariant.js";
 export { AuditLogEventDirectAccessChangeBypassedRuleVariantSerializer } from "./auditLogEventDirectAccessChangeBypassedRuleVariant.js";
+export type { AuditLogEventHelmConversionBranchPushedVariant } from "./auditLogEventHelmConversionBranchPushedVariant.js";
+export { AuditLogEventHelmConversionBranchPushedVariantSerializer } from "./auditLogEventHelmConversionBranchPushedVariant.js";
+export type { AuditLogEventHelmConversionDeliveryAttemptedVariant } from "./auditLogEventHelmConversionDeliveryAttemptedVariant.js";
+export { AuditLogEventHelmConversionDeliveryAttemptedVariantSerializer } from "./auditLogEventHelmConversionDeliveryAttemptedVariant.js";
+export type { AuditLogEventHelmConversionDeliveryFailedVariant } from "./auditLogEventHelmConversionDeliveryFailedVariant.js";
+export { AuditLogEventHelmConversionDeliveryFailedVariantSerializer } from "./auditLogEventHelmConversionDeliveryFailedVariant.js";
+export type { AuditLogEventHelmConversionPullRequestOpenedVariant } from "./auditLogEventHelmConversionPullRequestOpenedVariant.js";
+export { AuditLogEventHelmConversionPullRequestOpenedVariantSerializer } from "./auditLogEventHelmConversionPullRequestOpenedVariant.js";
+export type { AuditLogEventHelmConversionPullRequestsConsentVariant } from "./auditLogEventHelmConversionPullRequestsConsentVariant.js";
+export { AuditLogEventHelmConversionPullRequestsConsentVariantSerializer } from "./auditLogEventHelmConversionPullRequestsConsentVariant.js";
+export type { AuditLogEventHelmConversionRepositoryDeletedVariant } from "./auditLogEventHelmConversionRepositoryDeletedVariant.js";
+export { AuditLogEventHelmConversionRepositoryDeletedVariantSerializer } from "./auditLogEventHelmConversionRepositoryDeletedVariant.js";
+export type { AuditLogEventHelmConversionRepositoryRegisteredVariant } from "./auditLogEventHelmConversionRepositoryRegisteredVariant.js";
+export { AuditLogEventHelmConversionRepositoryRegisteredVariantSerializer } from "./auditLogEventHelmConversionRepositoryRegisteredVariant.js";
+export type { AuditLogEventHelmConversionRunCancelledVariant } from "./auditLogEventHelmConversionRunCancelledVariant.js";
+export { AuditLogEventHelmConversionRunCancelledVariantSerializer } from "./auditLogEventHelmConversionRunCancelledVariant.js";
+export type { AuditLogEventHelmConversionRunStartedVariant } from "./auditLogEventHelmConversionRunStartedVariant.js";
+export { AuditLogEventHelmConversionRunStartedVariantSerializer } from "./auditLogEventHelmConversionRunStartedVariant.js";
+export type { AuditLogEventHelmConversionSettingsUpdatedVariant } from "./auditLogEventHelmConversionSettingsUpdatedVariant.js";
+export { AuditLogEventHelmConversionSettingsUpdatedVariantSerializer } from "./auditLogEventHelmConversionSettingsUpdatedVariant.js";
 export type { AuditLogEventManagedPostgresqlImportCreatedVariant } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
 export { AuditLogEventManagedPostgresqlImportCreatedVariantSerializer } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
+export type { AuditLogEventManifestsAppliedVariant } from "./auditLogEventManifestsAppliedVariant.js";
+export { AuditLogEventManifestsAppliedVariantSerializer } from "./auditLogEventManifestsAppliedVariant.js";
 export type { AuditLogEventMatrixBotReloginRequestedVariant } from "./auditLogEventMatrixBotReloginRequestedVariant.js";
 export { AuditLogEventMatrixBotReloginRequestedVariantSerializer } from "./auditLogEventMatrixBotReloginRequestedVariant.js";
 export type { AuditLogEventNetworkEdgeCutVariant } from "./auditLogEventNetworkEdgeCutVariant.js";
@@ -827,6 +994,12 @@ export {
   ConsoleSessionPhase,
   ConsoleSessionPhaseSerializer,
 } from "./consoleSessionPhase.js";
+export type { ContainerAppArgocdResponse } from "./containerAppArgocdResponse.js";
+export { ContainerAppArgocdResponseSerializer } from "./containerAppArgocdResponse.js";
+export {
+  ContainerAppArgocdState,
+  ContainerAppArgocdStateSerializer,
+} from "./containerAppArgocdState.js";
 export type { ContainerAppCrdSpecResponse } from "./containerAppCrdSpecResponse.js";
 export { ContainerAppCrdSpecResponseSerializer } from "./containerAppCrdSpecResponse.js";
 export type { ContainerAppImageSyncedLog } from "./containerAppImageSyncedLog.js";
@@ -1551,6 +1724,76 @@ export type { HarborStorageBudget } from "./harborStorageBudget.js";
 export { HarborStorageBudgetSerializer } from "./harborStorageBudget.js";
 export type { HealthThresholds } from "./healthThresholds.js";
 export { HealthThresholdsSerializer } from "./healthThresholds.js";
+export type { HelmConversionBranchPushedLog } from "./helmConversionBranchPushedLog.js";
+export { HelmConversionBranchPushedLogSerializer } from "./helmConversionBranchPushedLog.js";
+export type { HelmConversionDeliveryAttemptedLog } from "./helmConversionDeliveryAttemptedLog.js";
+export { HelmConversionDeliveryAttemptedLogSerializer } from "./helmConversionDeliveryAttemptedLog.js";
+export type { HelmConversionDeliveryFailedLog } from "./helmConversionDeliveryFailedLog.js";
+export { HelmConversionDeliveryFailedLogSerializer } from "./helmConversionDeliveryFailedLog.js";
+export {
+  HelmConversionDeliveryOutcome,
+  HelmConversionDeliveryOutcomeSerializer,
+} from "./helmConversionDeliveryOutcome.js";
+export type { HelmConversionDeliveryResponse } from "./helmConversionDeliveryResponse.js";
+export { HelmConversionDeliveryResponseSerializer } from "./helmConversionDeliveryResponse.js";
+export {
+  HelmConversionEngine,
+  HelmConversionEngineSerializer,
+} from "./helmConversionEngine.js";
+export {
+  HelmConversionInferenceKeyKind,
+  HelmConversionInferenceKeyKindSerializer,
+} from "./helmConversionInferenceKeyKind.js";
+export type { HelmConversionLedgerEntry } from "./helmConversionLedgerEntry.js";
+export { HelmConversionLedgerEntrySerializer } from "./helmConversionLedgerEntry.js";
+export type { HelmConversionLedgerResponse } from "./helmConversionLedgerResponse.js";
+export { HelmConversionLedgerResponseSerializer } from "./helmConversionLedgerResponse.js";
+export type { HelmConversionLedgerSecret } from "./helmConversionLedgerSecret.js";
+export { HelmConversionLedgerSecretSerializer } from "./helmConversionLedgerSecret.js";
+export type { HelmConversionMaskedValue } from "./helmConversionMaskedValue.js";
+export { HelmConversionMaskedValueSerializer } from "./helmConversionMaskedValue.js";
+export type { HelmConversionObjectRef } from "./helmConversionObjectRef.js";
+export { HelmConversionObjectRefSerializer } from "./helmConversionObjectRef.js";
+export type { HelmConversionPullRequestOpenedLog } from "./helmConversionPullRequestOpenedLog.js";
+export { HelmConversionPullRequestOpenedLogSerializer } from "./helmConversionPullRequestOpenedLog.js";
+export type { HelmConversionPullRequestsConsentLog } from "./helmConversionPullRequestsConsentLog.js";
+export { HelmConversionPullRequestsConsentLogSerializer } from "./helmConversionPullRequestsConsentLog.js";
+export type { HelmConversionPullRequestsRequest } from "./helmConversionPullRequestsRequest.js";
+export { HelmConversionPullRequestsRequestSerializer } from "./helmConversionPullRequestsRequest.js";
+export type { HelmConversionRenderResponse } from "./helmConversionRenderResponse.js";
+export { HelmConversionRenderResponseSerializer } from "./helmConversionRenderResponse.js";
+export type { HelmConversionRepositoryDeletedLog } from "./helmConversionRepositoryDeletedLog.js";
+export { HelmConversionRepositoryDeletedLogSerializer } from "./helmConversionRepositoryDeletedLog.js";
+export type { HelmConversionRepositoryRegisteredLog } from "./helmConversionRepositoryRegisteredLog.js";
+export { HelmConversionRepositoryRegisteredLogSerializer } from "./helmConversionRepositoryRegisteredLog.js";
+export type { HelmConversionRepositoryResponse } from "./helmConversionRepositoryResponse.js";
+export { HelmConversionRepositoryResponseSerializer } from "./helmConversionRepositoryResponse.js";
+export type { HelmConversionRunCancelledLog } from "./helmConversionRunCancelledLog.js";
+export { HelmConversionRunCancelledLogSerializer } from "./helmConversionRunCancelledLog.js";
+export {
+  HelmConversionRunFailureReason,
+  HelmConversionRunFailureReasonSerializer,
+} from "./helmConversionRunFailureReason.js";
+export type { HelmConversionRunFileResponse } from "./helmConversionRunFileResponse.js";
+export { HelmConversionRunFileResponseSerializer } from "./helmConversionRunFileResponse.js";
+export type { HelmConversionRunResponse } from "./helmConversionRunResponse.js";
+export { HelmConversionRunResponseSerializer } from "./helmConversionRunResponse.js";
+export type { HelmConversionRunStartedLog } from "./helmConversionRunStartedLog.js";
+export { HelmConversionRunStartedLogSerializer } from "./helmConversionRunStartedLog.js";
+export {
+  HelmConversionRunState,
+  HelmConversionRunStateSerializer,
+} from "./helmConversionRunState.js";
+export type { HelmConversionSettingsResponse } from "./helmConversionSettingsResponse.js";
+export { HelmConversionSettingsResponseSerializer } from "./helmConversionSettingsResponse.js";
+export type { HelmConversionSettingsUpdatedLog } from "./helmConversionSettingsUpdatedLog.js";
+export { HelmConversionSettingsUpdatedLogSerializer } from "./helmConversionSettingsUpdatedLog.js";
+export type { HelmConversionUsageResponse } from "./helmConversionUsageResponse.js";
+export { HelmConversionUsageResponseSerializer } from "./helmConversionUsageResponse.js";
+export type { HelmConversionValidationError } from "./helmConversionValidationError.js";
+export { HelmConversionValidationErrorSerializer } from "./helmConversionValidationError.js";
+export type { HelmConversionValidationErrors } from "./helmConversionValidationErrors.js";
+export { HelmConversionValidationErrorsSerializer } from "./helmConversionValidationErrors.js";
 export type { HfCollumn } from "./hfCollumn.js";
 export { HfCollumnSerializer } from "./hfCollumn.js";
 export { HfDataType, HfDataTypeSerializer } from "./hfDataType.js";
@@ -1822,6 +2065,11 @@ export type { ManagedPostgresqlUserCrdSpecResponse } from "./managedPostgresqlUs
 export { ManagedPostgresqlUserCrdSpecResponseSerializer } from "./managedPostgresqlUserCrdSpecResponse.js";
 export type { ManagedPostgresqlUserResponse } from "./managedPostgresqlUserResponse.js";
 export { ManagedPostgresqlUserResponseSerializer } from "./managedPostgresqlUserResponse.js";
+export { ManifestOutcome, ManifestOutcomeSerializer } from "./manifestOutcome.js";
+export type { ManifestResult } from "./manifestResult.js";
+export { ManifestResultSerializer } from "./manifestResult.js";
+export type { ManifestsAppliedLog } from "./manifestsAppliedLog.js";
+export { ManifestsAppliedLogSerializer } from "./manifestsAppliedLog.js";
 export type { MapBadge } from "./mapBadge.js";
 export { MapBadgeSerializer } from "./mapBadge.js";
 export type { MatchedFinding } from "./matchedFinding.js";
@@ -2262,6 +2510,8 @@ export type { ProposedProperty } from "./proposedProperty.js";
 export { ProposedPropertySerializer } from "./proposedProperty.js";
 export type { PublicSignupPageCopy } from "./publicSignupPageCopy.js";
 export { PublicSignupPageCopySerializer } from "./publicSignupPageCopy.js";
+export type { PutArgocdConnectionRequest } from "./putArgocdConnectionRequest.js";
+export { PutArgocdConnectionRequestSerializer } from "./putArgocdConnectionRequest.js";
 export type { QueryHistoryEntry } from "./queryHistoryEntry.js";
 export { QueryHistoryEntrySerializer } from "./queryHistoryEntry.js";
 export type { QueryHistoryPage } from "./queryHistoryPage.js";
@@ -2428,6 +2678,8 @@ export { RefreshDataDocksResponseSerializer } from "./refreshDataDocksResponse.j
 export type { RefreshWorkstationScmCredentialRequest } from "./refreshWorkstationScmCredentialRequest.js";
 export { RefreshWorkstationScmCredentialRequestSerializer } from "./refreshWorkstationScmCredentialRequest.js";
 export { RefusalReason, RefusalReasonSerializer } from "./refusalReason.js";
+export type { RegisterHelmConversionRepositoryRequest } from "./registerHelmConversionRepositoryRequest.js";
+export { RegisterHelmConversionRepositoryRequestSerializer } from "./registerHelmConversionRepositoryRequest.js";
 export type { RegisterInvitationRequest } from "./registerInvitationRequest.js";
 export { RegisterInvitationRequestSerializer } from "./registerInvitationRequest.js";
 export type { RegisterRedTeamRepositoryRequest } from "./registerRedTeamRepositoryRequest.js";
@@ -2850,6 +3102,8 @@ export type { SqlCopilotResponse } from "./sqlCopilotResponse.js";
 export { SqlCopilotResponseSerializer } from "./sqlCopilotResponse.js";
 export type { StartHealthScanResponse } from "./startHealthScanResponse.js";
 export { StartHealthScanResponseSerializer } from "./startHealthScanResponse.js";
+export type { StartHelmConversionRunRequest } from "./startHelmConversionRunRequest.js";
+export { StartHelmConversionRunRequestSerializer } from "./startHelmConversionRunRequest.js";
 export type { StartRedTeamRunRequest } from "./startRedTeamRunRequest.js";
 export { StartRedTeamRunRequestSerializer } from "./startRedTeamRunRequest.js";
 export type { StorageLimitCell } from "./storageLimitCell.js";
@@ -2922,6 +3176,8 @@ export type { TemplateFakerField } from "./templateFakerField.js";
 export { TemplateFakerFieldSerializer } from "./templateFakerField.js";
 export type { TemporaryGrantExpiredLog } from "./temporaryGrantExpiredLog.js";
 export { TemporaryGrantExpiredLogSerializer } from "./temporaryGrantExpiredLog.js";
+export type { TestArgocdConnectionRequest } from "./testArgocdConnectionRequest.js";
+export { TestArgocdConnectionRequestSerializer } from "./testArgocdConnectionRequest.js";
 export type { TestGitCredentialRequest } from "./testGitCredentialRequest.js";
 export { TestGitCredentialRequestSerializer } from "./testGitCredentialRequest.js";
 export type { TestGitCredentialResponse } from "./testGitCredentialResponse.js";
@@ -3040,6 +3296,8 @@ export type { UpdateGithubRunnerRequest } from "./updateGithubRunnerRequest.js";
 export { UpdateGithubRunnerRequestSerializer } from "./updateGithubRunnerRequest.js";
 export type { UpdateGroupRequestBody } from "./updateGroupRequestBody.js";
 export { UpdateGroupRequestBodySerializer } from "./updateGroupRequestBody.js";
+export type { UpdateHelmConversionSettingsRequest } from "./updateHelmConversionSettingsRequest.js";
+export { UpdateHelmConversionSettingsRequestSerializer } from "./updateHelmConversionSettingsRequest.js";
 export type { UpdateIdentityProviderRequest } from "./updateIdentityProviderRequest.js";
 export { UpdateIdentityProviderRequestSerializer } from "./updateIdentityProviderRequest.js";
 export type { UpdateKafkaHfServiceRequest } from "./updateKafkaHfServiceRequest.js";

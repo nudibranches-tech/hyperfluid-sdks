@@ -88,6 +88,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>volume_backups_required</c></summary>
     public static SecurityPolicy VolumeBackupsRequired { get; } = new("volume_backups_required");
 
+    /// <summary><c>helm_conversion_external_engine</c></summary>
+    public static SecurityPolicy HelmConversionExternalEngine { get; } = new("helm_conversion_external_engine");
+
+    /// <summary><c>helm_conversion_pull_requests</c></summary>
+    public static SecurityPolicy HelmConversionPullRequests { get; } = new("helm_conversion_pull_requests");
+
     /// <summary><c>code_external_model_providers</c></summary>
     public static SecurityPolicy CodeExternalModelProviders { get; } = new("code_external_model_providers");
 
@@ -133,6 +139,8 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "red_team_findings_export"
                 or "red_team_fix_handoff"
                 or "volume_backups_required"
+                or "helm_conversion_external_engine"
+                or "helm_conversion_pull_requests"
                 or "code_external_model_providers"
                 or "code_session_retention_days"
                 or "databases_internet_exposure"
@@ -206,6 +214,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>volume_backups_required</c></summary>
         public const string VolumeBackupsRequired = "volume_backups_required";
+
+        /// <summary><c>helm_conversion_external_engine</c></summary>
+        public const string HelmConversionExternalEngine = "helm_conversion_external_engine";
+
+        /// <summary><c>helm_conversion_pull_requests</c></summary>
+        public const string HelmConversionPullRequests = "helm_conversion_pull_requests";
 
         /// <summary><c>code_external_model_providers</c></summary>
         public const string CodeExternalModelProviders = "code_external_model_providers";

@@ -238,6 +238,9 @@ class PermissionKey(StrEnum):
     RED_TEAM_FINDINGS_READ = "red_team:findings_read"
     RED_TEAM_TRIAGE = "red_team:triage"
     RED_TEAM_MANAGE = "red_team:manage"
+    HELM_CONVERSION_READ = "helm_conversion:read"
+    HELM_CONVERSION_RUN = "helm_conversion:run"
+    HELM_CONVERSION_MANAGE = "helm_conversion:manage"
     SQL_ENGINE_TABLE_DESCRIBE = "sql_engine_table:describe"
     SQL_ENGINE_TABLE_SELECT = "sql_engine_table:select"
     SQL_ENGINE_TABLE_INSERT = "sql_engine_table:insert"
@@ -247,6 +250,9 @@ class PermissionKey(StrEnum):
     SQL_ENGINE_TABLE_ALTER = "sql_engine_table:alter"
     SQL_ENGINE_TABLE_CREATE = "sql_engine_table:create"
     SQL_ENGINE_TABLE_DROP = "sql_engine_table:drop"
+    ARGOCD_READ = "argocd:read"
+    ARGOCD_OPERATE = "argocd:operate"
+    ARGOCD_DELETE = "argocd:delete"
 
 
 PermissionKeyLiteral: t.TypeAlias = t.Literal[
@@ -481,6 +487,9 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "red_team:findings_read",
     "red_team:triage",
     "red_team:manage",
+    "helm_conversion:read",
+    "helm_conversion:run",
+    "helm_conversion:manage",
     "sql_engine_table:describe",
     "sql_engine_table:select",
     "sql_engine_table:insert",
@@ -490,5 +499,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "sql_engine_table:alter",
     "sql_engine_table:create",
     "sql_engine_table:drop",
+    "argocd:read",
+    "argocd:operate",
+    "argocd:delete",
 ]
 """The values of :class:`PermissionKey`, which arguments take as plain strings too."""

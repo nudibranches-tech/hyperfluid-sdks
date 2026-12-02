@@ -165,6 +165,12 @@ impl Hyperfluid {
         super::AppTemplates::new(self.cfg.clone())
     }
 
+    /// The argo cd API.
+    #[must_use]
+    pub fn argo_cd(&self) -> super::ArgoCd {
+        super::ArgoCd::new(self.cfg.clone())
+    }
+
     /// The atlas API.
     #[must_use]
     pub fn atlas(&self) -> super::Atlas {
@@ -539,6 +545,12 @@ impl Hyperfluid {
         super::Harbors::new(self.cfg.clone())
     }
 
+    /// The helm conversion API.
+    #[must_use]
+    pub fn helm_conversion(&self) -> super::HelmConversion {
+        super::HelmConversion::new(self.cfg.clone())
+    }
+
     /// The hf key value caches API.
     #[must_use]
     pub fn hf_key_value_caches(&self) -> super::HfKeyValueCaches {
@@ -683,6 +695,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn managed_postgresql_imports(&self) -> super::ManagedPostgresqlImports {
         super::ManagedPostgresqlImports::new(self.cfg.clone())
+    }
+
+    /// The manifests API.
+    #[must_use]
+    pub fn manifests(&self) -> super::Manifests {
+        super::Manifests::new(self.cfg.clone())
     }
 
     /// The model catalog API.

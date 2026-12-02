@@ -95,6 +95,12 @@ if t.TYPE_CHECKING:
         AsyncAppTemplates,
         AsyncAppTemplatesWithRawResponse,
     )
+    from .argo_cd import (
+        ArgoCd,
+        ArgoCdWithRawResponse,
+        AsyncArgoCd,
+        AsyncArgoCdWithRawResponse,
+    )
     from .atlas import (
         AsyncAtlas,
         AsyncAtlasWithRawResponse,
@@ -461,6 +467,12 @@ if t.TYPE_CHECKING:
         Harbors,
         HarborsWithRawResponse,
     )
+    from .helm_conversion import (
+        AsyncHelmConversion,
+        AsyncHelmConversionWithRawResponse,
+        HelmConversion,
+        HelmConversionWithRawResponse,
+    )
     from .hf_key_value_caches import (
         AsyncHfKeyValueCaches,
         AsyncHfKeyValueCachesWithRawResponse,
@@ -604,6 +616,12 @@ if t.TYPE_CHECKING:
         AsyncManagedPostgresqlImportsWithRawResponse,
         ManagedPostgresqlImports,
         ManagedPostgresqlImportsWithRawResponse,
+    )
+    from .manifests import (
+        AsyncManifests,
+        AsyncManifestsWithRawResponse,
+        Manifests,
+        ManifestsWithRawResponse,
     )
     from .model_catalog import (
         AsyncModelCatalog,
@@ -1194,6 +1212,13 @@ class Hyperfluid:
         return AppTemplates(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def argo_cd(self) -> ArgoCd:
+        """The argo cd API."""
+        from .argo_cd import ArgoCd
+
+        return ArgoCd(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def atlas(self) -> Atlas:
         """The atlas API."""
         from .atlas import Atlas
@@ -1633,6 +1658,13 @@ class Hyperfluid:
         return Harbors(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def helm_conversion(self) -> HelmConversion:
+        """The helm conversion API."""
+        from .helm_conversion import HelmConversion
+
+        return HelmConversion(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def hf_key_value_caches(self) -> HfKeyValueCaches:
         """The hf key value caches API."""
         from .hf_key_value_caches import HfKeyValueCaches
@@ -1803,6 +1835,13 @@ class Hyperfluid:
         from .managed_postgresql_imports import ManagedPostgresqlImports
 
         return ManagedPostgresqlImports(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def manifests(self) -> Manifests:
+        """The manifests API."""
+        from .manifests import Manifests
+
+        return Manifests(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def model_catalog(self) -> ModelCatalog:
@@ -2317,6 +2356,13 @@ class HyperfluidWithRawResponse:
         return AppTemplatesWithRawResponse(self._client.app_templates)
 
     @property
+    def argo_cd(self) -> ArgoCdWithRawResponse:
+        """The argo cd API."""
+        from .argo_cd import ArgoCdWithRawResponse
+
+        return ArgoCdWithRawResponse(self._client.argo_cd)
+
+    @property
     def atlas(self) -> AtlasWithRawResponse:
         """The atlas API."""
         from .atlas import AtlasWithRawResponse
@@ -2824,6 +2870,13 @@ class HyperfluidWithRawResponse:
         return HarborsWithRawResponse(self._client.harbors)
 
     @property
+    def helm_conversion(self) -> HelmConversionWithRawResponse:
+        """The helm conversion API."""
+        from .helm_conversion import HelmConversionWithRawResponse
+
+        return HelmConversionWithRawResponse(self._client.helm_conversion)
+
+    @property
     def hf_key_value_caches(self) -> HfKeyValueCachesWithRawResponse:
         """The hf key value caches API."""
         from .hf_key_value_caches import HfKeyValueCachesWithRawResponse
@@ -3012,6 +3065,13 @@ class HyperfluidWithRawResponse:
         return ManagedPostgresqlImportsWithRawResponse(
             self._client.managed_postgresql_imports
         )
+
+    @property
+    def manifests(self) -> ManifestsWithRawResponse:
+        """The manifests API."""
+        from .manifests import ManifestsWithRawResponse
+
+        return ManifestsWithRawResponse(self._client.manifests)
 
     @property
     def model_catalog(self) -> ModelCatalogWithRawResponse:
@@ -3656,6 +3716,13 @@ class AsyncHyperfluid:
         return AsyncAppTemplates(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def argo_cd(self) -> AsyncArgoCd:
+        """The argo cd API."""
+        from .argo_cd import AsyncArgoCd
+
+        return AsyncArgoCd(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def atlas(self) -> AsyncAtlas:
         """The atlas API."""
         from .atlas import AsyncAtlas
@@ -4101,6 +4168,13 @@ class AsyncHyperfluid:
         return AsyncHarbors(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def helm_conversion(self) -> AsyncHelmConversion:
+        """The helm conversion API."""
+        from .helm_conversion import AsyncHelmConversion
+
+        return AsyncHelmConversion(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def hf_key_value_caches(self) -> AsyncHfKeyValueCaches:
         """The hf key value caches API."""
         from .hf_key_value_caches import AsyncHfKeyValueCaches
@@ -4273,6 +4347,13 @@ class AsyncHyperfluid:
         from .managed_postgresql_imports import AsyncManagedPostgresqlImports
 
         return AsyncManagedPostgresqlImports(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def manifests(self) -> AsyncManifests:
+        """The manifests API."""
+        from .manifests import AsyncManifests
+
+        return AsyncManifests(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def model_catalog(self) -> AsyncModelCatalog:
@@ -4787,6 +4868,13 @@ class AsyncHyperfluidWithRawResponse:
         from .app_templates import AsyncAppTemplatesWithRawResponse
 
         return AsyncAppTemplatesWithRawResponse(self._client.app_templates)
+
+    @property
+    def argo_cd(self) -> AsyncArgoCdWithRawResponse:
+        """The argo cd API."""
+        from .argo_cd import AsyncArgoCdWithRawResponse
+
+        return AsyncArgoCdWithRawResponse(self._client.argo_cd)
 
     @property
     def atlas(self) -> AsyncAtlasWithRawResponse:
@@ -5318,6 +5406,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncHarborsWithRawResponse(self._client.harbors)
 
     @property
+    def helm_conversion(self) -> AsyncHelmConversionWithRawResponse:
+        """The helm conversion API."""
+        from .helm_conversion import AsyncHelmConversionWithRawResponse
+
+        return AsyncHelmConversionWithRawResponse(self._client.helm_conversion)
+
+    @property
     def hf_key_value_caches(self) -> AsyncHfKeyValueCachesWithRawResponse:
         """The hf key value caches API."""
         from .hf_key_value_caches import AsyncHfKeyValueCachesWithRawResponse
@@ -5524,6 +5619,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncManagedPostgresqlImportsWithRawResponse(
             self._client.managed_postgresql_imports
         )
+
+    @property
+    def manifests(self) -> AsyncManifestsWithRawResponse:
+        """The manifests API."""
+        from .manifests import AsyncManifestsWithRawResponse
+
+        return AsyncManifestsWithRawResponse(self._client.manifests)
 
     @property
     def model_catalog(self) -> AsyncModelCatalogWithRawResponse:

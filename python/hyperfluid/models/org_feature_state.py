@@ -23,3 +23,9 @@ class OrgFeatureState(BaseModel):
     enabled: bool
 
     feature: OrgFeature
+
+    requestable: bool
+    """Whether the organization may ask for the product through an access
+    request (ADR-0077): false for a product only a platform admin turns on
+    from the cockpit, or one that needs such a product the org lacks. The
+    console shows no request form and no locked entry for it."""

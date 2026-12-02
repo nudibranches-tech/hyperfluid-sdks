@@ -132,6 +132,8 @@ pub mod app_template_response;
 pub mod app_usage_ref;
 pub mod applied_proposal;
 pub mod apply_approval_preset_response;
+pub mod apply_manifests_request;
+pub mod apply_manifests_response;
 pub mod apply_ontology_proposal_request;
 pub mod approval_kind;
 pub mod approval_rule;
@@ -146,6 +148,62 @@ pub mod archive_file_type;
 pub mod archive_import_request;
 pub mod archive_operation_status;
 pub mod archive_operation_type;
+pub mod argocd_application_deleted_log;
+pub mod argocd_application_detail;
+pub mod argocd_application_list_response;
+pub mod argocd_application_summary;
+pub mod argocd_auto_sync;
+pub mod argocd_auto_sync_paused_log;
+pub mod argocd_auto_sync_resumed_log;
+pub mod argocd_auto_sync_state;
+pub mod argocd_change_revision_request;
+pub mod argocd_connection_action;
+pub mod argocd_connection_changed_log;
+pub mod argocd_connection_response;
+pub mod argocd_connection_summary;
+pub mod argocd_connection_test_response;
+pub mod argocd_counters;
+pub mod argocd_deployed_container_app;
+pub mod argocd_error_code;
+pub mod argocd_field_change;
+pub mod argocd_generator_kind;
+pub mod argocd_health_status;
+pub mod argocd_last_sync;
+pub mod argocd_live_diff_response;
+pub mod argocd_notice;
+pub mod argocd_notice_auto_sync_reenabled_outside_variant;
+pub mod argocd_notice_paused_outside_hyperfluid_variant;
+pub mod argocd_notice_revision_reverted_variant;
+pub mod argocd_notice_sync_deferred_variant;
+pub mod argocd_open_record;
+pub mod argocd_open_record_kind;
+pub mod argocd_operation_info;
+pub mod argocd_operation_phase;
+pub mod argocd_origin;
+pub mod argocd_origin_app_of_apps_variant;
+pub mod argocd_origin_application_set_variant;
+pub mod argocd_origin_standalone_variant;
+pub mod argocd_pause_info;
+pub mod argocd_pause_request;
+pub mod argocd_project_warning;
+pub mod argocd_project_warning_cluster_resources_allowed_variant;
+pub mod argocd_project_warning_destination_outside_environments_variant;
+pub mod argocd_project_warning_project_unreadable_variant;
+pub mod argocd_read_only_reason;
+pub mod argocd_refresh_request;
+pub mod argocd_resource_diff;
+pub mod argocd_resume_request;
+pub mod argocd_revision_changed_log;
+pub mod argocd_revision_locked_reason;
+pub mod argocd_revision_options_response;
+pub mod argocd_revision_override;
+pub mod argocd_source_info;
+pub mod argocd_source_kind;
+pub mod argocd_sync_request;
+pub mod argocd_sync_requested_log;
+pub mod argocd_sync_status;
+pub mod argocd_unresolved_reason;
+pub mod argocd_version_warning;
 pub mod ask_ai_agent_request;
 pub mod ask_ai_agent_response;
 pub mod assistant_answer;
@@ -189,6 +247,12 @@ pub mod audit_log_event_access_request_rejected_variant;
 pub mod audit_log_event_access_request_retried_variant;
 pub mod audit_log_event_ai_agent_matrix_relogin_requested_variant;
 pub mod audit_log_event_approval_rule_changed_variant;
+pub mod audit_log_event_argocd_application_deleted_variant;
+pub mod audit_log_event_argocd_auto_sync_paused_variant;
+pub mod audit_log_event_argocd_auto_sync_resumed_variant;
+pub mod audit_log_event_argocd_connection_changed_variant;
+pub mod audit_log_event_argocd_revision_changed_variant;
+pub mod audit_log_event_argocd_sync_requested_variant;
 pub mod audit_log_event_authz_break_glass_used_variant;
 pub mod audit_log_event_authz_organization_policy_revoked_variant;
 pub mod audit_log_event_bucket_created_variant;
@@ -199,7 +263,18 @@ pub mod audit_log_event_console_authz_decision_variant;
 pub mod audit_log_event_container_app_image_synced_variant;
 pub mod audit_log_event_data_dock_opa_evaluation_variant;
 pub mod audit_log_event_direct_access_change_bypassed_rule_variant;
+pub mod audit_log_event_helm_conversion_branch_pushed_variant;
+pub mod audit_log_event_helm_conversion_delivery_attempted_variant;
+pub mod audit_log_event_helm_conversion_delivery_failed_variant;
+pub mod audit_log_event_helm_conversion_pull_request_opened_variant;
+pub mod audit_log_event_helm_conversion_pull_requests_consent_variant;
+pub mod audit_log_event_helm_conversion_repository_deleted_variant;
+pub mod audit_log_event_helm_conversion_repository_registered_variant;
+pub mod audit_log_event_helm_conversion_run_cancelled_variant;
+pub mod audit_log_event_helm_conversion_run_started_variant;
+pub mod audit_log_event_helm_conversion_settings_updated_variant;
 pub mod audit_log_event_managed_postgresql_import_created_variant;
+pub mod audit_log_event_manifests_applied_variant;
 pub mod audit_log_event_matrix_bot_relogin_requested_variant;
 pub mod audit_log_event_network_edge_cut_variant;
 pub mod audit_log_event_network_edge_restored_variant;
@@ -411,6 +486,8 @@ pub mod connector_descriptor_response;
 pub mod console_authz_decision_log;
 pub mod console_config_feature_flag;
 pub mod console_session_phase;
+pub mod container_app_argocd_response;
+pub mod container_app_argocd_state;
 pub mod container_app_crd_spec_response;
 pub mod container_app_image_synced_log;
 pub mod container_app_metrics;
@@ -775,6 +852,36 @@ pub mod harbor_ref;
 pub mod harbor_storage_binding_view;
 pub mod harbor_storage_budget;
 pub mod health_thresholds;
+pub mod helm_conversion_branch_pushed_log;
+pub mod helm_conversion_delivery_attempted_log;
+pub mod helm_conversion_delivery_failed_log;
+pub mod helm_conversion_delivery_outcome;
+pub mod helm_conversion_delivery_response;
+pub mod helm_conversion_engine;
+pub mod helm_conversion_inference_key_kind;
+pub mod helm_conversion_ledger_entry;
+pub mod helm_conversion_ledger_response;
+pub mod helm_conversion_ledger_secret;
+pub mod helm_conversion_masked_value;
+pub mod helm_conversion_object_ref;
+pub mod helm_conversion_pull_request_opened_log;
+pub mod helm_conversion_pull_requests_consent_log;
+pub mod helm_conversion_pull_requests_request;
+pub mod helm_conversion_render_response;
+pub mod helm_conversion_repository_deleted_log;
+pub mod helm_conversion_repository_registered_log;
+pub mod helm_conversion_repository_response;
+pub mod helm_conversion_run_cancelled_log;
+pub mod helm_conversion_run_failure_reason;
+pub mod helm_conversion_run_file_response;
+pub mod helm_conversion_run_response;
+pub mod helm_conversion_run_started_log;
+pub mod helm_conversion_run_state;
+pub mod helm_conversion_settings_response;
+pub mod helm_conversion_settings_updated_log;
+pub mod helm_conversion_usage_response;
+pub mod helm_conversion_validation_error;
+pub mod helm_conversion_validation_errors;
 pub mod hf_bucket_detail;
 pub mod hf_bucket_view;
 pub mod hf_collumn;
@@ -908,6 +1015,9 @@ pub mod managed_postgresql_imports_page;
 pub mod managed_postgresql_response;
 pub mod managed_postgresql_user_crd_spec_response;
 pub mod managed_postgresql_user_response;
+pub mod manifest_outcome;
+pub mod manifest_result;
+pub mod manifests_applied_log;
 pub mod map_badge;
 pub mod matched_finding;
 pub mod matching_tag;
@@ -1138,6 +1248,7 @@ pub mod proposed_link_type;
 pub mod proposed_object_type;
 pub mod proposed_property;
 pub mod public_signup_page_copy;
+pub mod put_argocd_connection_request;
 pub mod query_history_entry;
 pub mod query_history_page;
 pub mod query_result;
@@ -1219,6 +1330,7 @@ pub mod refresh_credentials_summary;
 pub mod refresh_data_docks_response;
 pub mod refresh_workstation_scm_credential_request;
 pub mod refusal_reason;
+pub mod register_helm_conversion_repository_request;
 pub mod register_invitation_request;
 pub mod register_red_team_repository_request;
 pub mod registry_project_response;
@@ -1439,6 +1551,7 @@ pub mod sql_copilot_repair_context;
 pub mod sql_copilot_request;
 pub mod sql_copilot_response;
 pub mod start_health_scan_response;
+pub mod start_helm_conversion_run_request;
 pub mod start_red_team_run_request;
 pub mod storage_limit_cell;
 pub mod storage_limit_matrix;
@@ -1474,6 +1587,7 @@ pub mod tag_response;
 pub mod tags_response;
 pub mod template_faker_field;
 pub mod temporary_grant_expired_log;
+pub mod test_argocd_connection_request;
 pub mod test_git_credential_request;
 pub mod test_git_credential_response;
 pub mod test_image_pull_failure;
@@ -1534,6 +1648,7 @@ pub mod update_g_drive_source_config;
 pub mod update_github_connection_request;
 pub mod update_github_runner_request;
 pub mod update_group_request_body;
+pub mod update_helm_conversion_settings_request;
 pub mod update_identity_provider_request;
 pub mod update_kafka_hf_service_request;
 pub mod update_kafka_hf_topic_request;
@@ -1755,6 +1870,8 @@ pub use self::{
     app_instance_response::AppInstanceResponse, app_protocol::AppProtocol,
     app_template_response::AppTemplateResponse, app_usage_ref::AppUsageRef,
     applied_proposal::AppliedProposal, apply_approval_preset_response::ApplyApprovalPresetResponse,
+    apply_manifests_request::ApplyManifestsRequest,
+    apply_manifests_response::ApplyManifestsResponse,
     apply_ontology_proposal_request::ApplyOntologyProposalRequest, approval_kind::ApprovalKind,
     approval_rule::ApprovalRule, approval_rule_change_request::ApprovalRuleChangeRequest,
     approval_rule_changed_log::ApprovalRuleChangedLog, approval_rule_key::ApprovalRuleKey,
@@ -1762,10 +1879,51 @@ pub use self::{
     archive_download_response::ArchiveDownloadResponse,
     archive_export_request::ArchiveExportRequest, archive_file_type::ArchiveFileType,
     archive_import_request::ArchiveImportRequest, archive_operation_status::ArchiveOperationStatus,
-    archive_operation_type::ArchiveOperationType, ask_ai_agent_request::AskAiAgentRequest,
-    ask_ai_agent_response::AskAiAgentResponse, assistant_answer::AssistantAnswer,
-    assistant_request::AssistantRequest, atlas_article::AtlasArticle,
-    atlas_article_summary::AtlasArticleSummary, atlas_assistant_request::AtlasAssistantRequest,
+    archive_operation_type::ArchiveOperationType,
+    argocd_application_deleted_log::ArgocdApplicationDeletedLog,
+    argocd_application_detail::ArgocdApplicationDetail,
+    argocd_application_list_response::ArgocdApplicationListResponse,
+    argocd_application_summary::ArgocdApplicationSummary, argocd_auto_sync::ArgocdAutoSync,
+    argocd_auto_sync_paused_log::ArgocdAutoSyncPausedLog,
+    argocd_auto_sync_resumed_log::ArgocdAutoSyncResumedLog,
+    argocd_auto_sync_state::ArgocdAutoSyncState,
+    argocd_change_revision_request::ArgocdChangeRevisionRequest,
+    argocd_connection_action::ArgocdConnectionAction,
+    argocd_connection_changed_log::ArgocdConnectionChangedLog,
+    argocd_connection_response::ArgocdConnectionResponse,
+    argocd_connection_summary::ArgocdConnectionSummary,
+    argocd_connection_test_response::ArgocdConnectionTestResponse, argocd_counters::ArgocdCounters,
+    argocd_deployed_container_app::ArgocdDeployedContainerApp, argocd_error_code::ArgocdErrorCode,
+    argocd_field_change::ArgocdFieldChange, argocd_generator_kind::ArgocdGeneratorKind,
+    argocd_health_status::ArgocdHealthStatus, argocd_last_sync::ArgocdLastSync,
+    argocd_live_diff_response::ArgocdLiveDiffResponse, argocd_notice::ArgocdNotice,
+    argocd_notice_auto_sync_reenabled_outside_variant::ArgocdNoticeAutoSyncReenabledOutsideVariant,
+    argocd_notice_paused_outside_hyperfluid_variant::ArgocdNoticePausedOutsideHyperfluidVariant,
+    argocd_notice_revision_reverted_variant::ArgocdNoticeRevisionRevertedVariant,
+    argocd_notice_sync_deferred_variant::ArgocdNoticeSyncDeferredVariant,
+    argocd_open_record::ArgocdOpenRecord, argocd_open_record_kind::ArgocdOpenRecordKind,
+    argocd_operation_info::ArgocdOperationInfo, argocd_operation_phase::ArgocdOperationPhase,
+    argocd_origin::ArgocdOrigin, argocd_origin_app_of_apps_variant::ArgocdOriginAppOfAppsVariant,
+    argocd_origin_application_set_variant::ArgocdOriginApplicationSetVariant,
+    argocd_origin_standalone_variant::ArgocdOriginStandaloneVariant,
+    argocd_pause_info::ArgocdPauseInfo, argocd_pause_request::ArgocdPauseRequest,
+    argocd_project_warning::ArgocdProjectWarning,
+    argocd_project_warning_cluster_resources_allowed_variant::ArgocdProjectWarningClusterResourcesAllowedVariant,
+    argocd_project_warning_destination_outside_environments_variant::ArgocdProjectWarningDestinationOutsideEnvironmentsVariant,
+    argocd_project_warning_project_unreadable_variant::ArgocdProjectWarningProjectUnreadableVariant,
+    argocd_read_only_reason::ArgocdReadOnlyReason, argocd_refresh_request::ArgocdRefreshRequest,
+    argocd_resource_diff::ArgocdResourceDiff, argocd_resume_request::ArgocdResumeRequest,
+    argocd_revision_changed_log::ArgocdRevisionChangedLog,
+    argocd_revision_locked_reason::ArgocdRevisionLockedReason,
+    argocd_revision_options_response::ArgocdRevisionOptionsResponse,
+    argocd_revision_override::ArgocdRevisionOverride, argocd_source_info::ArgocdSourceInfo,
+    argocd_source_kind::ArgocdSourceKind, argocd_sync_request::ArgocdSyncRequest,
+    argocd_sync_requested_log::ArgocdSyncRequestedLog, argocd_sync_status::ArgocdSyncStatus,
+    argocd_unresolved_reason::ArgocdUnresolvedReason, argocd_version_warning::ArgocdVersionWarning,
+    ask_ai_agent_request::AskAiAgentRequest, ask_ai_agent_response::AskAiAgentResponse,
+    assistant_answer::AssistantAnswer, assistant_request::AssistantRequest,
+    atlas_article::AtlasArticle, atlas_article_summary::AtlasArticleSummary,
+    atlas_assistant_request::AtlasAssistantRequest,
     atlas_assistant_response::AtlasAssistantResponse, atlas_assistant_source::AtlasAssistantSource,
     atlas_assistant_status::AtlasAssistantStatus, atlas_entry::AtlasEntry,
     atlas_entry_kind::AtlasEntryKind, atlas_localized_text::AtlasLocalizedText,
@@ -1791,6 +1949,12 @@ pub use self::{
     audit_log_event_access_request_retried_variant::AuditLogEventAccessRequestRetriedVariant,
     audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_approval_rule_changed_variant::AuditLogEventApprovalRuleChangedVariant,
+    audit_log_event_argocd_application_deleted_variant::AuditLogEventArgocdApplicationDeletedVariant,
+    audit_log_event_argocd_auto_sync_paused_variant::AuditLogEventArgocdAutoSyncPausedVariant,
+    audit_log_event_argocd_auto_sync_resumed_variant::AuditLogEventArgocdAutoSyncResumedVariant,
+    audit_log_event_argocd_connection_changed_variant::AuditLogEventArgocdConnectionChangedVariant,
+    audit_log_event_argocd_revision_changed_variant::AuditLogEventArgocdRevisionChangedVariant,
+    audit_log_event_argocd_sync_requested_variant::AuditLogEventArgocdSyncRequestedVariant,
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
     audit_log_event_bucket_created_variant::AuditLogEventBucketCreatedVariant,
@@ -1801,7 +1965,18 @@ pub use self::{
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
     audit_log_event_direct_access_change_bypassed_rule_variant::AuditLogEventDirectAccessChangeBypassedRuleVariant,
+    audit_log_event_helm_conversion_branch_pushed_variant::AuditLogEventHelmConversionBranchPushedVariant,
+    audit_log_event_helm_conversion_delivery_attempted_variant::AuditLogEventHelmConversionDeliveryAttemptedVariant,
+    audit_log_event_helm_conversion_delivery_failed_variant::AuditLogEventHelmConversionDeliveryFailedVariant,
+    audit_log_event_helm_conversion_pull_request_opened_variant::AuditLogEventHelmConversionPullRequestOpenedVariant,
+    audit_log_event_helm_conversion_pull_requests_consent_variant::AuditLogEventHelmConversionPullRequestsConsentVariant,
+    audit_log_event_helm_conversion_repository_deleted_variant::AuditLogEventHelmConversionRepositoryDeletedVariant,
+    audit_log_event_helm_conversion_repository_registered_variant::AuditLogEventHelmConversionRepositoryRegisteredVariant,
+    audit_log_event_helm_conversion_run_cancelled_variant::AuditLogEventHelmConversionRunCancelledVariant,
+    audit_log_event_helm_conversion_run_started_variant::AuditLogEventHelmConversionRunStartedVariant,
+    audit_log_event_helm_conversion_settings_updated_variant::AuditLogEventHelmConversionSettingsUpdatedVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
+    audit_log_event_manifests_applied_variant::AuditLogEventManifestsAppliedVariant,
     audit_log_event_matrix_bot_relogin_requested_variant::AuditLogEventMatrixBotReloginRequestedVariant,
     audit_log_event_network_edge_cut_variant::AuditLogEventNetworkEdgeCutVariant,
     audit_log_event_network_edge_restored_variant::AuditLogEventNetworkEdgeRestoredVariant,
@@ -1954,6 +2129,8 @@ pub use self::{
     console_authz_decision_log::ConsoleAuthzDecisionLog,
     console_config_feature_flag::ConsoleConfigFeatureFlag,
     console_session_phase::ConsoleSessionPhase,
+    container_app_argocd_response::ContainerAppArgocdResponse,
+    container_app_argocd_state::ContainerAppArgocdState,
     container_app_crd_spec_response::ContainerAppCrdSpecResponse,
     container_app_image_synced_log::ContainerAppImageSyncedLog,
     container_app_metrics::ContainerAppMetrics,
@@ -2222,6 +2399,36 @@ pub use self::{
     harbor_posture::HarborPosture, harbor_ref::HarborRef,
     harbor_storage_binding_view::HarborStorageBindingView,
     harbor_storage_budget::HarborStorageBudget, health_thresholds::HealthThresholds,
+    helm_conversion_branch_pushed_log::HelmConversionBranchPushedLog,
+    helm_conversion_delivery_attempted_log::HelmConversionDeliveryAttemptedLog,
+    helm_conversion_delivery_failed_log::HelmConversionDeliveryFailedLog,
+    helm_conversion_delivery_outcome::HelmConversionDeliveryOutcome,
+    helm_conversion_delivery_response::HelmConversionDeliveryResponse,
+    helm_conversion_engine::HelmConversionEngine,
+    helm_conversion_inference_key_kind::HelmConversionInferenceKeyKind,
+    helm_conversion_ledger_entry::HelmConversionLedgerEntry,
+    helm_conversion_ledger_response::HelmConversionLedgerResponse,
+    helm_conversion_ledger_secret::HelmConversionLedgerSecret,
+    helm_conversion_masked_value::HelmConversionMaskedValue,
+    helm_conversion_object_ref::HelmConversionObjectRef,
+    helm_conversion_pull_request_opened_log::HelmConversionPullRequestOpenedLog,
+    helm_conversion_pull_requests_consent_log::HelmConversionPullRequestsConsentLog,
+    helm_conversion_pull_requests_request::HelmConversionPullRequestsRequest,
+    helm_conversion_render_response::HelmConversionRenderResponse,
+    helm_conversion_repository_deleted_log::HelmConversionRepositoryDeletedLog,
+    helm_conversion_repository_registered_log::HelmConversionRepositoryRegisteredLog,
+    helm_conversion_repository_response::HelmConversionRepositoryResponse,
+    helm_conversion_run_cancelled_log::HelmConversionRunCancelledLog,
+    helm_conversion_run_failure_reason::HelmConversionRunFailureReason,
+    helm_conversion_run_file_response::HelmConversionRunFileResponse,
+    helm_conversion_run_response::HelmConversionRunResponse,
+    helm_conversion_run_started_log::HelmConversionRunStartedLog,
+    helm_conversion_run_state::HelmConversionRunState,
+    helm_conversion_settings_response::HelmConversionSettingsResponse,
+    helm_conversion_settings_updated_log::HelmConversionSettingsUpdatedLog,
+    helm_conversion_usage_response::HelmConversionUsageResponse,
+    helm_conversion_validation_error::HelmConversionValidationError,
+    helm_conversion_validation_errors::HelmConversionValidationErrors,
     hf_bucket_detail::HfBucketDetail, hf_bucket_view::HfBucketView, hf_collumn::HfCollumn,
     hf_data_type::HfDataType, hf_key_value_cache_crd_spec_response::HfKeyValueCacheCrdSpecResponse,
     hf_key_value_cache_response::HfKeyValueCacheResponse,
@@ -2310,7 +2517,9 @@ pub use self::{
     managed_postgresql_imports_page::ManagedPostgresqlImportsPage,
     managed_postgresql_response::ManagedPostgresqlResponse,
     managed_postgresql_user_crd_spec_response::ManagedPostgresqlUserCrdSpecResponse,
-    managed_postgresql_user_response::ManagedPostgresqlUserResponse, map_badge::MapBadge,
+    managed_postgresql_user_response::ManagedPostgresqlUserResponse,
+    manifest_outcome::ManifestOutcome, manifest_result::ManifestResult,
+    manifests_applied_log::ManifestsAppliedLog, map_badge::MapBadge,
     matched_finding::MatchedFinding, matching_tag::MatchingTag,
     matrix_auto_join_dto::MatrixAutoJoinDto, matrix_bot_body::MatrixBotBody,
     matrix_bot_dto::MatrixBotDto, matrix_bot_phase::MatrixBotPhase,
@@ -2458,6 +2667,7 @@ pub use self::{
     prior_status::PriorStatus, property_definition::PropertyDefinition,
     proposed_link_type::ProposedLinkType, proposed_object_type::ProposedObjectType,
     proposed_property::ProposedProperty, public_signup_page_copy::PublicSignupPageCopy,
+    put_argocd_connection_request::PutArgocdConnectionRequest,
     query_history_entry::QueryHistoryEntry, query_history_page::QueryHistoryPage,
     query_result::QueryResult, query_result_column::QueryResultColumn, query_run::QueryRun,
     query_run_error::QueryRunError, query_run_status::QueryRunStatus, question_info::QuestionInfo,
@@ -2514,7 +2724,9 @@ pub use self::{
     refresh_credentials_summary::RefreshCredentialsSummary,
     refresh_data_docks_response::RefreshDataDocksResponse,
     refresh_workstation_scm_credential_request::RefreshWorkstationScmCredentialRequest,
-    refusal_reason::RefusalReason, register_invitation_request::RegisterInvitationRequest,
+    refusal_reason::RefusalReason,
+    register_helm_conversion_repository_request::RegisterHelmConversionRepositoryRequest,
+    register_invitation_request::RegisterInvitationRequest,
     register_red_team_repository_request::RegisterRedTeamRepositoryRequest,
     registry_project_response::RegistryProjectResponse,
     registry_project_usage_response::RegistryProjectUsageResponse,
@@ -2647,6 +2859,7 @@ pub use self::{
     spend_budget::SpendBudget, spend_window::SpendWindow, spread_level::SpreadLevel,
     sql_copilot_repair_context::SqlCopilotRepairContext, sql_copilot_request::SqlCopilotRequest,
     sql_copilot_response::SqlCopilotResponse, start_health_scan_response::StartHealthScanResponse,
+    start_helm_conversion_run_request::StartHelmConversionRunRequest,
     start_red_team_run_request::StartRedTeamRunRequest, storage_limit_cell::StorageLimitCell,
     storage_limit_matrix::StorageLimitMatrix, storage_limit_scope::StorageLimitScope,
     storage_limits::StorageLimits, storage_zone_view::StorageZoneView,
@@ -2672,6 +2885,7 @@ pub use self::{
     table_health_severity::TableHealthSeverity, tag_report::TagReport, tag_response::TagResponse,
     tags_response::TagsResponse, template_faker_field::TemplateFakerField,
     temporary_grant_expired_log::TemporaryGrantExpiredLog,
+    test_argocd_connection_request::TestArgocdConnectionRequest,
     test_git_credential_request::TestGitCredentialRequest,
     test_git_credential_response::TestGitCredentialResponse,
     test_image_pull_failure::TestImagePullFailure,
@@ -2719,6 +2933,7 @@ pub use self::{
     update_github_connection_request::UpdateGithubConnectionRequest,
     update_github_runner_request::UpdateGithubRunnerRequest,
     update_group_request_body::UpdateGroupRequestBody,
+    update_helm_conversion_settings_request::UpdateHelmConversionSettingsRequest,
     update_identity_provider_request::UpdateIdentityProviderRequest,
     update_kafka_hf_service_request::UpdateKafkaHfServiceRequest,
     update_kafka_hf_topic_request::UpdateKafkaHfTopicRequest,
