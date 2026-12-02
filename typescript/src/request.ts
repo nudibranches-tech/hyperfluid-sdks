@@ -28,7 +28,7 @@ import {
   type UploadBody,
 } from "./streaming.js";
 
-export const LIB_VERSION = "0.14.0"; // x-release-please-version
+export const LIB_VERSION = "0.15.0"; // x-release-please-version
 const USER_AGENT = `hyperfluid-typescript/${LIB_VERSION}`;
 
 const DEFAULT_RETRIES = 2;
