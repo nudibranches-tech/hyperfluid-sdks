@@ -22612,6 +22612,307 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/argocd/connection": {
+      "get": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "getArgocdConnection",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdConnectionResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not change the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The organization has no Argo CD connection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "putArgocdConnection",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "abandon_open_records",
+            "in": "query",
+            "description": "Close, as abandoned, the pauses and revision changes Hyperfluid holds on\nthe Argo CD being left. Without it, they block the change.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutArgocdConnectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdConnectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ARGOCD_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not change the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_OPEN_RECORDS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ARGOCD_URL_REFUSED, ARGOCD_TOKEN_REQUIRED or ARGOCD_VERSION_UNSUPPORTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE, ARGOCD_TOKEN_REJECTED or ARGOCD_PROJECT_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "deleteArgocdConnection",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "abandon_open_records",
+            "in": "query",
+            "description": "Close, as abandoned, the pauses and revision changes Hyperfluid holds on\nthe Argo CD being left. Without it, they block the change.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The connection and its token are deleted"
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not change the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The organization has no Argo CD connection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_OPEN_RECORDS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/argocd/connection/test": {
+      "post": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "testArgocdConnection",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestArgocdConnectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The checks ran; `ok` and `error` say how they went",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdConnectionTestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ARGOCD_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not change the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_NOT_CONNECTED: nothing stored to test",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ARGOCD_URL_REFUSED or ARGOCD_TOKEN_REQUIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}": {
       "get": {
         "tags": [
@@ -23581,6 +23882,86 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/container-apps/{app_id}/argocd": {
+      "get": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "getContainerAppArgocd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Whether Argo CD tracks the container app, and the application when it does",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContainerAppArgocdResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not view Argo CD applications in the app's environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The container app is not one of the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD requests from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
             "content": {
               "application/json": {
                 "schema": {
@@ -27701,6 +28082,1144 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications": {
+      "get": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "listArgocdApplications",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdApplicationListResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not view Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_NOT_CONNECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD requests from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE, ARGOCD_TOKEN_REJECTED or ARGOCD_PROJECT_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}": {
+      "get": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "getArgocdApplication",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "description": "Argo CD's instance name: `name`, or `<namespace>_<name>`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdApplicationDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not view Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_NOT_CONNECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD requests from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE, ARGOCD_TOKEN_REJECTED or ARGOCD_PROJECT_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "deleteArgocdApplication",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cascade",
+            "in": "query",
+            "description": "Delete what the application deployed too. Without it, the resources\nstay and only the Argo CD application goes.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Argo CD was asked to delete the application"
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not delete Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_APP_GENERATED (an ApplicationSet or a parent application owns it), ARGOCD_APP_READ_ONLY, ARGOCD_BUSY (another change is in progress), ARGOCD_NOT_CONNECTED or ARGOCD_PRECONDITION",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD actions from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/diff": {
+      "get": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "getArgocdDiff",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What differs between the application as it runs and as Git describes it, in this environment. Values only for Hyperfluid kinds; a Secret only that it differs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdLiveDiffResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not operate Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_NOT_CONNECTED or ARGOCD_APP_READ_ONLY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD requests from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/pause": {
+      "post": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "pauseArgocdApplication",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArgocdPauseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Auto-sync is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdApplicationDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ARGOCD_INVALID: the reason is empty, too long or not plain text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not operate Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_BUSY (another change is in progress), ARGOCD_NOT_CONNECTED, ARGOCD_APP_READ_ONLY or ARGOCD_PRECONDITION (no auto-sync to pause, already paused, or changed meanwhile)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD actions from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/refresh": {
+      "post": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "refreshArgocdApplication",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "description": "Argo CD's instance name: `name`, or `<namespace>_<name>`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArgocdRefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Argo CD was asked to compare the application with Git; it does so on its own time"
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not operate Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_NOT_CONNECTED, ARGOCD_APP_READ_ONLY or ARGOCD_PRECONDITION",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD actions from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/resume": {
+      "post": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "resumeArgocdApplication",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArgocdResumeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Auto-sync is on again; `notice` is `sync_deferred` when the follow-up sync could not start",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdApplicationDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not operate Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_BUSY (another change is in progress), ARGOCD_NOT_CONNECTED, ARGOCD_APP_READ_ONLY or ARGOCD_PRECONDITION (nothing to resume or to switch back, or changed meanwhile)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD actions from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/revision": {
+      "put": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "changeArgocdRevision",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArgocdChangeRevisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The application tracks the revision; auto-sync deploys it, or a sync does when auto-sync is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdApplicationDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ARGOCD_INVALID: not a plain branch, tag or version name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not operate Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_BUSY (another change is in progress), ARGOCD_NOT_CONNECTED, ARGOCD_APP_READ_ONLY, ARGOCD_REVISION_LOCKED or ARGOCD_PRECONDITION (already tracked, or changed meanwhile)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD actions from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/revisions": {
+      "get": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "listArgocdRevisions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "description": "Argo CD's instance name: `name`, or `<namespace>_<name>`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The branches, tags or versions Argo CD lists for the application's source; `listable` is false when Argo CD refuses to list, and the client offers free text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdRevisionOptionsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not view Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_NOT_CONNECTED, ARGOCD_APP_READ_ONLY or ARGOCD_REVISION_LOCKED (several sources, or the source hydrator)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD requests from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/sync": {
+      "post": {
+        "tags": [
+          "Argo CD"
+        ],
+        "operationId": "syncArgocdApplication",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArgocdSyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sync was started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArgocdApplicationDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The organization does not have the Argo CD feature, or the caller may not operate Argo CD applications in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The environment is not one of the organization's, or the application does not deploy into it (ARGOCD_APP_NOT_IN_ENVIRONMENT)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ARGOCD_BUSY (another change is in progress), ARGOCD_NOT_CONNECTED, ARGOCD_APP_READ_ONLY or ARGOCD_PRECONDITION (an operation is already running)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many Argo CD actions from this caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "ARGOCD_UNREACHABLE or ARGOCD_TOKEN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ARGOCD_BUSY",
             "content": {
               "application/json": {
                 "schema": {
@@ -32831,6 +34350,843 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/repositories": {
+      "get": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "list_helm_conversion_repositories",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HelmConversionRepositoryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "register_helm_conversion_repository",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterHelmConversionRepositoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionRepositoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid URL, ref, credential or secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already registered in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/repositories/{repository_id}": {
+      "delete": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "delete_helm_conversion_repository",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "repository_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted; its active runs were cancelled first"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/repositories/{repository_id}/pull-requests": {
+      "put": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "set_helm_conversion_pull_requests",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "repository_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelmConversionPullRequestsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionRepositoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The repository has no write secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Needs helm_conversion:manage and organization:update",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs": {
+      "get": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "list_helm_conversion_runs",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "At most this many runs, newest first (default 50, at most 200).",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HelmConversionRunResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "start_helm_conversion_run",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartHelmConversionRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionRunResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid chart, ref or engine, or `engine_key_kind_mismatch`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such repository in this environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`external_engine_not_allowed`, `inference_key_not_configured`, `run_active` or `concurrency_limit`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "get_helm_conversion_run",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionRunResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}/cancel": {
+      "post": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "cancel_helm_conversion_run",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionRunResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The run already ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}/download": {
+      "get": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "download_helm_conversion_run",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A zip of the converted manifests and CONVERSION.md, as an attachment",
+            "content": {
+              "application/zip": {}
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or the run accepted no bundle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}/files": {
+      "get": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "list_helm_conversion_run_files",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HelmConversionRunFileResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/settings": {
+      "get": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "get_helm_conversion_settings",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionSettingsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Helm Conversion"
+        ],
+        "operationId": "update_helm_conversion_settings",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateHelmConversionSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelmConversionSettingsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not a model name, an unusable secret, or a key without its kind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches": {
       "get": {
         "tags": [
@@ -33319,6 +35675,115 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/manifests/apply": {
+      "post": {
+        "tags": [
+          "Manifests"
+        ],
+        "operationId": "apply_manifests",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "description": "Plan and validate, create nothing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyManifestsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One result per document, in the order the documents came; with `dry_run` nothing was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplyManifestsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The text is not YAML, or holds no document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The text is over 1 MiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -52928,7 +55393,7 @@
             }
           },
           "422": {
-            "description": "Refused (code on the field): NOT_ENOUGH_APPROVERS (fewer eligible approvers than the rule needs), ORG_WIDE_ROLE_CANNOT_EXPIRE, FEATURE_UNAVAILABLE, FEATURE_ALREADY_ENABLED, NO_SUBSCRIPTION or QUOTA_ALREADY_SUFFICIENT",
+            "description": "Refused (code on the field): NOT_ENOUGH_APPROVERS (fewer eligible approvers than the rule needs), ORG_WIDE_ROLE_CANNOT_EXPIRE, FEATURE_UNAVAILABLE, FEATURE_NOT_REQUESTABLE (a product only a platform administrator turns on), FEATURE_ALREADY_ENABLED, NO_SUBSCRIPTION or QUOTA_ALREADY_SUFFICIENT",
             "content": {
               "application/json": {
                 "schema": {
@@ -71436,6 +73901,32 @@
           }
         }
       },
+      "ApplyManifestsRequest": {
+        "type": "object",
+        "required": [
+          "documents"
+        ],
+        "properties": {
+          "documents": {
+            "type": "string",
+            "description": "Multi-document YAML, 1 MiB at most."
+          }
+        }
+      },
+      "ApplyManifestsResponse": {
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManifestResult"
+            }
+          }
+        }
+      },
       "ApplyOntologyProposalRequest": {
         "type": "object",
         "description": "Body for `POST /ontology/apply` — the reviewed proposal plus the\ngrounding (data dock/catalog/schema) every object type it creates is\nstamped with.",
@@ -71687,6 +74178,1252 @@
         "enum": [
           "import",
           "export"
+        ]
+      },
+      "ArgocdApplicationDeletedLog": {
+        "type": "object",
+        "description": "A member deleted an application.",
+        "required": [
+          "resource_id",
+          "organization_id",
+          "actor",
+          "harbor_id",
+          "argo_instance",
+          "cascade"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "argo_instance": {
+            "type": "string"
+          },
+          "cascade": {
+            "type": "boolean"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resource_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdApplicationDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ArgocdApplicationSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "can_delete"
+            ],
+            "properties": {
+              "can_delete": {
+                "type": "boolean",
+                "description": "Only a standalone application that is not read-only can be deleted."
+              },
+              "last_sync": {
+                "$ref": "#/components/schemas/ArgocdLastSync",
+                "nullable": true
+              },
+              "notice": {
+                "$ref": "#/components/schemas/ArgocdNotice",
+                "nullable": true
+              },
+              "revision_override": {
+                "$ref": "#/components/schemas/ArgocdRevisionOverride",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "ArgocdApplicationListResponse": {
+        "type": "object",
+        "required": [
+          "connection",
+          "counters",
+          "items"
+        ],
+        "properties": {
+          "connection": {
+            "$ref": "#/components/schemas/ArgocdConnectionSummary"
+          },
+          "counters": {
+            "$ref": "#/components/schemas/ArgocdCounters"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdApplicationSummary"
+            }
+          }
+        }
+      },
+      "ArgocdApplicationSummary": {
+        "type": "object",
+        "required": [
+          "instance",
+          "name",
+          "origin",
+          "sync",
+          "health",
+          "source",
+          "auto_sync",
+          "container_apps",
+          "ui_url"
+        ],
+        "properties": {
+          "app_namespace": {
+            "type": "string",
+            "nullable": true
+          },
+          "auto_sync": {
+            "$ref": "#/components/schemas/ArgocdAutoSync"
+          },
+          "container_apps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdDeployedContainerApp"
+            }
+          },
+          "health": {
+            "$ref": "#/components/schemas/ArgocdHealthStatus"
+          },
+          "instance": {
+            "type": "string",
+            "description": "Argo CD's instance name: `name`, or `<namespace>_<name>`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "operation": {
+            "$ref": "#/components/schemas/ArgocdOperationInfo",
+            "nullable": true
+          },
+          "origin": {
+            "$ref": "#/components/schemas/ArgocdOrigin"
+          },
+          "read_only_reason": {
+            "$ref": "#/components/schemas/ArgocdReadOnlyReason",
+            "nullable": true
+          },
+          "revision_locked_reason": {
+            "$ref": "#/components/schemas/ArgocdRevisionLockedReason",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/ArgocdSourceInfo"
+          },
+          "sync": {
+            "$ref": "#/components/schemas/ArgocdSyncStatus"
+          },
+          "ui_url": {
+            "type": "string",
+            "description": "Link to the application in the Argo CD UI."
+          }
+        }
+      },
+      "ArgocdAutoSync": {
+        "type": "object",
+        "required": [
+          "state",
+          "self_heal",
+          "prune"
+        ],
+        "properties": {
+          "paused": {
+            "$ref": "#/components/schemas/ArgocdPauseInfo",
+            "nullable": true
+          },
+          "prune": {
+            "type": "boolean"
+          },
+          "self_heal": {
+            "type": "boolean"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ArgocdAutoSyncState"
+          }
+        }
+      },
+      "ArgocdAutoSyncPausedLog": {
+        "type": "object",
+        "description": "A member paused an application's auto-sync.",
+        "required": [
+          "resource_id",
+          "organization_id",
+          "actor",
+          "harbor_id",
+          "argo_instance",
+          "reason"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "argo_instance": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdAutoSyncResumedLog": {
+        "type": "object",
+        "description": "A member resumed an application's auto-sync.",
+        "required": [
+          "resource_id",
+          "organization_id",
+          "actor",
+          "harbor_id",
+          "argo_instance",
+          "restore_original_revision"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "argo_instance": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "restore_original_revision": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ArgocdAutoSyncState": {
+        "type": "string",
+        "enum": [
+          "enabled",
+          "paused",
+          "manual"
+        ]
+      },
+      "ArgocdChangeRevisionRequest": {
+        "type": "object",
+        "description": "Points an application at another branch, tag or version.",
+        "required": [
+          "revision"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "description": "A plain name: at most 255 of `A-Za-z0-9._/+@-`, no `..`, `refs/` only\nas `refs/heads/` or `refs/tags/`."
+          }
+        }
+      },
+      "ArgocdConnectionAction": {
+        "type": "string",
+        "description": "What happened to an organization's Argo CD connection.",
+        "enum": [
+          "created",
+          "updated",
+          "deleted"
+        ]
+      },
+      "ArgocdConnectionChangedLog": {
+        "type": "object",
+        "description": "The organization admin created, changed or removed the Argo CD connection.\n`resource_id` is the organization id.",
+        "required": [
+          "resource_id",
+          "organization_id",
+          "actor",
+          "action",
+          "url_host",
+          "project",
+          "token_rotated",
+          "abandoned_records"
+        ],
+        "properties": {
+          "abandoned_records": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Open pause and revision records the request closed as `abandoned`.",
+            "minimum": 0
+          },
+          "action": {
+            "$ref": "#/components/schemas/ArgocdConnectionAction"
+          },
+          "actor": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The caller's validated Keycloak subject."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "project": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "token_rotated": {
+            "type": "boolean",
+            "description": "Whether the request carried a new token (never the token itself)."
+          },
+          "url_host": {
+            "type": "string",
+            "description": "Host (and port) of the Argo CD URL, nothing else of it."
+          }
+        }
+      },
+      "ArgocdConnectionResponse": {
+        "type": "object",
+        "required": [
+          "url",
+          "project",
+          "token_last4",
+          "project_warnings",
+          "open_records",
+          "updated_at"
+        ],
+        "properties": {
+          "argo_version": {
+            "type": "string",
+            "nullable": true
+          },
+          "ca_sha256": {
+            "type": "string",
+            "description": "SHA-256 of the CA the connection trusts; the CA itself is never returned.",
+            "nullable": true
+          },
+          "destination_server": {
+            "type": "string",
+            "nullable": true
+          },
+          "last_check_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "last_check_error": {
+            "$ref": "#/components/schemas/ArgocdErrorCode",
+            "nullable": true
+          },
+          "open_records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdOpenRecord"
+            }
+          },
+          "project": {
+            "type": "string"
+          },
+          "project_checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "project_warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdProjectWarning"
+            }
+          },
+          "token_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "token_last4": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string"
+          },
+          "version_warning": {
+            "$ref": "#/components/schemas/ArgocdVersionWarning",
+            "nullable": true
+          }
+        }
+      },
+      "ArgocdConnectionSummary": {
+        "type": "object",
+        "required": [
+          "host",
+          "project",
+          "ui_base_url",
+          "project_warnings"
+        ],
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "project_warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdProjectWarning"
+            }
+          },
+          "ui_base_url": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdConnectionTestResponse": {
+        "type": "object",
+        "required": [
+          "ok",
+          "visible_applications",
+          "project_warnings"
+        ],
+        "properties": {
+          "argo_version": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "$ref": "#/components/schemas/ArgocdErrorCode",
+            "nullable": true
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "project_warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdProjectWarning"
+            }
+          },
+          "tracking_method": {
+            "type": "string",
+            "nullable": true
+          },
+          "version_warning": {
+            "$ref": "#/components/schemas/ArgocdVersionWarning",
+            "nullable": true
+          },
+          "visible_applications": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "ArgocdCounters": {
+        "type": "object",
+        "required": [
+          "total",
+          "synced",
+          "out_of_sync",
+          "failing",
+          "paused"
+        ],
+        "properties": {
+          "failing": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "out_of_sync": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "paused": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "synced": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "ArgocdDeployedContainerApp": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "container_app_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdErrorBody": {
+        "type": "object",
+        "description": "The body of every refusal this API gives for an Argo CD reason.",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ArgocdErrorCode"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdErrorCode": {
+        "type": "string",
+        "description": "The machine-readable reason of a refusal, stable across releases.",
+        "enum": [
+          "ARGOCD_NOT_CONNECTED",
+          "ARGOCD_UNREACHABLE",
+          "ARGOCD_TOKEN_REJECTED",
+          "ARGOCD_PROJECT_TOO_LARGE",
+          "ARGOCD_BUSY",
+          "ARGOCD_INVALID",
+          "ARGOCD_PRECONDITION",
+          "ARGOCD_APP_NOT_IN_ENVIRONMENT",
+          "ARGOCD_APP_READ_ONLY",
+          "ARGOCD_APP_GENERATED",
+          "ARGOCD_REVISION_LOCKED",
+          "ARGOCD_OPEN_RECORDS",
+          "ARGOCD_URL_REFUSED",
+          "ARGOCD_TOKEN_REQUIRED",
+          "ARGOCD_VERSION_UNSUPPORTED"
+        ]
+      },
+      "ArgocdFieldChange": {
+        "type": "object",
+        "description": "One field that differs between the live resource and Git.",
+        "required": [
+          "path_segments"
+        ],
+        "properties": {
+          "desired": {
+            "type": "string",
+            "nullable": true
+          },
+          "live": {
+            "type": "string",
+            "description": "Only for Hyperfluid kinds; at most 200 characters.",
+            "nullable": true
+          },
+          "path_segments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sanitized path segments (at most 100 characters, 32 deep), never a\njoined string."
+          }
+        }
+      },
+      "ArgocdGeneratorKind": {
+        "type": "string",
+        "enum": [
+          "application_set",
+          "app_of_apps"
+        ]
+      },
+      "ArgocdHealthStatus": {
+        "type": "string",
+        "enum": [
+          "healthy",
+          "progressing",
+          "degraded",
+          "suspended",
+          "missing",
+          "unknown"
+        ]
+      },
+      "ArgocdLastSync": {
+        "type": "object",
+        "required": [
+          "at",
+          "automated"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "automated": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ArgocdLiveDiffResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "truncated"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdResourceDiff"
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Some resources or changes were left out to stay within the budget."
+          }
+        }
+      },
+      "ArgocdNotice": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "origin",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "auto_sync_reenabled_outside"
+                ]
+              },
+              "origin": {
+                "$ref": "#/components/schemas/ArgocdGeneratorKind"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "revision_reverted"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "paused_outside_hyperfluid"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "sync_deferred"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ArgocdOpenRecord": {
+        "type": "object",
+        "description": "A pause or a revision override Hyperfluid still holds open.",
+        "required": [
+          "kind",
+          "harbor_id",
+          "argo_instance",
+          "by_name",
+          "at"
+        ],
+        "properties": {
+          "argo_instance": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "by_name": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ArgocdOpenRecordKind"
+          }
+        }
+      },
+      "ArgocdOpenRecordKind": {
+        "type": "string",
+        "enum": [
+          "pause",
+          "revision_override"
+        ]
+      },
+      "ArgocdOperationInfo": {
+        "type": "object",
+        "required": [
+          "phase"
+        ],
+        "properties": {
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "Argo CD's text, sanitized.",
+            "nullable": true
+          },
+          "phase": {
+            "$ref": "#/components/schemas/ArgocdOperationPhase"
+          },
+          "resources_done": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "resources_total": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "revision": {
+            "type": "string",
+            "nullable": true
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "ArgocdOperationPhase": {
+        "type": "string",
+        "enum": [
+          "running",
+          "succeeded",
+          "failed",
+          "error",
+          "terminating"
+        ]
+      },
+      "ArgocdOrigin": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "standalone"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "application_set"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "parent",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "app_of_apps"
+                ]
+              },
+              "parent": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "ArgocdPauseInfo": {
+        "type": "object",
+        "required": [
+          "by_user_id",
+          "by_name",
+          "reason",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "by_name": {
+            "type": "string"
+          },
+          "by_user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdPauseRequest": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why auto-sync is being paused, 1 to 200 characters; shown to everyone\nwho looks at the application."
+          }
+        }
+      },
+      "ArgocdProjectWarning": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "namespace",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "destination_outside_environments"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "namespace": {
+                "type": "string"
+              },
+              "server": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "cluster_resources_allowed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "project_unreadable"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "What the AppProject check found beyond the org's environments."
+      },
+      "ArgocdReadOnlyReason": {
+        "type": "string",
+        "enum": [
+          "resources_outside_environment"
+        ]
+      },
+      "ArgocdRefreshRequest": {
+        "type": "object",
+        "description": "Asks Argo CD to compare the application with Git.",
+        "properties": {
+          "hard": {
+            "type": "boolean",
+            "description": "Drop Argo CD's caches for the application first."
+          }
+        }
+      },
+      "ArgocdResourceDiff": {
+        "type": "object",
+        "required": [
+          "group",
+          "kind",
+          "namespace",
+          "name",
+          "secret",
+          "changes",
+          "truncated"
+        ],
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArgocdFieldChange"
+            }
+          },
+          "container_app_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "group": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "boolean",
+            "description": "A Secret: it differs, and nothing of it is shown."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "The resource has more changes than were kept."
+          }
+        }
+      },
+      "ArgocdResumeRequest": {
+        "type": "object",
+        "description": "Turns auto-sync back on.",
+        "properties": {
+          "restore_original_revision": {
+            "type": "boolean",
+            "description": "Also put back the revision Hyperfluid replaced, in the same change.\nRefused when Hyperfluid holds no revision change on the application, or\nwhen the application tracks something Hyperfluid did not write."
+          }
+        }
+      },
+      "ArgocdRevisionChangedLog": {
+        "type": "object",
+        "description": "A member changed the revision an application tracks.",
+        "required": [
+          "resource_id",
+          "organization_id",
+          "actor",
+          "harbor_id",
+          "argo_instance",
+          "from_revision",
+          "to_revision"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "argo_instance": {
+            "type": "string"
+          },
+          "from_revision": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "to_revision": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdRevisionLockedReason": {
+        "type": "string",
+        "enum": [
+          "multi_source",
+          "source_hydrator"
+        ]
+      },
+      "ArgocdRevisionOptionsResponse": {
+        "type": "object",
+        "description": "The names the revision of an application may be changed to.",
+        "required": [
+          "kind",
+          "current",
+          "listable",
+          "branches",
+          "tags",
+          "versions"
+        ],
+        "properties": {
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "current": {
+            "type": "string",
+            "description": "What the application tracks now."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ArgocdSourceKind"
+          },
+          "listable": {
+            "type": "boolean",
+            "description": "`false` when Argo CD refused to list: the client offers free text."
+          },
+          "original": {
+            "type": "string",
+            "description": "What it tracked before Hyperfluid changed it, while a change is open.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Chart versions or OCI tags."
+          }
+        }
+      },
+      "ArgocdRevisionOverride": {
+        "type": "object",
+        "required": [
+          "original",
+          "applied",
+          "by_name",
+          "at"
+        ],
+        "properties": {
+          "applied": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "by_name": {
+            "type": "string"
+          },
+          "original": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdSourceInfo": {
+        "type": "object",
+        "required": [
+          "kind",
+          "repo_url",
+          "target_revision",
+          "multi_source"
+        ],
+        "properties": {
+          "chart": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ArgocdSourceKind"
+          },
+          "multi_source": {
+            "type": "boolean"
+          },
+          "original_revision": {
+            "type": "string",
+            "nullable": true
+          },
+          "path": {
+            "type": "string",
+            "nullable": true
+          },
+          "repo_url": {
+            "type": "string",
+            "description": "Without userinfo, query or fragment."
+          },
+          "synced_revision": {
+            "type": "string",
+            "nullable": true
+          },
+          "target_revision": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdSourceKind": {
+        "type": "string",
+        "enum": [
+          "git",
+          "helm",
+          "oci"
+        ]
+      },
+      "ArgocdSyncRequest": {
+        "type": "object",
+        "properties": {
+          "prune": {
+            "type": "boolean",
+            "description": "Delete the resources Git no longer has."
+          }
+        }
+      },
+      "ArgocdSyncRequestedLog": {
+        "type": "object",
+        "description": "A member asked Argo CD to sync an application.",
+        "required": [
+          "resource_id",
+          "organization_id",
+          "actor",
+          "harbor_id",
+          "argo_instance",
+          "prune"
+        ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "argo_instance": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "prune": {
+            "type": "boolean"
+          },
+          "resource_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ArgocdSyncStatus": {
+        "type": "string",
+        "enum": [
+          "synced",
+          "out_of_sync",
+          "unknown"
+        ]
+      },
+      "ArgocdUnresolvedReason": {
+        "type": "string",
+        "enum": [
+          "not_connected",
+          "not_found",
+          "outside_environment",
+          "unreachable",
+          "token_rejected",
+          "busy",
+          "timeout"
+        ]
+      },
+      "ArgocdVersionWarning": {
+        "type": "string",
+        "enum": [
+          "ignore_application_differences_broken"
         ]
       },
       "AskAiAgentRequest": {
@@ -73411,6 +77148,215 @@
           },
           {
             "type": "object",
+            "description": "A caller applied (or dry-ran) a set of manifests to an environment\n(`manifests/apply`, ADR-0072). Counts only: never a document.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ManifestsAppliedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "manifests_applied"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A repository was registered for Helm Conversion (ADR-0072), with the registrant's attestation. Ids, the default ref and the token-scope verdict only.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionRepositoryRegisteredLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_repository_registered"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A Helm Conversion repository was deleted; its active runs were cancelled first.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionRepositoryDeletedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_repository_deleted"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A repository's consent to pull requests was given or withdrawn, by a holder of `organization:update`.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionPullRequestsConsentLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_pull_requests_consent"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An environment's Helm Conversion settings changed (inference key, its kind, the model).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionSettingsUpdatedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_settings_updated"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A Helm Conversion run was started. Names every secret the run will use, so each use of the organization's credentials names who asked.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionRunStartedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_run_started"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A Helm Conversion run was cancelled by a member.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionRunCancelledLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_run_cancelled"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The delivery gate said yes and the write secret may now be handed to the deliver Job (strict: no record, no secret).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionDeliveryAttemptedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_delivery_attempted"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A conversion branch reached the forge, whatever came of the pull request.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionBranchPushedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_branch_pushed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A pull request was opened on the registered host.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionPullRequestOpenedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_pull_request_opened"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A delivery failed; the closed code only.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/HelmConversionDeliveryFailedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "helm_conversion_delivery_failed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A bucket was created through the console's REST door or s0's\ndelegated `CreateBucket`, with the options it was created with\n(versioning, tag keys, lifecycle rule ids, Object Lock). Written once\nthe creation succeeded; never for one rolled back.",
             "required": [
               "data",
@@ -73883,6 +77829,120 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "The organization's Argo CD connection was created, changed or removed (ADR-0081).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ArgocdConnectionChangedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "argocd_connection_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A member asked Argo CD to sync an application.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ArgocdSyncRequestedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "argocd_sync_requested"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A member paused an Argo CD application's auto-sync.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ArgocdAutoSyncPausedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "argocd_auto_sync_paused"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A member resumed an Argo CD application's auto-sync.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ArgocdAutoSyncResumedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "argocd_auto_sync_resumed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A member changed the revision an Argo CD application tracks.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ArgocdRevisionChangedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "argocd_revision_changed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A member deleted an Argo CD application.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ArgocdApplicationDeletedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "argocd_application_deleted"
+                ]
+              }
+            }
           }
         ]
       },
@@ -73934,6 +77994,17 @@
           "red_team_finding_handed_off",
           "red_team_settings_changed",
           "red_team_schedule_disabled",
+          "manifests_applied",
+          "helm_conversion_repository_registered",
+          "helm_conversion_repository_deleted",
+          "helm_conversion_pull_requests_consent",
+          "helm_conversion_settings_updated",
+          "helm_conversion_run_started",
+          "helm_conversion_run_cancelled",
+          "helm_conversion_delivery_attempted",
+          "helm_conversion_branch_pushed",
+          "helm_conversion_pull_request_opened",
+          "helm_conversion_delivery_failed",
           "bucket_created",
           "bucket_object_lock_updated",
           "bucket_lifecycle_updated",
@@ -73958,7 +78029,13 @@
           "approval_rule_changed",
           "temporary_grant_expired",
           "direct_access_change_bypassed_rule",
-          "code_session_action"
+          "code_session_action",
+          "argocd_connection_changed",
+          "argocd_sync_requested",
+          "argocd_auto_sync_paused",
+          "argocd_auto_sync_resumed",
+          "argocd_revision_changed",
+          "argocd_application_deleted"
         ]
       },
       "AuditLogFreshness": {
@@ -78759,9 +82836,11 @@
           "ai_gateway_enabled",
           "rabbitmq_enabled",
           "red_team_enabled",
+          "helm_conversion_enabled",
           "sftp_enabled",
           "virtual_desktops_enabled",
           "transcription_models_enabled",
+          "argocd_enabled",
           "show_signup_page"
         ]
       },
@@ -78771,6 +82850,38 @@
         "enum": [
           "opened",
           "closed"
+        ]
+      },
+      "ContainerAppArgocdResponse": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "application": {
+            "$ref": "#/components/schemas/ArgocdApplicationDetail",
+            "nullable": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/ContainerAppArgocdState"
+          },
+          "tracked_instance": {
+            "type": "string",
+            "description": "Read from the ContainerApp CR, with no call to Argo CD.",
+            "nullable": true
+          },
+          "unresolved_reason": {
+            "$ref": "#/components/schemas/ArgocdUnresolvedReason",
+            "nullable": true
+          }
+        }
+      },
+      "ContainerAppArgocdState": {
+        "type": "string",
+        "enum": [
+          "not_tracked",
+          "tracked",
+          "unresolved"
         ]
       },
       "ContainerAppCrdSpecResponse": {
@@ -90589,6 +94700,929 @@
           }
         }
       },
+      "HelmConversionBranchPushedLog": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "harbor_id",
+          "remote_url",
+          "branch",
+          "commit_sha",
+          "base_branch",
+          "requester"
+        ],
+        "properties": {
+          "base_branch": {
+            "type": "string"
+          },
+          "base_sha": {
+            "type": "string",
+            "nullable": true
+          },
+          "branch": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "remote_url": {
+            "type": "string"
+          },
+          "requester": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionDeliveryAttemptedLog": {
+        "type": "object",
+        "description": "Where a delivery goes: the same facts on the three delivery events.",
+        "required": [
+          "run_id",
+          "harbor_id",
+          "remote_url",
+          "base_branch",
+          "branch",
+          "write_secret_id",
+          "requester"
+        ],
+        "properties": {
+          "base_branch": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "remote_url": {
+            "type": "string"
+          },
+          "requester": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HelmConversionDeliveryFailedLog": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "harbor_id",
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The closed delivery error code."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HelmConversionDeliveryOutcome": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "existing",
+          "skipped",
+          "failed"
+        ]
+      },
+      "HelmConversionDeliveryResponse": {
+        "type": "object",
+        "required": [
+          "outcome"
+        ],
+        "properties": {
+          "base_sha": {
+            "type": "string",
+            "nullable": true
+          },
+          "branch": {
+            "type": "string",
+            "nullable": true
+          },
+          "commit_sha": {
+            "type": "string",
+            "nullable": true
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/HelmConversionDeliveryOutcome"
+          },
+          "pull_request_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "The closed delivery error code, or the gate's reason for a skip.",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionEngine": {
+        "type": "string",
+        "description": "Who converts (plan README, V6). `claudeCode` is the Claude Code CLI behind\nthe key proxy, `openCode` the opencode runner with an OpenRouter key.\n`local` is reserved: the console and the operator both refuse it in v1\n(`engine_not_available`).",
+        "enum": [
+          "claudeCode",
+          "openCode",
+          "local"
+        ]
+      },
+      "HelmConversionInferenceKeyKind": {
+        "type": "string",
+        "description": "What an inference-key secret holds. The key proxy picks the upstream\nheader from it (`x-api-key` for an Anthropic API key, `Authorization:\nBearer` plus the OAuth beta header for a Claude subscription token, bearer\nfor OpenRouter), so the kind is declared, never sniffed from the value.",
+        "enum": [
+          "anthropicApiKey",
+          "claudeOauthToken",
+          "openRouterKey"
+        ]
+      },
+      "HelmConversionLedgerEntry": {
+        "type": "object",
+        "required": [
+          "source_kind",
+          "source_name",
+          "template",
+          "outcome",
+          "targets",
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "`converted`, `approximated` or `not_converted`."
+          },
+          "source_kind": {
+            "type": "string"
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelmConversionObjectRef"
+            }
+          },
+          "template": {
+            "type": "string"
+          }
+        }
+      },
+      "HelmConversionLedgerResponse": {
+        "type": "object",
+        "description": "The accepted ledger. Model-written text: render it as plain text.",
+        "required": [
+          "entries",
+          "secrets",
+          "masked_values"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelmConversionLedgerEntry"
+            }
+          },
+          "masked_values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelmConversionMaskedValue"
+            }
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelmConversionLedgerSecret"
+            }
+          }
+        }
+      },
+      "HelmConversionLedgerSecret": {
+        "type": "object",
+        "required": [
+          "name",
+          "keys",
+          "used_by"
+        ],
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelmConversionObjectRef"
+            }
+          }
+        }
+      },
+      "HelmConversionMaskedValue": {
+        "type": "object",
+        "required": [
+          "source",
+          "pointer"
+        ],
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/HelmConversionObjectRef"
+          }
+        }
+      },
+      "HelmConversionObjectRef": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "HelmConversionPullRequestOpenedLog": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "harbor_id",
+          "remote_url",
+          "branch",
+          "commit_sha",
+          "base_branch",
+          "requester",
+          "pull_request_url"
+        ],
+        "properties": {
+          "base_branch": {
+            "type": "string"
+          },
+          "base_sha": {
+            "type": "string",
+            "nullable": true
+          },
+          "branch": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pull_request_url": {
+            "type": "string"
+          },
+          "remote_url": {
+            "type": "string"
+          },
+          "requester": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionPullRequestsConsentLog": {
+        "type": "object",
+        "required": [
+          "repository_id",
+          "harbor_id",
+          "allow"
+        ],
+        "properties": {
+          "allow": {
+            "type": "boolean"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "repository_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HelmConversionPullRequestsRequest": {
+        "type": "object",
+        "description": "`PUT /repositories/{repository_id}/pull-requests`.",
+        "required": [
+          "allow"
+        ],
+        "properties": {
+          "allow": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HelmConversionRenderResponse": {
+        "type": "object",
+        "required": [
+          "chart_name",
+          "chart_version",
+          "objects"
+        ],
+        "properties": {
+          "chart_name": {
+            "type": "string"
+          },
+          "chart_version": {
+            "type": "string"
+          },
+          "objects": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "HelmConversionRepositoryDeletedLog": {
+        "type": "object",
+        "required": [
+          "repository_id",
+          "harbor_id"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "repository_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HelmConversionRepositoryRegisteredLog": {
+        "type": "object",
+        "description": "Audit payload for a Helm Conversion repository registration (ADR-0072).\nThe actor is the enclosing request's `oauth_id`.",
+        "required": [
+          "repository_id",
+          "harbor_id",
+          "default_ref",
+          "clone_secret_id"
+        ],
+        "properties": {
+          "clone_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "default_ref": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "repository_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token_scope": {
+            "type": "string",
+            "description": "`verified` or `unverified`; absent without a write secret.",
+            "nullable": true
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionRepositoryResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "harbor_id",
+          "provider",
+          "url",
+          "default_ref",
+          "clone_secret_id",
+          "allow_pull_requests",
+          "attested_by",
+          "attested_at",
+          "created_at"
+        ],
+        "properties": {
+          "active_run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A run in flight on this repository, if any.",
+            "nullable": true
+          },
+          "allow_pull_requests": {
+            "type": "boolean",
+            "description": "The customer's consent to pull requests, on top of the organization's\n`helm_conversion_pull_requests` rule."
+          },
+          "attested_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "attested_by": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clone_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "default_ref": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/RedTeamScmProvider"
+          },
+          "pull_requests_consented_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "pull_requests_consented_by": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "token_scope": {
+            "type": "string",
+            "description": "`verified`: the forge said the write token reaches this repository\nonly. `unverified`: the forge could not say.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string"
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionRunCancelledLog": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "harbor_id"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HelmConversionRunFailureReason": {
+        "type": "string",
+        "description": "Why a run ended `Failed` (§1.9). Stored on the console row as\n`failure_reason`, and the key of the console's `failure.<reason>` copy.",
+        "enum": [
+          "invalid_ref",
+          "invalid_chart_path",
+          "clone_failed",
+          "clone_auth_failed",
+          "repository_too_large",
+          "chart_not_found",
+          "chart_dependencies_missing",
+          "render_failed",
+          "model_unresolved",
+          "inference_key_unreadable",
+          "policy_apply_failed",
+          "engine_failed",
+          "token_budget_exhausted",
+          "deadline_exceeded",
+          "bundle_missing",
+          "bundle_invalid",
+          "validation_failed",
+          "consent_withdrawn",
+          "swept"
+        ]
+      },
+      "HelmConversionRunFileResponse": {
+        "type": "object",
+        "required": [
+          "path",
+          "content",
+          "sha256"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "HelmConversionRunResponse": {
+        "type": "object",
+        "description": "A run, as the console reports it. Ids, enums, timestamps, counts and what\nthe operator reported; the ledger and the validation errors are the two\npieces of text that came from the pod.",
+        "required": [
+          "id",
+          "organization_id",
+          "harbor_id",
+          "status",
+          "chart_path",
+          "ref",
+          "engine",
+          "deliver",
+          "branch",
+          "output_dir",
+          "requested_by",
+          "bundle_accepted",
+          "deadline_at",
+          "created_at"
+        ],
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "bundle_accepted": {
+            "type": "boolean"
+          },
+          "chart_path": {
+            "type": "string"
+          },
+          "crd_skew": {
+            "type": "boolean",
+            "description": "The bundle was converted against another CRD copy than this console's.",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadline_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deliver": {
+            "type": "boolean"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/HelmConversionDeliveryResponse",
+            "nullable": true
+          },
+          "engine": {
+            "$ref": "#/components/schemas/HelmConversionEngine"
+          },
+          "failure_reason": {
+            "$ref": "#/components/schemas/HelmConversionRunFailureReason",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ledger": {
+            "$ref": "#/components/schemas/HelmConversionLedgerResponse",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "description": "The model the environment chose, if it did.",
+            "nullable": true
+          },
+          "model_resolved": {
+            "type": "string",
+            "description": "The concrete model the operator resolved.",
+            "nullable": true
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "output_dir": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "description": "The operator's last reported phase.",
+            "nullable": true
+          },
+          "ref": {
+            "type": "string"
+          },
+          "render": {
+            "$ref": "#/components/schemas/HelmConversionRenderResponse",
+            "nullable": true
+          },
+          "repository_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Absent once the registration was deleted.",
+            "nullable": true
+          },
+          "requested_by": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source_commit": {
+            "type": "string",
+            "nullable": true
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/HelmConversionRunState"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/HelmConversionUsageResponse",
+            "nullable": true
+          },
+          "validation_errors": {
+            "$ref": "#/components/schemas/HelmConversionValidationErrors",
+            "nullable": true
+          },
+          "values_file": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionRunStartedLog": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "repository_id",
+          "harbor_id",
+          "engine",
+          "clone_secret_id",
+          "inference_key_secret_id",
+          "deliver"
+        ],
+        "properties": {
+          "clone_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deliver": {
+            "type": "boolean"
+          },
+          "engine": {
+            "type": "string",
+            "description": "`claudeCode` or `openCode`."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inference_key_secret_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "repository_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionRunState": {
+        "type": "string",
+        "description": "`helm_conversion_runs.status`.",
+        "enum": [
+          "pending",
+          "running",
+          "cancelling",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ]
+      },
+      "HelmConversionSettingsResponse": {
+        "type": "object",
+        "properties": {
+          "inference_key_kind": {
+            "$ref": "#/components/schemas/HelmConversionInferenceKeyKind",
+            "nullable": true
+          },
+          "inference_key_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "platform_default_model": {
+            "type": "string",
+            "description": "The platform default model; absent: the platform sets none.",
+            "nullable": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updated_by": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionSettingsUpdatedLog": {
+        "type": "object",
+        "required": [
+          "harbor_id"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inference_key_kind": {
+            "type": "string",
+            "description": "`anthropicApiKey`, `claudeOauthToken` or `openRouterKey`.",
+            "nullable": true
+          },
+          "inference_key_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "HelmConversionUsageResponse": {
+        "type": "object",
+        "required": [
+          "requests",
+          "input_tokens",
+          "output_tokens",
+          "cache_read_input_tokens",
+          "cache_creation_input_tokens"
+        ],
+        "properties": {
+          "cache_creation_input_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cache_read_input_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "HelmConversionValidationError": {
+        "type": "object",
+        "required": [
+          "rule",
+          "pointer"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "document": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "pointer": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "description": "`HC001` to `HC012`."
+          }
+        }
+      },
+      "HelmConversionValidationErrors": {
+        "type": "object",
+        "required": [
+          "total",
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelmConversionValidationError"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "HfCollumn": {
         "type": "object",
         "required": [
@@ -95039,6 +100073,99 @@
           }
         }
       },
+      "ManifestOutcome": {
+        "type": "string",
+        "description": "What happened to one document.",
+        "enum": [
+          "created",
+          "exists",
+          "would_create",
+          "refused"
+        ]
+      },
+      "ManifestResult": {
+        "type": "object",
+        "required": [
+          "index",
+          "outcome"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Why a document is refused: a lint rule (`HC001` to `HC011`), the create\nhandler's own code, or a guard's (`forbidden`, `feature_disabled`).",
+            "nullable": true
+          },
+          "index": {
+            "type": "integer",
+            "description": "The document's position among the non-empty documents, from 0.",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "description": "The document's kind, when it is one of the five.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "`metadata.name`, when it is a plain name.",
+            "nullable": true
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ManifestOutcome"
+          },
+          "pointer": {
+            "type": "string",
+            "description": "Where in the document, as a JSON pointer.",
+            "nullable": true
+          }
+        }
+      },
+      "ManifestsAppliedLog": {
+        "type": "object",
+        "description": "Audit payload for `manifests/apply`: where, how many documents ended\neach way. The documents themselves are never recorded.",
+        "required": [
+          "harbor_id",
+          "harbor_slug",
+          "dry_run",
+          "created",
+          "exists",
+          "would_create",
+          "refused"
+        ],
+        "properties": {
+          "created": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "True when nothing was created, whatever the documents were."
+          },
+          "exists": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "harbor_slug": {
+            "type": "string"
+          },
+          "refused": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "would_create": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "MapBadge": {
         "type": "object",
         "required": [
@@ -98438,9 +103565,11 @@
           "ai_gateway_enabled",
           "rabbitmq_enabled",
           "red_team_enabled",
+          "helm_conversion_enabled",
           "sftp_enabled",
           "virtual_desktops_enabled",
-          "transcription_models_enabled"
+          "transcription_models_enabled",
+          "argocd_enabled"
         ]
       },
       "OrgFeatureState": {
@@ -98448,7 +103577,8 @@
         "required": [
           "feature",
           "enabled",
-          "available"
+          "available",
+          "requestable"
         ],
         "properties": {
           "available": {
@@ -98460,6 +103590,10 @@
           },
           "feature": {
             "$ref": "#/components/schemas/OrgFeature"
+          },
+          "requestable": {
+            "type": "boolean",
+            "description": "Whether the organization may ask for the product through an access\nrequest (ADR-0077): false for a product only a platform admin turns on\nfrom the cockpit, or one that needs such a product the org lacks. The\nconsole shows no request form and no locked entry for it."
           }
         }
       },
@@ -100319,6 +105453,9 @@
           "red_team:findings_read",
           "red_team:triage",
           "red_team:manage",
+          "helm_conversion:read",
+          "helm_conversion:run",
+          "helm_conversion:manage",
           "sql_engine_table:describe",
           "sql_engine_table:select",
           "sql_engine_table:insert",
@@ -100327,7 +105464,10 @@
           "sql_engine_table:annotate",
           "sql_engine_table:alter",
           "sql_engine_table:create",
-          "sql_engine_table:drop"
+          "sql_engine_table:drop",
+          "argocd:read",
+          "argocd:operate",
+          "argocd:delete"
         ]
       },
       "PermissionLevel": {
@@ -102420,6 +107560,39 @@
           },
           "locale": {
             "type": "string"
+          }
+        }
+      },
+      "PutArgocdConnectionRequest": {
+        "type": "object",
+        "description": "The connection to save. `token` and `ca_pem` are write-only: the API never\nreturns them. A token is required when the address, root path or CA\nchanges: the stored one only goes to the Argo CD it was saved for.",
+        "required": [
+          "url",
+          "project"
+        ],
+        "properties": {
+          "ca_pem": {
+            "type": "string",
+            "description": "PEM certificates added to the roots the console trusts for this Argo CD\n(at most 16 KiB). Omitted: the stored CA is kept while the address is\nunchanged; an empty string removes it.",
+            "nullable": true
+          },
+          "destination_server": {
+            "type": "string",
+            "description": "The cluster the applications deploy to, as Argo CD names it (a server\nURL or a cluster name). Unset: Argo CD's own cluster, `in-cluster`.",
+            "nullable": true
+          },
+          "project": {
+            "type": "string",
+            "description": "The AppProject the token is scoped to."
+          },
+          "token": {
+            "type": "string",
+            "description": "The project role token. Omitted: the stored token is kept.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "`https://host[:port][/rootpath]`, a DNS name."
           }
         }
       },
@@ -104993,6 +110166,46 @@
           "agent_scope",
           "agent_verdict"
         ]
+      },
+      "RegisterHelmConversionRepositoryRequest": {
+        "type": "object",
+        "description": "`POST /repositories`.",
+        "required": [
+          "provider",
+          "url",
+          "default_ref",
+          "clone_secret_id",
+          "attestation"
+        ],
+        "properties": {
+          "attestation": {
+            "type": "boolean",
+            "description": "The registrant attests the organization may convert this repository.\nMust be `true`; recorded in the audit log."
+          },
+          "clone_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "An organization-scoped `scm_credential` secret that reads the\nrepository."
+          },
+          "default_ref": {
+            "type": "string",
+            "description": "The branch a conversion starts from and a pull request targets. A\nbranch name, never a commit."
+          },
+          "provider": {
+            "$ref": "#/components/schemas/RedTeamScmProvider"
+          },
+          "url": {
+            "type": "string",
+            "description": "The clone URL: `https://...` with no userinfo, query or fragment\n(`http://` only for the in-cluster forge)."
+          },
+          "write_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "An organization-scoped `scm_credential` secret that may push one branch\nand open a pull request. It is bound to this repository's URL, must\nreach this repository only, and is never used until the repository's\npull-request consent is given.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "RegisterInvitationRequest": {
         "type": "object",
@@ -108475,6 +113688,8 @@
           "red_team_findings_export",
           "red_team_fix_handoff",
           "volume_backups_required",
+          "helm_conversion_external_engine",
+          "helm_conversion_pull_requests",
           "code_external_model_providers",
           "code_session_retention_days",
           "databases_internet_exposure",
@@ -110948,6 +116163,39 @@
           }
         }
       },
+      "StartHelmConversionRunRequest": {
+        "type": "object",
+        "description": "`POST /runs`. `model` is not on it: the environment's settings choose it.",
+        "required": [
+          "repository_id",
+          "chart_path",
+          "engine"
+        ],
+        "properties": {
+          "chart_path": {
+            "type": "string",
+            "description": "The chart's directory, repository-relative; `.` is the root."
+          },
+          "engine": {
+            "$ref": "#/components/schemas/HelmConversionEngine"
+          },
+          "ref": {
+            "type": "string",
+            "description": "What is converted, never what is pushed. Absent: the repository's\ndefault ref.",
+            "nullable": true
+          },
+          "repository_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "values_file": {
+            "type": "string",
+            "description": "A values file, relative to the repository root.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "StartRedTeamRunRequest": {
         "type": "object",
         "description": "`POST /runs`. `budget` and `model` stay absent unless chosen: the operator\nresolves them at reconcile, and the CR never carries a default.",
@@ -112072,6 +117320,32 @@
             "nullable": true
           },
           "scope_path": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TestArgocdConnectionRequest": {
+        "type": "object",
+        "description": "A connection to test. Empty: the stored connection. Otherwise the fields\ngiven replace the stored ones; the stored token is used only when the\naddress, root path and CA are those it was saved for.",
+        "properties": {
+          "ca_pem": {
+            "type": "string",
+            "nullable": true
+          },
+          "destination_server": {
+            "type": "string",
+            "nullable": true
+          },
+          "project": {
+            "type": "string",
+            "nullable": true
+          },
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
             "type": "string",
             "nullable": true
           }
@@ -113708,6 +118982,28 @@
             "type": "string"
           }
         }
+      },
+      "UpdateHelmConversionSettingsRequest": {
+        "type": "object",
+        "description": "`PUT /settings`. The key and its kind go together: both or neither.",
+        "properties": {
+          "inference_key_kind": {
+            "$ref": "#/components/schemas/HelmConversionInferenceKeyKind",
+            "nullable": true
+          },
+          "inference_key_secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "An organization-scoped plaintext secret holding the environment's key\nfor the engine's provider.",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "description": "The model runs use; absent: the platform default.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "UpdateIdentityProviderRequest": {
         "type": "object",
@@ -118013,6 +123309,10 @@
       "description": "ContainerApp Git image sources: preview, Sync, Check now, history, detach"
     },
     {
+      "name": "Argo CD",
+      "description": "Argo CD applications deploying into an environment (ADR-0081)"
+    },
+    {
       "name": "DomainVerifications",
       "description": "Domain ownership verifications"
     },
@@ -118035,6 +123335,14 @@
     {
       "name": "Red Team",
       "description": "Source-first security audits of registered repositories (ADR-0066)"
+    },
+    {
+      "name": "Helm Conversion",
+      "description": "Conversion of a Helm chart into Hyperfluid manifests (ADR-0072)"
+    },
+    {
+      "name": "Manifests",
+      "description": "Apply Hyperfluid manifests to an environment (ADR-0072)"
     },
     {
       "name": "Buckets",
