@@ -12909,6 +12909,16 @@
           "201": {
             "description": "Object uploaded"
           },
+          "403": {
+            "description": "Not allowed to write here, or `QUOTA_EXCEEDED`: the bucket or the organization is over its storage quota",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Bucket not found",
             "content": {
@@ -12921,16 +12931,6 @@
           },
           "413": {
             "description": "Object too large",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -68154,6 +68154,41 @@
         ]
       }
     },
+    "/api/v1/signup-page-settings": {
+      "get": {
+        "tags": [
+          "get_signup_page_settings"
+        ],
+        "summary": "What the public pages show besides their copy: the partner logos, the\nbackground, how the signup form asks each field with the choices it offers,\nand the environment sizes offered.",
+        "description": "Unauthenticated: an anonymous visitor reads it before any account exists.\nIt never says which plan backs a size.",
+        "operationId": "get_signup_page_settings",
+        "responses": {
+          "200": {
+            "description": "Signup page settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSignupPageSettings"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
     "/api/v1/signup-requests": {
       "post": {
         "tags": [
@@ -87649,11 +87684,9 @@
       },
       "CreateSignupRequestBody": {
         "type": "object",
+        "description": "The answers of the public signup form, checked against the signup page\nsettings: a required field must be answered, an optional one may be left\nout, and a hidden one is ignored.",
         "required": [
           "email",
-          "requester_kind",
-          "use_case",
-          "intended_use",
           "requested_size"
         ],
         "properties": {
@@ -87661,21 +87694,28 @@
             "type": "string"
           },
           "intended_use": {
-            "$ref": "#/components/schemas/IntendedUse"
+            "type": "string",
+            "description": "The `key` of one of the \"trial use\" options the settings offer.",
+            "nullable": true
           },
           "organization_name": {
             "type": "string",
-            "description": "Company/institution name; expected (but not strictly required) when\n`requester_kind` isn't `personal`.",
+            "description": "Required (at most 128 characters) when the chosen requester kind asks\nfor an organization name; ignored otherwise.",
             "nullable": true
           },
           "requested_size": {
-            "$ref": "#/components/schemas/RequestedSize"
+            "type": "string",
+            "description": "The `key` of one of the size options the signup page settings offer."
           },
           "requester_kind": {
-            "$ref": "#/components/schemas/RequesterKind"
+            "type": "string",
+            "description": "The `key` of one of the \"signing up as\" options the settings offer.",
+            "nullable": true
           },
           "use_case": {
-            "type": "string"
+            "type": "string",
+            "description": "At most 2000 characters.",
+            "nullable": true
           }
         }
       },
@@ -95270,7 +95310,8 @@
           "bundle_invalid",
           "validation_failed",
           "consent_withdrawn",
-          "swept"
+          "swept",
+          "organization_suspended"
         ]
       },
       "HelmConversionRunFileResponse": {
@@ -97679,14 +97720,6 @@
           }
         }
       },
-      "IntendedUse": {
-        "type": "string",
-        "description": "What the requester intends to use the trial for.",
-        "enum": [
-          "production",
-          "evaluation"
-        ]
-      },
       "InternetExposureState": {
         "type": "string",
         "description": "Where a Data Dock's Trino stands between the exposure its spec asks for and\nthe one the operator has actually enforced.\n\nThe distinction is the whole point: the Trino strategy provisions a Keycloak\nservice account, writes to the secret store, calls the console API three\ntimes and applies the OPA/coordinator/worker objects BEFORE it reaches the\ningress-prune step, and the status is only written once the whole pass\nsucceeds — so a spec that says \"private\" can sit in front of a live public\nIngress indefinitely if any of that fails. A reader\nthat only looks at the spec would announce a security posture nobody has\nverified.",
@@ -97735,6 +97768,14 @@
             "description": "The organization signs in only through this provider (a platform\nprovider in exclusive mode): the invite page offers no password form."
           }
         }
+      },
+      "InvitationKind": {
+        "type": "string",
+        "description": "What accepting an invitation does to its organization.",
+        "enum": [
+          "member",
+          "owner"
+        ]
       },
       "InvitationLink": {
         "type": "object",
@@ -103960,8 +104001,11 @@
           "invited_by": {
             "type": "string",
             "format": "uuid",
-            "description": "`None` for owner-bootstrap invitations sent by the platform cockpit,\nwhose admins are not console users.",
+            "description": "`None` for invitations sent by the platform cockpit, whose admins are\nnot console users.",
             "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InvitationKind"
           },
           "link_generated_at": {
             "type": "string",
@@ -107563,6 +107607,92 @@
           }
         }
       },
+      "PublicSignupPageSettings": {
+        "type": "object",
+        "description": "The public read the landing, signup and invitation pages make on load.",
+        "required": [
+          "partner_logo_urls",
+          "background_intensity",
+          "requester_kind_mode",
+          "use_case_mode",
+          "intended_use_mode",
+          "requester_kind_options",
+          "intended_use_options",
+          "size_options"
+        ],
+        "properties": {
+          "background_intensity": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Strength of the glow behind the public pages, in percent: 0 draws no\nglow, 100 the strongest.",
+            "maximum": 100,
+            "minimum": 0
+          },
+          "background_tint": {
+            "type": "string",
+            "description": "`#rrggbb` colour of the soft glow behind the public pages, or null for\nthe theme colour.",
+            "nullable": true
+          },
+          "intended_use_mode": {
+            "$ref": "#/components/schemas/SignupFieldMode"
+          },
+          "intended_use_options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SignupIntendedUseOption"
+            },
+            "description": "The choices of \"How do you plan to use the trial?\", in display order.\n1 to 5."
+          },
+          "partner_logo_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "External https images shown after the Hyperfluid logo, in display\norder. At most 4, possibly none."
+          },
+          "requester_kind_mode": {
+            "$ref": "#/components/schemas/SignupFieldMode"
+          },
+          "requester_kind_options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SignupRequesterKindOption"
+            },
+            "description": "The choices of \"You are signing up as\", in display order. 1 to 5."
+          },
+          "size_options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicSignupSizeOption"
+            },
+            "description": "The sizes to pick from, in display order. Never empty."
+          },
+          "use_case_mode": {
+            "$ref": "#/components/schemas/SignupFieldMode"
+          }
+        }
+      },
+      "PublicSignupSizeOption": {
+        "type": "object",
+        "description": "One size option as an anonymous visitor sees it: no plan information.",
+        "required": [
+          "key",
+          "title",
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "Stored on the request as `requested_size`; shown uppercased as a badge."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "PutArgocdConnectionRequest": {
         "type": "object",
         "description": "The connection to save. `token` and `ca_pem` are write-only: the API never\nreturns them. A token is required when the address, root path or CA\nchanges: the stored one only goes to the Argo CD it was saved for.",
@@ -110747,23 +110877,6 @@
           "applied",
           "apply_failed",
           "closed"
-        ]
-      },
-      "RequestedSize": {
-        "type": "string",
-        "description": "The trial tier requested on the public form; maps to the `trial-s` /\n`trial-m` quota profiles (`quota_profile_slug`), prefilled as the default\nin the admin approve dialog.",
-        "enum": [
-          "s",
-          "m"
-        ]
-      },
-      "RequesterKind": {
-        "type": "string",
-        "description": "Who is requesting a trial (public signup form). Stored as the matching\nlowercase/snake_case string in `signup_requests.requester_kind` (see the\ntable's CHECK constraint) — `as_str`/`parse_str` are the single source of\ntruth for that mapping.",
-        "enum": [
-          "personal",
-          "company",
-          "public_institution"
         ]
       },
       "RescanResponse": {
@@ -115720,6 +115833,56 @@
           "warning_pct": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "SignupFieldMode": {
+        "type": "string",
+        "description": "How the signup form asks one of its optional fields.",
+        "enum": [
+          "required",
+          "optional",
+          "hidden"
+        ]
+      },
+      "SignupIntendedUseOption": {
+        "type": "object",
+        "description": "One choice of \"How do you plan to use the trial?\". Stored, offered publicly\nand read by the cockpit in this one shape.",
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stored on the request as `intended_use`; stable across renames."
+          },
+          "label": {
+            "type": "string",
+            "description": "1 to 60 characters."
+          }
+        }
+      },
+      "SignupRequesterKindOption": {
+        "type": "object",
+        "description": "One choice of \"You are signing up as\". Stored, offered publicly and read by\nthe cockpit in this one shape.",
+        "required": [
+          "key",
+          "label",
+          "asks_org_name"
+        ],
+        "properties": {
+          "asks_org_name": {
+            "type": "boolean",
+            "description": "Whether picking this option makes the organization name required."
+          },
+          "key": {
+            "type": "string",
+            "description": "Stored on the request as `requester_kind`; stable across renames."
+          },
+          "label": {
+            "type": "string",
+            "description": "1 to 60 characters."
           }
         }
       },
