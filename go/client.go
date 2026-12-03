@@ -411,6 +411,11 @@ func (c *Client) GetSignupPageCopy() *GetSignupPageCopy {
 	return &GetSignupPageCopy{client: c}
 }
 
+// GetSignupPageSettings returns the get signup page settings API.
+func (c *Client) GetSignupPageSettings() *GetSignupPageSettings {
+	return &GetSignupPageSettings{client: c}
+}
+
 // GitHubRunners returns the git hub runners API.
 func (c *Client) GitHubRunners() *GitHubRunners {
 	return &GitHubRunners{client: c}

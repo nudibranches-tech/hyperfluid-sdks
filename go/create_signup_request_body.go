@@ -5,20 +5,28 @@ package hyperfluid
 import "encoding/json"
 
 // CreateSignupRequestBody is the CreateSignupRequestBody object of the Hyperfluid API.
+//
+// The answers of the public signup form, checked against the signup page
+// settings: a required field must be answered, an optional one may be left
+// out, and a hidden one is ignored.
 type CreateSignupRequestBody struct {
 	Email string `json:"email"`
 
-	IntendedUse IntendedUse `json:"intended_use"`
+	// The `key` of one of the "trial use" options the settings offer.
+	IntendedUse *string `json:"intended_use,omitempty"`
 
-	// Company/institution name; expected (but not strictly required) when
-	// `requester_kind` isn't `personal`.
+	// Required (at most 128 characters) when the chosen requester kind asks
+	// for an organization name; ignored otherwise.
 	OrganizationName *string `json:"organization_name,omitempty"`
 
-	RequestedSize RequestedSize `json:"requested_size"`
+	// The `key` of one of the size options the signup page settings offer.
+	RequestedSize string `json:"requested_size"`
 
-	RequesterKind RequesterKind `json:"requester_kind"`
+	// The `key` of one of the "signing up as" options the settings offer.
+	RequesterKind *string `json:"requester_kind,omitempty"`
 
-	UseCase string `json:"use_case"`
+	// At most 2000 characters.
+	UseCase *string `json:"use_case,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -31,7 +39,7 @@ func (v *CreateSignupRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CreateSignupRequestBody", "email", "intended_use", "requested_size", "requester_kind", "use_case")
+	fields, err := objectFields(data, "CreateSignupRequestBody", "email", "requested_size")
 	if err != nil {
 		return err
 	}

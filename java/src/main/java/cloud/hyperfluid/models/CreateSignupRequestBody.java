@@ -19,7 +19,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
+/**
+ * The answers of the public signup form, checked against the signup page settings: a required field
+ * must be answered, an optional one may be left out, and a hidden one is ignored.
+ *
+ * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(
@@ -31,20 +36,23 @@ public final class CreateSignupRequestBody {
     private String email;
 
     @JsonProperty("intended_use")
-    private IntendedUse intendedUse;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> intendedUse = JsonField.missing();
 
     @JsonProperty("organization_name")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> organizationName = JsonField.missing();
 
     @JsonProperty("requested_size")
-    private RequestedSize requestedSize;
+    private String requestedSize;
 
     @JsonProperty("requester_kind")
-    private RequesterKind requesterKind;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> requesterKind = JsonField.missing();
 
     @JsonProperty("use_case")
-    private String useCase;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> useCase = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -96,17 +104,17 @@ public final class CreateSignupRequestBody {
     }
 
     /**
-     * The {@code intended_use} property.
+     * The <code>key</code> of one of the "trial use" options the settings offer.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public IntendedUse intendedUse() {
-        return Utils.required(intendedUse, "intended_use");
+    public Optional<String> intendedUse() {
+        return intendedUse.asOptional();
     }
 
     /**
-     * Company/institution name; expected (but not strictly required) when <code>requester_kind
-     * </code> isn't <code>personal</code>.
+     * Required (at most 128 characters) when the chosen requester kind asks for an organization
+     * name; ignored otherwise.
      *
      * @return the value, empty when unset or null
      */
@@ -115,30 +123,30 @@ public final class CreateSignupRequestBody {
     }
 
     /**
-     * The {@code requested_size} property.
+     * The <code>key</code> of one of the size options the signup page settings offer.
      *
      * @return the value, never null
      */
-    public RequestedSize requestedSize() {
+    public String requestedSize() {
         return Utils.required(requestedSize, "requested_size");
     }
 
     /**
-     * The {@code requester_kind} property.
+     * The <code>key</code> of one of the "signing up as" options the settings offer.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public RequesterKind requesterKind() {
-        return Utils.required(requesterKind, "requester_kind");
+    public Optional<String> requesterKind() {
+        return requesterKind.asOptional();
     }
 
     /**
-     * The {@code use_case} property.
+     * At most 2000 characters.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String useCase() {
-        return Utils.required(useCase, "use_case");
+    public Optional<String> useCase() {
+        return useCase.asOptional();
     }
 
     /**
@@ -213,11 +221,11 @@ public final class CreateSignupRequestBody {
     /** Builds {@link CreateSignupRequestBody}. */
     public static final class Builder {
         private String email;
-        private IntendedUse intendedUse;
+        private JsonField<String> intendedUse = JsonField.missing();
         private JsonField<String> organizationName = JsonField.missing();
-        private RequestedSize requestedSize;
-        private RequesterKind requesterKind;
-        private String useCase;
+        private String requestedSize;
+        private JsonField<String> requesterKind = JsonField.missing();
+        private JsonField<String> useCase = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -234,19 +242,19 @@ public final class CreateSignupRequestBody {
         }
 
         /**
-         * The {@code intended_use} property.
+         * The <code>key</code> of one of the "trial use" options the settings offer.
          *
-         * @param intendedUse the value
+         * @param intendedUse the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder intendedUse(IntendedUse intendedUse) {
-            this.intendedUse = intendedUse;
+        public Builder intendedUse(String intendedUse) {
+            this.intendedUse = JsonField.ofNullable(intendedUse);
             return this;
         }
 
         /**
-         * Company/institution name; expected (but not strictly required) when <code>requester_kind
-         * </code> isn't <code>personal</code>.
+         * Required (at most 128 characters) when the chosen requester kind asks for an organization
+         * name; ignored otherwise.
          *
          * @param organizationName the value, null to send an explicit {@code null}
          * @return this builder
@@ -257,35 +265,35 @@ public final class CreateSignupRequestBody {
         }
 
         /**
-         * The {@code requested_size} property.
+         * The <code>key</code> of one of the size options the signup page settings offer.
          *
          * @param requestedSize the value
          * @return this builder
          */
-        public Builder requestedSize(RequestedSize requestedSize) {
+        public Builder requestedSize(String requestedSize) {
             this.requestedSize = requestedSize;
             return this;
         }
 
         /**
-         * The {@code requester_kind} property.
+         * The <code>key</code> of one of the "signing up as" options the settings offer.
          *
-         * @param requesterKind the value
+         * @param requesterKind the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder requesterKind(RequesterKind requesterKind) {
-            this.requesterKind = requesterKind;
+        public Builder requesterKind(String requesterKind) {
+            this.requesterKind = JsonField.ofNullable(requesterKind);
             return this;
         }
 
         /**
-         * The {@code use_case} property.
+         * At most 2000 characters.
          *
-         * @param useCase the value
+         * @param useCase the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder useCase(String useCase) {
-            this.useCase = useCase;
+            this.useCase = JsonField.ofNullable(useCase);
             return this;
         }
 
@@ -331,10 +339,7 @@ public final class CreateSignupRequestBody {
          */
         public CreateSignupRequestBody build() {
             Utils.checkRequired(email, "email");
-            Utils.checkRequired(intendedUse, "intended_use");
             Utils.checkRequired(requestedSize, "requested_size");
-            Utils.checkRequired(requesterKind, "requester_kind");
-            Utils.checkRequired(useCase, "use_case");
             return new CreateSignupRequestBody(this);
         }
     }

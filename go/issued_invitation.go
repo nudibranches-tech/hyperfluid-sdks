@@ -35,9 +35,11 @@ type IssuedInvitation struct {
 
 	ID uuid.UUID `json:"id"`
 
-	// `None` for owner-bootstrap invitations sent by the platform cockpit,
-	// whose admins are not console users.
+	// `None` for invitations sent by the platform cockpit, whose admins are
+	// not console users.
 	InvitedBy *uuid.UUID `json:"invited_by,omitempty"`
+
+	Kind *InvitationKind `json:"kind,omitempty"`
 
 	// When a shareable link was last generated for this invitation.
 	// RFC 3339 timestamp.
@@ -73,7 +75,7 @@ func (v *IssuedInvitation) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "delivery", "email", "email_error", "email_last_attempt_at", "email_status", "expires_at", "id", "invited_by", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status", "invite_url")
+	v.ExtraFields = extraFields(fields, "created_at", "delivery", "email", "email_error", "email_last_attempt_at", "email_status", "expires_at", "id", "invited_by", "kind", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status", "invite_url")
 	return nil
 }
 

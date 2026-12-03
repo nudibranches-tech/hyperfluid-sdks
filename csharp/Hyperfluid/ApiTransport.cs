@@ -27,6 +27,9 @@ internal sealed class ApiTransport : IDisposable
     /// be retried.</summary>
     private static readonly bool AutoIdempotencyKey = bool.Parse("false");
 
+    /// <summary>Sent with every request unless the call sets them, such as the API version.</summary>
+    private static readonly (string Name, string Value)[] FixedHeaders = Array.Empty<(string Name, string Value)>();
+
     internal static readonly string Version =
         typeof(ApiTransport)
             .Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
@@ -296,6 +299,10 @@ internal sealed class ApiTransport : IDisposable
             .ConfigureAwait(false);
         headers.Remove("Cookie", out var authCookie);
         headers["User-Agent"] = _userAgent;
+        foreach (var (name, value) in FixedHeaders)
+        {
+            headers[name] = value;
+        }
         headers["hyperfluid-req-id"] = ((ulong)Random.Shared.NextInt64()).ToString(CultureInfo.InvariantCulture);
         foreach (var (name, value) in request.Headers)
         {

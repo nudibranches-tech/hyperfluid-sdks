@@ -10,6 +10,6 @@ import (
 
 func TestCreateSignupRequest_CreateSignupRequest(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"id":"00000000-0000-0000-0000-000000000000"}`)
-	call(t, client.CreateSignupRequest().CreateSignupRequest, decode[hyperfluid.CreateSignupRequestBody](t, `{"email":"alice@example.com","intended_use":"production","requested_size":"s","requester_kind":"company","use_case":"sample"}`))
+	call(t, client.CreateSignupRequest().CreateSignupRequest, decode[hyperfluid.CreateSignupRequestBody](t, `{"email":"alice@example.com","requested_size":"sample"}`))
 	expect(t, requests, "POST /api/v1/signup-requests")
 }

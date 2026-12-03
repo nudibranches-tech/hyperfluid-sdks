@@ -10,40 +10,40 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What the requester intends to use the trial for.
+ * What accepting an invitation does to its organization.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
  */
-public final class IntendedUse implements ToQueryParam {
-    /** The value {@code "production"}. */
-    public static final IntendedUse PRODUCTION = new IntendedUse("production", Value.PRODUCTION);
+public final class InvitationKind implements ToQueryParam {
+    /** The value {@code "member"}. */
+    public static final InvitationKind MEMBER = new InvitationKind("member", Value.MEMBER);
 
-    /** The value {@code "evaluation"}. */
-    public static final IntendedUse EVALUATION = new IntendedUse("evaluation", Value.EVALUATION);
+    /** The value {@code "owner"}. */
+    public static final InvitationKind OWNER = new InvitationKind("owner", Value.OWNER);
 
-    private static final Map<String, IntendedUse> constants =
-            Map.ofEntries(Map.entry("production", PRODUCTION), Map.entry("evaluation", EVALUATION));
+    private static final Map<String, InvitationKind> constants =
+            Map.ofEntries(Map.entry("member", MEMBER), Map.entry("owner", OWNER));
 
     private final String value;
     private final Value variant;
 
-    private IntendedUse(String value, Value variant) {
+    private InvitationKind(String value, Value variant) {
         this.value = value;
         this.variant = variant;
     }
 
     /**
-     * The constant for {@code value}, or an unknown IntendedUse holding it.
+     * The constant for {@code value}, or an unknown InvitationKind holding it.
      *
      * @param value the value
      * @return the constant
      */
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static IntendedUse of(String value) {
-        IntendedUse constant = constants.get(Objects.requireNonNull(value, "value"));
-        return constant != null ? constant : new IntendedUse(value, Value._UNKNOWN);
+    public static InvitationKind of(String value) {
+        InvitationKind constant = constants.get(Objects.requireNonNull(value, "value"));
+        return constant != null ? constant : new InvitationKind(value, Value._UNKNOWN);
     }
 
     /**
@@ -84,7 +84,7 @@ public final class IntendedUse implements ToQueryParam {
     public Known known() {
         if (!isKnown()) {
             throw new cloud.hyperfluid.exceptions.InvalidDataException(
-                    "unknown IntendedUse: " + value);
+                    "unknown InvitationKind: " + value);
         }
         return Known.valueOf(variant.name());
     }
@@ -96,7 +96,7 @@ public final class IntendedUse implements ToQueryParam {
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof IntendedUse && Objects.equals(value, ((IntendedUse) o).value);
+        return o instanceof InvitationKind && Objects.equals(value, ((InvitationKind) o).value);
     }
 
     @Override
@@ -111,18 +111,18 @@ public final class IntendedUse implements ToQueryParam {
 
     /** The values this version of the SDK knows. */
     public enum Known {
-        /** The {@code PRODUCTION} constant. */
-        PRODUCTION,
-        /** The {@code EVALUATION} constant. */
-        EVALUATION
+        /** The {@code MEMBER} constant. */
+        MEMBER,
+        /** The {@code OWNER} constant. */
+        OWNER
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
-        /** The {@code PRODUCTION} constant. */
-        PRODUCTION,
-        /** The {@code EVALUATION} constant. */
-        EVALUATION,
+        /** The {@code MEMBER} constant. */
+        MEMBER,
+        /** The {@code OWNER} constant. */
+        OWNER,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

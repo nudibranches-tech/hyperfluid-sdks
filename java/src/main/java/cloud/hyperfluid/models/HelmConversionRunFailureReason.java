@@ -97,6 +97,11 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
     public static final HelmConversionRunFailureReason SWEPT =
             new HelmConversionRunFailureReason("swept", Value.SWEPT);
 
+    /** The value {@code "organization_suspended"}. */
+    public static final HelmConversionRunFailureReason ORGANIZATION_SUSPENDED =
+            new HelmConversionRunFailureReason(
+                    "organization_suspended", Value.ORGANIZATION_SUSPENDED);
+
     private static final Map<String, HelmConversionRunFailureReason> constants =
             Map.ofEntries(
                     Map.entry("invalid_ref", INVALID_REF),
@@ -117,7 +122,8 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
                     Map.entry("bundle_invalid", BUNDLE_INVALID),
                     Map.entry("validation_failed", VALIDATION_FAILED),
                     Map.entry("consent_withdrawn", CONSENT_WITHDRAWN),
-                    Map.entry("swept", SWEPT));
+                    Map.entry("swept", SWEPT),
+                    Map.entry("organization_suspended", ORGANIZATION_SUSPENDED));
 
     private final String value;
     private final Value variant;
@@ -245,7 +251,9 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
         /** The {@code CONSENT_WITHDRAWN} constant. */
         CONSENT_WITHDRAWN,
         /** The {@code SWEPT} constant. */
-        SWEPT
+        SWEPT,
+        /** The {@code ORGANIZATION_SUSPENDED} constant. */
+        ORGANIZATION_SUSPENDED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -288,6 +296,8 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
         CONSENT_WITHDRAWN,
         /** The {@code SWEPT} constant. */
         SWEPT,
+        /** The {@code ORGANIZATION_SUSPENDED} constant. */
+        ORGANIZATION_SUSPENDED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

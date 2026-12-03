@@ -70,6 +70,9 @@ public readonly partial record struct HelmConversionRunFailureReason(string Valu
     /// <summary><c>swept</c></summary>
     public static HelmConversionRunFailureReason Swept { get; } = new("swept");
 
+    /// <summary><c>organization_suspended</c></summary>
+    public static HelmConversionRunFailureReason OrganizationSuspended { get; } = new("organization_suspended");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -91,7 +94,8 @@ public readonly partial record struct HelmConversionRunFailureReason(string Valu
                 or "bundle_invalid"
                 or "validation_failed"
                 or "consent_withdrawn"
-                or "swept";
+                or "swept"
+                or "organization_suspended";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -152,6 +156,9 @@ public readonly partial record struct HelmConversionRunFailureReason(string Valu
 
         /// <summary><c>swept</c></summary>
         public const string Swept = "swept";
+
+        /// <summary><c>organization_suspended</c></summary>
+        public const string OrganizationSuspended = "organization_suspended";
     }
 
     static HelmConversionRunFailureReason IStringEnum<HelmConversionRunFailureReason>.FromValue(string value) =>

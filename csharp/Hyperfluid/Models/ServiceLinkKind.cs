@@ -19,34 +19,68 @@ namespace Hyperfluid.Models;
 [JsonConverter(typeof(StringEnumConverter<ServiceLinkKind>))]
 public readonly partial record struct ServiceLinkKind(string Value) : IStringEnum<ServiceLinkKind>
 {
-    /// <summary><c>Airflow</c></summary>
+    /// <summary>
+    /// An Airflow environment's task and selected component pods — **consumer
+    /// only**. The Airflow controller owns their egress policy; a ServiceLink
+    /// contributes only the target's ingress allow.
+    /// </summary>
     public static ServiceLinkKind Airflow { get; } = new("Airflow");
 
-    /// <summary><c>ContainerApp</c></summary>
+    /// <summary>
+    /// A CaaS workload — consumer or target (target port comes from the
+    /// target ContainerApp's <c>spec.network.port</c>).
+    /// </summary>
     public static ServiceLinkKind ContainerApp { get; } = new("ContainerApp");
 
-    /// <summary><c>HfKeyValueCache</c></summary>
+    /// <summary>
+    /// A managed Valkey/Redis cache (<c>:6379</c>).
+    /// </summary>
     public static ServiceLinkKind HfKeyValueCache { get; } = new("HfKeyValueCache");
 
-    /// <summary><c>HfRabbitMq</c></summary>
+    /// <summary>
+    /// A managed RabbitMQ broker (<c>:5672</c>, AMQP), ADR-0055.
+    /// </summary>
     public static ServiceLinkKind HfRabbitMq { get; } = new("HfRabbitMq");
 
-    /// <summary><c>ManagedPostgreSQL</c></summary>
+    /// <summary>
+    /// A managed PostgreSQL database (<c>:5432</c>).
+    /// </summary>
     public static ServiceLinkKind ManagedPostgreSql { get; } = new("ManagedPostgreSQL");
 
-    /// <summary><c>Trino</c></summary>
+    /// <summary>
+    /// A Trino coordinator for a named DataDock instance (<c>:8443</c>, HTTPS).
+    /// </summary>
     public static ServiceLinkKind Trino { get; } = new("Trino");
 
-    /// <summary><c>Kafka</c></summary>
+    /// <summary>
+    /// A Strimzi-managed Kafka cluster for a named KafkaHfService instance
+    /// (<c>:9092</c>, the in-cluster plaintext listener).
+    /// </summary>
     public static ServiceLinkKind Kafka { get; } = new("Kafka");
 
-    /// <summary><c>Pipeline</c></summary>
+    /// <summary>
+    /// A harbor-scoped Pipeline — **consumer only**. A pipeline initiates
+    /// connections (to Trino, ModelServing, object storage, …); nothing ever
+    /// connects to a pipeline over the network, so it can never be a link
+    /// target. The reconciler rejects a link naming <c>Pipeline</c> as its target
+    /// with a clear condition (ADR-0021 Rollout §4).
+    /// </summary>
     public static ServiceLinkKind Pipeline { get; } = new("Pipeline");
 
-    /// <summary><c>HfVirtualMachine</c></summary>
+    /// <summary>
+    /// A KubeVirt virtual machine (<c>HfVirtualMachine</c>) — consumer or target
+    /// (ADR-0061). As a target it opens only the ports the VM declares in
+    /// <c>spec.network.ports</c>, named by <c>targetPortNames</c> or <c>targetPorts</c>; the
+    /// link never opens a port the VM does not currently declare.
+    /// </summary>
     public static ServiceLinkKind HfVirtualMachine { get; } = new("HfVirtualMachine");
 
-    /// <summary><c>DevWorkstation</c></summary>
+    /// <summary>
+    /// A personal dev workstation — **consumer only** (ADR-0061, decision W).
+    /// Nothing ever connects into a workstation over the network, so a link
+    /// naming one as its target is refused by the CRD schema and by the
+    /// reconciler.
+    /// </summary>
     public static ServiceLinkKind DevWorkstation { get; } = new("DevWorkstation");
 
     /// <summary>Whether this SDK version knows the value.</summary>
@@ -66,34 +100,68 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
     {
-        /// <summary><c>Airflow</c></summary>
+        /// <summary>
+        /// An Airflow environment's task and selected component pods — **consumer
+        /// only**. The Airflow controller owns their egress policy; a ServiceLink
+        /// contributes only the target's ingress allow.
+        /// </summary>
         public const string Airflow = "Airflow";
 
-        /// <summary><c>ContainerApp</c></summary>
+        /// <summary>
+        /// A CaaS workload — consumer or target (target port comes from the
+        /// target ContainerApp's <c>spec.network.port</c>).
+        /// </summary>
         public const string ContainerApp = "ContainerApp";
 
-        /// <summary><c>HfKeyValueCache</c></summary>
+        /// <summary>
+        /// A managed Valkey/Redis cache (<c>:6379</c>).
+        /// </summary>
         public const string HfKeyValueCache = "HfKeyValueCache";
 
-        /// <summary><c>HfRabbitMq</c></summary>
+        /// <summary>
+        /// A managed RabbitMQ broker (<c>:5672</c>, AMQP), ADR-0055.
+        /// </summary>
         public const string HfRabbitMq = "HfRabbitMq";
 
-        /// <summary><c>ManagedPostgreSQL</c></summary>
+        /// <summary>
+        /// A managed PostgreSQL database (<c>:5432</c>).
+        /// </summary>
         public const string ManagedPostgreSql = "ManagedPostgreSQL";
 
-        /// <summary><c>Trino</c></summary>
+        /// <summary>
+        /// A Trino coordinator for a named DataDock instance (<c>:8443</c>, HTTPS).
+        /// </summary>
         public const string Trino = "Trino";
 
-        /// <summary><c>Kafka</c></summary>
+        /// <summary>
+        /// A Strimzi-managed Kafka cluster for a named KafkaHfService instance
+        /// (<c>:9092</c>, the in-cluster plaintext listener).
+        /// </summary>
         public const string Kafka = "Kafka";
 
-        /// <summary><c>Pipeline</c></summary>
+        /// <summary>
+        /// A harbor-scoped Pipeline — **consumer only**. A pipeline initiates
+        /// connections (to Trino, ModelServing, object storage, …); nothing ever
+        /// connects to a pipeline over the network, so it can never be a link
+        /// target. The reconciler rejects a link naming <c>Pipeline</c> as its target
+        /// with a clear condition (ADR-0021 Rollout §4).
+        /// </summary>
         public const string Pipeline = "Pipeline";
 
-        /// <summary><c>HfVirtualMachine</c></summary>
+        /// <summary>
+        /// A KubeVirt virtual machine (<c>HfVirtualMachine</c>) — consumer or target
+        /// (ADR-0061). As a target it opens only the ports the VM declares in
+        /// <c>spec.network.ports</c>, named by <c>targetPortNames</c> or <c>targetPorts</c>; the
+        /// link never opens a port the VM does not currently declare.
+        /// </summary>
         public const string HfVirtualMachine = "HfVirtualMachine";
 
-        /// <summary><c>DevWorkstation</c></summary>
+        /// <summary>
+        /// A personal dev workstation — **consumer only** (ADR-0061, decision W).
+        /// Nothing ever connects into a workstation over the network, so a link
+        /// naming one as its target is refused by the CRD schema and by the
+        /// reconciler.
+        /// </summary>
         public const string DevWorkstation = "DevWorkstation";
     }
 

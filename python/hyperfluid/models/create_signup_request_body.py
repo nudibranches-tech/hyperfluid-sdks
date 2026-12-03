@@ -6,46 +6,51 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
-if t.TYPE_CHECKING:
-    from .intended_use import IntendedUse, IntendedUseLiteral
-    from .requested_size import RequestedSize, RequestedSizeLiteral
-    from .requester_kind import RequesterKind, RequesterKindLiteral
-
 
 @dataclasses.dataclass(kw_only=True)
 class CreateSignupRequestBody(BaseModel):
-    """The `CreateSignupRequestBody` object."""
+    """The answers of the public signup form, checked against the signup page
+    settings: a required field must be answered, an optional one may be left
+    out, and a hidden one is ignored."""
 
     email: str
 
-    intended_use: IntendedUse | IntendedUseLiteral
+    requested_size: str
+    """The `key` of one of the size options the signup page settings offer."""
 
-    requested_size: RequestedSize | RequestedSizeLiteral
-
-    requester_kind: RequesterKind | RequesterKindLiteral
-
-    use_case: str
+    intended_use: str | None | Unset = UNSET
+    """The `key` of one of the "trial use" options the settings offer."""
 
     organization_name: str | None | Unset = UNSET
-    """Company/institution name; expected (but not strictly required) when
-    `requester_kind` isn't `personal`."""
+    """Required (at most 128 characters) when the chosen requester kind asks
+    for an organization name; ignored otherwise."""
+
+    requester_kind: str | None | Unset = UNSET
+    """The `key` of one of the "signing up as" options the settings offer."""
+
+    use_case: str | None | Unset = UNSET
+    """At most 2000 characters."""
 
 
 class _CreateSignupRequestBodyParamRequired(t.TypedDict):
     email: str
 
-    intended_use: IntendedUse | IntendedUseLiteral
-
-    requested_size: RequestedSize | RequestedSizeLiteral
-
-    requester_kind: RequesterKind | RequesterKindLiteral
-
-    use_case: str
+    requested_size: str
+    """The `key` of one of the size options the signup page settings offer."""
 
 
 class CreateSignupRequestBodyParam(_CreateSignupRequestBodyParamRequired, total=False):
     """The JSON of :class:`CreateSignupRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
+    intended_use: str | None
+    """The `key` of one of the "trial use" options the settings offer."""
+
     organization_name: str | None
-    """Company/institution name; expected (but not strictly required) when
-    `requester_kind` isn't `personal`."""
+    """Required (at most 128 characters) when the chosen requester kind asks
+    for an organization name; ignored otherwise."""
+
+    requester_kind: str | None
+    """The `key` of one of the "signing up as" options the settings offer."""
+
+    use_case: str | None
+    """At most 2000 characters."""

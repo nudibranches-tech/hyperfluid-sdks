@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestListInvitations_ListOrganizationInvitations(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","email":"alice@example.com","email_status":"failed","expires_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","email":"alice@example.com","email_status":"failed","expires_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","status":"sample"}]`)
 	call(t, client.ListInvitations().ListOrganizationInvitations, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/invitations")
 }

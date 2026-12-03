@@ -1897,7 +1897,6 @@ export type { InstancePage } from "./instancePage.js";
 export { InstancePageSerializer } from "./instancePage.js";
 export type { InstanceUsageDto } from "./instanceUsageDto.js";
 export { InstanceUsageDtoSerializer } from "./instanceUsageDto.js";
-export { IntendedUse, IntendedUseSerializer } from "./intendedUse.js";
 export {
   InternetExposureState,
   InternetExposureStateSerializer,
@@ -1912,6 +1911,7 @@ export {
 } from "./invitationEmailStatus.js";
 export type { InvitationIdentityProvider } from "./invitationIdentityProvider.js";
 export { InvitationIdentityProviderSerializer } from "./invitationIdentityProvider.js";
+export { InvitationKind, InvitationKindSerializer } from "./invitationKind.js";
 export type { InvitationLink } from "./invitationLink.js";
 export { InvitationLinkSerializer } from "./invitationLink.js";
 export type { InvitationPreview } from "./invitationPreview.js";
@@ -2510,6 +2510,10 @@ export type { ProposedProperty } from "./proposedProperty.js";
 export { ProposedPropertySerializer } from "./proposedProperty.js";
 export type { PublicSignupPageCopy } from "./publicSignupPageCopy.js";
 export { PublicSignupPageCopySerializer } from "./publicSignupPageCopy.js";
+export type { PublicSignupPageSettings } from "./publicSignupPageSettings.js";
+export { PublicSignupPageSettingsSerializer } from "./publicSignupPageSettings.js";
+export type { PublicSignupSizeOption } from "./publicSignupSizeOption.js";
+export { PublicSignupSizeOptionSerializer } from "./publicSignupSizeOption.js";
 export type { PutArgocdConnectionRequest } from "./putArgocdConnectionRequest.js";
 export { PutArgocdConnectionRequestSerializer } from "./putArgocdConnectionRequest.js";
 export type { QueryHistoryEntry } from "./queryHistoryEntry.js";
@@ -2723,8 +2727,6 @@ export { RequestPayloadPermissionVariantSerializer } from "./requestPayloadPermi
 export type { RequestPayloadQuotaVariant } from "./requestPayloadQuotaVariant.js";
 export { RequestPayloadQuotaVariantSerializer } from "./requestPayloadQuotaVariant.js";
 export { RequestState, RequestStateSerializer } from "./requestState.js";
-export { RequestedSize, RequestedSizeSerializer } from "./requestedSize.js";
-export { RequesterKind, RequesterKindSerializer } from "./requesterKind.js";
 export type { RescanResponse } from "./rescanResponse.js";
 export { RescanResponseSerializer } from "./rescanResponse.js";
 export { RescanScope, RescanScopeSerializer } from "./rescanScope.js";
@@ -3072,6 +3074,11 @@ export type { SignalBindingsDto } from "./signalBindingsDto.js";
 export { SignalBindingsDtoSerializer } from "./signalBindingsDto.js";
 export type { SignalThresholdsDto } from "./signalThresholdsDto.js";
 export { SignalThresholdsDtoSerializer } from "./signalThresholdsDto.js";
+export { SignupFieldMode, SignupFieldModeSerializer } from "./signupFieldMode.js";
+export type { SignupIntendedUseOption } from "./signupIntendedUseOption.js";
+export { SignupIntendedUseOptionSerializer } from "./signupIntendedUseOption.js";
+export type { SignupRequesterKindOption } from "./signupRequesterKindOption.js";
+export { SignupRequesterKindOptionSerializer } from "./signupRequesterKindOption.js";
 export type { SkillRegistryCatalogEntry } from "./skillRegistryCatalogEntry.js";
 export { SkillRegistryCatalogEntrySerializer } from "./skillRegistryCatalogEntry.js";
 export type { SkillRegistryRefDto } from "./skillRegistryRefDto.js";

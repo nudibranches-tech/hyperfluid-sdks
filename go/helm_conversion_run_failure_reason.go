@@ -32,6 +32,7 @@ const (
 	HelmConversionRunFailureReasonValidationFailed         HelmConversionRunFailureReason = "validation_failed"
 	HelmConversionRunFailureReasonConsentWithdrawn         HelmConversionRunFailureReason = "consent_withdrawn"
 	HelmConversionRunFailureReasonSwept                    HelmConversionRunFailureReason = "swept"
+	HelmConversionRunFailureReasonOrganizationSuspended    HelmConversionRunFailureReason = "organization_suspended"
 )
 
 // AllHelmConversionRunFailureReasonValues lists every HelmConversionRunFailureReason value known to this SDK version.
@@ -55,6 +56,7 @@ var AllHelmConversionRunFailureReasonValues = []HelmConversionRunFailureReason{
 	HelmConversionRunFailureReasonValidationFailed,
 	HelmConversionRunFailureReasonConsentWithdrawn,
 	HelmConversionRunFailureReasonSwept,
+	HelmConversionRunFailureReasonOrganizationSuspended,
 }
 
 // String returns the wire representation of the value.

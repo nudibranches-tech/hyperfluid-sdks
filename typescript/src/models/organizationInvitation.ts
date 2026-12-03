@@ -9,6 +9,7 @@ import {
   type InvitationEmailStatus,
   InvitationEmailStatusSerializer,
 } from "./invitationEmailStatus.js";
+import { type InvitationKind, InvitationKindSerializer } from "./invitationKind.js";
 /**
  * An invitation row as returned to API callers.
  *
@@ -29,10 +30,11 @@ export interface OrganizationInvitation {
   expiresAt: Date;
   id: string;
   /**
-   * `None` for owner-bootstrap invitations sent by the platform cockpit,
-   * whose admins are not console users.
+   * `None` for invitations sent by the platform cockpit, whose admins are
+   * not console users.
    */
   invitedBy?: string | null | undefined;
+  kind?: (InvitationKind | (string & {})) | undefined;
   /** When a shareable link was last generated for this invitation. */
   linkGeneratedAt?: Date | null | undefined;
   /**
@@ -61,6 +63,7 @@ export const OrganizationInvitationSerializer = {
         "expires_at",
         "id",
         "invited_by",
+        "kind",
         "link_generated_at",
         "link_generated_by",
         "organization_id",
@@ -95,6 +98,10 @@ export const OrganizationInvitationSerializer = {
         json["invited_by"] != null
           ? decodeString(json["invited_by"], path, "invited_by")
           : json["invited_by"],
+      kind:
+        json["kind"] != null
+          ? InvitationKindSerializer.parse(json["kind"], decodePath(path, "kind"))
+          : undefined,
       linkGeneratedAt:
         json["link_generated_at"] != null
           ? decodeDateTime(json["link_generated_at"], path, "link_generated_at")
@@ -128,6 +135,7 @@ export const OrganizationInvitationSerializer = {
         "expiresAt",
         "id",
         "invitedBy",
+        "kind",
         "linkGeneratedAt",
         "linkGeneratedBy",
         "organizationId",
@@ -147,6 +155,8 @@ export const OrganizationInvitationSerializer = {
       expires_at: value.expiresAt,
       id: value.id,
       invited_by: value.invitedBy,
+      kind:
+        value.kind != null ? InvitationKindSerializer.serialize(value.kind) : undefined,
       link_generated_at: value.linkGeneratedAt,
       link_generated_by: value.linkGeneratedBy,
       organization_id: value.organizationId,

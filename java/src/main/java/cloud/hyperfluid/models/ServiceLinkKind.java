@@ -23,39 +23,63 @@ import java.util.Objects;
  * them.
  */
 public final class ServiceLinkKind implements ToQueryParam {
-    /** The value {@code "Airflow"}. */
+    /**
+     * An Airflow environment's task and selected component pods — **consumer only**. The Airflow
+     * controller owns their egress policy; a ServiceLink contributes only the target's ingress
+     * allow.
+     */
     public static final ServiceLinkKind AIRFLOW = new ServiceLinkKind("Airflow", Value.AIRFLOW);
 
-    /** The value {@code "ContainerApp"}. */
+    /**
+     * A CaaS workload — consumer or target (target port comes from the target ContainerApp's <code>
+     * spec.network.port</code>).
+     */
     public static final ServiceLinkKind CONTAINER_APP =
             new ServiceLinkKind("ContainerApp", Value.CONTAINER_APP);
 
-    /** The value {@code "HfKeyValueCache"}. */
+    /** A managed Valkey/Redis cache (<code>:6379</code>). */
     public static final ServiceLinkKind HF_KEY_VALUE_CACHE =
             new ServiceLinkKind("HfKeyValueCache", Value.HF_KEY_VALUE_CACHE);
 
-    /** The value {@code "HfRabbitMq"}. */
+    /** A managed RabbitMQ broker (<code>:5672</code>, AMQP), ADR-0055. */
     public static final ServiceLinkKind HF_RABBIT_MQ =
             new ServiceLinkKind("HfRabbitMq", Value.HF_RABBIT_MQ);
 
-    /** The value {@code "ManagedPostgreSQL"}. */
+    /** A managed PostgreSQL database (<code>:5432</code>). */
     public static final ServiceLinkKind MANAGED_POSTGRE_SQL =
             new ServiceLinkKind("ManagedPostgreSQL", Value.MANAGED_POSTGRE_SQL);
 
-    /** The value {@code "Trino"}. */
+    /** A Trino coordinator for a named DataDock instance (<code>:8443</code>, HTTPS). */
     public static final ServiceLinkKind TRINO = new ServiceLinkKind("Trino", Value.TRINO);
 
-    /** The value {@code "Kafka"}. */
+    /**
+     * A Strimzi-managed Kafka cluster for a named KafkaHfService instance (<code>:9092</code>, the
+     * in-cluster plaintext listener).
+     */
     public static final ServiceLinkKind KAFKA = new ServiceLinkKind("Kafka", Value.KAFKA);
 
-    /** The value {@code "Pipeline"}. */
+    /**
+     * A harbor-scoped Pipeline — **consumer only**. A pipeline initiates connections (to Trino,
+     * ModelServing, object storage, …); nothing ever connects to a pipeline over the network, so it
+     * can never be a link target. The reconciler rejects a link naming <code>Pipeline</code> as its
+     * target with a clear condition (ADR-0021 Rollout §4).
+     */
     public static final ServiceLinkKind PIPELINE = new ServiceLinkKind("Pipeline", Value.PIPELINE);
 
-    /** The value {@code "HfVirtualMachine"}. */
+    /**
+     * A KubeVirt virtual machine (<code>HfVirtualMachine</code>) — consumer or target (ADR-0061).
+     * As a target it opens only the ports the VM declares in <code>spec.network.ports</code>, named
+     * by <code>targetPortNames</code> or <code>targetPorts</code>; the link never opens a port the
+     * VM does not currently declare.
+     */
     public static final ServiceLinkKind HF_VIRTUAL_MACHINE =
             new ServiceLinkKind("HfVirtualMachine", Value.HF_VIRTUAL_MACHINE);
 
-    /** The value {@code "DevWorkstation"}. */
+    /**
+     * A personal dev workstation — **consumer only** (ADR-0061, decision W). Nothing ever connects
+     * into a workstation over the network, so a link naming one as its target is refused by the CRD
+     * schema and by the reconciler.
+     */
     public static final ServiceLinkKind DEV_WORKSTATION =
             new ServiceLinkKind("DevWorkstation", Value.DEV_WORKSTATION);
 
@@ -157,49 +181,97 @@ public final class ServiceLinkKind implements ToQueryParam {
 
     /** The values this version of the SDK knows. */
     public enum Known {
-        /** The {@code AIRFLOW} constant. */
+        /**
+         * An Airflow environment's task and selected component pods — **consumer only**. The
+         * Airflow controller owns their egress policy; a ServiceLink contributes only the target's
+         * ingress allow.
+         */
         AIRFLOW,
-        /** The {@code CONTAINER_APP} constant. */
+        /**
+         * A CaaS workload — consumer or target (target port comes from the target ContainerApp's
+         * <code>spec.network.port</code>).
+         */
         CONTAINER_APP,
-        /** The {@code HF_KEY_VALUE_CACHE} constant. */
+        /** A managed Valkey/Redis cache (<code>:6379</code>). */
         HF_KEY_VALUE_CACHE,
-        /** The {@code HF_RABBIT_MQ} constant. */
+        /** A managed RabbitMQ broker (<code>:5672</code>, AMQP), ADR-0055. */
         HF_RABBIT_MQ,
-        /** The {@code MANAGED_POSTGRE_SQL} constant. */
+        /** A managed PostgreSQL database (<code>:5432</code>). */
         MANAGED_POSTGRE_SQL,
-        /** The {@code TRINO} constant. */
+        /** A Trino coordinator for a named DataDock instance (<code>:8443</code>, HTTPS). */
         TRINO,
-        /** The {@code KAFKA} constant. */
+        /**
+         * A Strimzi-managed Kafka cluster for a named KafkaHfService instance (<code>:9092</code>,
+         * the in-cluster plaintext listener).
+         */
         KAFKA,
-        /** The {@code PIPELINE} constant. */
+        /**
+         * A harbor-scoped Pipeline — **consumer only**. A pipeline initiates connections (to Trino,
+         * ModelServing, object storage, …); nothing ever connects to a pipeline over the network,
+         * so it can never be a link target. The reconciler rejects a link naming <code>Pipeline
+         * </code> as its target with a clear condition (ADR-0021 Rollout §4).
+         */
         PIPELINE,
-        /** The {@code HF_VIRTUAL_MACHINE} constant. */
+        /**
+         * A KubeVirt virtual machine (<code>HfVirtualMachine</code>) — consumer or target
+         * (ADR-0061). As a target it opens only the ports the VM declares in <code>
+         * spec.network.ports</code>, named by <code>targetPortNames</code> or <code>targetPorts
+         * </code>; the link never opens a port the VM does not currently declare.
+         */
         HF_VIRTUAL_MACHINE,
-        /** The {@code DEV_WORKSTATION} constant. */
+        /**
+         * A personal dev workstation — **consumer only** (ADR-0061, decision W). Nothing ever
+         * connects into a workstation over the network, so a link naming one as its target is
+         * refused by the CRD schema and by the reconciler.
+         */
         DEV_WORKSTATION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
-        /** The {@code AIRFLOW} constant. */
+        /**
+         * An Airflow environment's task and selected component pods — **consumer only**. The
+         * Airflow controller owns their egress policy; a ServiceLink contributes only the target's
+         * ingress allow.
+         */
         AIRFLOW,
-        /** The {@code CONTAINER_APP} constant. */
+        /**
+         * A CaaS workload — consumer or target (target port comes from the target ContainerApp's
+         * <code>spec.network.port</code>).
+         */
         CONTAINER_APP,
-        /** The {@code HF_KEY_VALUE_CACHE} constant. */
+        /** A managed Valkey/Redis cache (<code>:6379</code>). */
         HF_KEY_VALUE_CACHE,
-        /** The {@code HF_RABBIT_MQ} constant. */
+        /** A managed RabbitMQ broker (<code>:5672</code>, AMQP), ADR-0055. */
         HF_RABBIT_MQ,
-        /** The {@code MANAGED_POSTGRE_SQL} constant. */
+        /** A managed PostgreSQL database (<code>:5432</code>). */
         MANAGED_POSTGRE_SQL,
-        /** The {@code TRINO} constant. */
+        /** A Trino coordinator for a named DataDock instance (<code>:8443</code>, HTTPS). */
         TRINO,
-        /** The {@code KAFKA} constant. */
+        /**
+         * A Strimzi-managed Kafka cluster for a named KafkaHfService instance (<code>:9092</code>,
+         * the in-cluster plaintext listener).
+         */
         KAFKA,
-        /** The {@code PIPELINE} constant. */
+        /**
+         * A harbor-scoped Pipeline — **consumer only**. A pipeline initiates connections (to Trino,
+         * ModelServing, object storage, …); nothing ever connects to a pipeline over the network,
+         * so it can never be a link target. The reconciler rejects a link naming <code>Pipeline
+         * </code> as its target with a clear condition (ADR-0021 Rollout §4).
+         */
         PIPELINE,
-        /** The {@code HF_VIRTUAL_MACHINE} constant. */
+        /**
+         * A KubeVirt virtual machine (<code>HfVirtualMachine</code>) — consumer or target
+         * (ADR-0061). As a target it opens only the ports the VM declares in <code>
+         * spec.network.ports</code>, named by <code>targetPortNames</code> or <code>targetPorts
+         * </code>; the link never opens a port the VM does not currently declare.
+         */
         HF_VIRTUAL_MACHINE,
-        /** The {@code DEV_WORKSTATION} constant. */
+        /**
+         * A personal dev workstation — **consumer only** (ADR-0061, decision W). Nothing ever
+         * connects into a workstation over the network, so a link naming one as its target is
+         * refused by the CRD schema and by the reconciler.
+         */
         DEV_WORKSTATION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN

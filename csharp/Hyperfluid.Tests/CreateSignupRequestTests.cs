@@ -13,7 +13,7 @@ public class CreateSignupRequestTests
         using var mock = new PerseidMock(200, "application/json", "{\"id\":\"00000000-0000-0000-0000-000000000000\"}");
         await mock.Client.CreateSignupRequest.CreateSignupRequestAsync(
             PerseidMock.Decode<global::Hyperfluid.Models.CreateSignupRequestBody>(
-                "{\"email\":\"alice@example.com\",\"intended_use\":\"production\",\"requested_size\":\"s\",\"requester_kind\":\"company\",\"use_case\":\"sample\"}"
+                "{\"email\":\"alice@example.com\",\"requested_size\":\"sample\"}"
             )
         );
         Assert.Equal(new[] { "POST /api/v1/signup-requests" }, mock.Requests);

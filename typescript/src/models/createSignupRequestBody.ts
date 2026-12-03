@@ -1,21 +1,26 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodePath, decodeString } from "../decode.js";
-import { type IntendedUse, IntendedUseSerializer } from "./intendedUse.js";
-import { type RequestedSize, RequestedSizeSerializer } from "./requestedSize.js";
-import { type RequesterKind, RequesterKindSerializer } from "./requesterKind.js";
-
+import { decodeObject, decodeString } from "../decode.js";
+/**
+ * The answers of the public signup form, checked against the signup page
+ * settings: a required field must be answered, an optional one may be left
+ * out, and a hidden one is ignored.
+ */
 export interface CreateSignupRequestBody {
   email: string;
-  intendedUse: IntendedUse;
+  /** The `key` of one of the "trial use" options the settings offer. */
+  intendedUse?: string | null | undefined;
   /**
-   * Company/institution name; expected (but not strictly required) when
-   * `requester_kind` isn't `personal`.
+   * Required (at most 128 characters) when the chosen requester kind asks
+   * for an organization name; ignored otherwise.
    */
   organizationName?: string | null | undefined;
-  requestedSize: RequestedSize;
-  requesterKind: RequesterKind;
-  useCase: string;
+  /** The `key` of one of the size options the signup page settings offer. */
+  requestedSize: string;
+  /** The `key` of one of the "signing up as" options the settings offer. */
+  requesterKind?: string | null | undefined;
+  /** At most 2000 characters. */
+  useCase?: string | null | undefined;
 }
 
 /** Converts `CreateSignupRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -32,23 +37,23 @@ export const CreateSignupRequestBodySerializer = {
         "use_case",
       ]),
       email: decodeString(json["email"], path, "email"),
-      intendedUse: IntendedUseSerializer.parse(
-        json["intended_use"],
-        decodePath(path, "intended_use")
-      ),
+      intendedUse:
+        json["intended_use"] != null
+          ? decodeString(json["intended_use"], path, "intended_use")
+          : json["intended_use"],
       organizationName:
         json["organization_name"] != null
           ? decodeString(json["organization_name"], path, "organization_name")
           : json["organization_name"],
-      requestedSize: RequestedSizeSerializer.parse(
-        json["requested_size"],
-        decodePath(path, "requested_size")
-      ),
-      requesterKind: RequesterKindSerializer.parse(
-        json["requester_kind"],
-        decodePath(path, "requester_kind")
-      ),
-      useCase: decodeString(json["use_case"], path, "use_case"),
+      requestedSize: decodeString(json["requested_size"], path, "requested_size"),
+      requesterKind:
+        json["requester_kind"] != null
+          ? decodeString(json["requester_kind"], path, "requester_kind")
+          : json["requester_kind"],
+      useCase:
+        json["use_case"] != null
+          ? decodeString(json["use_case"], path, "use_case")
+          : json["use_case"],
     };
   },
 
@@ -63,10 +68,10 @@ export const CreateSignupRequestBodySerializer = {
         "useCase",
       ]),
       email: value.email,
-      intended_use: IntendedUseSerializer.serialize(value.intendedUse),
+      intended_use: value.intendedUse,
       organization_name: value.organizationName,
-      requested_size: RequestedSizeSerializer.serialize(value.requestedSize),
-      requester_kind: RequesterKindSerializer.serialize(value.requesterKind),
+      requested_size: value.requestedSize,
+      requester_kind: value.requesterKind,
       use_case: value.useCase,
     };
   },

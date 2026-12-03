@@ -9,12 +9,6 @@ from .. import models as _models
 from ..models import (
     CreateSignupRequestBody,
     CreateSignupRequestResponse,
-    IntendedUse,
-    IntendedUseLiteral,
-    RequestedSize,
-    RequestedSizeLiteral,
-    RequesterKind,
-    RequesterKindLiteral,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -42,11 +36,11 @@ class AsyncCreateSignupRequest(ApiBaseAsync):
         self,
         *,
         email: str,
-        intended_use: IntendedUse | IntendedUseLiteral,
-        requested_size: RequestedSize | RequestedSizeLiteral,
-        requester_kind: RequesterKind | RequesterKindLiteral,
-        use_case: str,
+        requested_size: str,
+        intended_use: str | None | Unset = UNSET,
         organization_name: str | None | Unset = UNSET,
+        requester_kind: str | None | Unset = UNSET,
+        use_case: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -57,7 +51,11 @@ class AsyncCreateSignupRequest(ApiBaseAsync):
         email verification code; the id returned here is used by
         `/signup-requests/{id}/verify`.
 
-        :param organization_name: Company/institution name; expected (but not strictly required) when `requester_kind` isn't `personal`."""
+        :param intended_use: The `key` of one of the "trial use" options the settings offer.
+        :param organization_name: Required (at most 128 characters) when the chosen requester kind asks for an organization name; ignored otherwise.
+        :param requested_size: The `key` of one of the size options the signup page settings offer.
+        :param requester_kind: The `key` of one of the "signing up as" options the settings offer.
+        :param use_case: At most 2000 characters."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -108,11 +106,11 @@ class CreateSignupRequest(ApiBaseSync):
         self,
         *,
         email: str,
-        intended_use: IntendedUse | IntendedUseLiteral,
-        requested_size: RequestedSize | RequestedSizeLiteral,
-        requester_kind: RequesterKind | RequesterKindLiteral,
-        use_case: str,
+        requested_size: str,
+        intended_use: str | None | Unset = UNSET,
         organization_name: str | None | Unset = UNSET,
+        requester_kind: str | None | Unset = UNSET,
+        use_case: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -123,7 +121,11 @@ class CreateSignupRequest(ApiBaseSync):
         email verification code; the id returned here is used by
         `/signup-requests/{id}/verify`.
 
-        :param organization_name: Company/institution name; expected (but not strictly required) when `requester_kind` isn't `personal`."""
+        :param intended_use: The `key` of one of the "trial use" options the settings offer.
+        :param organization_name: Required (at most 128 characters) when the chosen requester kind asks for an organization name; ignored otherwise.
+        :param requested_size: The `key` of one of the size options the signup page settings offer.
+        :param requester_kind: The `key` of one of the "signing up as" options the settings offer.
+        :param use_case: At most 2000 characters."""
         response = self._request(
             ApiRequest(
                 method="post",

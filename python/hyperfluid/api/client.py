@@ -449,6 +449,12 @@ if t.TYPE_CHECKING:
         GetSignupPageCopy,
         GetSignupPageCopyWithRawResponse,
     )
+    from .get_signup_page_settings import (
+        AsyncGetSignupPageSettings,
+        AsyncGetSignupPageSettingsWithRawResponse,
+        GetSignupPageSettings,
+        GetSignupPageSettingsWithRawResponse,
+    )
     from .git_hub_runners import (
         AsyncGitHubRunners,
         AsyncGitHubRunnersWithRawResponse,
@@ -1635,6 +1641,13 @@ class Hyperfluid:
         from .get_signup_page_copy import GetSignupPageCopy
 
         return GetSignupPageCopy(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def get_signup_page_settings(self) -> GetSignupPageSettings:
+        """The get signup page settings API."""
+        from .get_signup_page_settings import GetSignupPageSettings
+
+        return GetSignupPageSettings(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def git_hub_runners(self) -> GitHubRunners:
@@ -2847,6 +2860,15 @@ class HyperfluidWithRawResponse:
         from .get_signup_page_copy import GetSignupPageCopyWithRawResponse
 
         return GetSignupPageCopyWithRawResponse(self._client.get_signup_page_copy)
+
+    @property
+    def get_signup_page_settings(self) -> GetSignupPageSettingsWithRawResponse:
+        """The get signup page settings API."""
+        from .get_signup_page_settings import GetSignupPageSettingsWithRawResponse
+
+        return GetSignupPageSettingsWithRawResponse(
+            self._client.get_signup_page_settings
+        )
 
     @property
     def git_hub_runners(self) -> GitHubRunnersWithRawResponse:
@@ -4147,6 +4169,13 @@ class AsyncHyperfluid:
         return AsyncGetSignupPageCopy(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def get_signup_page_settings(self) -> AsyncGetSignupPageSettings:
+        """The get signup page settings API."""
+        from .get_signup_page_settings import AsyncGetSignupPageSettings
+
+        return AsyncGetSignupPageSettings(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def git_hub_runners(self) -> AsyncGitHubRunners:
         """The git hub runners API."""
         from .git_hub_runners import AsyncGitHubRunners
@@ -5383,6 +5412,15 @@ class AsyncHyperfluidWithRawResponse:
         from .get_signup_page_copy import AsyncGetSignupPageCopyWithRawResponse
 
         return AsyncGetSignupPageCopyWithRawResponse(self._client.get_signup_page_copy)
+
+    @property
+    def get_signup_page_settings(self) -> AsyncGetSignupPageSettingsWithRawResponse:
+        """The get signup page settings API."""
+        from .get_signup_page_settings import AsyncGetSignupPageSettingsWithRawResponse
+
+        return AsyncGetSignupPageSettingsWithRawResponse(
+            self._client.get_signup_page_settings
+        )
 
     @property
     def git_hub_runners(self) -> AsyncGitHubRunnersWithRawResponse:

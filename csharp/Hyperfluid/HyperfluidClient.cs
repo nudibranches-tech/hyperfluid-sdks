@@ -228,6 +228,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>get_signup_page_copy</c> operations.</summary>
     IGetSignupPageCopyApi GetSignupPageCopy { get; }
 
+    /// <summary>The <c>get_signup_page_settings</c> operations.</summary>
+    IGetSignupPageSettingsApi GetSignupPageSettings { get; }
+
     /// <summary>The <c>git_hub_runners</c> operations.</summary>
     IGitHubRunnersApi GitHubRunners { get; }
 
@@ -588,6 +591,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         GetDataContainer = new(_transport);
         GetInvitationPreview = new(_transport);
         GetSignupPageCopy = new(_transport);
+        GetSignupPageSettings = new(_transport);
         GitHubRunners = new(_transport);
         Handlers = new(_transport);
         Harbors = new(_transport);
@@ -760,6 +764,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         GetDataContainer = new(_transport);
         GetInvitationPreview = new(_transport);
         GetSignupPageCopy = new(_transport);
+        GetSignupPageSettings = new(_transport);
         GitHubRunners = new(_transport);
         Handlers = new(_transport);
         Harbors = new(_transport);
@@ -1223,6 +1228,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public GetSignupPageCopyApi GetSignupPageCopy { get; }
 
     IGetSignupPageCopyApi IHyperfluidClient.GetSignupPageCopy => GetSignupPageCopy;
+
+    /// <summary>The <c>get_signup_page_settings</c> operations.</summary>
+    public GetSignupPageSettingsApi GetSignupPageSettings { get; }
+
+    IGetSignupPageSettingsApi IHyperfluidClient.GetSignupPageSettings => GetSignupPageSettings;
 
     /// <summary>The <c>git_hub_runners</c> operations.</summary>
     public GitHubRunnersApi GitHubRunners { get; }

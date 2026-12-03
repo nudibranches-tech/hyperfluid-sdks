@@ -73,6 +73,7 @@ import cloud.hyperfluid.api.ForgejoRunners;
 import cloud.hyperfluid.api.GetDataContainer;
 import cloud.hyperfluid.api.GetInvitationPreview;
 import cloud.hyperfluid.api.GetSignupPageCopy;
+import cloud.hyperfluid.api.GetSignupPageSettings;
 import cloud.hyperfluid.api.GitHubRunners;
 import cloud.hyperfluid.api.Handlers;
 import cloud.hyperfluid.api.Harbors;
@@ -266,6 +267,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final GetDataContainer getDataContainer;
     private final GetInvitationPreview getInvitationPreview;
     private final GetSignupPageCopy getSignupPageCopy;
+    private final GetSignupPageSettings getSignupPageSettings;
     private final GitHubRunners gitHubRunners;
     private final Handlers handlers;
     private final Harbors harbors;
@@ -484,6 +486,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.getDataContainer = new GetDataContainer(httpClient);
         this.getInvitationPreview = new GetInvitationPreview(httpClient);
         this.getSignupPageCopy = new GetSignupPageCopy(httpClient);
+        this.getSignupPageSettings = new GetSignupPageSettings(httpClient);
         this.gitHubRunners = new GitHubRunners(httpClient);
         this.handlers = new Handlers(httpClient);
         this.harbors = new Harbors(httpClient);
@@ -1268,6 +1271,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public GetSignupPageCopy getSignupPageCopy() {
         return getSignupPageCopy;
+    }
+
+    /**
+     * The {@code get_signup_page_settings} operations.
+     *
+     * @return the operations
+     */
+    public GetSignupPageSettings getSignupPageSettings() {
+        return getSignupPageSettings;
     }
 
     /**
@@ -2709,6 +2721,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public GetSignupPageCopy.WithRawResponse getSignupPageCopy() {
             return getSignupPageCopy.withRawResponse();
+        }
+
+        /**
+         * The {@code get_signup_page_settings} operations.
+         *
+         * @return the operations
+         */
+        public GetSignupPageSettings.WithRawResponse getSignupPageSettings() {
+            return getSignupPageSettings.withRawResponse();
         }
 
         /**

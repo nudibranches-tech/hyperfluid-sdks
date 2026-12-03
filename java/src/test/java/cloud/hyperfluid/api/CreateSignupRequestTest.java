@@ -21,7 +21,7 @@ class CreateSignupRequestTest {
                 .createSignupRequest(
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateSignupRequestBody.class,
-                                "{\"email\":\"alice@example.com\",\"intended_use\":\"production\",\"requested_size\":\"s\",\"requester_kind\":\"company\",\"use_case\":\"sample\"}"));
+                                "{\"email\":\"alice@example.com\",\"requested_size\":\"sample\"}"));
         assertEquals(List.of("POST /api/v1/signup-requests"), mock.requests);
     }
 }

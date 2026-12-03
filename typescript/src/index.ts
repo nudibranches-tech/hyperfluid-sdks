@@ -71,6 +71,7 @@ import { ForgejoRunners } from "./api/forgejoRunners.js";
 import { GetDataContainer } from "./api/getDataContainer.js";
 import { GetInvitationPreview } from "./api/getInvitationPreview.js";
 import { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
+import { GetSignupPageSettings } from "./api/getSignupPageSettings.js";
 import { GitHubRunners } from "./api/gitHubRunners.js";
 import { Handlers } from "./api/handlers.js";
 import { Harbors } from "./api/harbors.js";
@@ -399,6 +400,7 @@ export { ForgejoRunners } from "./api/forgejoRunners.js";
 export { GetDataContainer } from "./api/getDataContainer.js";
 export { GetInvitationPreview } from "./api/getInvitationPreview.js";
 export { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
+export { GetSignupPageSettings } from "./api/getSignupPageSettings.js";
 export { GitHubRunners } from "./api/gitHubRunners.js";
 export { Handlers } from "./api/handlers.js";
 export { Harbors } from "./api/harbors.js";
@@ -802,6 +804,7 @@ export class Hyperfluid {
   private _getDataContainer?: GetDataContainer;
   private _getInvitationPreview?: GetInvitationPreview;
   private _getSignupPageCopy?: GetSignupPageCopy;
+  private _getSignupPageSettings?: GetSignupPageSettings;
   private _gitHubRunners?: GitHubRunners;
   private _handlers?: Handlers;
   private _harbors?: Harbors;
@@ -1374,6 +1377,12 @@ export class Hyperfluid {
   public get getSignupPageCopy(): GetSignupPageCopy {
     this._getSignupPageCopy ??= new GetSignupPageCopy(this.requestCtx);
     return this._getSignupPageCopy;
+  }
+
+  /** The get signup page settings API. */
+  public get getSignupPageSettings(): GetSignupPageSettings {
+    this._getSignupPageSettings ??= new GetSignupPageSettings(this.requestCtx);
+    return this._getSignupPageSettings;
   }
 
   /** The git hub runners API. */

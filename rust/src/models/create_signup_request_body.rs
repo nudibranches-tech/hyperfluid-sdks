@@ -1,23 +1,27 @@
 // this file is @generated
-use super::{
-    intended_use::IntendedUse, requested_size::RequestedSize, requester_kind::RequesterKind,
-};
 
+/// The answers of the public signup form, checked against the signup page
+/// settings: a required field must be answered, an optional one may be left
+/// out, and a hidden one is ignored.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateSignupRequestBody {
     pub email: String,
 
-    pub intended_use: IntendedUse,
+    /// The `key` of one of the "trial use" options the settings offer.
+    pub intended_use: Option<Option<String>>,
 
-    /// Company/institution name; expected (but not strictly required) when
-    /// `requester_kind` isn't `personal`.
+    /// Required (at most 128 characters) when the chosen requester kind asks
+    /// for an organization name; ignored otherwise.
     pub organization_name: Option<Option<String>>,
 
-    pub requested_size: RequestedSize,
+    /// The `key` of one of the size options the signup page settings offer.
+    pub requested_size: String,
 
-    pub requester_kind: RequesterKind,
+    /// The `key` of one of the "signing up as" options the settings offer.
+    pub requester_kind: Option<Option<String>>,
 
-    pub use_case: String,
+    /// At most 2000 characters.
+    pub use_case: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -26,22 +30,30 @@ pub struct CreateSignupRequestBody {
 impl CreateSignupRequestBody {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(
-        email: impl Into<String>,
-        intended_use: impl Into<IntendedUse>,
-        requested_size: impl Into<RequestedSize>,
-        requester_kind: impl Into<RequesterKind>,
-        use_case: impl Into<String>,
-    ) -> Self {
+    pub fn new(email: impl Into<String>, requested_size: impl Into<String>) -> Self {
         Self {
             email: email.into(),
-            intended_use: intended_use.into(),
+            intended_use: None,
             organization_name: None,
             requested_size: requested_size.into(),
-            requester_kind: requester_kind.into(),
-            use_case: use_case.into(),
+            requester_kind: None,
+            use_case: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `intended_use`.
+    #[must_use]
+    pub fn intended_use(mut self, intended_use: impl Into<String>) -> Self {
+        self.intended_use = Some(Some(intended_use.into()));
+        self
+    }
+
+    /// Sends `intended_use` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_intended_use(mut self) -> Self {
+        self.intended_use = Some(None);
+        self
     }
 
     /// Sets `organization_name`.
@@ -57,17 +69,45 @@ impl CreateSignupRequestBody {
         self.organization_name = Some(None);
         self
     }
+
+    /// Sets `requester_kind`.
+    #[must_use]
+    pub fn requester_kind(mut self, requester_kind: impl Into<String>) -> Self {
+        self.requester_kind = Some(Some(requester_kind.into()));
+        self
+    }
+
+    /// Sends `requester_kind` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_requester_kind(mut self) -> Self {
+        self.requester_kind = Some(None);
+        self
+    }
+
+    /// Sets `use_case`.
+    #[must_use]
+    pub fn use_case(mut self, use_case: impl Into<String>) -> Self {
+        self.use_case = Some(Some(use_case.into()));
+        self
+    }
+
+    /// Sends `use_case` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_use_case(mut self) -> Self {
+        self.use_case = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateSignupRequestBody {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("email")?;
-        let field_1 = fields.required("intended_use")?;
+        let field_1 = fields.nullable("intended_use")?;
         let field_2 = fields.nullable("organization_name")?;
         let field_3 = fields.required("requested_size")?;
-        let field_4 = fields.required("requester_kind")?;
-        let field_5 = fields.required("use_case")?;
+        let field_4 = fields.nullable("requester_kind")?;
+        let field_5 = fields.nullable("use_case")?;
         let rest = fields.rest()?;
         Ok(Self {
             email: field_0,
@@ -87,11 +127,11 @@ impl crate::models::codec::Encode for CreateSignupRequestBody {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("email", &self.email)?;
-        out.put("intended_use", &self.intended_use)?;
+        crate::models::codec::put_some(out, "intended_use", &self.intended_use)?;
         crate::models::codec::put_some(out, "organization_name", &self.organization_name)?;
         out.put("requested_size", &self.requested_size)?;
-        out.put("requester_kind", &self.requester_kind)?;
-        out.put("use_case", &self.use_case)?;
+        crate::models::codec::put_some(out, "requester_kind", &self.requester_kind)?;
+        crate::models::codec::put_some(out, "use_case", &self.use_case)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

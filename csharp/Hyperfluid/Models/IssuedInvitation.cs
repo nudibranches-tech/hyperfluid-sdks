@@ -52,11 +52,15 @@ public sealed partial record IssuedInvitation
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// <c>None</c> for owner-bootstrap invitations sent by the platform cockpit,
-    /// whose admins are not console users.
+    /// <c>None</c> for invitations sent by the platform cockpit, whose admins are
+    /// not console users.
     /// </summary>
     [JsonPropertyName("invited_by")]
     public Guid? InvitedBy { get; init; }
+
+    /// <summary>The <c>kind</c> property.</summary>
+    [JsonPropertyName("kind")]
+    public InvitationKind? Kind { get; init; }
 
     /// <summary>
     /// When a shareable link was last generated for this invitation.
@@ -109,6 +113,7 @@ public sealed partial record IssuedInvitation
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(InvitedBy, other.InvitedBy)
+        && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(LinkGeneratedAt, other.LinkGeneratedAt)
         && global::Hyperfluid.Equality.Equal(LinkGeneratedBy, other.LinkGeneratedBy)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
@@ -131,6 +136,7 @@ public sealed partial record IssuedInvitation
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(InvitedBy));
+        hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(LinkGeneratedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(LinkGeneratedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
