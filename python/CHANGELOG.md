@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.12.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.11.0...python/v0.12.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#53](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/53))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `company` of the request property `requester_kind`
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `evaluation` of the request property `intended_use`
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `m` of the request property `requested_size`
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `personal` of the request property `requester_kind`
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `production` of the request property `intended_use`
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `public_institution` of the request property `requester_kind`
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `s` of the request property `requested_size`
+
+### Features
+
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `company` of the request property `requester_kind` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `evaluation` of the request property `intended_use` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `m` of the request property `requested_size` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `personal` of the request property `requester_kind` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `production` of the request property `intended_use` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `public_institution` of the request property `requester_kind` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** `POST /api/v1/signup-requests`: removed the enum value `s` of the request property `requested_size` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** add `GET /api/v1/signup-page-settings` ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** update `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}`, `GET /api/v1/organizations/{organization_id}/invitations`, `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs`, `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs/{run_id}/cancel` and 7 more ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#53](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/53)) ([40b3ce1](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/40b3ce110ed1a5ff0359ede3a88eb58a5b4ba143))
+
 ## [0.11.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.10.0...python/v0.11.0) (2026-12-02)
 
 
