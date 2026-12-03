@@ -16,7 +16,7 @@ class CreateSignupRequestTest(unittest.TestCase):
             client.create_signup_request.create_signup_request,
             body=decode(
                 CreateSignupRequestBody,
-                '{"email":"alice@example.com","intended_use":"production","requested_size":"s","requester_kind":"company","use_case":"sample"}',
+                '{"email":"alice@example.com","requested_size":"sample"}',
             ),
         )
         self.assertEqual(requests, ["POST /api/v1/signup-requests"])

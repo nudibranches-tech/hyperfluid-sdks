@@ -336,6 +336,10 @@ if _t.TYPE_CHECKING:
     from .get_data_container import AsyncGetDataContainer, GetDataContainer
     from .get_invitation_preview import AsyncGetInvitationPreview, GetInvitationPreview
     from .get_signup_page_copy import AsyncGetSignupPageCopy, GetSignupPageCopy
+    from .get_signup_page_settings import (
+        AsyncGetSignupPageSettings,
+        GetSignupPageSettings,
+    )
     from .git_hub_runners import AsyncGitHubRunners, GitHubRunners
     from .handlers import AsyncHandlers, Handlers
     from .harbors import AsyncHarbors, Harbors
@@ -853,6 +857,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "GetInvitationPreview": "get_invitation_preview",
     "AsyncGetSignupPageCopy": "get_signup_page_copy",
     "GetSignupPageCopy": "get_signup_page_copy",
+    "AsyncGetSignupPageSettings": "get_signup_page_settings",
+    "GetSignupPageSettings": "get_signup_page_settings",
     "AsyncGitHubRunners": "git_hub_runners",
     "GitHubRunners": "git_hub_runners",
     "AsyncHandlers": "handlers",
@@ -1471,6 +1477,8 @@ __all__ = [
     "GetInvitationPreview",
     "AsyncGetSignupPageCopy",
     "GetSignupPageCopy",
+    "AsyncGetSignupPageSettings",
+    "GetSignupPageSettings",
     "AsyncGitHubRunners",
     "GitHubRunners",
     "AsyncHandlers",

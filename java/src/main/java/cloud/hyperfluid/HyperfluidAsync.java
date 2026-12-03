@@ -73,6 +73,7 @@ import cloud.hyperfluid.api.ForgejoRunnersAsync;
 import cloud.hyperfluid.api.GetDataContainerAsync;
 import cloud.hyperfluid.api.GetInvitationPreviewAsync;
 import cloud.hyperfluid.api.GetSignupPageCopyAsync;
+import cloud.hyperfluid.api.GetSignupPageSettingsAsync;
 import cloud.hyperfluid.api.GitHubRunnersAsync;
 import cloud.hyperfluid.api.HandlersAsync;
 import cloud.hyperfluid.api.HarborsAsync;
@@ -243,6 +244,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final GetDataContainerAsync getDataContainer;
     private final GetInvitationPreviewAsync getInvitationPreview;
     private final GetSignupPageCopyAsync getSignupPageCopy;
+    private final GetSignupPageSettingsAsync getSignupPageSettings;
     private final GitHubRunnersAsync gitHubRunners;
     private final HandlersAsync handlers;
     private final HarborsAsync harbors;
@@ -424,6 +426,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.getDataContainer = new GetDataContainerAsync(sync.getDataContainer());
         this.getInvitationPreview = new GetInvitationPreviewAsync(sync.getInvitationPreview());
         this.getSignupPageCopy = new GetSignupPageCopyAsync(sync.getSignupPageCopy());
+        this.getSignupPageSettings = new GetSignupPageSettingsAsync(sync.getSignupPageSettings());
         this.gitHubRunners = new GitHubRunnersAsync(sync.gitHubRunners());
         this.handlers = new HandlersAsync(sync.handlers());
         this.harbors = new HarborsAsync(sync.harbors());
@@ -1198,6 +1201,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public GetSignupPageCopyAsync getSignupPageCopy() {
         return getSignupPageCopy;
+    }
+
+    /**
+     * The {@code get_signup_page_settings} operations.
+     *
+     * @return the operations
+     */
+    public GetSignupPageSettingsAsync getSignupPageSettings() {
+        return getSignupPageSettings;
     }
 
     /**
@@ -2647,6 +2659,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public GetSignupPageCopyAsync.WithRawResponse getSignupPageCopy() {
             return getSignupPageCopy.withRawResponse();
+        }
+
+        /**
+         * The {@code get_signup_page_settings} operations.
+         *
+         * @return the operations
+         */
+        public GetSignupPageSettingsAsync.WithRawResponse getSignupPageSettings() {
+            return getSignupPageSettings.withRawResponse();
         }
 
         /**

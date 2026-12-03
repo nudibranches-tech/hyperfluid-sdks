@@ -527,6 +527,12 @@ impl Hyperfluid {
         super::GetSignupPageCopy::new(self.cfg.clone())
     }
 
+    /// The get signup page settings API.
+    #[must_use]
+    pub fn get_signup_page_settings(&self) -> super::GetSignupPageSettings {
+        super::GetSignupPageSettings::new(self.cfg.clone())
+    }
+
     /// The git hub runners API.
     #[must_use]
     pub fn git_hub_runners(&self) -> super::GitHubRunners {

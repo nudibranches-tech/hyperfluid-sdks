@@ -30,6 +30,8 @@ import {
 
 export const LIB_VERSION = "0.15.0"; // x-release-please-version
 const USER_AGENT = `hyperfluid-typescript/${LIB_VERSION}`;
+/** Sent with every request unless the client or the call sets them, such as the API version. */
+const FIXED_HEADERS: Readonly<Record<string, string>> = {};
 
 const DEFAULT_RETRIES = 2;
 const INITIAL_RETRY_DELAY_MS = 500;
@@ -667,6 +669,7 @@ export class HyperfluidRequest {
 
     const headers: Record<string, string> = {
       accept: "application/json, */*;q=0.8",
+      ...FIXED_HEADERS,
       ...authHeaders,
       "user-agent": USER_AGENT,
       "hyperfluid-req-id": Math.floor(Math.random() * Number.MAX_SAFE_INTEGER).toString(),

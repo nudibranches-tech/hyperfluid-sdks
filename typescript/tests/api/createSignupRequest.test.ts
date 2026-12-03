@@ -12,9 +12,7 @@ test("create_signup_request.create_signup_request", async () => {
   });
   await client.createSignupRequest.createSignupRequest(
     CreateSignupRequestBodySerializer.parse(
-      parseJson(
-        '{"email":"alice@example.com","intended_use":"production","requested_size":"s","requester_kind":"company","use_case":"sample"}'
-      )
+      parseJson('{"email":"alice@example.com","requested_size":"sample"}')
     )
   );
   assert.deepEqual(requests, ["POST /api/v1/signup-requests"]);

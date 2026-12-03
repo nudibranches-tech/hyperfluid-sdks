@@ -10,42 +10,46 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * The trial tier requested on the public form; maps to the <code>trial-s</code> / <code>trial-m
- * </code> quota profiles (<code>quota_profile_slug</code>), prefilled as the default in the admin
- * approve dialog.
+ * How the signup form asks one of its optional fields.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
  */
-public final class RequestedSize implements ToQueryParam {
-    /** The value {@code "s"}. */
-    public static final RequestedSize S = new RequestedSize("s", Value.S);
+public final class SignupFieldMode implements ToQueryParam {
+    /** The value {@code "required"}. */
+    public static final SignupFieldMode REQUIRED = new SignupFieldMode("required", Value.REQUIRED);
 
-    /** The value {@code "m"}. */
-    public static final RequestedSize M = new RequestedSize("m", Value.M);
+    /** The value {@code "optional"}. */
+    public static final SignupFieldMode OPTIONAL = new SignupFieldMode("optional", Value.OPTIONAL);
 
-    private static final Map<String, RequestedSize> constants =
-            Map.ofEntries(Map.entry("s", S), Map.entry("m", M));
+    /** The value {@code "hidden"}. */
+    public static final SignupFieldMode HIDDEN = new SignupFieldMode("hidden", Value.HIDDEN);
+
+    private static final Map<String, SignupFieldMode> constants =
+            Map.ofEntries(
+                    Map.entry("required", REQUIRED),
+                    Map.entry("optional", OPTIONAL),
+                    Map.entry("hidden", HIDDEN));
 
     private final String value;
     private final Value variant;
 
-    private RequestedSize(String value, Value variant) {
+    private SignupFieldMode(String value, Value variant) {
         this.value = value;
         this.variant = variant;
     }
 
     /**
-     * The constant for {@code value}, or an unknown RequestedSize holding it.
+     * The constant for {@code value}, or an unknown SignupFieldMode holding it.
      *
      * @param value the value
      * @return the constant
      */
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static RequestedSize of(String value) {
-        RequestedSize constant = constants.get(Objects.requireNonNull(value, "value"));
-        return constant != null ? constant : new RequestedSize(value, Value._UNKNOWN);
+    public static SignupFieldMode of(String value) {
+        SignupFieldMode constant = constants.get(Objects.requireNonNull(value, "value"));
+        return constant != null ? constant : new SignupFieldMode(value, Value._UNKNOWN);
     }
 
     /**
@@ -86,7 +90,7 @@ public final class RequestedSize implements ToQueryParam {
     public Known known() {
         if (!isKnown()) {
             throw new cloud.hyperfluid.exceptions.InvalidDataException(
-                    "unknown RequestedSize: " + value);
+                    "unknown SignupFieldMode: " + value);
         }
         return Known.valueOf(variant.name());
     }
@@ -98,7 +102,7 @@ public final class RequestedSize implements ToQueryParam {
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof RequestedSize && Objects.equals(value, ((RequestedSize) o).value);
+        return o instanceof SignupFieldMode && Objects.equals(value, ((SignupFieldMode) o).value);
     }
 
     @Override
@@ -113,18 +117,22 @@ public final class RequestedSize implements ToQueryParam {
 
     /** The values this version of the SDK knows. */
     public enum Known {
-        /** The {@code S} constant. */
-        S,
-        /** The {@code M} constant. */
-        M
+        /** The {@code REQUIRED} constant. */
+        REQUIRED,
+        /** The {@code OPTIONAL} constant. */
+        OPTIONAL,
+        /** The {@code HIDDEN} constant. */
+        HIDDEN
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
-        /** The {@code S} constant. */
-        S,
-        /** The {@code M} constant. */
-        M,
+        /** The {@code REQUIRED} constant. */
+        REQUIRED,
+        /** The {@code OPTIONAL} constant. */
+        OPTIONAL,
+        /** The {@code HIDDEN} constant. */
+        HIDDEN,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

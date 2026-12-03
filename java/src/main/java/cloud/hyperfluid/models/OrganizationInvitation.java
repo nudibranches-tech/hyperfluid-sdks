@@ -68,6 +68,9 @@ public final class OrganizationInvitation {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> invitedBy = JsonField.missing();
 
+    @JsonProperty("kind")
+    private InvitationKind kind;
+
     @JsonProperty("link_generated_at")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> linkGeneratedAt = JsonField.missing();
@@ -104,6 +107,7 @@ public final class OrganizationInvitation {
         this.expiresAt = builder.expiresAt;
         this.id = builder.id;
         this.invitedBy = builder.invitedBy;
+        this.kind = builder.kind;
         this.linkGeneratedAt = builder.linkGeneratedAt;
         this.linkGeneratedBy = builder.linkGeneratedBy;
         this.organizationId = builder.organizationId;
@@ -138,6 +142,7 @@ public final class OrganizationInvitation {
         builder.expiresAt = expiresAt;
         builder.id = id;
         builder.invitedBy = invitedBy;
+        builder.kind = kind;
         builder.linkGeneratedAt = linkGeneratedAt;
         builder.linkGeneratedBy = linkGeneratedBy;
         builder.organizationId = organizationId;
@@ -222,13 +227,22 @@ public final class OrganizationInvitation {
     }
 
     /**
-     * <code>None</code> for owner-bootstrap invitations sent by the platform cockpit, whose admins
-     * are not console users.
+     * <code>None</code> for invitations sent by the platform cockpit, whose admins are not console
+     * users.
      *
      * @return the value, empty when unset or null
      */
     public Optional<UUID> invitedBy() {
         return invitedBy.asOptional();
+    }
+
+    /**
+     * The {@code kind} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<InvitationKind> kind() {
+        return Optional.ofNullable(kind);
     }
 
     /**
@@ -323,6 +337,7 @@ public final class OrganizationInvitation {
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(id, that.id)
                 && Objects.equals(invitedBy, that.invitedBy)
+                && Objects.equals(kind, that.kind)
                 && Objects.equals(linkGeneratedAt, that.linkGeneratedAt)
                 && Objects.equals(linkGeneratedBy, that.linkGeneratedBy)
                 && Objects.equals(organizationId, that.organizationId)
@@ -344,6 +359,7 @@ public final class OrganizationInvitation {
                 expiresAt,
                 id,
                 invitedBy,
+                kind,
                 linkGeneratedAt,
                 linkGeneratedBy,
                 organizationId,
@@ -374,6 +390,8 @@ public final class OrganizationInvitation {
                 + id
                 + ", invitedBy="
                 + invitedBy
+                + ", kind="
+                + kind
                 + ", linkGeneratedAt="
                 + linkGeneratedAt
                 + ", linkGeneratedBy="
@@ -402,6 +420,7 @@ public final class OrganizationInvitation {
         private OffsetDateTime expiresAt;
         private UUID id;
         private JsonField<UUID> invitedBy = JsonField.missing();
+        private InvitationKind kind;
         private JsonField<OffsetDateTime> linkGeneratedAt = JsonField.missing();
         private JsonField<String> linkGeneratedBy = JsonField.missing();
         private UUID organizationId;
@@ -502,14 +521,25 @@ public final class OrganizationInvitation {
         }
 
         /**
-         * <code>None</code> for owner-bootstrap invitations sent by the platform cockpit, whose
-         * admins are not console users.
+         * <code>None</code> for invitations sent by the platform cockpit, whose admins are not
+         * console users.
          *
          * @param invitedBy the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder invitedBy(UUID invitedBy) {
             this.invitedBy = JsonField.ofNullable(invitedBy);
+            return this;
+        }
+
+        /**
+         * The {@code kind} property.
+         *
+         * @param kind the value
+         * @return this builder
+         */
+        public Builder kind(InvitationKind kind) {
+            this.kind = kind;
             return this;
         }
 

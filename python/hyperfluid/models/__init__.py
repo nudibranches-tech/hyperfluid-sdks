@@ -1767,7 +1767,6 @@ if _t.TYPE_CHECKING:
     from .install_media import InstallMedia, InstallMediaLiteral
     from .instance_page import InstancePage
     from .instance_usage_dto import InstanceUsageDto
-    from .intended_use import IntendedUse, IntendedUseLiteral
     from .internet_exposure_state import (
         InternetExposureState,
         InternetExposureStateLiteral,
@@ -1778,6 +1777,7 @@ if _t.TYPE_CHECKING:
         InvitationEmailStatusLiteral,
     )
     from .invitation_identity_provider import InvitationIdentityProvider
+    from .invitation_kind import InvitationKind, InvitationKindLiteral
     from .invitation_link import InvitationLink
     from .invitation_preview import InvitationPreview
     from .issue_s3_key_request import IssueS3KeyRequest, IssueS3KeyRequestParam
@@ -2275,6 +2275,8 @@ if _t.TYPE_CHECKING:
     from .proposed_object_type import ProposedObjectType, ProposedObjectTypeParam
     from .proposed_property import ProposedProperty, ProposedPropertyParam
     from .public_signup_page_copy import PublicSignupPageCopy
+    from .public_signup_page_settings import PublicSignupPageSettings
+    from .public_signup_size_option import PublicSignupSizeOption
     from .put_argocd_connection_request import (
         PutArgocdConnectionRequest,
         PutArgocdConnectionRequestParam,
@@ -2443,8 +2445,6 @@ if _t.TYPE_CHECKING:
         RequestPayloadQuotaVariantParam,
     )
     from .request_state import RequestState, RequestStateLiteral
-    from .requested_size import RequestedSize, RequestedSizeLiteral
-    from .requester_kind import RequesterKind, RequesterKindLiteral
     from .rescan_response import RescanResponse
     from .rescan_scope import RescanScope, RescanScopeLiteral
     from .resolution_source import ResolutionSource, ResolutionSourceLiteral
@@ -2720,6 +2720,9 @@ if _t.TYPE_CHECKING:
     from .sign_compute_dock_ssh_key_response import SignComputeDockSshKeyResponse
     from .signal_bindings_dto import SignalBindingsDto
     from .signal_thresholds_dto import SignalThresholdsDto
+    from .signup_field_mode import SignupFieldMode, SignupFieldModeLiteral
+    from .signup_intended_use_option import SignupIntendedUseOption
+    from .signup_requester_kind_option import SignupRequesterKindOption
     from .skill_registry_catalog_entry import SkillRegistryCatalogEntry
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
     from .skill_registry_response import SkillRegistryResponse
@@ -4531,8 +4534,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InstallMediaLiteral": "install_media",
     "InstancePage": "instance_page",
     "InstanceUsageDto": "instance_usage_dto",
-    "IntendedUse": "intended_use",
-    "IntendedUseLiteral": "intended_use",
     "InternetExposureState": "internet_exposure_state",
     "InternetExposureStateLiteral": "internet_exposure_state",
     "InvitationDelivery": "invitation_delivery",
@@ -4540,6 +4541,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InvitationEmailStatus": "invitation_email_status",
     "InvitationEmailStatusLiteral": "invitation_email_status",
     "InvitationIdentityProvider": "invitation_identity_provider",
+    "InvitationKind": "invitation_kind",
+    "InvitationKindLiteral": "invitation_kind",
     "InvitationLink": "invitation_link",
     "InvitationPreview": "invitation_preview",
     "IssueS3KeyRequest": "issue_s3_key_request",
@@ -4981,6 +4984,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ProposedProperty": "proposed_property",
     "ProposedPropertyParam": "proposed_property",
     "PublicSignupPageCopy": "public_signup_page_copy",
+    "PublicSignupPageSettings": "public_signup_page_settings",
+    "PublicSignupSizeOption": "public_signup_size_option",
     "PutArgocdConnectionRequest": "put_argocd_connection_request",
     "PutArgocdConnectionRequestParam": "put_argocd_connection_request",
     "QueryHistoryEntry": "query_history_entry",
@@ -5131,10 +5136,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RequestPayloadQuotaVariantParam": "request_payload_quota_variant",
     "RequestState": "request_state",
     "RequestStateLiteral": "request_state",
-    "RequestedSize": "requested_size",
-    "RequestedSizeLiteral": "requested_size",
-    "RequesterKind": "requester_kind",
-    "RequesterKindLiteral": "requester_kind",
     "RescanResponse": "rescan_response",
     "RescanScope": "rescan_scope",
     "RescanScopeLiteral": "rescan_scope",
@@ -5399,6 +5400,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SignComputeDockSshKeyResponse": "sign_compute_dock_ssh_key_response",
     "SignalBindingsDto": "signal_bindings_dto",
     "SignalThresholdsDto": "signal_thresholds_dto",
+    "SignupFieldMode": "signup_field_mode",
+    "SignupFieldModeLiteral": "signup_field_mode",
+    "SignupIntendedUseOption": "signup_intended_use_option",
+    "SignupRequesterKindOption": "signup_requester_kind_option",
     "SkillRegistryCatalogEntry": "skill_registry_catalog_entry",
     "SkillRegistryRefDto": "skill_registry_ref_dto",
     "SkillRegistryRefDtoParam": "skill_registry_ref_dto",
@@ -7104,8 +7109,6 @@ __all__ = [
     "InstallMediaLiteral",
     "InstancePage",
     "InstanceUsageDto",
-    "IntendedUse",
-    "IntendedUseLiteral",
     "InternetExposureState",
     "InternetExposureStateLiteral",
     "InvitationDelivery",
@@ -7113,6 +7116,8 @@ __all__ = [
     "InvitationEmailStatus",
     "InvitationEmailStatusLiteral",
     "InvitationIdentityProvider",
+    "InvitationKind",
+    "InvitationKindLiteral",
     "InvitationLink",
     "InvitationPreview",
     "IssueS3KeyRequest",
@@ -7554,6 +7559,8 @@ __all__ = [
     "ProposedProperty",
     "ProposedPropertyParam",
     "PublicSignupPageCopy",
+    "PublicSignupPageSettings",
+    "PublicSignupSizeOption",
     "PutArgocdConnectionRequest",
     "PutArgocdConnectionRequestParam",
     "QueryHistoryEntry",
@@ -7704,10 +7711,6 @@ __all__ = [
     "RequestPayloadQuotaVariantParam",
     "RequestState",
     "RequestStateLiteral",
-    "RequestedSize",
-    "RequestedSizeLiteral",
-    "RequesterKind",
-    "RequesterKindLiteral",
     "RescanResponse",
     "RescanScope",
     "RescanScopeLiteral",
@@ -7972,6 +7975,10 @@ __all__ = [
     "SignComputeDockSshKeyResponse",
     "SignalBindingsDto",
     "SignalThresholdsDto",
+    "SignupFieldMode",
+    "SignupFieldModeLiteral",
+    "SignupIntendedUseOption",
+    "SignupRequesterKindOption",
     "SkillRegistryCatalogEntry",
     "SkillRegistryRefDto",
     "SkillRegistryRefDtoParam",

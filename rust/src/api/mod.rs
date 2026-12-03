@@ -151,6 +151,7 @@ mod forgejo_runners;
 mod get_data_container;
 mod get_invitation_preview;
 mod get_signup_page_copy;
+mod get_signup_page_settings;
 mod git_hub_runners;
 mod handlers;
 mod harbors;
@@ -491,6 +492,7 @@ pub use self::{
     get_data_container::GetDataContainer,
     get_invitation_preview::GetInvitationPreview,
     get_signup_page_copy::GetSignupPageCopy,
+    get_signup_page_settings::GetSignupPageSettings,
     git_hub_runners::GitHubRunners,
     handlers::Handlers,
     harbors::{Harbors, HarborsListDataDocksOptions, HarborsListOptions},

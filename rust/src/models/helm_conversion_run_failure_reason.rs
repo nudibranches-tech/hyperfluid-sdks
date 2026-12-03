@@ -27,6 +27,7 @@ pub enum HelmConversionRunFailureReason {
     ValidationFailed,
     ConsentWithdrawn,
     Swept,
+    OrganizationSuspended,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -55,6 +56,7 @@ impl HelmConversionRunFailureReason {
             Self::ValidationFailed => "validation_failed",
             Self::ConsentWithdrawn => "consent_withdrawn",
             Self::Swept => "swept",
+            Self::OrganizationSuspended => "organization_suspended",
             Self::Unknown(value) => value,
         }
     }
@@ -82,6 +84,7 @@ impl From<&str> for HelmConversionRunFailureReason {
             "validation_failed" => Self::ValidationFailed,
             "consent_withdrawn" => Self::ConsentWithdrawn,
             "swept" => Self::Swept,
+            "organization_suspended" => Self::OrganizationSuspended,
             other => Self::Unknown(other.to_owned()),
         }
     }

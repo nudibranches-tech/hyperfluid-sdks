@@ -24,6 +24,7 @@ export const HelmConversionRunFailureReason = {
   ValidationFailed: "validation_failed",
   ConsentWithdrawn: "consent_withdrawn",
   Swept: "swept",
+  OrganizationSuspended: "organization_suspended",
 } as const;
 export type HelmConversionRunFailureReason =
   (typeof HelmConversionRunFailureReason)[keyof typeof HelmConversionRunFailureReason];

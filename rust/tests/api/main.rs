@@ -113,6 +113,7 @@ mod forgejo_runners;
 mod get_data_container;
 mod get_invitation_preview;
 mod get_signup_page_copy;
+mod get_signup_page_settings;
 mod git_hub_runners;
 mod handlers;
 mod harbors;

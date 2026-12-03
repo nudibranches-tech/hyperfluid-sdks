@@ -72,6 +72,9 @@ public final class HyperfluidHttpClient implements AutoCloseable {
      */
     private static final boolean AUTO_IDEMPOTENCY_KEY = false;
 
+    /** Sent with every request unless the client or the call sets them, such as the API version. */
+    private static final Map<String, String> FIXED_HEADERS = Map.ofEntries();
+
     private static final Duration MAX_RETRY_AFTER = Duration.ofSeconds(60);
     private static final Duration MAX_CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final long DEFAULT_BACKOFF_MILLIS = 500;
@@ -628,6 +631,7 @@ public final class HyperfluidHttpClient implements AutoCloseable {
             if (retrySafe) {
                 request.tag(RetrySafe.class, RetrySafe.INSTANCE);
             }
+            FIXED_HEADERS.forEach(request::header);
             defaultHeaders.forEach(request::header);
             if (auth != null) {
                 auth.apply(request, url, security);

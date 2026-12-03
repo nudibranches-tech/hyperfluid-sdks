@@ -936,11 +936,11 @@ pub mod init_container_response;
 pub mod install_media;
 pub mod instance_page;
 pub mod instance_usage_dto;
-pub mod intended_use;
 pub mod internet_exposure_state;
 pub mod invitation_delivery;
 pub mod invitation_email_status;
 pub mod invitation_identity_provider;
+pub mod invitation_kind;
 pub mod invitation_link;
 pub mod invitation_preview;
 pub mod issue_s3_key_request;
@@ -1248,6 +1248,8 @@ pub mod proposed_link_type;
 pub mod proposed_object_type;
 pub mod proposed_property;
 pub mod public_signup_page_copy;
+pub mod public_signup_page_settings;
+pub mod public_signup_size_option;
 pub mod put_argocd_connection_request;
 pub mod query_history_entry;
 pub mod query_history_page;
@@ -1354,8 +1356,6 @@ pub mod request_payload_llm_key_limit_variant;
 pub mod request_payload_permission_variant;
 pub mod request_payload_quota_variant;
 pub mod request_state;
-pub mod requested_size;
-pub mod requester_kind;
 pub mod rescan_response;
 pub mod rescan_scope;
 pub mod resolution_source;
@@ -1535,6 +1535,9 @@ pub mod sign_compute_dock_ssh_key_request;
 pub mod sign_compute_dock_ssh_key_response;
 pub mod signal_bindings_dto;
 pub mod signal_thresholds_dto;
+pub mod signup_field_mode;
+pub mod signup_intended_use_option;
+pub mod signup_requester_kind_option;
 pub mod skill_registry_catalog_entry;
 pub mod skill_registry_ref_dto;
 pub mod skill_registry_response;
@@ -2461,13 +2464,14 @@ pub use self::{
     inbound_email_source_config_imap_variant::InboundEmailSourceConfigImapVariant,
     init_container_input::InitContainerInput, init_container_response::InitContainerResponse,
     install_media::InstallMedia, instance_page::InstancePage, instance_usage_dto::InstanceUsageDto,
-    intended_use::IntendedUse, internet_exposure_state::InternetExposureState,
-    invitation_delivery::InvitationDelivery, invitation_email_status::InvitationEmailStatus,
-    invitation_identity_provider::InvitationIdentityProvider, invitation_link::InvitationLink,
-    invitation_preview::InvitationPreview, issue_s3_key_request::IssueS3KeyRequest,
-    issue_scoped_s3_key_request::IssueScopedS3KeyRequest, issued_invitation::IssuedInvitation,
-    issued_s3_key::IssuedS3Key, issued_scoped_s3_key::IssuedScopedS3Key,
-    kafka_consumer_group::KafkaConsumerGroup, kafka_hf_service_response::KafkaHfServiceResponse,
+    internet_exposure_state::InternetExposureState, invitation_delivery::InvitationDelivery,
+    invitation_email_status::InvitationEmailStatus,
+    invitation_identity_provider::InvitationIdentityProvider, invitation_kind::InvitationKind,
+    invitation_link::InvitationLink, invitation_preview::InvitationPreview,
+    issue_s3_key_request::IssueS3KeyRequest, issue_scoped_s3_key_request::IssueScopedS3KeyRequest,
+    issued_invitation::IssuedInvitation, issued_s3_key::IssuedS3Key,
+    issued_scoped_s3_key::IssuedScopedS3Key, kafka_consumer_group::KafkaConsumerGroup,
+    kafka_hf_service_response::KafkaHfServiceResponse,
     kafka_hf_topic_response::KafkaHfTopicResponse, kafka_metadata::KafkaMetadata,
     kafka_topic_info::KafkaTopicInfo, kpi_threshold::KpiThreshold, label::Label,
     label_type_dynamic_variant::LabelTypeDynamicVariant,
@@ -2667,6 +2671,8 @@ pub use self::{
     prior_status::PriorStatus, property_definition::PropertyDefinition,
     proposed_link_type::ProposedLinkType, proposed_object_type::ProposedObjectType,
     proposed_property::ProposedProperty, public_signup_page_copy::PublicSignupPageCopy,
+    public_signup_page_settings::PublicSignupPageSettings,
+    public_signup_size_option::PublicSignupSizeOption,
     put_argocd_connection_request::PutArgocdConnectionRequest,
     query_history_entry::QueryHistoryEntry, query_history_page::QueryHistoryPage,
     query_result::QueryResult, query_result_column::QueryResultColumn, query_run::QueryRun,
@@ -2744,12 +2750,11 @@ pub use self::{
     request_payload_llm_key_limit_variant::RequestPayloadLlmKeyLimitVariant,
     request_payload_permission_variant::RequestPayloadPermissionVariant,
     request_payload_quota_variant::RequestPayloadQuotaVariant, request_state::RequestState,
-    requested_size::RequestedSize, requester_kind::RequesterKind, rescan_response::RescanResponse,
-    rescan_scope::RescanScope, resolution_source::ResolutionSource,
-    resolve_failure_reason::ResolveFailureReason, resolved_grant::ResolvedGrant,
-    resolved_image::ResolvedImage, resource_denial_count::ResourceDenialCount,
-    resource_family::ResourceFamily, resource_kind::ResourceKind,
-    resource_logs_response::ResourceLogsResponse,
+    rescan_response::RescanResponse, rescan_scope::RescanScope,
+    resolution_source::ResolutionSource, resolve_failure_reason::ResolveFailureReason,
+    resolved_grant::ResolvedGrant, resolved_image::ResolvedImage,
+    resource_denial_count::ResourceDenialCount, resource_family::ResourceFamily,
+    resource_kind::ResourceKind, resource_logs_response::ResourceLogsResponse,
     resource_metrics_response::ResourceMetricsResponse, resource_mode::ResourceMode,
     resource_origin::ResourceOrigin, resource_overview_response::ResourceOverviewResponse,
     resource_requirements_spec::ResourceRequirementsSpec, resource_source::ResourceSource,
@@ -2851,6 +2856,8 @@ pub use self::{
     sheet_preview::SheetPreview, sign_compute_dock_ssh_key_request::SignComputeDockSshKeyRequest,
     sign_compute_dock_ssh_key_response::SignComputeDockSshKeyResponse,
     signal_bindings_dto::SignalBindingsDto, signal_thresholds_dto::SignalThresholdsDto,
+    signup_field_mode::SignupFieldMode, signup_intended_use_option::SignupIntendedUseOption,
+    signup_requester_kind_option::SignupRequesterKindOption,
     skill_registry_catalog_entry::SkillRegistryCatalogEntry,
     skill_registry_ref_dto::SkillRegistryRefDto, skill_registry_response::SkillRegistryResponse,
     skill_registry_scope_dto::SkillRegistryScopeDto, skill_response::SkillResponse,

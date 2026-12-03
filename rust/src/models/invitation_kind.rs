@@ -3,47 +3,45 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// The trial tier requested on the public form; maps to the `trial-s` /
-/// `trial-m` quota profiles (`quota_profile_slug`), prefilled as the default
-/// in the admin approve dialog.
+/// What accepting an invitation does to its organization.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
-pub enum RequestedSize {
-    S,
-    M,
+pub enum InvitationKind {
+    Member,
+    Owner,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
 
-impl RequestedSize {
+impl InvitationKind {
     /// The value as sent on the wire.
     #[must_use]
     pub fn as_str(&self) -> &str {
         match self {
-            Self::S => "s",
-            Self::M => "m",
+            Self::Member => "member",
+            Self::Owner => "owner",
             Self::Unknown(value) => value,
         }
     }
 }
 
-impl From<&str> for RequestedSize {
+impl From<&str> for InvitationKind {
     fn from(value: &str) -> Self {
         match value {
-            "s" => Self::S,
-            "m" => Self::M,
+            "member" => Self::Member,
+            "owner" => Self::Owner,
             other => Self::Unknown(other.to_owned()),
         }
     }
 }
 
-impl From<String> for RequestedSize {
+impl From<String> for InvitationKind {
     fn from(value: String) -> Self {
         Self::from(value.as_str())
     }
 }
 
-impl std::str::FromStr for RequestedSize {
+impl std::str::FromStr for InvitationKind {
     type Err = std::convert::Infallible;
 
     fn from_str(value: &str) -> Result<Self, Self::Err> {
@@ -51,25 +49,25 @@ impl std::str::FromStr for RequestedSize {
     }
 }
 
-impl fmt::Display for RequestedSize {
+impl fmt::Display for InvitationKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
-impl Serialize for RequestedSize {
+impl Serialize for InvitationKind {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         serializer.serialize_str(self.as_str())
     }
 }
 
-impl<'de> Deserialize<'de> for RequestedSize {
+impl<'de> Deserialize<'de> for InvitationKind {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
     }
 }
 
-impl crate::request::QueryParamValue for RequestedSize {
+impl crate::request::QueryParamValue for InvitationKind {
     fn encode(&self) -> String {
         self.to_string()
     }

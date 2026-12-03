@@ -1,6 +1,7 @@
 // this file is @generated
 use super::{
     invitation_delivery::InvitationDelivery, invitation_email_status::InvitationEmailStatus,
+    invitation_kind::InvitationKind,
 };
 
 /// A freshly minted invitation. `invite_url` is set only for `link` delivery:
@@ -26,9 +27,11 @@ pub struct IssuedInvitation {
 
     pub id: uuid::Uuid,
 
-    /// `None` for owner-bootstrap invitations sent by the platform cockpit,
-    /// whose admins are not console users.
+    /// `None` for invitations sent by the platform cockpit, whose admins are
+    /// not console users.
     pub invited_by: Option<uuid::Uuid>,
+
+    pub kind: Option<InvitationKind>,
 
     /// When a shareable link was last generated for this invitation.
     pub link_generated_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -73,6 +76,7 @@ impl IssuedInvitation {
             expires_at,
             id,
             invited_by: None,
+            kind: None,
             link_generated_at: None,
             link_generated_by: None,
             organization_id,
@@ -97,13 +101,14 @@ impl crate::models::codec::Decode for IssuedInvitation {
         let field_6 = fields.required("expires_at")?;
         let field_7 = fields.required("id")?;
         let field_8 = fields.optional("invited_by")?;
-        let field_9 = fields.optional("link_generated_at")?;
-        let field_10 = fields.optional("link_generated_by")?;
-        let field_11 = fields.required("organization_id")?;
-        let field_12 = fields.optional("responded_at")?;
-        let field_13 = fields.optional("role_id")?;
-        let field_14 = fields.required("status")?;
-        let field_15 = fields.optional("invite_url")?;
+        let field_9 = fields.optional("kind")?;
+        let field_10 = fields.optional("link_generated_at")?;
+        let field_11 = fields.optional("link_generated_by")?;
+        let field_12 = fields.required("organization_id")?;
+        let field_13 = fields.optional("responded_at")?;
+        let field_14 = fields.optional("role_id")?;
+        let field_15 = fields.required("status")?;
+        let field_16 = fields.optional("invite_url")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -115,13 +120,14 @@ impl crate::models::codec::Decode for IssuedInvitation {
             expires_at: field_6,
             id: field_7,
             invited_by: field_8,
-            link_generated_at: field_9,
-            link_generated_by: field_10,
-            organization_id: field_11,
-            responded_at: field_12,
-            role_id: field_13,
-            status: field_14,
-            invite_url: field_15,
+            kind: field_9,
+            link_generated_at: field_10,
+            link_generated_by: field_11,
+            organization_id: field_12,
+            responded_at: field_13,
+            role_id: field_14,
+            status: field_15,
+            invite_url: field_16,
             extra: rest,
         })
     }
@@ -141,6 +147,7 @@ impl crate::models::codec::Encode for IssuedInvitation {
         out.put("expires_at", &self.expires_at)?;
         out.put("id", &self.id)?;
         crate::models::codec::put_some(out, "invited_by", &self.invited_by)?;
+        crate::models::codec::put_some(out, "kind", &self.kind)?;
         crate::models::codec::put_some(out, "link_generated_at", &self.link_generated_at)?;
         crate::models::codec::put_some(out, "link_generated_by", &self.link_generated_by)?;
         out.put("organization_id", &self.organization_id)?;

@@ -9,35 +9,47 @@ using System.Text.Json.Serialization;
 
 namespace Hyperfluid.Models;
 
-/// <summary>The <c>CreateSignupRequestBody</c> object.</summary>
+/// <summary>
+/// The answers of the public signup form, checked against the signup page
+/// settings: a required field must be answered, an optional one may be left
+/// out, and a hidden one is ignored.
+/// </summary>
 public sealed partial record CreateSignupRequestBody
 {
     /// <summary>The <c>email</c> property.</summary>
     [JsonPropertyName("email")]
     public required string Email { get; init; }
 
-    /// <summary>The <c>intended_use</c> property.</summary>
+    /// <summary>
+    /// The <c>key</c> of one of the "trial use" options the settings offer.
+    /// </summary>
     [JsonPropertyName("intended_use")]
-    public required IntendedUse IntendedUse { get; init; }
+    public string? IntendedUse { get; init; }
 
     /// <summary>
-    /// Company/institution name; expected (but not strictly required) when
-    /// <c>requester_kind</c> isn't <c>personal</c>.
+    /// Required (at most 128 characters) when the chosen requester kind asks
+    /// for an organization name; ignored otherwise.
     /// </summary>
     [JsonPropertyName("organization_name")]
     public string? OrganizationName { get; init; }
 
-    /// <summary>The <c>requested_size</c> property.</summary>
+    /// <summary>
+    /// The <c>key</c> of one of the size options the signup page settings offer.
+    /// </summary>
     [JsonPropertyName("requested_size")]
-    public required RequestedSize RequestedSize { get; init; }
+    public required string RequestedSize { get; init; }
 
-    /// <summary>The <c>requester_kind</c> property.</summary>
+    /// <summary>
+    /// The <c>key</c> of one of the "signing up as" options the settings offer.
+    /// </summary>
     [JsonPropertyName("requester_kind")]
-    public required RequesterKind RequesterKind { get; init; }
+    public string? RequesterKind { get; init; }
 
-    /// <summary>The <c>use_case</c> property.</summary>
+    /// <summary>
+    /// At most 2000 characters.
+    /// </summary>
     [JsonPropertyName("use_case")]
-    public required string UseCase { get; init; }
+    public string? UseCase { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]

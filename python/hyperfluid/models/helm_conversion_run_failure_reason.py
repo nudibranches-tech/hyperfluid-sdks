@@ -27,6 +27,7 @@ class HelmConversionRunFailureReason(StrEnum):
     VALIDATION_FAILED = "validation_failed"
     CONSENT_WITHDRAWN = "consent_withdrawn"
     SWEPT = "swept"
+    ORGANIZATION_SUSPENDED = "organization_suspended"
 
 
 HelmConversionRunFailureReasonLiteral: t.TypeAlias = t.Literal[
@@ -49,5 +50,6 @@ HelmConversionRunFailureReasonLiteral: t.TypeAlias = t.Literal[
     "validation_failed",
     "consent_withdrawn",
     "swept",
+    "organization_suspended",
 ]
 """The values of :class:`HelmConversionRunFailureReason`, which arguments take as plain strings too."""
