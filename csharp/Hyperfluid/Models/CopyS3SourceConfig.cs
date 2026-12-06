@@ -61,6 +61,19 @@ public abstract partial record CopyS3SourceConfig
     public static implicit operator CopyS3SourceConfig(CopyS3SourceConfigHarborBucketVariant value) =>
         new HarborBucket(value);
 
+    /// <summary>The <c>external_s3</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ExternalS3(CopyS3SourceConfigExternalS3Variant Value) : CopyS3SourceConfig
+    {
+        /// <inheritdoc/>
+        public override string Type => "external_s3";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ExternalS3"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CopyS3SourceConfig(CopyS3SourceConfigExternalS3Variant value) =>
+        new ExternalS3(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -99,6 +112,9 @@ internal sealed class CopyS3SourceConfigConverter : JsonConverter<CopyS3SourceCo
             "harbor_bucket" => new CopyS3SourceConfig.HarborBucket(
                 Json.Deserialize<CopyS3SourceConfigHarborBucketVariant>(root, options)
             ),
+            "external_s3" => new CopyS3SourceConfig.ExternalS3(
+                Json.Deserialize<CopyS3SourceConfigExternalS3Variant>(root, options)
+            ),
             var tag => new CopyS3SourceConfig.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -117,6 +133,9 @@ internal sealed class CopyS3SourceConfigConverter : JsonConverter<CopyS3SourceCo
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case CopyS3SourceConfig.HarborBucket variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case CopyS3SourceConfig.ExternalS3 variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

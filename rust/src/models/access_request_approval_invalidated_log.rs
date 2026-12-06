@@ -1,7 +1,8 @@
 // this file is @generated
 
 /// A recorded approval failed the eligibility re-check (the approver lost the
-/// access they were approving with), so it was deleted and the request went
+/// access they were approving with, or left the organization), so it stopped
+/// counting, moved to the record of invalidated approvals, and the request went
 /// back to `pending`.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

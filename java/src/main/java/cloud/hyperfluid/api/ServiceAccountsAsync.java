@@ -5,6 +5,8 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.DownloadServiceAccountResponse;
 import cloud.hyperfluid.models.ListServiceAccountsResponseData;
+import cloud.hyperfluid.models.ServiceAccountSponsor;
+import cloud.hyperfluid.models.SetServiceAccountSponsorRequest;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -60,6 +62,79 @@ public final class ServiceAccountsAsync {
      */
     public ServiceAccountsCrdAsync crd() {
         return crd;
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ServiceAccountSponsor> retrieveSponsor(
+            final UUID organizationId, final UUID serviceAccountId) {
+        return retrieveSponsor(organizationId, serviceAccountId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ServiceAccountSponsor> retrieveSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveSponsor(organizationId, serviceAccountId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code PUT
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @param setServiceAccountSponsorRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<ServiceAccountSponsor> updateSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest) {
+        return updateSponsor(
+                organizationId,
+                serviceAccountId,
+                setServiceAccountSponsorRequest,
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @param setServiceAccountSponsorRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ServiceAccountSponsor> updateSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateSponsor(
+                        organizationId,
+                        serviceAccountId,
+                        setServiceAccountSponsorRequest,
+                        requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -158,6 +233,79 @@ public final class ServiceAccountsAsync {
          */
         public ServiceAccountsCrdAsync.WithRawResponse crd() {
             return ServiceAccountsAsync.this.crd.withRawResponse();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ServiceAccountSponsor>> retrieveSponsor(
+                final UUID organizationId, final UUID serviceAccountId) {
+            return retrieveSponsor(organizationId, serviceAccountId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ServiceAccountSponsor>> retrieveSponsor(
+                final UUID organizationId,
+                final UUID serviceAccountId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveSponsor(organizationId, serviceAccountId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code PUT
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @param setServiceAccountSponsorRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ServiceAccountSponsor>> updateSponsor(
+                final UUID organizationId,
+                final UUID serviceAccountId,
+                final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest) {
+            return updateSponsor(
+                    organizationId,
+                    serviceAccountId,
+                    setServiceAccountSponsorRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @param setServiceAccountSponsorRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ServiceAccountSponsor>> updateSponsor(
+                final UUID organizationId,
+                final UUID serviceAccountId,
+                final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateSponsor(
+                            organizationId,
+                            serviceAccountId,
+                            setServiceAccountSponsorRequest,
+                            requestOptions)
+                    .sendRawAsync();
         }
 
         /**

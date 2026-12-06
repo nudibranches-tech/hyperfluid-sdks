@@ -33,7 +33,7 @@ pub struct HelmConversionRunResponse {
 
     pub delivery: Option<HelmConversionDeliveryResponse>,
 
-    pub engine: HelmConversionEngine,
+    pub engine: Option<HelmConversionEngine>,
 
     pub failure_reason: Option<HelmConversionRunFailureReason>,
 
@@ -93,7 +93,6 @@ impl HelmConversionRunResponse {
         created_at: chrono::DateTime<chrono::Utc>,
         deadline_at: chrono::DateTime<chrono::Utc>,
         deliver: bool,
-        engine: impl Into<HelmConversionEngine>,
         harbor_id: uuid::Uuid,
         id: uuid::Uuid,
         organization_id: uuid::Uuid,
@@ -111,7 +110,7 @@ impl HelmConversionRunResponse {
             deadline_at,
             deliver,
             delivery: None,
-            engine: engine.into(),
+            engine: None,
             failure_reason: None,
             finished_at: None,
             harbor_id,
@@ -148,7 +147,7 @@ impl crate::models::codec::Decode for HelmConversionRunResponse {
         let field_5 = fields.required("deadline_at")?;
         let field_6 = fields.required("deliver")?;
         let field_7 = fields.optional("delivery")?;
-        let field_8 = fields.required("engine")?;
+        let field_8 = fields.optional("engine")?;
         let field_9 = fields.optional("failure_reason")?;
         let field_10 = fields.optional("finished_at")?;
         let field_11 = fields.required("harbor_id")?;
@@ -218,7 +217,7 @@ impl crate::models::codec::Encode for HelmConversionRunResponse {
         out.put("deadline_at", &self.deadline_at)?;
         out.put("deliver", &self.deliver)?;
         crate::models::codec::put_some(out, "delivery", &self.delivery)?;
-        out.put("engine", &self.engine)?;
+        crate::models::codec::put_some(out, "engine", &self.engine)?;
         crate::models::codec::put_some(out, "failure_reason", &self.failure_reason)?;
         crate::models::codec::put_some(out, "finished_at", &self.finished_at)?;
         out.put("harbor_id", &self.harbor_id)?;

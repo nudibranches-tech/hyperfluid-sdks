@@ -34,7 +34,7 @@ type GenerateOntologyRequest struct {
 
 	// Narrow grounding to specific tables (by name, any schema/catalog
 	// matched above). Empty means "every table in scope".
-	Tables []string `json:"tables,omitempty"`
+	Tables []string `json:"tables,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -22,7 +22,7 @@ type UpsertCodeProfileRequest struct {
 
 	OpenrouterKey *CodeSecretRefDto `json:"openrouter_key,omitempty"`
 
-	Secrets []CodeSecretVariableDto `json:"secrets,omitempty"`
+	Secrets []CodeSecretVariableDto `json:"secrets,omitzero"`
 
 	ServiceAccount *string `json:"service_account,omitempty"`
 
@@ -34,9 +34,9 @@ type UpsertCodeProfileRequest struct {
 
 	// Absent = the platform essentials and the environment's auto-attached
 	// registries, written out explicitly on the profile.
-	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitempty"`
+	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitzero"`
 
-	Variables []CodeVariableDto `json:"variables,omitempty"`
+	Variables []CodeVariableDto `json:"variables,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

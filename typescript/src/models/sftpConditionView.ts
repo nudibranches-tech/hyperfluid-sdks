@@ -1,10 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
-/** One of the SFTP conditions the operator sets (`SftpReady`, `SftpExposed`). */
+/**
+ * One of the SFTP conditions the operator sets (`SftpReady`, `SftpExposed`).
+ * The console turns `reason` into its own words. The operator's message is
+ * left out: it names the platform's Helm keys, Gateway and port range, which
+ * are the platform operator's business, not the organization's (ADR-0067 D9).
+ */
 export interface SftpConditionView {
   lastTransitionTime?: Date | null | undefined;
-  message?: string | null | undefined;
   reason?: string | null | undefined;
   /** "True" | "False" | "Unknown". */
   status: string;
@@ -16,21 +20,11 @@ export const SftpConditionViewSerializer = {
   parse(json: any, path = "$"): SftpConditionView {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, [
-        "last_transition_time",
-        "message",
-        "reason",
-        "status",
-        "type",
-      ]),
+      ...extraProperties(json, ["last_transition_time", "reason", "status", "type"]),
       lastTransitionTime:
         json["last_transition_time"] != null
           ? decodeDateTime(json["last_transition_time"], path, "last_transition_time")
           : json["last_transition_time"],
-      message:
-        json["message"] != null
-          ? decodeString(json["message"], path, "message")
-          : json["message"],
       reason:
         json["reason"] != null
           ? decodeString(json["reason"], path, "reason")
@@ -42,15 +36,8 @@ export const SftpConditionViewSerializer = {
 
   serialize(value: SftpConditionView): any {
     return {
-      ...extraProperties(value, [
-        "lastTransitionTime",
-        "message",
-        "reason",
-        "status",
-        "type",
-      ]),
+      ...extraProperties(value, ["lastTransitionTime", "reason", "status", "type"]),
       last_transition_time: value.lastTransitionTime,
-      message: value.message,
       reason: value.reason,
       status: value.status,
       type: value.type,

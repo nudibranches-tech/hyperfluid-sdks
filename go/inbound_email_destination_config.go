@@ -30,6 +30,8 @@ type InboundEmailDestinationConfig struct {
 	DataContainer *InboundEmailDestinationConfigDataContainerVariant `json:"-"`
 	// HarborBucket is set when Type is InboundEmailDestinationConfigHarborBucket.
 	HarborBucket *InboundEmailDestinationConfigHarborBucketVariant `json:"-"`
+	// ExternalS3 is set when Type is InboundEmailDestinationConfigExternalS3.
+	ExternalS3 *InboundEmailDestinationConfigExternalS3Variant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -46,6 +48,7 @@ type InboundEmailDestinationConfigType string
 const (
 	InboundEmailDestinationConfigDataContainer InboundEmailDestinationConfigType = "data_container"
 	InboundEmailDestinationConfigHarborBucket  InboundEmailDestinationConfigType = "harbor_bucket"
+	InboundEmailDestinationConfigExternalS3    InboundEmailDestinationConfigType = "external_s3"
 )
 
 // NewInboundEmailDestinationConfigDataContainer builds a InboundEmailDestinationConfig holding the data_container variant.
@@ -58,13 +61,18 @@ func NewInboundEmailDestinationConfigHarborBucket(value InboundEmailDestinationC
 	return InboundEmailDestinationConfig{Type: InboundEmailDestinationConfigHarborBucket, HarborBucket: &value}
 }
 
+// NewInboundEmailDestinationConfigExternalS3 builds a InboundEmailDestinationConfig holding the external_s3 variant.
+func NewInboundEmailDestinationConfigExternalS3(value InboundEmailDestinationConfigExternalS3Variant) InboundEmailDestinationConfig {
+	return InboundEmailDestinationConfig{Type: InboundEmailDestinationConfigExternalS3, ExternalS3: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the InboundEmailDestinationConfig* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [InboundEmailDestinationConfig.Raw].
 func (u InboundEmailDestinationConfig) IsKnown() bool {
 	switch u.Type {
-	case InboundEmailDestinationConfigDataContainer, InboundEmailDestinationConfigHarborBucket:
+	case InboundEmailDestinationConfigDataContainer, InboundEmailDestinationConfigHarborBucket, InboundEmailDestinationConfigExternalS3:
 		return true
 	}
 	return false
@@ -93,6 +101,11 @@ func (u InboundEmailDestinationConfig) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "InboundEmailDestinationConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "harbor_bucket", u.HarborBucket)
+	case InboundEmailDestinationConfigExternalS3:
+		if u.ExternalS3 == nil {
+			return nil, &UnionError{Union: "InboundEmailDestinationConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "external_s3", u.ExternalS3)
 	}
 
 	if len(u.raw) > 0 {
@@ -126,6 +139,9 @@ func (u *InboundEmailDestinationConfig) UnmarshalJSON(data []byte) error {
 	case InboundEmailDestinationConfigHarborBucket:
 		u.HarborBucket = new(InboundEmailDestinationConfigHarborBucketVariant)
 		return json.Unmarshal(data, u.HarborBucket)
+	case InboundEmailDestinationConfigExternalS3:
+		u.ExternalS3 = new(InboundEmailDestinationConfigExternalS3Variant)
+		return json.Unmarshal(data, u.ExternalS3)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

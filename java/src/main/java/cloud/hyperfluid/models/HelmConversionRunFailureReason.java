@@ -55,10 +55,18 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
     public static final HelmConversionRunFailureReason MODEL_UNRESOLVED =
             new HelmConversionRunFailureReason("model_unresolved", Value.MODEL_UNRESOLVED);
 
+    /** The value {@code "model_refused"}. */
+    public static final HelmConversionRunFailureReason MODEL_REFUSED =
+            new HelmConversionRunFailureReason("model_refused", Value.MODEL_REFUSED);
+
     /** The value {@code "inference_key_unreadable"}. */
     public static final HelmConversionRunFailureReason INFERENCE_KEY_UNREADABLE =
             new HelmConversionRunFailureReason(
                     "inference_key_unreadable", Value.INFERENCE_KEY_UNREADABLE);
+
+    /** The value {@code "key_mint_failed"}. */
+    public static final HelmConversionRunFailureReason KEY_MINT_FAILED =
+            new HelmConversionRunFailureReason("key_mint_failed", Value.KEY_MINT_FAILED);
 
     /** The value {@code "policy_apply_failed"}. */
     public static final HelmConversionRunFailureReason POLICY_APPLY_FAILED =
@@ -113,7 +121,9 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
                     Map.entry("chart_dependencies_missing", CHART_DEPENDENCIES_MISSING),
                     Map.entry("render_failed", RENDER_FAILED),
                     Map.entry("model_unresolved", MODEL_UNRESOLVED),
+                    Map.entry("model_refused", MODEL_REFUSED),
                     Map.entry("inference_key_unreadable", INFERENCE_KEY_UNREADABLE),
+                    Map.entry("key_mint_failed", KEY_MINT_FAILED),
                     Map.entry("policy_apply_failed", POLICY_APPLY_FAILED),
                     Map.entry("engine_failed", ENGINE_FAILED),
                     Map.entry("token_budget_exhausted", TOKEN_BUDGET_EXHAUSTED),
@@ -232,8 +242,12 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
         RENDER_FAILED,
         /** The {@code MODEL_UNRESOLVED} constant. */
         MODEL_UNRESOLVED,
+        /** The {@code MODEL_REFUSED} constant. */
+        MODEL_REFUSED,
         /** The {@code INFERENCE_KEY_UNREADABLE} constant. */
         INFERENCE_KEY_UNREADABLE,
+        /** The {@code KEY_MINT_FAILED} constant. */
+        KEY_MINT_FAILED,
         /** The {@code POLICY_APPLY_FAILED} constant. */
         POLICY_APPLY_FAILED,
         /** The {@code ENGINE_FAILED} constant. */
@@ -276,8 +290,12 @@ public final class HelmConversionRunFailureReason implements ToQueryParam {
         RENDER_FAILED,
         /** The {@code MODEL_UNRESOLVED} constant. */
         MODEL_UNRESOLVED,
+        /** The {@code MODEL_REFUSED} constant. */
+        MODEL_REFUSED,
         /** The {@code INFERENCE_KEY_UNREADABLE} constant. */
         INFERENCE_KEY_UNREADABLE,
+        /** The {@code KEY_MINT_FAILED} constant. */
+        KEY_MINT_FAILED,
         /** The {@code POLICY_APPLY_FAILED} constant. */
         POLICY_APPLY_FAILED,
         /** The {@code ENGINE_FAILED} constant. */

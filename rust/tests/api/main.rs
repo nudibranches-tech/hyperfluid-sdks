@@ -2,6 +2,9 @@
 //! The generated tests: every call gets a canned response from a mock middleware.
 #![allow(deprecated)]
 mod accept_invitation;
+mod access_requests;
+mod access_requests_access;
+mod access_requests_access_direct_changes;
 mod access_requests_approval_rules;
 mod access_requests_requests;
 mod account;
@@ -144,6 +147,9 @@ mod list_identity_providers;
 mod list_invitations;
 mod llm_credits;
 mod llm_credits_budgets;
+mod llm_token_budgets_budgets;
+mod llm_token_budgets_budgets_limits;
+mod log_investigations;
 mod managed_postgre_sq_ls_harbors_managed_postgresqls;
 mod managed_postgre_sq_ls_managed_postgresqls;
 mod managed_postgre_sq_ls_managed_postgresqls_crd;

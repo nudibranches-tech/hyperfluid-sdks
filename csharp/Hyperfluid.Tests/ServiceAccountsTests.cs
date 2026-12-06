@@ -9,6 +9,43 @@ namespace Hyperfluid.Tests;
 public class ServiceAccountsTests
 {
     [Fact]
+    public async Task RetrieveSponsor()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"removed_grants\":-2147483648}");
+        await mock.Client.ServiceAccounts.RetrieveSponsorAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateSponsor()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"removed_grants\":-2147483648}");
+        await mock.Client.ServiceAccounts.UpdateSponsorAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.SetServiceAccountSponsorRequest>(
+                "{\"user_id\":\"00000000-0000-0000-0000-000000000000\"}"
+            )
+        );
+        Assert.Equal(
+            new[]
+            {
+                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task List()
     {
         using var mock = new PerseidMock(

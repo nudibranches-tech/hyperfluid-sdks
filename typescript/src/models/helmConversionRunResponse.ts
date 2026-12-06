@@ -54,7 +54,7 @@ export interface HelmConversionRunResponse {
   deadlineAt: Date;
   deliver: boolean;
   delivery?: HelmConversionDeliveryResponse | null | undefined;
-  engine: HelmConversionEngine | (string & {});
+  engine?: (HelmConversionEngine | (string & {})) | null | undefined;
   failureReason?: (HelmConversionRunFailureReason | (string & {})) | null | undefined;
   finishedAt?: Date | null | undefined;
   harborId: string;
@@ -134,10 +134,13 @@ export const HelmConversionRunResponseSerializer = {
               decodePath(path, "delivery")
             )
           : json["delivery"],
-      engine: HelmConversionEngineSerializer.parse(
-        json["engine"],
-        decodePath(path, "engine")
-      ),
+      engine:
+        json["engine"] != null
+          ? HelmConversionEngineSerializer.parse(
+              json["engine"],
+              decodePath(path, "engine")
+            )
+          : json["engine"],
       failureReason:
         json["failure_reason"] != null
           ? HelmConversionRunFailureReasonSerializer.parse(
@@ -262,7 +265,10 @@ export const HelmConversionRunResponseSerializer = {
         value.delivery != null
           ? HelmConversionDeliveryResponseSerializer.serialize(value.delivery)
           : value.delivery,
-      engine: HelmConversionEngineSerializer.serialize(value.engine),
+      engine:
+        value.engine != null
+          ? HelmConversionEngineSerializer.serialize(value.engine)
+          : value.engine,
       failure_reason:
         value.failureReason != null
           ? HelmConversionRunFailureReasonSerializer.serialize(value.failureReason)

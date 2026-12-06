@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -31,8 +32,16 @@ public final class CreateGrantRequestBody {
     @JsonProperty("effect")
     private Effect effect;
 
+    @JsonProperty("expires_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
+
     @JsonProperty("permission_id")
     private UUID permissionId;
+
+    @JsonProperty("reason")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> reason = JsonField.missing();
 
     @JsonProperty("resource_uuid")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -48,7 +57,9 @@ public final class CreateGrantRequestBody {
 
     private CreateGrantRequestBody(Builder builder) {
         this.effect = builder.effect;
+        this.expiresAt = builder.expiresAt;
         this.permissionId = builder.permissionId;
+        this.reason = builder.reason;
         this.resourceUuid = builder.resourceUuid;
         this.scopePath = builder.scopePath;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -71,7 +82,9 @@ public final class CreateGrantRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.effect = effect;
+        builder.expiresAt = expiresAt;
         builder.permissionId = permissionId;
+        builder.reason = reason;
         builder.resourceUuid = resourceUuid;
         builder.scopePath = scopePath;
         builder.additionalProperties.putAll(additionalProperties);
@@ -88,12 +101,31 @@ public final class CreateGrantRequestBody {
     }
 
     /**
+     * When an <code>allow</code> ends. Omit for a grant that lasts until it is revoked. At most 365
+     * days ahead; a <code>deny</code> cannot expire (<code>GRANT_EXPIRY_INVALID</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> expiresAt() {
+        return expiresAt.asOptional();
+    }
+
+    /**
      * The {@code permission_id} property.
      *
      * @return the value, never null
      */
     public UUID permissionId() {
         return Utils.required(permissionId, "permission_id");
+    }
+
+    /**
+     * Why access is given, recorded with the change (at most 2000 characters).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> reason() {
+        return reason.asOptional();
     }
 
     /**
@@ -149,7 +181,9 @@ public final class CreateGrantRequestBody {
         }
         CreateGrantRequestBody that = (CreateGrantRequestBody) o;
         return Objects.equals(effect, that.effect)
+                && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(permissionId, that.permissionId)
+                && Objects.equals(reason, that.reason)
                 && Objects.equals(resourceUuid, that.resourceUuid)
                 && Objects.equals(scopePath, that.scopePath)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -157,7 +191,14 @@ public final class CreateGrantRequestBody {
 
     @Override
     public int hashCode() {
-        return Objects.hash(effect, permissionId, resourceUuid, scopePath, additionalProperties);
+        return Objects.hash(
+                effect,
+                expiresAt,
+                permissionId,
+                reason,
+                resourceUuid,
+                scopePath,
+                additionalProperties);
     }
 
     @Override
@@ -165,8 +206,12 @@ public final class CreateGrantRequestBody {
         return "CreateGrantRequestBody{"
                 + "effect="
                 + effect
+                + ", expiresAt="
+                + expiresAt
                 + ", permissionId="
                 + permissionId
+                + ", reason="
+                + reason
                 + ", resourceUuid="
                 + resourceUuid
                 + ", scopePath="
@@ -179,7 +224,9 @@ public final class CreateGrantRequestBody {
     /** Builds {@link CreateGrantRequestBody}. */
     public static final class Builder {
         private Effect effect;
+        private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
         private UUID permissionId;
+        private JsonField<String> reason = JsonField.missing();
         private JsonField<UUID> resourceUuid = JsonField.missing();
         private JsonField<String> scopePath = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -198,6 +245,18 @@ public final class CreateGrantRequestBody {
         }
 
         /**
+         * When an <code>allow</code> ends. Omit for a grant that lasts until it is revoked. At most
+         * 365 days ahead; a <code>deny</code> cannot expire (<code>GRANT_EXPIRY_INVALID</code>).
+         *
+         * @param expiresAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder expiresAt(OffsetDateTime expiresAt) {
+            this.expiresAt = JsonField.ofNullable(expiresAt);
+            return this;
+        }
+
+        /**
          * The {@code permission_id} property.
          *
          * @param permissionId the value
@@ -205,6 +264,17 @@ public final class CreateGrantRequestBody {
          */
         public Builder permissionId(UUID permissionId) {
             this.permissionId = permissionId;
+            return this;
+        }
+
+        /**
+         * Why access is given, recorded with the change (at most 2000 characters).
+         *
+         * @param reason the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder reason(String reason) {
+            this.reason = JsonField.ofNullable(reason);
             return this;
         }
 

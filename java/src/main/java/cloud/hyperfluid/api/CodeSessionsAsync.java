@@ -11,6 +11,7 @@ import cloud.hyperfluid.models.CodeContextUsage;
 import cloud.hyperfluid.models.CodePullRequestRequest;
 import cloud.hyperfluid.models.CodePullRequestResponse;
 import cloud.hyperfluid.models.CodeSessionNetwork;
+import cloud.hyperfluid.models.CodeSessionResources;
 import cloud.hyperfluid.models.CodeSessionResponse;
 import cloud.hyperfluid.models.CodeSessionSummary;
 import cloud.hyperfluid.models.CodeSlashCommand;
@@ -817,6 +818,39 @@ public final class CodeSessionsAsync {
     }
 
     /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<CodeSessionResources> listResources(
+            final UUID organizationId, final UUID harborId, final UUID sessionId) {
+        return listResources(organizationId, harborId, sessionId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<CodeSessionResources> listResources(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListResources(organizationId, harborId, sessionId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * {@code POST
      * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry}.
      *
@@ -1619,6 +1653,39 @@ public final class CodeSessionsAsync {
                             sessionId,
                             codePullRequestRequest,
                             requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<CodeSessionResources>> listResources(
+                final UUID organizationId, final UUID harborId, final UUID sessionId) {
+            return listResources(organizationId, harborId, sessionId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<CodeSessionResources>> listResources(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListResources(organizationId, harborId, sessionId, requestOptions)
                     .sendRawAsync();
         }
 

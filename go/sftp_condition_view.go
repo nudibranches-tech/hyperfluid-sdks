@@ -10,11 +10,12 @@ import (
 // SftpConditionView is the SftpConditionView object of the Hyperfluid API.
 //
 // One of the SFTP conditions the operator sets (`SftpReady`, `SftpExposed`).
+// The console turns `reason` into its own words. The operator's message is
+// left out: it names the platform's Helm keys, Gateway and port range, which
+// are the platform operator's business, not the organization's (ADR-0067 D9).
 type SftpConditionView struct {
 	// RFC 3339 timestamp.
 	LastTransitionTime *time.Time `json:"last_transition_time,omitempty"`
-
-	Message *string `json:"message,omitempty"`
 
 	Reason *string `json:"reason,omitempty"`
 
@@ -38,7 +39,7 @@ func (v *SftpConditionView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "last_transition_time", "message", "reason", "status", "type")
+	v.ExtraFields = extraFields(fields, "last_transition_time", "reason", "status", "type")
 	return nil
 }
 

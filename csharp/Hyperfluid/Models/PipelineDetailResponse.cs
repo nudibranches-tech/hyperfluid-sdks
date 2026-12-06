@@ -42,6 +42,10 @@ public sealed partial record PipelineDetailResponse
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
+    /// <summary>The <c>off_peak</c> property.</summary>
+    [JsonPropertyName("off_peak")]
+    public OffPeakMode? OffPeak { get; init; }
+
     /// <summary>
     /// Cron expression for scheduled pipelines, or "one_off" for one-time runs.
     /// </summary>
@@ -75,6 +79,7 @@ public sealed partial record PipelineDetailResponse
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(OffPeak, other.OffPeak)
         && global::Hyperfluid.Equality.Equal(Schedule, other.Schedule)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
         && global::Hyperfluid.Equality.Equal(Suspended, other.Suspended)
@@ -91,6 +96,7 @@ public sealed partial record PipelineDetailResponse
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(OffPeak));
         hash.Add(global::Hyperfluid.Equality.Hash(Schedule));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
         hash.Add(global::Hyperfluid.Equality.Hash(Suspended));

@@ -7,7 +7,7 @@ import "encoding/json"
 // SystemOneQuestionChoiceVariant is the SystemOneQuestionChoiceVariant object of the Hyperfluid API.
 type SystemOneQuestionChoiceVariant struct {
 	// Choice name → description of when it applies (`null`: the name alone).
-	Criteria map[string]json.RawMessage `json:"criteria,omitempty"`
+	Criteria map[string]json.RawMessage `json:"criteria,omitzero"`
 
 	Instructions json.RawMessage `json:"instructions,omitempty"`
 

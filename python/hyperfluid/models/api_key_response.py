@@ -27,12 +27,20 @@ class ApiKeyResponse(BaseModel):
 
     scopes: list[str]
 
+    default_lane: str | None = None
+    """The lane (`interactive` or `batch`) the key's calls take when the call
+    names none."""
+
     effective_max_llm_rpm: int | None = None
     """What the gateway enforces: the tighter of the two above, per axis."""
 
     effective_max_llm_tpm: int | None = None
 
     expires_at: datetime | None = None
+
+    harbor_id: UUID | None = None
+    """The environment the key is bound to (ADR-0084 D14). Absent: the key
+    counts under the `unassigned` environment."""
 
     last_used_at: datetime | None = None
 
@@ -41,9 +49,24 @@ class ApiKeyResponse(BaseModel):
 
     max_llm_tpm: int | None = None
 
+    month_tokens: int | None = None
+    """The organization's own month budget on this key, in counted tokens."""
+
+    off_peak_only: bool | None = None
+    """The key is refused outside the off-peak windows. The key's own flag: a
+    pipeline's restriction, which a tenant cannot change, is not shown here."""
+
+    owner_name: str | None = None
+    """The creator's name on the organization listing; `None` there when no
+    member of the organization holds that subject or has a name, and on
+    every other response."""
+
     platform_max_llm_rpm: int | None = None
     """The platform admin's cap on this key. Read-only for the tenant, and
     shown rather than hidden: a key silently capped below what its owner
     set would produce refusals nobody in the org could explain."""
 
     platform_max_llm_tpm: int | None = None
+
+    slot_tokens: int | None = None
+    """The organization's own slot budget on this key, in counted tokens."""

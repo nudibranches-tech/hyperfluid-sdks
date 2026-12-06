@@ -16,7 +16,7 @@ type DynamicLabelPlaceholder struct {
 	ID string `json:"id"`
 
 	// Validation rules for the extracted value
-	Rules []string `json:"rules,omitempty"`
+	Rules []string `json:"rules,omitzero"`
 
 	// Instructions for the LLM on how to extract this value from the document
 	Source string `json:"source"`

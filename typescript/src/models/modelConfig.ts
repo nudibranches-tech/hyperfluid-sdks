@@ -11,6 +11,7 @@ import {
   type DecisionServingConfig,
   DecisionServingConfigSerializer,
 } from "./decisionServingConfig.js";
+import { type SchedulingPolicy, SchedulingPolicySerializer } from "./schedulingPolicy.js";
 /** Extra configuration for the model serving instance. */
 export interface ModelConfig {
   decision?: DecisionServingConfig | null | undefined;
@@ -24,6 +25,7 @@ export interface ModelConfig {
   image?: string | null | undefined;
   /** Maximum model context length (vLLM --max-model-len) */
   maxModelLen?: number | null | undefined;
+  schedulingPolicy?: (SchedulingPolicy | (string & {})) | null | undefined;
   /** Served model name override */
   servedModelName?: string | null | undefined;
   /** Custom storage URI (e.g. s3:// or pvc://) */
@@ -40,6 +42,7 @@ export const ModelConfigSerializer = {
         "extraArgs",
         "image",
         "maxModelLen",
+        "schedulingPolicy",
         "servedModelName",
         "storageUri",
       ]),
@@ -67,6 +70,13 @@ export const ModelConfigSerializer = {
         json["maxModelLen"] != null
           ? decodeInteger(json["maxModelLen"], path, "maxModelLen")
           : json["maxModelLen"],
+      schedulingPolicy:
+        json["schedulingPolicy"] != null
+          ? SchedulingPolicySerializer.parse(
+              json["schedulingPolicy"],
+              decodePath(path, "schedulingPolicy")
+            )
+          : json["schedulingPolicy"],
       servedModelName:
         json["servedModelName"] != null
           ? decodeString(json["servedModelName"], path, "servedModelName")
@@ -85,6 +95,7 @@ export const ModelConfigSerializer = {
         "extraArgs",
         "image",
         "maxModelLen",
+        "schedulingPolicy",
         "servedModelName",
         "storageUri",
       ]),
@@ -95,6 +106,10 @@ export const ModelConfigSerializer = {
       extraArgs: value.extraArgs,
       image: value.image,
       maxModelLen: value.maxModelLen,
+      schedulingPolicy:
+        value.schedulingPolicy != null
+          ? SchedulingPolicySerializer.serialize(value.schedulingPolicy)
+          : value.schedulingPolicy,
       servedModelName: value.servedModelName,
       storageUri: value.storageUri,
     };

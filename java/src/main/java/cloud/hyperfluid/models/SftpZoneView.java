@@ -40,6 +40,9 @@ public final class SftpZoneView {
     @JsonProperty("conditions")
     private List<SftpConditionView> conditions;
 
+    @JsonProperty("downloads_need_small_reads")
+    private Boolean downloadsNeedSmallReads;
+
     @JsonProperty("enabled")
     private Boolean enabled;
 
@@ -53,6 +56,9 @@ public final class SftpZoneView {
 
     @JsonProperty("host_key_fingerprints")
     private List<String> hostKeyFingerprints;
+
+    @JsonProperty("host_keys_scannable")
+    private Boolean hostKeysScannable;
 
     @JsonProperty("internal_endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -75,10 +81,12 @@ public final class SftpZoneView {
     private SftpZoneView(Builder builder) {
         this.clientAddress = builder.clientAddress;
         this.conditions = Utils.copyList(builder.conditions);
+        this.downloadsNeedSmallReads = builder.downloadsNeedSmallReads;
         this.enabled = builder.enabled;
         this.endpoint = builder.endpoint;
         this.exposure = builder.exposure;
         this.hostKeyFingerprints = Utils.copyList(builder.hostKeyFingerprints);
+        this.hostKeysScannable = builder.hostKeysScannable;
         this.internalEndpoint = builder.internalEndpoint;
         this.publicPort = builder.publicPort;
         this.sourceRestrictionsEnforceable = builder.sourceRestrictionsEnforceable;
@@ -104,10 +112,12 @@ public final class SftpZoneView {
         Builder builder = new Builder();
         builder.clientAddress = clientAddress;
         builder.conditions = Utils.mutableList(conditions);
+        builder.downloadsNeedSmallReads = downloadsNeedSmallReads;
         builder.enabled = enabled;
         builder.endpoint = endpoint;
         builder.exposure = exposure;
         builder.hostKeyFingerprints = Utils.mutableList(hostKeyFingerprints);
+        builder.hostKeysScannable = hostKeysScannable;
         builder.internalEndpoint = internalEndpoint;
         builder.publicPort = publicPort;
         builder.sourceRestrictionsEnforceable = sourceRestrictionsEnforceable;
@@ -132,6 +142,18 @@ public final class SftpZoneView {
      */
     public List<SftpConditionView> conditions() {
         return Utils.required(conditions, "conditions");
+    }
+
+    /**
+     * Whether the partner's client must pin 32 KiB reads (<code>sftp -B 32768</code>): an SFTP s0
+     * below 0.8.0 stalls a download past about 25 MB at OpenSSH's default read size. True while the
+     * operator has not stamped the zone's SFTP release (<code>status.sftpRelease</code>), since the
+     * console cannot tell.
+     *
+     * @return the value, never null
+     */
+    public Boolean downloadsNeedSmallReads() {
+        return Utils.required(downloadsNeedSmallReads, "downloads_need_small_reads");
     }
 
     /**
@@ -169,6 +191,16 @@ public final class SftpZoneView {
      */
     public List<String> hostKeyFingerprints() {
         return Utils.required(hostKeyFingerprints, "host_key_fingerprints");
+    }
+
+    /**
+     * Whether <code>ssh-keyscan</code> reads this zone's host keys: an SFTP s0 below 0.8.0 closes
+     * its connection before sending one. False while the release is not stamped.
+     *
+     * @return the value, never null
+     */
+    public Boolean hostKeysScannable() {
+        return Utils.required(hostKeysScannable, "host_keys_scannable");
     }
 
     /**
@@ -238,10 +270,12 @@ public final class SftpZoneView {
         SftpZoneView that = (SftpZoneView) o;
         return Objects.equals(clientAddress, that.clientAddress)
                 && Objects.equals(conditions, that.conditions)
+                && Objects.equals(downloadsNeedSmallReads, that.downloadsNeedSmallReads)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(endpoint, that.endpoint)
                 && Objects.equals(exposure, that.exposure)
                 && Objects.equals(hostKeyFingerprints, that.hostKeyFingerprints)
+                && Objects.equals(hostKeysScannable, that.hostKeysScannable)
                 && Objects.equals(internalEndpoint, that.internalEndpoint)
                 && Objects.equals(publicPort, that.publicPort)
                 && Objects.equals(sourceRestrictionsEnforceable, that.sourceRestrictionsEnforceable)
@@ -254,10 +288,12 @@ public final class SftpZoneView {
         return Objects.hash(
                 clientAddress,
                 conditions,
+                downloadsNeedSmallReads,
                 enabled,
                 endpoint,
                 exposure,
                 hostKeyFingerprints,
+                hostKeysScannable,
                 internalEndpoint,
                 publicPort,
                 sourceRestrictionsEnforceable,
@@ -272,6 +308,8 @@ public final class SftpZoneView {
                 + clientAddress
                 + ", conditions="
                 + conditions
+                + ", downloadsNeedSmallReads="
+                + downloadsNeedSmallReads
                 + ", enabled="
                 + enabled
                 + ", endpoint="
@@ -280,6 +318,8 @@ public final class SftpZoneView {
                 + exposure
                 + ", hostKeyFingerprints="
                 + hostKeyFingerprints
+                + ", hostKeysScannable="
+                + hostKeysScannable
                 + ", internalEndpoint="
                 + internalEndpoint
                 + ", publicPort="
@@ -297,10 +337,12 @@ public final class SftpZoneView {
     public static final class Builder {
         private JsonField<SftpClientAddress> clientAddress = JsonField.missing();
         private List<SftpConditionView> conditions;
+        private Boolean downloadsNeedSmallReads;
         private Boolean enabled;
         private JsonField<String> endpoint = JsonField.missing();
         private JsonField<SftpExposure> exposure = JsonField.missing();
         private List<String> hostKeyFingerprints;
+        private Boolean hostKeysScannable;
         private JsonField<String> internalEndpoint = JsonField.missing();
         private JsonField<Integer> publicPort = JsonField.missing();
         private Boolean sourceRestrictionsEnforceable;
@@ -342,6 +384,20 @@ public final class SftpZoneView {
                 this.conditions = new ArrayList<>();
             }
             this.conditions.add(item);
+            return this;
+        }
+
+        /**
+         * Whether the partner's client must pin 32 KiB reads (<code>sftp -B 32768</code>): an SFTP
+         * s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's default read size. True
+         * while the operator has not stamped the zone's SFTP release (<code>status.sftpRelease
+         * </code>), since the console cannot tell.
+         *
+         * @param downloadsNeedSmallReads the value
+         * @return this builder
+         */
+        public Builder downloadsNeedSmallReads(Boolean downloadsNeedSmallReads) {
+            this.downloadsNeedSmallReads = downloadsNeedSmallReads;
             return this;
         }
 
@@ -401,6 +457,18 @@ public final class SftpZoneView {
                 this.hostKeyFingerprints = new ArrayList<>();
             }
             this.hostKeyFingerprints.add(item);
+            return this;
+        }
+
+        /**
+         * Whether <code>ssh-keyscan</code> reads this zone's host keys: an SFTP s0 below 0.8.0
+         * closes its connection before sending one. False while the release is not stamped.
+         *
+         * @param hostKeysScannable the value
+         * @return this builder
+         */
+        public Builder hostKeysScannable(Boolean hostKeysScannable) {
+            this.hostKeysScannable = hostKeysScannable;
             return this;
         }
 
@@ -491,8 +559,10 @@ public final class SftpZoneView {
          */
         public SftpZoneView build() {
             Utils.checkRequired(conditions, "conditions");
+            Utils.checkRequired(downloadsNeedSmallReads, "downloads_need_small_reads");
             Utils.checkRequired(enabled, "enabled");
             Utils.checkRequired(hostKeyFingerprints, "host_key_fingerprints");
+            Utils.checkRequired(hostKeysScannable, "host_keys_scannable");
             Utils.checkRequired(sourceRestrictionsEnforceable, "source_restrictions_enforceable");
             Utils.checkRequired(zoneId, "zone_id");
             return new SftpZoneView(this);

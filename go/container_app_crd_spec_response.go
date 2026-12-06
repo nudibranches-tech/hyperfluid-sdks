@@ -11,7 +11,7 @@ type ContainerAppCrdSpecResponse struct {
 	AlertOnSyncFailure *bool `json:"alert_on_sync_failure,omitempty"`
 
 	// Main container arguments override. Empty = the image's CMD.
-	Args []string `json:"args,omitempty"`
+	Args []string `json:"args,omitzero"`
 
 	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
 
@@ -26,7 +26,7 @@ type ContainerAppCrdSpecResponse struct {
 	BucketRefs RequiredSlice[BucketRefSpecResponse] `json:"bucket_refs"`
 
 	// Main container entrypoint override. Empty = the image's ENTRYPOINT.
-	Command []string `json:"command,omitempty"`
+	Command []string `json:"command,omitzero"`
 
 	CPULimit *string `json:"cpu_limit,omitempty"`
 
@@ -74,7 +74,7 @@ type ContainerAppCrdSpecResponse struct {
 	// container starts. Defaults to empty so a newer hfctl (or any other
 	// generated client) talking to a server that predates this field does
 	// not fail to deserialize the response.
-	InitContainers []InitContainerResponse `json:"init_containers,omitempty"`
+	InitContainers []InitContainerResponse `json:"init_containers,omitzero"`
 
 	MemoryLimit *string `json:"memory_limit,omitempty"`
 

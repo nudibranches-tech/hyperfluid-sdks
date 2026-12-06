@@ -21,7 +21,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * <code>PUT /settings</code>. The key and its kind go together: both or neither.
+ * <code>PUT /settings</code>. A key and its kind go together: both or neither. A Hyperfluid model (
+ * <code>hyperfluidModel</code>) is the one kind that names no secret, and needs a <code>model
+ * </code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -89,7 +91,7 @@ public final class UpdateHelmConversionSettingsRequest {
 
     /**
      * An organization-scoped plaintext secret holding the environment's key for the engine's
-     * provider.
+     * provider. Absent for a Hyperfluid model.
      *
      * @return the value, empty when unset or null
      */
@@ -98,7 +100,9 @@ public final class UpdateHelmConversionSettingsRequest {
     }
 
     /**
-     * The model runs use; absent: the platform default.
+     * The model runs use; absent: the platform default for an OpenRouter key. For a Hyperfluid
+     * model, the gateway model's reference (<code>sapience:shared/&lt;name&gt;</code> or <code>
+     * sapience:flavor/&lt;name&gt;</code>), required.
      *
      * @return the value, empty when unset or null
      */
@@ -181,7 +185,7 @@ public final class UpdateHelmConversionSettingsRequest {
 
         /**
          * An organization-scoped plaintext secret holding the environment's key for the engine's
-         * provider.
+         * provider. Absent for a Hyperfluid model.
          *
          * @param inferenceKeySecretId the value, null to send an explicit {@code null}
          * @return this builder
@@ -192,7 +196,9 @@ public final class UpdateHelmConversionSettingsRequest {
         }
 
         /**
-         * The model runs use; absent: the platform default.
+         * The model runs use; absent: the platform default for an OpenRouter key. For a Hyperfluid
+         * model, the gateway model's reference (<code>sapience:shared/&lt;name&gt;</code> or <code>
+         * sapience:flavor/&lt;name&gt;</code>), required.
          *
          * @param model the value, null to send an explicit {@code null}
          * @return this builder

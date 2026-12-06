@@ -22,7 +22,7 @@ type CoverageUnit struct {
 	ExcludedBlocks RequiredSlice[ExcludedBlock] `json:"excluded_blocks"`
 
 	// The parent's bookkeeping of hunter hardening notes (`HUNTING.md`).
-	Hardening []string `json:"hardening,omitempty"`
+	Hardening []string `json:"hardening,omitzero"`
 
 	Lifecycle *string `json:"lifecycle,omitempty"`
 

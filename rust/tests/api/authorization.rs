@@ -6,14 +6,14 @@ async fn check_access() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"action":"vauban_rule:delete","allowed":true,"resource_id":"sample"}]"#,
+        r#"[{"action":"org_storage:update","allowed":true,"resource_id":"sample"}]"#,
     );
     client
         .authorization()
         .check_access(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::AccessCheckRequestBody>(
-                r#"{"checks":[{"action":"virtual_machine:read"}]}"#,
+                r#"{"checks":[{"action":"dev_workstation:update"}]}"#,
             ),
         )
         .await
@@ -133,7 +133,7 @@ async fn list_organization_group_grants() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]"#,
+        r#"[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]"#,
     );
     client
         .authorization()
@@ -151,7 +151,7 @@ async fn create_organization_group_grant() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}"#,
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}"#,
     );
     client
         .authorization()
@@ -159,7 +159,7 @@ async fn create_organization_group_grant() {
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::CreateGrantRequestBody>(
-                r#"{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}"#,
+                r#"{"permission_id":"00000000-0000-0000-0000-000000000000"}"#,
             ),
         )
         .await
@@ -336,11 +336,30 @@ async fn list_organization_principal_resolved_access() {
 }
 
 #[tokio::test]
+async fn preview_role_change() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"becomes_sensitive":false,"holders":{"groups":-123456789,"service_accounts":-123456789,"users":-123456789,"via_requests":123456789},"lose_elsewhere_held":-2147483648,"needs_request":true,"open_requests_reclassified":-2147483648}"#,
+    );
+    client
+        .authorization()
+        .preview_role_change(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6/change-preview"]);
+}
+
+#[tokio::test]
 async fn list_organization_service_account_grants() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]"#,
+        r#"[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]"#,
     );
     client
         .authorization()
@@ -358,7 +377,7 @@ async fn create_organization_service_account_grant() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}"#,
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}"#,
     );
     client
         .authorization()
@@ -366,7 +385,7 @@ async fn create_organization_service_account_grant() {
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::CreateGrantRequestBody>(
-                r#"{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}"#,
+                r#"{"permission_id":"00000000-0000-0000-0000-000000000000"}"#,
             ),
         )
         .await
@@ -411,7 +430,7 @@ async fn list_organization_user_grants() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]"#,
+        r#"[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]"#,
     );
     client
         .authorization()
@@ -429,7 +448,7 @@ async fn create_organization_user_grant() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}"#,
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}"#,
     );
     client
         .authorization()
@@ -437,7 +456,7 @@ async fn create_organization_user_grant() {
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::CreateGrantRequestBody>(
-                r#"{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}"#,
+                r#"{"permission_id":"00000000-0000-0000-0000-000000000000"}"#,
             ),
         )
         .await

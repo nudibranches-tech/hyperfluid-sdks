@@ -14,7 +14,7 @@ import (
 // `columns`, saves the metadata and materializes the TrinoTable CRD from the
 // same input. `columns` is required: a request without it gets a 400.
 type CreateIcebergTableMetadataRequest struct {
-	Columns []IcebergColumnDefinition `json:"columns,omitempty"`
+	Columns []IcebergColumnDefinition `json:"columns,omitzero"`
 
 	// Ignored: the DDL is rendered from `columns`.
 	//
@@ -25,13 +25,13 @@ type CreateIcebergTableMetadataRequest struct {
 
 	MedallionTier *MedallionTier `json:"medallion_tier,omitempty"`
 
-	PartitionBy []string `json:"partition_by,omitempty"`
+	PartitionBy []string `json:"partition_by,omitzero"`
 
-	PrimaryKey []string `json:"primary_key,omitempty"`
+	PrimaryKey []string `json:"primary_key,omitzero"`
 
 	SchemaID uuid.UUID `json:"schema_id"`
 
-	SortOrder []string `json:"sort_order,omitempty"`
+	SortOrder []string `json:"sort_order,omitzero"`
 
 	TableName string `json:"table_name"`
 

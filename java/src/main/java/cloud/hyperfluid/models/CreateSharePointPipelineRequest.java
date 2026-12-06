@@ -40,7 +40,8 @@ import java.util.UUID;
         setterVisibility = Visibility.NONE)
 public final class CreateSharePointPipelineRequest {
     @JsonProperty("bucket_name")
-    private String bucketName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucketName = JsonField.missing();
 
     @JsonProperty("decision")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -49,6 +50,10 @@ public final class CreateSharePointPipelineRequest {
     @JsonProperty("destination_prefix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> destinationPrefix = JsonField.missing();
+
+    @JsonProperty("external_destination")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ExternalS3Bucket> externalDestination = JsonField.missing();
 
     @JsonProperty("extraction")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -71,6 +76,7 @@ public final class CreateSharePointPipelineRequest {
         this.bucketName = builder.bucketName;
         this.decision = builder.decision;
         this.destinationPrefix = builder.destinationPrefix;
+        this.externalDestination = builder.externalDestination;
         this.extraction = builder.extraction;
         this.harborId = builder.harborId;
         this.pipeline = builder.pipeline;
@@ -97,6 +103,7 @@ public final class CreateSharePointPipelineRequest {
         builder.bucketName = bucketName;
         builder.decision = decision;
         builder.destinationPrefix = destinationPrefix;
+        builder.externalDestination = externalDestination;
         builder.extraction = extraction;
         builder.harborId = harborId;
         builder.pipeline = pipeline;
@@ -106,12 +113,13 @@ public final class CreateSharePointPipelineRequest {
     }
 
     /**
-     * HFBucket CRD name (must be Ready)
+     * HFBucket CRD name (must be Ready). Exactly one of <code>bucket_name</code> and <code>
+     * external_destination</code> is required.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String bucketName() {
-        return Utils.required(bucketName, "bucket_name");
+    public Optional<String> bucketName() {
+        return bucketName.asOptional();
     }
 
     /**
@@ -130,6 +138,15 @@ public final class CreateSharePointPipelineRequest {
      */
     public Optional<String> destinationPrefix() {
         return destinationPrefix.asOptional();
+    }
+
+    /**
+     * The {@code external_destination} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ExternalS3Bucket> externalDestination() {
+        return externalDestination.asOptional();
     }
 
     /**
@@ -199,6 +216,7 @@ public final class CreateSharePointPipelineRequest {
         return Objects.equals(bucketName, that.bucketName)
                 && Objects.equals(decision, that.decision)
                 && Objects.equals(destinationPrefix, that.destinationPrefix)
+                && Objects.equals(externalDestination, that.externalDestination)
                 && Objects.equals(extraction, that.extraction)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(pipeline, that.pipeline)
@@ -212,6 +230,7 @@ public final class CreateSharePointPipelineRequest {
                 bucketName,
                 decision,
                 destinationPrefix,
+                externalDestination,
                 extraction,
                 harborId,
                 pipeline,
@@ -228,6 +247,8 @@ public final class CreateSharePointPipelineRequest {
                 + decision
                 + ", destinationPrefix="
                 + destinationPrefix
+                + ", externalDestination="
+                + externalDestination
                 + ", extraction="
                 + extraction
                 + ", harborId="
@@ -243,9 +264,10 @@ public final class CreateSharePointPipelineRequest {
 
     /** Builds {@link CreateSharePointPipelineRequest}. */
     public static final class Builder {
-        private String bucketName;
+        private JsonField<String> bucketName = JsonField.missing();
         private JsonField<DecideStepConfig> decision = JsonField.missing();
         private JsonField<String> destinationPrefix = JsonField.missing();
+        private JsonField<ExternalS3Bucket> externalDestination = JsonField.missing();
         private JsonField<GDriveExtractionConfig> extraction = JsonField.missing();
         private UUID harborId;
         private PipelineMetadata pipeline;
@@ -255,13 +277,14 @@ public final class CreateSharePointPipelineRequest {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready)
+         * HFBucket CRD name (must be Ready). Exactly one of <code>bucket_name</code> and <code>
+         * external_destination</code> is required.
          *
-         * @param bucketName the value
+         * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder bucketName(String bucketName) {
-            this.bucketName = bucketName;
+            this.bucketName = JsonField.ofNullable(bucketName);
             return this;
         }
 
@@ -284,6 +307,17 @@ public final class CreateSharePointPipelineRequest {
          */
         public Builder destinationPrefix(String destinationPrefix) {
             this.destinationPrefix = JsonField.ofNullable(destinationPrefix);
+            return this;
+        }
+
+        /**
+         * The {@code external_destination} property.
+         *
+         * @param externalDestination the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder externalDestination(ExternalS3Bucket externalDestination) {
+            this.externalDestination = JsonField.ofNullable(externalDestination);
             return this;
         }
 
@@ -372,7 +406,6 @@ public final class CreateSharePointPipelineRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public CreateSharePointPipelineRequest build() {
-            Utils.checkRequired(bucketName, "bucket_name");
             Utils.checkRequired(harborId, "harbor_id");
             Utils.checkRequired(pipeline, "pipeline");
             Utils.checkRequired(source, "source");

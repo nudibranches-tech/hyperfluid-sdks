@@ -42,6 +42,21 @@ class HarborsTest {
     }
 
     @Test
+    void listOrganizationEnvironmentsDirectory() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200, "application/json", "[{\"name\":\"sample\",\"slug\":\"sample\"}]");
+        mock.client
+                .harbors()
+                .listOrganizationEnvironmentsDirectory(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/environments/directory"),
+                mock.requests);
+    }
+
+    @Test
     void list() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
@@ -53,6 +68,37 @@ class HarborsTest {
                 .list(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         assertEquals(
                 List.of("GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors"),
+                mock.requests);
+    }
+
+    @Test
+    void retrieveGovernance() throws Exception {
+        PerseidMock mock = new PerseidMock(200, "application/json", "{\"discoverable\":true}");
+        mock.client
+                .harbors()
+                .retrieveGovernance(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance"),
+                mock.requests);
+    }
+
+    @Test
+    void updateGovernance() throws Exception {
+        PerseidMock mock = new PerseidMock(200, "application/json", "{\"discoverable\":true}");
+        mock.client
+                .harbors()
+                .updateGovernance(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.EnvironmentGovernance.class,
+                                "{\"discoverable\":true}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance"),
                 mock.requests);
     }
 

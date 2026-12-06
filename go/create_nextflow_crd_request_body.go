@@ -7,7 +7,7 @@ import "encoding/json"
 // CreateNextflowCrdRequestBody is the CreateNextflowCrdRequestBody object of the Hyperfluid API.
 type CreateNextflowCrdRequestBody struct {
 	// Harbor buckets the head may read and write (ADR-0050 §6).
-	Buckets []string `json:"buckets,omitempty"`
+	Buckets []string `json:"buckets,omitzero"`
 
 	// Nextflow configuration applied to every run of the environment.
 	// Capped at `validation::MAX_CONFIG_BYTES`.
@@ -36,7 +36,7 @@ type CreateNextflowCrdRequestBody struct {
 
 	// User-defined tags (DB-only, not stored in the CRD). At most 20, each
 	// at most 64 characters.
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	TaskQuota *NextflowTaskQuotaRequest `json:"task_quota,omitempty"`
 

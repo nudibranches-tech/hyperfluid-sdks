@@ -16,7 +16,7 @@ type CreateAiAgentRequest struct {
 	Context *string `json:"context,omitempty"`
 
 	// Data docks the agent may read.
-	DataSources []AiAgentDataSourceDto `json:"data_sources,omitempty"`
+	DataSources []AiAgentDataSourceDto `json:"data_sources,omitzero"`
 
 	Decisions *AiAgentDecisionsDto `json:"decisions,omitempty"`
 
@@ -30,7 +30,7 @@ type CreateAiAgentRequest struct {
 	Inference AiAgentInferenceDto `json:"inference"`
 
 	// Interfaces the agent is reachable from. Defaults to ["web"].
-	Interfaces []string `json:"interfaces,omitempty"`
+	Interfaces []string `json:"interfaces,omitzero"`
 
 	Mail *AiAgentMailDto `json:"mail,omitempty"`
 
@@ -49,7 +49,7 @@ type CreateAiAgentRequest struct {
 	Name *string `json:"name,omitempty"`
 
 	// Intent-extraction question set.
-	QuestionSet []string `json:"question_set,omitempty"`
+	QuestionSet []string `json:"question_set,omitzero"`
 
 	// Hyperfluid Service-Account entity id the agent authenticates as. Must
 	// be viewer-scoped. Optional at creation.
@@ -79,7 +79,7 @@ type CreateAiAgentRequest struct {
 	// Omitting the field — which is not the same as sending `[]` — takes the subset
 	// the `speciality` comes with: the capability's own from the catalogue, or
 	// `ask_sender` + `ask_subagent` for `routing`.
-	Tools []string `json:"tools,omitempty"`
+	Tools []string `json:"tools,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

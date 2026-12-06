@@ -13,14 +13,14 @@ import (
 // The Discord channel: an application bot token, no privileged intent.
 type AiAgentDiscordChannelConfig struct {
 	// Channel ids the bot answers in; a thread counts when its parent is listed.
-	AllowedChannels []string `json:"allowed_channels,omitempty"`
+	AllowedChannels []string `json:"allowed_channels,omitzero"`
 
 	// Guild (server) ids, digits. Required and non-empty: the bot leaves every
 	// other server.
-	AllowedGuilds []string `json:"allowed_guilds,omitempty"`
+	AllowedGuilds []string `json:"allowed_guilds,omitzero"`
 
 	// User ids the bot answers.
-	AllowedUsers []string `json:"allowed_users,omitempty"`
+	AllowedUsers []string `json:"allowed_users,omitzero"`
 
 	// Id of a `plaintext` secret holding the bot token. Required.
 	BotTokenSecretID *uuid.UUID `json:"bot_token_secret_id,omitempty"`

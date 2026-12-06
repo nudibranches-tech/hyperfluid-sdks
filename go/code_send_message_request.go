@@ -8,7 +8,7 @@ import "encoding/json"
 type CodeSendMessageRequest struct {
 	Agent *string `json:"agent,omitempty"`
 
-	Attachments []MessageAttachment `json:"attachments,omitempty"`
+	Attachments []MessageAttachment `json:"attachments,omitzero"`
 
 	// A `command`-kind slash command to run with `content` as arguments.
 	Command *string `json:"command,omitempty"`

@@ -9,6 +9,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .decide_step_config import DecideStepConfig
+    from .external_s3_bucket import ExternalS3Bucket
     from .g_drive_extraction_config import GDriveExtractionConfig
     from .pipeline_metadata import PipelineMetadata
     from .share_point_source_config import SharePointSourceConfig
@@ -26,9 +27,6 @@ class CreateSharePointPipelineRequest(BaseModel):
     renaming it would churn the OpenAPI schema, the generated console client and
     the CLI's progenitor types for no behavioural gain."""
 
-    bucket_name: str
-    """HFBucket CRD name (must be Ready)"""
-
     harbor_id: UUID
     """Harbor UUID that owns the destination bucket"""
 
@@ -36,9 +34,15 @@ class CreateSharePointPipelineRequest(BaseModel):
 
     source: SharePointSourceConfig
 
+    bucket_name: str | None = None
+    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    `external_destination` is required."""
+
     decision: DecideStepConfig | None = None
 
     destination_prefix: str | None = None
     """Optional prefix path within the destination bucket"""
+
+    external_destination: ExternalS3Bucket | None = None
 
     extraction: GDriveExtractionConfig | None = None

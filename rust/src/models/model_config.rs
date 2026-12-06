@@ -1,5 +1,5 @@
 // this file is @generated
-use super::decision_serving_config::DecisionServingConfig;
+use super::{decision_serving_config::DecisionServingConfig, scheduling_policy::SchedulingPolicy};
 
 /// Extra configuration for the model serving instance.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -17,6 +17,8 @@ pub struct ModelConfig {
 
     /// Maximum model context length (vLLM --max-model-len)
     pub max_model_len: Option<i32>,
+
+    pub scheduling_policy: Option<SchedulingPolicy>,
 
     /// Served model name override
     pub served_model_name: Option<String>,
@@ -37,6 +39,7 @@ impl ModelConfig {
             extra_args: None,
             image: None,
             max_model_len: None,
+            scheduling_policy: None,
             served_model_name: None,
             storage_uri: None,
             extra: serde_json::Map::new(),
@@ -51,16 +54,18 @@ impl crate::models::codec::Decode for ModelConfig {
         let field_1 = fields.optional("extraArgs")?;
         let field_2 = fields.optional("image")?;
         let field_3 = fields.optional("maxModelLen")?;
-        let field_4 = fields.optional("servedModelName")?;
-        let field_5 = fields.optional("storageUri")?;
+        let field_4 = fields.optional("schedulingPolicy")?;
+        let field_5 = fields.optional("servedModelName")?;
+        let field_6 = fields.optional("storageUri")?;
         let rest = fields.rest()?;
         Ok(Self {
             decision: field_0,
             extra_args: field_1,
             image: field_2,
             max_model_len: field_3,
-            served_model_name: field_4,
-            storage_uri: field_5,
+            scheduling_policy: field_4,
+            served_model_name: field_5,
+            storage_uri: field_6,
             extra: rest,
         })
     }
@@ -75,6 +80,7 @@ impl crate::models::codec::Encode for ModelConfig {
         crate::models::codec::put_some(out, "extraArgs", &self.extra_args)?;
         crate::models::codec::put_some(out, "image", &self.image)?;
         crate::models::codec::put_some(out, "maxModelLen", &self.max_model_len)?;
+        crate::models::codec::put_some(out, "schedulingPolicy", &self.scheduling_policy)?;
         crate::models::codec::put_some(out, "servedModelName", &self.served_model_name)?;
         crate::models::codec::put_some(out, "storageUri", &self.storage_uri)?;
         crate::models::codec::flatten(out, &self.extra)

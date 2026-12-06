@@ -50,6 +50,10 @@ public final class PipelineDetailResponse {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("off_peak")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffPeakMode> offPeak = JsonField.missing();
+
     @JsonProperty("schedule")
     private String schedule;
 
@@ -73,6 +77,7 @@ public final class PipelineDetailResponse {
         this.harborId = builder.harborId;
         this.id = builder.id;
         this.name = builder.name;
+        this.offPeak = builder.offPeak;
         this.schedule = builder.schedule;
         this.status = builder.status;
         this.suspended = builder.suspended;
@@ -102,6 +107,7 @@ public final class PipelineDetailResponse {
         builder.harborId = harborId;
         builder.id = id;
         builder.name = name;
+        builder.offPeak = offPeak;
         builder.schedule = schedule;
         builder.status = status;
         builder.suspended = suspended;
@@ -163,6 +169,15 @@ public final class PipelineDetailResponse {
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * The {@code off_peak} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffPeakMode> offPeak() {
+        return offPeak.asOptional();
     }
 
     /**
@@ -235,6 +250,7 @@ public final class PipelineDetailResponse {
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
                 && Objects.equals(name, that.name)
+                && Objects.equals(offPeak, that.offPeak)
                 && Objects.equals(schedule, that.schedule)
                 && Objects.equals(status, that.status)
                 && Objects.equals(suspended, that.suspended)
@@ -251,6 +267,7 @@ public final class PipelineDetailResponse {
                 harborId,
                 id,
                 name,
+                offPeak,
                 schedule,
                 status,
                 suspended,
@@ -273,6 +290,8 @@ public final class PipelineDetailResponse {
                 + id
                 + ", name="
                 + name
+                + ", offPeak="
+                + offPeak
                 + ", schedule="
                 + schedule
                 + ", status="
@@ -294,6 +313,7 @@ public final class PipelineDetailResponse {
         private UUID harborId;
         private UUID id;
         private String name;
+        private JsonField<OffPeakMode> offPeak = JsonField.missing();
         private String schedule;
         private Boolean status;
         private Boolean suspended;
@@ -380,6 +400,17 @@ public final class PipelineDetailResponse {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * The {@code off_peak} property.
+         *
+         * @param offPeak the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder offPeak(OffPeakMode offPeak) {
+            this.offPeak = JsonField.ofNullable(offPeak);
             return this;
         }
 

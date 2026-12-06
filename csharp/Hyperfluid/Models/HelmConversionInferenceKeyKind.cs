@@ -5,39 +5,38 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What an inference-key secret holds. The key proxy picks the upstream
-/// header from it (<c>x-api-key</c> for an Anthropic API key, <c>Authorization:
-/// Bearer</c> plus the OAuth beta header for a Claude subscription token, bearer
-/// for OpenRouter), so the kind is declared, never sniffed from the value.
+/// Where a run's model comes from: an OpenRouter key, sent as a bearer token
+/// by the key proxy, or a model the organization serves on Hyperfluid, reached
+/// through its LLM gateway with a key minted for the run. The kind is
+/// declared, never sniffed from the value.
 /// </summary>
+/// <remarks>
+/// The two Anthropic kinds served the retired <c>claudeCode</c> engine. Like it,
+/// they are read and never written: settings naming one are refused, and a
+/// CR or a row an earlier release stored still parses.
+/// </remarks>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<HelmConversionInferenceKeyKind>))]
 public readonly partial record struct HelmConversionInferenceKeyKind(string Value)
     : IStringEnum<HelmConversionInferenceKeyKind>
 {
-    /// <summary><c>anthropicApiKey</c></summary>
-    public static HelmConversionInferenceKeyKind AnthropicApiKey { get; } = new("anthropicApiKey");
-
-    /// <summary><c>claudeOauthToken</c></summary>
-    public static HelmConversionInferenceKeyKind ClaudeOauthToken { get; } = new("claudeOauthToken");
-
     /// <summary><c>openRouterKey</c></summary>
     public static HelmConversionInferenceKeyKind OpenRouterKey { get; } = new("openRouterKey");
 
+    /// <summary><c>hyperfluidModel</c></summary>
+    public static HelmConversionInferenceKeyKind HyperfluidModel { get; } = new("hyperfluidModel");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "anthropicApiKey" or "claudeOauthToken" or "openRouterKey";
+    public bool IsKnown => Value is "openRouterKey" or "hyperfluidModel";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
     {
-        /// <summary><c>anthropicApiKey</c></summary>
-        public const string AnthropicApiKey = "anthropicApiKey";
-
-        /// <summary><c>claudeOauthToken</c></summary>
-        public const string ClaudeOauthToken = "claudeOauthToken";
-
         /// <summary><c>openRouterKey</c></summary>
         public const string OpenRouterKey = "openRouterKey";
+
+        /// <summary><c>hyperfluidModel</c></summary>
+        public const string HyperfluidModel = "hyperfluidModel";
     }
 
     static HelmConversionInferenceKeyKind IStringEnum<HelmConversionInferenceKeyKind>.FromValue(string value) =>

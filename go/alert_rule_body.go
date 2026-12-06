@@ -15,7 +15,7 @@ type AlertRuleBody struct {
 	// Notification channels of the organization this rule delivers to.
 	// Omitted: unchanged on update, none on create. `[]`: the rule follows
 	// its signal's routing again.
-	ChannelIDs []uuid.UUID `json:"channel_ids,omitempty"`
+	ChannelIDs []uuid.UUID `json:"channel_ids,omitzero"`
 
 	Comparator Comparator `json:"comparator"`
 

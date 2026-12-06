@@ -56,6 +56,9 @@ public readonly partial record struct CustomLimitField(string Value) : IStringEn
     /// <summary><c>max_llm_tokens_monthly</c></summary>
     public static CustomLimitField MaxLlmTokensMonthly { get; } = new("max_llm_tokens_monthly");
 
+    /// <summary><c>max_llm_tokens_per_slot</c></summary>
+    public static CustomLimitField MaxLlmTokensPerSlot { get; } = new("max_llm_tokens_per_slot");
+
     /// <summary><c>max_llm_rpm</c></summary>
     public static CustomLimitField MaxLlmRpm { get; } = new("max_llm_rpm");
 
@@ -86,6 +89,7 @@ public readonly partial record struct CustomLimitField(string Value) : IStringEn
                 or "max_gpus"
                 or "max_pipeline_runs_monthly"
                 or "max_llm_tokens_monthly"
+                or "max_llm_tokens_per_slot"
                 or "max_llm_rpm"
                 or "max_llm_tpm"
                 or "max_api_calls_daily"
@@ -138,6 +142,9 @@ public readonly partial record struct CustomLimitField(string Value) : IStringEn
 
         /// <summary><c>max_llm_tokens_monthly</c></summary>
         public const string MaxLlmTokensMonthly = "max_llm_tokens_monthly";
+
+        /// <summary><c>max_llm_tokens_per_slot</c></summary>
+        public const string MaxLlmTokensPerSlot = "max_llm_tokens_per_slot";
 
         /// <summary><c>max_llm_rpm</c></summary>
         public const string MaxLlmRpm = "max_llm_rpm";

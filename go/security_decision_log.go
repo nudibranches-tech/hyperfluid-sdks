@@ -26,7 +26,7 @@ type SecurityDecisionLog struct {
 	DecisionReason *string `json:"decision_reason,omitempty"`
 
 	// Contextual restrictions that were evaluated.
-	EvaluatedRestrictions []RestrictionEvaluationResult `json:"evaluated_restrictions,omitempty"`
+	EvaluatedRestrictions []RestrictionEvaluationResult `json:"evaluated_restrictions,omitzero"`
 
 	// Security switches state at decision time.
 	EvaluatedSwitches RequiredMap[json.RawMessage] `json:"evaluated_switches"`

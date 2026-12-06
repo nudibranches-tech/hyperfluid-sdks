@@ -26,11 +26,11 @@ type UpdateDashboardRequest struct {
 	Status *DashboardStatus `json:"status,omitempty"`
 
 	// Full replacement of the variable list when present (issue #2948).
-	Variables []DashboardVariable `json:"variables,omitempty"`
+	Variables []DashboardVariable `json:"variables,omitzero"`
 
 	// Full replacement of the widget list when present (the spec is one
 	// document; partial widget patches are a client-side concern).
-	Widgets []DashboardWidget `json:"widgets,omitempty"`
+	Widgets []DashboardWidget `json:"widgets,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

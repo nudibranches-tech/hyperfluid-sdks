@@ -1,5 +1,5 @@
 // this file is @generated
-use super::pipeline_detail_group::PipelineDetailGroup;
+use super::{off_peak_mode::OffPeakMode, pipeline_detail_group::PipelineDetailGroup};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -19,6 +19,8 @@ pub struct PipelineDetailResponse {
     pub id: uuid::Uuid,
 
     pub name: String,
+
+    pub off_peak: Option<OffPeakMode>,
 
     /// Cron expression for scheduled pipelines, or "one_off" for one-time runs.
     pub schedule: String,
@@ -54,6 +56,7 @@ impl PipelineDetailResponse {
             harbor_id,
             id,
             name: name.into(),
+            off_peak: None,
             schedule: schedule.into(),
             status,
             suspended,
@@ -72,10 +75,11 @@ impl crate::models::codec::Decode for PipelineDetailResponse {
         let field_3 = fields.required("harbor_id")?;
         let field_4 = fields.required("id")?;
         let field_5 = fields.required("name")?;
-        let field_6 = fields.required("schedule")?;
-        let field_7 = fields.required("status")?;
-        let field_8 = fields.required("suspended")?;
-        let field_9 = fields.required("type")?;
+        let field_6 = fields.optional("off_peak")?;
+        let field_7 = fields.required("schedule")?;
+        let field_8 = fields.required("status")?;
+        let field_9 = fields.required("suspended")?;
+        let field_10 = fields.required("type")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -84,10 +88,11 @@ impl crate::models::codec::Decode for PipelineDetailResponse {
             harbor_id: field_3,
             id: field_4,
             name: field_5,
-            schedule: field_6,
-            status: field_7,
-            suspended: field_8,
-            r#type: field_9,
+            off_peak: field_6,
+            schedule: field_7,
+            status: field_8,
+            suspended: field_9,
+            r#type: field_10,
             extra: rest,
         })
     }
@@ -104,6 +109,7 @@ impl crate::models::codec::Encode for PipelineDetailResponse {
         out.put("harbor_id", &self.harbor_id)?;
         out.put("id", &self.id)?;
         out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "off_peak", &self.off_peak)?;
         out.put("schedule", &self.schedule)?;
         out.put("status", &self.status)?;
         out.put("suspended", &self.suspended)?;

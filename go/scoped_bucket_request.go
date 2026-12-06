@@ -10,7 +10,7 @@ type ScopedBucketRequest struct {
 
 	// Object-key prefixes the key is confined to within `bucket`. Empty means
 	// the whole bucket. One grant set is written per prefix.
-	Prefixes []string `json:"prefixes,omitempty"`
+	Prefixes []string `json:"prefixes,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

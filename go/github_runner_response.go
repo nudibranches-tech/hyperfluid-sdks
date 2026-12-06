@@ -27,7 +27,7 @@ type GithubRunnerResponse struct {
 	// entry to add one — and makes the "allow this blocked destination"
 	// action on the pool's network tab impossible to write correctly.
 	// `null` when the pool has no extras, which is how it is stored.
-	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitempty"`
+	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitzero"`
 
 	Flavor RunnerFlavorDto `json:"flavor"`
 

@@ -17,6 +17,7 @@ export const CustomLimitField = {
   MaxGpus: "max_gpus",
   MaxPipelineRunsMonthly: "max_pipeline_runs_monthly",
   MaxLlmTokensMonthly: "max_llm_tokens_monthly",
+  MaxLlmTokensPerSlot: "max_llm_tokens_per_slot",
   MaxLlmRpm: "max_llm_rpm",
   MaxLlmTpm: "max_llm_tpm",
   MaxApiCallsDaily: "max_api_calls_daily",

@@ -11,6 +11,8 @@ pub enum RequestKind {
     Quota,
     LlmKeyLimit,
     ApprovalRuleChange,
+    RoleChange,
+    ServiceAccountAccess,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -25,6 +27,8 @@ impl RequestKind {
             Self::Quota => "quota",
             Self::LlmKeyLimit => "llm_key_limit",
             Self::ApprovalRuleChange => "approval_rule_change",
+            Self::RoleChange => "role_change",
+            Self::ServiceAccountAccess => "service_account_access",
             Self::Unknown(value) => value,
         }
     }
@@ -38,6 +42,8 @@ impl From<&str> for RequestKind {
             "quota" => Self::Quota,
             "llm_key_limit" => Self::LlmKeyLimit,
             "approval_rule_change" => Self::ApprovalRuleChange,
+            "role_change" => Self::RoleChange,
+            "service_account_access" => Self::ServiceAccountAccess,
             other => Self::Unknown(other.to_owned()),
         }
     }

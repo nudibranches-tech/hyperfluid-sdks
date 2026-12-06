@@ -10,19 +10,19 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Who converts (plan README, V6). <code>claudeCode</code> is the Claude Code CLI behind the key
- * proxy, <code>openCode</code> the opencode runner with an OpenRouter key. <code>local</code> is
- * reserved: the console and the operator both refuse it in v1 (<code>engine_not_available</code>).
+ * Who converts (plan README, V6). <code>openCode</code> is the opencode v2 runner with an
+ * OpenRouter key behind the key proxy. <code>local</code> is reserved: the console and the operator
+ * both refuse it (<code>engine_not_available</code>). <code>claudeCode</code> (the Claude Code CLI)
+ * is retired with the <code>ws-base/default</code> image (ADR-0074, #6032). It is read and never
+ * written: a request naming it is refused, and a CR an earlier release created still parses, so the
+ * controller keeps watching it and fails it at its next reconcile. It is in no schema, the CRD's
+ * and the API's alike.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
  */
 public final class HelmConversionEngine implements ToQueryParam {
-    /** The value {@code "claudeCode"}. */
-    public static final HelmConversionEngine CLAUDE_CODE =
-            new HelmConversionEngine("claudeCode", Value.CLAUDE_CODE);
-
     /** The value {@code "openCode"}. */
     public static final HelmConversionEngine OPEN_CODE =
             new HelmConversionEngine("openCode", Value.OPEN_CODE);
@@ -31,10 +31,7 @@ public final class HelmConversionEngine implements ToQueryParam {
     public static final HelmConversionEngine LOCAL = new HelmConversionEngine("local", Value.LOCAL);
 
     private static final Map<String, HelmConversionEngine> constants =
-            Map.ofEntries(
-                    Map.entry("claudeCode", CLAUDE_CODE),
-                    Map.entry("openCode", OPEN_CODE),
-                    Map.entry("local", LOCAL));
+            Map.ofEntries(Map.entry("openCode", OPEN_CODE), Map.entry("local", LOCAL));
 
     private final String value;
     private final Value variant;
@@ -122,8 +119,6 @@ public final class HelmConversionEngine implements ToQueryParam {
 
     /** The values this version of the SDK knows. */
     public enum Known {
-        /** The {@code CLAUDE_CODE} constant. */
-        CLAUDE_CODE,
         /** The {@code OPEN_CODE} constant. */
         OPEN_CODE,
         /** The {@code LOCAL} constant. */
@@ -132,8 +127,6 @@ public final class HelmConversionEngine implements ToQueryParam {
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
-        /** The {@code CLAUDE_CODE} constant. */
-        CLAUDE_CODE,
         /** The {@code OPEN_CODE} constant. */
         OPEN_CODE,
         /** The {@code LOCAL} constant. */

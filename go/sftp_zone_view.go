@@ -13,6 +13,12 @@ type SftpZoneView struct {
 	// `SftpReady` and `SftpExposed`, when the operator has set them.
 	Conditions RequiredSlice[SftpConditionView] `json:"conditions"`
 
+	// Whether the partner's client must pin 32 KiB reads (`sftp -B 32768`):
+	// an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
+	// default read size. True while the operator has not stamped the zone's
+	// SFTP release (`status.sftpRelease`), since the console cannot tell.
+	DownloadsNeedSmallReads bool `json:"downloads_need_small_reads"`
+
 	// Whether SFTP is on for this zone. Follows the organization's feature;
 	// `false` until the console's feature sync has reached the zone.
 	Enabled bool `json:"enabled"`
@@ -24,6 +30,11 @@ type SftpZoneView struct {
 
 	// `SHA256:…` host-key fingerprints, for partners to pin.
 	HostKeyFingerprints RequiredSlice[string] `json:"host_key_fingerprints"`
+
+	// Whether `ssh-keyscan` reads this zone's host keys: an SFTP s0 below
+	// 0.8.0 closes its connection before sending one. False while the
+	// release is not stamped.
+	HostKeysScannable bool `json:"host_keys_scannable"`
 
 	// In-cluster `host:port`, while SFTP is on.
 	InternalEndpoint *string `json:"internal_endpoint,omitempty"`
@@ -49,11 +60,11 @@ func (v *SftpZoneView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "SftpZoneView", "conditions", "enabled", "host_key_fingerprints", "source_restrictions_enforceable", "zone_id")
+	fields, err := objectFields(data, "SftpZoneView", "conditions", "downloads_need_small_reads", "enabled", "host_key_fingerprints", "host_keys_scannable", "source_restrictions_enforceable", "zone_id")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "client_address", "conditions", "enabled", "endpoint", "exposure", "host_key_fingerprints", "internal_endpoint", "public_port", "source_restrictions_enforceable", "zone_id")
+	v.ExtraFields = extraFields(fields, "client_address", "conditions", "downloads_need_small_reads", "enabled", "endpoint", "exposure", "host_key_fingerprints", "host_keys_scannable", "internal_endpoint", "public_port", "source_restrictions_enforceable", "zone_id")
 	return nil
 }
 

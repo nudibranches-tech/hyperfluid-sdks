@@ -55,6 +55,22 @@ public interface IPipelinesApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="testS3ConnectionRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<TestS3ConnectionResponse> TestS3ConnectionAsync(
+        Guid organizationId,
+        TestS3ConnectionRequest testS3ConnectionRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -123,6 +139,31 @@ public interface IPipelinesApi
         Guid organizationId,
         Guid pipelineId,
         UpdatePipelineConfigRequest updatePipelineConfigRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Restrict a pipeline to the platform's off-peak windows, or lift the
+    /// restriction (ADR-0084 D17).
+    /// </summary>
+    /// <remarks>
+    /// A separate route rather than a field of the pipeline PATCH: that body is
+    /// applied as stated, so an omitted field there means "automatic", and a
+    /// client that only suspends a pipeline must not clear this setting.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="setPipelineOffPeakRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task UpdateOffPeakAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineOffPeakRequest setPipelineOffPeakRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -209,8 +250,10 @@ public interface IPipelinesApi
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -218,6 +261,7 @@ public interface IPipelinesApi
     Task TriggerAsync(
         Guid organizationId,
         Guid pipelineId,
+        PipelinesTriggerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -343,6 +387,18 @@ public interface IPipelinesApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IPipelinesApi.TestS3ConnectionAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="testS3ConnectionRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<TestS3ConnectionResponse>> TestS3ConnectionAsync(
+        Guid organizationId,
+        TestS3ConnectionRequest testS3ConnectionRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IPipelinesApi.RetrieveAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -391,6 +447,20 @@ public interface IPipelinesApiWithRawResponse
         Guid organizationId,
         Guid pipelineId,
         UpdatePipelineConfigRequest updatePipelineConfigRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IPipelinesApi.UpdateOffPeakAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="setPipelineOffPeakRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> UpdateOffPeakAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineOffPeakRequest setPipelineOffPeakRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -448,11 +518,13 @@ public interface IPipelinesApiWithRawResponse
     /// <summary><see cref="IPipelinesApi.TriggerAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse> TriggerAsync(
         Guid organizationId,
         Guid pipelineId,
+        PipelinesTriggerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -580,6 +652,20 @@ public sealed partial class PipelinesApi : IPipelinesApi
     }
 
     /// <inheritdoc/>
+    public async Task<TestS3ConnectionResponse> TestS3ConnectionAsync(
+        Guid organizationId,
+        TestS3ConnectionRequest testS3ConnectionRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .TestS3ConnectionAsync(organizationId, testS3ConnectionRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<PipelineDetailResponse> RetrieveAsync(
         Guid organizationId,
         Guid pipelineId,
@@ -634,6 +720,22 @@ public sealed partial class PipelinesApi : IPipelinesApi
         );
 
     /// <inheritdoc/>
+    public Task UpdateOffPeakAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        WithRawResponse.UpdateOffPeakAsync(
+            organizationId,
+            pipelineId,
+            setPipelineOffPeakRequest,
+            requestOptions,
+            cancellationToken
+        );
+
+    /// <inheritdoc/>
     public async Task<RefreshCredentialsSummary> RefreshCredentialsAsync(
         Guid organizationId,
         Guid pipelineId,
@@ -682,9 +784,10 @@ public sealed partial class PipelinesApi : IPipelinesApi
     public Task TriggerAsync(
         Guid organizationId,
         Guid pipelineId,
+        PipelinesTriggerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) => WithRawResponse.TriggerAsync(organizationId, pipelineId, requestOptions, cancellationToken);
+    ) => WithRawResponse.TriggerAsync(organizationId, pipelineId, options, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<string> CountRefsAsync(
@@ -851,6 +954,44 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
     }
 
     /// <inheritdoc/>
+    public Task<ApiResponse<TestS3ConnectionResponse>> TestS3ConnectionAsync(
+        Guid organizationId,
+        TestS3ConnectionRequest testS3ConnectionRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(testS3ConnectionRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/pipelines/test-s3-connection",
+            "pipelines.test_s3_connection"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(testS3ConnectionRequest, HyperfluidJsonContext.Default.TestS3ConnectionRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.TestS3ConnectionResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<PipelineDetailResponse>> RetrieveAsync(
         Guid organizationId,
         Guid pipelineId,
@@ -1007,6 +1148,46 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(updatePipelineConfigRequest, HyperfluidJsonContext.Default.UpdatePipelineConfigRequest);
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> UpdateOffPeakAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(setPipelineOffPeakRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var pipelineIdSegment = ApiRequest.EncodePathParam(
+            "pipeline_id",
+            pipelineId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/off-peak",
+            "pipelines.update_off_peak"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(setPipelineOffPeakRequest, HyperfluidJsonContext.Default.SetPipelineOffPeakRequest);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
@@ -1171,6 +1352,7 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
     public Task<ApiResponse> TriggerAsync(
         Guid organizationId,
         Guid pipelineId,
+        PipelinesTriggerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -1196,11 +1378,13 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("at", options?.At);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 

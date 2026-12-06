@@ -39,6 +39,13 @@ public final class Grant {
     @JsonProperty("condition")
     private Object condition;
 
+    @JsonProperty("created_at")
+    private OffsetDateTime createdAt;
+
+    @JsonProperty("created_by")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> createdBy = JsonField.missing();
+
     @JsonProperty("effect")
     private String effect;
 
@@ -84,6 +91,8 @@ public final class Grant {
 
     private Grant(Builder builder) {
         this.condition = builder.condition;
+        this.createdAt = builder.createdAt;
+        this.createdBy = builder.createdBy;
         this.effect = builder.effect;
         this.expiresAt = builder.expiresAt;
         this.id = builder.id;
@@ -115,6 +124,8 @@ public final class Grant {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.condition = condition;
+        builder.createdAt = createdAt;
+        builder.createdBy = createdBy;
         builder.effect = effect;
         builder.expiresAt = expiresAt;
         builder.id = id;
@@ -137,6 +148,26 @@ public final class Grant {
      */
     public Optional<Object> condition() {
         return Optional.ofNullable(condition);
+    }
+
+    /**
+     * When the row was written.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime createdAt() {
+        return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * Who wrote it: <code>user:&lt;id&gt;</code>, <code>service_account:&lt;id&gt;</code>, <code>
+     * request:&lt;id&gt;</code> or <code>system</code>. <code>None</code> for a row that predates
+     * the column.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> createdBy() {
+        return createdBy.asOptional();
     }
 
     /**
@@ -275,6 +306,8 @@ public final class Grant {
         }
         Grant that = (Grant) o;
         return Objects.equals(condition, that.condition)
+                && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(createdBy, that.createdBy)
                 && Objects.equals(effect, that.effect)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(id, that.id)
@@ -293,6 +326,8 @@ public final class Grant {
     public int hashCode() {
         return Objects.hash(
                 condition,
+                createdAt,
+                createdBy,
                 effect,
                 expiresAt,
                 id,
@@ -312,6 +347,10 @@ public final class Grant {
         return "Grant{"
                 + "condition="
                 + condition
+                + ", createdAt="
+                + createdAt
+                + ", createdBy="
+                + createdBy
                 + ", effect="
                 + effect
                 + ", expiresAt="
@@ -342,6 +381,8 @@ public final class Grant {
     /** Builds {@link Grant}. */
     public static final class Builder {
         private Object condition;
+        private OffsetDateTime createdAt;
+        private JsonField<String> createdBy = JsonField.missing();
         private String effect;
         private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
         private UUID id;
@@ -365,6 +406,30 @@ public final class Grant {
          */
         public Builder condition(Object condition) {
             this.condition = condition;
+            return this;
+        }
+
+        /**
+         * When the row was written.
+         *
+         * @param createdAt the value
+         * @return this builder
+         */
+        public Builder createdAt(OffsetDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * Who wrote it: <code>user:&lt;id&gt;</code>, <code>service_account:&lt;id&gt;</code>,
+         * <code>request:&lt;id&gt;</code> or <code>system</code>. <code>None</code> for a row that
+         * predates the column.
+         *
+         * @param createdBy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder createdBy(String createdBy) {
+            this.createdBy = JsonField.ofNullable(createdBy);
             return this;
         }
 
@@ -538,6 +603,7 @@ public final class Grant {
          * @throws IllegalStateException when a required property is not set
          */
         public Grant build() {
+            Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(effect, "effect");
             Utils.checkRequired(id, "id");
             Utils.checkRequired(organizationId, "organization_id");

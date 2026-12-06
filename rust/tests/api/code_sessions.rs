@@ -312,6 +312,26 @@ async fn pull_request() {
 }
 
 #[tokio::test]
+async fn list_resources() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"measured_at":"2023-12-31T23:59:59.999-05:30"}"#,
+    );
+    client
+        .code()
+        .sessions()
+        .list_resources(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/resources"]);
+}
+
+#[tokio::test]
 async fn retry() {
     let (client, requests) = mock(
         200,

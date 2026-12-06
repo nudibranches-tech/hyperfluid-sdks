@@ -44,6 +44,12 @@ from .client import AsyncHyperfluid, Hyperfluid
 
 if _t.TYPE_CHECKING:
     from ._pages import (
+        AccessRequestsAccessDirectChangesListPage,
+        AccessRequestsAccessListInventoryPage,
+        AccessRequestsRequestsListRegisterPage,
+        AsyncAccessRequestsAccessDirectChangesListPage,
+        AsyncAccessRequestsAccessListInventoryPage,
+        AsyncAccessRequestsRequestsListRegisterPage,
         AsyncAuditLogsGetAuditLogHandlerPage,
         AsyncAuditLogsGetAuditLogsHandlerPage,
         AsyncAuditLogsSecurityDecisionsListPage,
@@ -85,6 +91,11 @@ if _t.TYPE_CHECKING:
     )
     from .accept_invitation import AcceptInvitation, AsyncAcceptInvitation
     from .access_requests import AccessRequests, AsyncAccessRequests
+    from .access_requests_access import AccessRequestsAccess, AsyncAccessRequestsAccess
+    from .access_requests_access_direct_changes import (
+        AccessRequestsAccessDirectChanges,
+        AsyncAccessRequestsAccessDirectChanges,
+    )
     from .access_requests_approval_rules import (
         AccessRequestsApprovalRules,
         AsyncAccessRequestsApprovalRules,
@@ -389,6 +400,16 @@ if _t.TYPE_CHECKING:
     from .list_invitations import AsyncListInvitations, ListInvitations
     from .llm_credits import AsyncLlmCredits, LlmCredits
     from .llm_credits_budgets import AsyncLlmCreditsBudgets, LlmCreditsBudgets
+    from .llm_token_budgets import AsyncLlmTokenBudgets, LlmTokenBudgets
+    from .llm_token_budgets_budgets import (
+        AsyncLlmTokenBudgetsBudgets,
+        LlmTokenBudgetsBudgets,
+    )
+    from .llm_token_budgets_budgets_limits import (
+        AsyncLlmTokenBudgetsBudgetsLimits,
+        LlmTokenBudgetsBudgetsLimits,
+    )
+    from .log_investigations import AsyncLogInvestigations, LogInvestigations
     from .managed_postgre_sq_ls import AsyncManagedPostgreSqLs, ManagedPostgreSqLs
     from .managed_postgre_sq_ls_harbors import (
         AsyncManagedPostgreSqLsHarbors,
@@ -625,6 +646,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AcceptInvitation": "accept_invitation",
     "AsyncAccessRequests": "access_requests",
     "AccessRequests": "access_requests",
+    "AsyncAccessRequestsAccess": "access_requests_access",
+    "AccessRequestsAccess": "access_requests_access",
+    "AsyncAccessRequestsAccessDirectChanges": "access_requests_access_direct_changes",
+    "AccessRequestsAccessDirectChanges": "access_requests_access_direct_changes",
     "AsyncAccessRequestsApprovalRules": "access_requests_approval_rules",
     "AccessRequestsApprovalRules": "access_requests_approval_rules",
     "AsyncAccessRequestsRequests": "access_requests_requests",
@@ -921,6 +946,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LlmCredits": "llm_credits",
     "AsyncLlmCreditsBudgets": "llm_credits_budgets",
     "LlmCreditsBudgets": "llm_credits_budgets",
+    "AsyncLlmTokenBudgets": "llm_token_budgets",
+    "LlmTokenBudgets": "llm_token_budgets",
+    "AsyncLlmTokenBudgetsBudgets": "llm_token_budgets_budgets",
+    "LlmTokenBudgetsBudgets": "llm_token_budgets_budgets",
+    "AsyncLlmTokenBudgetsBudgetsLimits": "llm_token_budgets_budgets_limits",
+    "LlmTokenBudgetsBudgetsLimits": "llm_token_budgets_budgets_limits",
+    "AsyncLogInvestigations": "log_investigations",
+    "LogInvestigations": "log_investigations",
     "AsyncManagedPostgreSqLs": "managed_postgre_sq_ls",
     "ManagedPostgreSqLs": "managed_postgre_sq_ls",
     "AsyncManagedPostgreSqLsHarbors": "managed_postgre_sq_ls_harbors",
@@ -1157,6 +1190,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WorkloadSecurityWorkloads": "workload_security_workloads",
     "AsyncWorkstationTemplates": "workstation_templates",
     "WorkstationTemplates": "workstation_templates",
+    "AsyncAccessRequestsAccessListInventoryPage": "_pages",
+    "AccessRequestsAccessListInventoryPage": "_pages",
+    "AsyncAccessRequestsAccessDirectChangesListPage": "_pages",
+    "AccessRequestsAccessDirectChangesListPage": "_pages",
+    "AsyncAccessRequestsRequestsListRegisterPage": "_pages",
+    "AccessRequestsRequestsListRegisterPage": "_pages",
     "AsyncAuditLogsGetAuditLogsHandlerPage": "_pages",
     "AuditLogsGetAuditLogsHandlerPage": "_pages",
     "AsyncAuditLogsGetAuditLogHandlerPage": "_pages",
@@ -1245,6 +1284,10 @@ __all__ = [
     "AcceptInvitation",
     "AsyncAccessRequests",
     "AccessRequests",
+    "AsyncAccessRequestsAccess",
+    "AccessRequestsAccess",
+    "AsyncAccessRequestsAccessDirectChanges",
+    "AccessRequestsAccessDirectChanges",
     "AsyncAccessRequestsApprovalRules",
     "AccessRequestsApprovalRules",
     "AsyncAccessRequestsRequests",
@@ -1541,6 +1584,14 @@ __all__ = [
     "LlmCredits",
     "AsyncLlmCreditsBudgets",
     "LlmCreditsBudgets",
+    "AsyncLlmTokenBudgets",
+    "LlmTokenBudgets",
+    "AsyncLlmTokenBudgetsBudgets",
+    "LlmTokenBudgetsBudgets",
+    "AsyncLlmTokenBudgetsBudgetsLimits",
+    "LlmTokenBudgetsBudgetsLimits",
+    "AsyncLogInvestigations",
+    "LogInvestigations",
     "AsyncManagedPostgreSqLs",
     "ManagedPostgreSqLs",
     "AsyncManagedPostgreSqLsHarbors",
@@ -1777,6 +1828,12 @@ __all__ = [
     "WorkloadSecurityWorkloads",
     "AsyncWorkstationTemplates",
     "WorkstationTemplates",
+    "AsyncAccessRequestsAccessListInventoryPage",
+    "AccessRequestsAccessListInventoryPage",
+    "AsyncAccessRequestsAccessDirectChangesListPage",
+    "AccessRequestsAccessDirectChangesListPage",
+    "AsyncAccessRequestsRequestsListRegisterPage",
+    "AccessRequestsRequestsListRegisterPage",
     "AsyncAuditLogsGetAuditLogsHandlerPage",
     "AuditLogsGetAuditLogsHandlerPage",
     "AsyncAuditLogsGetAuditLogHandlerPage",

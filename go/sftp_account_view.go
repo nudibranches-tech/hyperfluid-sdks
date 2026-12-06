@@ -14,7 +14,7 @@ type SftpAccountView struct {
 	Access SftpAccess `json:"access"`
 
 	// Absent: no source restriction. An empty list: no source is allowed.
-	AllowedSourceCidrs []string `json:"allowed_source_cidrs,omitempty"`
+	AllowedSourceCidrs []string `json:"allowed_source_cidrs,omitzero"`
 
 	AuthorizedKeys RequiredSlice[SftpKeyView] `json:"authorized_keys"`
 

@@ -16,7 +16,9 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class UpdateHelmConversionSettingsRequest(BaseModel):
-    """`PUT /settings`. The key and its kind go together: both or neither."""
+    """`PUT /settings`. A key and its kind go together: both or neither. A
+    Hyperfluid model (`hyperfluidModel`) is the one kind that names no secret,
+    and needs a `model`."""
 
     inference_key_kind: (
         HelmConversionInferenceKeyKind
@@ -27,10 +29,12 @@ class UpdateHelmConversionSettingsRequest(BaseModel):
 
     inference_key_secret_id: UUID | None | Unset = UNSET
     """An organization-scoped plaintext secret holding the environment's key
-    for the engine's provider."""
+    for the engine's provider. Absent for a Hyperfluid model."""
 
     model: str | None | Unset = UNSET
-    """The model runs use; absent: the platform default."""
+    """The model runs use; absent: the platform default for an OpenRouter
+    key. For a Hyperfluid model, the gateway model's reference
+    (`sapience:shared/<name>` or `sapience:flavor/<name>`), required."""
 
 
 class UpdateHelmConversionSettingsRequestParam(t.TypedDict, total=False):
@@ -42,7 +46,9 @@ class UpdateHelmConversionSettingsRequestParam(t.TypedDict, total=False):
 
     inference_key_secret_id: UUID | None
     """An organization-scoped plaintext secret holding the environment's key
-    for the engine's provider."""
+    for the engine's provider. Absent for a Hyperfluid model."""
 
     model: str | None
-    """The model runs use; absent: the platform default."""
+    """The model runs use; absent: the platform default for an OpenRouter
+    key. For a Hyperfluid model, the gateway model's reference
+    (`sapience:shared/<name>` or `sapience:flavor/<name>`), required."""

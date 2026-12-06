@@ -14,12 +14,12 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"action\":\"vauban_rule:delete\",\"allowed\":true,\"resource_id\":\"sample\"}]"
+            "[{\"action\":\"org_storage:update\",\"allowed\":true,\"resource_id\":\"sample\"}]"
         );
         await mock.Client.Authorization.CheckAccessAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.AccessCheckRequestBody>(
-                "{\"checks\":[{\"action\":\"virtual_machine:read\"}]}"
+                "{\"checks\":[{\"action\":\"dev_workstation:update\"}]}"
             )
         );
         Assert.Equal(
@@ -138,7 +138,7 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]"
+            "[{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]"
         );
         await mock.Client.Authorization.ListOrganizationGroupGrantsAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -159,13 +159,13 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}"
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}"
         );
         await mock.Client.Authorization.CreateOrganizationGroupGrantAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateGrantRequestBody>(
-                "{\"permission_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+                "{\"permission_id\":\"00000000-0000-0000-0000-000000000000\"}"
             )
         );
         Assert.Equal(
@@ -372,12 +372,33 @@ public class AuthorizationTests
     }
 
     [Fact]
+    public async Task PreviewRoleChange()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"becomes_sensitive\":false,\"holders\":{\"groups\":-123456789,\"service_accounts\":-123456789,\"users\":-123456789,\"via_requests\":123456789},\"lose_elsewhere_held\":-2147483648,\"needs_request\":true,\"open_requests_reclassified\":-2147483648}"
+        );
+        await mock.Client.Authorization.PreviewRoleChangeAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6/change-preview",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task ListOrganizationServiceAccountGrants()
     {
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]"
+            "[{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]"
         );
         await mock.Client.Authorization.ListOrganizationServiceAccountGrantsAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -398,13 +419,13 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}"
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}"
         );
         await mock.Client.Authorization.CreateOrganizationServiceAccountGrantAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateGrantRequestBody>(
-                "{\"permission_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+                "{\"permission_id\":\"00000000-0000-0000-0000-000000000000\"}"
             )
         );
         Assert.Equal(
@@ -458,7 +479,7 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]"
+            "[{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}]"
         );
         await mock.Client.Authorization.ListOrganizationUserGrantsAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -479,13 +500,13 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}"
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"effect\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_id\":\"00000000-0000-0000-0000-000000000000\",\"principal_type\":\"sample\"}"
         );
         await mock.Client.Authorization.CreateOrganizationUserGrantAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateGrantRequestBody>(
-                "{\"permission_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+                "{\"permission_id\":\"00000000-0000-0000-0000-000000000000\"}"
             )
         );
         Assert.Equal(

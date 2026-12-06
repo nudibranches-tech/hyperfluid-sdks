@@ -13,7 +13,7 @@ type HarborStorageBindingView struct {
 	// surfaced to the UI so operators can see per-subsystem state
 	// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
 	// OwnerIamCapsRevoked).
-	Conditions []ConditionView `json:"conditions,omitempty"`
+	Conditions []ConditionView `json:"conditions,omitzero"`
 
 	HarborSlug string `json:"harbor_slug"`
 

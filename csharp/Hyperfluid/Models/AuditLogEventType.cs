@@ -225,11 +225,20 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     public static AuditLogEventType AccessRequestApprovalInvalidated { get; } =
         new("access_request_approval_invalidated");
 
+    /// <summary><c>access_request_narrowed</c></summary>
+    public static AuditLogEventType AccessRequestNarrowed { get; } = new("access_request_narrowed");
+
     /// <summary><c>access_request_rejected</c></summary>
     public static AuditLogEventType AccessRequestRejected { get; } = new("access_request_rejected");
 
     /// <summary><c>access_request_cancelled</c></summary>
     public static AuditLogEventType AccessRequestCancelled { get; } = new("access_request_cancelled");
+
+    /// <summary><c>access_request_replaced</c></summary>
+    public static AuditLogEventType AccessRequestReplaced { get; } = new("access_request_replaced");
+
+    /// <summary><c>access_relinquished</c></summary>
+    public static AuditLogEventType AccessRelinquished { get; } = new("access_relinquished");
 
     /// <summary><c>access_request_expired</c></summary>
     public static AuditLogEventType AccessRequestExpired { get; } = new("access_request_expired");
@@ -249,6 +258,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>access_request_platform_approved</c></summary>
     public static AuditLogEventType AccessRequestPlatformApproved { get; } = new("access_request_platform_approved");
 
+    /// <summary><c>quota_temporary_raise_reverted</c></summary>
+    public static AuditLogEventType QuotaTemporaryRaiseReverted { get; } = new("quota_temporary_raise_reverted");
+
     /// <summary><c>approval_rule_changed</c></summary>
     public static AuditLogEventType ApprovalRuleChanged { get; } = new("approval_rule_changed");
 
@@ -257,6 +269,27 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
     /// <summary><c>direct_access_change_bypassed_rule</c></summary>
     public static AuditLogEventType DirectAccessChangeBypassedRule { get; } = new("direct_access_change_bypassed_rule");
+
+    /// <summary><c>direct_access_changed</c></summary>
+    public static AuditLogEventType DirectAccessChanged { get; } = new("direct_access_changed");
+
+    /// <summary><c>direct_access_change_acknowledged</c></summary>
+    public static AuditLogEventType DirectAccessChangeAcknowledged { get; } = new("direct_access_change_acknowledged");
+
+    /// <summary><c>service_account_sponsor_changed</c></summary>
+    public static AuditLogEventType ServiceAccountSponsorChanged { get; } = new("service_account_sponsor_changed");
+
+    /// <summary><c>service_account_sponsor_lost</c></summary>
+    public static AuditLogEventType ServiceAccountSponsorLost { get; } = new("service_account_sponsor_lost");
+
+    /// <summary><c>sponsored_access_removed</c></summary>
+    public static AuditLogEventType SponsoredAccessRemoved { get; } = new("sponsored_access_removed");
+
+    /// <summary><c>environment_classified</c></summary>
+    public static AuditLogEventType EnvironmentClassified { get; } = new("environment_classified");
+
+    /// <summary><c>log_investigation</c></summary>
+    public static AuditLogEventType LogInvestigation { get; } = new("log_investigation");
 
     /// <summary><c>code_session_action</c></summary>
     public static AuditLogEventType CodeSessionAction { get; } = new("code_session_action");
@@ -278,6 +311,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
     /// <summary><c>argocd_application_deleted</c></summary>
     public static AuditLogEventType ArgocdApplicationDeleted { get; } = new("argocd_application_deleted");
+
+    /// <summary><c>mcp_tool_call</c></summary>
+    public static AuditLogEventType McpToolCall { get; } = new("mcp_tool_call");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -351,24 +387,36 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "access_request_created"
                 or "access_request_approved"
                 or "access_request_approval_invalidated"
+                or "access_request_narrowed"
                 or "access_request_rejected"
                 or "access_request_cancelled"
+                or "access_request_replaced"
+                or "access_relinquished"
                 or "access_request_expired"
                 or "access_request_applied"
                 or "access_request_apply_failed"
                 or "access_request_retried"
                 or "access_request_escalated"
                 or "access_request_platform_approved"
+                or "quota_temporary_raise_reverted"
                 or "approval_rule_changed"
                 or "temporary_grant_expired"
                 or "direct_access_change_bypassed_rule"
+                or "direct_access_changed"
+                or "direct_access_change_acknowledged"
+                or "service_account_sponsor_changed"
+                or "service_account_sponsor_lost"
+                or "sponsored_access_removed"
+                or "environment_classified"
+                or "log_investigation"
                 or "code_session_action"
                 or "argocd_connection_changed"
                 or "argocd_sync_requested"
                 or "argocd_auto_sync_paused"
                 or "argocd_auto_sync_resumed"
                 or "argocd_revision_changed"
-                or "argocd_application_deleted";
+                or "argocd_application_deleted"
+                or "mcp_tool_call";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -580,11 +628,20 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>access_request_approval_invalidated</c></summary>
         public const string AccessRequestApprovalInvalidated = "access_request_approval_invalidated";
 
+        /// <summary><c>access_request_narrowed</c></summary>
+        public const string AccessRequestNarrowed = "access_request_narrowed";
+
         /// <summary><c>access_request_rejected</c></summary>
         public const string AccessRequestRejected = "access_request_rejected";
 
         /// <summary><c>access_request_cancelled</c></summary>
         public const string AccessRequestCancelled = "access_request_cancelled";
+
+        /// <summary><c>access_request_replaced</c></summary>
+        public const string AccessRequestReplaced = "access_request_replaced";
+
+        /// <summary><c>access_relinquished</c></summary>
+        public const string AccessRelinquished = "access_relinquished";
 
         /// <summary><c>access_request_expired</c></summary>
         public const string AccessRequestExpired = "access_request_expired";
@@ -604,6 +661,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
         /// <summary><c>access_request_platform_approved</c></summary>
         public const string AccessRequestPlatformApproved = "access_request_platform_approved";
 
+        /// <summary><c>quota_temporary_raise_reverted</c></summary>
+        public const string QuotaTemporaryRaiseReverted = "quota_temporary_raise_reverted";
+
         /// <summary><c>approval_rule_changed</c></summary>
         public const string ApprovalRuleChanged = "approval_rule_changed";
 
@@ -612,6 +672,27 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>direct_access_change_bypassed_rule</c></summary>
         public const string DirectAccessChangeBypassedRule = "direct_access_change_bypassed_rule";
+
+        /// <summary><c>direct_access_changed</c></summary>
+        public const string DirectAccessChanged = "direct_access_changed";
+
+        /// <summary><c>direct_access_change_acknowledged</c></summary>
+        public const string DirectAccessChangeAcknowledged = "direct_access_change_acknowledged";
+
+        /// <summary><c>service_account_sponsor_changed</c></summary>
+        public const string ServiceAccountSponsorChanged = "service_account_sponsor_changed";
+
+        /// <summary><c>service_account_sponsor_lost</c></summary>
+        public const string ServiceAccountSponsorLost = "service_account_sponsor_lost";
+
+        /// <summary><c>sponsored_access_removed</c></summary>
+        public const string SponsoredAccessRemoved = "sponsored_access_removed";
+
+        /// <summary><c>environment_classified</c></summary>
+        public const string EnvironmentClassified = "environment_classified";
+
+        /// <summary><c>log_investigation</c></summary>
+        public const string LogInvestigation = "log_investigation";
 
         /// <summary><c>code_session_action</c></summary>
         public const string CodeSessionAction = "code_session_action";
@@ -633,6 +714,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>argocd_application_deleted</c></summary>
         public const string ArgocdApplicationDeleted = "argocd_application_deleted";
+
+        /// <summary><c>mcp_tool_call</c></summary>
+        public const string McpToolCall = "mcp_tool_call";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

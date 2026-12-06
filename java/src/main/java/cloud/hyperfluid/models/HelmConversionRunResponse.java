@@ -61,7 +61,8 @@ public final class HelmConversionRunResponse {
     private JsonField<HelmConversionDeliveryResponse> delivery = JsonField.missing();
 
     @JsonProperty("engine")
-    private HelmConversionEngine engine;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<HelmConversionEngine> engine = JsonField.missing();
 
     @JsonProperty("failure_reason")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -297,10 +298,10 @@ public final class HelmConversionRunResponse {
     /**
      * The {@code engine} property.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public HelmConversionEngine engine() {
-        return Utils.required(engine, "engine");
+    public Optional<HelmConversionEngine> engine() {
+        return engine.asOptional();
     }
 
     /**
@@ -654,7 +655,7 @@ public final class HelmConversionRunResponse {
         private OffsetDateTime deadlineAt;
         private Boolean deliver;
         private JsonField<HelmConversionDeliveryResponse> delivery = JsonField.missing();
-        private HelmConversionEngine engine;
+        private JsonField<HelmConversionEngine> engine = JsonField.missing();
         private JsonField<HelmConversionRunFailureReason> failureReason = JsonField.missing();
         private JsonField<OffsetDateTime> finishedAt = JsonField.missing();
         private UUID harborId;
@@ -770,11 +771,11 @@ public final class HelmConversionRunResponse {
         /**
          * The {@code engine} property.
          *
-         * @param engine the value
+         * @param engine the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder engine(HelmConversionEngine engine) {
-            this.engine = engine;
+            this.engine = JsonField.ofNullable(engine);
             return this;
         }
 
@@ -1045,7 +1046,6 @@ public final class HelmConversionRunResponse {
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(deadlineAt, "deadline_at");
             Utils.checkRequired(deliver, "deliver");
-            Utils.checkRequired(engine, "engine");
             Utils.checkRequired(harborId, "harbor_id");
             Utils.checkRequired(id, "id");
             Utils.checkRequired(organizationId, "organization_id");

@@ -98,6 +98,8 @@ import cloud.hyperfluid.api.KafkaTopics;
 import cloud.hyperfluid.api.ListIdentityProviders;
 import cloud.hyperfluid.api.ListInvitations;
 import cloud.hyperfluid.api.LlmCredits;
+import cloud.hyperfluid.api.LlmTokenBudgets;
+import cloud.hyperfluid.api.LogInvestigations;
 import cloud.hyperfluid.api.ManagedPostgreSqLs;
 import cloud.hyperfluid.api.ManagedPostgreSqlUsers;
 import cloud.hyperfluid.api.ManagedPostgresqlBackups;
@@ -292,6 +294,8 @@ public final class Hyperfluid implements AutoCloseable {
     private final ListIdentityProviders listIdentityProviders;
     private final ListInvitations listInvitations;
     private final LlmCredits llmCredits;
+    private final LlmTokenBudgets llmTokenBudgets;
+    private final LogInvestigations logInvestigations;
     private final ManagedPostgreSqLs managedPostgreSqLs;
     private final ManagedPostgreSqlUsers managedPostgreSqlUsers;
     private final ManagedPostgresqlBackups managedPostgresqlBackups;
@@ -511,6 +515,8 @@ public final class Hyperfluid implements AutoCloseable {
         this.listIdentityProviders = new ListIdentityProviders(httpClient);
         this.listInvitations = new ListInvitations(httpClient);
         this.llmCredits = new LlmCredits(httpClient);
+        this.llmTokenBudgets = new LlmTokenBudgets(httpClient);
+        this.logInvestigations = new LogInvestigations(httpClient);
         this.managedPostgreSqLs = new ManagedPostgreSqLs(httpClient);
         this.managedPostgreSqlUsers = new ManagedPostgreSqlUsers(httpClient);
         this.managedPostgresqlBackups = new ManagedPostgresqlBackups(httpClient);
@@ -1496,6 +1502,24 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public LlmCredits llmCredits() {
         return llmCredits;
+    }
+
+    /**
+     * The {@code llm_token_budgets} operations.
+     *
+     * @return the operations
+     */
+    public LlmTokenBudgets llmTokenBudgets() {
+        return llmTokenBudgets;
+    }
+
+    /**
+     * The {@code log_investigations} operations.
+     *
+     * @return the operations
+     */
+    public LogInvestigations logInvestigations() {
+        return logInvestigations;
     }
 
     /**
@@ -2947,6 +2971,24 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public LlmCredits.WithRawResponse llmCredits() {
             return llmCredits.withRawResponse();
+        }
+
+        /**
+         * The {@code llm_token_budgets} operations.
+         *
+         * @return the operations
+         */
+        public LlmTokenBudgets.WithRawResponse llmTokenBudgets() {
+            return llmTokenBudgets.withRawResponse();
+        }
+
+        /**
+         * The {@code log_investigations} operations.
+         *
+         * @return the operations
+         */
+        public LogInvestigations.WithRawResponse logInvestigations() {
+            return logInvestigations.withRawResponse();
         }
 
         /**

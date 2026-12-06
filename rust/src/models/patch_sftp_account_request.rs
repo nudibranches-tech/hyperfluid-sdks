@@ -1,6 +1,8 @@
 // this file is @generated
 use super::sftp_access::SftpAccess;
 
+/// Unknown fields are refused, the immutable `login` included: a change the
+/// account cannot take is never answered 200 as if it had been made.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchSftpAccountRequest {
     pub access: Option<Option<SftpAccess>>,

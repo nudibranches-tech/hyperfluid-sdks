@@ -19,6 +19,7 @@ const (
 	ApprovalRuleKeyFeature             ApprovalRuleKey = "feature"
 	ApprovalRuleKeyQuota               ApprovalRuleKey = "quota"
 	ApprovalRuleKeyLlmKeyLimit         ApprovalRuleKey = "llm_key_limit"
+	ApprovalRuleKeyServiceAccount      ApprovalRuleKey = "service_account"
 )
 
 // AllApprovalRuleKeyValues lists every ApprovalRuleKey value known to this SDK version.
@@ -28,6 +29,7 @@ var AllApprovalRuleKeyValues = []ApprovalRuleKey{
 	ApprovalRuleKeyFeature,
 	ApprovalRuleKeyQuota,
 	ApprovalRuleKeyLlmKeyLimit,
+	ApprovalRuleKeyServiceAccount,
 }
 
 // String returns the wire representation of the value.

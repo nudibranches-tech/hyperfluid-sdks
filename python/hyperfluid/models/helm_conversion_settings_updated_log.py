@@ -14,7 +14,7 @@ class HelmConversionSettingsUpdatedLog(BaseModel):
     harbor_id: UUID
 
     inference_key_kind: str | None = None
-    """`anthropicApiKey`, `claudeOauthToken` or `openRouterKey`."""
+    """`openRouterKey` or `hyperfluidModel` (`anthropicApiKey` and `claudeOauthToken` in entries written before they were retired)."""
 
     inference_key_secret_id: UUID | None = None
 

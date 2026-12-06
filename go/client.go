@@ -536,6 +536,16 @@ func (c *Client) LlmCredits() *LlmCredits {
 	return &LlmCredits{client: c}
 }
 
+// LlmTokenBudgets returns the llm token budgets API.
+func (c *Client) LlmTokenBudgets() *LlmTokenBudgets {
+	return &LlmTokenBudgets{client: c}
+}
+
+// LogInvestigations returns the log investigations API.
+func (c *Client) LogInvestigations() *LogInvestigations {
+	return &LogInvestigations{client: c}
+}
+
 // ManagedPostgreSqLs returns the managed postgre sq ls API.
 func (c *Client) ManagedPostgreSqLs() *ManagedPostgreSqLs {
 	return &ManagedPostgreSqLs{client: c}

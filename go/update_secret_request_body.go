@@ -17,7 +17,7 @@ type UpdateSecretRequestBody struct {
 	// 4096 bytes with no whitespace or control characters.
 	ScmToken *string `json:"scm_token,omitempty"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	Value json.RawMessage `json:"value,omitempty"`
 

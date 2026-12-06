@@ -13,15 +13,15 @@ type AirflowEgressRequest struct {
 	// Names of the harbor's egress allow-lists to attach — the same named
 	// lists dev workstations and CI runners attach, managed on the harbor's
 	// allow-lists screen. At most `MAX_ALLOWLISTS_PER_WORKLOAD`.
-	Allowlists []string `json:"allowlists,omitempty"`
+	Allowlists []string `json:"allowlists,omitzero"`
 
 	// Public FQDNs task pods may reach on 443 (`example.com`,
 	// `*.example.org`). No IP literals, no bare wildcards; at most
 	// `MAX_ALLOWLIST_FQDNS` entries.
-	Fqdns []string `json:"fqdns,omitempty"`
+	Fqdns []string `json:"fqdns,omitzero"`
 
 	// Same-Harbor services task pods may reach (by kind + name).
-	InCluster []AirflowInClusterLinkRequest `json:"in_cluster,omitempty"`
+	InCluster []AirflowInClusterLinkRequest `json:"in_cluster,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -35,6 +35,26 @@ public interface IAccessRequestsApprovalRulesApi
     );
 
     /// <summary>
+    /// The applied changes of the organization's approval rules, newest first.
+    /// </summary>
+    /// <remarks>
+    /// Each entry says the rule, its count before and after, when it was applied
+    /// and how many approvals the change carried. Who asked and who approved are
+    /// named, without an address, only for a caller who holds <c>organization:update</c>
+    /// or <c>request:audit</c>; for anyone else those fields are absent. A service
+    /// account is refused.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<List<ApprovalRuleHistoryEntry>> ListHistoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Proposes the recommended approval preset: one <c>approval_rule_change</c> request
     /// per rule whose count differs. Each is decided like any other request.
     /// </summary>
@@ -58,6 +78,16 @@ public interface IAccessRequestsApprovalRulesApiWithRawResponse
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<ApprovalRulesResponse>> ListAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAccessRequestsApprovalRulesApi.ListHistoryAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<List<ApprovalRuleHistoryEntry>>> ListHistoryAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -96,6 +126,19 @@ public sealed partial class AccessRequestsApprovalRulesApi : IAccessRequestsAppr
     {
         var response = await WithRawResponse
             .ListAsync(organizationId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<List<ApprovalRuleHistoryEntry>> ListHistoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListHistoryAsync(organizationId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -150,6 +193,37 @@ public sealed class AccessRequestsApprovalRulesApiWithRawResponse : IAccessReque
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ApprovalRulesResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<List<ApprovalRuleHistoryEntry>>> ListHistoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/approval-rules/history",
+            "access_requests_approval_rules.list_history"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.JsonListApprovalRuleHistoryEntry,
             requestOptions,
             cancellationToken
         );

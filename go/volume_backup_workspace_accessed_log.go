@@ -17,7 +17,7 @@ type VolumeBackupWorkspaceAccessedLog struct {
 	Action string `json:"action"`
 
 	// The restore points read or created, when the request named them.
-	Backups []string `json:"backups,omitempty"`
+	Backups []string `json:"backups,omitzero"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 

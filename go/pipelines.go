@@ -49,6 +49,15 @@ type PipelinesCountPipelineRefsOptions struct {
 	UpdatedAtAfter *time.Time
 }
 
+// PipelinesTriggerOptions carries the optional query and header parameters of
+// [Pipelines.Trigger]. Leave a field nil to omit it.
+type PipelinesTriggerOptions struct {
+	// `now` (the default) starts the run at once; `offpeak` starts it at the
+	// beginning of the next off-peak window, or at once when a window is open
+	// or the platform has no off-peak calendar in force.
+	At *TriggerAt
+}
+
 // PipelinesListRefsListOptions carries the optional query and header parameters of
 // [Pipelines.ListRefsList]. Leave a field nil to omit it.
 type PipelinesListRefsListOptions struct {
@@ -205,6 +214,24 @@ func (a *Pipelines) TestImapConnection(ctx context.Context, organizationID uuid.
 	return &out, nil
 }
 
+// TestS3Connection sends POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection.
+func (a *Pipelines) TestS3Connection(ctx context.Context, organizationID uuid.UUID, testS3ConnectionRequest TestS3ConnectionRequest, opts ...RequestOption) (*TestS3ConnectionResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/pipelines/test-s3-connection", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(testS3ConnectionRequest)
+	var out TestS3ConnectionResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // Retrieve sends GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}.
 func (a *Pipelines) Retrieve(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) (*PipelineDetailResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}", opts)
@@ -268,6 +295,27 @@ func (a *Pipelines) UpdateConfig(ctx context.Context, organizationID uuid.UUID, 
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(updatePipelineConfigRequest)
+	return a.client.execute(ctx, req, nil)
+}
+
+// UpdateOffPeak sends PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak.
+//
+// Restrict a pipeline to the platform's off-peak windows, or lift the
+// restriction (ADR-0084 D17).
+//
+// A separate route rather than a field of the pipeline PATCH: that body is
+// applied as stated, so an omitted field there means "automatic", and a
+// client that only suspends a pipeline must not clear this setting.
+func (a *Pipelines) UpdateOffPeak(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, setPipelineOffPeakRequest SetPipelineOffPeakRequest, opts ...RequestOption) error {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setPipelineOffPeakRequest)
 	return a.client.execute(ctx, req, nil)
 }
 
@@ -359,15 +407,19 @@ func (a *Pipelines) Suspend(ctx context.Context, organizationID uuid.UUID, pipel
 }
 
 // Trigger sends POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger.
-func (a *Pipelines) Trigger(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) error {
+func (a *Pipelines) Trigger(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, options *PipelinesTriggerOptions, opts ...RequestOption) error {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.At != nil {
+		req.SetQueryParam("at", formatValue(*options.At))
 	}
 	return a.client.execute(ctx, req, nil)
 }

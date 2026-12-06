@@ -14,6 +14,7 @@ pub enum ApprovalRuleKey {
     Feature,
     Quota,
     LlmKeyLimit,
+    ServiceAccount,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -28,6 +29,7 @@ impl ApprovalRuleKey {
             Self::Feature => "feature",
             Self::Quota => "quota",
             Self::LlmKeyLimit => "llm_key_limit",
+            Self::ServiceAccount => "service_account",
             Self::Unknown(value) => value,
         }
     }
@@ -41,6 +43,7 @@ impl From<&str> for ApprovalRuleKey {
             "feature" => Self::Feature,
             "quota" => Self::Quota,
             "llm_key_limit" => Self::LlmKeyLimit,
+            "service_account" => Self::ServiceAccount,
             other => Self::Unknown(other.to_owned()),
         }
     }

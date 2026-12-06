@@ -11,10 +11,10 @@ import "encoding/json"
 // the harbor shares the organization's limits at that level.
 type HarborStorageBudget struct {
 	// GiB per backend id.
-	ByBackend map[string]int64 `json:"by_backend,omitempty"`
+	ByBackend map[string]int64 `json:"by_backend,omitzero"`
 
 	// GiB per product.
-	ByProduct map[string]int64 `json:"by_product,omitempty"`
+	ByProduct map[string]int64 `json:"by_product,omitzero"`
 
 	// GiB across every counted volume of the harbor.
 	TotalGb *int64 `json:"total_gb,omitempty"`

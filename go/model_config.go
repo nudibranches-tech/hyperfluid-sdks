@@ -11,7 +11,7 @@ type ModelConfig struct {
 	Decision *DecisionServingConfig `json:"decision,omitempty"`
 
 	// Extra CLI arguments passed to the runtime
-	ExtraArgs []string `json:"extraArgs,omitempty"`
+	ExtraArgs []string `json:"extraArgs,omitzero"`
 
 	// Container image override (decision and transcription servings). Absent means the
 	// platform default, resolved at reconcile time and never written here,
@@ -20,6 +20,8 @@ type ModelConfig struct {
 
 	// Maximum model context length (vLLM --max-model-len)
 	MaxModelLen *int32 `json:"maxModelLen,omitempty"`
+
+	SchedulingPolicy *SchedulingPolicy `json:"schedulingPolicy,omitempty"`
 
 	// Served model name override
 	ServedModelName *string `json:"servedModelName,omitempty"`
@@ -42,7 +44,7 @@ func (v *ModelConfig) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "decision", "extraArgs", "image", "maxModelLen", "servedModelName", "storageUri")
+	v.ExtraFields = extraFields(fields, "decision", "extraArgs", "image", "maxModelLen", "schedulingPolicy", "servedModelName", "storageUri")
 	return nil
 }
 

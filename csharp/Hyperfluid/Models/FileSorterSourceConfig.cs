@@ -65,6 +65,19 @@ public abstract partial record FileSorterSourceConfig
     public static implicit operator FileSorterSourceConfig(FileSorterSourceConfigHarborBucketVariant value) =>
         new HarborBucket(value);
 
+    /// <summary>The <c>external_s3</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ExternalS3(FileSorterSourceConfigExternalS3Variant Value) : FileSorterSourceConfig
+    {
+        /// <inheritdoc/>
+        public override string Type => "external_s3";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ExternalS3"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator FileSorterSourceConfig(FileSorterSourceConfigExternalS3Variant value) =>
+        new ExternalS3(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -103,6 +116,9 @@ internal sealed class FileSorterSourceConfigConverter : JsonConverter<FileSorter
             "harbor_bucket" => new FileSorterSourceConfig.HarborBucket(
                 Json.Deserialize<FileSorterSourceConfigHarborBucketVariant>(root, options)
             ),
+            "external_s3" => new FileSorterSourceConfig.ExternalS3(
+                Json.Deserialize<FileSorterSourceConfigExternalS3Variant>(root, options)
+            ),
             var tag => new FileSorterSourceConfig.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -121,6 +137,9 @@ internal sealed class FileSorterSourceConfigConverter : JsonConverter<FileSorter
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case FileSorterSourceConfig.HarborBucket variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case FileSorterSourceConfig.ExternalS3 variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

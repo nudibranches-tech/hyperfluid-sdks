@@ -17,7 +17,7 @@ type UpdateRefRequest struct {
 
 	Key string `json:"key"`
 
-	Labels []string `json:"labels,omitempty"`
+	Labels []string `json:"labels,omitzero"`
 
 	// RFC 3339 timestamp.
 	LockedAt *time.Time `json:"locked_at,omitempty"`

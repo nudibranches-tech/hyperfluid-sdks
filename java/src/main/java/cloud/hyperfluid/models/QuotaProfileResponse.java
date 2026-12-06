@@ -38,6 +38,12 @@ public final class QuotaProfileResponse {
     @JsonProperty("is_default")
     private Boolean isDefault;
 
+    @JsonProperty("llm_default_class")
+    private String llmDefaultClass;
+
+    @JsonProperty("llm_offpeak_eligible")
+    private Boolean llmOffpeakEligible;
+
     @JsonProperty("max_api_calls_daily")
     private Long maxApiCallsDaily;
 
@@ -61,6 +67,9 @@ public final class QuotaProfileResponse {
 
     @JsonProperty("max_llm_tokens_monthly")
     private Long maxLlmTokensMonthly;
+
+    @JsonProperty("max_llm_tokens_per_slot")
+    private Long maxLlmTokensPerSlot;
 
     @JsonProperty("max_llm_tpm")
     private Long maxLlmTpm;
@@ -115,6 +124,8 @@ public final class QuotaProfileResponse {
         this.description = builder.description;
         this.id = builder.id;
         this.isDefault = builder.isDefault;
+        this.llmDefaultClass = builder.llmDefaultClass;
+        this.llmOffpeakEligible = builder.llmOffpeakEligible;
         this.maxApiCallsDaily = builder.maxApiCallsDaily;
         this.maxApiKeys = builder.maxApiKeys;
         this.maxDataDocks = builder.maxDataDocks;
@@ -123,6 +134,7 @@ public final class QuotaProfileResponse {
         this.maxKafkaServices = builder.maxKafkaServices;
         this.maxLlmRpm = builder.maxLlmRpm;
         this.maxLlmTokensMonthly = builder.maxLlmTokensMonthly;
+        this.maxLlmTokensPerSlot = builder.maxLlmTokensPerSlot;
         this.maxLlmTpm = builder.maxLlmTpm;
         this.maxModelServings = builder.maxModelServings;
         this.maxNextflowEnvironments = builder.maxNextflowEnvironments;
@@ -160,6 +172,8 @@ public final class QuotaProfileResponse {
         builder.description = description;
         builder.id = id;
         builder.isDefault = isDefault;
+        builder.llmDefaultClass = llmDefaultClass;
+        builder.llmOffpeakEligible = llmOffpeakEligible;
         builder.maxApiCallsDaily = maxApiCallsDaily;
         builder.maxApiKeys = maxApiKeys;
         builder.maxDataDocks = maxDataDocks;
@@ -168,6 +182,7 @@ public final class QuotaProfileResponse {
         builder.maxKafkaServices = maxKafkaServices;
         builder.maxLlmRpm = maxLlmRpm;
         builder.maxLlmTokensMonthly = maxLlmTokensMonthly;
+        builder.maxLlmTokensPerSlot = maxLlmTokensPerSlot;
         builder.maxLlmTpm = maxLlmTpm;
         builder.maxModelServings = maxModelServings;
         builder.maxNextflowEnvironments = maxNextflowEnvironments;
@@ -212,6 +227,25 @@ public final class QuotaProfileResponse {
      */
     public Boolean isDefault() {
         return Utils.required(isDefault, "is_default");
+    }
+
+    /**
+     * Service class given to an org a model's policy does not list (<code>reserved</code> | <code>
+     * high</code> | <code>standard</code> | <code>best_effort</code>).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<String> llmDefaultClass() {
+        return Optional.ofNullable(llmDefaultClass);
+    }
+
+    /**
+     * Whether the org may use off-peak-only keys and earn the discount.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> llmOffpeakEligible() {
+        return Optional.ofNullable(llmOffpeakEligible);
     }
 
     /**
@@ -285,6 +319,16 @@ public final class QuotaProfileResponse {
      */
     public Long maxLlmTokensMonthly() {
         return Utils.required(maxLlmTokensMonthly, "max_llm_tokens_monthly");
+    }
+
+    /**
+     * Counted tokens per 2h slot (ADR-0084). <code>-1</code> = unlimited. Optional in the schema so
+     * a client generated from this spec still reads a console that predates the field.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Long> maxLlmTokensPerSlot() {
+        return Optional.ofNullable(maxLlmTokensPerSlot);
     }
 
     /**
@@ -453,6 +497,8 @@ public final class QuotaProfileResponse {
         return Objects.equals(description, that.description)
                 && Objects.equals(id, that.id)
                 && Objects.equals(isDefault, that.isDefault)
+                && Objects.equals(llmDefaultClass, that.llmDefaultClass)
+                && Objects.equals(llmOffpeakEligible, that.llmOffpeakEligible)
                 && Objects.equals(maxApiCallsDaily, that.maxApiCallsDaily)
                 && Objects.equals(maxApiKeys, that.maxApiKeys)
                 && Objects.equals(maxDataDocks, that.maxDataDocks)
@@ -461,6 +507,7 @@ public final class QuotaProfileResponse {
                 && Objects.equals(maxKafkaServices, that.maxKafkaServices)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
                 && Objects.equals(maxLlmTokensMonthly, that.maxLlmTokensMonthly)
+                && Objects.equals(maxLlmTokensPerSlot, that.maxLlmTokensPerSlot)
                 && Objects.equals(maxLlmTpm, that.maxLlmTpm)
                 && Objects.equals(maxModelServings, that.maxModelServings)
                 && Objects.equals(maxNextflowEnvironments, that.maxNextflowEnvironments)
@@ -485,6 +532,8 @@ public final class QuotaProfileResponse {
                 description,
                 id,
                 isDefault,
+                llmDefaultClass,
+                llmOffpeakEligible,
                 maxApiCallsDaily,
                 maxApiKeys,
                 maxDataDocks,
@@ -493,6 +542,7 @@ public final class QuotaProfileResponse {
                 maxKafkaServices,
                 maxLlmRpm,
                 maxLlmTokensMonthly,
+                maxLlmTokensPerSlot,
                 maxLlmTpm,
                 maxModelServings,
                 maxNextflowEnvironments,
@@ -520,6 +570,10 @@ public final class QuotaProfileResponse {
                 + id
                 + ", isDefault="
                 + isDefault
+                + ", llmDefaultClass="
+                + llmDefaultClass
+                + ", llmOffpeakEligible="
+                + llmOffpeakEligible
                 + ", maxApiCallsDaily="
                 + maxApiCallsDaily
                 + ", maxApiKeys="
@@ -536,6 +590,8 @@ public final class QuotaProfileResponse {
                 + maxLlmRpm
                 + ", maxLlmTokensMonthly="
                 + maxLlmTokensMonthly
+                + ", maxLlmTokensPerSlot="
+                + maxLlmTokensPerSlot
                 + ", maxLlmTpm="
                 + maxLlmTpm
                 + ", maxModelServings="
@@ -576,6 +632,8 @@ public final class QuotaProfileResponse {
         private JsonField<String> description = JsonField.missing();
         private UUID id;
         private Boolean isDefault;
+        private String llmDefaultClass;
+        private Boolean llmOffpeakEligible;
         private Long maxApiCallsDaily;
         private Integer maxApiKeys;
         private Integer maxDataDocks;
@@ -584,6 +642,7 @@ public final class QuotaProfileResponse {
         private Integer maxKafkaServices;
         private Integer maxLlmRpm;
         private Long maxLlmTokensMonthly;
+        private Long maxLlmTokensPerSlot;
         private Long maxLlmTpm;
         private Integer maxModelServings;
         private Integer maxNextflowEnvironments;
@@ -633,6 +692,29 @@ public final class QuotaProfileResponse {
          */
         public Builder isDefault(Boolean isDefault) {
             this.isDefault = isDefault;
+            return this;
+        }
+
+        /**
+         * Service class given to an org a model's policy does not list (<code>reserved</code> |
+         * <code>high</code> | <code>standard</code> | <code>best_effort</code>).
+         *
+         * @param llmDefaultClass the value
+         * @return this builder
+         */
+        public Builder llmDefaultClass(String llmDefaultClass) {
+            this.llmDefaultClass = llmDefaultClass;
+            return this;
+        }
+
+        /**
+         * Whether the org may use off-peak-only keys and earn the discount.
+         *
+         * @param llmOffpeakEligible the value
+         * @return this builder
+         */
+        public Builder llmOffpeakEligible(Boolean llmOffpeakEligible) {
+            this.llmOffpeakEligible = llmOffpeakEligible;
             return this;
         }
 
@@ -723,6 +805,19 @@ public final class QuotaProfileResponse {
          */
         public Builder maxLlmTokensMonthly(Long maxLlmTokensMonthly) {
             this.maxLlmTokensMonthly = maxLlmTokensMonthly;
+            return this;
+        }
+
+        /**
+         * Counted tokens per 2h slot (ADR-0084). <code>-1</code> = unlimited. Optional in the
+         * schema so a client generated from this spec still reads a console that predates the
+         * field.
+         *
+         * @param maxLlmTokensPerSlot the value
+         * @return this builder
+         */
+        public Builder maxLlmTokensPerSlot(Long maxLlmTokensPerSlot) {
+            this.maxLlmTokensPerSlot = maxLlmTokensPerSlot;
             return this;
         }
 

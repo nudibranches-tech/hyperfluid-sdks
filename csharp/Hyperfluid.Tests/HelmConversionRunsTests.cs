@@ -14,7 +14,7 @@ public class HelmConversionRunsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"engine\":\"local\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}]"
+            "[{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}]"
         );
         await mock.Client.HelmConversion.Runs.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -35,13 +35,13 @@ public class HelmConversionRunsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"engine\":\"local\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}"
+            "{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}"
         );
         await mock.Client.HelmConversion.Runs.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.StartHelmConversionRunRequest>(
-                "{\"chart_path\":\"sample\",\"engine\":\"claudeCode\",\"repository_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+                "{\"chart_path\":\"sample\",\"engine\":\"openCode\",\"repository_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
             )
         );
         Assert.Equal(
@@ -59,7 +59,7 @@ public class HelmConversionRunsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"engine\":\"local\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}"
+            "{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}"
         );
         await mock.Client.HelmConversion.Runs.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -81,7 +81,7 @@ public class HelmConversionRunsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"engine\":\"local\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}"
+            "{\"branch\":\"sample\",\"bundle_accepted\":true,\"chart_path\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"deadline_at\":\"2024-03-15T10:30:45.123+02:00\",\"deliver\":false,\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"output_dir\":\"sample\",\"ref\":\"sample\",\"requested_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"cancelled\"}"
         );
         await mock.Client.HelmConversion.Runs.CancelAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

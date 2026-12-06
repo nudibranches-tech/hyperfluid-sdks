@@ -2,9 +2,21 @@
 
 package hyperfluid
 
+import (
+	"context"
+	"net/http"
+
+	"github.com/google/uuid"
+)
+
 // AccessRequests groups the access requests operations of the Hyperfluid API.
 type AccessRequests struct {
 	client *Client
+}
+
+// Access returns the access API.
+func (a *AccessRequests) Access() *AccessRequestsAccess {
+	return &AccessRequestsAccess{client: a.client}
 }
 
 // ApprovalRules returns the approval rules API.
@@ -15,4 +27,26 @@ func (a *AccessRequests) ApprovalRules() *AccessRequestsApprovalRules {
 // Requests returns the requests API.
 func (a *AccessRequests) Requests() *AccessRequestsRequests {
 	return &AccessRequestsRequests{client: a.client}
+}
+
+// ListOrganizationServiceAccountAccess sends GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/access.
+//
+// The access of a service account and who can act as it.
+//
+// For a holder of `grant:read`: every line, and the members who hold
+// `service_account:manage_credentials` or `service_account:update` on the
+// account. An account of another organization answers 404.
+func (a *AccessRequests) ListOrganizationServiceAccountAccess(ctx context.Context, organizationID uuid.UUID, serviceAccountID uuid.UUID, opts ...RequestOption) (*ServiceAccountAccess, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/access", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("service_account_id", serviceAccountID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out ServiceAccountAccess
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }

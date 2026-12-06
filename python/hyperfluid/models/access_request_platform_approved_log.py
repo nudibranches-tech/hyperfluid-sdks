@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+from datetime import datetime
 from uuid import UUID
 
 from ..serialization import BaseModel
@@ -18,3 +19,9 @@ class AccessRequestPlatformApprovedLog(BaseModel):
     organization_id: UUID
 
     request_id: UUID
+
+    approved_value: int | None = None
+    """The value approved when it is lower than the one asked (a quota)."""
+
+    until: datetime | None = None
+    """The end of a time-limited raise: the quota returns to what it was then."""

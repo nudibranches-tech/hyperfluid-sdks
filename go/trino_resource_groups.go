@@ -10,11 +10,11 @@ import "encoding/json"
 type TrinoResourceGroups struct {
 	// Groups, addressed by dotted path. A group whose name contains a dot
 	// declares its parent: `global.batch` is a sub-group of `global`.
-	Groups []TrinoResourceGroup `json:"groups,omitempty"`
+	Groups []TrinoResourceGroup `json:"groups,omitzero"`
 
 	// Selectors, in evaluation order. Trino takes the first that matches, so
 	// this order is the configuration and must be preserved verbatim.
-	Selectors []TrinoResourceGroupSelector `json:"selectors,omitempty"`
+	Selectors []TrinoResourceGroupSelector `json:"selectors,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

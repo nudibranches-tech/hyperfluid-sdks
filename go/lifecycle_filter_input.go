@@ -15,7 +15,7 @@ type LifecycleFilterInput struct {
 
 	Prefix *string `json:"prefix,omitempty"`
 
-	Tags []BucketTagInput `json:"tags,omitempty"`
+	Tags []BucketTagInput `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

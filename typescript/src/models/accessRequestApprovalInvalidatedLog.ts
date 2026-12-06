@@ -3,7 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 /**
  * A recorded approval failed the eligibility re-check (the approver lost the
- * access they were approving with), so it was deleted and the request went
+ * access they were approving with, or left the organization), so it stopped
+ * counting, moved to the record of invalidated approvals, and the request went
  * back to `pending`.
  */
 export interface AccessRequestApprovalInvalidatedLog {

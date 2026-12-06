@@ -7,6 +7,8 @@ export const RequestKind = {
   Quota: "quota",
   LlmKeyLimit: "llm_key_limit",
   ApprovalRuleChange: "approval_rule_change",
+  RoleChange: "role_change",
+  ServiceAccountAccess: "service_account_access",
 } as const;
 export type RequestKind = (typeof RequestKind)[keyof typeof RequestKind];
 

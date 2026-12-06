@@ -24,7 +24,7 @@ type Finding struct {
 	CvssVector *string `json:"cvss_vector,omitempty"`
 
 	// `CWE-<n>` identifiers, as the scanner reports them.
-	CweIDs []string `json:"cwe_ids,omitempty"`
+	CweIDs []string `json:"cwe_ids,omitzero"`
 
 	// Longer free text, kept short: the RCE classifier reads it when there is
 	// no CWE (Grype).

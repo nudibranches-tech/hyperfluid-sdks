@@ -348,6 +348,28 @@ public class CodeSessionsTests
     }
 
     [Fact]
+    public async Task ListResources()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"measured_at\":\"2023-12-31T23:59:59.999-05:30\"}"
+        );
+        await mock.Client.Code.Sessions.ListResourcesAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/resources",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task Retry()
     {
         using var mock = new PerseidMock(

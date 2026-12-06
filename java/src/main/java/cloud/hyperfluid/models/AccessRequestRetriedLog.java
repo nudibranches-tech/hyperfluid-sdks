@@ -93,7 +93,9 @@ public final class AccessRequestRetriedLog {
     }
 
     /**
-     * <code>users.id</code> of the approver who retried it.
+     * <code>users.id</code> of the approver who retried it; for a platform administrator, their
+     * Keycloak subject (the platform realm has no <code>users</code> row), nil only when the
+     * subject is not a UUID.
      *
      * @return the value, never null
      */
@@ -186,7 +188,9 @@ public final class AccessRequestRetriedLog {
         }
 
         /**
-         * <code>users.id</code> of the approver who retried it.
+         * <code>users.id</code> of the approver who retried it; for a platform administrator, their
+         * Keycloak subject (the platform realm has no <code>users</code> row), nil only when the
+         * subject is not a UUID.
          *
          * @param retriedBy the value
          * @return this builder

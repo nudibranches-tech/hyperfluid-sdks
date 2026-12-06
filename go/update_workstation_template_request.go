@@ -25,7 +25,7 @@ type UpdateWorkstationTemplateRequest struct {
 
 	// Replaces the tooling list. When provided (with no `script`), triggers
 	// script regeneration from the new tooling.
-	Tooling []WorkstationToolDto `json:"tooling,omitempty"`
+	Tooling []WorkstationToolDto `json:"tooling,omitzero"`
 
 	Version *string `json:"version,omitempty"`
 

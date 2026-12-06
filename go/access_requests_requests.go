@@ -4,7 +4,9 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -14,6 +16,31 @@ import (
 type AccessRequestsRequestsListMineOptions struct {
 	// Only the requests in this state.
 	State *RequestState
+}
+
+// AccessRequestsRequestsListRegisterOptions carries the optional query and header parameters of
+// [AccessRequestsRequests.ListRegister]. Leave a field nil to omit it.
+type AccessRequestsRequestsListRegisterOptions struct {
+	// The `next_cursor` of the previous page.
+	Cursor *string
+
+	// Entries per page: 50 by default, 100 at most.
+	Limit *int32
+
+	// Entries created at or after this time.
+	From *time.Time
+
+	// Entries created at or before this time.
+	To *time.Time
+
+	// Only requests of this kind; leaves out the direct changes.
+	Kind *RequestKind
+
+	// Only requests in this state; leaves out the direct changes.
+	State *RequestState
+
+	// Only requests, or only the changes made outside a request.
+	Route *RegisterRoute
 }
 
 // AccessRequestsRequests groups the access requests requests operations of the Hyperfluid API.
@@ -40,6 +67,7 @@ func (a *AccessRequestsRequests) Create(ctx context.Context, organizationID uuid
 		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 		"429": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createAccessRequestBody)
 	var out AccessRequestResponse
@@ -47,6 +75,34 @@ func (a *AccessRequestsRequests) Create(ctx context.Context, organizationID uuid
 		return nil, err
 	}
 	return &out, nil
+}
+
+// Explain sends POST /api/v1/organizations/{organization_id}/requests/explain.
+//
+// Whether you may do each of up to 50 things, and why not.
+//
+// For each `(action, resource)`: the answer of the authorization engine for
+// you (`allowed`, and `reason`: no grant, an explicit deny, a guardrail, or
+// the engine unavailable), the roles you hold there, the role tier the
+// permission belongs to, whether asking for it is possible, how many members
+// could approve (0, 1, 2, or 3 for "3 or more"; absent on an environment you
+// cannot read, whether or not it exists), and your own open request for it.
+// It reports and never grants, and is not audited. Each item counts against
+// 100 checks a minute per member, across all replicas.
+func (a *AccessRequestsRequests) Explain(ctx context.Context, organizationID uuid.UUID, explainAccessBody ExplainAccessBody, opts ...RequestOption) ([]AccessExplanation, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/explain", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(explainAccessBody)
+	var out []AccessExplanation
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 // ListMine sends GET /api/v1/organizations/{organization_id}/requests/mine.
@@ -62,6 +118,182 @@ func (a *AccessRequestsRequests) ListMine(ctx context.Context, organizationID uu
 		req.SetQueryParam("state", formatValue(*options.State))
 	}
 	var out AccessRequestListResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Preview sends POST /api/v1/organizations/{organization_id}/requests/preview.
+//
+// What opening a request would do, without opening it.
+//
+// Runs the same plan as the creation, so the answer is the one creating the
+// request would give: how many approvers it needs, how many members could
+// approve it (0, 1, 2 or 3 for "3 or more", counted at the chip duration at or
+// above the one asked), what the keys risk, what you already hold. For an
+// environment you cannot read the answer is the same whether or not it exists:
+// only what depends on the request and the organization's rule is returned.
+// A duration above the organization's maximum or a request with no end the
+// organization does not allow is `refused` (`DURATION_ABOVE_ORG_MAX`,
+// `PERMANENT_NOT_ALLOWED`), as `create` refuses it with a 422.
+// At most 30 per minute per member, across all replicas.
+func (a *AccessRequestsRequests) Preview(ctx context.Context, organizationID uuid.UUID, createAccessRequestBody CreateAccessRequestBody, opts ...RequestOption) (*AccessRequestPreview, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/preview", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(createAccessRequestBody)
+	var out AccessRequestPreview
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// fetchListRegister sends GET /api/v1/organizations/{organization_id}/requests/register and decodes the response, for [AccessRequestsRequests.ListRegister].
+func (a *AccessRequestsRequests) fetchListRegister(ctx context.Context, organizationID uuid.UUID, options *AccessRequestsRequestsListRegisterOptions, opts ...RequestOption) (*AccessRequestRegisterPage, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/requests/register", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Cursor != nil {
+		req.SetQueryParam("cursor", *options.Cursor)
+	}
+	if options != nil && options.Limit != nil {
+		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	if options != nil && options.From != nil {
+		req.SetQueryParam("from", formatTime(*options.From))
+	}
+	if options != nil && options.To != nil {
+		req.SetQueryParam("to", formatTime(*options.To))
+	}
+	if options != nil && options.Kind != nil {
+		req.SetQueryParam("kind", formatValue(*options.Kind))
+	}
+	if options != nil && options.State != nil {
+		req.SetQueryParam("state", formatValue(*options.State))
+	}
+	if options != nil && options.Route != nil {
+		req.SetQueryParam("route", formatValue(*options.Route))
+	}
+	var out AccessRequestRegisterPage
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessRequestsRequestsListRegisterPage is a page of [AccessRequestsRequests.ListRegister]. It embeds the
+// decoded [AccessRequestRegisterPage], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded AccessRequestRegisterPage.
+type AccessRequestsRequestsListRegisterPage struct {
+	AccessRequestRegisterPage
+
+	// Items holds the items of this page.
+	Items []AccessRequestRegisterItem
+
+	next func(ctx context.Context) (*AccessRequestsRequestsListRegisterPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *AccessRequestsRequestsListRegisterPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *AccessRequestsRequestsListRegisterPage) NextPage(ctx context.Context) (*AccessRequestsRequestsListRegisterPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the AccessRequestRegisterPage of the page, as received.
+func (p AccessRequestsRequestsListRegisterPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.AccessRequestRegisterPage)
+}
+
+func (p *AccessRequestsRequestsListRegisterPage) pageItems() []AccessRequestRegisterItem {
+	return p.Items
+}
+
+// ListRegister sends GET /api/v1/organizations/{organization_id}/requests/register and returns the first page of results.
+//
+// The register of access evidence: every request and every change of access
+// made outside one, newest first.
+//
+// For a holder of `request:audit`, who can read and change nothing else
+// through it. An entry keeps the name and address of the people it names as
+// they were when they acted, and the organization's name, so it survives the
+// deletion of a member or of the organization. `kind` and `state` belong to
+// requests: asking for one leaves out the direct changes. Pages are keyed on
+// `(created_at, id)`: pass `next_cursor` as `cursor`.
+//
+// [AccessRequestsRequests.ListRegisterAutoPaging] iterates over every item instead.
+func (a *AccessRequestsRequests) ListRegister(ctx context.Context, organizationID uuid.UUID, options *AccessRequestsRequestsListRegisterOptions, opts ...RequestOption) (*AccessRequestsRequestsListRegisterPage, error) {
+	var params AccessRequestsRequestsListRegisterOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListRegister(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &AccessRequestsRequestsListRegisterPage{AccessRequestRegisterPage: *resp, Items: resp.Items}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	if resp.NextCursor == nil {
+		return page, nil
+	}
+	next := *resp.NextCursor
+	if next == "" || (params.Cursor != nil && *params.Cursor == next) {
+		return page, nil
+	}
+	params.Cursor = &next
+
+	page.next = func(ctx context.Context) (*AccessRequestsRequestsListRegisterPage, error) {
+		return a.ListRegister(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListRegisterAutoPaging iterates over every item of [AccessRequestsRequests.ListRegister], fetching
+// further pages on demand.
+func (a *AccessRequestsRequests) ListRegisterAutoPaging(ctx context.Context, organizationID uuid.UUID, options *AccessRequestsRequestsListRegisterOptions, opts ...RequestOption) *AutoPager[AccessRequestRegisterItem] {
+	return newAutoPager[AccessRequestRegisterItem](ctx, func(ctx context.Context) (*AccessRequestsRequestsListRegisterPage, error) {
+		return a.ListRegister(ctx, organizationID, options, opts...)
+	})
+}
+
+// RetrieveSummary sends GET /api/v1/organizations/{organization_id}/requests/summary.
+//
+// What the top-bar button of the caller shows: how many requests wait on them,
+// how many are sensitive or close within 48 hours, how many wait on someone with
+// more access, their own open requests and the access of theirs that ends soon.
+//
+// Counts only: nothing here names a requester, a reason or an approver.
+// Other people's requests are counted only while `request:read` is not denied
+// to the caller; their own are always. `to_review_hidden_need_owner` counts
+// the open requests on a scope the caller can grant on that they are not
+// eligible to decide, so the console can say that an owner has to.
+func (a *AccessRequestsRequests) RetrieveSummary(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*AccessRequestSummary, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/requests/summary", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	var out AccessRequestSummary
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
@@ -91,8 +323,9 @@ func (a *AccessRequestsRequests) ListToReview(ctx context.Context, organizationI
 //
 // One request, with its approvals.
 //
-// Visible to its requester, to a member who could decide it and to a member who
-// approved it; anyone else gets 404.
+// Visible to its requester whatever their roles; to a member who could decide it
+// and to a member who approved it, provided `request:read` is not denied to them;
+// anyone else gets 404.
 func (a *AccessRequestsRequests) Retrieve(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, opts ...RequestOption) (*AccessRequestResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/requests/{request_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -100,6 +333,7 @@ func (a *AccessRequestsRequests) Retrieve(ctx context.Context, organizationID uu
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	var out AccessRequestResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -116,6 +350,11 @@ func (a *AccessRequestsRequests) Retrieve(ctx context.Context, organizationID uu
 // otherwise) and cannot be the requester (`SELF_APPROVAL`). Each approver counts
 // once (`ALREADY_APPROVED`). Once the number of approvers the rule asks for is
 // reached, the request is applied within seconds.
+//
+// A decision needs a recent login (`STEP_UP_REQUIRED` when the token's
+// `auth_time` is older than the window the impact states) and, for a request
+// for access, the `impact_hash` of the impact the caller read (`IMPACT_CHANGED`
+// when it is stale).
 func (a *AccessRequestsRequests) Approve(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, decideAccessRequestBody DecideAccessRequestBody, opts ...RequestOption) (*AccessRequestResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/approve", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -136,7 +375,8 @@ func (a *AccessRequestsRequests) Approve(ctx context.Context, organizationID uui
 
 // Cancel sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/cancel.
 //
-// Withdraws a request. Only its requester can, and only before it is approved.
+// Withdraws a request. Only its requester can, and only before it is approved,
+// whatever roles they hold.
 func (a *AccessRequestsRequests) Cancel(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, opts ...RequestOption) (*AccessRequestResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/cancel", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -154,9 +394,79 @@ func (a *AccessRequestsRequests) Cancel(ctx context.Context, organizationID uuid
 	return &out, nil
 }
 
+// RetrieveImpact sends GET /api/v1/organizations/{organization_id}/requests/{request_id}/impact.
+//
+// What approving a request would do, and what a decider needs to know.
+//
+// Visible like the request itself: to its requester, and to a member who
+// approved it or could decide it while `request:read` is not denied to them;
+// anyone else, and a request that does not exist, get the same 404. It
+// states the grant or binding approving would write (new, lengthened, made
+// permanent, already held, or refused because the slot is held at another
+// resource pin), the keys it confers with their risk tags, and the rule it
+// falls under now. The panels that help to decide (what the requester holds,
+// who already holds the access, why you may decide, how the requester and you
+// approved each other) are present only for a member who could decide the
+// request, and the names of the holders also need `grant:read` on the scope.
+// For a requester whose environment they cannot read, the answer is the same
+// whether or not it exists: the environment and the number of other approvers
+// are absent. Only a request for access has an impact (400 otherwise).
+func (a *AccessRequestsRequests) RetrieveImpact(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, opts ...RequestOption) (*AccessRequestImpact, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/requests/{request_id}/impact", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("request_id", requestID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	var out AccessRequestImpact
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Narrow sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/narrow.
+//
+// Approves a request for less than was asked.
+//
+// The value is checked against what the request says now: the same permission
+// or role, or a key the role gives at that scope; the same scope or deeper; the
+// same resource type or one beneath it, never dropped; the resource it was
+// pinned to; no longer than asked, and never without the end that was asked
+// (`NARROWING_NOT_SUBSET`). A value equal to what was asked is refused
+// (`NOTHING_TO_NARROW`). The caller must hold what the narrower value would
+// grant and cannot be the requester. Every approval already given stops counting
+// (it stays in the record, `invalidated_approvals`) and the caller's is the
+// first for the narrower value; the class and the number of approvers never go
+// down. What is applied is the narrower value; the asked one stays in
+// `asked_payload`.
+func (a *AccessRequestsRequests) Narrow(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, narrowAccessRequestBody NarrowAccessRequestBody, opts ...RequestOption) (*AccessRequestResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/narrow", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("request_id", requestID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(narrowAccessRequestBody)
+	var out AccessRequestResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // Reject sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/reject.
 //
-// Rejects a request, or an approved one whose application failed.
+// Rejects a request, or an approved one whose application failed. A
+// `suggestion` proposes what the approver would approve instead; it only
+// pre-fills the requester's next ask.
 func (a *AccessRequestsRequests) Reject(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, rejectAccessRequestBody RejectAccessRequestBody, opts ...RequestOption) (*AccessRequestResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/reject", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -166,8 +476,120 @@ func (a *AccessRequestsRequests) Reject(ctx context.Context, organizationID uuid
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(rejectAccessRequestBody)
+	var out AccessRequestResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Relinquish sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/relinquish.
+//
+// Gives back the access a request wrote.
+//
+// In one step the renewals of this request that are still open or approved are
+// cancelled, so an approved renewal cannot bring the access back, and what the
+// request and its renewals wrote is undone: when an earlier writer outside the
+// chain (a direct grant, another request) still holds the access its end comes
+// back, otherwise the grant is deleted. Giving back twice answers
+// `NOT_RELINQUISHABLE`. Only the member's own applied request for access.
+func (a *AccessRequestsRequests) Relinquish(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, opts ...RequestOption) (*AccessRequestResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/relinquish", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("request_id", requestID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	var out AccessRequestResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Remind sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/remind.
+//
+// Reminds the approvers of your open request.
+//
+// Sends the approvers who have not decided the same notice they got when it was
+// opened. Allowed a day after the request was opened and a day after each
+// reminder, and for at most 5 reminders a day across your requests; `429
+// REMIND_TOO_SOON` otherwise, with `available_at` in the message. Only while the
+// request waits on the organization's approvers.
+func (a *AccessRequestsRequests) Remind(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, opts ...RequestOption) error {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/remind", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("request_id", requestID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// Renew sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/renew.
+//
+// Asks for a request's access again, for a new duration.
+//
+// Opens a new request for the same access, linked to this one by
+// `parent_request_id`: it is checked like any ask (the open and per-hour
+// limits, the organization's duration rule) and by the slot's extension cap,
+// 3 extensions or 720 hours of temporary access in 90 days. Nothing approved on
+// this request carries over, and the current end stays until the renewal is
+// approved and applied. Only for the member's own applied request for access.
+func (a *AccessRequestsRequests) Renew(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, renewAccessRequestBody RenewAccessRequestBody, opts ...RequestOption) (*AccessRequestResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/renew", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("request_id", requestID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(renewAccessRequestBody)
+	var out AccessRequestResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Replace sends POST /api/v1/organizations/{organization_id}/requests/{request_id}/replace.
+//
+// Replaces one of your open requests with a new one.
+//
+// For a request whose terms were wrong (another scope, a shorter duration, a
+// better reason): the new request is checked exactly like a new ask (the open
+// and per-hour limits apply, the old request counts as one of the open ones
+// until it closes) and takes its place in one step. The old request closes as
+// cancelled with `superseded_by` pointing at the new one; nothing approved on it
+// carries over, and the approvers who had acted are told. If the new request
+// cannot be opened, the old one stays open.
+func (a *AccessRequestsRequests) Replace(ctx context.Context, organizationID uuid.UUID, requestID uuid.UUID, createAccessRequestBody CreateAccessRequestBody, opts ...RequestOption) (*AccessRequestResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/requests/{request_id}/replace", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("request_id", requestID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"429": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(createAccessRequestBody)
 	var out AccessRequestResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err

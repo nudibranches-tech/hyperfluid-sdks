@@ -16,7 +16,7 @@ type TrinoMetadata struct {
 	// instead: every catalog that answered is still returned, and the ones
 	// that did not are *named* rather than silently absent — a catalog missing
 	// from `catalogs` with nothing in this list genuinely has no content.
-	FailedCatalogs []CatalogIntrospectionFailure `json:"failed_catalogs,omitempty"`
+	FailedCatalogs []CatalogIntrospectionFailure `json:"failed_catalogs,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

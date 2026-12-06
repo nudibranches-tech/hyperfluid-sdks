@@ -28,7 +28,7 @@ type ContainerAppResponse struct {
 	// advertised, plus each custom domain that is serving. Empty when the app has no
 	// public route. Populated on list/get; the `From` impl leaves it empty because the
 	// DB row alone does not know about custom domains.
-	Endpoints []string `json:"endpoints,omitempty"`
+	Endpoints []string `json:"endpoints,omitzero"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 

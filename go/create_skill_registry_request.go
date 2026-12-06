@@ -25,7 +25,7 @@ type CreateSkillRegistryRequest struct {
 
 	// Skills created together with the registry. A registry with only a root
 	// doc is valid, so this may be empty.
-	Skills []CreateSkillRequest `json:"skills,omitempty"`
+	Skills []CreateSkillRequest `json:"skills,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

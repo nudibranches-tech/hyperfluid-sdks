@@ -19,6 +19,10 @@ type APIKeyResponse struct {
 	// `API_KEY_NOT_OWNED`), so the console compares it with the reader's.
 	CreatedBy uuid.UUID `json:"created_by"`
 
+	// The lane (`interactive` or `batch`) the key's calls take when the call
+	// names none.
+	DefaultLane *string `json:"default_lane,omitempty"`
+
 	// What the gateway enforces: the tighter of the two above, per axis.
 	EffectiveMaxLlmRpm *int32 `json:"effective_max_llm_rpm,omitempty"`
 
@@ -26,6 +30,10 @@ type APIKeyResponse struct {
 
 	// RFC 3339 timestamp.
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// The environment the key is bound to (ADR-0084 D14). Absent: the key
+	// counts under the `unassigned` environment.
+	HarborID *uuid.UUID `json:"harbor_id,omitempty"`
 
 	ID uuid.UUID `json:"id"`
 
@@ -39,7 +47,19 @@ type APIKeyResponse struct {
 
 	MaxLlmTpm *int64 `json:"max_llm_tpm,omitempty"`
 
+	// The organization's own month budget on this key, in counted tokens.
+	MonthTokens *int64 `json:"month_tokens,omitempty"`
+
 	Name string `json:"name"`
+
+	// The key is refused outside the off-peak windows. The key's own flag: a
+	// pipeline's restriction, which a tenant cannot change, is not shown here.
+	OffPeakOnly *bool `json:"off_peak_only,omitempty"`
+
+	// The creator's name on the organization listing; `None` there when no
+	// member of the organization holds that subject or has a name, and on
+	// every other response.
+	OwnerName *string `json:"owner_name,omitempty"`
 
 	// The platform admin's cap on this key. Read-only for the tenant, and
 	// shown rather than hidden: a key silently capped below what its owner
@@ -49,6 +69,9 @@ type APIKeyResponse struct {
 	PlatformMaxLlmTpm *int64 `json:"platform_max_llm_tpm,omitempty"`
 
 	Scopes RequiredSlice[string] `json:"scopes"`
+
+	// The organization's own slot budget on this key, in counted tokens.
+	SlotTokens *int64 `json:"slot_tokens,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -65,7 +88,7 @@ func (v *APIKeyResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "created_by", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes")
+	v.ExtraFields = extraFields(fields, "created_at", "created_by", "default_lane", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "harbor_id", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "owner_name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes", "slot_tokens")
 	return nil
 }
 

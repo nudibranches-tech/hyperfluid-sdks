@@ -75,6 +75,20 @@ func (a *Harbors) EnableSQLEngine(ctx context.Context, harborID uuid.UUID, enabl
 	return &out, nil
 }
 
+// ListOrganizationEnvironmentsDirectory sends GET /api/v1/organizations/{organization_id}/environments/directory.
+func (a *Harbors) ListOrganizationEnvironmentsDirectory(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]EnvironmentDirectoryEntry, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/environments/directory", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	var out []EnvironmentDirectoryEntry
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // List sends GET /api/v1/organizations/{organization_id}/harbors.
 //
 // Lists the harbors the caller may read: all of them with an org-wide
@@ -103,6 +117,39 @@ func (a *Harbors) List(ctx context.Context, organizationID uuid.UUID, options *H
 		return nil, err
 	}
 	return out, nil
+}
+
+// RetrieveGovernance sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance.
+func (a *Harbors) RetrieveGovernance(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) (*EnvironmentGovernance, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out EnvironmentGovernance
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateGovernance sends PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance.
+func (a *Harbors) UpdateGovernance(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, environmentGovernance EnvironmentGovernance, opts ...RequestOption) (*EnvironmentGovernance, error) {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(environmentGovernance)
+	var out EnvironmentGovernance
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // RetrieveNetworkIsolation sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation.

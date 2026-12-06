@@ -35,7 +35,7 @@ type CveRule struct {
 	Origin RuleOrigin `json:"origin"`
 
 	// Workload kinds the rule applies to (empty = every kind).
-	WorkloadKinds []string `json:"workload_kinds,omitempty"`
+	WorkloadKinds []string `json:"workload_kinds,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

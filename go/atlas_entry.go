@@ -15,7 +15,7 @@ type AtlasEntry struct {
 
 	DocID *string `json:"doc_id,omitempty"`
 
-	DocIDs []string `json:"doc_ids,omitempty"`
+	DocIDs []string `json:"doc_ids,omitzero"`
 
 	ExpectedRevision int64 `json:"expected_revision"`
 

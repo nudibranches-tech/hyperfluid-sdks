@@ -4,8 +4,22 @@ package hyperfluid_test
 
 import (
 	"testing"
+
+	"github.com/nudibranches-tech/hyperfluid-sdks/go"
 )
 import "github.com/google/uuid"
+
+func TestServiceAccounts_RetrieveSponsor(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"removed_grants":-2147483648}`)
+	call(t, client.ServiceAccounts().RetrieveSponsor, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor")
+}
+
+func TestServiceAccounts_UpdateSponsor(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"removed_grants":-2147483648}`)
+	call(t, client.ServiceAccounts().UpdateSponsor, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetServiceAccountSponsorRequest](t, `{"user_id":"00000000-0000-0000-0000-000000000000"}`))
+	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor")
+}
 
 func TestServiceAccounts_List(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"service_accounts":[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"iam_sa_client_id":"sample","iam_sa_credentials_path":"sample","iam_sa_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","public_client":false,"updated_at":"2023-12-31T23:59:59.999-05:30"}]}`)

@@ -91,8 +91,8 @@ class AsyncHelmConversionSettings(ApiBaseAsync):
     ) -> HelmConversionSettingsResponse:
         """`PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/settings`.
 
-        :param inference_key_secret_id: An organization-scoped plaintext secret holding the environment's key for the engine's provider.
-        :param model: The model runs use; absent: the platform default."""
+        :param inference_key_secret_id: An organization-scoped plaintext secret holding the environment's key for the engine's provider. Absent for a Hyperfluid model.
+        :param model: The model runs use; absent: the platform default for an OpenRouter key. For a Hyperfluid model, the gateway model's reference (`sapience:shared/<name>` or `sapience:flavor/<name>`), required."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -197,8 +197,8 @@ class HelmConversionSettings(ApiBaseSync):
     ) -> HelmConversionSettingsResponse:
         """`PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/settings`.
 
-        :param inference_key_secret_id: An organization-scoped plaintext secret holding the environment's key for the engine's provider.
-        :param model: The model runs use; absent: the platform default."""
+        :param inference_key_secret_id: An organization-scoped plaintext secret holding the environment's key for the engine's provider. Absent for a Hyperfluid model.
+        :param model: The model runs use; absent: the platform default for an OpenRouter key. For a Hyperfluid model, the gateway model's reference (`sapience:shared/<name>` or `sapience:flavor/<name>`), required."""
         response = self._request(
             ApiRequest(
                 method="put",

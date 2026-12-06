@@ -44,7 +44,7 @@ type CreateWorkstationTemplateRequest struct {
 
 	// High-level tool declarations. Resolved into a setup script by the server
 	// when `script` is absent or empty.
-	Tooling []WorkstationToolDto `json:"tooling,omitempty"`
+	Tooling []WorkstationToolDto `json:"tooling,omitzero"`
 
 	// Semver string (e.g. `"1.0.0"`).
 	Version string `json:"version"`

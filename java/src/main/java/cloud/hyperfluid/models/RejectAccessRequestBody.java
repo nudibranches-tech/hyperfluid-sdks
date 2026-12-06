@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,15 +27,25 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class RejectAccessRequestBody {
+    @JsonProperty("impact_hash")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> impactHash = JsonField.missing();
+
     @JsonProperty("reason")
     private String reason;
+
+    @JsonProperty("suggestion")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PermissionRequest> suggestion = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private RejectAccessRequestBody() {}
 
     private RejectAccessRequestBody(Builder builder) {
+        this.impactHash = builder.impactHash;
         this.reason = builder.reason;
+        this.suggestion = builder.suggestion;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -53,9 +65,23 @@ public final class RejectAccessRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.impactHash = impactHash;
         builder.reason = reason;
+        builder.suggestion = suggestion;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The <code>impact_hash</code> of the impact you read for this request (<code>GET .../impact
+     * </code>). The decision is refused with <code>IMPACT_CHANGED</code> when the request, or what
+     * approving it would do, is no longer what it was. Optional: rejecting is safe on a changed
+     * request, but a digest that is sent is checked.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> impactHash() {
+        return impactHash.asOptional();
     }
 
     /**
@@ -65,6 +91,15 @@ public final class RejectAccessRequestBody {
      */
     public String reason() {
         return Utils.required(reason, "reason");
+    }
+
+    /**
+     * The {@code suggestion} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PermissionRequest> suggestion() {
+        return suggestion.asOptional();
     }
 
     /**
@@ -95,20 +130,26 @@ public final class RejectAccessRequestBody {
             return false;
         }
         RejectAccessRequestBody that = (RejectAccessRequestBody) o;
-        return Objects.equals(reason, that.reason)
+        return Objects.equals(impactHash, that.impactHash)
+                && Objects.equals(reason, that.reason)
+                && Objects.equals(suggestion, that.suggestion)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(reason, additionalProperties);
+        return Objects.hash(impactHash, reason, suggestion, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "RejectAccessRequestBody{"
-                + "reason="
+                + "impactHash="
+                + impactHash
+                + ", reason="
                 + reason
+                + ", suggestion="
+                + suggestion
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -116,10 +157,26 @@ public final class RejectAccessRequestBody {
 
     /** Builds {@link RejectAccessRequestBody}. */
     public static final class Builder {
+        private JsonField<String> impactHash = JsonField.missing();
         private String reason;
+        private JsonField<PermissionRequest> suggestion = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The <code>impact_hash</code> of the impact you read for this request (<code>
+         * GET .../impact</code>). The decision is refused with <code>IMPACT_CHANGED</code> when the
+         * request, or what approving it would do, is no longer what it was. Optional: rejecting is
+         * safe on a changed request, but a digest that is sent is checked.
+         *
+         * @param impactHash the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder impactHash(String impactHash) {
+            this.impactHash = JsonField.ofNullable(impactHash);
+            return this;
+        }
 
         /**
          * Why it is rejected, 1 to 2000 characters. Shown to the requester.
@@ -129,6 +186,17 @@ public final class RejectAccessRequestBody {
          */
         public Builder reason(String reason) {
             this.reason = reason;
+            return this;
+        }
+
+        /**
+         * The {@code suggestion} property.
+         *
+         * @param suggestion the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder suggestion(PermissionRequest suggestion) {
+            this.suggestion = JsonField.ofNullable(suggestion);
             return this;
         }
 

@@ -40,12 +40,28 @@ public class PipelinesTests
     }
 
     [Fact]
+    public async Task TestS3Connection()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"message\":\"sample\",\"success\":true}");
+        await mock.Client.Pipelines.TestS3ConnectionAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.TestS3ConnectionRequest>(
+                "{\"bucket_name\":\"sample\",\"credentials_secret\":{\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"secret_id\":\"00000000-0000-0000-0000-000000000000\"},\"endpoint\":\"sample\"}"
+            )
+        );
+        Assert.Equal(
+            new[] { "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/test-s3-connection" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task Retrieve()
     {
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"groups\":[{\"fields\":[{\"copyable\":false,\"label\":\"sample\",\"sensitive\":false,\"value\":\"sample\"}],\"title\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"schedule\":\"sample\",\"status\":true,\"suspended\":false,\"type\":\"sample\"}"
+            "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"groups\":[{\"fields\":[{\"copyable\":false,\"label\":\"sample\",\"sensitive\":false,\"value\":\"sample\"}],\"title\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"schedule\":\"sample\",\"status\":false,\"suspended\":true,\"type\":\"sample\"}"
         );
         await mock.Client.Pipelines.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -103,13 +119,31 @@ public class PipelinesTests
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.UpdatePipelineConfigRequest>(
-                "{\"type\":\"share_point\",\"bucket_name\":\"sample\",\"source\":{\"client_id\":\"sample\",\"site_url\":\"sample\",\"tenant_id\":\"sample\"}}"
+                "{\"type\":\"share_point\",\"source\":{\"client_id\":\"sample\",\"site_url\":\"sample\",\"tenant_id\":\"sample\"}}"
             )
         );
         Assert.Equal(
             new[]
             {
                 "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateOffPeak()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Pipelines.UpdateOffPeakAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.SetPipelineOffPeakRequest>("{}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/off-peak",
             },
             mock.Requests
         );

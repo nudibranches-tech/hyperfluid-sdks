@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import dataclasses
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from ..serialization import UNSET, BaseModel, Unset
@@ -18,6 +19,13 @@ class CreateGrantRequestBody(BaseModel):
     permission_id: UUID
 
     effect: Effect | EffectLiteral | None = None
+
+    expires_at: datetime | None | Unset = UNSET
+    """When an `allow` ends. Omit for a grant that lasts until it is revoked.
+    At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`)."""
+
+    reason: str | None | Unset = UNSET
+    """Why access is given, recorded with the change (at most 2000 characters)."""
 
     resource_uuid: UUID | None | Unset = UNSET
     """Optional exact-resource anchor: the immutable DB id of the one resource
@@ -42,6 +50,13 @@ class CreateGrantRequestBodyParam(_CreateGrantRequestBodyParamRequired, total=Fa
     """The JSON of :class:`CreateGrantRequestBody` as a dict, keyed by its JSON names: methods take either."""
 
     effect: Effect | EffectLiteral
+
+    expires_at: datetime | None
+    """When an `allow` ends. Omit for a grant that lasts until it is revoked.
+    At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`)."""
+
+    reason: str | None
+    """Why access is given, recorded with the change (at most 2000 characters)."""
 
     resource_uuid: UUID | None
     """Optional exact-resource anchor: the immutable DB id of the one resource

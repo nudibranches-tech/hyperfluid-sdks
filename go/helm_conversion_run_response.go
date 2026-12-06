@@ -34,7 +34,7 @@ type HelmConversionRunResponse struct {
 
 	Delivery *HelmConversionDeliveryResponse `json:"delivery,omitempty"`
 
-	Engine HelmConversionEngine `json:"engine"`
+	Engine *HelmConversionEngine `json:"engine,omitempty"`
 
 	FailureReason *HelmConversionRunFailureReason `json:"failure_reason,omitempty"`
 
@@ -93,7 +93,7 @@ func (v *HelmConversionRunResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "HelmConversionRunResponse", "branch", "bundle_accepted", "chart_path", "created_at", "deadline_at", "deliver", "engine", "harbor_id", "id", "organization_id", "output_dir", "ref", "requested_by", "status")
+	fields, err := objectFields(data, "HelmConversionRunResponse", "branch", "bundle_accepted", "chart_path", "created_at", "deadline_at", "deliver", "harbor_id", "id", "organization_id", "output_dir", "ref", "requested_by", "status")
 	if err != nil {
 		return err
 	}

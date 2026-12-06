@@ -105,6 +105,12 @@ func TestCodeSessions_PullRequest(t *testing.T) {
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/pull-request")
 }
 
+func TestCodeSessions_ListResources(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"measured_at":"2023-12-31T23:59:59.999-05:30"}`)
+	call(t, client.Code().Sessions().ListResources, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/resources")
+}
+
 func TestCodeSessions_Retry(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"access":{"can_delete":false,"can_fork":false,"can_manage":true,"can_prompt":true,"can_read_transcript":false},"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_owner":false,"last_activity_at":"2024-03-15T10:30:45.123+02:00","name":"sample","owner":{"kind":"service_account","name":"sample"},"permission_mode":"ask","phase":"failed","purpose":"security_review","repositories":[{"cloned":false,"name":"sample","provider":"forgejo","url":"sample"}],"suspended":false,"title":"sample","title_source":"auto","visibility":"team_view","failed_prompts":-9007199254740993,"queued_prompts":-9007199254740993,"retry_pending":false}`)
 	call(t, client.Code().Sessions().Retry, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

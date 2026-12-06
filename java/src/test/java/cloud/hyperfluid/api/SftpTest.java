@@ -157,7 +157,7 @@ class SftpTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"zones\":[{\"conditions\":[{\"status\":\"sample\",\"type\":\"sample\"}],\"enabled\":true,\"host_key_fingerprints\":[\"sample\"],\"source_restrictions_enforceable\":false,\"zone_id\":\"sample\"}]}");
+                        "{\"public_exposure_available\":false,\"zones\":[{\"conditions\":[{\"status\":\"sample\",\"type\":\"sample\"}],\"downloads_need_small_reads\":false,\"enabled\":true,\"host_key_fingerprints\":[\"sample\"],\"host_keys_scannable\":true,\"source_restrictions_enforceable\":false,\"zone_id\":\"sample\"}]}");
         mock.client
                 .sftp()
                 .retrieve(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
@@ -173,7 +173,7 @@ class SftpTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"zones\":[{\"conditions\":[{\"status\":\"sample\",\"type\":\"sample\"}],\"enabled\":true,\"host_key_fingerprints\":[\"sample\"],\"source_restrictions_enforceable\":false,\"zone_id\":\"sample\"}]}");
+                        "{\"public_exposure_available\":false,\"zones\":[{\"conditions\":[{\"status\":\"sample\",\"type\":\"sample\"}],\"downloads_need_small_reads\":false,\"enabled\":true,\"host_key_fingerprints\":[\"sample\"],\"host_keys_scannable\":true,\"source_restrictions_enforceable\":false,\"zone_id\":\"sample\"}]}");
         mock.client
                 .sftp()
                 .update(

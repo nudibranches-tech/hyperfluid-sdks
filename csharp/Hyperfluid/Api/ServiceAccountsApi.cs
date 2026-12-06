@@ -24,6 +24,37 @@ public interface IServiceAccountsApi
     /// <summary>The <c>crd</c> operations.</summary>
     IServiceAccountsCrdApi Crd { get; }
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="serviceAccountId">The <c>service_account_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ServiceAccountSponsor> RetrieveSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="serviceAccountId">The <c>service_account_id</c> path parameter.</param>
+    /// <param name="setServiceAccountSponsorRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ServiceAccountSponsor> UpdateSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/orgs/{organization_id}/service-accounts</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -59,6 +90,32 @@ public interface IServiceAccountsApiWithRawResponse
 
     /// <summary>The <c>crd</c> operations, returning the status and headers of the response with its body.</summary>
     IServiceAccountsCrdApiWithRawResponse Crd { get; }
+
+    /// <summary><see cref="IServiceAccountsApi.RetrieveSponsorAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="serviceAccountId">The <c>service_account_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ServiceAccountSponsor>> RetrieveSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IServiceAccountsApi.UpdateSponsorAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="serviceAccountId">The <c>service_account_id</c> path parameter.</param>
+    /// <param name="setServiceAccountSponsorRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ServiceAccountSponsor>> UpdateSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary><see cref="IServiceAccountsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -111,6 +168,41 @@ public sealed partial class ServiceAccountsApi : IServiceAccountsApi
     IServiceAccountsCrdApi IServiceAccountsApi.Crd => Crd;
 
     /// <inheritdoc/>
+    public async Task<ServiceAccountSponsor> RetrieveSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveSponsorAsync(organizationId, serviceAccountId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<ServiceAccountSponsor> UpdateSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateSponsorAsync(
+                organizationId,
+                serviceAccountId,
+                setServiceAccountSponsorRequest,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<ListServiceAccountsResponseData> ListAsync(
         Guid organizationId,
         ServiceAccountsListOptions? options = null,
@@ -160,6 +252,94 @@ public sealed class ServiceAccountsApiWithRawResponse : IServiceAccountsApiWithR
     public ServiceAccountsCrdApiWithRawResponse Crd { get; }
 
     IServiceAccountsCrdApiWithRawResponse IServiceAccountsApiWithRawResponse.Crd => Crd;
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ServiceAccountSponsor>> RetrieveSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var serviceAccountIdSegment = ApiRequest.EncodePathParam(
+            "service_account_id",
+            serviceAccountId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/service-accounts/{serviceAccountIdSegment}/sponsor",
+            "service_accounts.retrieve_sponsor"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ServiceAccountSponsor,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ServiceAccountSponsor>> UpdateSponsorAsync(
+        Guid organizationId,
+        Guid serviceAccountId,
+        SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(setServiceAccountSponsorRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var serviceAccountIdSegment = ApiRequest.EncodePathParam(
+            "service_account_id",
+            serviceAccountId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/organizations/{organizationIdSegment}/service-accounts/{serviceAccountIdSegment}/sponsor",
+            "service_accounts.update_sponsor"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(
+            setServiceAccountSponsorRequest,
+            HyperfluidJsonContext.Default.SetServiceAccountSponsorRequest
+        );
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ServiceAccountSponsor,
+            requestOptions,
+            cancellationToken
+        );
+    }
 
     /// <inheritdoc/>
     public Task<ApiResponse<ListServiceAccountsResponseData>> ListAsync(

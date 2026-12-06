@@ -31,9 +31,9 @@ type CreateServiceAccountCrdRequestBody struct {
 
 	PublicClient *bool `json:"public_client,omitempty"`
 
-	RedirectURIs []string `json:"redirect_uris,omitempty"`
+	RedirectURIs []string `json:"redirect_uris,omitzero"`
 
-	WebOrigins []string `json:"web_origins,omitempty"`
+	WebOrigins []string `json:"web_origins,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

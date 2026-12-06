@@ -7,6 +7,8 @@ use super::{
     request_payload_llm_key_limit_variant::RequestPayloadLlmKeyLimitVariant,
     request_payload_permission_variant::RequestPayloadPermissionVariant,
     request_payload_quota_variant::RequestPayloadQuotaVariant,
+    request_payload_role_change_variant::RequestPayloadRoleChangeVariant,
+    request_payload_service_account_access_variant::RequestPayloadServiceAccountAccessVariant,
 };
 use crate::models::codec;
 
@@ -21,6 +23,8 @@ pub enum RequestPayload {
     Feature(RequestPayloadFeatureVariant),
     Quota(RequestPayloadQuotaVariant),
     LlmKeyLimit(RequestPayloadLlmKeyLimitVariant),
+    RoleChange(RequestPayloadRoleChangeVariant),
+    ServiceAccountAccess(RequestPayloadServiceAccountAccessVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -35,6 +39,8 @@ impl RequestPayload {
             Self::Feature(_) => Some("feature"),
             Self::Quota(_) => Some("quota"),
             Self::LlmKeyLimit(_) => Some("llm_key_limit"),
+            Self::RoleChange(_) => Some("role_change"),
+            Self::ServiceAccountAccess(_) => Some("service_account_access"),
             Self::Unknown(value) => value.get("kind")?.as_str(),
         }
     }
@@ -70,6 +76,18 @@ impl From<RequestPayloadLlmKeyLimitVariant> for RequestPayload {
     }
 }
 
+impl From<RequestPayloadRoleChangeVariant> for RequestPayload {
+    fn from(value: RequestPayloadRoleChangeVariant) -> Self {
+        Self::RoleChange(value)
+    }
+}
+
+impl From<RequestPayloadServiceAccountAccessVariant> for RequestPayload {
+    fn from(value: RequestPayloadServiceAccountAccessVariant) -> Self {
+        Self::ServiceAccountAccess(value)
+    }
+}
+
 impl Serialize for RequestPayload {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -83,6 +101,12 @@ impl Serialize for RequestPayload {
             Self::Quota(value) => codec::internally_tagged(serializer, "kind", "quota", value),
             Self::LlmKeyLimit(value) => {
                 codec::internally_tagged(serializer, "kind", "llm_key_limit", value)
+            }
+            Self::RoleChange(value) => {
+                codec::internally_tagged(serializer, "kind", "role_change", value)
+            }
+            Self::ServiceAccountAccess(value) => {
+                codec::internally_tagged(serializer, "kind", "service_account_access", value)
             }
             Self::Unknown(value) => value.serialize(serializer),
         }
@@ -98,6 +122,8 @@ impl<'de> Deserialize<'de> for RequestPayload {
             "feature" => Self::Feature(codec::from_value(value)?),
             "quota" => Self::Quota(codec::from_value(value)?),
             "llm_key_limit" => Self::LlmKeyLimit(codec::from_value(value)?),
+            "role_change" => Self::RoleChange(codec::from_value(value)?),
+            "service_account_access" => Self::ServiceAccountAccess(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

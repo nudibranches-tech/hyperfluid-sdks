@@ -1,7 +1,41 @@
 // this file is @generated
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { parseJson, SetServiceAccountSponsorRequestSerializer } from "../../src/index.js";
 import { mock } from "./mock.js";
+
+test("service_accounts.retrieve_sponsor", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"removed_grants":-2147483648}',
+  });
+  await client.serviceAccounts.retrieveSponsor(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor",
+  ]);
+});
+
+test("service_accounts.update_sponsor", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"removed_grants":-2147483648}',
+  });
+  await client.serviceAccounts.updateSponsor(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    SetServiceAccountSponsorRequestSerializer.parse(
+      parseJson('{"user_id":"00000000-0000-0000-0000-000000000000"}')
+    )
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor",
+  ]);
+});
 
 test("service_accounts.list", async () => {
   const { client, requests } = mock({

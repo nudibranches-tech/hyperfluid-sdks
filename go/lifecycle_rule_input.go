@@ -19,11 +19,11 @@ type LifecycleRuleInput struct {
 
 	NoncurrentVersionExpiration *NoncurrentVersionExpirationInput `json:"noncurrent_version_expiration,omitempty"`
 
-	NoncurrentVersionTransitions []NoncurrentVersionTransitionInput `json:"noncurrent_version_transitions,omitempty"`
+	NoncurrentVersionTransitions []NoncurrentVersionTransitionInput `json:"noncurrent_version_transitions,omitzero"`
 
 	Status LifecycleRuleStatusInput `json:"status"`
 
-	Transitions []LifecycleTransitionInput `json:"transitions,omitempty"`
+	Transitions []LifecycleTransitionInput `json:"transitions,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

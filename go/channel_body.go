@@ -14,7 +14,7 @@ type ChannelBody struct {
 
 	Name string `json:"name"`
 
-	Recipients []string `json:"recipients,omitempty"`
+	Recipients []string `json:"recipients,omitzero"`
 
 	// Webhook kinds only, rejected for email. Required on create; on update,
 	// omitting it keeps the stored URL — reads never return it in full, so a

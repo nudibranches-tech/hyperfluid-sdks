@@ -7,7 +7,7 @@ import "encoding/json"
 // SystemOneQuestionScoreVariant is the SystemOneQuestionScoreVariant object of the Hyperfluid API.
 type SystemOneQuestionScoreVariant struct {
 	// Rubric levels, lowest first: a level's position is its score.
-	Criteria []json.RawMessage `json:"criteria,omitempty"`
+	Criteria []json.RawMessage `json:"criteria,omitzero"`
 
 	Instructions json.RawMessage `json:"instructions,omitempty"`
 

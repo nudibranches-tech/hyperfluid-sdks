@@ -30,7 +30,7 @@ type ForgejoRunnerResponse struct {
 	HarborID uuid.UUID `json:"harbor_id"`
 
 	// Runner registration labels (from `spec.labels`).
-	Labels []string `json:"labels,omitempty"`
+	Labels []string `json:"labels,omitzero"`
 
 	// CR `metadata.name`.
 	Name string `json:"name"`

@@ -21,10 +21,28 @@ func TestHarbors_EnableSQLEngine(t *testing.T) {
 	expect(t, requests, "POST /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/sql-engine/enable")
 }
 
+func TestHarbors_ListOrganizationEnvironmentsDirectory(t *testing.T) {
+	client, requests := mock(200, "application/json", `[{"name":"sample","slug":"sample"}]`)
+	call(t, client.Harbors().ListOrganizationEnvironmentsDirectory, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/environments/directory")
+}
+
 func TestHarbors_List(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"id":"00000000-0000-0000-0000-000000000000","name":"sample","namespace":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","slug":"sample"}]`)
 	call(t, client.Harbors().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors")
+}
+
+func TestHarbors_RetrieveGovernance(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"discoverable":true}`)
+	call(t, client.Harbors().RetrieveGovernance, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance")
+}
+
+func TestHarbors_UpdateGovernance(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"discoverable":true}`)
+	call(t, client.Harbors().UpdateGovernance, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.EnvironmentGovernance](t, `{"discoverable":true}`))
+	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance")
 }
 
 func TestHarbors_RetrieveNetworkIsolation(t *testing.T) {

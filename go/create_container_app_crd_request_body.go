@@ -12,19 +12,19 @@ type CreateContainerAppCrdRequestBody struct {
 
 	// Arguments passed to the main container's entrypoint. Empty (or omitted)
 	// keeps the image's CMD.
-	Args []string `json:"args,omitempty"`
+	Args []string `json:"args,omitzero"`
 
 	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
 
 	// Entrypoint of the main container. Empty (or omitted) keeps the image's
 	// ENTRYPOINT.
-	Command []string `json:"command,omitempty"`
+	Command []string `json:"command,omitzero"`
 
 	// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
 	// `DomainVerification` for the operator to provision a route + cert; otherwise
 	// the per-domain status sits in `PendingVerification` until the user completes
 	// ownership verification.
-	CustomDomains []CustomDomainInput `json:"custom_domains,omitempty"`
+	CustomDomains []CustomDomainInput `json:"custom_domains,omitzero"`
 
 	CustomResources *CustomResourceInput `json:"custom_resources,omitempty"`
 
@@ -34,7 +34,7 @@ type CreateContainerAppCrdRequestBody struct {
 
 	Enabled bool `json:"enabled"`
 
-	Env []EnvVarInput `json:"env,omitempty"`
+	Env []EnvVarInput `json:"env,omitzero"`
 
 	// Whether to create internet-facing routes (platform host route and custom-domain
 	// routes) for this app. Defaults to `false` — new apps are private by default.
@@ -46,14 +46,14 @@ type CreateContainerAppCrdRequestBody struct {
 	// inline literal or a reference to a platform secret. Inline content is
 	// hard-capped at 8 KiB per file and 32 KiB total across all entries —
 	// file mounts are for small configs, not data.
-	FileMounts []FileMountInput `json:"file_mounts,omitempty"`
+	FileMounts []FileMountInput `json:"file_mounts,omitzero"`
 
 	HealthCheckPath *string `json:"health_check_path,omitempty"`
 
 	HealthCheckPort *int32 `json:"health_check_port,omitempty"`
 
 	// Names of secrets from the secret store to use as image pull secrets.
-	ImagePullSecrets []string `json:"image_pull_secrets,omitempty"`
+	ImagePullSecrets []string `json:"image_pull_secrets,omitzero"`
 
 	// Required unless `image_source` is set, and refused with it.
 	ImageRepository *string `json:"image_repository,omitempty"`
@@ -66,7 +66,7 @@ type CreateContainerAppCrdRequestBody struct {
 	// Init containers, run to completion (in order) before the main
 	// container starts. Each inherits the app's resolved env and persistent
 	// volumes by default. Capped at 4 entries.
-	InitContainers []InitContainerInput `json:"init_containers,omitempty"`
+	InitContainers []InitContainerInput `json:"init_containers,omitzero"`
 
 	Metrics *ContainerAppMetrics `json:"metrics,omitempty"`
 
@@ -78,7 +78,7 @@ type CreateContainerAppCrdRequestBody struct {
 	// into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
 	// entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
 	// immutable after creation in v1 — volume expansion is not yet supported.
-	Persistence []PersistenceInput `json:"persistence,omitempty"`
+	Persistence []PersistenceInput `json:"persistence,omitzero"`
 
 	// The placement group to run in (ADR-0070), `shared-pool` included: id
 	// from `GET .../placement-groups?product=ContainerApp`. Absent takes the
@@ -107,7 +107,7 @@ type CreateContainerAppCrdRequestBody struct {
 	// has no port to probe.
 	// Only the primary port gets a public route; the others are reachable
 	// in-cluster through the app's Service.
-	Ports []ContainerAppPortInput `json:"ports,omitempty"`
+	Ports []ContainerAppPortInput `json:"ports,omitzero"`
 
 	Replicas *int32 `json:"replicas,omitempty"`
 
@@ -115,7 +115,7 @@ type CreateContainerAppCrdRequestBody struct {
 
 	ResourceTier *ResourceTier `json:"resource_tier,omitempty"`
 
-	SecretRefs []SecretRefInput `json:"secret_refs,omitempty"`
+	SecretRefs []SecretRefInput `json:"secret_refs,omitzero"`
 
 	// The app's identifier, unique in its environment, used in its URL and
 	// Kubernetes resource names; it cannot change later. Lowercase letters,
@@ -125,7 +125,7 @@ type CreateContainerAppCrdRequestBody struct {
 	Slug *string `json:"slug,omitempty"`
 
 	// Tags shown on the app: at most 20, none blank, each at most 64 characters.
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	VolumeBackup *VolumeBackupInput `json:"volume_backup,omitempty"`
 

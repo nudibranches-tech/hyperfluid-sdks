@@ -10,8 +10,8 @@ import (
 import "github.com/google/uuid"
 
 func TestAuthorization_CheckAccess(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"action":"vauban_rule:delete","allowed":true,"resource_id":"sample"}]`)
-	call(t, client.Authorization().CheckAccess, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AccessCheckRequestBody](t, `{"checks":[{"action":"virtual_machine:read"}]}`))
+	client, requests := mock(200, "application/json", `[{"action":"org_storage:update","allowed":true,"resource_id":"sample"}]`)
+	call(t, client.Authorization().CheckAccess, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AccessCheckRequestBody](t, `{"checks":[{"action":"dev_workstation:update"}]}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check")
 }
 
@@ -52,14 +52,14 @@ func TestAuthorization_DeleteOrganizationGroup(t *testing.T) {
 }
 
 func TestAuthorization_ListOrganizationGroupGrants(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]`)
 	call(t, client.Authorization().ListOrganizationGroupGrants, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/groups/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 
 func TestAuthorization_CreateOrganizationGroupGrant(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}`)
-	call(t, client.Authorization().CreateOrganizationGroupGrant, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateGrantRequestBody](t, `{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}`))
+	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}`)
+	call(t, client.Authorization().CreateOrganizationGroupGrant, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateGrantRequestBody](t, `{"permission_id":"00000000-0000-0000-0000-000000000000"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/groups/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 
@@ -123,15 +123,21 @@ func TestAuthorization_ListOrganizationPrincipalResolvedAccess(t *testing.T) {
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/principals/principal_type/3fa85f64-5717-4562-b3fc-2c963f66afa6/resolved-access")
 }
 
+func TestAuthorization_PreviewRoleChange(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"becomes_sensitive":false,"holders":{"groups":-123456789,"service_accounts":-123456789,"users":-123456789,"via_requests":123456789},"lose_elsewhere_held":-2147483648,"needs_request":true,"open_requests_reclassified":-2147483648}`)
+	call(t, client.Authorization().PreviewRoleChange, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6/change-preview")
+}
+
 func TestAuthorization_ListOrganizationServiceAccountGrants(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]`)
 	call(t, client.Authorization().ListOrganizationServiceAccountGrants, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 
 func TestAuthorization_CreateOrganizationServiceAccountGrant(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}`)
-	call(t, client.Authorization().CreateOrganizationServiceAccountGrant, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateGrantRequestBody](t, `{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}`))
+	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}`)
+	call(t, client.Authorization().CreateOrganizationServiceAccountGrant, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateGrantRequestBody](t, `{"permission_id":"00000000-0000-0000-0000-000000000000"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 
@@ -148,14 +154,14 @@ func TestAuthorization_DeleteOrganizationServiceAccountRole(t *testing.T) {
 }
 
 func TestAuthorization_ListOrganizationUserGrants(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]`)
+	client, requests := mock(200, "application/json", `[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]`)
 	call(t, client.Authorization().ListOrganizationUserGrants, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 
 func TestAuthorization_CreateOrganizationUserGrant(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}`)
-	call(t, client.Authorization().CreateOrganizationUserGrant, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateGrantRequestBody](t, `{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}`))
+	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}`)
+	call(t, client.Authorization().CreateOrganizationUserGrant, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateGrantRequestBody](t, `{"permission_id":"00000000-0000-0000-0000-000000000000"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 

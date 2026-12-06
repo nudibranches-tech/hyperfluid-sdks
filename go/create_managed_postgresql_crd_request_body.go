@@ -38,7 +38,7 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// Extensions to enable from the platform catalog, by name. Each must be
 	// offered for the database's `engine`, which follows them when absent
 	// (PostGIS extensions need the `postgis` engine). Absent or empty enables none.
-	Extensions []string `json:"extensions,omitempty"`
+	Extensions []string `json:"extensions,omitzero"`
 
 	// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
 	Name string `json:"name"`
@@ -71,7 +71,7 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	StorageCapacity *int32 `json:"storage_capacity,omitempty"`
 
 	// User-defined tags
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
 	Version *string `json:"version,omitempty"`

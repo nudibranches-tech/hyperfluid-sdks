@@ -8,6 +8,7 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type OffPeakMode, OffPeakModeSerializer } from "./offPeakMode.js";
 import {
   type PipelineDetailGroup,
   PipelineDetailGroupSerializer,
@@ -28,6 +29,7 @@ export interface PipelineDetailResponse {
   harborId: string;
   id: string;
   name: string;
+  offPeak?: (OffPeakMode | (string & {})) | null | undefined;
   /** Cron expression for scheduled pipelines, or "one_off" for one-time runs. */
   schedule: string;
   status: boolean;
@@ -47,6 +49,7 @@ export const PipelineDetailResponseSerializer = {
         "harbor_id",
         "id",
         "name",
+        "off_peak",
         "schedule",
         "status",
         "suspended",
@@ -67,6 +70,10 @@ export const PipelineDetailResponseSerializer = {
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       id: decodeString(json["id"], path, "id"),
       name: decodeString(json["name"], path, "name"),
+      offPeak:
+        json["off_peak"] != null
+          ? OffPeakModeSerializer.parse(json["off_peak"], decodePath(path, "off_peak"))
+          : json["off_peak"],
       schedule: decodeString(json["schedule"], path, "schedule"),
       status: decodeBoolean(json["status"], path, "status"),
       suspended: decodeBoolean(json["suspended"], path, "suspended"),
@@ -83,6 +90,7 @@ export const PipelineDetailResponseSerializer = {
         "harborId",
         "id",
         "name",
+        "offPeak",
         "schedule",
         "status",
         "suspended",
@@ -96,6 +104,10 @@ export const PipelineDetailResponseSerializer = {
       harbor_id: value.harborId,
       id: value.id,
       name: value.name,
+      off_peak:
+        value.offPeak != null
+          ? OffPeakModeSerializer.serialize(value.offPeak)
+          : value.offPeak,
       schedule: value.schedule,
       status: value.status,
       suspended: value.suspended,

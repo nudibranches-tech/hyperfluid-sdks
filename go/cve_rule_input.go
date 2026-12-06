@@ -24,7 +24,7 @@ type CveRuleInput struct {
 
 	Name string `json:"name"`
 
-	WorkloadKinds []string `json:"workload_kinds,omitempty"`
+	WorkloadKinds []string `json:"workload_kinds,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

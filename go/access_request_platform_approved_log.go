@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"encoding/json"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -13,12 +14,19 @@ import (
 // A platform admin approved an escalated request. The platform realm has no
 // `users` row, so the decision is named by its `platform:` subject.
 type AccessRequestPlatformApprovedLog struct {
+	// The value approved when it is lower than the one asked (a quota).
+	ApprovedValue *int64 `json:"approved_value,omitempty"`
+
 	// `platform:`.
 	DecidedBy string `json:"decided_by"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
 	RequestID uuid.UUID `json:"request_id"`
+
+	// The end of a time-limited raise: the quota returns to what it was then.
+	// RFC 3339 timestamp.
+	Until *time.Time `json:"until,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -35,7 +43,7 @@ func (v *AccessRequestPlatformApprovedLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "decided_by", "organization_id", "request_id")
+	v.ExtraFields = extraFields(fields, "approved_value", "decided_by", "organization_id", "request_id", "until")
 	return nil
 }
 

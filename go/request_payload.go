@@ -29,6 +29,10 @@ type RequestPayload struct {
 	Quota *RequestPayloadQuotaVariant `json:"-"`
 	// LlmKeyLimit is set when Kind is RequestPayloadLlmKeyLimit.
 	LlmKeyLimit *RequestPayloadLlmKeyLimitVariant `json:"-"`
+	// RoleChange is set when Kind is RequestPayloadRoleChange.
+	RoleChange *RequestPayloadRoleChangeVariant `json:"-"`
+	// ServiceAccountAccess is set when Kind is RequestPayloadServiceAccountAccess.
+	ServiceAccountAccess *RequestPayloadServiceAccountAccessVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -43,11 +47,13 @@ type RequestPayloadKind string
 
 // Discriminator values for RequestPayload.
 const (
-	RequestPayloadPermission         RequestPayloadKind = "permission"
-	RequestPayloadApprovalRuleChange RequestPayloadKind = "approval_rule_change"
-	RequestPayloadFeature            RequestPayloadKind = "feature"
-	RequestPayloadQuota              RequestPayloadKind = "quota"
-	RequestPayloadLlmKeyLimit        RequestPayloadKind = "llm_key_limit"
+	RequestPayloadPermission           RequestPayloadKind = "permission"
+	RequestPayloadApprovalRuleChange   RequestPayloadKind = "approval_rule_change"
+	RequestPayloadFeature              RequestPayloadKind = "feature"
+	RequestPayloadQuota                RequestPayloadKind = "quota"
+	RequestPayloadLlmKeyLimit          RequestPayloadKind = "llm_key_limit"
+	RequestPayloadRoleChange           RequestPayloadKind = "role_change"
+	RequestPayloadServiceAccountAccess RequestPayloadKind = "service_account_access"
 )
 
 // NewRequestPayloadPermission builds a RequestPayload holding the permission variant.
@@ -75,13 +81,23 @@ func NewRequestPayloadLlmKeyLimit(value RequestPayloadLlmKeyLimitVariant) Reques
 	return RequestPayload{Kind: RequestPayloadLlmKeyLimit, LlmKeyLimit: &value}
 }
 
+// NewRequestPayloadRoleChange builds a RequestPayload holding the role_change variant.
+func NewRequestPayloadRoleChange(value RequestPayloadRoleChangeVariant) RequestPayload {
+	return RequestPayload{Kind: RequestPayloadRoleChange, RoleChange: &value}
+}
+
+// NewRequestPayloadServiceAccountAccess builds a RequestPayload holding the service_account_access variant.
+func NewRequestPayloadServiceAccountAccess(value RequestPayloadServiceAccountAccessVariant) RequestPayload {
+	return RequestPayload{Kind: RequestPayloadServiceAccountAccess, ServiceAccountAccess: &value}
+}
+
 // IsKnown reports whether Kind is one of the variants this SDK version
 // knows about, i.e. one of the RequestPayload* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [RequestPayload.Raw].
 func (u RequestPayload) IsKnown() bool {
 	switch u.Kind {
-	case RequestPayloadPermission, RequestPayloadApprovalRuleChange, RequestPayloadFeature, RequestPayloadQuota, RequestPayloadLlmKeyLimit:
+	case RequestPayloadPermission, RequestPayloadApprovalRuleChange, RequestPayloadFeature, RequestPayloadQuota, RequestPayloadLlmKeyLimit, RequestPayloadRoleChange, RequestPayloadServiceAccountAccess:
 		return true
 	}
 	return false
@@ -125,6 +141,16 @@ func (u RequestPayload) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "RequestPayload", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("kind", "llm_key_limit", u.LlmKeyLimit)
+	case RequestPayloadRoleChange:
+		if u.RoleChange == nil {
+			return nil, &UnionError{Union: "RequestPayload", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("kind", "role_change", u.RoleChange)
+	case RequestPayloadServiceAccountAccess:
+		if u.ServiceAccountAccess == nil {
+			return nil, &UnionError{Union: "RequestPayload", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("kind", "service_account_access", u.ServiceAccountAccess)
 	}
 
 	if len(u.raw) > 0 {
@@ -167,6 +193,12 @@ func (u *RequestPayload) UnmarshalJSON(data []byte) error {
 	case RequestPayloadLlmKeyLimit:
 		u.LlmKeyLimit = new(RequestPayloadLlmKeyLimitVariant)
 		return json.Unmarshal(data, u.LlmKeyLimit)
+	case RequestPayloadRoleChange:
+		u.RoleChange = new(RequestPayloadRoleChangeVariant)
+		return json.Unmarshal(data, u.RoleChange)
+	case RequestPayloadServiceAccountAccess:
+		u.ServiceAccountAccess = new(RequestPayloadServiceAccountAccessVariant)
+		return json.Unmarshal(data, u.ServiceAccountAccess)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

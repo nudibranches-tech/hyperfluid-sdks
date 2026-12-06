@@ -31,12 +31,17 @@ public final class DecideAccessRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> comment = JsonField.missing();
 
+    @JsonProperty("impact_hash")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> impactHash = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private DecideAccessRequestBody() {}
 
     private DecideAccessRequestBody(Builder builder) {
         this.comment = builder.comment;
+        this.impactHash = builder.impactHash;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -57,6 +62,7 @@ public final class DecideAccessRequestBody {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.comment = comment;
+        builder.impactHash = impactHash;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -68,6 +74,18 @@ public final class DecideAccessRequestBody {
      */
     public Optional<String> comment() {
         return comment.asOptional();
+    }
+
+    /**
+     * The <code>impact_hash</code> of the impact you read for this request (<code>GET .../impact
+     * </code>). The decision is refused with <code>IMPACT_CHANGED</code> when the request, or what
+     * approving it would do, is no longer what it was. Required for a request for access; a request
+     * of another kind has no impact and ignores it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> impactHash() {
+        return impactHash.asOptional();
     }
 
     /**
@@ -99,12 +117,13 @@ public final class DecideAccessRequestBody {
         }
         DecideAccessRequestBody that = (DecideAccessRequestBody) o;
         return Objects.equals(comment, that.comment)
+                && Objects.equals(impactHash, that.impactHash)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(comment, additionalProperties);
+        return Objects.hash(comment, impactHash, additionalProperties);
     }
 
     @Override
@@ -112,6 +131,8 @@ public final class DecideAccessRequestBody {
         return "DecideAccessRequestBody{"
                 + "comment="
                 + comment
+                + ", impactHash="
+                + impactHash
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -120,6 +141,7 @@ public final class DecideAccessRequestBody {
     /** Builds {@link DecideAccessRequestBody}. */
     public static final class Builder {
         private JsonField<String> comment = JsonField.missing();
+        private JsonField<String> impactHash = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -132,6 +154,20 @@ public final class DecideAccessRequestBody {
          */
         public Builder comment(String comment) {
             this.comment = JsonField.ofNullable(comment);
+            return this;
+        }
+
+        /**
+         * The <code>impact_hash</code> of the impact you read for this request (<code>
+         * GET .../impact</code>). The decision is refused with <code>IMPACT_CHANGED</code> when the
+         * request, or what approving it would do, is no longer what it was. Required for a request
+         * for access; a request of another kind has no impact and ignores it.
+         *
+         * @param impactHash the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder impactHash(String impactHash) {
+            this.impactHash = JsonField.ofNullable(impactHash);
             return this;
         }
 

@@ -28,7 +28,7 @@ type ComputeDockResponse struct {
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
-	Partitions []ComputeDockPartitionStatus `json:"partitions,omitempty"`
+	Partitions []ComputeDockPartitionStatus `json:"partitions,omitzero"`
 
 	Phase *string `json:"phase,omitempty"`
 

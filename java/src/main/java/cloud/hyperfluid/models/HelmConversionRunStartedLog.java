@@ -41,7 +41,8 @@ public final class HelmConversionRunStartedLog {
     private UUID harborId;
 
     @JsonProperty("inference_key_secret_id")
-    private UUID inferenceKeySecretId;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> inferenceKeySecretId = JsonField.missing();
 
     @JsonProperty("repository_id")
     private UUID repositoryId;
@@ -116,7 +117,7 @@ public final class HelmConversionRunStartedLog {
     }
 
     /**
-     * <code>claudeCode</code> or <code>openCode</code>.
+     * <code>openCode</code> (<code>claudeCode</code> in entries written before it was retired).
      *
      * @return the value, never null
      */
@@ -134,12 +135,12 @@ public final class HelmConversionRunStartedLog {
     }
 
     /**
-     * The {@code inference_key_secret_id} property.
+     * Absent for a run on a model of the organization's gateway, which holds no key.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public UUID inferenceKeySecretId() {
-        return Utils.required(inferenceKeySecretId, "inference_key_secret_id");
+    public Optional<UUID> inferenceKeySecretId() {
+        return inferenceKeySecretId.asOptional();
     }
 
     /**
@@ -252,7 +253,7 @@ public final class HelmConversionRunStartedLog {
         private Boolean deliver;
         private String engine;
         private UUID harborId;
-        private UUID inferenceKeySecretId;
+        private JsonField<UUID> inferenceKeySecretId = JsonField.missing();
         private UUID repositoryId;
         private UUID runId;
         private JsonField<UUID> writeSecretId = JsonField.missing();
@@ -283,7 +284,7 @@ public final class HelmConversionRunStartedLog {
         }
 
         /**
-         * <code>claudeCode</code> or <code>openCode</code>.
+         * <code>openCode</code> (<code>claudeCode</code> in entries written before it was retired).
          *
          * @param engine the value
          * @return this builder
@@ -305,13 +306,13 @@ public final class HelmConversionRunStartedLog {
         }
 
         /**
-         * The {@code inference_key_secret_id} property.
+         * Absent for a run on a model of the organization's gateway, which holds no key.
          *
-         * @param inferenceKeySecretId the value
+         * @param inferenceKeySecretId the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder inferenceKeySecretId(UUID inferenceKeySecretId) {
-            this.inferenceKeySecretId = inferenceKeySecretId;
+            this.inferenceKeySecretId = JsonField.ofNullable(inferenceKeySecretId);
             return this;
         }
 
@@ -393,7 +394,6 @@ public final class HelmConversionRunStartedLog {
             Utils.checkRequired(deliver, "deliver");
             Utils.checkRequired(engine, "engine");
             Utils.checkRequired(harborId, "harbor_id");
-            Utils.checkRequired(inferenceKeySecretId, "inference_key_secret_id");
             Utils.checkRequired(repositoryId, "repository_id");
             Utils.checkRequired(runId, "run_id");
             return new HelmConversionRunStartedLog(this);

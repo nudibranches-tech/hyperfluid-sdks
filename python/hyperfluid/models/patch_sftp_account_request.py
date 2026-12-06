@@ -12,7 +12,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class PatchSftpAccountRequest(BaseModel):
-    """The `PatchSftpAccountRequest` object."""
+    """Unknown fields are refused, the immutable `login` included: a change the
+    account cannot take is never answered 200 as if it had been made."""
 
     access: SftpAccess | SftpAccessLiteral | None | Unset = UNSET
 

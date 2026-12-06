@@ -8,7 +8,7 @@ import "encoding/json"
 type CodeNetworkDto struct {
 	Access *CodeNetworkAccessDto `json:"access,omitempty"`
 
-	AllowedDomains []string `json:"allowed_domains,omitempty"`
+	AllowedDomains []string `json:"allowed_domains,omitzero"`
 
 	// `limited` only; absent = on.
 	PackageManagers *bool `json:"package_managers,omitempty"`

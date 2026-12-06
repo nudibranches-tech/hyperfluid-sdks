@@ -137,7 +137,7 @@ public final class ApiKeys {
                         .build();
         return client.call("POST", url)
                 .json(createApiKeyRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
                 .options(requestOptions)
                 .returning(CreateApiKeyResponse.class);
     }
@@ -254,7 +254,13 @@ public final class ApiKeys {
                         .build();
         return client.call("PUT", url)
                 .json(setApiKeyRateLimitsRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "422",
+                        "500")
                 .options(requestOptions)
                 .returning(ApiKeyResponse.class);
     }

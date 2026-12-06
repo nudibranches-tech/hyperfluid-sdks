@@ -36,13 +36,18 @@ public final class ApprovalRuleKey implements ToQueryParam {
     public static final ApprovalRuleKey LLM_KEY_LIMIT =
             new ApprovalRuleKey("llm_key_limit", Value.LLM_KEY_LIMIT);
 
+    /** The value {@code "service_account"}. */
+    public static final ApprovalRuleKey SERVICE_ACCOUNT =
+            new ApprovalRuleKey("service_account", Value.SERVICE_ACCOUNT);
+
     private static final Map<String, ApprovalRuleKey> constants =
             Map.ofEntries(
                     Map.entry("permission", PERMISSION),
                     Map.entry("permission_sensitive", PERMISSION_SENSITIVE),
                     Map.entry("feature", FEATURE),
                     Map.entry("quota", QUOTA),
-                    Map.entry("llm_key_limit", LLM_KEY_LIMIT));
+                    Map.entry("llm_key_limit", LLM_KEY_LIMIT),
+                    Map.entry("service_account", SERVICE_ACCOUNT));
 
     private final String value;
     private final Value variant;
@@ -138,7 +143,9 @@ public final class ApprovalRuleKey implements ToQueryParam {
         /** The {@code QUOTA} constant. */
         QUOTA,
         /** The {@code LLM_KEY_LIMIT} constant. */
-        LLM_KEY_LIMIT
+        LLM_KEY_LIMIT,
+        /** The {@code SERVICE_ACCOUNT} constant. */
+        SERVICE_ACCOUNT
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -153,6 +160,8 @@ public final class ApprovalRuleKey implements ToQueryParam {
         QUOTA,
         /** The {@code LLM_KEY_LIMIT} constant. */
         LLM_KEY_LIMIT,
+        /** The {@code SERVICE_ACCOUNT} constant. */
+        SERVICE_ACCOUNT,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

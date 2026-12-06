@@ -12,7 +12,7 @@ import (
 //
 // Request to create a table classification.
 type CreateTableClassificationBody struct {
-	ComplianceTags []string `json:"compliance_tags,omitempty"`
+	ComplianceTags []string `json:"compliance_tags,omitzero"`
 
 	DataDockID uuid.UUID `json:"data_dock_id"`
 

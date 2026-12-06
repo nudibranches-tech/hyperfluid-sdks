@@ -9,7 +9,7 @@ type CreateHfBucketRequest struct {
 	// Lifecycle rules. Omitted or empty writes nothing. Needs
 	// `bucket:update`, plus `bucket:protection_update` for a rule that
 	// deletes previous versions or expires anything on a locked bucket.
-	Lifecycle []LifecycleRuleInput `json:"lifecycle,omitempty"`
+	Lifecycle []LifecycleRuleInput `json:"lifecycle,omitzero"`
 
 	// On an `s3`-driver zone this is the suffix only: the console prepends
 	// the organization's prefix (ADR-0048 D6) before anything is created.
@@ -29,7 +29,7 @@ type CreateHfBucketRequest struct {
 	Sensitivity *string `json:"sensitivity,omitempty"`
 
 	// Bucket tags. Omitted or empty writes nothing. Needs `bucket:update`.
-	Tags []BucketTagInput `json:"tags,omitempty"`
+	Tags []BucketTagInput `json:"tags,omitzero"`
 
 	// `true` turns object versioning on from the first write; omitted or
 	// `false` writes nothing. Needs `bucket:protection_update` on the

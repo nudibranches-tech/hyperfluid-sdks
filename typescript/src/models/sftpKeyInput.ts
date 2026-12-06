@@ -1,7 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
-
+/** Unknown fields are refused: a misspelt field must not be dropped silently. */
 export interface SftpKeyInput {
   /** Shown in the list; the key's own comment when absent. */
   label?: string | null | undefined;

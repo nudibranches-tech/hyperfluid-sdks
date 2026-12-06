@@ -4,10 +4,17 @@
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AccessRequestCreatedLog {
+    /// How it reached the API: `console`, `cli` or `link`. Absent on an event
+    /// written before the channel was recorded.
+    pub channel: Option<String>,
+
     /// `permission`, `approval_rule_change`, ...
     pub kind: String,
 
     pub organization_id: uuid::Uuid,
+
+    /// The request this one extends (a renewal); absent for a first ask.
+    pub parent_request_id: Option<uuid::Uuid>,
 
     pub request_id: uuid::Uuid,
 
@@ -39,8 +46,10 @@ impl AccessRequestCreatedLog {
         summary: impl Into<String>,
     ) -> Self {
         Self {
+            channel: None,
             kind: kind.into(),
             organization_id,
+            parent_request_id: None,
             request_id,
             requester_id,
             required_approvals,
@@ -54,22 +63,26 @@ impl AccessRequestCreatedLog {
 impl crate::models::codec::Decode for AccessRequestCreatedLog {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("kind")?;
-        let field_1 = fields.required("organization_id")?;
-        let field_2 = fields.required("request_id")?;
-        let field_3 = fields.required("requester_id")?;
-        let field_4 = fields.required("required_approvals")?;
-        let field_5 = fields.required("rule_key")?;
-        let field_6 = fields.required("summary")?;
+        let field_0 = fields.optional("channel")?;
+        let field_1 = fields.required("kind")?;
+        let field_2 = fields.required("organization_id")?;
+        let field_3 = fields.optional("parent_request_id")?;
+        let field_4 = fields.required("request_id")?;
+        let field_5 = fields.required("requester_id")?;
+        let field_6 = fields.required("required_approvals")?;
+        let field_7 = fields.required("rule_key")?;
+        let field_8 = fields.required("summary")?;
         let rest = fields.rest()?;
         Ok(Self {
-            kind: field_0,
-            organization_id: field_1,
-            request_id: field_2,
-            requester_id: field_3,
-            required_approvals: field_4,
-            rule_key: field_5,
-            summary: field_6,
+            channel: field_0,
+            kind: field_1,
+            organization_id: field_2,
+            parent_request_id: field_3,
+            request_id: field_4,
+            requester_id: field_5,
+            required_approvals: field_6,
+            rule_key: field_7,
+            summary: field_8,
             extra: rest,
         })
     }
@@ -80,8 +93,10 @@ impl crate::models::codec::Encode for AccessRequestCreatedLog {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "channel", &self.channel)?;
         out.put("kind", &self.kind)?;
         out.put("organization_id", &self.organization_id)?;
+        crate::models::codec::put_some(out, "parent_request_id", &self.parent_request_id)?;
         out.put("request_id", &self.request_id)?;
         out.put("requester_id", &self.requester_id)?;
         out.put("required_approvals", &self.required_approvals)?;

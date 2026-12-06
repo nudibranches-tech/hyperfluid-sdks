@@ -34,6 +34,7 @@ func (a *APIKeys) Create(ctx context.Context, organizationID uuid.UUID, createAP
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/api-keys", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
@@ -67,6 +68,7 @@ func (a *APIKeys) UpdateRateLimits(ctx context.Context, organizationID uuid.UUID
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(setAPIKeyRateLimitsRequest)

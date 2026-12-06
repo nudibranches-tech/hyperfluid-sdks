@@ -14,6 +14,8 @@ from ..models import (
     CountRefRequest,
     CreatePipelineRequestV2,
     CreateRefRequest,
+    OffPeakMode,
+    OffPeakModeLiteral,
     PipelineDetailResponse,
     PipelineResponseData,
     PipelinesPage,
@@ -23,8 +25,14 @@ from ..models import (
     RefreshCredentialsSummary,
     RefStatus,
     RefStatusLiteral,
+    SecretRef,
+    SetPipelineOffPeakRequest,
     TestImapConnectionRequest,
     TestImapConnectionResponse,
+    TestS3ConnectionRequest,
+    TestS3ConnectionResponse,
+    TriggerAt,
+    TriggerAtLiteral,
     UpdatePipelineConfigRequest,
     UpdatePipelineRequest,
     UpdateRefRequest,
@@ -65,6 +73,7 @@ if t.TYPE_CHECKING:
     from ..models import (
         CreatePipelineRequestV2Param,
         CreateRefRequestParam,
+        SecretRefParam,
         UpdatePipelineConfigRequestParam,
         UpdateRefRequestParam,
     )
@@ -205,6 +214,61 @@ class AsyncPipelines(ApiBaseAsync):
             )
         )
         return decode_response(response, TestImapConnectionResponse)
+
+    async def test_s3_connection(
+        self,
+        organization_id: UUID,
+        *,
+        bucket_name: str,
+        credentials_secret: SecretRef | SecretRefParam,
+        endpoint: str,
+        path_style: bool | None | Unset = UNSET,
+        region: str | None | Unset = UNSET,
+        prefix: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TestS3ConnectionResponse:
+        """`POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection`.
+
+        :param bucket_name: Bucket name on the external server.
+        :param endpoint: Base URL of the S3 API, for example `https://s3.example.com`. `https` only unless the console allows insecure endpoints; never a host inside the cluster, a loopback or a link-local address.
+        :param path_style: Address the bucket as `endpoint/bucket` instead of `bucket.endpoint`. Defaults to `true`.
+        :param region: SigV4 signing region. Defaults to `us-east-1`.
+        :param prefix: Prefix to list under. The probe asks for one key at most."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/pipelines/test-s3-connection",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    TestS3ConnectionRequest(
+                        bucket_name=bucket_name,
+                        credentials_secret=credentials_secret,
+                        endpoint=endpoint,
+                        path_style=path_style,
+                        region=region,
+                        prefix=prefix,
+                    ),
+                    TestS3ConnectionRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TestS3ConnectionResponse)
 
     async def retrieve(
         self,
@@ -353,6 +417,53 @@ class AsyncPipelines(ApiBaseAsync):
                     ),
                 },
                 json_body=to_json_value(body, UpdatePipelineConfigRequest),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def update_off_peak(
+        self,
+        organization_id: UUID,
+        pipeline_id: UUID,
+        *,
+        off_peak: OffPeakMode | OffPeakModeLiteral | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Restrict a pipeline to the platform's off-peak windows, or lift the
+        restriction (ADR-0084 D17).
+
+        A separate route rather than a field of the pipeline PATCH: that body is
+        applied as stated, so an omitted field there means "automatic", and a
+        client that only suspends a pipeline must not clear this setting."""
+        await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "pipeline_id": encode_path_param(
+                        "pipeline_id", pipeline_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetPipelineOffPeakRequest(
+                        off_peak=off_peak,
+                    ),
+                    SetPipelineOffPeakRequest,
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -537,13 +648,16 @@ class AsyncPipelines(ApiBaseAsync):
         organization_id: UUID,
         pipeline_id: UUID,
         *,
+        at: TriggerAt | TriggerAtLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """`POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger`."""
+        """`POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger`.
+
+        :param at: `now` (the default) starts the run at once; `offpeak` starts it at the beginning of the next off-peak window, or at once when a window is open or the platform has no off-peak calendar in force."""
         await self._request(
             ApiRequest(
                 method="post",
@@ -556,6 +670,11 @@ class AsyncPipelines(ApiBaseAsync):
                         "pipeline_id", pipeline_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "at": at,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -770,10 +889,14 @@ class AsyncPipelinesWithRawResponse:
         self.test_imap_connection = async_to_raw_response_wrapper(
             resource.test_imap_connection
         )
+        self.test_s3_connection = async_to_raw_response_wrapper(
+            resource.test_s3_connection
+        )
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.delete = async_to_raw_response_wrapper(resource.delete)
         self.update = async_to_raw_response_wrapper(resource.update)
         self.update_config = async_to_raw_response_wrapper(resource.update_config)
+        self.update_off_peak = async_to_raw_response_wrapper(resource.update_off_peak)
         self.refresh_credentials = async_to_raw_response_wrapper(
             resource.refresh_credentials
         )
@@ -934,6 +1057,61 @@ class Pipelines(ApiBaseSync):
         )
         return decode_response(response, TestImapConnectionResponse)
 
+    def test_s3_connection(
+        self,
+        organization_id: UUID,
+        *,
+        bucket_name: str,
+        credentials_secret: SecretRef | SecretRefParam,
+        endpoint: str,
+        path_style: bool | None | Unset = UNSET,
+        region: str | None | Unset = UNSET,
+        prefix: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TestS3ConnectionResponse:
+        """`POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection`.
+
+        :param bucket_name: Bucket name on the external server.
+        :param endpoint: Base URL of the S3 API, for example `https://s3.example.com`. `https` only unless the console allows insecure endpoints; never a host inside the cluster, a loopback or a link-local address.
+        :param path_style: Address the bucket as `endpoint/bucket` instead of `bucket.endpoint`. Defaults to `true`.
+        :param region: SigV4 signing region. Defaults to `us-east-1`.
+        :param prefix: Prefix to list under. The probe asks for one key at most."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/pipelines/test-s3-connection",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    TestS3ConnectionRequest(
+                        bucket_name=bucket_name,
+                        credentials_secret=credentials_secret,
+                        endpoint=endpoint,
+                        path_style=path_style,
+                        region=region,
+                        prefix=prefix,
+                    ),
+                    TestS3ConnectionRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TestS3ConnectionResponse)
+
     def retrieve(
         self,
         organization_id: UUID,
@@ -1081,6 +1259,53 @@ class Pipelines(ApiBaseSync):
                     ),
                 },
                 json_body=to_json_value(body, UpdatePipelineConfigRequest),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def update_off_peak(
+        self,
+        organization_id: UUID,
+        pipeline_id: UUID,
+        *,
+        off_peak: OffPeakMode | OffPeakModeLiteral | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """Restrict a pipeline to the platform's off-peak windows, or lift the
+        restriction (ADR-0084 D17).
+
+        A separate route rather than a field of the pipeline PATCH: that body is
+        applied as stated, so an omitted field there means "automatic", and a
+        client that only suspends a pipeline must not clear this setting."""
+        self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "pipeline_id": encode_path_param(
+                        "pipeline_id", pipeline_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetPipelineOffPeakRequest(
+                        off_peak=off_peak,
+                    ),
+                    SetPipelineOffPeakRequest,
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -1265,13 +1490,16 @@ class Pipelines(ApiBaseSync):
         organization_id: UUID,
         pipeline_id: UUID,
         *,
+        at: TriggerAt | TriggerAtLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """`POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger`."""
+        """`POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger`.
+
+        :param at: `now` (the default) starts the run at once; `offpeak` starts it at the beginning of the next off-peak window, or at once when a window is open or the platform has no off-peak calendar in force."""
         self._request(
             ApiRequest(
                 method="post",
@@ -1284,6 +1512,11 @@ class Pipelines(ApiBaseSync):
                         "pipeline_id", pipeline_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "at": at,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -1498,10 +1731,12 @@ class PipelinesWithRawResponse:
         self.test_imap_connection = to_raw_response_wrapper(
             resource.test_imap_connection
         )
+        self.test_s3_connection = to_raw_response_wrapper(resource.test_s3_connection)
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.delete = to_raw_response_wrapper(resource.delete)
         self.update = to_raw_response_wrapper(resource.update)
         self.update_config = to_raw_response_wrapper(resource.update_config)
+        self.update_off_peak = to_raw_response_wrapper(resource.update_off_peak)
         self.refresh_credentials = to_raw_response_wrapper(resource.refresh_credentials)
         self.count_pipeline_refs = to_raw_response_wrapper(resource.count_pipeline_refs)
         self.resume = to_raw_response_wrapper(resource.resume)

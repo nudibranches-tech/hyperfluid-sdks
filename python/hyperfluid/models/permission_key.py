@@ -207,6 +207,9 @@ class PermissionKey(StrEnum):
     SUPPORT_WRITE = "support:write"
     REQUEST_READ = "request:read"
     REQUEST_WRITE = "request:write"
+    REQUEST_AUDIT = "request:audit"
+    LOG_INVESTIGATION_USE = "log_investigation:use"
+    LOG_INVESTIGATION_PURGE = "log_investigation:purge"
     DOCS_READ = "docs:read"
     DOCS_MANAGE = "docs:manage"
     REGISTRY_PULL = "registry:pull"
@@ -456,6 +459,9 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "support:write",
     "request:read",
     "request:write",
+    "request:audit",
+    "log_investigation:use",
+    "log_investigation:purge",
     "docs:read",
     "docs:manage",
     "registry:pull",

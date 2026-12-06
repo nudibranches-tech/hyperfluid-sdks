@@ -14,9 +14,15 @@ class ApprovalRuleKey(StrEnum):
     FEATURE = "feature"
     QUOTA = "quota"
     LLM_KEY_LIMIT = "llm_key_limit"
+    SERVICE_ACCOUNT = "service_account"
 
 
 ApprovalRuleKeyLiteral: t.TypeAlias = t.Literal[
-    "permission", "permission_sensitive", "feature", "quota", "llm_key_limit"
+    "permission",
+    "permission_sensitive",
+    "feature",
+    "quota",
+    "llm_key_limit",
+    "service_account",
 ]
 """The values of :class:`ApprovalRuleKey`, which arguments take as plain strings too."""

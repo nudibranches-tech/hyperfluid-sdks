@@ -19,6 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -35,8 +36,18 @@ public final class ApprovalView {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> comment = JsonField.missing();
 
+    @JsonProperty("context")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AccessRequestImpact> context = JsonField.missing();
+
+    @JsonProperty("context_recorded")
+    private Boolean contextRecorded;
+
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
+
+    @JsonProperty("id")
+    private UUID id;
 
     @JsonProperty("kind")
     private ApprovalKind kind;
@@ -48,7 +59,10 @@ public final class ApprovalView {
     private ApprovalView(Builder builder) {
         this.approver = builder.approver;
         this.comment = builder.comment;
+        this.context = builder.context;
+        this.contextRecorded = builder.contextRecorded;
         this.createdAt = builder.createdAt;
+        this.id = builder.id;
         this.kind = builder.kind;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -71,7 +85,10 @@ public final class ApprovalView {
         Builder builder = new Builder();
         builder.approver = approver;
         builder.comment = comment;
+        builder.context = context;
+        builder.contextRecorded = contextRecorded;
         builder.createdAt = createdAt;
+        builder.id = id;
         builder.kind = kind;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -96,12 +113,39 @@ public final class ApprovalView {
     }
 
     /**
+     * The {@code context} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AccessRequestImpact> context() {
+        return context.asOptional();
+    }
+
+    /**
+     * A frozen context was recorded with this approval.
+     *
+     * @return the value, never null
+     */
+    public Boolean contextRecorded() {
+        return Utils.required(contextRecorded, "context_recorded");
+    }
+
+    /**
      * The {@code created_at} property.
      *
      * @return the value, never null
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID id() {
+        return Utils.required(id, "id");
     }
 
     /**
@@ -143,14 +187,25 @@ public final class ApprovalView {
         ApprovalView that = (ApprovalView) o;
         return Objects.equals(approver, that.approver)
                 && Objects.equals(comment, that.comment)
+                && Objects.equals(context, that.context)
+                && Objects.equals(contextRecorded, that.contextRecorded)
                 && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(id, that.id)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(approver, comment, createdAt, kind, additionalProperties);
+        return Objects.hash(
+                approver,
+                comment,
+                context,
+                contextRecorded,
+                createdAt,
+                id,
+                kind,
+                additionalProperties);
     }
 
     @Override
@@ -160,8 +215,14 @@ public final class ApprovalView {
                 + approver
                 + ", comment="
                 + comment
+                + ", context="
+                + context
+                + ", contextRecorded="
+                + contextRecorded
                 + ", createdAt="
                 + createdAt
+                + ", id="
+                + id
                 + ", kind="
                 + kind
                 + ", additionalProperties="
@@ -173,7 +234,10 @@ public final class ApprovalView {
     public static final class Builder {
         private PersonView approver;
         private JsonField<String> comment = JsonField.missing();
+        private JsonField<AccessRequestImpact> context = JsonField.missing();
+        private Boolean contextRecorded;
         private OffsetDateTime createdAt;
+        private UUID id;
         private ApprovalKind kind;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -202,6 +266,28 @@ public final class ApprovalView {
         }
 
         /**
+         * The {@code context} property.
+         *
+         * @param context the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder context(AccessRequestImpact context) {
+            this.context = JsonField.ofNullable(context);
+            return this;
+        }
+
+        /**
+         * A frozen context was recorded with this approval.
+         *
+         * @param contextRecorded the value
+         * @return this builder
+         */
+        public Builder contextRecorded(Boolean contextRecorded) {
+            this.contextRecorded = contextRecorded;
+            return this;
+        }
+
+        /**
          * The {@code created_at} property.
          *
          * @param createdAt the value
@@ -209,6 +295,17 @@ public final class ApprovalView {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code id} property.
+         *
+         * @param id the value
+         * @return this builder
+         */
+        public Builder id(UUID id) {
+            this.id = id;
             return this;
         }
 
@@ -265,7 +362,9 @@ public final class ApprovalView {
          */
         public ApprovalView build() {
             Utils.checkRequired(approver, "approver");
+            Utils.checkRequired(contextRecorded, "context_recorded");
             Utils.checkRequired(createdAt, "created_at");
+            Utils.checkRequired(id, "id");
             Utils.checkRequired(kind, "kind");
             return new ApprovalView(this);
         }

@@ -32,6 +32,28 @@ func (a *AccessRequestsApprovalRules) List(ctx context.Context, organizationID u
 	return &out, nil
 }
 
+// ListHistory sends GET /api/v1/organizations/{organization_id}/approval-rules/history.
+//
+// The applied changes of the organization's approval rules, newest first.
+//
+// Each entry says the rule, its count before and after, when it was applied
+// and how many approvals the change carried. Who asked and who approved are
+// named, without an address, only for a caller who holds `organization:update`
+// or `request:audit`; for anyone else those fields are absent. A service
+// account is refused.
+func (a *AccessRequestsApprovalRules) ListHistory(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]ApprovalRuleHistoryEntry, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/approval-rules/history", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	var out []ApprovalRuleHistoryEntry
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // Preset sends POST /api/v1/organizations/{organization_id}/approval-rules/preset.
 //
 // Proposes the recommended approval preset: one `approval_rule_change` request

@@ -1,7 +1,6 @@
 // this file is @generated
 use super::access_request_rejected_log::AccessRequestRejectedLog;
 
-/// An access request was rejected.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventAccessRequestRejectedVariant {

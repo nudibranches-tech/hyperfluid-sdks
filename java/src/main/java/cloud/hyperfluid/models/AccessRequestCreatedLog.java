@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -30,11 +32,19 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AccessRequestCreatedLog {
+    @JsonProperty("channel")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> channel = JsonField.missing();
+
     @JsonProperty("kind")
     private String kind;
 
     @JsonProperty("organization_id")
     private UUID organizationId;
+
+    @JsonProperty("parent_request_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> parentRequestId = JsonField.missing();
 
     @JsonProperty("request_id")
     private UUID requestId;
@@ -56,8 +66,10 @@ public final class AccessRequestCreatedLog {
     private AccessRequestCreatedLog() {}
 
     private AccessRequestCreatedLog(Builder builder) {
+        this.channel = builder.channel;
         this.kind = builder.kind;
         this.organizationId = builder.organizationId;
+        this.parentRequestId = builder.parentRequestId;
         this.requestId = builder.requestId;
         this.requesterId = builder.requesterId;
         this.requiredApprovals = builder.requiredApprovals;
@@ -82,8 +94,10 @@ public final class AccessRequestCreatedLog {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.channel = channel;
         builder.kind = kind;
         builder.organizationId = organizationId;
+        builder.parentRequestId = parentRequestId;
         builder.requestId = requestId;
         builder.requesterId = requesterId;
         builder.requiredApprovals = requiredApprovals;
@@ -91,6 +105,16 @@ public final class AccessRequestCreatedLog {
         builder.summary = summary;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * How it reached the API: <code>console</code>, <code>cli</code> or <code>link</code>. Absent
+     * on an event written before the channel was recorded.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> channel() {
+        return channel.asOptional();
     }
 
     /**
@@ -109,6 +133,15 @@ public final class AccessRequestCreatedLog {
      */
     public UUID organizationId() {
         return Utils.required(organizationId, "organization_id");
+    }
+
+    /**
+     * The request this one extends (a renewal); absent for a first ask.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> parentRequestId() {
+        return parentRequestId.asOptional();
     }
 
     /**
@@ -184,8 +217,10 @@ public final class AccessRequestCreatedLog {
             return false;
         }
         AccessRequestCreatedLog that = (AccessRequestCreatedLog) o;
-        return Objects.equals(kind, that.kind)
+        return Objects.equals(channel, that.channel)
+                && Objects.equals(kind, that.kind)
                 && Objects.equals(organizationId, that.organizationId)
+                && Objects.equals(parentRequestId, that.parentRequestId)
                 && Objects.equals(requestId, that.requestId)
                 && Objects.equals(requesterId, that.requesterId)
                 && Objects.equals(requiredApprovals, that.requiredApprovals)
@@ -197,8 +232,10 @@ public final class AccessRequestCreatedLog {
     @Override
     public int hashCode() {
         return Objects.hash(
+                channel,
                 kind,
                 organizationId,
+                parentRequestId,
                 requestId,
                 requesterId,
                 requiredApprovals,
@@ -210,10 +247,14 @@ public final class AccessRequestCreatedLog {
     @Override
     public String toString() {
         return "AccessRequestCreatedLog{"
-                + "kind="
+                + "channel="
+                + channel
+                + ", kind="
                 + kind
                 + ", organizationId="
                 + organizationId
+                + ", parentRequestId="
+                + parentRequestId
                 + ", requestId="
                 + requestId
                 + ", requesterId="
@@ -231,8 +272,10 @@ public final class AccessRequestCreatedLog {
 
     /** Builds {@link AccessRequestCreatedLog}. */
     public static final class Builder {
+        private JsonField<String> channel = JsonField.missing();
         private String kind;
         private UUID organizationId;
+        private JsonField<UUID> parentRequestId = JsonField.missing();
         private UUID requestId;
         private UUID requesterId;
         private Integer requiredApprovals;
@@ -241,6 +284,18 @@ public final class AccessRequestCreatedLog {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * How it reached the API: <code>console</code>, <code>cli</code> or <code>link</code>.
+         * Absent on an event written before the channel was recorded.
+         *
+         * @param channel the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder channel(String channel) {
+            this.channel = JsonField.ofNullable(channel);
+            return this;
+        }
 
         /**
          * <code>permission</code>, <code>approval_rule_change</code>, ...
@@ -261,6 +316,17 @@ public final class AccessRequestCreatedLog {
          */
         public Builder organizationId(UUID organizationId) {
             this.organizationId = organizationId;
+            return this;
+        }
+
+        /**
+         * The request this one extends (a renewal); absent for a first ask.
+         *
+         * @param parentRequestId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder parentRequestId(UUID parentRequestId) {
+            this.parentRequestId = JsonField.ofNullable(parentRequestId);
             return this;
         }
 

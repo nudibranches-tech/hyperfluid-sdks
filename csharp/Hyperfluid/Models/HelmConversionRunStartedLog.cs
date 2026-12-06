@@ -21,7 +21,7 @@ public sealed partial record HelmConversionRunStartedLog
     public required bool Deliver { get; init; }
 
     /// <summary>
-    /// <c>claudeCode</c> or <c>openCode</c>.
+    /// <c>openCode</c> (<c>claudeCode</c> in entries written before it was retired).
     /// </summary>
     [JsonPropertyName("engine")]
     public required string Engine { get; init; }
@@ -30,9 +30,11 @@ public sealed partial record HelmConversionRunStartedLog
     [JsonPropertyName("harbor_id")]
     public required Guid HarborId { get; init; }
 
-    /// <summary>The <c>inference_key_secret_id</c> property.</summary>
+    /// <summary>
+    /// Absent for a run on a model of the organization's gateway, which holds no key.
+    /// </summary>
     [JsonPropertyName("inference_key_secret_id")]
-    public required Guid InferenceKeySecretId { get; init; }
+    public Guid? InferenceKeySecretId { get; init; }
 
     /// <summary>The <c>repository_id</c> property.</summary>
     [JsonPropertyName("repository_id")]

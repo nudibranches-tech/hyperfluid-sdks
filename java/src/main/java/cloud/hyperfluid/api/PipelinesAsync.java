@@ -11,8 +11,11 @@ import cloud.hyperfluid.models.PipelineResponseData;
 import cloud.hyperfluid.models.PipelinesPage;
 import cloud.hyperfluid.models.Ref;
 import cloud.hyperfluid.models.RefreshCredentialsSummary;
+import cloud.hyperfluid.models.SetPipelineOffPeakRequest;
 import cloud.hyperfluid.models.TestImapConnectionRequest;
 import cloud.hyperfluid.models.TestImapConnectionResponse;
+import cloud.hyperfluid.models.TestS3ConnectionRequest;
+import cloud.hyperfluid.models.TestS3ConnectionResponse;
 import cloud.hyperfluid.models.UpdatePipelineConfigRequest;
 import cloud.hyperfluid.models.UpdatePipelineRequest;
 import cloud.hyperfluid.models.UpdateRefRequest;
@@ -175,6 +178,35 @@ public final class PipelinesAsync {
     }
 
     /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param testS3ConnectionRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<TestS3ConnectionResponse> testS3Connection(
+            final UUID organizationId, final TestS3ConnectionRequest testS3ConnectionRequest) {
+        return testS3Connection(organizationId, testS3ConnectionRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param testS3ConnectionRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TestS3ConnectionResponse> testS3Connection(
+            final UUID organizationId,
+            final TestS3ConnectionRequest testS3ConnectionRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeTestS3Connection(
+                        organizationId, testS3ConnectionRequest, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -295,6 +327,51 @@ public final class PipelinesAsync {
             final RequestOptions requestOptions) {
         return sync.exchangeUpdateConfig(
                         organizationId, pipelineId, updatePipelineConfigRequest, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+     * D17).
+     *
+     * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+     * stated, so an omitted field there means "automatic", and a client that only suspends a
+     * pipeline must not clear this setting.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param setPipelineOffPeakRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateOffPeak(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineOffPeakRequest setPipelineOffPeakRequest) {
+        return updateOffPeak(
+                organizationId, pipelineId, setPipelineOffPeakRequest, RequestOptions.none());
+    }
+
+    /**
+     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+     * D17).
+     *
+     * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+     * stated, so an omitted field there means "automatic", and a client that only suspends a
+     * pipeline must not clear this setting.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param setPipelineOffPeakRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateOffPeak(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateOffPeak(
+                        organizationId, pipelineId, setPipelineOffPeakRequest, requestOptions)
                 .sendAsync();
     }
 
@@ -466,7 +543,23 @@ public final class PipelinesAsync {
      * @return the response body, once received
      */
     public CompletableFuture<Void> trigger(final UUID organizationId, final UUID pipelineId) {
-        return trigger(organizationId, pipelineId, RequestOptions.none());
+        return trigger(
+                organizationId, pipelineId, PipelinesTriggerOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> trigger(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final PipelinesTriggerOptions options) {
+        return trigger(organizationId, pipelineId, options, RequestOptions.none());
     }
 
     /**
@@ -479,7 +572,25 @@ public final class PipelinesAsync {
      */
     public CompletableFuture<Void> trigger(
             final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        return sync.exchangeTrigger(organizationId, pipelineId, requestOptions).sendAsync();
+        return trigger(organizationId, pipelineId, PipelinesTriggerOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> trigger(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final PipelinesTriggerOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeTrigger(organizationId, pipelineId, options, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -754,6 +865,35 @@ public final class PipelinesAsync {
         }
 
         /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param testS3ConnectionRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TestS3ConnectionResponse>> testS3Connection(
+                final UUID organizationId, final TestS3ConnectionRequest testS3ConnectionRequest) {
+            return testS3Connection(organizationId, testS3ConnectionRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param testS3ConnectionRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TestS3ConnectionResponse>> testS3Connection(
+                final UUID organizationId,
+                final TestS3ConnectionRequest testS3ConnectionRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeTestS3Connection(
+                            organizationId, testS3ConnectionRequest, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -879,6 +1019,51 @@ public final class PipelinesAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeUpdateConfig(
                             organizationId, pipelineId, updatePipelineConfigRequest, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+         * D17).
+         *
+         * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+         * stated, so an omitted field there means "automatic", and a client that only suspends a
+         * pipeline must not clear this setting.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param setPipelineOffPeakRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateOffPeak(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final SetPipelineOffPeakRequest setPipelineOffPeakRequest) {
+            return updateOffPeak(
+                    organizationId, pipelineId, setPipelineOffPeakRequest, RequestOptions.none());
+        }
+
+        /**
+         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+         * D17).
+         *
+         * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+         * stated, so an omitted field there means "automatic", and a client that only suspends a
+         * pipeline must not clear this setting.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param setPipelineOffPeakRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateOffPeak(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateOffPeak(
+                            organizationId, pipelineId, setPipelineOffPeakRequest, requestOptions)
                     .sendRawAsync();
         }
 
@@ -1062,7 +1247,26 @@ public final class PipelinesAsync {
          */
         public CompletableFuture<ApiResponse<Void>> trigger(
                 final UUID organizationId, final UUID pipelineId) {
-            return trigger(organizationId, pipelineId, RequestOptions.none());
+            return trigger(
+                    organizationId,
+                    pipelineId,
+                    PipelinesTriggerOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> trigger(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final PipelinesTriggerOptions options) {
+            return trigger(organizationId, pipelineId, options, RequestOptions.none());
         }
 
         /**
@@ -1077,7 +1281,26 @@ public final class PipelinesAsync {
                 final UUID organizationId,
                 final UUID pipelineId,
                 final RequestOptions requestOptions) {
-            return sync.exchangeTrigger(organizationId, pipelineId, requestOptions).sendRawAsync();
+            return trigger(
+                    organizationId, pipelineId, PipelinesTriggerOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> trigger(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final PipelinesTriggerOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeTrigger(organizationId, pipelineId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

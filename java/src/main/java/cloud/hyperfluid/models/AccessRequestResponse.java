@@ -31,14 +31,48 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AccessRequestResponse {
+    @JsonProperty("applied_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> appliedAt = JsonField.missing();
+
+    @JsonProperty("applied_effect")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AppliedEffect> appliedEffect = JsonField.missing();
+
     @JsonProperty("approvals")
     private List<ApprovalView> approvals;
+
+    @JsonProperty("approvals_count")
+    private Integer approvalsCount;
+
+    @JsonProperty("approver_names")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<PersonRef>> approverNames = JsonField.missing();
+
+    @JsonProperty("asked_payload")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<RequestPayload> askedPayload = JsonField.missing();
 
     @JsonProperty("can_cancel")
     private Boolean canCancel;
 
     @JsonProperty("can_decide")
     private Boolean canDecide;
+
+    @JsonProperty("can_narrow")
+    private Boolean canNarrow;
+
+    @JsonProperty("can_relinquish")
+    private Boolean canRelinquish;
+
+    @JsonProperty("can_remind")
+    private Boolean canRemind;
+
+    @JsonProperty("can_renew")
+    private Boolean canRenew;
+
+    @JsonProperty("channel")
+    private RequestChannel channel;
 
     @JsonProperty("closure")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -50,6 +84,10 @@ public final class AccessRequestResponse {
     @JsonProperty("decided_at")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> decidedAt = JsonField.missing();
+
+    @JsonProperty("decided_by")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PersonRef> decidedBy = JsonField.missing();
 
     @JsonProperty("decided_by_platform")
     private Boolean decidedByPlatform;
@@ -64,8 +102,15 @@ public final class AccessRequestResponse {
     @JsonProperty("folded")
     private Boolean folded;
 
+    @JsonProperty("grant_expires_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> grantExpiresAt = JsonField.missing();
+
     @JsonProperty("id")
     private UUID id;
+
+    @JsonProperty("invalidated_approvals")
+    private List<InvalidatedApprovalView> invalidatedApprovals;
 
     @JsonProperty("justification")
     private String justification;
@@ -83,8 +128,22 @@ public final class AccessRequestResponse {
     @JsonProperty("organization_id")
     private UUID organizationId;
 
+    @JsonProperty("origin_path")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> originPath = JsonField.missing();
+
+    @JsonProperty("parent_request_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> parentRequestId = JsonField.missing();
+
     @JsonProperty("payload")
     private RequestPayload payload;
+
+    @JsonProperty("platform_second_approver")
+    private Boolean platformSecondApprover;
+
+    @JsonProperty("read_only")
+    private Boolean readOnly;
 
     @JsonProperty("rejection_reason")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -103,8 +162,22 @@ public final class AccessRequestResponse {
     @JsonProperty("rule_key")
     private ApprovalRuleKey ruleKey;
 
+    @JsonProperty("self_endorsed")
+    private Boolean selfEndorsed;
+
     @JsonProperty("state")
     private RequestState state;
+
+    @JsonProperty("suggestion")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PermissionRequest> suggestion = JsonField.missing();
+
+    @JsonProperty("superseded_by")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> supersededBy = JsonField.missing();
+
+    @JsonProperty("untrusted_text")
+    private UntrustedText untrustedText;
 
     @JsonProperty("updated_at")
     private OffsetDateTime updatedAt;
@@ -114,29 +187,50 @@ public final class AccessRequestResponse {
     private AccessRequestResponse() {}
 
     private AccessRequestResponse(Builder builder) {
+        this.appliedAt = builder.appliedAt;
+        this.appliedEffect = builder.appliedEffect;
         this.approvals = Utils.copyList(builder.approvals);
+        this.approvalsCount = builder.approvalsCount;
+        this.approverNames = builder.approverNames.map(Utils::copyList);
+        this.askedPayload = builder.askedPayload;
         this.canCancel = builder.canCancel;
         this.canDecide = builder.canDecide;
+        this.canNarrow = builder.canNarrow;
+        this.canRelinquish = builder.canRelinquish;
+        this.canRemind = builder.canRemind;
+        this.canRenew = builder.canRenew;
+        this.channel = builder.channel;
         this.closure = builder.closure;
         this.createdAt = builder.createdAt;
         this.decidedAt = builder.decidedAt;
+        this.decidedBy = builder.decidedBy;
         this.decidedByPlatform = builder.decidedByPlatform;
         this.escalatedAt = builder.escalatedAt;
         this.expiresAt = builder.expiresAt;
         this.folded = builder.folded;
+        this.grantExpiresAt = builder.grantExpiresAt;
         this.id = builder.id;
+        this.invalidatedApprovals = Utils.copyList(builder.invalidatedApprovals);
         this.justification = builder.justification;
         this.kind = builder.kind;
         this.lastError = builder.lastError;
         this.needsPlatform = builder.needsPlatform;
         this.organizationId = builder.organizationId;
+        this.originPath = builder.originPath;
+        this.parentRequestId = builder.parentRequestId;
         this.payload = builder.payload;
+        this.platformSecondApprover = builder.platformSecondApprover;
+        this.readOnly = builder.readOnly;
         this.rejectionReason = builder.rejectionReason;
         this.requester = builder.requester;
         this.requiredApprovals = builder.requiredApprovals;
         this.result = builder.result.map(Utils::copyMap);
         this.ruleKey = builder.ruleKey;
+        this.selfEndorsed = builder.selfEndorsed;
         this.state = builder.state;
+        this.suggestion = builder.suggestion;
+        this.supersededBy = builder.supersededBy;
+        this.untrustedText = builder.untrustedText;
         this.updatedAt = builder.updatedAt;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -157,41 +251,111 @@ public final class AccessRequestResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.appliedAt = appliedAt;
+        builder.appliedEffect = appliedEffect;
         builder.approvals = Utils.mutableList(approvals);
+        builder.approvalsCount = approvalsCount;
+        builder.approverNames = approverNames.map(Utils::mutableList);
+        builder.askedPayload = askedPayload;
         builder.canCancel = canCancel;
         builder.canDecide = canDecide;
+        builder.canNarrow = canNarrow;
+        builder.canRelinquish = canRelinquish;
+        builder.canRemind = canRemind;
+        builder.canRenew = canRenew;
+        builder.channel = channel;
         builder.closure = closure;
         builder.createdAt = createdAt;
         builder.decidedAt = decidedAt;
+        builder.decidedBy = decidedBy;
         builder.decidedByPlatform = decidedByPlatform;
         builder.escalatedAt = escalatedAt;
         builder.expiresAt = expiresAt;
         builder.folded = folded;
+        builder.grantExpiresAt = grantExpiresAt;
         builder.id = id;
+        builder.invalidatedApprovals = Utils.mutableList(invalidatedApprovals);
         builder.justification = justification;
         builder.kind = kind;
         builder.lastError = lastError;
         builder.needsPlatform = needsPlatform;
         builder.organizationId = organizationId;
+        builder.originPath = originPath;
+        builder.parentRequestId = parentRequestId;
         builder.payload = payload;
+        builder.platformSecondApprover = platformSecondApprover;
+        builder.readOnly = readOnly;
         builder.rejectionReason = rejectionReason;
         builder.requester = requester;
         builder.requiredApprovals = requiredApprovals;
         builder.result = result.map(Utils::mutableMap);
         builder.ruleKey = ruleKey;
+        builder.selfEndorsed = selfEndorsed;
         builder.state = state;
+        builder.suggestion = suggestion;
+        builder.supersededBy = supersededBy;
+        builder.untrustedText = untrustedText;
         builder.updatedAt = updatedAt;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The {@code approvals} property.
+     * When it was applied.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> appliedAt() {
+        return appliedAt.asOptional();
+    }
+
+    /**
+     * The {@code applied_effect} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AppliedEffect> appliedEffect() {
+        return appliedEffect.asOptional();
+    }
+
+    /**
+     * Who approved, with their addresses. Empty when the caller is the requester: they get <code>
+     * approvals_count</code>, and <code>approver_names</code> where the organization lets them see
+     * names, never an address.
      *
      * @return the value, never null
      */
     public List<ApprovalView> approvals() {
         return Utils.required(approvals, "approvals");
+    }
+
+    /**
+     * Approvals recorded so far, for every reader.
+     *
+     * @return the value, never null
+     */
+    public Integer approvalsCount() {
+        return Utils.required(approvalsCount, "approvals_count");
+    }
+
+    /**
+     * The approvers who approved, by name and without an address. Only for the requester, only for
+     * ordinary access on an environment (or the whole organization) they can read, and only when
+     * the organization lets requesters see names.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<PersonRef>> approverNames() {
+        return approverNames.asOptional();
+    }
+
+    /**
+     * The {@code asked_payload} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<RequestPayload> askedPayload() {
+        return askedPayload.asOptional();
     }
 
     /**
@@ -210,6 +374,56 @@ public final class AccessRequestResponse {
      */
     public Boolean canDecide() {
         return Utils.required(canDecide, "can_decide");
+    }
+
+    /**
+     * The caller may approve it for less than was asked.
+     *
+     * @return the value, never null
+     */
+    public Boolean canNarrow() {
+        return Utils.required(canNarrow, "can_narrow");
+    }
+
+    /**
+     * The caller may give back the access this request, or a renewal chained to it, wrote and that
+     * nobody extended since (<code>POST .../relinquish</code>).
+     *
+     * @return the value, never null
+     */
+    public Boolean canRelinquish() {
+        return Utils.required(canRelinquish, "can_relinquish");
+    }
+
+    /**
+     * The caller opened it, it still waits on the organization's approvers, and a reminder is due:
+     * a day after it was opened, then a day after each reminder. The daily cap across requests is
+     * checked when reminding.
+     *
+     * @return the value, never null
+     */
+    public Boolean canRemind() {
+        return Utils.required(canRemind, "can_remind");
+    }
+
+    /**
+     * The caller opened it, it was applied with an end, and a renewal may be asked: a new request
+     * linked to this one (<code>POST .../renew</code>). The slot's extension cap is checked when
+     * asking.
+     *
+     * @return the value, never null
+     */
+    public Boolean canRenew() {
+        return Utils.required(canRenew, "can_renew");
+    }
+
+    /**
+     * The {@code channel} property.
+     *
+     * @return the value, never null
+     */
+    public RequestChannel channel() {
+        return Utils.required(channel, "channel");
     }
 
     /**
@@ -237,6 +451,15 @@ public final class AccessRequestResponse {
      */
     public Optional<OffsetDateTime> decidedAt() {
         return decidedAt.asOptional();
+    }
+
+    /**
+     * The {@code decided_by} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PersonRef> decidedBy() {
+        return decidedBy.asOptional();
     }
 
     /**
@@ -277,12 +500,33 @@ public final class AccessRequestResponse {
     }
 
     /**
+     * When the grant the request wrote or lengthened ends, as stored when it was applied. Absent
+     * for a grant with no end, for a request that wrote no grant, and for one applied before the
+     * end was recorded.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> grantExpiresAt() {
+        return grantExpiresAt.asOptional();
+    }
+
+    /**
      * The {@code id} property.
      *
      * @return the value, never null
      */
     public UUID id() {
         return Utils.required(id, "id");
+    }
+
+    /**
+     * The approvals that stopped counting (a narrowing, a loss of access, a member who left), by
+     * name. Empty for the requester.
+     *
+     * @return the value, never null
+     */
+    public List<InvalidatedApprovalView> invalidatedApprovals() {
+        return Utils.required(invalidatedApprovals, "invalidated_approvals");
     }
 
     /**
@@ -332,12 +576,51 @@ public final class AccessRequestResponse {
     }
 
     /**
+     * The console path it was asked from, harbor-relative.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> originPath() {
+        return originPath.asOptional();
+    }
+
+    /**
+     * The request this one extends (a renewal).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> parentRequestId() {
+        return parentRequestId.asOptional();
+    }
+
+    /**
      * The {@code payload} property.
      *
      * @return the value, never null
      */
     public RequestPayload payload() {
         return Utils.required(payload, "payload");
+    }
+
+    /**
+     * The organization had fewer than two members who could approve it, so the platform team counts
+     * as its second approver: the organization's approvals stop one short of <code>
+     * required_approvals</code> and the platform team decides next.
+     *
+     * @return the value, never null
+     */
+    public Boolean platformSecondApprover() {
+        return Utils.required(platformSecondApprover, "platform_second_approver");
+    }
+
+    /**
+     * The caller reads it as an auditor (<code>request:audit</code>), not as a party: every <code>
+     * can_*</code> is false and nothing in it can be acted on.
+     *
+     * @return the value, never null
+     */
+    public Boolean readOnly() {
+        return Utils.required(readOnly, "read_only");
     }
 
     /**
@@ -388,12 +671,49 @@ public final class AccessRequestResponse {
     }
 
     /**
+     * An approval on the request was given by the requester themselves.
+     *
+     * @return the value, never null
+     */
+    public Boolean selfEndorsed() {
+        return Utils.required(selfEndorsed, "self_endorsed");
+    }
+
+    /**
      * The {@code state} property.
      *
      * @return the value, never null
      */
     public RequestState state() {
         return Utils.required(state, "state");
+    }
+
+    /**
+     * The {@code suggestion} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PermissionRequest> suggestion() {
+        return suggestion.asOptional();
+    }
+
+    /**
+     * The request that replaced this one: it closed <code>cancelled</code> when the requester asked
+     * again with other terms.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> supersededBy() {
+        return supersededBy.asOptional();
+    }
+
+    /**
+     * The {@code untrusted_text} property.
+     *
+     * @return the value, never null
+     */
+    public UntrustedText untrustedText() {
+        return Utils.required(untrustedText, "untrusted_text");
     }
 
     /**
@@ -433,29 +753,50 @@ public final class AccessRequestResponse {
             return false;
         }
         AccessRequestResponse that = (AccessRequestResponse) o;
-        return Objects.equals(approvals, that.approvals)
+        return Objects.equals(appliedAt, that.appliedAt)
+                && Objects.equals(appliedEffect, that.appliedEffect)
+                && Objects.equals(approvals, that.approvals)
+                && Objects.equals(approvalsCount, that.approvalsCount)
+                && Objects.equals(approverNames, that.approverNames)
+                && Objects.equals(askedPayload, that.askedPayload)
                 && Objects.equals(canCancel, that.canCancel)
                 && Objects.equals(canDecide, that.canDecide)
+                && Objects.equals(canNarrow, that.canNarrow)
+                && Objects.equals(canRelinquish, that.canRelinquish)
+                && Objects.equals(canRemind, that.canRemind)
+                && Objects.equals(canRenew, that.canRenew)
+                && Objects.equals(channel, that.channel)
                 && Objects.equals(closure, that.closure)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(decidedAt, that.decidedAt)
+                && Objects.equals(decidedBy, that.decidedBy)
                 && Objects.equals(decidedByPlatform, that.decidedByPlatform)
                 && Objects.equals(escalatedAt, that.escalatedAt)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(folded, that.folded)
+                && Objects.equals(grantExpiresAt, that.grantExpiresAt)
                 && Objects.equals(id, that.id)
+                && Objects.equals(invalidatedApprovals, that.invalidatedApprovals)
                 && Objects.equals(justification, that.justification)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(lastError, that.lastError)
                 && Objects.equals(needsPlatform, that.needsPlatform)
                 && Objects.equals(organizationId, that.organizationId)
+                && Objects.equals(originPath, that.originPath)
+                && Objects.equals(parentRequestId, that.parentRequestId)
                 && Objects.equals(payload, that.payload)
+                && Objects.equals(platformSecondApprover, that.platformSecondApprover)
+                && Objects.equals(readOnly, that.readOnly)
                 && Objects.equals(rejectionReason, that.rejectionReason)
                 && Objects.equals(requester, that.requester)
                 && Objects.equals(requiredApprovals, that.requiredApprovals)
                 && Objects.equals(result, that.result)
                 && Objects.equals(ruleKey, that.ruleKey)
+                && Objects.equals(selfEndorsed, that.selfEndorsed)
                 && Objects.equals(state, that.state)
+                && Objects.equals(suggestion, that.suggestion)
+                && Objects.equals(supersededBy, that.supersededBy)
+                && Objects.equals(untrustedText, that.untrustedText)
                 && Objects.equals(updatedAt, that.updatedAt)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -463,29 +804,50 @@ public final class AccessRequestResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                appliedAt,
+                appliedEffect,
                 approvals,
+                approvalsCount,
+                approverNames,
+                askedPayload,
                 canCancel,
                 canDecide,
+                canNarrow,
+                canRelinquish,
+                canRemind,
+                canRenew,
+                channel,
                 closure,
                 createdAt,
                 decidedAt,
+                decidedBy,
                 decidedByPlatform,
                 escalatedAt,
                 expiresAt,
                 folded,
+                grantExpiresAt,
                 id,
+                invalidatedApprovals,
                 justification,
                 kind,
                 lastError,
                 needsPlatform,
                 organizationId,
+                originPath,
+                parentRequestId,
                 payload,
+                platformSecondApprover,
+                readOnly,
                 rejectionReason,
                 requester,
                 requiredApprovals,
                 result,
                 ruleKey,
+                selfEndorsed,
                 state,
+                suggestion,
+                supersededBy,
+                untrustedText,
                 updatedAt,
                 additionalProperties);
     }
@@ -493,18 +855,40 @@ public final class AccessRequestResponse {
     @Override
     public String toString() {
         return "AccessRequestResponse{"
-                + "approvals="
+                + "appliedAt="
+                + appliedAt
+                + ", appliedEffect="
+                + appliedEffect
+                + ", approvals="
                 + approvals
+                + ", approvalsCount="
+                + approvalsCount
+                + ", approverNames="
+                + approverNames
+                + ", askedPayload="
+                + askedPayload
                 + ", canCancel="
                 + canCancel
                 + ", canDecide="
                 + canDecide
+                + ", canNarrow="
+                + canNarrow
+                + ", canRelinquish="
+                + canRelinquish
+                + ", canRemind="
+                + canRemind
+                + ", canRenew="
+                + canRenew
+                + ", channel="
+                + channel
                 + ", closure="
                 + closure
                 + ", createdAt="
                 + createdAt
                 + ", decidedAt="
                 + decidedAt
+                + ", decidedBy="
+                + decidedBy
                 + ", decidedByPlatform="
                 + decidedByPlatform
                 + ", escalatedAt="
@@ -513,8 +897,12 @@ public final class AccessRequestResponse {
                 + expiresAt
                 + ", folded="
                 + folded
+                + ", grantExpiresAt="
+                + grantExpiresAt
                 + ", id="
                 + id
+                + ", invalidatedApprovals="
+                + invalidatedApprovals
                 + ", justification="
                 + justification
                 + ", kind="
@@ -525,8 +913,16 @@ public final class AccessRequestResponse {
                 + needsPlatform
                 + ", organizationId="
                 + organizationId
+                + ", originPath="
+                + originPath
+                + ", parentRequestId="
+                + parentRequestId
                 + ", payload="
                 + payload
+                + ", platformSecondApprover="
+                + platformSecondApprover
+                + ", readOnly="
+                + readOnly
                 + ", rejectionReason="
                 + rejectionReason
                 + ", requester="
@@ -537,8 +933,16 @@ public final class AccessRequestResponse {
                 + result
                 + ", ruleKey="
                 + ruleKey
+                + ", selfEndorsed="
+                + selfEndorsed
                 + ", state="
                 + state
+                + ", suggestion="
+                + suggestion
+                + ", supersededBy="
+                + supersededBy
+                + ", untrustedText="
+                + untrustedText
                 + ", updatedAt="
                 + updatedAt
                 + ", additionalProperties="
@@ -548,36 +952,81 @@ public final class AccessRequestResponse {
 
     /** Builds {@link AccessRequestResponse}. */
     public static final class Builder {
+        private JsonField<OffsetDateTime> appliedAt = JsonField.missing();
+        private JsonField<AppliedEffect> appliedEffect = JsonField.missing();
         private List<ApprovalView> approvals;
+        private Integer approvalsCount;
+        private JsonField<List<PersonRef>> approverNames = JsonField.missing();
+        private JsonField<RequestPayload> askedPayload = JsonField.missing();
         private Boolean canCancel;
         private Boolean canDecide;
+        private Boolean canNarrow;
+        private Boolean canRelinquish;
+        private Boolean canRemind;
+        private Boolean canRenew;
+        private RequestChannel channel;
         private JsonField<RequestClosure> closure = JsonField.missing();
         private OffsetDateTime createdAt;
         private JsonField<OffsetDateTime> decidedAt = JsonField.missing();
+        private JsonField<PersonRef> decidedBy = JsonField.missing();
         private Boolean decidedByPlatform;
         private JsonField<OffsetDateTime> escalatedAt = JsonField.missing();
         private OffsetDateTime expiresAt;
         private Boolean folded;
+        private JsonField<OffsetDateTime> grantExpiresAt = JsonField.missing();
         private UUID id;
+        private List<InvalidatedApprovalView> invalidatedApprovals;
         private String justification;
         private RequestKind kind;
         private JsonField<String> lastError = JsonField.missing();
         private Boolean needsPlatform;
         private UUID organizationId;
+        private JsonField<String> originPath = JsonField.missing();
+        private JsonField<UUID> parentRequestId = JsonField.missing();
         private RequestPayload payload;
+        private Boolean platformSecondApprover;
+        private Boolean readOnly;
         private JsonField<String> rejectionReason = JsonField.missing();
         private PersonView requester;
         private Integer requiredApprovals;
         private JsonField<Map<String, Object>> result = JsonField.missing();
         private ApprovalRuleKey ruleKey;
+        private Boolean selfEndorsed;
         private RequestState state;
+        private JsonField<PermissionRequest> suggestion = JsonField.missing();
+        private JsonField<UUID> supersededBy = JsonField.missing();
+        private UntrustedText untrustedText;
         private OffsetDateTime updatedAt;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The {@code approvals} property.
+         * When it was applied.
+         *
+         * @param appliedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder appliedAt(OffsetDateTime appliedAt) {
+            this.appliedAt = JsonField.ofNullable(appliedAt);
+            return this;
+        }
+
+        /**
+         * The {@code applied_effect} property.
+         *
+         * @param appliedEffect the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder appliedEffect(AppliedEffect appliedEffect) {
+            this.appliedEffect = JsonField.ofNullable(appliedEffect);
+            return this;
+        }
+
+        /**
+         * Who approved, with their addresses. Empty when the caller is the requester: they get
+         * <code>approvals_count</code>, and <code>approver_names</code> where the organization lets
+         * them see names, never an address.
          *
          * @param approvals the value
          * @return this builder
@@ -602,6 +1051,57 @@ public final class AccessRequestResponse {
         }
 
         /**
+         * Approvals recorded so far, for every reader.
+         *
+         * @param approvalsCount the value
+         * @return this builder
+         */
+        public Builder approvalsCount(Integer approvalsCount) {
+            this.approvalsCount = approvalsCount;
+            return this;
+        }
+
+        /**
+         * The approvers who approved, by name and without an address. Only for the requester, only
+         * for ordinary access on an environment (or the whole organization) they can read, and only
+         * when the organization lets requesters see names.
+         *
+         * @param approverNames the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder approverNames(List<PersonRef> approverNames) {
+            this.approverNames = JsonField.ofNullable(Utils.mutableList(approverNames));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code approver_names}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addApproverNamesItem(PersonRef item) {
+            List<PersonRef> items = this.approverNames.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.approverNames = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code asked_payload} property.
+         *
+         * @param askedPayload the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder askedPayload(RequestPayload askedPayload) {
+            this.askedPayload = JsonField.ofNullable(askedPayload);
+            return this;
+        }
+
+        /**
          * The caller opened it and it still awaits a decision.
          *
          * @param canCancel the value
@@ -620,6 +1120,66 @@ public final class AccessRequestResponse {
          */
         public Builder canDecide(Boolean canDecide) {
             this.canDecide = canDecide;
+            return this;
+        }
+
+        /**
+         * The caller may approve it for less than was asked.
+         *
+         * @param canNarrow the value
+         * @return this builder
+         */
+        public Builder canNarrow(Boolean canNarrow) {
+            this.canNarrow = canNarrow;
+            return this;
+        }
+
+        /**
+         * The caller may give back the access this request, or a renewal chained to it, wrote and
+         * that nobody extended since (<code>POST .../relinquish</code>).
+         *
+         * @param canRelinquish the value
+         * @return this builder
+         */
+        public Builder canRelinquish(Boolean canRelinquish) {
+            this.canRelinquish = canRelinquish;
+            return this;
+        }
+
+        /**
+         * The caller opened it, it still waits on the organization's approvers, and a reminder is
+         * due: a day after it was opened, then a day after each reminder. The daily cap across
+         * requests is checked when reminding.
+         *
+         * @param canRemind the value
+         * @return this builder
+         */
+        public Builder canRemind(Boolean canRemind) {
+            this.canRemind = canRemind;
+            return this;
+        }
+
+        /**
+         * The caller opened it, it was applied with an end, and a renewal may be asked: a new
+         * request linked to this one (<code>POST .../renew</code>). The slot's extension cap is
+         * checked when asking.
+         *
+         * @param canRenew the value
+         * @return this builder
+         */
+        public Builder canRenew(Boolean canRenew) {
+            this.canRenew = canRenew;
+            return this;
+        }
+
+        /**
+         * The {@code channel} property.
+         *
+         * @param channel the value
+         * @return this builder
+         */
+        public Builder channel(RequestChannel channel) {
+            this.channel = channel;
             return this;
         }
 
@@ -653,6 +1213,17 @@ public final class AccessRequestResponse {
          */
         public Builder decidedAt(OffsetDateTime decidedAt) {
             this.decidedAt = JsonField.ofNullable(decidedAt);
+            return this;
+        }
+
+        /**
+         * The {@code decided_by} property.
+         *
+         * @param decidedBy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decidedBy(PersonRef decidedBy) {
+            this.decidedBy = JsonField.ofNullable(decidedBy);
             return this;
         }
 
@@ -702,6 +1273,19 @@ public final class AccessRequestResponse {
         }
 
         /**
+         * When the grant the request wrote or lengthened ends, as stored when it was applied.
+         * Absent for a grant with no end, for a request that wrote no grant, and for one applied
+         * before the end was recorded.
+         *
+         * @param grantExpiresAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder grantExpiresAt(OffsetDateTime grantExpiresAt) {
+            this.grantExpiresAt = JsonField.ofNullable(grantExpiresAt);
+            return this;
+        }
+
+        /**
          * The {@code id} property.
          *
          * @param id the value
@@ -709,6 +1293,32 @@ public final class AccessRequestResponse {
          */
         public Builder id(UUID id) {
             this.id = id;
+            return this;
+        }
+
+        /**
+         * The approvals that stopped counting (a narrowing, a loss of access, a member who left),
+         * by name. Empty for the requester.
+         *
+         * @param invalidatedApprovals the value
+         * @return this builder
+         */
+        public Builder invalidatedApprovals(List<InvalidatedApprovalView> invalidatedApprovals) {
+            this.invalidatedApprovals = Utils.mutableList(invalidatedApprovals);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code invalidated_approvals}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addInvalidatedApprovalsItem(InvalidatedApprovalView item) {
+            if (this.invalidatedApprovals == null) {
+                this.invalidatedApprovals = new ArrayList<>();
+            }
+            this.invalidatedApprovals.add(item);
             return this;
         }
 
@@ -769,6 +1379,28 @@ public final class AccessRequestResponse {
         }
 
         /**
+         * The console path it was asked from, harbor-relative.
+         *
+         * @param originPath the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder originPath(String originPath) {
+            this.originPath = JsonField.ofNullable(originPath);
+            return this;
+        }
+
+        /**
+         * The request this one extends (a renewal).
+         *
+         * @param parentRequestId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder parentRequestId(UUID parentRequestId) {
+            this.parentRequestId = JsonField.ofNullable(parentRequestId);
+            return this;
+        }
+
+        /**
          * The {@code payload} property.
          *
          * @param payload the value
@@ -776,6 +1408,31 @@ public final class AccessRequestResponse {
          */
         public Builder payload(RequestPayload payload) {
             this.payload = payload;
+            return this;
+        }
+
+        /**
+         * The organization had fewer than two members who could approve it, so the platform team
+         * counts as its second approver: the organization's approvals stop one short of <code>
+         * required_approvals</code> and the platform team decides next.
+         *
+         * @param platformSecondApprover the value
+         * @return this builder
+         */
+        public Builder platformSecondApprover(Boolean platformSecondApprover) {
+            this.platformSecondApprover = platformSecondApprover;
+            return this;
+        }
+
+        /**
+         * The caller reads it as an auditor (<code>request:audit</code>), not as a party: every
+         * <code>can_*</code> is false and nothing in it can be acted on.
+         *
+         * @param readOnly the value
+         * @return this builder
+         */
+        public Builder readOnly(Boolean readOnly) {
+            this.readOnly = readOnly;
             return this;
         }
 
@@ -854,6 +1511,17 @@ public final class AccessRequestResponse {
         }
 
         /**
+         * An approval on the request was given by the requester themselves.
+         *
+         * @param selfEndorsed the value
+         * @return this builder
+         */
+        public Builder selfEndorsed(Boolean selfEndorsed) {
+            this.selfEndorsed = selfEndorsed;
+            return this;
+        }
+
+        /**
          * The {@code state} property.
          *
          * @param state the value
@@ -861,6 +1529,40 @@ public final class AccessRequestResponse {
          */
         public Builder state(RequestState state) {
             this.state = state;
+            return this;
+        }
+
+        /**
+         * The {@code suggestion} property.
+         *
+         * @param suggestion the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder suggestion(PermissionRequest suggestion) {
+            this.suggestion = JsonField.ofNullable(suggestion);
+            return this;
+        }
+
+        /**
+         * The request that replaced this one: it closed <code>cancelled</code> when the requester
+         * asked again with other terms.
+         *
+         * @param supersededBy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder supersededBy(UUID supersededBy) {
+            this.supersededBy = JsonField.ofNullable(supersededBy);
+            return this;
+        }
+
+        /**
+         * The {@code untrusted_text} property.
+         *
+         * @param untrustedText the value
+         * @return this builder
+         */
+        public Builder untrustedText(UntrustedText untrustedText) {
+            this.untrustedText = untrustedText;
             return this;
         }
 
@@ -917,22 +1619,33 @@ public final class AccessRequestResponse {
          */
         public AccessRequestResponse build() {
             Utils.checkRequired(approvals, "approvals");
+            Utils.checkRequired(approvalsCount, "approvals_count");
             Utils.checkRequired(canCancel, "can_cancel");
             Utils.checkRequired(canDecide, "can_decide");
+            Utils.checkRequired(canNarrow, "can_narrow");
+            Utils.checkRequired(canRelinquish, "can_relinquish");
+            Utils.checkRequired(canRemind, "can_remind");
+            Utils.checkRequired(canRenew, "can_renew");
+            Utils.checkRequired(channel, "channel");
             Utils.checkRequired(createdAt, "created_at");
             Utils.checkRequired(decidedByPlatform, "decided_by_platform");
             Utils.checkRequired(expiresAt, "expires_at");
             Utils.checkRequired(folded, "folded");
             Utils.checkRequired(id, "id");
+            Utils.checkRequired(invalidatedApprovals, "invalidated_approvals");
             Utils.checkRequired(justification, "justification");
             Utils.checkRequired(kind, "kind");
             Utils.checkRequired(needsPlatform, "needs_platform");
             Utils.checkRequired(organizationId, "organization_id");
             Utils.checkRequired(payload, "payload");
+            Utils.checkRequired(platformSecondApprover, "platform_second_approver");
+            Utils.checkRequired(readOnly, "read_only");
             Utils.checkRequired(requester, "requester");
             Utils.checkRequired(requiredApprovals, "required_approvals");
             Utils.checkRequired(ruleKey, "rule_key");
+            Utils.checkRequired(selfEndorsed, "self_endorsed");
             Utils.checkRequired(state, "state");
+            Utils.checkRequired(untrustedText, "untrusted_text");
             Utils.checkRequired(updatedAt, "updated_at");
             return new AccessRequestResponse(this);
         }

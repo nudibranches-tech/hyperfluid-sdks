@@ -52,6 +52,17 @@ public interface IHarborsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/environments/directory</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<List<EnvironmentDirectoryEntry>> ListOrganizationEnvironmentsDirectoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>
     /// Lists the harbors the caller may read: all of them with an org-wide
     /// <c>harbor:read</c>, otherwise only those a harbor-scoped grant reaches.
@@ -65,6 +76,36 @@ public interface IHarborsApi
     Task<List<Harbor>> ListAsync(
         Guid organizationId,
         HarborsListOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<EnvironmentGovernance> RetrieveGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="environmentGovernance">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<EnvironmentGovernance> UpdateGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        EnvironmentGovernance environmentGovernance,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -115,6 +156,16 @@ public interface IHarborsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IHarborsApi.ListOrganizationEnvironmentsDirectoryAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<List<EnvironmentDirectoryEntry>>> ListOrganizationEnvironmentsDirectoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IHarborsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -123,6 +174,32 @@ public interface IHarborsApiWithRawResponse
     Task<ApiResponse<List<Harbor>>> ListAsync(
         Guid organizationId,
         HarborsListOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IHarborsApi.RetrieveGovernanceAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<EnvironmentGovernance>> RetrieveGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IHarborsApi.UpdateGovernanceAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="environmentGovernance">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<EnvironmentGovernance>> UpdateGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        EnvironmentGovernance environmentGovernance,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -188,6 +265,19 @@ public sealed partial class HarborsApi : IHarborsApi
     }
 
     /// <inheritdoc/>
+    public async Task<List<EnvironmentDirectoryEntry>> ListOrganizationEnvironmentsDirectoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationEnvironmentsDirectoryAsync(organizationId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<List<Harbor>> ListAsync(
         Guid organizationId,
         HarborsListOptions? options = null,
@@ -197,6 +287,35 @@ public sealed partial class HarborsApi : IHarborsApi
     {
         var response = await WithRawResponse
             .ListAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<EnvironmentGovernance> RetrieveGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveGovernanceAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<EnvironmentGovernance> UpdateGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        EnvironmentGovernance environmentGovernance,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateGovernanceAsync(organizationId, harborId, environmentGovernance, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -306,6 +425,37 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
     }
 
     /// <inheritdoc/>
+    public Task<ApiResponse<List<EnvironmentDirectoryEntry>>> ListOrganizationEnvironmentsDirectoryAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/environments/directory",
+            "harbors.list_organization_environments_directory"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.JsonListEnvironmentDirectoryEntry,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<List<Harbor>>> ListAsync(
         Guid organizationId,
         HarborsListOptions? options = null,
@@ -337,6 +487,90 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListHarbor,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<EnvironmentGovernance>> RetrieveGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/governance",
+            "harbors.retrieve_governance"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.EnvironmentGovernance,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<EnvironmentGovernance>> UpdateGovernanceAsync(
+        Guid organizationId,
+        Guid harborId,
+        EnvironmentGovernance environmentGovernance,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(environmentGovernance);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/governance",
+            "harbors.update_governance"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(environmentGovernance, HyperfluidJsonContext.Default.EnvironmentGovernance);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.EnvironmentGovernance,
             requestOptions,
             cancellationToken
         );

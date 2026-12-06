@@ -21,7 +21,7 @@ type CreateActionTypeRequest struct {
 	// One of [`ACTION_OPERATIONS`] (validated by the service).
 	Operation string `json:"operation"`
 
-	Parameters []ActionParameter `json:"parameters,omitempty"`
+	Parameters []ActionParameter `json:"parameters,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -9,7 +9,7 @@ import "encoding/json"
 // The full AI-proposed semantic model, returned by `generate` and the
 // request body `apply` persists (after the user has reviewed/edited it).
 type OntologyProposal struct {
-	LinkTypes []ProposedLinkType `json:"link_types,omitempty"`
+	LinkTypes []ProposedLinkType `json:"link_types,omitzero"`
 
 	// Copilot commentary (assumptions, caveats), shown to the reviewer.
 	Notes *string `json:"notes,omitempty"`

@@ -11,16 +11,15 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// One of the SFTP conditions the operator sets (<c>SftpReady</c>, <c>SftpExposed</c>).
+/// The console turns <c>reason</c> into its own words. The operator's message is
+/// left out: it names the platform's Helm keys, Gateway and port range, which
+/// are the platform operator's business, not the organization's (ADR-0067 D9).
 /// </summary>
 public sealed partial record SftpConditionView
 {
     /// <summary>The <c>last_transition_time</c> property.</summary>
     [JsonPropertyName("last_transition_time")]
     public DateTimeOffset? LastTransitionTime { get; init; }
-
-    /// <summary>The <c>message</c> property.</summary>
-    [JsonPropertyName("message")]
-    public string? Message { get; init; }
 
     /// <summary>The <c>reason</c> property.</summary>
     [JsonPropertyName("reason")]
@@ -46,7 +45,6 @@ public sealed partial record SftpConditionView
     public bool Equals(SftpConditionView? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(LastTransitionTime, other.LastTransitionTime)
-        && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(Reason, other.Reason)
         && global::Hyperfluid.Equality.Equal(Status, other.Status)
         && global::Hyperfluid.Equality.Equal(Type, other.Type)
@@ -57,7 +55,6 @@ public sealed partial record SftpConditionView
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(LastTransitionTime));
-        hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(Reason));
         hash.Add(global::Hyperfluid.Equality.Hash(Status));
         hash.Add(global::Hyperfluid.Equality.Hash(Type));

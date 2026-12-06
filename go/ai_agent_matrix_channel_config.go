@@ -18,10 +18,10 @@ type AiAgentMatrixChannelConfig struct {
 	AllowExternalInference *bool `json:"allow_external_inference,omitempty"`
 
 	// Room ids (`!opaque:server.name`) the bot answers in.
-	AllowedRooms []string `json:"allowed_rooms,omitempty"`
+	AllowedRooms []string `json:"allowed_rooms,omitzero"`
 
 	// MXID globs (`*`, `?`) of the people the bot answers.
-	AllowedUsers []string `json:"allowed_users,omitempty"`
+	AllowedUsers []string `json:"allowed_users,omitzero"`
 
 	AutoJoin *MatrixAutoJoinDto `json:"auto_join,omitempty"`
 
@@ -30,7 +30,7 @@ type AiAgentMatrixChannelConfig struct {
 	DirectMessages *bool `json:"direct_messages,omitempty"`
 
 	// Extra MAS hosts, for the gateway's `.well-known` check.
-	ExtraAuthHosts []string `json:"extra_auth_hosts,omitempty"`
+	ExtraAuthHosts []string `json:"extra_auth_hosts,omitzero"`
 
 	// Client-server API base URL, `https://`. Required with `generic`; refused with
 	// `tchap`, whose homeserver is `https://matrix.<server name>` of the MXID, a

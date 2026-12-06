@@ -21,8 +21,14 @@ func TestPipelines_TestImapConnection(t *testing.T) {
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/test-imap-connection")
 }
 
+func TestPipelines_TestS3Connection(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"message":"sample","success":true}`)
+	call(t, client.Pipelines().TestS3Connection, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.TestS3ConnectionRequest](t, `{"bucket_name":"sample","credentials_secret":{"organization_id":"00000000-0000-0000-0000-000000000000","secret_id":"00000000-0000-0000-0000-000000000000"},"endpoint":"sample"}`))
+	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/test-s3-connection")
+}
+
 func TestPipelines_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":false,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":true,"suspended":false,"type":"sample"}`)
+	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":false,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":false,"suspended":true,"type":"sample"}`)
 	call(t, client.Pipelines().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
@@ -41,8 +47,14 @@ func TestPipelines_Update(t *testing.T) {
 
 func TestPipelines_UpdateConfig(t *testing.T) {
 	client, requests := mock(204, "", ``)
-	call(t, client.Pipelines().UpdateConfig, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdatePipelineConfigRequest](t, `{"type":"share_point","bucket_name":"sample","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}}`))
+	call(t, client.Pipelines().UpdateConfig, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdatePipelineConfigRequest](t, `{"type":"share_point","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}}`))
 	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config")
+}
+
+func TestPipelines_UpdateOffPeak(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Pipelines().UpdateOffPeak, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetPipelineOffPeakRequest](t, `{}`))
+	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/off-peak")
 }
 
 func TestPipelines_RefreshCredentials(t *testing.T) {
@@ -71,7 +83,7 @@ func TestPipelines_Suspend(t *testing.T) {
 
 func TestPipelines_Trigger(t *testing.T) {
 	client, requests := mock(204, "", ``)
-	call(t, client.Pipelines().Trigger, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	call(t, client.Pipelines().Trigger, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/trigger")
 }
 

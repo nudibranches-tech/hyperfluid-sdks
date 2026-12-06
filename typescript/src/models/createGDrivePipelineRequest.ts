@@ -2,6 +2,7 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type DecideStepConfig, DecideStepConfigSerializer } from "./decideStepConfig.js";
+import { type ExternalS3Bucket, ExternalS3BucketSerializer } from "./externalS3Bucket.js";
 import {
   type GDriveExtractionConfig,
   GDriveExtractionConfigSerializer,
@@ -13,11 +14,15 @@ import {
 import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMetadata.js";
 
 export interface CreateGDrivePipelineRequest {
-  /** HFBucket CRD name (must be Ready) */
-  bucketName: string;
+  /**
+   * HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+   * `external_destination` is required.
+   */
+  bucketName?: string | null | undefined;
   decision?: DecideStepConfig | null | undefined;
   /** Optional prefix path within the destination bucket */
   destinationPrefix?: string | null | undefined;
+  externalDestination?: ExternalS3Bucket | null | undefined;
   extraction?: GDriveExtractionConfig | null | undefined;
   /** Harbor UUID that owns the destination bucket */
   harborId: string;
@@ -34,12 +39,16 @@ export const CreateGDrivePipelineRequestSerializer = {
         "bucket_name",
         "decision",
         "destination_prefix",
+        "external_destination",
         "extraction",
         "harbor_id",
         "pipeline",
         "source",
       ]),
-      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      bucketName:
+        json["bucket_name"] != null
+          ? decodeString(json["bucket_name"], path, "bucket_name")
+          : json["bucket_name"],
       decision:
         json["decision"] != null
           ? DecideStepConfigSerializer.parse(
@@ -51,6 +60,13 @@ export const CreateGDrivePipelineRequestSerializer = {
         json["destination_prefix"] != null
           ? decodeString(json["destination_prefix"], path, "destination_prefix")
           : json["destination_prefix"],
+      externalDestination:
+        json["external_destination"] != null
+          ? ExternalS3BucketSerializer.parse(
+              json["external_destination"],
+              decodePath(path, "external_destination")
+            )
+          : json["external_destination"],
       extraction:
         json["extraction"] != null
           ? GDriveExtractionConfigSerializer.parse(
@@ -76,6 +92,7 @@ export const CreateGDrivePipelineRequestSerializer = {
         "bucketName",
         "decision",
         "destinationPrefix",
+        "externalDestination",
         "extraction",
         "harborId",
         "pipeline",
@@ -87,6 +104,10 @@ export const CreateGDrivePipelineRequestSerializer = {
           ? DecideStepConfigSerializer.serialize(value.decision)
           : value.decision,
       destination_prefix: value.destinationPrefix,
+      external_destination:
+        value.externalDestination != null
+          ? ExternalS3BucketSerializer.serialize(value.externalDestination)
+          : value.externalDestination,
       extraction:
         value.extraction != null
           ? GDriveExtractionConfigSerializer.serialize(value.extraction)

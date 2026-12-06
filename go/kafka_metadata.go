@@ -10,9 +10,9 @@ import "encoding/json"
 type KafkaMetadata struct {
 	ClusterID *string `json:"cluster_id,omitempty"`
 
-	ConsumerGroups []KafkaConsumerGroup `json:"consumer_groups,omitempty"`
+	ConsumerGroups []KafkaConsumerGroup `json:"consumer_groups,omitzero"`
 
-	Topics []KafkaTopicInfo `json:"topics,omitempty"`
+	Topics []KafkaTopicInfo `json:"topics,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

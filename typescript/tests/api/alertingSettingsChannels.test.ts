@@ -8,7 +8,7 @@ test("alerting_settings.channels.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"matrix","name":"sample","recipients":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}]',
+    body: '[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"matrix","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}]',
   });
   await client.alertingSettings.channels.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -20,7 +20,7 @@ test("alerting_settings.channels.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"matrix","name":"sample","recipients":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"matrix","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
   });
   await client.alertingSettings.channels.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -35,7 +35,7 @@ test("alerting_settings.channels.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"matrix","name":"sample","recipients":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"matrix","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
   });
   await client.alertingSettings.channels.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

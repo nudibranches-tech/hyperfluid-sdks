@@ -65,6 +65,19 @@ public abstract partial record CopyDestinationConfig
     public static implicit operator CopyDestinationConfig(CopyDestinationConfigHarborBucketVariant value) =>
         new HarborBucket(value);
 
+    /// <summary>The <c>external_s3</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ExternalS3(CopyDestinationConfigExternalS3Variant Value) : CopyDestinationConfig
+    {
+        /// <inheritdoc/>
+        public override string Type => "external_s3";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ExternalS3"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CopyDestinationConfig(CopyDestinationConfigExternalS3Variant value) =>
+        new ExternalS3(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -103,6 +116,9 @@ internal sealed class CopyDestinationConfigConverter : JsonConverter<CopyDestina
             "harbor_bucket" => new CopyDestinationConfig.HarborBucket(
                 Json.Deserialize<CopyDestinationConfigHarborBucketVariant>(root, options)
             ),
+            "external_s3" => new CopyDestinationConfig.ExternalS3(
+                Json.Deserialize<CopyDestinationConfigExternalS3Variant>(root, options)
+            ),
             var tag => new CopyDestinationConfig.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -121,6 +137,9 @@ internal sealed class CopyDestinationConfigConverter : JsonConverter<CopyDestina
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case CopyDestinationConfig.HarborBucket variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case CopyDestinationConfig.ExternalS3 variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

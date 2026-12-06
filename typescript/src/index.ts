@@ -96,6 +96,8 @@ import { KafkaTopics } from "./api/kafkaTopics.js";
 import { ListIdentityProviders } from "./api/listIdentityProviders.js";
 import { ListInvitations } from "./api/listInvitations.js";
 import { LlmCredits } from "./api/llmCredits.js";
+import { LlmTokenBudgets } from "./api/llmTokenBudgets.js";
+import { LogInvestigations } from "./api/logInvestigations.js";
 import { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
 import { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 import { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
@@ -211,9 +213,14 @@ export type { SseEvent, Upload, UploadBody } from "./streaming.js";
 
 export { AcceptInvitation } from "./api/acceptInvitation.js";
 export { AccessRequests } from "./api/accessRequests.js";
+export { AccessRequestsAccess } from "./api/accessRequestsAccess.js";
+export type { AccessRequestsAccessListInventoryOptions } from "./api/accessRequestsAccess.js";
+export { AccessRequestsAccessDirectChanges } from "./api/accessRequestsAccessDirectChanges.js";
+export type { AccessRequestsAccessDirectChangesListOptions } from "./api/accessRequestsAccessDirectChanges.js";
 export { AccessRequestsApprovalRules } from "./api/accessRequestsApprovalRules.js";
 export { AccessRequestsRequests } from "./api/accessRequestsRequests.js";
 export type { AccessRequestsRequestsListMineOptions } from "./api/accessRequestsRequests.js";
+export type { AccessRequestsRequestsListRegisterOptions } from "./api/accessRequestsRequests.js";
 export { Account } from "./api/account.js";
 export { AgentVerdicts } from "./api/agentVerdicts.js";
 export { AiAgents } from "./api/aiAgents.js";
@@ -263,6 +270,7 @@ export { Authorization } from "./api/authorization.js";
 export type { AuthorizationListOrganizationAccessOptions } from "./api/authorization.js";
 export type { AuthorizationUpdateOrganizationGroupRoleOptions } from "./api/authorization.js";
 export type { AuthorizationDeleteOrganizationGroupRoleOptions } from "./api/authorization.js";
+export type { AuthorizationPreviewRoleChangeOptions } from "./api/authorization.js";
 export type { AuthorizationUpdateOrganizationServiceAccountRoleOptions } from "./api/authorization.js";
 export type { AuthorizationDeleteOrganizationServiceAccountRoleOptions } from "./api/authorization.js";
 export type { AuthorizationUpdateOrganizationUserRoleOptions } from "./api/authorization.js";
@@ -440,6 +448,15 @@ export { ListInvitations } from "./api/listInvitations.js";
 export { LlmCredits } from "./api/llmCredits.js";
 export type { LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions } from "./api/llmCredits.js";
 export { LlmCreditsBudgets } from "./api/llmCreditsBudgets.js";
+export { LlmTokenBudgets } from "./api/llmTokenBudgets.js";
+export type { LlmTokenBudgetsRetrieveOrganizationSapienceAvailabilityOptions } from "./api/llmTokenBudgets.js";
+export { LlmTokenBudgetsBudgets } from "./api/llmTokenBudgetsBudgets.js";
+export type { LlmTokenBudgetsBudgetsListSlotsOptions } from "./api/llmTokenBudgetsBudgets.js";
+export { LlmTokenBudgetsBudgetsLimits } from "./api/llmTokenBudgetsBudgetsLimits.js";
+export { LogInvestigations } from "./api/logInvestigations.js";
+export type { LogInvestigationsListOptions } from "./api/logInvestigations.js";
+export type { LogInvestigationsDeleteAllOptions } from "./api/logInvestigations.js";
+export type { LogInvestigationsListEventsOptions } from "./api/logInvestigations.js";
 export { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
 export { ManagedPostgreSqLsHarbors } from "./api/managedPostgreSqLsHarbors.js";
 export { ManagedPostgreSqLsHarborsManagedPostgresqls } from "./api/managedPostgreSqLsHarborsManagedPostgresqls.js";
@@ -547,6 +564,7 @@ export type { PetiteRequeteRetrieveTinyQuerySchemaOptions } from "./api/petiteRe
 export { Pipelines } from "./api/pipelines.js";
 export type { PipelinesListOptions } from "./api/pipelines.js";
 export type { PipelinesCountPipelineRefsOptions } from "./api/pipelines.js";
+export type { PipelinesTriggerOptions } from "./api/pipelines.js";
 export type { PipelinesListRefsListOptions } from "./api/pipelines.js";
 export { PipelinesRuns } from "./api/pipelinesRuns.js";
 export type { PipelinesRunsListLogsOptions } from "./api/pipelinesRuns.js";
@@ -829,6 +847,8 @@ export class Hyperfluid {
   private _listIdentityProviders?: ListIdentityProviders;
   private _listInvitations?: ListInvitations;
   private _llmCredits?: LlmCredits;
+  private _llmTokenBudgets?: LlmTokenBudgets;
+  private _logInvestigations?: LogInvestigations;
   private _managedPostgreSqLs?: ManagedPostgreSqLs;
   private _managedPostgreSqlUsers?: ManagedPostgreSqlUsers;
   private _managedPostgresqlBackups?: ManagedPostgresqlBackups;
@@ -1531,6 +1551,18 @@ export class Hyperfluid {
   public get llmCredits(): LlmCredits {
     this._llmCredits ??= new LlmCredits(this.requestCtx);
     return this._llmCredits;
+  }
+
+  /** The llm token budgets API. */
+  public get llmTokenBudgets(): LlmTokenBudgets {
+    this._llmTokenBudgets ??= new LlmTokenBudgets(this.requestCtx);
+    return this._llmTokenBudgets;
+  }
+
+  /** The log investigations API. */
+  public get logInvestigations(): LogInvestigations {
+    this._logInvestigations ??= new LogInvestigations(this.requestCtx);
+    return this._logInvestigations;
   }
 
   /** The managed postgre sq ls API. */

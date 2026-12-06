@@ -830,6 +830,18 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey REQUEST_WRITE =
             new PermissionKey("request:write", Value.REQUEST_WRITE);
 
+    /** The value {@code "request:audit"}. */
+    public static final PermissionKey REQUEST_AUDIT =
+            new PermissionKey("request:audit", Value.REQUEST_AUDIT);
+
+    /** The value {@code "log_investigation:use"}. */
+    public static final PermissionKey LOG_INVESTIGATION_USE =
+            new PermissionKey("log_investigation:use", Value.LOG_INVESTIGATION_USE);
+
+    /** The value {@code "log_investigation:purge"}. */
+    public static final PermissionKey LOG_INVESTIGATION_PURGE =
+            new PermissionKey("log_investigation:purge", Value.LOG_INVESTIGATION_PURGE);
+
     /** The value {@code "docs:read"}. */
     public static final PermissionKey DOCS_READ = new PermissionKey("docs:read", Value.DOCS_READ);
 
@@ -1220,6 +1232,9 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("support:write", SUPPORT_WRITE),
                     Map.entry("request:read", REQUEST_READ),
                     Map.entry("request:write", REQUEST_WRITE),
+                    Map.entry("request:audit", REQUEST_AUDIT),
+                    Map.entry("log_investigation:use", LOG_INVESTIGATION_USE),
+                    Map.entry("log_investigation:purge", LOG_INVESTIGATION_PURGE),
                     Map.entry("docs:read", DOCS_READ),
                     Map.entry("docs:manage", DOCS_MANAGE),
                     Map.entry("registry:pull", REGISTRY_PULL),
@@ -1752,6 +1767,12 @@ public final class PermissionKey implements ToQueryParam {
         REQUEST_READ,
         /** The {@code REQUEST_WRITE} constant. */
         REQUEST_WRITE,
+        /** The {@code REQUEST_AUDIT} constant. */
+        REQUEST_AUDIT,
+        /** The {@code LOG_INVESTIGATION_USE} constant. */
+        LOG_INVESTIGATION_USE,
+        /** The {@code LOG_INVESTIGATION_PURGE} constant. */
+        LOG_INVESTIGATION_PURGE,
         /** The {@code DOCS_READ} constant. */
         DOCS_READ,
         /** The {@code DOCS_MANAGE} constant. */
@@ -2248,6 +2269,12 @@ public final class PermissionKey implements ToQueryParam {
         REQUEST_READ,
         /** The {@code REQUEST_WRITE} constant. */
         REQUEST_WRITE,
+        /** The {@code REQUEST_AUDIT} constant. */
+        REQUEST_AUDIT,
+        /** The {@code LOG_INVESTIGATION_USE} constant. */
+        LOG_INVESTIGATION_USE,
+        /** The {@code LOG_INVESTIGATION_PURGE} constant. */
+        LOG_INVESTIGATION_PURGE,
         /** The {@code DOCS_READ} constant. */
         DOCS_READ,
         /** The {@code DOCS_MANAGE} constant. */

@@ -5,6 +5,10 @@ import {
   FileSorterSourceConfigDataContainerVariantSerializer,
 } from "./fileSorterSourceConfigDataContainerVariant.js";
 import {
+  type FileSorterSourceConfigExternalS3Variant,
+  FileSorterSourceConfigExternalS3VariantSerializer,
+} from "./fileSorterSourceConfigExternalS3Variant.js";
+import {
   type FileSorterSourceConfigHarborBucketVariant,
   FileSorterSourceConfigHarborBucketVariantSerializer,
 } from "./fileSorterSourceConfigHarborBucketVariant.js";
@@ -16,6 +20,10 @@ export interface FileSorterSourceConfigDataContainer
 export interface FileSorterSourceConfigHarborBucket
   extends FileSorterSourceConfigHarborBucketVariant {
   type: "harbor_bucket";
+}
+export interface FileSorterSourceConfigExternalS3
+  extends FileSorterSourceConfigExternalS3Variant {
+  type: "external_s3";
 }
 
 /**
@@ -35,7 +43,8 @@ export interface FileSorterSourceConfigHarborBucket
  */
 export type FileSorterSourceConfig =
   | FileSorterSourceConfigDataContainer
-  | FileSorterSourceConfigHarborBucket;
+  | FileSorterSourceConfigHarborBucket
+  | FileSorterSourceConfigExternalS3;
 
 /** Converts `FileSorterSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileSorterSourceConfigSerializer = {
@@ -51,6 +60,11 @@ export const FileSorterSourceConfigSerializer = {
         return {
           ...FileSorterSourceConfigHarborBucketVariantSerializer.parse(json, path),
           type: "harbor_bucket",
+        };
+      case "external_s3":
+        return {
+          ...FileSorterSourceConfigExternalS3VariantSerializer.parse(json, path),
+          type: "external_s3",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -69,6 +83,11 @@ export const FileSorterSourceConfigSerializer = {
         return {
           ...FileSorterSourceConfigHarborBucketVariantSerializer.serialize(value),
           type: "harbor_bucket",
+        };
+      case "external_s3":
+        return {
+          ...FileSorterSourceConfigExternalS3VariantSerializer.serialize(value),
+          type: "external_s3",
         };
       default:
         return value;

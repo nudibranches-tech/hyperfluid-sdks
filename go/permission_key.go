@@ -212,6 +212,9 @@ const (
 	PermissionKeySupportWrite                    PermissionKey = "support:write"
 	PermissionKeyRequestRead                     PermissionKey = "request:read"
 	PermissionKeyRequestWrite                    PermissionKey = "request:write"
+	PermissionKeyRequestAudit                    PermissionKey = "request:audit"
+	PermissionKeyLogInvestigationUse             PermissionKey = "log_investigation:use"
+	PermissionKeyLogInvestigationPurge           PermissionKey = "log_investigation:purge"
 	PermissionKeyDocsRead                        PermissionKey = "docs:read"
 	PermissionKeyDocsManage                      PermissionKey = "docs:manage"
 	PermissionKeyRegistryPull                    PermissionKey = "registry:pull"
@@ -462,6 +465,9 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeySupportWrite,
 	PermissionKeyRequestRead,
 	PermissionKeyRequestWrite,
+	PermissionKeyRequestAudit,
+	PermissionKeyLogInvestigationUse,
+	PermissionKeyLogInvestigationPurge,
 	PermissionKeyDocsRead,
 	PermissionKeyDocsManage,
 	PermissionKeyRegistryPull,

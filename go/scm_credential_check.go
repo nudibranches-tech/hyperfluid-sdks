@@ -21,7 +21,7 @@ type ScmCredentialCheck struct {
 
 	Repositories RequiredSlice[ScmRepositoryAccess] `json:"repositories"`
 
-	Scopes []string `json:"scopes,omitempty"`
+	Scopes []string `json:"scopes,omitzero"`
 
 	// GitHub says the token must be authorised for the organisation's SSO.
 	SsoRequired bool `json:"sso_required"`

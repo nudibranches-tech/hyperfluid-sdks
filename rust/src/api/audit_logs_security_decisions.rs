@@ -251,7 +251,7 @@ impl AuditLogsSecurityDecisions {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
     pub fn list(
         &self,
         organization_id: uuid::Uuid,

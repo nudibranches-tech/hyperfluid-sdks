@@ -238,7 +238,7 @@ public final class Sftp {
                                                 "account_id", accountId, "simple", false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -303,7 +303,13 @@ public final class Sftp {
                         .build();
         return client.call("PATCH", url)
                 .json(patchSftpAccountRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "422")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "422")
                 .options(requestOptions)
                 .returning(SftpAccountView.class);
     }
@@ -427,7 +433,7 @@ public final class Sftp {
                                         Utils.encodePathParam("key_id", keyId, "simple", false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -571,6 +577,7 @@ public final class Sftp {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returning(SftpSettingsView.class);

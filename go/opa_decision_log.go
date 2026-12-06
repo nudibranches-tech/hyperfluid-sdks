@@ -6,25 +6,25 @@ import "encoding/json"
 
 // OpaDecisionLog is the OPADecisionLog object of the Hyperfluid API.
 type OpaDecisionLog struct {
-	Bundles map[string]json.RawMessage `json:"bundles,omitempty"`
+	Bundles map[string]json.RawMessage `json:"bundles,omitzero"`
 
 	DecisionID string `json:"decision_id"`
 
-	Delegated map[string]json.RawMessage `json:"delegated,omitempty"`
+	Delegated map[string]json.RawMessage `json:"delegated,omitzero"`
 
-	Erased []string `json:"erased,omitempty"`
+	Erased []string `json:"erased,omitzero"`
 
-	Gate map[string]json.RawMessage `json:"gate,omitempty"`
+	Gate map[string]json.RawMessage `json:"gate,omitzero"`
 
-	Gateway map[string]json.RawMessage `json:"gateway,omitempty"`
+	Gateway map[string]json.RawMessage `json:"gateway,omitzero"`
 
-	Input map[string]json.RawMessage `json:"input,omitempty"`
+	Input map[string]json.RawMessage `json:"input,omitzero"`
 
 	Labels RequiredMap[json.RawMessage] `json:"labels"`
 
-	Masked []string `json:"masked,omitempty"`
+	Masked []string `json:"masked,omitzero"`
 
-	Metrics map[string]json.RawMessage `json:"metrics,omitempty"`
+	Metrics map[string]json.RawMessage `json:"metrics,omitzero"`
 
 	NdBuiltinCache *bool `json:"nd_builtin_cache,omitempty"`
 
@@ -34,13 +34,13 @@ type OpaDecisionLog struct {
 
 	ReqID *int64 `json:"req_id,omitempty"`
 
-	RequestContext map[string]json.RawMessage `json:"request_context,omitempty"`
+	RequestContext map[string]json.RawMessage `json:"request_context,omitzero"`
 
 	RequestedBy string `json:"requested_by"`
 
-	Result map[string]json.RawMessage `json:"result,omitempty"`
+	Result map[string]json.RawMessage `json:"result,omitzero"`
 
-	SessionEvent map[string]json.RawMessage `json:"session_event,omitempty"`
+	SessionEvent map[string]json.RawMessage `json:"session_event,omitzero"`
 
 	SpanID *string `json:"span_id,omitempty"`
 

@@ -33,7 +33,7 @@ type TagResponse struct {
 	// style). For a multi-arch tag this lists every platform in the index; for
 	// a single-arch tag it is the one platform read off the config blob, or
 	// empty if that best-effort lookup failed. Never fails the tag listing.
-	Platforms []Platform `json:"platforms,omitempty"`
+	Platforms []Platform `json:"platforms,omitzero"`
 
 	Scan *ScanSummary `json:"scan,omitempty"`
 

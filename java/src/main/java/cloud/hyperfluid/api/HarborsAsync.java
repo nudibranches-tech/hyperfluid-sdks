@@ -6,6 +6,8 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.DataDockExternalResponseData;
 import cloud.hyperfluid.models.EnableSqlEngineRequest;
 import cloud.hyperfluid.models.EnableSqlEngineResponse;
+import cloud.hyperfluid.models.EnvironmentDirectoryEntry;
+import cloud.hyperfluid.models.EnvironmentGovernance;
 import cloud.hyperfluid.models.Harbor;
 import cloud.hyperfluid.models.HarborNetworkIsolationResponse;
 
@@ -132,6 +134,30 @@ public final class HarborsAsync {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<EnvironmentDirectoryEntry>> listOrganizationEnvironmentsDirectory(
+            final UUID organizationId) {
+        return listOrganizationEnvironmentsDirectory(organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<EnvironmentDirectoryEntry>> listOrganizationEnvironmentsDirectory(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationEnvironmentsDirectory(organizationId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
      * otherwise only those a harbor-scoped grant reaches.
      *
@@ -182,6 +208,67 @@ public final class HarborsAsync {
             final HarborsListOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeList(organizationId, options, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<EnvironmentGovernance> retrieveGovernance(
+            final UUID organizationId, final UUID harborId) {
+        return retrieveGovernance(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<EnvironmentGovernance> retrieveGovernance(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveGovernance(organizationId, harborId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param environmentGovernance the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<EnvironmentGovernance> updateGovernance(
+            final UUID organizationId,
+            final UUID harborId,
+            final EnvironmentGovernance environmentGovernance) {
+        return updateGovernance(
+                organizationId, harborId, environmentGovernance, RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param environmentGovernance the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<EnvironmentGovernance> updateGovernance(
+            final UUID organizationId,
+            final UUID harborId,
+            final EnvironmentGovernance environmentGovernance,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateGovernance(
+                        organizationId, harborId, environmentGovernance, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -303,6 +390,32 @@ public final class HarborsAsync {
         }
 
         /**
+         * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<EnvironmentDirectoryEntry>>>
+                listOrganizationEnvironmentsDirectory(final UUID organizationId) {
+            return listOrganizationEnvironmentsDirectory(organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<EnvironmentDirectoryEntry>>>
+                listOrganizationEnvironmentsDirectory(
+                        final UUID organizationId, final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationEnvironmentsDirectory(
+                            organizationId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
          * </code>, otherwise only those a harbor-scoped grant reaches.
          *
@@ -353,6 +466,69 @@ public final class HarborsAsync {
                 final HarborsListOptions options,
                 final RequestOptions requestOptions) {
             return sync.exchangeList(organizationId, options, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EnvironmentGovernance>> retrieveGovernance(
+                final UUID organizationId, final UUID harborId) {
+            return retrieveGovernance(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EnvironmentGovernance>> retrieveGovernance(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveGovernance(organizationId, harborId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param environmentGovernance the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EnvironmentGovernance>> updateGovernance(
+                final UUID organizationId,
+                final UUID harborId,
+                final EnvironmentGovernance environmentGovernance) {
+            return updateGovernance(
+                    organizationId, harborId, environmentGovernance, RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param environmentGovernance the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<EnvironmentGovernance>> updateGovernance(
+                final UUID organizationId,
+                final UUID harborId,
+                final EnvironmentGovernance environmentGovernance,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateGovernance(
+                            organizationId, harborId, environmentGovernance, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

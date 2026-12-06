@@ -323,6 +323,26 @@ class CodeSessionsTest {
     }
 
     @Test
+    void listResources() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"measured_at\":\"2023-12-31T23:59:59.999-05:30\"}");
+        mock.client
+                .code()
+                .sessions()
+                .listResources(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/resources"),
+                mock.requests);
+    }
+
+    @Test
     void retry() throws Exception {
         PerseidMock mock =
                 new PerseidMock(

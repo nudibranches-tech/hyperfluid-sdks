@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import typing as t
+from datetime import datetime
 from uuid import UUID
 
 from .. import models as _models
@@ -29,6 +30,7 @@ from ..models import (
     ResolvedGrant,
     ResourceFamily,
     Role,
+    RoleChangePreview,
     SetRolePermissionsRequestBody,
     UpdateGroupRequestBody,
     UpdateRoleRequestBody,
@@ -414,6 +416,8 @@ class AsyncAuthorization(ApiBaseAsync):
         *,
         permission_id: UUID,
         effect: Effect | EffectLiteral | None = None,
+        expires_at: datetime | None | Unset = UNSET,
+        reason: str | None | Unset = UNSET,
         resource_uuid: UUID | None | Unset = UNSET,
         scope_path: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -424,6 +428,8 @@ class AsyncAuthorization(ApiBaseAsync):
     ) -> Grant:
         """`POST /api/v1/organizations/{organization_id}/groups/{group_id}/grants`.
 
+        :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+        :param reason: Why access is given, recorded with the change (at most 2000 characters).
         :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = await self._request(
@@ -441,7 +447,9 @@ class AsyncAuthorization(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateGrantRequestBody(
                         effect=effect,
+                        expires_at=expires_at,
                         permission_id=permission_id,
+                        reason=reason,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
                     ),
@@ -872,6 +880,51 @@ class AsyncAuthorization(ApiBaseAsync):
         )
         return decode_response(response, list[ResolvedGrant])
 
+    async def preview_role_change(
+        self,
+        organization_id: UUID,
+        role_id: UUID,
+        *,
+        add: str | None = None,
+        remove: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> RoleChangePreview:
+        """`GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview`.
+
+        :param add: Permission ids the edit adds, separated by commas.
+        :param remove: Permission ids the edit removes, separated by commas."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/roles/{role_id}/change-preview",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "add": add,
+                        "remove": remove,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, RoleChangePreview)
+
     async def list_organization_service_account_grants(
         self,
         organization_id: UUID,
@@ -915,6 +968,8 @@ class AsyncAuthorization(ApiBaseAsync):
         *,
         permission_id: UUID,
         effect: Effect | EffectLiteral | None = None,
+        expires_at: datetime | None | Unset = UNSET,
+        reason: str | None | Unset = UNSET,
         resource_uuid: UUID | None | Unset = UNSET,
         scope_path: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -925,6 +980,8 @@ class AsyncAuthorization(ApiBaseAsync):
     ) -> Grant:
         """`POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants`.
 
+        :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+        :param reason: Why access is given, recorded with the change (at most 2000 characters).
         :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = await self._request(
@@ -942,7 +999,9 @@ class AsyncAuthorization(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateGrantRequestBody(
                         effect=effect,
+                        expires_at=expires_at,
                         permission_id=permission_id,
+                        reason=reason,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
                     ),
@@ -1099,6 +1158,8 @@ class AsyncAuthorization(ApiBaseAsync):
         *,
         permission_id: UUID,
         effect: Effect | EffectLiteral | None = None,
+        expires_at: datetime | None | Unset = UNSET,
+        reason: str | None | Unset = UNSET,
         resource_uuid: UUID | None | Unset = UNSET,
         scope_path: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -1109,6 +1170,8 @@ class AsyncAuthorization(ApiBaseAsync):
     ) -> Grant:
         """`POST /api/v1/organizations/{organization_id}/users/{user_id}/grants`.
 
+        :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+        :param reason: Why access is given, recorded with the change (at most 2000 characters).
         :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = await self._request(
@@ -1124,7 +1187,9 @@ class AsyncAuthorization(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateGrantRequestBody(
                         effect=effect,
+                        expires_at=expires_at,
                         permission_id=permission_id,
+                        reason=reason,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
                     ),
@@ -1692,6 +1757,9 @@ class AsyncAuthorizationWithRawResponse:
                 resource.list_organization_principal_resolved_access
             )
         )
+        self.preview_role_change = async_to_raw_response_wrapper(
+            resource.preview_role_change
+        )
         self.list_organization_service_account_grants = async_to_raw_response_wrapper(
             resource.list_organization_service_account_grants
         )
@@ -2104,6 +2172,8 @@ class Authorization(ApiBaseSync):
         *,
         permission_id: UUID,
         effect: Effect | EffectLiteral | None = None,
+        expires_at: datetime | None | Unset = UNSET,
+        reason: str | None | Unset = UNSET,
         resource_uuid: UUID | None | Unset = UNSET,
         scope_path: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -2114,6 +2184,8 @@ class Authorization(ApiBaseSync):
     ) -> Grant:
         """`POST /api/v1/organizations/{organization_id}/groups/{group_id}/grants`.
 
+        :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+        :param reason: Why access is given, recorded with the change (at most 2000 characters).
         :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = self._request(
@@ -2131,7 +2203,9 @@ class Authorization(ApiBaseSync):
                 json_body=to_json_value(
                     CreateGrantRequestBody(
                         effect=effect,
+                        expires_at=expires_at,
                         permission_id=permission_id,
+                        reason=reason,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
                     ),
@@ -2562,6 +2636,51 @@ class Authorization(ApiBaseSync):
         )
         return decode_response(response, list[ResolvedGrant])
 
+    def preview_role_change(
+        self,
+        organization_id: UUID,
+        role_id: UUID,
+        *,
+        add: str | None = None,
+        remove: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> RoleChangePreview:
+        """`GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview`.
+
+        :param add: Permission ids the edit adds, separated by commas.
+        :param remove: Permission ids the edit removes, separated by commas."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/roles/{role_id}/change-preview",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "add": add,
+                        "remove": remove,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, RoleChangePreview)
+
     def list_organization_service_account_grants(
         self,
         organization_id: UUID,
@@ -2605,6 +2724,8 @@ class Authorization(ApiBaseSync):
         *,
         permission_id: UUID,
         effect: Effect | EffectLiteral | None = None,
+        expires_at: datetime | None | Unset = UNSET,
+        reason: str | None | Unset = UNSET,
         resource_uuid: UUID | None | Unset = UNSET,
         scope_path: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -2615,6 +2736,8 @@ class Authorization(ApiBaseSync):
     ) -> Grant:
         """`POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants`.
 
+        :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+        :param reason: Why access is given, recorded with the change (at most 2000 characters).
         :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = self._request(
@@ -2632,7 +2755,9 @@ class Authorization(ApiBaseSync):
                 json_body=to_json_value(
                     CreateGrantRequestBody(
                         effect=effect,
+                        expires_at=expires_at,
                         permission_id=permission_id,
+                        reason=reason,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
                     ),
@@ -2789,6 +2914,8 @@ class Authorization(ApiBaseSync):
         *,
         permission_id: UUID,
         effect: Effect | EffectLiteral | None = None,
+        expires_at: datetime | None | Unset = UNSET,
+        reason: str | None | Unset = UNSET,
         resource_uuid: UUID | None | Unset = UNSET,
         scope_path: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -2799,6 +2926,8 @@ class Authorization(ApiBaseSync):
     ) -> Grant:
         """`POST /api/v1/organizations/{organization_id}/users/{user_id}/grants`.
 
+        :param expires_at: When an `allow` ends. Omit for a grant that lasts until it is revoked. At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+        :param reason: Why access is given, recorded with the change (at most 2000 characters).
         :param resource_uuid: Optional exact-resource anchor: the immutable DB id of the one resource this grant targets. Set it (with `scope_path` = that resource's exact path, no wildcard) for a grant managed from the resource itself — it then survives a slug rename and is cascade-removed when the resource is deleted. Omit for a path/pattern grant.
         :param scope_path: Optional scope: a path in the org resource tree (exact, an ancestor folder, or a `*`-suffixed wildcard), interpreted within the permission's own resource family. Omit (or empty) for an org-wide grant. The resource *type* is derived from `permission_id` — never sent — so a grant's type can't drift from the permission it gates."""
         response = self._request(
@@ -2814,7 +2943,9 @@ class Authorization(ApiBaseSync):
                 json_body=to_json_value(
                     CreateGrantRequestBody(
                         effect=effect,
+                        expires_at=expires_at,
                         permission_id=permission_id,
+                        reason=reason,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
                     ),
@@ -3380,6 +3511,7 @@ class AuthorizationWithRawResponse:
         self.list_organization_principal_resolved_access = to_raw_response_wrapper(
             resource.list_organization_principal_resolved_access
         )
+        self.preview_role_change = to_raw_response_wrapper(resource.preview_role_change)
         self.list_organization_service_account_grants = to_raw_response_wrapper(
             resource.list_organization_service_account_grants
         )

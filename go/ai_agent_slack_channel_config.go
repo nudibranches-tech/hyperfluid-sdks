@@ -14,10 +14,10 @@ import (
 // `GET …/channels/slack/manifest`.
 type AiAgentSlackChannelConfig struct {
 	// Channel ids (`C…`, `G…`) the bot answers in.
-	AllowedChannels []string `json:"allowed_channels,omitempty"`
+	AllowedChannels []string `json:"allowed_channels,omitzero"`
 
 	// User ids (`U…`, `W…`) the bot answers.
-	AllowedUsers []string `json:"allowed_users,omitempty"`
+	AllowedUsers []string `json:"allowed_users,omitzero"`
 
 	// Id of a `plaintext` secret holding the app-level token (`xapp-…`, scope
 	// `connections:write`). Required.

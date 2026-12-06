@@ -58,6 +58,32 @@ impl AccessRequestsApprovalRules {
         .json(&self.cfg)
     }
 
+    /// The applied changes of the organization's approval rules, newest first.
+    ///
+    /// Each entry says the rule, its count before and after, when it was applied
+    /// and how many approvals the change carried. Who asked and who approved are
+    /// named, without an address, only for a caller who holds `organization:update`
+    /// or `request:audit`; for anyone else those fields are absent. A service
+    /// account is refused.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/approval-rules/history`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn list_history(
+        &self,
+        organization_id: uuid::Uuid,
+    ) -> crate::api::Call<Vec<crate::models::ApprovalRuleHistoryEntry>> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/approval-rules/history",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// Proposes the recommended approval preset: one `approval_rule_change` request
     /// per rule whose count differs. Each is decided like any other request.
     ///

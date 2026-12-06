@@ -16,6 +16,12 @@ namespace Hyperfluid.Models;
 public sealed partial record AccessRequestPlatformApprovedLog
 {
     /// <summary>
+    /// The value approved when it is lower than the one asked (a quota).
+    /// </summary>
+    [JsonPropertyName("approved_value")]
+    public long? ApprovedValue { get; init; }
+
+    /// <summary>
     /// <c>platform:</c>.
     /// </summary>
     [JsonPropertyName("decided_by")]
@@ -29,6 +35,12 @@ public sealed partial record AccessRequestPlatformApprovedLog
     [JsonPropertyName("request_id")]
     public required Guid RequestId { get; init; }
 
+    /// <summary>
+    /// The end of a time-limited raise: the quota returns to what it was then.
+    /// </summary>
+    [JsonPropertyName("until")]
+    public DateTimeOffset? Until { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -38,18 +50,22 @@ public sealed partial record AccessRequestPlatformApprovedLog
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AccessRequestPlatformApprovedLog? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(ApprovedValue, other.ApprovedValue)
         && global::Hyperfluid.Equality.Equal(DecidedBy, other.DecidedBy)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(RequestId, other.RequestId)
+        && global::Hyperfluid.Equality.Equal(Until, other.Until)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(ApprovedValue));
         hash.Add(global::Hyperfluid.Equality.Hash(DecidedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(RequestId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Until));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

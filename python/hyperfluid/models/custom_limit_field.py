@@ -22,6 +22,7 @@ class CustomLimitField(StrEnum):
     MAX_GPUS = "max_gpus"
     MAX_PIPELINE_RUNS_MONTHLY = "max_pipeline_runs_monthly"
     MAX_LLM_TOKENS_MONTHLY = "max_llm_tokens_monthly"
+    MAX_LLM_TOKENS_PER_SLOT = "max_llm_tokens_per_slot"
     MAX_LLM_RPM = "max_llm_rpm"
     MAX_LLM_TPM = "max_llm_tpm"
     MAX_API_CALLS_DAILY = "max_api_calls_daily"
@@ -44,6 +45,7 @@ CustomLimitFieldLiteral: t.TypeAlias = t.Literal[
     "max_gpus",
     "max_pipeline_runs_monthly",
     "max_llm_tokens_monthly",
+    "max_llm_tokens_per_slot",
     "max_llm_rpm",
     "max_llm_tpm",
     "max_api_calls_daily",

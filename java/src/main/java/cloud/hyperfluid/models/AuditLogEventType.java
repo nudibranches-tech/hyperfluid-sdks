@@ -315,6 +315,10 @@ public final class AuditLogEventType implements ToQueryParam {
                     "access_request_approval_invalidated",
                     Value.ACCESS_REQUEST_APPROVAL_INVALIDATED);
 
+    /** The value {@code "access_request_narrowed"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_NARROWED =
+            new AuditLogEventType("access_request_narrowed", Value.ACCESS_REQUEST_NARROWED);
+
     /** The value {@code "access_request_rejected"}. */
     public static final AuditLogEventType ACCESS_REQUEST_REJECTED =
             new AuditLogEventType("access_request_rejected", Value.ACCESS_REQUEST_REJECTED);
@@ -322,6 +326,14 @@ public final class AuditLogEventType implements ToQueryParam {
     /** The value {@code "access_request_cancelled"}. */
     public static final AuditLogEventType ACCESS_REQUEST_CANCELLED =
             new AuditLogEventType("access_request_cancelled", Value.ACCESS_REQUEST_CANCELLED);
+
+    /** The value {@code "access_request_replaced"}. */
+    public static final AuditLogEventType ACCESS_REQUEST_REPLACED =
+            new AuditLogEventType("access_request_replaced", Value.ACCESS_REQUEST_REPLACED);
+
+    /** The value {@code "access_relinquished"}. */
+    public static final AuditLogEventType ACCESS_RELINQUISHED =
+            new AuditLogEventType("access_relinquished", Value.ACCESS_RELINQUISHED);
 
     /** The value {@code "access_request_expired"}. */
     public static final AuditLogEventType ACCESS_REQUEST_EXPIRED =
@@ -348,6 +360,11 @@ public final class AuditLogEventType implements ToQueryParam {
             new AuditLogEventType(
                     "access_request_platform_approved", Value.ACCESS_REQUEST_PLATFORM_APPROVED);
 
+    /** The value {@code "quota_temporary_raise_reverted"}. */
+    public static final AuditLogEventType QUOTA_TEMPORARY_RAISE_REVERTED =
+            new AuditLogEventType(
+                    "quota_temporary_raise_reverted", Value.QUOTA_TEMPORARY_RAISE_REVERTED);
+
     /** The value {@code "approval_rule_changed"}. */
     public static final AuditLogEventType APPROVAL_RULE_CHANGED =
             new AuditLogEventType("approval_rule_changed", Value.APPROVAL_RULE_CHANGED);
@@ -360,6 +377,37 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType DIRECT_ACCESS_CHANGE_BYPASSED_RULE =
             new AuditLogEventType(
                     "direct_access_change_bypassed_rule", Value.DIRECT_ACCESS_CHANGE_BYPASSED_RULE);
+
+    /** The value {@code "direct_access_changed"}. */
+    public static final AuditLogEventType DIRECT_ACCESS_CHANGED =
+            new AuditLogEventType("direct_access_changed", Value.DIRECT_ACCESS_CHANGED);
+
+    /** The value {@code "direct_access_change_acknowledged"}. */
+    public static final AuditLogEventType DIRECT_ACCESS_CHANGE_ACKNOWLEDGED =
+            new AuditLogEventType(
+                    "direct_access_change_acknowledged", Value.DIRECT_ACCESS_CHANGE_ACKNOWLEDGED);
+
+    /** The value {@code "service_account_sponsor_changed"}. */
+    public static final AuditLogEventType SERVICE_ACCOUNT_SPONSOR_CHANGED =
+            new AuditLogEventType(
+                    "service_account_sponsor_changed", Value.SERVICE_ACCOUNT_SPONSOR_CHANGED);
+
+    /** The value {@code "service_account_sponsor_lost"}. */
+    public static final AuditLogEventType SERVICE_ACCOUNT_SPONSOR_LOST =
+            new AuditLogEventType(
+                    "service_account_sponsor_lost", Value.SERVICE_ACCOUNT_SPONSOR_LOST);
+
+    /** The value {@code "sponsored_access_removed"}. */
+    public static final AuditLogEventType SPONSORED_ACCESS_REMOVED =
+            new AuditLogEventType("sponsored_access_removed", Value.SPONSORED_ACCESS_REMOVED);
+
+    /** The value {@code "environment_classified"}. */
+    public static final AuditLogEventType ENVIRONMENT_CLASSIFIED =
+            new AuditLogEventType("environment_classified", Value.ENVIRONMENT_CLASSIFIED);
+
+    /** The value {@code "log_investigation"}. */
+    public static final AuditLogEventType LOG_INVESTIGATION =
+            new AuditLogEventType("log_investigation", Value.LOG_INVESTIGATION);
 
     /** The value {@code "code_session_action"}. */
     public static final AuditLogEventType CODE_SESSION_ACTION =
@@ -388,6 +436,10 @@ public final class AuditLogEventType implements ToQueryParam {
     /** The value {@code "argocd_application_deleted"}. */
     public static final AuditLogEventType ARGOCD_APPLICATION_DELETED =
             new AuditLogEventType("argocd_application_deleted", Value.ARGOCD_APPLICATION_DELETED);
+
+    /** The value {@code "mcp_tool_call"}. */
+    public static final AuditLogEventType MCP_TOOL_CALL =
+            new AuditLogEventType("mcp_tool_call", Value.MCP_TOOL_CALL);
 
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
@@ -478,26 +530,39 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry(
                             "access_request_approval_invalidated",
                             ACCESS_REQUEST_APPROVAL_INVALIDATED),
+                    Map.entry("access_request_narrowed", ACCESS_REQUEST_NARROWED),
                     Map.entry("access_request_rejected", ACCESS_REQUEST_REJECTED),
                     Map.entry("access_request_cancelled", ACCESS_REQUEST_CANCELLED),
+                    Map.entry("access_request_replaced", ACCESS_REQUEST_REPLACED),
+                    Map.entry("access_relinquished", ACCESS_RELINQUISHED),
                     Map.entry("access_request_expired", ACCESS_REQUEST_EXPIRED),
                     Map.entry("access_request_applied", ACCESS_REQUEST_APPLIED),
                     Map.entry("access_request_apply_failed", ACCESS_REQUEST_APPLY_FAILED),
                     Map.entry("access_request_retried", ACCESS_REQUEST_RETRIED),
                     Map.entry("access_request_escalated", ACCESS_REQUEST_ESCALATED),
                     Map.entry("access_request_platform_approved", ACCESS_REQUEST_PLATFORM_APPROVED),
+                    Map.entry("quota_temporary_raise_reverted", QUOTA_TEMPORARY_RAISE_REVERTED),
                     Map.entry("approval_rule_changed", APPROVAL_RULE_CHANGED),
                     Map.entry("temporary_grant_expired", TEMPORARY_GRANT_EXPIRED),
                     Map.entry(
                             "direct_access_change_bypassed_rule",
                             DIRECT_ACCESS_CHANGE_BYPASSED_RULE),
+                    Map.entry("direct_access_changed", DIRECT_ACCESS_CHANGED),
+                    Map.entry(
+                            "direct_access_change_acknowledged", DIRECT_ACCESS_CHANGE_ACKNOWLEDGED),
+                    Map.entry("service_account_sponsor_changed", SERVICE_ACCOUNT_SPONSOR_CHANGED),
+                    Map.entry("service_account_sponsor_lost", SERVICE_ACCOUNT_SPONSOR_LOST),
+                    Map.entry("sponsored_access_removed", SPONSORED_ACCESS_REMOVED),
+                    Map.entry("environment_classified", ENVIRONMENT_CLASSIFIED),
+                    Map.entry("log_investigation", LOG_INVESTIGATION),
                     Map.entry("code_session_action", CODE_SESSION_ACTION),
                     Map.entry("argocd_connection_changed", ARGOCD_CONNECTION_CHANGED),
                     Map.entry("argocd_sync_requested", ARGOCD_SYNC_REQUESTED),
                     Map.entry("argocd_auto_sync_paused", ARGOCD_AUTO_SYNC_PAUSED),
                     Map.entry("argocd_auto_sync_resumed", ARGOCD_AUTO_SYNC_RESUMED),
                     Map.entry("argocd_revision_changed", ARGOCD_REVISION_CHANGED),
-                    Map.entry("argocd_application_deleted", ARGOCD_APPLICATION_DELETED));
+                    Map.entry("argocd_application_deleted", ARGOCD_APPLICATION_DELETED),
+                    Map.entry("mcp_tool_call", MCP_TOOL_CALL));
 
     private final String value;
     private final Value variant;
@@ -723,10 +788,16 @@ public final class AuditLogEventType implements ToQueryParam {
         ACCESS_REQUEST_APPROVED,
         /** The {@code ACCESS_REQUEST_APPROVAL_INVALIDATED} constant. */
         ACCESS_REQUEST_APPROVAL_INVALIDATED,
+        /** The {@code ACCESS_REQUEST_NARROWED} constant. */
+        ACCESS_REQUEST_NARROWED,
         /** The {@code ACCESS_REQUEST_REJECTED} constant. */
         ACCESS_REQUEST_REJECTED,
         /** The {@code ACCESS_REQUEST_CANCELLED} constant. */
         ACCESS_REQUEST_CANCELLED,
+        /** The {@code ACCESS_REQUEST_REPLACED} constant. */
+        ACCESS_REQUEST_REPLACED,
+        /** The {@code ACCESS_RELINQUISHED} constant. */
+        ACCESS_RELINQUISHED,
         /** The {@code ACCESS_REQUEST_EXPIRED} constant. */
         ACCESS_REQUEST_EXPIRED,
         /** The {@code ACCESS_REQUEST_APPLIED} constant. */
@@ -739,12 +810,28 @@ public final class AuditLogEventType implements ToQueryParam {
         ACCESS_REQUEST_ESCALATED,
         /** The {@code ACCESS_REQUEST_PLATFORM_APPROVED} constant. */
         ACCESS_REQUEST_PLATFORM_APPROVED,
+        /** The {@code QUOTA_TEMPORARY_RAISE_REVERTED} constant. */
+        QUOTA_TEMPORARY_RAISE_REVERTED,
         /** The {@code APPROVAL_RULE_CHANGED} constant. */
         APPROVAL_RULE_CHANGED,
         /** The {@code TEMPORARY_GRANT_EXPIRED} constant. */
         TEMPORARY_GRANT_EXPIRED,
         /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
         DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
+        /** The {@code DIRECT_ACCESS_CHANGED} constant. */
+        DIRECT_ACCESS_CHANGED,
+        /** The {@code DIRECT_ACCESS_CHANGE_ACKNOWLEDGED} constant. */
+        DIRECT_ACCESS_CHANGE_ACKNOWLEDGED,
+        /** The {@code SERVICE_ACCOUNT_SPONSOR_CHANGED} constant. */
+        SERVICE_ACCOUNT_SPONSOR_CHANGED,
+        /** The {@code SERVICE_ACCOUNT_SPONSOR_LOST} constant. */
+        SERVICE_ACCOUNT_SPONSOR_LOST,
+        /** The {@code SPONSORED_ACCESS_REMOVED} constant. */
+        SPONSORED_ACCESS_REMOVED,
+        /** The {@code ENVIRONMENT_CLASSIFIED} constant. */
+        ENVIRONMENT_CLASSIFIED,
+        /** The {@code LOG_INVESTIGATION} constant. */
+        LOG_INVESTIGATION,
         /** The {@code CODE_SESSION_ACTION} constant. */
         CODE_SESSION_ACTION,
         /** The {@code ARGOCD_CONNECTION_CHANGED} constant. */
@@ -758,7 +845,9 @@ public final class AuditLogEventType implements ToQueryParam {
         /** The {@code ARGOCD_REVISION_CHANGED} constant. */
         ARGOCD_REVISION_CHANGED,
         /** The {@code ARGOCD_APPLICATION_DELETED} constant. */
-        ARGOCD_APPLICATION_DELETED
+        ARGOCD_APPLICATION_DELETED,
+        /** The {@code MCP_TOOL_CALL} constant. */
+        MCP_TOOL_CALL
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -901,10 +990,16 @@ public final class AuditLogEventType implements ToQueryParam {
         ACCESS_REQUEST_APPROVED,
         /** The {@code ACCESS_REQUEST_APPROVAL_INVALIDATED} constant. */
         ACCESS_REQUEST_APPROVAL_INVALIDATED,
+        /** The {@code ACCESS_REQUEST_NARROWED} constant. */
+        ACCESS_REQUEST_NARROWED,
         /** The {@code ACCESS_REQUEST_REJECTED} constant. */
         ACCESS_REQUEST_REJECTED,
         /** The {@code ACCESS_REQUEST_CANCELLED} constant. */
         ACCESS_REQUEST_CANCELLED,
+        /** The {@code ACCESS_REQUEST_REPLACED} constant. */
+        ACCESS_REQUEST_REPLACED,
+        /** The {@code ACCESS_RELINQUISHED} constant. */
+        ACCESS_RELINQUISHED,
         /** The {@code ACCESS_REQUEST_EXPIRED} constant. */
         ACCESS_REQUEST_EXPIRED,
         /** The {@code ACCESS_REQUEST_APPLIED} constant. */
@@ -917,12 +1012,28 @@ public final class AuditLogEventType implements ToQueryParam {
         ACCESS_REQUEST_ESCALATED,
         /** The {@code ACCESS_REQUEST_PLATFORM_APPROVED} constant. */
         ACCESS_REQUEST_PLATFORM_APPROVED,
+        /** The {@code QUOTA_TEMPORARY_RAISE_REVERTED} constant. */
+        QUOTA_TEMPORARY_RAISE_REVERTED,
         /** The {@code APPROVAL_RULE_CHANGED} constant. */
         APPROVAL_RULE_CHANGED,
         /** The {@code TEMPORARY_GRANT_EXPIRED} constant. */
         TEMPORARY_GRANT_EXPIRED,
         /** The {@code DIRECT_ACCESS_CHANGE_BYPASSED_RULE} constant. */
         DIRECT_ACCESS_CHANGE_BYPASSED_RULE,
+        /** The {@code DIRECT_ACCESS_CHANGED} constant. */
+        DIRECT_ACCESS_CHANGED,
+        /** The {@code DIRECT_ACCESS_CHANGE_ACKNOWLEDGED} constant. */
+        DIRECT_ACCESS_CHANGE_ACKNOWLEDGED,
+        /** The {@code SERVICE_ACCOUNT_SPONSOR_CHANGED} constant. */
+        SERVICE_ACCOUNT_SPONSOR_CHANGED,
+        /** The {@code SERVICE_ACCOUNT_SPONSOR_LOST} constant. */
+        SERVICE_ACCOUNT_SPONSOR_LOST,
+        /** The {@code SPONSORED_ACCESS_REMOVED} constant. */
+        SPONSORED_ACCESS_REMOVED,
+        /** The {@code ENVIRONMENT_CLASSIFIED} constant. */
+        ENVIRONMENT_CLASSIFIED,
+        /** The {@code LOG_INVESTIGATION} constant. */
+        LOG_INVESTIGATION,
         /** The {@code CODE_SESSION_ACTION} constant. */
         CODE_SESSION_ACTION,
         /** The {@code ARGOCD_CONNECTION_CHANGED} constant. */
@@ -937,6 +1048,8 @@ public final class AuditLogEventType implements ToQueryParam {
         ARGOCD_REVISION_CHANGED,
         /** The {@code ARGOCD_APPLICATION_DELETED} constant. */
         ARGOCD_APPLICATION_DELETED,
+        /** The {@code MCP_TOOL_CALL} constant. */
+        MCP_TOOL_CALL,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

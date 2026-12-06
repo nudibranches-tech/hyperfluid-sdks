@@ -6,7 +6,7 @@ import "encoding/json"
 
 // AtlasArticleSummary is the AtlasArticleSummary object of the Hyperfluid API.
 type AtlasArticleSummary struct {
-	Aliases []string `json:"aliases,omitempty"`
+	Aliases []string `json:"aliases,omitzero"`
 
 	CapabilityIDs RequiredSlice[string] `json:"capability_ids"`
 
@@ -24,7 +24,7 @@ type AtlasArticleSummary struct {
 
 	Related RequiredSlice[string] `json:"related"`
 
-	RouteRefs []string `json:"route_refs,omitempty"`
+	RouteRefs []string `json:"route_refs,omitzero"`
 
 	Services RequiredSlice[string] `json:"services"`
 

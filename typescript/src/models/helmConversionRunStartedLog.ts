@@ -5,10 +5,11 @@ import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 export interface HelmConversionRunStartedLog {
   cloneSecretId: string;
   deliver: boolean;
-  /** `claudeCode` or `openCode`. */
+  /** `openCode` (`claudeCode` in entries written before it was retired). */
   engine: string;
   harborId: string;
-  inferenceKeySecretId: string;
+  /** Absent for a run on a model of the organization's gateway, which holds no key. */
+  inferenceKeySecretId?: string | null | undefined;
   repositoryId: string;
   runId: string;
   writeSecretId?: string | null | undefined;
@@ -33,11 +34,10 @@ export const HelmConversionRunStartedLogSerializer = {
       deliver: decodeBoolean(json["deliver"], path, "deliver"),
       engine: decodeString(json["engine"], path, "engine"),
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
-      inferenceKeySecretId: decodeString(
-        json["inference_key_secret_id"],
-        path,
-        "inference_key_secret_id"
-      ),
+      inferenceKeySecretId:
+        json["inference_key_secret_id"] != null
+          ? decodeString(json["inference_key_secret_id"], path, "inference_key_secret_id")
+          : json["inference_key_secret_id"],
       repositoryId: decodeString(json["repository_id"], path, "repository_id"),
       runId: decodeString(json["run_id"], path, "run_id"),
       writeSecretId:

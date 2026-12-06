@@ -48,6 +48,10 @@ public final class ModelConfig {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> maxModelLen = JsonField.missing();
 
+    @JsonProperty("schedulingPolicy")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<SchedulingPolicy> schedulingPolicy = JsonField.missing();
+
     @JsonProperty("servedModelName")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> servedModelName = JsonField.missing();
@@ -65,6 +69,7 @@ public final class ModelConfig {
         this.extraArgs = Utils.copyList(builder.extraArgs);
         this.image = builder.image;
         this.maxModelLen = builder.maxModelLen;
+        this.schedulingPolicy = builder.schedulingPolicy;
         this.servedModelName = builder.servedModelName;
         this.storageUri = builder.storageUri;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -90,6 +95,7 @@ public final class ModelConfig {
         builder.extraArgs = Utils.mutableList(extraArgs);
         builder.image = image;
         builder.maxModelLen = maxModelLen;
+        builder.schedulingPolicy = schedulingPolicy;
         builder.servedModelName = servedModelName;
         builder.storageUri = storageUri;
         builder.additionalProperties.putAll(additionalProperties);
@@ -132,6 +138,15 @@ public final class ModelConfig {
      */
     public Optional<Integer> maxModelLen() {
         return maxModelLen.asOptional();
+    }
+
+    /**
+     * The {@code schedulingPolicy} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<SchedulingPolicy> schedulingPolicy() {
+        return schedulingPolicy.asOptional();
     }
 
     /**
@@ -184,6 +199,7 @@ public final class ModelConfig {
                 && Objects.equals(extraArgs, that.extraArgs)
                 && Objects.equals(image, that.image)
                 && Objects.equals(maxModelLen, that.maxModelLen)
+                && Objects.equals(schedulingPolicy, that.schedulingPolicy)
                 && Objects.equals(servedModelName, that.servedModelName)
                 && Objects.equals(storageUri, that.storageUri)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -196,6 +212,7 @@ public final class ModelConfig {
                 extraArgs,
                 image,
                 maxModelLen,
+                schedulingPolicy,
                 servedModelName,
                 storageUri,
                 additionalProperties);
@@ -212,6 +229,8 @@ public final class ModelConfig {
                 + image
                 + ", maxModelLen="
                 + maxModelLen
+                + ", schedulingPolicy="
+                + schedulingPolicy
                 + ", servedModelName="
                 + servedModelName
                 + ", storageUri="
@@ -227,6 +246,7 @@ public final class ModelConfig {
         private List<String> extraArgs;
         private JsonField<String> image = JsonField.missing();
         private JsonField<Integer> maxModelLen = JsonField.missing();
+        private JsonField<SchedulingPolicy> schedulingPolicy = JsonField.missing();
         private JsonField<String> servedModelName = JsonField.missing();
         private JsonField<String> storageUri = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -290,6 +310,17 @@ public final class ModelConfig {
          */
         public Builder maxModelLen(Integer maxModelLen) {
             this.maxModelLen = JsonField.ofNullable(maxModelLen);
+            return this;
+        }
+
+        /**
+         * The {@code schedulingPolicy} property.
+         *
+         * @param schedulingPolicy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder schedulingPolicy(SchedulingPolicy schedulingPolicy) {
+            this.schedulingPolicy = JsonField.ofNullable(schedulingPolicy);
             return this;
         }
 

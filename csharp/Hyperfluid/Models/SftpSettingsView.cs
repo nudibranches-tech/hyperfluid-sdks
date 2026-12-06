@@ -14,6 +14,16 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record SftpSettingsView
 {
+    /// <summary>
+    /// Whether this platform has a public Gateway for SFTP (ADR-0067 D9).
+    /// While false, endpoints are reachable from inside the platform only and
+    /// a move to <c>tcp_route</c> is refused; a zone already on <c>tcp_route</c> keeps
+    /// it, unpublished. It says the Gateway is configured, not that it works:
+    /// the zone's <c>SftpExposed</c> condition says that.
+    /// </summary>
+    [JsonPropertyName("public_exposure_available")]
+    public required bool PublicExposureAvailable { get; init; }
+
     /// <summary>The <c>zones</c> property.</summary>
     [JsonPropertyName("zones")]
     public required IReadOnlyList<SftpZoneView> Zones { get; init; }
@@ -27,6 +37,7 @@ public sealed partial record SftpSettingsView
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(SftpSettingsView? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(PublicExposureAvailable, other.PublicExposureAvailable)
         && global::Hyperfluid.Equality.Equal(Zones, other.Zones)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -34,6 +45,7 @@ public sealed partial record SftpSettingsView
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(PublicExposureAvailable));
         hash.Add(global::Hyperfluid.Equality.Hash(Zones));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

@@ -4,8 +4,10 @@ import { test } from "node:test";
 import {
   parseJson,
   TestImapConnectionRequestSerializer,
+  TestS3ConnectionRequestSerializer,
   UpdatePipelineRequestSerializer,
   UpdatePipelineConfigRequestSerializer,
+  SetPipelineOffPeakRequestSerializer,
   CountRefRequestSerializer,
   UpdateRefRequestSerializer,
   CreatePipelineRequestV2Serializer,
@@ -43,11 +45,30 @@ test("pipelines.test_imap_connection", async () => {
   ]);
 });
 
+test("pipelines.test_s3_connection", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"message":"sample","success":true}',
+  });
+  await client.pipelines.testS3Connection(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    TestS3ConnectionRequestSerializer.parse(
+      parseJson(
+        '{"bucket_name":"sample","credentials_secret":{"organization_id":"00000000-0000-0000-0000-000000000000","secret_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"},"endpoint":"sample"}'
+      )
+    )
+  );
+  assert.deepEqual(requests, [
+    "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/test-s3-connection",
+  ]);
+});
+
 test("pipelines.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":false,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":true,"suspended":false,"type":"sample"}',
+    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","groups":[{"fields":[{"copyable":false,"label":"sample","sensitive":false,"value":"sample"}],"title":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","schedule":"sample","status":false,"suspended":true,"type":"sample"}',
   });
   await client.pipelines.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -100,12 +121,28 @@ test("pipelines.update_config", async () => {
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     UpdatePipelineConfigRequestSerializer.parse(
       parseJson(
-        '{"type":"share_point","bucket_name":"sample","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}}'
+        '{"type":"share_point","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}}'
       )
     )
   );
   assert.deepEqual(requests, [
     "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config",
+  ]);
+});
+
+test("pipelines.update_off_peak", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.pipelines.updateOffPeak(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    SetPipelineOffPeakRequestSerializer.parse(parseJson("{}"))
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/off-peak",
   ]);
 });
 

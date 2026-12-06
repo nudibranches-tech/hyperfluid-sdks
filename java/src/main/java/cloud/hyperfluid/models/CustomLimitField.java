@@ -74,6 +74,10 @@ public final class CustomLimitField implements ToQueryParam {
     public static final CustomLimitField MAX_LLM_TOKENS_MONTHLY =
             new CustomLimitField("max_llm_tokens_monthly", Value.MAX_LLM_TOKENS_MONTHLY);
 
+    /** The value {@code "max_llm_tokens_per_slot"}. */
+    public static final CustomLimitField MAX_LLM_TOKENS_PER_SLOT =
+            new CustomLimitField("max_llm_tokens_per_slot", Value.MAX_LLM_TOKENS_PER_SLOT);
+
     /** The value {@code "max_llm_rpm"}. */
     public static final CustomLimitField MAX_LLM_RPM =
             new CustomLimitField("max_llm_rpm", Value.MAX_LLM_RPM);
@@ -107,6 +111,7 @@ public final class CustomLimitField implements ToQueryParam {
                     Map.entry("max_gpus", MAX_GPUS),
                     Map.entry("max_pipeline_runs_monthly", MAX_PIPELINE_RUNS_MONTHLY),
                     Map.entry("max_llm_tokens_monthly", MAX_LLM_TOKENS_MONTHLY),
+                    Map.entry("max_llm_tokens_per_slot", MAX_LLM_TOKENS_PER_SLOT),
                     Map.entry("max_llm_rpm", MAX_LLM_RPM),
                     Map.entry("max_llm_tpm", MAX_LLM_TPM),
                     Map.entry("max_api_calls_daily", MAX_API_CALLS_DAILY),
@@ -227,6 +232,8 @@ public final class CustomLimitField implements ToQueryParam {
         MAX_PIPELINE_RUNS_MONTHLY,
         /** The {@code MAX_LLM_TOKENS_MONTHLY} constant. */
         MAX_LLM_TOKENS_MONTHLY,
+        /** The {@code MAX_LLM_TOKENS_PER_SLOT} constant. */
+        MAX_LLM_TOKENS_PER_SLOT,
         /** The {@code MAX_LLM_RPM} constant. */
         MAX_LLM_RPM,
         /** The {@code MAX_LLM_TPM} constant. */
@@ -269,6 +276,8 @@ public final class CustomLimitField implements ToQueryParam {
         MAX_PIPELINE_RUNS_MONTHLY,
         /** The {@code MAX_LLM_TOKENS_MONTHLY} constant. */
         MAX_LLM_TOKENS_MONTHLY,
+        /** The {@code MAX_LLM_TOKENS_PER_SLOT} constant. */
+        MAX_LLM_TOKENS_PER_SLOT,
         /** The {@code MAX_LLM_RPM} constant. */
         MAX_LLM_RPM,
         /** The {@code MAX_LLM_TPM} constant. */

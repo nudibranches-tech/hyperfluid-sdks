@@ -27,7 +27,7 @@ type UnifiedCatalogResponse struct {
 	TotalCount int32 `json:"total_count"`
 
 	// Docks left out because their policy engine could not say what the caller may see.
-	UnavailableDataDocks []string `json:"unavailable_data_docks,omitempty"`
+	UnavailableDataDocks []string `json:"unavailable_data_docks,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

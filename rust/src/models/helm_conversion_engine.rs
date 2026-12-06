@@ -3,14 +3,18 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Who converts (plan README, V6). `claudeCode` is the Claude Code CLI behind
-/// the key proxy, `openCode` the opencode runner with an OpenRouter key.
-/// `local` is reserved: the console and the operator both refuse it in v1
-/// (`engine_not_available`).
+/// Who converts (plan README, V6). `openCode` is the opencode v2 runner with
+/// an OpenRouter key behind the key proxy. `local` is reserved: the console
+/// and the operator both refuse it (`engine_not_available`).
+///
+/// `claudeCode` (the Claude Code CLI) is retired with the `ws-base/default`
+/// image (ADR-0074, #6032). It is read and never written: a request naming it
+/// is refused, and a CR an earlier release created still parses, so the
+/// controller keeps watching it and fails it at its next reconcile. It is in
+/// no schema, the CRD's and the API's alike.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum HelmConversionEngine {
-    ClaudeCode,
     OpenCode,
     Local,
     /// A value this version of the SDK does not know yet.
@@ -22,7 +26,6 @@ impl HelmConversionEngine {
     #[must_use]
     pub fn as_str(&self) -> &str {
         match self {
-            Self::ClaudeCode => "claudeCode",
             Self::OpenCode => "openCode",
             Self::Local => "local",
             Self::Unknown(value) => value,
@@ -33,7 +36,6 @@ impl HelmConversionEngine {
 impl From<&str> for HelmConversionEngine {
     fn from(value: &str) -> Self {
         match value {
-            "claudeCode" => Self::ClaudeCode,
             "openCode" => Self::OpenCode,
             "local" => Self::Local,
             other => Self::Unknown(other.to_owned()),

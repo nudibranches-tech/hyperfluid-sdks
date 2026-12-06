@@ -11,8 +11,10 @@ from .. import models as _models
 from ..models import (
     DownloadServiceAccountResponse,
     ListServiceAccountsResponseData,
+    ServiceAccountSponsor,
+    SetServiceAccountSponsorRequest,
 )
-from ..serialization import UNSET, Unset
+from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -36,6 +38,9 @@ from .service_accounts_crd import (
     ServiceAccountsCrdWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncServiceAccounts(ApiBaseAsync):
     """Service accounts API, for asyncio."""
@@ -54,6 +59,87 @@ class AsyncServiceAccounts(ApiBaseAsync):
     def crd(self) -> AsyncServiceAccountsCrd:
         """The crd API."""
         return AsyncServiceAccountsCrd(self._cfg, self._httpx_client)
+
+    async def retrieve_sponsor(
+        self,
+        organization_id: UUID,
+        service_account_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ServiceAccountSponsor:
+        """`GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "service_account_id": encode_path_param(
+                        "service_account_id", service_account_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ServiceAccountSponsor)
+
+    async def update_sponsor(
+        self,
+        organization_id: UUID,
+        service_account_id: UUID,
+        *,
+        user_id: UUID,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ServiceAccountSponsor:
+        """`PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor`.
+
+        :param user_id: `users.id` of the new sponsor."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "service_account_id": encode_path_param(
+                        "service_account_id", service_account_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetServiceAccountSponsorRequest(
+                        user_id=user_id,
+                    ),
+                    SetServiceAccountSponsorRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ServiceAccountSponsor)
 
     async def list(
         self,
@@ -135,6 +221,8 @@ class AsyncServiceAccountsWithRawResponse:
 
     def __init__(self, resource: AsyncServiceAccounts) -> None:
         self._resource = resource
+        self.retrieve_sponsor = async_to_raw_response_wrapper(resource.retrieve_sponsor)
+        self.update_sponsor = async_to_raw_response_wrapper(resource.update_sponsor)
         self.list = async_to_raw_response_wrapper(resource.list)
         self.download = async_to_raw_response_wrapper(resource.download)
 
@@ -166,6 +254,87 @@ class ServiceAccounts(ApiBaseSync):
     def crd(self) -> ServiceAccountsCrd:
         """The crd API."""
         return ServiceAccountsCrd(self._cfg, self._httpx_client)
+
+    def retrieve_sponsor(
+        self,
+        organization_id: UUID,
+        service_account_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ServiceAccountSponsor:
+        """`GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "service_account_id": encode_path_param(
+                        "service_account_id", service_account_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ServiceAccountSponsor)
+
+    def update_sponsor(
+        self,
+        organization_id: UUID,
+        service_account_id: UUID,
+        *,
+        user_id: UUID,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ServiceAccountSponsor:
+        """`PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor`.
+
+        :param user_id: `users.id` of the new sponsor."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "service_account_id": encode_path_param(
+                        "service_account_id", service_account_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetServiceAccountSponsorRequest(
+                        user_id=user_id,
+                    ),
+                    SetServiceAccountSponsorRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ServiceAccountSponsor)
 
     def list(
         self,
@@ -247,6 +416,8 @@ class ServiceAccountsWithRawResponse:
 
     def __init__(self, resource: ServiceAccounts) -> None:
         self._resource = resource
+        self.retrieve_sponsor = to_raw_response_wrapper(resource.retrieve_sponsor)
+        self.update_sponsor = to_raw_response_wrapper(resource.update_sponsor)
         self.list = to_raw_response_wrapper(resource.list)
         self.download = to_raw_response_wrapper(resource.download)
 

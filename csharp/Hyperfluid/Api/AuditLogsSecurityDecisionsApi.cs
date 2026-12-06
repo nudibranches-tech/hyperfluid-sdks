@@ -27,6 +27,7 @@ public interface IAuditLogsSecurityDecisionsApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>Awaited, the first <see cref="AuditLogsSecurityDecisionsListPage"/>; enumerated with <c>await foreach</c>,
     /// every item of every page, each page fetched as the enumeration reaches it.</returns>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     AsyncPager<AuditLogsSecurityDecisionsListPage, SecurityDecisionLogResponse> ListAsync(
         Guid organizationId,
@@ -173,6 +174,7 @@ public sealed class AuditLogsSecurityDecisionsApiWithRawResponse : IAuditLogsSec
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("user_id", options?.UserId);

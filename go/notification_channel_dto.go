@@ -20,6 +20,8 @@ type NotificationChannelDto struct {
 
 	Kind ChannelKind `json:"kind"`
 
+	LastTest *ChannelTestDto `json:"last_test,omitempty"`
+
 	Matrix *MatrixChannelDto `json:"matrix,omitempty"`
 
 	Name string `json:"name"`
@@ -49,7 +51,7 @@ func (v *NotificationChannelDto) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "enabled", "id", "kind", "matrix", "name", "recipients", "updated_at", "url_masked")
+	v.ExtraFields = extraFields(fields, "created_at", "enabled", "id", "kind", "last_test", "matrix", "name", "recipients", "updated_at", "url_masked")
 	return nil
 }
 

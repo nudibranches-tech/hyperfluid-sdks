@@ -31,6 +31,8 @@ type CopyS3SourceConfig struct {
 	DataContainer *CopyS3SourceConfigDataContainerVariant `json:"-"`
 	// HarborBucket is set when Type is CopyS3SourceConfigHarborBucket.
 	HarborBucket *CopyS3SourceConfigHarborBucketVariant `json:"-"`
+	// ExternalS3 is set when Type is CopyS3SourceConfigExternalS3.
+	ExternalS3 *CopyS3SourceConfigExternalS3Variant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -47,6 +49,7 @@ type CopyS3SourceConfigType string
 const (
 	CopyS3SourceConfigDataContainer CopyS3SourceConfigType = "data_container"
 	CopyS3SourceConfigHarborBucket  CopyS3SourceConfigType = "harbor_bucket"
+	CopyS3SourceConfigExternalS3    CopyS3SourceConfigType = "external_s3"
 )
 
 // NewCopyS3SourceConfigDataContainer builds a CopyS3SourceConfig holding the data_container variant.
@@ -59,13 +62,18 @@ func NewCopyS3SourceConfigHarborBucket(value CopyS3SourceConfigHarborBucketVaria
 	return CopyS3SourceConfig{Type: CopyS3SourceConfigHarborBucket, HarborBucket: &value}
 }
 
+// NewCopyS3SourceConfigExternalS3 builds a CopyS3SourceConfig holding the external_s3 variant.
+func NewCopyS3SourceConfigExternalS3(value CopyS3SourceConfigExternalS3Variant) CopyS3SourceConfig {
+	return CopyS3SourceConfig{Type: CopyS3SourceConfigExternalS3, ExternalS3: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the CopyS3SourceConfig* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [CopyS3SourceConfig.Raw].
 func (u CopyS3SourceConfig) IsKnown() bool {
 	switch u.Type {
-	case CopyS3SourceConfigDataContainer, CopyS3SourceConfigHarborBucket:
+	case CopyS3SourceConfigDataContainer, CopyS3SourceConfigHarborBucket, CopyS3SourceConfigExternalS3:
 		return true
 	}
 	return false
@@ -94,6 +102,11 @@ func (u CopyS3SourceConfig) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "CopyS3SourceConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "harbor_bucket", u.HarborBucket)
+	case CopyS3SourceConfigExternalS3:
+		if u.ExternalS3 == nil {
+			return nil, &UnionError{Union: "CopyS3SourceConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "external_s3", u.ExternalS3)
 	}
 
 	if len(u.raw) > 0 {
@@ -127,6 +140,9 @@ func (u *CopyS3SourceConfig) UnmarshalJSON(data []byte) error {
 	case CopyS3SourceConfigHarborBucket:
 		u.HarborBucket = new(CopyS3SourceConfigHarborBucketVariant)
 		return json.Unmarshal(data, u.HarborBucket)
+	case CopyS3SourceConfigExternalS3:
+		u.ExternalS3 = new(CopyS3SourceConfigExternalS3Variant)
+		return json.Unmarshal(data, u.ExternalS3)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

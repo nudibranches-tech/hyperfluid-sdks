@@ -22,7 +22,9 @@ const (
 	HelmConversionRunFailureReasonChartDependenciesMissing HelmConversionRunFailureReason = "chart_dependencies_missing"
 	HelmConversionRunFailureReasonRenderFailed             HelmConversionRunFailureReason = "render_failed"
 	HelmConversionRunFailureReasonModelUnresolved          HelmConversionRunFailureReason = "model_unresolved"
+	HelmConversionRunFailureReasonModelRefused             HelmConversionRunFailureReason = "model_refused"
 	HelmConversionRunFailureReasonInferenceKeyUnreadable   HelmConversionRunFailureReason = "inference_key_unreadable"
+	HelmConversionRunFailureReasonKeyMintFailed            HelmConversionRunFailureReason = "key_mint_failed"
 	HelmConversionRunFailureReasonPolicyApplyFailed        HelmConversionRunFailureReason = "policy_apply_failed"
 	HelmConversionRunFailureReasonEngineFailed             HelmConversionRunFailureReason = "engine_failed"
 	HelmConversionRunFailureReasonTokenBudgetExhausted     HelmConversionRunFailureReason = "token_budget_exhausted"
@@ -46,7 +48,9 @@ var AllHelmConversionRunFailureReasonValues = []HelmConversionRunFailureReason{
 	HelmConversionRunFailureReasonChartDependenciesMissing,
 	HelmConversionRunFailureReasonRenderFailed,
 	HelmConversionRunFailureReasonModelUnresolved,
+	HelmConversionRunFailureReasonModelRefused,
 	HelmConversionRunFailureReasonInferenceKeyUnreadable,
+	HelmConversionRunFailureReasonKeyMintFailed,
 	HelmConversionRunFailureReasonPolicyApplyFailed,
 	HelmConversionRunFailureReasonEngineFailed,
 	HelmConversionRunFailureReasonTokenBudgetExhausted,

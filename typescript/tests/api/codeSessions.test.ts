@@ -269,6 +269,22 @@ test("code.sessions.pull_request", async () => {
   ]);
 });
 
+test("code.sessions.list_resources", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"measured_at":"2023-12-31T23:59:59.999-05:30"}',
+  });
+  await client.code.sessions.listResources(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/resources",
+  ]);
+});
+
 test("code.sessions.retry", async () => {
   const { client, requests } = mock({
     status: 200,

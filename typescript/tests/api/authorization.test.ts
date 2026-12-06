@@ -19,12 +19,12 @@ test("authorization.check_access", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"action":"vauban_rule:delete","allowed":true,"resource_id":"sample"}]',
+    body: '[{"action":"org_storage:update","allowed":true,"resource_id":"sample"}]',
   });
   await client.authorization.checkAccess(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AccessCheckRequestBodySerializer.parse(
-      parseJson('{"checks":[{"action":"virtual_machine:read"}]}')
+      parseJson('{"checks":[{"action":"dev_workstation:update"}]}')
     )
   );
   assert.deepEqual(requests, [
@@ -126,7 +126,7 @@ test("authorization.list_organization_group_grants", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
+    body: '[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
   });
   await client.authorization.listOrganizationGroupGrants(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -141,13 +141,13 @@ test("authorization.create_organization_group_grant", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
+    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
   });
   await client.authorization.createOrganizationGroupGrant(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateGrantRequestBodySerializer.parse(
-      parseJson('{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}')
+      parseJson('{"permission_id":"00000000-0000-0000-0000-000000000000"}')
     )
   );
   assert.deepEqual(requests, [
@@ -317,11 +317,26 @@ test("authorization.list_organization_principal_resolved_access", async () => {
   ]);
 });
 
+test("authorization.preview_role_change", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"becomes_sensitive":false,"holders":{"groups":-123456789,"service_accounts":-123456789,"users":-123456789,"via_requests":123456789},"lose_elsewhere_held":-2147483648,"needs_request":true,"open_requests_reclassified":-2147483648}',
+  });
+  await client.authorization.previewRoleChange(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6/change-preview",
+  ]);
+});
+
 test("authorization.list_organization_service_account_grants", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
+    body: '[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
   });
   await client.authorization.listOrganizationServiceAccountGrants(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -336,13 +351,13 @@ test("authorization.create_organization_service_account_grant", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
+    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
   });
   await client.authorization.createOrganizationServiceAccountGrant(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateGrantRequestBodySerializer.parse(
-      parseJson('{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}')
+      parseJson('{"permission_id":"00000000-0000-0000-0000-000000000000"}')
     )
   );
   assert.deepEqual(requests, [
@@ -386,7 +401,7 @@ test("authorization.list_organization_user_grants", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
+    body: '[{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}]',
   });
   await client.authorization.listOrganizationUserGrants(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -401,13 +416,13 @@ test("authorization.create_organization_user_grant", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
+    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","effect":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","principal_id":"00000000-0000-0000-0000-000000000000","principal_type":"sample"}',
   });
   await client.authorization.createOrganizationUserGrant(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateGrantRequestBodySerializer.parse(
-      parseJson('{"permission_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}')
+      parseJson('{"permission_id":"00000000-0000-0000-0000-000000000000"}')
     )
   );
   assert.deepEqual(requests, [

@@ -13,19 +13,19 @@ type CreateDevWorkstationRequest struct {
 	// Repositories cloned alongside the primary one, each into its own directory
 	// under `/workspace`. Every entry must use the same `repo_provider` as the
 	// primary: one SCM credential covers the whole workstation.
-	AdditionalRepositories []WorkstationRepositoryInput `json:"additional_repositories,omitempty"`
+	AdditionalRepositories []WorkstationRepositoryInput `json:"additional_repositories,omitzero"`
 
 	// Names of `EgressAllowlist` CRs (created via the harbor-scoped
 	// egress-allowlists API) this workstation may reach on top of
 	// `extra_fqdns`. Each must already exist in the harbor's workstation
 	// namespace.
-	Allowlists []string `json:"allowlists,omitempty"`
+	Allowlists []string `json:"allowlists,omitzero"`
 
 	// Egress allow-list profile: `default` | `restricted` | `extended`.
 	EgressProfile *string `json:"egress_profile,omitempty"`
 
 	// Extra FQDNs this workstation may reach, on top of the profile.
-	ExtraFqdns []string `json:"extra_fqdns,omitempty"`
+	ExtraFqdns []string `json:"extra_fqdns,omitzero"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 
@@ -41,7 +41,7 @@ type CreateDevWorkstationRequest struct {
 
 	// Managed external LLM providers the agent may reach (openrouter,
 	// anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-	LlmProviders []string `json:"llm_providers,omitempty"`
+	LlmProviders []string `json:"llm_providers,omitzero"`
 
 	Name string `json:"name"`
 
@@ -103,7 +103,7 @@ type CreateDevWorkstationRequest struct {
 	// platform essentials registry and any `auto_attach` harbor registry) is
 	// console policy applied by the caller, never a default filled in here.
 	// Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
-	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitempty"`
+	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitzero"`
 
 	// CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
 	// environment (ADR-0015). When set, the template is resolved at create time

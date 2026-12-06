@@ -9,7 +9,10 @@ using System.Text.Json.Serialization;
 
 namespace Hyperfluid.Models;
 
-/// <summary>The <c>CreateSftpAccountRequest</c> object.</summary>
+/// <summary>
+/// Unknown fields are refused: a misspelt <c>allowed_source_cidrs</c> would
+/// otherwise create an unrestricted account.
+/// </summary>
 public sealed partial record CreateSftpAccountRequest
 {
     /// <summary>The <c>access</c> property.</summary>

@@ -78,6 +78,48 @@ impl ServiceAccounts {
         super::ServiceAccountsCrd::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_sponsor(
+        &self,
+        organization_id: uuid::Uuid,
+        service_account_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::ServiceAccountSponsor> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("service_account_id", service_account_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 422).
+    pub fn update_sponsor(
+        &self,
+        organization_id: uuid::Uuid,
+        service_account_id: uuid::Uuid,
+        set_service_account_sponsor_request: crate::models::SetServiceAccountSponsorRequest,
+    ) -> crate::api::Call<crate::models::ServiceAccountSponsor> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("service_account_id", service_account_id, "simple", false)
+        .with_body_param(set_service_account_sponsor_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/orgs/{organization_id}/service-accounts`.
     ///
     /// # Errors

@@ -26,7 +26,7 @@ type PlatformUplinkEventLog struct {
 	// The class of an `uplink_read` or `day_sent` record.
 	DataClass *string `json:"data_class,omitempty"`
 
-	DataClasses []string `json:"data_classes,omitempty"`
+	DataClasses []string `json:"data_classes,omitzero"`
 
 	Day *Date `json:"day,omitempty"`
 

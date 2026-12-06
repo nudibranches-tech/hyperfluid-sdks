@@ -19,7 +19,7 @@ type AiAgentDataSourceDto struct {
 	// Fully-qualified tables (`catalog.schema.table`) the agent may read in
 	// this dock. Omitted or empty means the whole dock, which is what every
 	// agent created before this field gets.
-	Tables []string `json:"tables,omitempty"`
+	Tables []string `json:"tables,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -14,7 +14,7 @@ type CreateAppInstanceCrdRequestBody struct {
 	// Network tab owns its list. Each must be covered by a verified domain
 	// (Organization → Domains) and not be used by another app, exactly as on
 	// the Network tab.
-	CustomDomains []AppInstanceCustomDomain `json:"custom_domains,omitempty"`
+	CustomDomains []AppInstanceCustomDomain `json:"custom_domains,omitzero"`
 
 	// Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
 	// Validation against the declared parameter schema happens in the operator.

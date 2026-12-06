@@ -17,7 +17,7 @@ type VolumeBackendView struct {
 
 	// The organization's harbors (slugs) the grant restricts the backend
 	// to; `null` means every harbor.
-	Harbors []string `json:"harbors,omitempty"`
+	Harbors []string `json:"harbors,omitzero"`
 
 	ID string `json:"id"`
 

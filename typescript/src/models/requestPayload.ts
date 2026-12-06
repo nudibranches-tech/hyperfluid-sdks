@@ -20,6 +20,14 @@ import {
   type RequestPayloadQuotaVariant,
   RequestPayloadQuotaVariantSerializer,
 } from "./requestPayloadQuotaVariant.js";
+import {
+  type RequestPayloadRoleChangeVariant,
+  RequestPayloadRoleChangeVariantSerializer,
+} from "./requestPayloadRoleChangeVariant.js";
+import {
+  type RequestPayloadServiceAccountAccessVariant,
+  RequestPayloadServiceAccountAccessVariantSerializer,
+} from "./requestPayloadServiceAccountAccessVariant.js";
 
 export interface RequestPayloadPermission extends RequestPayloadPermissionVariant {
   kind: "permission";
@@ -37,6 +45,13 @@ export interface RequestPayloadQuota extends RequestPayloadQuotaVariant {
 export interface RequestPayloadLlmKeyLimit extends RequestPayloadLlmKeyLimitVariant {
   kind: "llm_key_limit";
 }
+export interface RequestPayloadRoleChange extends RequestPayloadRoleChangeVariant {
+  kind: "role_change";
+}
+export interface RequestPayloadServiceAccountAccess
+  extends RequestPayloadServiceAccountAccessVariant {
+  kind: "service_account_access";
+}
 
 /** The typed body of a request. */
 export type RequestPayload =
@@ -44,7 +59,9 @@ export type RequestPayload =
   | RequestPayloadApprovalRuleChange
   | RequestPayloadFeature
   | RequestPayloadQuota
-  | RequestPayloadLlmKeyLimit;
+  | RequestPayloadLlmKeyLimit
+  | RequestPayloadRoleChange
+  | RequestPayloadServiceAccountAccess;
 
 /** Converts `RequestPayload` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RequestPayloadSerializer = {
@@ -75,6 +92,16 @@ export const RequestPayloadSerializer = {
         return {
           ...RequestPayloadLlmKeyLimitVariantSerializer.parse(json, path),
           kind: "llm_key_limit",
+        };
+      case "role_change":
+        return {
+          ...RequestPayloadRoleChangeVariantSerializer.parse(json, path),
+          kind: "role_change",
+        };
+      case "service_account_access":
+        return {
+          ...RequestPayloadServiceAccountAccessVariantSerializer.parse(json, path),
+          kind: "service_account_access",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -108,6 +135,16 @@ export const RequestPayloadSerializer = {
         return {
           ...RequestPayloadLlmKeyLimitVariantSerializer.serialize(value),
           kind: "llm_key_limit",
+        };
+      case "role_change":
+        return {
+          ...RequestPayloadRoleChangeVariantSerializer.serialize(value),
+          kind: "role_change",
+        };
+      case "service_account_access":
+        return {
+          ...RequestPayloadServiceAccountAccessVariantSerializer.serialize(value),
+          kind: "service_account_access",
         };
       default:
         return value;

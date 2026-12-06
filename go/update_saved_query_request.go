@@ -39,7 +39,7 @@ type UpdateSavedQueryRequest struct {
 	// value.
 	Suspended *bool `json:"suspended,omitempty"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	Title *string `json:"title,omitempty"`
 

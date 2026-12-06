@@ -9,6 +9,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .decide_step_config import DecideStepConfig
+    from .external_s3_bucket import ExternalS3Bucket
     from .g_drive_extraction_config import GDriveExtractionConfig
     from .g_drive_source_config import GDriveSourceConfig
     from .pipeline_metadata import PipelineMetadata
@@ -18,9 +19,6 @@ if t.TYPE_CHECKING:
 class CreateGDrivePipelineRequest(BaseModel):
     """The `CreateGDrivePipelineRequest` object."""
 
-    bucket_name: str
-    """HFBucket CRD name (must be Ready)"""
-
     harbor_id: UUID
     """Harbor UUID that owns the destination bucket"""
 
@@ -28,9 +26,15 @@ class CreateGDrivePipelineRequest(BaseModel):
 
     source: GDriveSourceConfig
 
+    bucket_name: str | None = None
+    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    `external_destination` is required."""
+
     decision: DecideStepConfig | None = None
 
     destination_prefix: str | None = None
     """Optional prefix path within the destination bucket"""
+
+    external_destination: ExternalS3Bucket | None = None
 
     extraction: GDriveExtractionConfig | None = None

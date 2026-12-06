@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,8 +27,16 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateAccessRequestBody {
+    @JsonProperty("channel")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<RequestChannel> channel = JsonField.missing();
+
     @JsonProperty("justification")
     private String justification;
+
+    @JsonProperty("origin_path")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> originPath = JsonField.missing();
 
     @JsonProperty("payload")
     private RequestPayload payload;
@@ -36,7 +46,9 @@ public final class CreateAccessRequestBody {
     private CreateAccessRequestBody() {}
 
     private CreateAccessRequestBody(Builder builder) {
+        this.channel = builder.channel;
         this.justification = builder.justification;
+        this.originPath = builder.originPath;
         this.payload = builder.payload;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -57,10 +69,21 @@ public final class CreateAccessRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.channel = channel;
         builder.justification = justification;
+        builder.originPath = originPath;
         builder.payload = payload;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code channel} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<RequestChannel> channel() {
+        return channel.asOptional();
     }
 
     /**
@@ -71,6 +94,18 @@ public final class CreateAccessRequestBody {
      */
     public String justification() {
         return Utils.required(justification, "justification");
+    }
+
+    /**
+     * The console page the request was asked from, so the requester can be sent back: a
+     * harbor-relative path of <code>[a-z0-9/_&#92;-.$]</code>, at most 512 characters, with no
+     * scheme, no host and no <code>..</code>. One leading <code>/</code> is dropped. Anything else
+     * is refused with 400.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> originPath() {
+        return originPath.asOptional();
     }
 
     /**
@@ -110,21 +145,27 @@ public final class CreateAccessRequestBody {
             return false;
         }
         CreateAccessRequestBody that = (CreateAccessRequestBody) o;
-        return Objects.equals(justification, that.justification)
+        return Objects.equals(channel, that.channel)
+                && Objects.equals(justification, that.justification)
+                && Objects.equals(originPath, that.originPath)
                 && Objects.equals(payload, that.payload)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(justification, payload, additionalProperties);
+        return Objects.hash(channel, justification, originPath, payload, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateAccessRequestBody{"
-                + "justification="
+                + "channel="
+                + channel
+                + ", justification="
                 + justification
+                + ", originPath="
+                + originPath
                 + ", payload="
                 + payload
                 + ", additionalProperties="
@@ -134,11 +175,24 @@ public final class CreateAccessRequestBody {
 
     /** Builds {@link CreateAccessRequestBody}. */
     public static final class Builder {
+        private JsonField<RequestChannel> channel = JsonField.missing();
         private String justification;
+        private JsonField<String> originPath = JsonField.missing();
         private RequestPayload payload;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code channel} property.
+         *
+         * @param channel the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder channel(RequestChannel channel) {
+            this.channel = JsonField.ofNullable(channel);
+            return this;
+        }
 
         /**
          * Why the access is needed, 1 to 2000 characters. Shown to the approvers in the console;
@@ -149,6 +203,20 @@ public final class CreateAccessRequestBody {
          */
         public Builder justification(String justification) {
             this.justification = justification;
+            return this;
+        }
+
+        /**
+         * The console page the request was asked from, so the requester can be sent back: a
+         * harbor-relative path of <code>[a-z0-9/_&#92;-.$]</code>, at most 512 characters, with no
+         * scheme, no host and no <code>..</code>. One leading <code>/</code> is dropped. Anything
+         * else is refused with 400.
+         *
+         * @param originPath the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder originPath(String originPath) {
+            this.originPath = JsonField.ofNullable(originPath);
             return this;
         }
 

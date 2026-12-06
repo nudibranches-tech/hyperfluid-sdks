@@ -15,10 +15,11 @@ namespace Hyperfluid.Models;
 public sealed partial record CreatePipelineRequestV2SharePointVariant
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready)
+    /// HFBucket CRD name (must be Ready). Exactly one of <c>bucket_name</c> and
+    /// <c>external_destination</c> is required.
     /// </summary>
     [JsonPropertyName("bucket_name")]
-    public required string BucketName { get; init; }
+    public string? BucketName { get; init; }
 
     /// <summary>The <c>decision</c> property.</summary>
     [JsonPropertyName("decision")]
@@ -29,6 +30,10 @@ public sealed partial record CreatePipelineRequestV2SharePointVariant
     /// </summary>
     [JsonPropertyName("destination_prefix")]
     public string? DestinationPrefix { get; init; }
+
+    /// <summary>The <c>external_destination</c> property.</summary>
+    [JsonPropertyName("external_destination")]
+    public ExternalS3Bucket? ExternalDestination { get; init; }
 
     /// <summary>The <c>extraction</c> property.</summary>
     [JsonPropertyName("extraction")]
@@ -64,6 +69,7 @@ public sealed partial record CreatePipelineRequestV2SharePointVariant
         && global::Hyperfluid.Equality.Equal(BucketName, other.BucketName)
         && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(DestinationPrefix, other.DestinationPrefix)
+        && global::Hyperfluid.Equality.Equal(ExternalDestination, other.ExternalDestination)
         && global::Hyperfluid.Equality.Equal(Extraction, other.Extraction)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Pipeline, other.Pipeline)
@@ -78,6 +84,7 @@ public sealed partial record CreatePipelineRequestV2SharePointVariant
         hash.Add(global::Hyperfluid.Equality.Hash(BucketName));
         hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationPrefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExternalDestination));
         hash.Add(global::Hyperfluid.Equality.Hash(Extraction));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Pipeline));

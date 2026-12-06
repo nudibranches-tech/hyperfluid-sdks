@@ -12,7 +12,7 @@ import "encoding/json"
 type InboundEmailSecurityConfig struct {
 	// If set, only these MIME content-types are accepted.
 	// Takes precedence over `blocked_content_types`.
-	AllowedContentTypes []string `json:"allowed_content_types,omitempty"`
+	AllowedContentTypes []string `json:"allowed_content_types,omitzero"`
 
 	Antivirus *AntivirusConfig `json:"antivirus,omitempty"`
 
@@ -20,7 +20,7 @@ type InboundEmailSecurityConfig struct {
 
 	// MIME content-types that are always rejected (e.g. `["application/x-msdownload"]`).
 	// Matched as a prefix so `"application/x-"` blocks all `application/x-*` types.
-	BlockedContentTypes []string `json:"blocked_content_types,omitempty"`
+	BlockedContentTypes []string `json:"blocked_content_types,omitzero"`
 
 	// Maximum size in bytes for a single attachment. `null` = unlimited.
 	MaxAttachmentBytes *int64 `json:"max_attachment_bytes,omitempty"`

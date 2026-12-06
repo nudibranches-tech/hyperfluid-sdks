@@ -58,13 +58,13 @@ func TestSftp_ListHarborSftpBuckets(t *testing.T) {
 }
 
 func TestSftp_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"zones":[{"conditions":[{"status":"sample","type":"sample"}],"enabled":true,"host_key_fingerprints":["sample"],"source_restrictions_enforceable":false,"zone_id":"sample"}]}`)
+	client, requests := mock(200, "application/json", `{"public_exposure_available":false,"zones":[{"conditions":[{"status":"sample","type":"sample"}],"downloads_need_small_reads":false,"enabled":true,"host_key_fingerprints":["sample"],"host_keys_scannable":true,"source_restrictions_enforceable":false,"zone_id":"sample"}]}`)
 	call(t, client.Sftp().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/storage/sftp")
 }
 
 func TestSftp_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"zones":[{"conditions":[{"status":"sample","type":"sample"}],"enabled":true,"host_key_fingerprints":["sample"],"source_restrictions_enforceable":false,"zone_id":"sample"}]}`)
+	client, requests := mock(200, "application/json", `{"public_exposure_available":false,"zones":[{"conditions":[{"status":"sample","type":"sample"}],"downloads_need_small_reads":false,"enabled":true,"host_key_fingerprints":["sample"],"host_keys_scannable":true,"source_restrictions_enforceable":false,"zone_id":"sample"}]}`)
 	call(t, client.Sftp().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.PatchSftpSettingsRequest](t, `{"exposure":"tcp_route"}`))
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/storage/sftp")
 }

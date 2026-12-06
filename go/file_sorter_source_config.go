@@ -35,6 +35,8 @@ type FileSorterSourceConfig struct {
 	DataContainer *FileSorterSourceConfigDataContainerVariant `json:"-"`
 	// HarborBucket is set when Type is FileSorterSourceConfigHarborBucket.
 	HarborBucket *FileSorterSourceConfigHarborBucketVariant `json:"-"`
+	// ExternalS3 is set when Type is FileSorterSourceConfigExternalS3.
+	ExternalS3 *FileSorterSourceConfigExternalS3Variant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -51,6 +53,7 @@ type FileSorterSourceConfigType string
 const (
 	FileSorterSourceConfigDataContainer FileSorterSourceConfigType = "data_container"
 	FileSorterSourceConfigHarborBucket  FileSorterSourceConfigType = "harbor_bucket"
+	FileSorterSourceConfigExternalS3    FileSorterSourceConfigType = "external_s3"
 )
 
 // NewFileSorterSourceConfigDataContainer builds a FileSorterSourceConfig holding the data_container variant.
@@ -63,13 +66,18 @@ func NewFileSorterSourceConfigHarborBucket(value FileSorterSourceConfigHarborBuc
 	return FileSorterSourceConfig{Type: FileSorterSourceConfigHarborBucket, HarborBucket: &value}
 }
 
+// NewFileSorterSourceConfigExternalS3 builds a FileSorterSourceConfig holding the external_s3 variant.
+func NewFileSorterSourceConfigExternalS3(value FileSorterSourceConfigExternalS3Variant) FileSorterSourceConfig {
+	return FileSorterSourceConfig{Type: FileSorterSourceConfigExternalS3, ExternalS3: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the FileSorterSourceConfig* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [FileSorterSourceConfig.Raw].
 func (u FileSorterSourceConfig) IsKnown() bool {
 	switch u.Type {
-	case FileSorterSourceConfigDataContainer, FileSorterSourceConfigHarborBucket:
+	case FileSorterSourceConfigDataContainer, FileSorterSourceConfigHarborBucket, FileSorterSourceConfigExternalS3:
 		return true
 	}
 	return false
@@ -98,6 +106,11 @@ func (u FileSorterSourceConfig) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "FileSorterSourceConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "harbor_bucket", u.HarborBucket)
+	case FileSorterSourceConfigExternalS3:
+		if u.ExternalS3 == nil {
+			return nil, &UnionError{Union: "FileSorterSourceConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "external_s3", u.ExternalS3)
 	}
 
 	if len(u.raw) > 0 {
@@ -131,6 +144,9 @@ func (u *FileSorterSourceConfig) UnmarshalJSON(data []byte) error {
 	case FileSorterSourceConfigHarborBucket:
 		u.HarborBucket = new(FileSorterSourceConfigHarborBucketVariant)
 		return json.Unmarshal(data, u.HarborBucket)
+	case FileSorterSourceConfigExternalS3:
+		u.ExternalS3 = new(FileSorterSourceConfigExternalS3Variant)
+		return json.Unmarshal(data, u.ExternalS3)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

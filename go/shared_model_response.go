@@ -27,7 +27,7 @@ type SharedModelResponse struct {
 	// model that declares none — a generation model still answers decisions
 	// through `chat-logprobs` without declaring it. `serde(default)` so a
 	// gateway that predates decision models parses as "none declared".
-	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitempty"`
+	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitzero"`
 
 	// The effort that runs when a request names none, one of
 	// `reasoning_efforts`; a flavor carries its active target's. `null` when
@@ -77,7 +77,7 @@ type SharedModelResponse struct {
 	// Reasoning efforts the serving declares (a flavor carries its active
 	// target's); empty = no effort menu. `serde(default)` for a gateway that
 	// predates the field.
-	ReasoningEfforts []string `json:"reasoning_efforts,omitempty"`
+	ReasoningEfforts []string `json:"reasoning_efforts,omitzero"`
 
 	ReasoningKind *ReasoningKind `json:"reasoning_kind,omitempty"`
 

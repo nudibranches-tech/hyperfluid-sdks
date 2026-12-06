@@ -31,6 +31,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class SftpSettingsView {
+    @JsonProperty("public_exposure_available")
+    private Boolean publicExposureAvailable;
+
     @JsonProperty("zones")
     private List<SftpZoneView> zones;
 
@@ -39,6 +42,7 @@ public final class SftpSettingsView {
     private SftpSettingsView() {}
 
     private SftpSettingsView(Builder builder) {
+        this.publicExposureAvailable = builder.publicExposureAvailable;
         this.zones = Utils.copyList(builder.zones);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -59,9 +63,22 @@ public final class SftpSettingsView {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.publicExposureAvailable = publicExposureAvailable;
         builder.zones = Utils.mutableList(zones);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Whether this platform has a public Gateway for SFTP (ADR-0067 D9). While false, endpoints are
+     * reachable from inside the platform only and a move to <code>tcp_route</code> is refused; a
+     * zone already on <code>tcp_route</code> keeps it, unpublished. It says the Gateway is
+     * configured, not that it works: the zone's <code>SftpExposed</code> condition says that.
+     *
+     * @return the value, never null
+     */
+    public Boolean publicExposureAvailable() {
+        return Utils.required(publicExposureAvailable, "public_exposure_available");
     }
 
     /**
@@ -101,19 +118,22 @@ public final class SftpSettingsView {
             return false;
         }
         SftpSettingsView that = (SftpSettingsView) o;
-        return Objects.equals(zones, that.zones)
+        return Objects.equals(publicExposureAvailable, that.publicExposureAvailable)
+                && Objects.equals(zones, that.zones)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(zones, additionalProperties);
+        return Objects.hash(publicExposureAvailable, zones, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "SftpSettingsView{"
-                + "zones="
+                + "publicExposureAvailable="
+                + publicExposureAvailable
+                + ", zones="
                 + zones
                 + ", additionalProperties="
                 + additionalProperties
@@ -122,10 +142,26 @@ public final class SftpSettingsView {
 
     /** Builds {@link SftpSettingsView}. */
     public static final class Builder {
+        private Boolean publicExposureAvailable;
         private List<SftpZoneView> zones;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Whether this platform has a public Gateway for SFTP (ADR-0067 D9). While false, endpoints
+         * are reachable from inside the platform only and a move to <code>tcp_route</code> is
+         * refused; a zone already on <code>tcp_route</code> keeps it, unpublished. It says the
+         * Gateway is configured, not that it works: the zone's <code>SftpExposed</code> condition
+         * says that.
+         *
+         * @param publicExposureAvailable the value
+         * @return this builder
+         */
+        public Builder publicExposureAvailable(Boolean publicExposureAvailable) {
+            this.publicExposureAvailable = publicExposureAvailable;
+            return this;
+        }
 
         /**
          * The {@code zones} property.
@@ -193,6 +229,7 @@ public final class SftpSettingsView {
          * @throws IllegalStateException when a required property is not set
          */
         public SftpSettingsView build() {
+            Utils.checkRequired(publicExposureAvailable, "public_exposure_available");
             Utils.checkRequired(zones, "zones");
             return new SftpSettingsView(this);
         }

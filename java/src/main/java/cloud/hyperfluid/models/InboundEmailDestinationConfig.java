@@ -47,7 +47,8 @@ import java.util.Objects;
             name = "data_container"),
     @JsonSubTypes.Type(
             value = InboundEmailDestinationConfig.HarborBucket.class,
-            name = "harbor_bucket")
+            name = "harbor_bucket"),
+    @JsonSubTypes.Type(value = InboundEmailDestinationConfig.ExternalS3.class, name = "external_s3")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -112,6 +113,28 @@ public abstract class InboundEmailDestinationConfig {
     }
 
     /**
+     * Whether this is the {@code external_s3} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isExternalS3() {
+        return this instanceof ExternalS3;
+    }
+
+    /**
+     * This value as the {@code external_s3} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ExternalS3 asExternalS3() {
+        if (this instanceof ExternalS3) {
+            return (ExternalS3) this;
+        }
+        throw new IllegalStateException("not the external_s3 variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -163,6 +186,14 @@ public abstract class InboundEmailDestinationConfig {
          * @return the result
          */
         R visitHarborBucket(InboundEmailDestinationConfigHarborBucketVariant value);
+
+        /**
+         * Visits the {@code external_s3} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitExternalS3(InboundEmailDestinationConfigExternalS3Variant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -337,6 +368,77 @@ public abstract class InboundEmailDestinationConfig {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitHarborBucket(data);
+        }
+    }
+
+    /** The {@code external_s3} variant. */
+    @JsonTypeName("external_s3")
+    public static final class ExternalS3 extends InboundEmailDestinationConfig {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private InboundEmailDestinationConfigExternalS3Variant data;
+
+        private ExternalS3() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ExternalS3(InboundEmailDestinationConfigExternalS3Variant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ExternalS3 of(InboundEmailDestinationConfigExternalS3Variant data) {
+            return new ExternalS3(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "external_s3";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public InboundEmailDestinationConfigExternalS3Variant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ExternalS3 that = (ExternalS3) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ExternalS3{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitExternalS3(data);
         }
     }
 

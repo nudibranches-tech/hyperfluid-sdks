@@ -8,6 +8,13 @@ import "encoding/json"
 //
 // The organization's SFTP settings, one entry per storage zone.
 type SftpSettingsView struct {
+	// Whether this platform has a public Gateway for SFTP (ADR-0067 D9).
+	// While false, endpoints are reachable from inside the platform only and
+	// a move to `tcp_route` is refused; a zone already on `tcp_route` keeps
+	// it, unpublished. It says the Gateway is configured, not that it works:
+	// the zone's `SftpExposed` condition says that.
+	PublicExposureAvailable bool `json:"public_exposure_available"`
+
 	Zones RequiredSlice[SftpZoneView] `json:"zones"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -21,11 +28,11 @@ func (v *SftpSettingsView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "SftpSettingsView", "zones")
+	fields, err := objectFields(data, "SftpSettingsView", "public_exposure_available", "zones")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "zones")
+	v.ExtraFields = extraFields(fields, "public_exposure_available", "zones")
 	return nil
 }
 

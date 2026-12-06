@@ -14,6 +14,13 @@ export interface QuotaProfileResponse {
   id: string;
   /** The plan organizations created without one are placed on. */
   isDefault: boolean;
+  /**
+   * Service class given to an org a model's policy does not list
+   * (`reserved` | `high` | `standard` | `best_effort`).
+   */
+  llmDefaultClass?: string | undefined;
+  /** Whether the org may use off-peak-only keys and earn the discount. */
+  llmOffpeakEligible?: boolean | undefined;
   maxApiCallsDaily: number;
   maxApiKeys: number;
   maxDataDocks: number;
@@ -28,6 +35,12 @@ export interface QuotaProfileResponse {
    */
   maxLlmRpm: number;
   maxLlmTokensMonthly: number;
+  /**
+   * Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+   * schema so a client generated from this spec still reads a console that
+   * predates the field.
+   */
+  maxLlmTokensPerSlot?: number | undefined;
   /** Inference tokens per minute, same contract as `max_llm_rpm`. */
   maxLlmTpm: number;
   maxModelServings: number;
@@ -55,6 +68,8 @@ export const QuotaProfileResponseSerializer = {
         "description",
         "id",
         "is_default",
+        "llm_default_class",
+        "llm_offpeak_eligible",
         "max_api_calls_daily",
         "max_api_keys",
         "max_data_docks",
@@ -63,6 +78,7 @@ export const QuotaProfileResponseSerializer = {
         "max_kafka_services",
         "max_llm_rpm",
         "max_llm_tokens_monthly",
+        "max_llm_tokens_per_slot",
         "max_llm_tpm",
         "max_model_servings",
         "max_nextflow_environments",
@@ -85,6 +101,14 @@ export const QuotaProfileResponseSerializer = {
           : json["description"],
       id: decodeString(json["id"], path, "id"),
       isDefault: decodeBoolean(json["is_default"], path, "is_default"),
+      llmDefaultClass:
+        json["llm_default_class"] != null
+          ? decodeString(json["llm_default_class"], path, "llm_default_class")
+          : undefined,
+      llmOffpeakEligible:
+        json["llm_offpeak_eligible"] != null
+          ? decodeBoolean(json["llm_offpeak_eligible"], path, "llm_offpeak_eligible")
+          : undefined,
       maxApiCallsDaily: decodeInteger(
         json["max_api_calls_daily"],
         path,
@@ -105,6 +129,14 @@ export const QuotaProfileResponseSerializer = {
         path,
         "max_llm_tokens_monthly"
       ),
+      maxLlmTokensPerSlot:
+        json["max_llm_tokens_per_slot"] != null
+          ? decodeInteger(
+              json["max_llm_tokens_per_slot"],
+              path,
+              "max_llm_tokens_per_slot"
+            )
+          : undefined,
       maxLlmTpm: decodeInteger(json["max_llm_tpm"], path, "max_llm_tpm"),
       maxModelServings: decodeInteger(
         json["max_model_servings"],
@@ -159,6 +191,8 @@ export const QuotaProfileResponseSerializer = {
         "description",
         "id",
         "isDefault",
+        "llmDefaultClass",
+        "llmOffpeakEligible",
         "maxApiCallsDaily",
         "maxApiKeys",
         "maxDataDocks",
@@ -167,6 +201,7 @@ export const QuotaProfileResponseSerializer = {
         "maxKafkaServices",
         "maxLlmRpm",
         "maxLlmTokensMonthly",
+        "maxLlmTokensPerSlot",
         "maxLlmTpm",
         "maxModelServings",
         "maxNextflowEnvironments",
@@ -186,6 +221,8 @@ export const QuotaProfileResponseSerializer = {
       description: value.description,
       id: value.id,
       is_default: value.isDefault,
+      llm_default_class: value.llmDefaultClass,
+      llm_offpeak_eligible: value.llmOffpeakEligible,
       max_api_calls_daily: value.maxApiCallsDaily,
       max_api_keys: value.maxApiKeys,
       max_data_docks: value.maxDataDocks,
@@ -194,6 +231,7 @@ export const QuotaProfileResponseSerializer = {
       max_kafka_services: value.maxKafkaServices,
       max_llm_rpm: value.maxLlmRpm,
       max_llm_tokens_monthly: value.maxLlmTokensMonthly,
+      max_llm_tokens_per_slot: value.maxLlmTokensPerSlot,
       max_llm_tpm: value.maxLlmTpm,
       max_model_servings: value.maxModelServings,
       max_nextflow_environments: value.maxNextflowEnvironments,

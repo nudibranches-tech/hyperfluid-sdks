@@ -13,7 +13,7 @@ import (
 type IcebergSchemaMetadata struct {
 	// Annotations mirrored from the `TrinoSchema` CRD metadata when
 	// `source = Crd`. Empty otherwise.
-	Annotations map[string]string `json:"annotations,omitempty"`
+	Annotations map[string]string `json:"annotations,omitzero"`
 
 	CdcEnabled bool `json:"cdc_enabled"`
 

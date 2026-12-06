@@ -8,6 +8,10 @@ from .copy_destination_config_data_container_variant import (
     CopyDestinationConfigDataContainerVariant,
     CopyDestinationConfigDataContainerVariantParam,
 )
+from .copy_destination_config_external_s3_variant import (
+    CopyDestinationConfigExternalS3Variant,
+    CopyDestinationConfigExternalS3VariantParam,
+)
 from .copy_destination_config_harbor_bucket_variant import (
     CopyDestinationConfigHarborBucketVariant,
     CopyDestinationConfigHarborBucketVariantParam,
@@ -16,12 +20,14 @@ from .copy_destination_config_harbor_bucket_variant import (
 CopyDestinationConfig: t.TypeAlias = t.Annotated[
     CopyDestinationConfigDataContainerVariant
     | CopyDestinationConfigHarborBucketVariant
+    | CopyDestinationConfigExternalS3Variant
     | UnknownVariant,
     Discriminator(
         "type",
         {
             "data_container": CopyDestinationConfigDataContainerVariant,
             "harbor_bucket": CopyDestinationConfigHarborBucketVariant,
+            "external_s3": CopyDestinationConfigExternalS3Variant,
         },
     ),
 ]
@@ -44,5 +50,6 @@ Told apart by `type`; a variant this SDK version does not know is an `UnknownVar
 CopyDestinationConfigParam: t.TypeAlias = (
     CopyDestinationConfigDataContainerVariantParam
     | CopyDestinationConfigHarborBucketVariantParam
+    | CopyDestinationConfigExternalS3VariantParam
 )
 """The JSON of a :data:`CopyDestinationConfig` variant as a dict, its `type` naming it: methods take either."""

@@ -17,6 +17,13 @@ type QuotaProfileResponse struct {
 	// The plan organizations created without one are placed on.
 	IsDefault bool `json:"is_default"`
 
+	// Service class given to an org a model's policy does not list
+	// (`reserved` | `high` | `standard` | `best_effort`).
+	LlmDefaultClass *string `json:"llm_default_class,omitempty"`
+
+	// Whether the org may use off-peak-only keys and earn the discount.
+	LlmOffpeakEligible *bool `json:"llm_offpeak_eligible,omitempty"`
+
 	MaxAPICallsDaily int64 `json:"max_api_calls_daily"`
 
 	MaxAPIKeys int32 `json:"max_api_keys"`
@@ -36,6 +43,11 @@ type QuotaProfileResponse struct {
 	MaxLlmRpm int32 `json:"max_llm_rpm"`
 
 	MaxLlmTokensMonthly int64 `json:"max_llm_tokens_monthly"`
+
+	// Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+	// schema so a client generated from this spec still reads a console that
+	// predates the field.
+	MaxLlmTokensPerSlot *int64 `json:"max_llm_tokens_per_slot,omitempty"`
 
 	// Inference tokens per minute, same contract as `max_llm_rpm`.
 	MaxLlmTpm int64 `json:"max_llm_tpm"`
@@ -83,7 +95,7 @@ func (v *QuotaProfileResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "id", "is_default", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_red_team_runs_monthly", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug", "storage_limits")
+	v.ExtraFields = extraFields(fields, "description", "id", "is_default", "llm_default_class", "llm_offpeak_eligible", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tokens_per_slot", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_red_team_runs_monthly", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "max_virtual_machines", "name", "slug", "storage_limits")
 	return nil
 }
 

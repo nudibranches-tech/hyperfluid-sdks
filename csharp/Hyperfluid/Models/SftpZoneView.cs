@@ -25,6 +25,15 @@ public sealed partial record SftpZoneView
     public required IReadOnlyList<SftpConditionView> Conditions { get; init; }
 
     /// <summary>
+    /// Whether the partner's client must pin 32 KiB reads (<c>sftp -B 32768</c>):
+    /// an SFTP s0 below 0.8.0 stalls a download past about 25 MB at OpenSSH's
+    /// default read size. True while the operator has not stamped the zone's
+    /// SFTP release (<c>status.sftpRelease</c>), since the console cannot tell.
+    /// </summary>
+    [JsonPropertyName("downloads_need_small_reads")]
+    public required bool DownloadsNeedSmallReads { get; init; }
+
+    /// <summary>
     /// Whether SFTP is on for this zone. Follows the organization's feature;
     /// <c>false</c> until the console's feature sync has reached the zone.
     /// </summary>
@@ -46,6 +55,14 @@ public sealed partial record SftpZoneView
     /// </summary>
     [JsonPropertyName("host_key_fingerprints")]
     public required IReadOnlyList<string> HostKeyFingerprints { get; init; }
+
+    /// <summary>
+    /// Whether <c>ssh-keyscan</c> reads this zone's host keys: an SFTP s0 below
+    /// 0.8.0 closes its connection before sending one. False while the
+    /// release is not stamped.
+    /// </summary>
+    [JsonPropertyName("host_keys_scannable")]
+    public required bool HostKeysScannable { get; init; }
 
     /// <summary>
     /// In-cluster <c>host:port</c>, while SFTP is on.
@@ -83,10 +100,12 @@ public sealed partial record SftpZoneView
         other is not null
         && global::Hyperfluid.Equality.Equal(ClientAddress, other.ClientAddress)
         && global::Hyperfluid.Equality.Equal(Conditions, other.Conditions)
+        && global::Hyperfluid.Equality.Equal(DownloadsNeedSmallReads, other.DownloadsNeedSmallReads)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Endpoint, other.Endpoint)
         && global::Hyperfluid.Equality.Equal(Exposure, other.Exposure)
         && global::Hyperfluid.Equality.Equal(HostKeyFingerprints, other.HostKeyFingerprints)
+        && global::Hyperfluid.Equality.Equal(HostKeysScannable, other.HostKeysScannable)
         && global::Hyperfluid.Equality.Equal(InternalEndpoint, other.InternalEndpoint)
         && global::Hyperfluid.Equality.Equal(PublicPort, other.PublicPort)
         && global::Hyperfluid.Equality.Equal(SourceRestrictionsEnforceable, other.SourceRestrictionsEnforceable)
@@ -99,10 +118,12 @@ public sealed partial record SftpZoneView
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ClientAddress));
         hash.Add(global::Hyperfluid.Equality.Hash(Conditions));
+        hash.Add(global::Hyperfluid.Equality.Hash(DownloadsNeedSmallReads));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(Exposure));
         hash.Add(global::Hyperfluid.Equality.Hash(HostKeyFingerprints));
+        hash.Add(global::Hyperfluid.Equality.Hash(HostKeysScannable));
         hash.Add(global::Hyperfluid.Equality.Hash(InternalEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(PublicPort));
         hash.Add(global::Hyperfluid.Equality.Hash(SourceRestrictionsEnforceable));

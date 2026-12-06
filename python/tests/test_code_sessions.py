@@ -305,6 +305,23 @@ class CodeSessionsTest(unittest.TestCase):
             ],
         )
 
+    def test_list_resources(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"measured_at":"2023-12-31T23:59:59.999-05:30"}'
+        )
+        call(
+            client.code.sessions.list_resources,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/code/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/resources"
+            ],
+        )
+
     def test_retry(self) -> None:
         client, requests = mock(
             200,

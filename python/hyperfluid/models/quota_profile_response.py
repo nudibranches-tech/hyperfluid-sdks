@@ -71,4 +71,16 @@ class QuotaProfileResponse(BaseModel):
 
     description: str | None = None
 
+    llm_default_class: str | None = None
+    """Service class given to an org a model's policy does not list
+    (`reserved` | `high` | `standard` | `best_effort`)."""
+
+    llm_offpeak_eligible: bool | None = None
+    """Whether the org may use off-peak-only keys and earn the discount."""
+
+    max_llm_tokens_per_slot: int | None = None
+    """Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+    schema so a client generated from this spec still reads a console that
+    predates the field."""
+
     storage_limits: StorageLimits | None = None

@@ -26,6 +26,19 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("is_default")]
     public required bool IsDefault { get; init; }
 
+    /// <summary>
+    /// Service class given to an org a model's policy does not list
+    /// (<c>reserved</c> | <c>high</c> | <c>standard</c> | <c>best_effort</c>).
+    /// </summary>
+    [JsonPropertyName("llm_default_class")]
+    public string? LlmDefaultClass { get; init; }
+
+    /// <summary>
+    /// Whether the org may use off-peak-only keys and earn the discount.
+    /// </summary>
+    [JsonPropertyName("llm_offpeak_eligible")]
+    public bool? LlmOffpeakEligible { get; init; }
+
     /// <summary>The <c>max_api_calls_daily</c> property.</summary>
     [JsonPropertyName("max_api_calls_daily")]
     public required long MaxApiCallsDaily { get; init; }
@@ -63,6 +76,14 @@ public sealed partial record QuotaProfileResponse
     /// <summary>The <c>max_llm_tokens_monthly</c> property.</summary>
     [JsonPropertyName("max_llm_tokens_monthly")]
     public required long MaxLlmTokensMonthly { get; init; }
+
+    /// <summary>
+    /// Counted tokens per 2h slot (ADR-0084). <c>-1</c> = unlimited. Optional in the
+    /// schema so a client generated from this spec still reads a console that
+    /// predates the field.
+    /// </summary>
+    [JsonPropertyName("max_llm_tokens_per_slot")]
+    public long? MaxLlmTokensPerSlot { get; init; }
 
     /// <summary>
     /// Inference tokens per minute, same contract as <c>max_llm_rpm</c>.
@@ -138,6 +159,8 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(IsDefault, other.IsDefault)
+        && global::Hyperfluid.Equality.Equal(LlmDefaultClass, other.LlmDefaultClass)
+        && global::Hyperfluid.Equality.Equal(LlmOffpeakEligible, other.LlmOffpeakEligible)
         && global::Hyperfluid.Equality.Equal(MaxApiCallsDaily, other.MaxApiCallsDaily)
         && global::Hyperfluid.Equality.Equal(MaxApiKeys, other.MaxApiKeys)
         && global::Hyperfluid.Equality.Equal(MaxDataDocks, other.MaxDataDocks)
@@ -146,6 +169,7 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(MaxKafkaServices, other.MaxKafkaServices)
         && global::Hyperfluid.Equality.Equal(MaxLlmRpm, other.MaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(MaxLlmTokensMonthly, other.MaxLlmTokensMonthly)
+        && global::Hyperfluid.Equality.Equal(MaxLlmTokensPerSlot, other.MaxLlmTokensPerSlot)
         && global::Hyperfluid.Equality.Equal(MaxLlmTpm, other.MaxLlmTpm)
         && global::Hyperfluid.Equality.Equal(MaxModelServings, other.MaxModelServings)
         && global::Hyperfluid.Equality.Equal(MaxNextflowEnvironments, other.MaxNextflowEnvironments)
@@ -170,6 +194,8 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(IsDefault));
+        hash.Add(global::Hyperfluid.Equality.Hash(LlmDefaultClass));
+        hash.Add(global::Hyperfluid.Equality.Hash(LlmOffpeakEligible));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxApiCallsDaily));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxApiKeys));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxDataDocks));
@@ -178,6 +204,7 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MaxKafkaServices));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTokensMonthly));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTokensPerSlot));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTpm));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxModelServings));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxNextflowEnvironments));

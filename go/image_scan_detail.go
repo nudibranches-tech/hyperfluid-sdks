@@ -21,7 +21,7 @@ type ImageScanDetail struct {
 
 	Error *string `json:"error,omitempty"`
 
-	Findings []Finding `json:"findings,omitempty"`
+	Findings []Finding `json:"findings,omitzero"`
 
 	FindingsTruncated bool `json:"findings_truncated"`
 

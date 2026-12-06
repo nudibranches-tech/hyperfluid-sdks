@@ -4,8 +4,10 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.ApplyApprovalPresetResponse;
+import cloud.hyperfluid.models.ApprovalRuleHistoryEntry;
 import cloud.hyperfluid.models.ApprovalRulesResponse;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -63,6 +65,39 @@ public final class AccessRequestsApprovalRulesAsync {
     }
 
     /**
+     * The applied changes of the organization's approval rules, newest first.
+     *
+     * <p>Each entry says the rule, its count before and after, when it was applied and how many
+     * approvals the change carried. Who asked and who approved are named, without an address, only
+     * for a caller who holds <code>organization:update</code> or <code>request:audit</code>; for
+     * anyone else those fields are absent. A service account is refused.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ApprovalRuleHistoryEntry>> listHistory(
+            final UUID organizationId) {
+        return listHistory(organizationId, RequestOptions.none());
+    }
+
+    /**
+     * The applied changes of the organization's approval rules, newest first.
+     *
+     * <p>Each entry says the rule, its count before and after, when it was applied and how many
+     * approvals the change carried. Who asked and who approved are named, without an address, only
+     * for a caller who holds <code>organization:update</code> or <code>request:audit</code>; for
+     * anyone else those fields are absent. A service account is refused.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<ApprovalRuleHistoryEntry>> listHistory(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return sync.exchangeListHistory(organizationId, requestOptions).sendAsync();
+    }
+
+    /**
      * Proposes the recommended approval preset: one <code>approval_rule_change</code> request per
      * rule whose count differs. Each is decided like any other request.
      *
@@ -115,6 +150,39 @@ public final class AccessRequestsApprovalRulesAsync {
         public CompletableFuture<ApiResponse<ApprovalRulesResponse>> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return sync.exchangeList(organizationId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * The applied changes of the organization's approval rules, newest first.
+         *
+         * <p>Each entry says the rule, its count before and after, when it was applied and how many
+         * approvals the change carried. Who asked and who approved are named, without an address,
+         * only for a caller who holds <code>organization:update</code> or <code>request:audit
+         * </code>; for anyone else those fields are absent. A service account is refused.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ApprovalRuleHistoryEntry>>> listHistory(
+                final UUID organizationId) {
+            return listHistory(organizationId, RequestOptions.none());
+        }
+
+        /**
+         * The applied changes of the organization's approval rules, newest first.
+         *
+         * <p>Each entry says the rule, its count before and after, when it was applied and how many
+         * approvals the change carried. Who asked and who approved are named, without an address,
+         * only for a caller who holds <code>organization:update</code> or <code>request:audit
+         * </code>; for anyone else those fields are absent. A service account is refused.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<ApprovalRuleHistoryEntry>>> listHistory(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return sync.exchangeListHistory(organizationId, requestOptions).sendRawAsync();
         }
 
         /**

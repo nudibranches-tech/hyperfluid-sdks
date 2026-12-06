@@ -8,6 +8,8 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.DataDockExternalResponseData;
 import cloud.hyperfluid.models.EnableSqlEngineRequest;
 import cloud.hyperfluid.models.EnableSqlEngineResponse;
+import cloud.hyperfluid.models.EnvironmentDirectoryEntry;
+import cloud.hyperfluid.models.EnvironmentGovernance;
 import cloud.hyperfluid.models.Harbor;
 import cloud.hyperfluid.models.HarborNetworkIsolationResponse;
 
@@ -191,6 +193,52 @@ public final class Harbors {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public List<EnvironmentDirectoryEntry> listOrganizationEnvironmentsDirectory(
+            final UUID organizationId) {
+        return listOrganizationEnvironmentsDirectory(organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<EnvironmentDirectoryEntry> listOrganizationEnvironmentsDirectory(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return exchangeListOrganizationEnvironmentsDirectory(organizationId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<EnvironmentDirectoryEntry>>
+            exchangeListOrganizationEnvironmentsDirectory(
+                    final UUID organizationId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("environments/directory")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(new TypeReference<List<EnvironmentDirectoryEntry>>() {});
+    }
+
+    /**
      * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
      * otherwise only those a harbor-scoped grant reaches.
      *
@@ -279,6 +327,129 @@ public final class Harbors {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<Harbor>>() {});
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public EnvironmentGovernance retrieveGovernance(
+            final UUID organizationId, final UUID harborId) {
+        return retrieveGovernance(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public EnvironmentGovernance retrieveGovernance(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return exchangeRetrieveGovernance(organizationId, harborId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<EnvironmentGovernance> exchangeRetrieveGovernance(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("governance")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(EnvironmentGovernance.class);
+    }
+
+    /**
+     * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param environmentGovernance the request body
+     * @return the response body
+     */
+    public EnvironmentGovernance updateGovernance(
+            final UUID organizationId,
+            final UUID harborId,
+            final EnvironmentGovernance environmentGovernance) {
+        return updateGovernance(
+                organizationId, harborId, environmentGovernance, RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param environmentGovernance the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public EnvironmentGovernance updateGovernance(
+            final UUID organizationId,
+            final UUID harborId,
+            final EnvironmentGovernance environmentGovernance,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateGovernance(
+                        organizationId, harborId, environmentGovernance, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<EnvironmentGovernance> exchangeUpdateGovernance(
+            final UUID organizationId,
+            final UUID harborId,
+            final EnvironmentGovernance environmentGovernance,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(environmentGovernance, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("governance")
+                        .build();
+        return client.call("PUT", url)
+                .json(environmentGovernance)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(EnvironmentGovernance.class);
     }
 
     /**
@@ -428,6 +599,31 @@ public final class Harbors {
         }
 
         /**
+         * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<EnvironmentDirectoryEntry>> listOrganizationEnvironmentsDirectory(
+                final UUID organizationId) {
+            return listOrganizationEnvironmentsDirectory(organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/environments/directory}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<EnvironmentDirectoryEntry>> listOrganizationEnvironmentsDirectory(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return Harbors.this
+                    .exchangeListOrganizationEnvironmentsDirectory(organizationId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
          * </code>, otherwise only those a harbor-scoped grant reaches.
          *
@@ -478,6 +674,71 @@ public final class Harbors {
                 final HarborsListOptions options,
                 final RequestOptions requestOptions) {
             return Harbors.this.exchangeList(organizationId, options, requestOptions).sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<EnvironmentGovernance> retrieveGovernance(
+                final UUID organizationId, final UUID harborId) {
+            return retrieveGovernance(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<EnvironmentGovernance> retrieveGovernance(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return Harbors.this
+                    .exchangeRetrieveGovernance(organizationId, harborId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param environmentGovernance the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<EnvironmentGovernance> updateGovernance(
+                final UUID organizationId,
+                final UUID harborId,
+                final EnvironmentGovernance environmentGovernance) {
+            return updateGovernance(
+                    organizationId, harborId, environmentGovernance, RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param environmentGovernance the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<EnvironmentGovernance> updateGovernance(
+                final UUID organizationId,
+                final UUID harborId,
+                final EnvironmentGovernance environmentGovernance,
+                final RequestOptions requestOptions) {
+            return Harbors.this
+                    .exchangeUpdateGovernance(
+                            organizationId, harborId, environmentGovernance, requestOptions)
+                    .sendRaw();
         }
 
         /**

@@ -89,7 +89,8 @@ public final class HelmConversionSettingsUpdatedLog {
     }
 
     /**
-     * <code>anthropicApiKey</code>, <code>claudeOauthToken</code> or <code>openRouterKey</code>.
+     * <code>openRouterKey</code> or <code>hyperfluidModel</code> (<code>anthropicApiKey</code> and
+     * <code>claudeOauthToken</code> in entries written before they were retired).
      *
      * @return the value, empty when unset or null
      */
@@ -194,8 +195,8 @@ public final class HelmConversionSettingsUpdatedLog {
         }
 
         /**
-         * <code>anthropicApiKey</code>, <code>claudeOauthToken</code> or <code>openRouterKey</code>
-         * .
+         * <code>openRouterKey</code> or <code>hyperfluidModel</code> (<code>anthropicApiKey</code>
+         * and <code>claudeOauthToken</code> in entries written before they were retired).
          *
          * @param inferenceKeyKind the value, null to send an explicit {@code null}
          * @return this builder

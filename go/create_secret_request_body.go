@@ -21,7 +21,7 @@ type CreateSecretRequestBody struct {
 
 	SecretType SecretType `json:"secret_type"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	Value json.RawMessage `json:"value"`
 

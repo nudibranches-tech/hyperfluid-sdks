@@ -28,3 +28,10 @@ class AccessRequestCreatedLog(BaseModel):
 
     summary: str
     """A one-line description of what is asked, built from the payload."""
+
+    channel: str | None = None
+    """How it reached the API: `console`, `cli` or `link`. Absent on an event
+    written before the channel was recorded."""
+
+    parent_request_id: UUID | None = None
+    """The request this one extends (a renewal); absent for a first ask."""

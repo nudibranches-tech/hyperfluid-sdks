@@ -7,7 +7,7 @@ import "encoding/json"
 // ListSecretsResponse is the ListSecretsResponse object of the Hyperfluid API.
 type ListSecretsResponse struct {
 	// Immediate sub-directory names under `current_path` (single-level listings only).
-	CommonPrefixes []string `json:"common_prefixes,omitempty"`
+	CommonPrefixes []string `json:"common_prefixes,omitzero"`
 
 	// The prefix the server used to compute this listing (echoed back for the UI).
 	CurrentPath string `json:"current_path"`
