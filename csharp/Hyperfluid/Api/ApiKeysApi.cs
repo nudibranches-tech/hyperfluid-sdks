@@ -35,6 +35,7 @@ public interface IApiKeysApi
     /// <param name="createApiKeyRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<CreateApiKeyResponse> CreateAsync(
@@ -68,6 +69,7 @@ public interface IApiKeysApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<ApiKeyResponse> UpdateRateLimitsAsync(
         Guid organizationId,
@@ -260,6 +262,7 @@ public sealed class ApiKeysApiWithRawResponse : IApiKeysApiWithRawResponse
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
@@ -343,6 +346,7 @@ public sealed class ApiKeysApiWithRawResponse : IApiKeysApiWithRawResponse
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(setApiKeyRateLimitsRequest, HyperfluidJsonContext.Default.SetApiKeyRateLimitsRequest);

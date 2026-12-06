@@ -16,7 +16,7 @@ type BucketCreatedLog struct {
 
 	Harbor string `json:"harbor"`
 
-	LifecycleRuleIDs []string `json:"lifecycle_rule_ids,omitempty"`
+	LifecycleRuleIDs []string `json:"lifecycle_rule_ids,omitzero"`
 
 	ObjectLock bool `json:"object_lock"`
 
@@ -38,7 +38,7 @@ type BucketCreatedLog struct {
 
 	Sensitivity *string `json:"sensitivity,omitempty"`
 
-	TagKeys []string `json:"tag_keys,omitempty"`
+	TagKeys []string `json:"tag_keys,omitzero"`
 
 	VersioningEnabled bool `json:"versioning_enabled"`
 

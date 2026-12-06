@@ -14,7 +14,7 @@ type AiAgentWidgetConfig struct {
 
 	// Origins allowed to embed the widget, each `https://host[:port]`
 	// (`http://` only for localhost). Required unless `allow_any_origin`.
-	AllowedOrigins []string `json:"allowed_origins,omitempty"`
+	AllowedOrigins []string `json:"allowed_origins,omitzero"`
 
 	// `#rrggbb`. Refused when neither dark nor white text reaches WCAG AA on it.
 	Colour *Nullable[string] `json:"colour,omitempty"`
@@ -34,7 +34,7 @@ type AiAgentWidgetConfig struct {
 	SessionRetentionHours *Nullable[int32] `json:"session_retention_hours,omitempty"`
 
 	// Up to 6 suggestion chips, 200 characters each.
-	Suggestions []string `json:"suggestions,omitempty"`
+	Suggestions []string `json:"suggestions,omitzero"`
 
 	Title *Nullable[string] `json:"title,omitempty"`
 

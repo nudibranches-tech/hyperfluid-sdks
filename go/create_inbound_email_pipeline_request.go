@@ -12,7 +12,7 @@ type CreateInboundEmailPipelineRequest struct {
 	// Optional allowlist of sender patterns. When non-empty, only emails whose
 	// `From` address matches at least one pattern are processed; all others are
 	// skipped and marked as seen without uploading attachments.
-	AllowedSenders []SenderPattern `json:"allowed_senders,omitempty"`
+	AllowedSenders []SenderPattern `json:"allowed_senders,omitzero"`
 
 	Decision *DecideStepConfig `json:"decision,omitempty"`
 

@@ -18,15 +18,20 @@ public sealed partial record UpdatePipelineConfigRequestGDriveVariant
     /// <summary>
     /// HFBucket CRD name (must be Ready). The destination is resolved in the
     /// harbor that owns the bucket, which may differ from the pipeline's.
+    /// Exactly one of <c>bucket_name</c> and <c>external_destination</c> is required.
     /// </summary>
     [JsonPropertyName("bucket_name")]
-    public required string BucketName { get; init; }
+    public string? BucketName { get; init; }
 
     /// <summary>
     /// Optional prefix path within the destination bucket
     /// </summary>
     [JsonPropertyName("destination_prefix")]
     public string? DestinationPrefix { get; init; }
+
+    /// <summary>The <c>external_destination</c> property.</summary>
+    [JsonPropertyName("external_destination")]
+    public ExternalS3Bucket? ExternalDestination { get; init; }
 
     /// <summary>
     /// New cron expression or <c>"one_off"</c>. Omit to leave the schedule
@@ -55,6 +60,7 @@ public sealed partial record UpdatePipelineConfigRequestGDriveVariant
         other is not null
         && global::Hyperfluid.Equality.Equal(BucketName, other.BucketName)
         && global::Hyperfluid.Equality.Equal(DestinationPrefix, other.DestinationPrefix)
+        && global::Hyperfluid.Equality.Equal(ExternalDestination, other.ExternalDestination)
         && global::Hyperfluid.Equality.Equal(Schedule, other.Schedule)
         && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(Type, other.Type)
@@ -66,6 +72,7 @@ public sealed partial record UpdatePipelineConfigRequestGDriveVariant
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BucketName));
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationPrefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExternalDestination));
         hash.Add(global::Hyperfluid.Equality.Hash(Schedule));
         hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(Type));

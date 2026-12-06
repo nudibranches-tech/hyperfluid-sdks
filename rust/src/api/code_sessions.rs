@@ -504,6 +504,26 @@ impl CodeSessions {
         .json(&self.cfg)
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
+    pub fn list_resources(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        session_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::CodeSessionResources> {
+        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("session_id", session_id, "simple", false)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry`.
     ///
     /// # Errors

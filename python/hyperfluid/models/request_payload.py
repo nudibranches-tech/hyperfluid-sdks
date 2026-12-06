@@ -24,6 +24,14 @@ from .request_payload_quota_variant import (
     RequestPayloadQuotaVariant,
     RequestPayloadQuotaVariantParam,
 )
+from .request_payload_role_change_variant import (
+    RequestPayloadRoleChangeVariant,
+    RequestPayloadRoleChangeVariantParam,
+)
+from .request_payload_service_account_access_variant import (
+    RequestPayloadServiceAccountAccessVariant,
+    RequestPayloadServiceAccountAccessVariantParam,
+)
 
 RequestPayload: t.TypeAlias = t.Annotated[
     RequestPayloadPermissionVariant
@@ -31,6 +39,8 @@ RequestPayload: t.TypeAlias = t.Annotated[
     | RequestPayloadFeatureVariant
     | RequestPayloadQuotaVariant
     | RequestPayloadLlmKeyLimitVariant
+    | RequestPayloadRoleChangeVariant
+    | RequestPayloadServiceAccountAccessVariant
     | UnknownVariant,
     Discriminator(
         "kind",
@@ -40,6 +50,8 @@ RequestPayload: t.TypeAlias = t.Annotated[
             "feature": RequestPayloadFeatureVariant,
             "quota": RequestPayloadQuotaVariant,
             "llm_key_limit": RequestPayloadLlmKeyLimitVariant,
+            "role_change": RequestPayloadRoleChangeVariant,
+            "service_account_access": RequestPayloadServiceAccountAccessVariant,
         },
     ),
 ]
@@ -53,5 +65,7 @@ RequestPayloadParam: t.TypeAlias = (
     | RequestPayloadFeatureVariantParam
     | RequestPayloadQuotaVariantParam
     | RequestPayloadLlmKeyLimitVariantParam
+    | RequestPayloadRoleChangeVariantParam
+    | RequestPayloadServiceAccountAccessVariantParam
 )
 """The JSON of a :data:`RequestPayload` variant as a dict, its `kind` naming it: methods take either."""

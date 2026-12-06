@@ -10,6 +10,13 @@ pub struct Grant {
     /// Optional principal-attribute condition (JSONB), echoed verbatim.
     pub condition: Option<serde_json::Value>,
 
+    /// When the row was written.
+    pub created_at: chrono::DateTime<chrono::Utc>,
+
+    /// Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
+    /// `system`. `None` for a row that predates the column.
+    pub created_by: Option<String>,
+
     /// `"allow"` | `"deny"`.
     pub effect: String,
 
@@ -54,6 +61,7 @@ impl Grant {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
+        created_at: chrono::DateTime<chrono::Utc>,
         effect: impl Into<String>,
         id: uuid::Uuid,
         organization_id: uuid::Uuid,
@@ -62,6 +70,8 @@ impl Grant {
     ) -> Self {
         Self {
             condition: None,
+            created_at,
+            created_by: None,
             effect: effect.into(),
             expires_at: None,
             id,
@@ -82,31 +92,35 @@ impl crate::models::codec::Decode for Grant {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("condition")?;
-        let field_1 = fields.required("effect")?;
-        let field_2 = fields.optional("expires_at")?;
-        let field_3 = fields.required("id")?;
-        let field_4 = fields.required("organization_id")?;
-        let field_5 = fields.optional("permission_id")?;
-        let field_6 = fields.required("principal_id")?;
-        let field_7 = fields.required("principal_type")?;
-        let field_8 = fields.optional("resource_uuid")?;
-        let field_9 = fields.optional("role_id")?;
-        let field_10 = fields.optional("scope_path")?;
-        let field_11 = fields.optional("source_request_id")?;
+        let field_1 = fields.required("created_at")?;
+        let field_2 = fields.optional("created_by")?;
+        let field_3 = fields.required("effect")?;
+        let field_4 = fields.optional("expires_at")?;
+        let field_5 = fields.required("id")?;
+        let field_6 = fields.required("organization_id")?;
+        let field_7 = fields.optional("permission_id")?;
+        let field_8 = fields.required("principal_id")?;
+        let field_9 = fields.required("principal_type")?;
+        let field_10 = fields.optional("resource_uuid")?;
+        let field_11 = fields.optional("role_id")?;
+        let field_12 = fields.optional("scope_path")?;
+        let field_13 = fields.optional("source_request_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             condition: field_0,
-            effect: field_1,
-            expires_at: field_2,
-            id: field_3,
-            organization_id: field_4,
-            permission_id: field_5,
-            principal_id: field_6,
-            principal_type: field_7,
-            resource_uuid: field_8,
-            role_id: field_9,
-            scope_path: field_10,
-            source_request_id: field_11,
+            created_at: field_1,
+            created_by: field_2,
+            effect: field_3,
+            expires_at: field_4,
+            id: field_5,
+            organization_id: field_6,
+            permission_id: field_7,
+            principal_id: field_8,
+            principal_type: field_9,
+            resource_uuid: field_10,
+            role_id: field_11,
+            scope_path: field_12,
+            source_request_id: field_13,
             extra: rest,
         })
     }
@@ -118,6 +132,8 @@ impl crate::models::codec::Encode for Grant {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "condition", &self.condition)?;
+        out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "created_by", &self.created_by)?;
         out.put("effect", &self.effect)?;
         crate::models::codec::put_some(out, "expires_at", &self.expires_at)?;
         out.put("id", &self.id)?;

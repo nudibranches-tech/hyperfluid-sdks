@@ -9,7 +9,9 @@ using System.Text.Json.Serialization;
 
 namespace Hyperfluid.Models;
 
-/// <summary>The <c>SftpKeyInput</c> object.</summary>
+/// <summary>
+/// Unknown fields are refused: a misspelt field must not be dropped silently.
+/// </summary>
 public sealed partial record SftpKeyInput
 {
     /// <summary>

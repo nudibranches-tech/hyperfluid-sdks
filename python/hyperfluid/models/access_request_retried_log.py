@@ -17,4 +17,6 @@ class AccessRequestRetriedLog(BaseModel):
     request_id: UUID
 
     retried_by: UUID
-    """`users.id` of the approver who retried it."""
+    """`users.id` of the approver who retried it; for a platform administrator,
+    their Keycloak subject (the platform realm has no `users` row), nil only
+    when the subject is not a UUID."""

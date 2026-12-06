@@ -10,7 +10,7 @@ type UpdateCatalogExposureRequestBody struct {
 
 	// Allowlist applied when `exposure_mode` is `selected`; ignored (and
 	// cleared) when `all`.
-	Tables []ExposedTableRef `json:"tables,omitempty"`
+	Tables []ExposedTableRef `json:"tables,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

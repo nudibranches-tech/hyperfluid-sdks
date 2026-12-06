@@ -48,6 +48,7 @@ func (a *AuditLogsSecurityDecisions) fetchList(ctx context.Context, organization
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/audit-logs/security-decisions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.UserID != nil {

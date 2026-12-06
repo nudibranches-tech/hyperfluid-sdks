@@ -13,7 +13,7 @@ type UpdatePermissionPolicyRequest struct {
 	Preset *PolicyPreset `json:"preset,omitempty"`
 
 	// Explicit per-tool policy. Used when `preset` is absent.
-	Tools []ToolPermission `json:"tools,omitempty"`
+	Tools []ToolPermission `json:"tools,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -1,6 +1,10 @@
 // this file is @generated
 import { decodeObject } from "../decode.js";
 import {
+  type AuditLogEventAccessRelinquishedVariant,
+  AuditLogEventAccessRelinquishedVariantSerializer,
+} from "./auditLogEventAccessRelinquishedVariant.js";
+import {
   type AuditLogEventAccessRequestAppliedVariant,
   AuditLogEventAccessRequestAppliedVariantSerializer,
 } from "./auditLogEventAccessRequestAppliedVariant.js";
@@ -33,6 +37,10 @@ import {
   AuditLogEventAccessRequestExpiredVariantSerializer,
 } from "./auditLogEventAccessRequestExpiredVariant.js";
 import {
+  type AuditLogEventAccessRequestNarrowedVariant,
+  AuditLogEventAccessRequestNarrowedVariantSerializer,
+} from "./auditLogEventAccessRequestNarrowedVariant.js";
+import {
   type AuditLogEventAccessRequestPlatformApprovedVariant,
   AuditLogEventAccessRequestPlatformApprovedVariantSerializer,
 } from "./auditLogEventAccessRequestPlatformApprovedVariant.js";
@@ -40,6 +48,10 @@ import {
   type AuditLogEventAccessRequestRejectedVariant,
   AuditLogEventAccessRequestRejectedVariantSerializer,
 } from "./auditLogEventAccessRequestRejectedVariant.js";
+import {
+  type AuditLogEventAccessRequestReplacedVariant,
+  AuditLogEventAccessRequestReplacedVariantSerializer,
+} from "./auditLogEventAccessRequestReplacedVariant.js";
 import {
   type AuditLogEventAccessRequestRetriedVariant,
   AuditLogEventAccessRequestRetriedVariantSerializer,
@@ -113,9 +125,21 @@ import {
   AuditLogEventDataDockOpaEvaluationVariantSerializer,
 } from "./auditLogEventDataDockOpaEvaluationVariant.js";
 import {
+  type AuditLogEventDirectAccessChangeAcknowledgedVariant,
+  AuditLogEventDirectAccessChangeAcknowledgedVariantSerializer,
+} from "./auditLogEventDirectAccessChangeAcknowledgedVariant.js";
+import {
   type AuditLogEventDirectAccessChangeBypassedRuleVariant,
   AuditLogEventDirectAccessChangeBypassedRuleVariantSerializer,
 } from "./auditLogEventDirectAccessChangeBypassedRuleVariant.js";
+import {
+  type AuditLogEventDirectAccessChangedVariant,
+  AuditLogEventDirectAccessChangedVariantSerializer,
+} from "./auditLogEventDirectAccessChangedVariant.js";
+import {
+  type AuditLogEventEnvironmentClassifiedVariant,
+  AuditLogEventEnvironmentClassifiedVariantSerializer,
+} from "./auditLogEventEnvironmentClassifiedVariant.js";
 import {
   type AuditLogEventHelmConversionBranchPushedVariant,
   AuditLogEventHelmConversionBranchPushedVariantSerializer,
@@ -157,6 +181,10 @@ import {
   AuditLogEventHelmConversionSettingsUpdatedVariantSerializer,
 } from "./auditLogEventHelmConversionSettingsUpdatedVariant.js";
 import {
+  type AuditLogEventLogInvestigationVariant,
+  AuditLogEventLogInvestigationVariantSerializer,
+} from "./auditLogEventLogInvestigationVariant.js";
+import {
   type AuditLogEventManagedPostgresqlImportCreatedVariant,
   AuditLogEventManagedPostgresqlImportCreatedVariantSerializer,
 } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
@@ -168,6 +196,10 @@ import {
   type AuditLogEventMatrixBotReloginRequestedVariant,
   AuditLogEventMatrixBotReloginRequestedVariantSerializer,
 } from "./auditLogEventMatrixBotReloginRequestedVariant.js";
+import {
+  type AuditLogEventMcpToolCallVariant,
+  AuditLogEventMcpToolCallVariantSerializer,
+} from "./auditLogEventMcpToolCallVariant.js";
 import {
   type AuditLogEventNetworkEdgeCutVariant,
   AuditLogEventNetworkEdgeCutVariantSerializer,
@@ -200,6 +232,10 @@ import {
   type AuditLogEventPortForwardVariant,
   AuditLogEventPortForwardVariantSerializer,
 } from "./auditLogEventPortForwardVariant.js";
+import {
+  type AuditLogEventQuotaTemporaryRaiseRevertedVariant,
+  AuditLogEventQuotaTemporaryRaiseRevertedVariantSerializer,
+} from "./auditLogEventQuotaTemporaryRaiseRevertedVariant.js";
 import {
   type AuditLogEventRedTeamFindingHandedOffVariant,
   AuditLogEventRedTeamFindingHandedOffVariantSerializer,
@@ -269,6 +305,14 @@ import {
   AuditLogEventServiceAccountCredentialsIssuedVariantSerializer,
 } from "./auditLogEventServiceAccountCredentialsIssuedVariant.js";
 import {
+  type AuditLogEventServiceAccountSponsorChangedVariant,
+  AuditLogEventServiceAccountSponsorChangedVariantSerializer,
+} from "./auditLogEventServiceAccountSponsorChangedVariant.js";
+import {
+  type AuditLogEventServiceAccountSponsorLostVariant,
+  AuditLogEventServiceAccountSponsorLostVariantSerializer,
+} from "./auditLogEventServiceAccountSponsorLostVariant.js";
+import {
   type AuditLogEventServiceLinkCreatedVariant,
   AuditLogEventServiceLinkCreatedVariantSerializer,
 } from "./auditLogEventServiceLinkCreatedVariant.js";
@@ -304,6 +348,10 @@ import {
   type AuditLogEventSftpSessionVariant,
   AuditLogEventSftpSessionVariantSerializer,
 } from "./auditLogEventSftpSessionVariant.js";
+import {
+  type AuditLogEventSponsoredAccessRemovedVariant,
+  AuditLogEventSponsoredAccessRemovedVariantSerializer,
+} from "./auditLogEventSponsoredAccessRemovedVariant.js";
 import {
   type AuditLogEventTemporaryGrantExpiredVariant,
   AuditLogEventTemporaryGrantExpiredVariantSerializer,
@@ -619,6 +667,10 @@ export interface AuditLogEventAccessRequestApprovalInvalidated
   extends AuditLogEventAccessRequestApprovalInvalidatedVariant {
   type: "access_request_approval_invalidated";
 }
+export interface AuditLogEventAccessRequestNarrowed
+  extends AuditLogEventAccessRequestNarrowedVariant {
+  type: "access_request_narrowed";
+}
 export interface AuditLogEventAccessRequestRejected
   extends AuditLogEventAccessRequestRejectedVariant {
   type: "access_request_rejected";
@@ -626,6 +678,14 @@ export interface AuditLogEventAccessRequestRejected
 export interface AuditLogEventAccessRequestCancelled
   extends AuditLogEventAccessRequestCancelledVariant {
   type: "access_request_cancelled";
+}
+export interface AuditLogEventAccessRequestReplaced
+  extends AuditLogEventAccessRequestReplacedVariant {
+  type: "access_request_replaced";
+}
+export interface AuditLogEventAccessRelinquished
+  extends AuditLogEventAccessRelinquishedVariant {
+  type: "access_relinquished";
 }
 export interface AuditLogEventAccessRequestExpired
   extends AuditLogEventAccessRequestExpiredVariant {
@@ -651,6 +711,10 @@ export interface AuditLogEventAccessRequestPlatformApproved
   extends AuditLogEventAccessRequestPlatformApprovedVariant {
   type: "access_request_platform_approved";
 }
+export interface AuditLogEventQuotaTemporaryRaiseReverted
+  extends AuditLogEventQuotaTemporaryRaiseRevertedVariant {
+  type: "quota_temporary_raise_reverted";
+}
 export interface AuditLogEventApprovalRuleChanged
   extends AuditLogEventApprovalRuleChangedVariant {
   type: "approval_rule_changed";
@@ -662,6 +726,34 @@ export interface AuditLogEventTemporaryGrantExpired
 export interface AuditLogEventDirectAccessChangeBypassedRule
   extends AuditLogEventDirectAccessChangeBypassedRuleVariant {
   type: "direct_access_change_bypassed_rule";
+}
+export interface AuditLogEventDirectAccessChanged
+  extends AuditLogEventDirectAccessChangedVariant {
+  type: "direct_access_changed";
+}
+export interface AuditLogEventDirectAccessChangeAcknowledged
+  extends AuditLogEventDirectAccessChangeAcknowledgedVariant {
+  type: "direct_access_change_acknowledged";
+}
+export interface AuditLogEventServiceAccountSponsorChanged
+  extends AuditLogEventServiceAccountSponsorChangedVariant {
+  type: "service_account_sponsor_changed";
+}
+export interface AuditLogEventServiceAccountSponsorLost
+  extends AuditLogEventServiceAccountSponsorLostVariant {
+  type: "service_account_sponsor_lost";
+}
+export interface AuditLogEventSponsoredAccessRemoved
+  extends AuditLogEventSponsoredAccessRemovedVariant {
+  type: "sponsored_access_removed";
+}
+export interface AuditLogEventEnvironmentClassified
+  extends AuditLogEventEnvironmentClassifiedVariant {
+  type: "environment_classified";
+}
+export interface AuditLogEventLogInvestigation
+  extends AuditLogEventLogInvestigationVariant {
+  type: "log_investigation";
 }
 export interface AuditLogEventCodeSessionAction
   extends AuditLogEventCodeSessionActionVariant {
@@ -690,6 +782,9 @@ export interface AuditLogEventArgocdRevisionChanged
 export interface AuditLogEventArgocdApplicationDeleted
   extends AuditLogEventArgocdApplicationDeletedVariant {
   type: "argocd_application_deleted";
+}
+export interface AuditLogEventMcpToolCall extends AuditLogEventMcpToolCallVariant {
+  type: "mcp_tool_call";
 }
 
 export type AuditLogEvent =
@@ -762,24 +857,36 @@ export type AuditLogEvent =
   | AuditLogEventAccessRequestCreated
   | AuditLogEventAccessRequestApproved
   | AuditLogEventAccessRequestApprovalInvalidated
+  | AuditLogEventAccessRequestNarrowed
   | AuditLogEventAccessRequestRejected
   | AuditLogEventAccessRequestCancelled
+  | AuditLogEventAccessRequestReplaced
+  | AuditLogEventAccessRelinquished
   | AuditLogEventAccessRequestExpired
   | AuditLogEventAccessRequestApplied
   | AuditLogEventAccessRequestApplyFailed
   | AuditLogEventAccessRequestRetried
   | AuditLogEventAccessRequestEscalated
   | AuditLogEventAccessRequestPlatformApproved
+  | AuditLogEventQuotaTemporaryRaiseReverted
   | AuditLogEventApprovalRuleChanged
   | AuditLogEventTemporaryGrantExpired
   | AuditLogEventDirectAccessChangeBypassedRule
+  | AuditLogEventDirectAccessChanged
+  | AuditLogEventDirectAccessChangeAcknowledged
+  | AuditLogEventServiceAccountSponsorChanged
+  | AuditLogEventServiceAccountSponsorLost
+  | AuditLogEventSponsoredAccessRemoved
+  | AuditLogEventEnvironmentClassified
+  | AuditLogEventLogInvestigation
   | AuditLogEventCodeSessionAction
   | AuditLogEventArgocdConnectionChanged
   | AuditLogEventArgocdSyncRequested
   | AuditLogEventArgocdAutoSyncPaused
   | AuditLogEventArgocdAutoSyncResumed
   | AuditLogEventArgocdRevisionChanged
-  | AuditLogEventArgocdApplicationDeleted;
+  | AuditLogEventArgocdApplicationDeleted
+  | AuditLogEventMcpToolCall;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
@@ -1170,6 +1277,11 @@ export const AuditLogEventSerializer = {
           ),
           type: "access_request_approval_invalidated",
         };
+      case "access_request_narrowed":
+        return {
+          ...AuditLogEventAccessRequestNarrowedVariantSerializer.parse(json, path),
+          type: "access_request_narrowed",
+        };
       case "access_request_rejected":
         return {
           ...AuditLogEventAccessRequestRejectedVariantSerializer.parse(json, path),
@@ -1179,6 +1291,16 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventAccessRequestCancelledVariantSerializer.parse(json, path),
           type: "access_request_cancelled",
+        };
+      case "access_request_replaced":
+        return {
+          ...AuditLogEventAccessRequestReplacedVariantSerializer.parse(json, path),
+          type: "access_request_replaced",
+        };
+      case "access_relinquished":
+        return {
+          ...AuditLogEventAccessRelinquishedVariantSerializer.parse(json, path),
+          type: "access_relinquished",
         };
       case "access_request_expired":
         return {
@@ -1213,6 +1335,11 @@ export const AuditLogEventSerializer = {
           ),
           type: "access_request_platform_approved",
         };
+      case "quota_temporary_raise_reverted":
+        return {
+          ...AuditLogEventQuotaTemporaryRaiseRevertedVariantSerializer.parse(json, path),
+          type: "quota_temporary_raise_reverted",
+        };
       case "approval_rule_changed":
         return {
           ...AuditLogEventApprovalRuleChangedVariantSerializer.parse(json, path),
@@ -1230,6 +1357,44 @@ export const AuditLogEventSerializer = {
             path
           ),
           type: "direct_access_change_bypassed_rule",
+        };
+      case "direct_access_changed":
+        return {
+          ...AuditLogEventDirectAccessChangedVariantSerializer.parse(json, path),
+          type: "direct_access_changed",
+        };
+      case "direct_access_change_acknowledged":
+        return {
+          ...AuditLogEventDirectAccessChangeAcknowledgedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "direct_access_change_acknowledged",
+        };
+      case "service_account_sponsor_changed":
+        return {
+          ...AuditLogEventServiceAccountSponsorChangedVariantSerializer.parse(json, path),
+          type: "service_account_sponsor_changed",
+        };
+      case "service_account_sponsor_lost":
+        return {
+          ...AuditLogEventServiceAccountSponsorLostVariantSerializer.parse(json, path),
+          type: "service_account_sponsor_lost",
+        };
+      case "sponsored_access_removed":
+        return {
+          ...AuditLogEventSponsoredAccessRemovedVariantSerializer.parse(json, path),
+          type: "sponsored_access_removed",
+        };
+      case "environment_classified":
+        return {
+          ...AuditLogEventEnvironmentClassifiedVariantSerializer.parse(json, path),
+          type: "environment_classified",
+        };
+      case "log_investigation":
+        return {
+          ...AuditLogEventLogInvestigationVariantSerializer.parse(json, path),
+          type: "log_investigation",
         };
       case "code_session_action":
         return {
@@ -1265,6 +1430,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventArgocdApplicationDeletedVariantSerializer.parse(json, path),
           type: "argocd_application_deleted",
+        };
+      case "mcp_tool_call":
+        return {
+          ...AuditLogEventMcpToolCallVariantSerializer.parse(json, path),
+          type: "mcp_tool_call",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -1637,6 +1807,11 @@ export const AuditLogEventSerializer = {
           ),
           type: "access_request_approval_invalidated",
         };
+      case "access_request_narrowed":
+        return {
+          ...AuditLogEventAccessRequestNarrowedVariantSerializer.serialize(value),
+          type: "access_request_narrowed",
+        };
       case "access_request_rejected":
         return {
           ...AuditLogEventAccessRequestRejectedVariantSerializer.serialize(value),
@@ -1646,6 +1821,16 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventAccessRequestCancelledVariantSerializer.serialize(value),
           type: "access_request_cancelled",
+        };
+      case "access_request_replaced":
+        return {
+          ...AuditLogEventAccessRequestReplacedVariantSerializer.serialize(value),
+          type: "access_request_replaced",
+        };
+      case "access_relinquished":
+        return {
+          ...AuditLogEventAccessRelinquishedVariantSerializer.serialize(value),
+          type: "access_relinquished",
         };
       case "access_request_expired":
         return {
@@ -1677,6 +1862,11 @@ export const AuditLogEventSerializer = {
           ...AuditLogEventAccessRequestPlatformApprovedVariantSerializer.serialize(value),
           type: "access_request_platform_approved",
         };
+      case "quota_temporary_raise_reverted":
+        return {
+          ...AuditLogEventQuotaTemporaryRaiseRevertedVariantSerializer.serialize(value),
+          type: "quota_temporary_raise_reverted",
+        };
       case "approval_rule_changed":
         return {
           ...AuditLogEventApprovalRuleChangedVariantSerializer.serialize(value),
@@ -1693,6 +1883,43 @@ export const AuditLogEventSerializer = {
             value
           ),
           type: "direct_access_change_bypassed_rule",
+        };
+      case "direct_access_changed":
+        return {
+          ...AuditLogEventDirectAccessChangedVariantSerializer.serialize(value),
+          type: "direct_access_changed",
+        };
+      case "direct_access_change_acknowledged":
+        return {
+          ...AuditLogEventDirectAccessChangeAcknowledgedVariantSerializer.serialize(
+            value
+          ),
+          type: "direct_access_change_acknowledged",
+        };
+      case "service_account_sponsor_changed":
+        return {
+          ...AuditLogEventServiceAccountSponsorChangedVariantSerializer.serialize(value),
+          type: "service_account_sponsor_changed",
+        };
+      case "service_account_sponsor_lost":
+        return {
+          ...AuditLogEventServiceAccountSponsorLostVariantSerializer.serialize(value),
+          type: "service_account_sponsor_lost",
+        };
+      case "sponsored_access_removed":
+        return {
+          ...AuditLogEventSponsoredAccessRemovedVariantSerializer.serialize(value),
+          type: "sponsored_access_removed",
+        };
+      case "environment_classified":
+        return {
+          ...AuditLogEventEnvironmentClassifiedVariantSerializer.serialize(value),
+          type: "environment_classified",
+        };
+      case "log_investigation":
+        return {
+          ...AuditLogEventLogInvestigationVariantSerializer.serialize(value),
+          type: "log_investigation",
         };
       case "code_session_action":
         return {
@@ -1728,6 +1955,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventArgocdApplicationDeletedVariantSerializer.serialize(value),
           type: "argocd_application_deleted",
+        };
+      case "mcp_tool_call":
+        return {
+          ...AuditLogEventMcpToolCallVariantSerializer.serialize(value),
+          type: "mcp_tool_call",
         };
       default:
         return value;

@@ -36,6 +36,12 @@ impl AccessRequests {
         self
     }
 
+    /// The access API, with the options of this one.
+    #[must_use]
+    pub fn access(&self) -> super::AccessRequestsAccess {
+        super::AccessRequestsAccess::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The approval rules API, with the options of this one.
     #[must_use]
     pub fn approval_rules(&self) -> super::AccessRequestsApprovalRules {
@@ -46,5 +52,31 @@ impl AccessRequests {
     #[must_use]
     pub fn requests(&self) -> super::AccessRequestsRequests {
         super::AccessRequestsRequests::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The access of a service account and who can act as it.
+    ///
+    /// For a holder of `grant:read`: every line, and the members who hold
+    /// `service_account:manage_credentials` or `service_account:update` on the
+    /// account. An account of another organization answers 404.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/access`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn list_organization_service_account_access(
+        &self,
+        organization_id: uuid::Uuid,
+        service_account_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::ServiceAccountAccess> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/access",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("service_account_id", service_account_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
     }
 }

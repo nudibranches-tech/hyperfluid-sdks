@@ -51,6 +51,10 @@ import {
 } from "../models/resourceFamily.js";
 import { type Role, RoleSerializer } from "../models/role.js";
 import {
+  type RoleChangePreview,
+  RoleChangePreviewSerializer,
+} from "../models/roleChangePreview.js";
+import {
   type SetRolePermissionsRequestBody,
   SetRolePermissionsRequestBodySerializer,
 } from "../models/setRolePermissionsRequestBody.js";
@@ -110,6 +114,14 @@ export interface AuthorizationDeleteOrganizationGroupRoleOptions {
    * permissions. Only valid with an exact `scope_path`.
    */
   resourceType?: string | undefined;
+}
+
+/** The query and header parameters of `previewRoleChange`. */
+export interface AuthorizationPreviewRoleChangeOptions {
+  /** Permission ids the edit adds, separated by commas. */
+  add?: string | undefined;
+  /** Permission ids the edit removes, separated by commas. */
+  remove?: string | undefined;
 }
 
 /** The query and header parameters of `updateOrganizationServiceAccountRole`. */
@@ -572,6 +584,29 @@ export class Authorization {
         decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
           ResolvedGrantSerializer.parse(item, decodePath(p, i))
         ),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview`. */
+  public previewRoleChange(
+    organizationId: string,
+    roleId: string,
+    options?: AuthorizationPreviewRoleChangeOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<RoleChangePreview> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/roles/{role_id}/change-preview"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setQueryParam("add", options?.add);
+    request.setQueryParam("remove", options?.remove);
+    return request.send(
+      this.requestCtx,
+      RoleChangePreviewSerializer.parse,
       requestOptions
     );
   }

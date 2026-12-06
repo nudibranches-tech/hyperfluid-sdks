@@ -100,6 +100,34 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>code_session_retention_days</c></summary>
     public static SecurityPolicy CodeSessionRetentionDays { get; } = new("code_session_retention_days");
 
+    /// <summary><c>access_requests_min_sensitive_approvers</c></summary>
+    public static SecurityPolicy AccessRequestsMinSensitiveApprovers { get; } =
+        new("access_requests_min_sensitive_approvers");
+
+    /// <summary><c>access_requests_approver_names</c></summary>
+    public static SecurityPolicy AccessRequestsApproverNames { get; } = new("access_requests_approver_names");
+
+    /// <summary><c>access_requests_max_duration_hours</c></summary>
+    public static SecurityPolicy AccessRequestsMaxDurationHours { get; } = new("access_requests_max_duration_hours");
+
+    /// <summary><c>access_requests_permanent</c></summary>
+    public static SecurityPolicy AccessRequestsPermanent { get; } = new("access_requests_permanent");
+
+    /// <summary><c>direct_access_under_dual_approval</c></summary>
+    public static SecurityPolicy DirectAccessUnderDualApproval { get; } = new("direct_access_under_dual_approval");
+
+    /// <summary><c>environment_directory</c></summary>
+    public static SecurityPolicy EnvironmentDirectory { get; } = new("environment_directory");
+
+    /// <summary><c>mcp_access</c></summary>
+    public static SecurityPolicy McpAccess { get; } = new("mcp_access");
+
+    /// <summary><c>mcp_write_tools</c></summary>
+    public static SecurityPolicy McpWriteTools { get; } = new("mcp_write_tools");
+
+    /// <summary><c>mcp_hosted_agents</c></summary>
+    public static SecurityPolicy McpHostedAgents { get; } = new("mcp_hosted_agents");
+
     /// <summary><c>databases_internet_exposure</c></summary>
     public static SecurityPolicy DatabasesInternetExposure { get; } = new("databases_internet_exposure");
 
@@ -108,6 +136,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
     /// <summary><c>crd_docs</c></summary>
     public static SecurityPolicy CrdDocs { get; } = new("crd_docs");
+
+    /// <summary><c>log_investigation_agent</c></summary>
+    public static SecurityPolicy LogInvestigationAgent { get; } = new("log_investigation_agent");
 
     /// <summary><c>allowed_images</c></summary>
     public static SecurityPolicy AllowedImages { get; } = new("allowed_images");
@@ -143,9 +174,19 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "helm_conversion_pull_requests"
                 or "code_external_model_providers"
                 or "code_session_retention_days"
+                or "access_requests_min_sensitive_approvers"
+                or "access_requests_approver_names"
+                or "access_requests_max_duration_hours"
+                or "access_requests_permanent"
+                or "direct_access_under_dual_approval"
+                or "environment_directory"
+                or "mcp_access"
+                or "mcp_write_tools"
+                or "mcp_hosted_agents"
                 or "databases_internet_exposure"
                 or "signed_images_only"
                 or "crd_docs"
+                or "log_investigation_agent"
                 or "allowed_images"
                 or "allowed_images_org_additions";
 
@@ -227,6 +268,33 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
         /// <summary><c>code_session_retention_days</c></summary>
         public const string CodeSessionRetentionDays = "code_session_retention_days";
 
+        /// <summary><c>access_requests_min_sensitive_approvers</c></summary>
+        public const string AccessRequestsMinSensitiveApprovers = "access_requests_min_sensitive_approvers";
+
+        /// <summary><c>access_requests_approver_names</c></summary>
+        public const string AccessRequestsApproverNames = "access_requests_approver_names";
+
+        /// <summary><c>access_requests_max_duration_hours</c></summary>
+        public const string AccessRequestsMaxDurationHours = "access_requests_max_duration_hours";
+
+        /// <summary><c>access_requests_permanent</c></summary>
+        public const string AccessRequestsPermanent = "access_requests_permanent";
+
+        /// <summary><c>direct_access_under_dual_approval</c></summary>
+        public const string DirectAccessUnderDualApproval = "direct_access_under_dual_approval";
+
+        /// <summary><c>environment_directory</c></summary>
+        public const string EnvironmentDirectory = "environment_directory";
+
+        /// <summary><c>mcp_access</c></summary>
+        public const string McpAccess = "mcp_access";
+
+        /// <summary><c>mcp_write_tools</c></summary>
+        public const string McpWriteTools = "mcp_write_tools";
+
+        /// <summary><c>mcp_hosted_agents</c></summary>
+        public const string McpHostedAgents = "mcp_hosted_agents";
+
         /// <summary><c>databases_internet_exposure</c></summary>
         public const string DatabasesInternetExposure = "databases_internet_exposure";
 
@@ -235,6 +303,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>crd_docs</c></summary>
         public const string CrdDocs = "crd_docs";
+
+        /// <summary><c>log_investigation_agent</c></summary>
+        public const string LogInvestigationAgent = "log_investigation_agent";
 
         /// <summary><c>allowed_images</c></summary>
         public const string AllowedImages = "allowed_images";

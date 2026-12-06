@@ -85,6 +85,31 @@ public abstract partial record RequestPayload
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator RequestPayload(RequestPayloadLlmKeyLimitVariant value) => new LlmKeyLimit(value);
 
+    /// <summary>The <c>role_change</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record RoleChange(RequestPayloadRoleChangeVariant Value) : RequestPayload
+    {
+        /// <inheritdoc/>
+        public override string Kind => "role_change";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RoleChange"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RequestPayload(RequestPayloadRoleChangeVariant value) => new RoleChange(value);
+
+    /// <summary>The <c>service_account_access</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ServiceAccountAccess(RequestPayloadServiceAccountAccessVariant Value) : RequestPayload
+    {
+        /// <inheritdoc/>
+        public override string Kind => "service_account_access";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ServiceAccountAccess"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RequestPayload(RequestPayloadServiceAccountAccessVariant value) =>
+        new ServiceAccountAccess(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -124,6 +149,12 @@ internal sealed class RequestPayloadConverter : JsonConverter<RequestPayload>
             "llm_key_limit" => new RequestPayload.LlmKeyLimit(
                 Json.Deserialize<RequestPayloadLlmKeyLimitVariant>(root, options)
             ),
+            "role_change" => new RequestPayload.RoleChange(
+                Json.Deserialize<RequestPayloadRoleChangeVariant>(root, options)
+            ),
+            "service_account_access" => new RequestPayload.ServiceAccountAccess(
+                Json.Deserialize<RequestPayloadServiceAccountAccessVariant>(root, options)
+            ),
             var tag => new RequestPayload.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -151,6 +182,12 @@ internal sealed class RequestPayloadConverter : JsonConverter<RequestPayload>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case RequestPayload.LlmKeyLimit variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case RequestPayload.RoleChange variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case RequestPayload.ServiceAccountAccess variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

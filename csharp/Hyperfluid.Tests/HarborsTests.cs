@@ -37,6 +37,19 @@ public class HarborsTests
     }
 
     [Fact]
+    public async Task ListOrganizationEnvironmentsDirectory()
+    {
+        using var mock = new PerseidMock(200, "application/json", "[{\"name\":\"sample\",\"slug\":\"sample\"}]");
+        await mock.Client.Harbors.ListOrganizationEnvironmentsDirectoryAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[] { "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/environments/directory" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task List()
     {
         using var mock = new PerseidMock(
@@ -46,6 +59,41 @@ public class HarborsTests
         );
         await mock.Client.Harbors.ListAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         Assert.Equal(new[] { "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task RetrieveGovernance()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"discoverable\":true}");
+        await mock.Client.Harbors.RetrieveGovernanceAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateGovernance()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"discoverable\":true}");
+        await mock.Client.Harbors.UpdateGovernanceAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.EnvironmentGovernance>("{\"discoverable\":true}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance",
+            },
+            mock.Requests
+        );
     }
 
     [Fact]

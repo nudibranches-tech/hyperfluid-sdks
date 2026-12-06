@@ -11,6 +11,13 @@ pub struct QuotaProfileResponse {
     /// The plan organizations created without one are placed on.
     pub is_default: bool,
 
+    /// Service class given to an org a model's policy does not list
+    /// (`reserved` | `high` | `standard` | `best_effort`).
+    pub llm_default_class: Option<String>,
+
+    /// Whether the org may use off-peak-only keys and earn the discount.
+    pub llm_offpeak_eligible: Option<bool>,
+
     pub max_api_calls_daily: i64,
 
     pub max_api_keys: i32,
@@ -30,6 +37,11 @@ pub struct QuotaProfileResponse {
     pub max_llm_rpm: i32,
 
     pub max_llm_tokens_monthly: i64,
+
+    /// Counted tokens per 2h slot (ADR-0084). `-1` = unlimited. Optional in the
+    /// schema so a client generated from this spec still reads a console that
+    /// predates the field.
+    pub max_llm_tokens_per_slot: Option<i64>,
 
     /// Inference tokens per minute, same contract as `max_llm_rpm`.
     pub max_llm_tpm: i64,
@@ -99,6 +111,8 @@ impl QuotaProfileResponse {
             description: None,
             id,
             is_default,
+            llm_default_class: None,
+            llm_offpeak_eligible: None,
             max_api_calls_daily,
             max_api_keys,
             max_data_docks,
@@ -107,6 +121,7 @@ impl QuotaProfileResponse {
             max_kafka_services,
             max_llm_rpm,
             max_llm_tokens_monthly,
+            max_llm_tokens_per_slot: None,
             max_llm_tpm,
             max_model_servings,
             max_nextflow_environments,
@@ -133,57 +148,63 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
         let field_0 = fields.optional("description")?;
         let field_1 = fields.required("id")?;
         let field_2 = fields.required("is_default")?;
-        let field_3 = fields.required("max_api_calls_daily")?;
-        let field_4 = fields.required("max_api_keys")?;
-        let field_5 = fields.required("max_data_docks")?;
-        let field_6 = fields.required("max_gpus")?;
-        let field_7 = fields.required("max_harbors")?;
-        let field_8 = fields.required("max_kafka_services")?;
-        let field_9 = fields.required("max_llm_rpm")?;
-        let field_10 = fields.required("max_llm_tokens_monthly")?;
-        let field_11 = fields.required("max_llm_tpm")?;
-        let field_12 = fields.required("max_model_servings")?;
-        let field_13 = fields.required("max_nextflow_environments")?;
-        let field_14 = fields.required("max_pipeline_runs_monthly")?;
-        let field_15 = fields.required("max_pipelines")?;
-        let field_16 = fields.required("max_ram_gb")?;
-        let field_17 = fields.required("max_red_team_runs_monthly")?;
-        let field_18 = fields.required("max_service_accounts")?;
-        let field_19 = fields.required("max_storage_gb")?;
-        let field_20 = fields.required("max_users")?;
-        let field_21 = fields.required("max_vcpu")?;
-        let field_22 = fields.required("max_virtual_machines")?;
-        let field_23 = fields.required("name")?;
-        let field_24 = fields.required("slug")?;
-        let field_25 = fields.optional("storage_limits")?;
+        let field_3 = fields.optional("llm_default_class")?;
+        let field_4 = fields.optional("llm_offpeak_eligible")?;
+        let field_5 = fields.required("max_api_calls_daily")?;
+        let field_6 = fields.required("max_api_keys")?;
+        let field_7 = fields.required("max_data_docks")?;
+        let field_8 = fields.required("max_gpus")?;
+        let field_9 = fields.required("max_harbors")?;
+        let field_10 = fields.required("max_kafka_services")?;
+        let field_11 = fields.required("max_llm_rpm")?;
+        let field_12 = fields.required("max_llm_tokens_monthly")?;
+        let field_13 = fields.optional("max_llm_tokens_per_slot")?;
+        let field_14 = fields.required("max_llm_tpm")?;
+        let field_15 = fields.required("max_model_servings")?;
+        let field_16 = fields.required("max_nextflow_environments")?;
+        let field_17 = fields.required("max_pipeline_runs_monthly")?;
+        let field_18 = fields.required("max_pipelines")?;
+        let field_19 = fields.required("max_ram_gb")?;
+        let field_20 = fields.required("max_red_team_runs_monthly")?;
+        let field_21 = fields.required("max_service_accounts")?;
+        let field_22 = fields.required("max_storage_gb")?;
+        let field_23 = fields.required("max_users")?;
+        let field_24 = fields.required("max_vcpu")?;
+        let field_25 = fields.required("max_virtual_machines")?;
+        let field_26 = fields.required("name")?;
+        let field_27 = fields.required("slug")?;
+        let field_28 = fields.optional("storage_limits")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
             id: field_1,
             is_default: field_2,
-            max_api_calls_daily: field_3,
-            max_api_keys: field_4,
-            max_data_docks: field_5,
-            max_gpus: field_6,
-            max_harbors: field_7,
-            max_kafka_services: field_8,
-            max_llm_rpm: field_9,
-            max_llm_tokens_monthly: field_10,
-            max_llm_tpm: field_11,
-            max_model_servings: field_12,
-            max_nextflow_environments: field_13,
-            max_pipeline_runs_monthly: field_14,
-            max_pipelines: field_15,
-            max_ram_gb: field_16,
-            max_red_team_runs_monthly: field_17,
-            max_service_accounts: field_18,
-            max_storage_gb: field_19,
-            max_users: field_20,
-            max_vcpu: field_21,
-            max_virtual_machines: field_22,
-            name: field_23,
-            slug: field_24,
-            storage_limits: field_25,
+            llm_default_class: field_3,
+            llm_offpeak_eligible: field_4,
+            max_api_calls_daily: field_5,
+            max_api_keys: field_6,
+            max_data_docks: field_7,
+            max_gpus: field_8,
+            max_harbors: field_9,
+            max_kafka_services: field_10,
+            max_llm_rpm: field_11,
+            max_llm_tokens_monthly: field_12,
+            max_llm_tokens_per_slot: field_13,
+            max_llm_tpm: field_14,
+            max_model_servings: field_15,
+            max_nextflow_environments: field_16,
+            max_pipeline_runs_monthly: field_17,
+            max_pipelines: field_18,
+            max_ram_gb: field_19,
+            max_red_team_runs_monthly: field_20,
+            max_service_accounts: field_21,
+            max_storage_gb: field_22,
+            max_users: field_23,
+            max_vcpu: field_24,
+            max_virtual_machines: field_25,
+            name: field_26,
+            slug: field_27,
+            storage_limits: field_28,
             extra: rest,
         })
     }
@@ -197,6 +218,8 @@ impl crate::models::codec::Encode for QuotaProfileResponse {
         crate::models::codec::put_some(out, "description", &self.description)?;
         out.put("id", &self.id)?;
         out.put("is_default", &self.is_default)?;
+        crate::models::codec::put_some(out, "llm_default_class", &self.llm_default_class)?;
+        crate::models::codec::put_some(out, "llm_offpeak_eligible", &self.llm_offpeak_eligible)?;
         out.put("max_api_calls_daily", &self.max_api_calls_daily)?;
         out.put("max_api_keys", &self.max_api_keys)?;
         out.put("max_data_docks", &self.max_data_docks)?;
@@ -205,6 +228,11 @@ impl crate::models::codec::Encode for QuotaProfileResponse {
         out.put("max_kafka_services", &self.max_kafka_services)?;
         out.put("max_llm_rpm", &self.max_llm_rpm)?;
         out.put("max_llm_tokens_monthly", &self.max_llm_tokens_monthly)?;
+        crate::models::codec::put_some(
+            out,
+            "max_llm_tokens_per_slot",
+            &self.max_llm_tokens_per_slot,
+        )?;
         out.put("max_llm_tpm", &self.max_llm_tpm)?;
         out.put("max_model_servings", &self.max_model_servings)?;
         out.put("max_nextflow_environments", &self.max_nextflow_environments)?;

@@ -7,12 +7,13 @@ pub struct HelmConversionRunStartedLog {
 
     pub deliver: bool,
 
-    /// `claudeCode` or `openCode`.
+    /// `openCode` (`claudeCode` in entries written before it was retired).
     pub engine: String,
 
     pub harbor_id: uuid::Uuid,
 
-    pub inference_key_secret_id: uuid::Uuid,
+    /// Absent for a run on a model of the organization's gateway, which holds no key.
+    pub inference_key_secret_id: Option<uuid::Uuid>,
 
     pub repository_id: uuid::Uuid,
 
@@ -32,7 +33,6 @@ impl HelmConversionRunStartedLog {
         deliver: bool,
         engine: impl Into<String>,
         harbor_id: uuid::Uuid,
-        inference_key_secret_id: uuid::Uuid,
         repository_id: uuid::Uuid,
         run_id: uuid::Uuid,
     ) -> Self {
@@ -41,7 +41,7 @@ impl HelmConversionRunStartedLog {
             deliver,
             engine: engine.into(),
             harbor_id,
-            inference_key_secret_id,
+            inference_key_secret_id: None,
             repository_id,
             run_id,
             write_secret_id: None,
@@ -57,7 +57,7 @@ impl crate::models::codec::Decode for HelmConversionRunStartedLog {
         let field_1 = fields.required("deliver")?;
         let field_2 = fields.required("engine")?;
         let field_3 = fields.required("harbor_id")?;
-        let field_4 = fields.required("inference_key_secret_id")?;
+        let field_4 = fields.optional("inference_key_secret_id")?;
         let field_5 = fields.required("repository_id")?;
         let field_6 = fields.required("run_id")?;
         let field_7 = fields.optional("write_secret_id")?;
@@ -85,7 +85,11 @@ impl crate::models::codec::Encode for HelmConversionRunStartedLog {
         out.put("deliver", &self.deliver)?;
         out.put("engine", &self.engine)?;
         out.put("harbor_id", &self.harbor_id)?;
-        out.put("inference_key_secret_id", &self.inference_key_secret_id)?;
+        crate::models::codec::put_some(
+            out,
+            "inference_key_secret_id",
+            &self.inference_key_secret_id,
+        )?;
         out.put("repository_id", &self.repository_id)?;
         out.put("run_id", &self.run_id)?;
         crate::models::codec::put_some(out, "write_secret_id", &self.write_secret_id)?;

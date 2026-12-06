@@ -9,9 +9,9 @@ import "encoding/json"
 // An account's source restriction, before and after a change. `null` is no
 // restriction, `[]` no source allowed.
 type SftpSourceCidrsChange struct {
-	Current []string `json:"current,omitempty"`
+	Current []string `json:"current,omitzero"`
 
-	Previous []string `json:"previous,omitempty"`
+	Previous []string `json:"previous,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -10,6 +10,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .channel_kind import ChannelKind
+    from .channel_test_dto import ChannelTestDto
     from .matrix_channel_dto import MatrixChannelDto
 
 
@@ -31,6 +32,8 @@ class NotificationChannelDto(BaseModel):
     """Email channels only. Empty means "the organization's admins"."""
 
     updated_at: datetime
+
+    last_test: ChannelTestDto | None = None
 
     matrix: MatrixChannelDto | None = None
 

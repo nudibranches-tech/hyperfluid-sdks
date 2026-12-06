@@ -98,7 +98,7 @@ impl Sftp {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
     pub fn delete_harbor_sftp_account(
         &self,
         harbor_id: uuid::Uuid,
@@ -118,7 +118,7 @@ impl Sftp {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 422).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422).
     pub fn update_harbor_sftp_account(
         &self,
         harbor_id: uuid::Uuid,
@@ -162,7 +162,7 @@ impl Sftp {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
     pub fn delete_harbor_sftp_account_key(
         &self,
         harbor_id: uuid::Uuid,
@@ -220,7 +220,7 @@ impl Sftp {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
     pub fn update(
         &self,
         organization_id: uuid::Uuid,

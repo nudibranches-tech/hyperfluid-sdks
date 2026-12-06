@@ -10,6 +10,13 @@ import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 export interface Grant {
   /** Optional principal-attribute condition (JSONB), echoed verbatim. */
   condition?: unknown | undefined;
+  /** When the row was written. */
+  createdAt: Date;
+  /**
+   * Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
+   * `system`. `None` for a row that predates the column.
+   */
+  createdBy?: string | null | undefined;
   /** `"allow"` | `"deny"`. */
   effect: string;
   /**
@@ -50,6 +57,8 @@ export const GrantSerializer = {
     return {
       ...extraProperties(json, [
         "condition",
+        "created_at",
+        "created_by",
         "effect",
         "expires_at",
         "id",
@@ -63,6 +72,11 @@ export const GrantSerializer = {
         "source_request_id",
       ]),
       condition: json["condition"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdBy:
+        json["created_by"] != null
+          ? decodeString(json["created_by"], path, "created_by")
+          : json["created_by"],
       effect: decodeString(json["effect"], path, "effect"),
       expiresAt:
         json["expires_at"] != null
@@ -99,6 +113,8 @@ export const GrantSerializer = {
     return {
       ...extraProperties(value, [
         "condition",
+        "createdAt",
+        "createdBy",
         "effect",
         "expiresAt",
         "id",
@@ -112,6 +128,8 @@ export const GrantSerializer = {
         "sourceRequestId",
       ]),
       condition: value.condition,
+      created_at: value.createdAt,
+      created_by: value.createdBy,
       effect: value.effect,
       expires_at: value.expiresAt,
       id: value.id,

@@ -19,7 +19,7 @@ type CreateHfRabbitMqCrdRequestBody struct {
 	Name string `json:"name"`
 
 	// Optional plugins to enable, from the fixed allowlist.
-	Plugins []RabbitMqPlugin `json:"plugins,omitempty"`
+	Plugins []RabbitMqPlugin `json:"plugins,omitzero"`
 
 	// Number of broker nodes: 1, 3 or 5. Omit to track the platform default,
 	// which is resolved at reconcile time (never materialised here).
@@ -32,7 +32,7 @@ type CreateHfRabbitMqCrdRequestBody struct {
 	Storage *string `json:"storage,omitempty"`
 
 	// User-defined tags (DB-only).
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -2,11 +2,23 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/google/uuid"
+)
 
 // CreateAPIKeyRequest is the CreateApiKeyRequest object of the Hyperfluid API.
 type CreateAPIKeyRequest struct {
 	ExpiresInDays *int32 `json:"expires_in_days,omitempty"`
+
+	// The environment (harbor) the key is bound to, for the LLM token budgets
+	// (ADR-0084 D14). It must belong to the organization, is fixed at creation,
+	// and is REQUIRED once the organization has an environment-scoped token
+	// budget: an unbound key would otherwise be a way out of it. Absent on an
+	// organization with no such budget: the key counts under the
+	// `unassigned` environment.
+	HarborID *uuid.UUID `json:"harbor_id,omitempty"`
 
 	// Optional per-key inference rate ceilings (ADR-0040) — how much of the
 	// organization's own rate this key may use. Absent = no key-level ceiling;
@@ -17,7 +29,7 @@ type CreateAPIKeyRequest struct {
 
 	Name string `json:"name"`
 
-	Scopes []string `json:"scopes,omitempty"`
+	Scopes []string `json:"scopes,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -34,7 +46,7 @@ func (v *CreateAPIKeyRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "expires_in_days", "max_llm_rpm", "max_llm_tpm", "name", "scopes")
+	v.ExtraFields = extraFields(fields, "expires_in_days", "harbor_id", "max_llm_rpm", "max_llm_tpm", "name", "scopes")
 	return nil
 }
 

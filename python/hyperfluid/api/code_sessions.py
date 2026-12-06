@@ -23,6 +23,7 @@ from ..models import (
     CodeRepositoryInput,
     CodeSecretRefDto,
     CodeSessionNetwork,
+    CodeSessionResources,
     CodeSessionResponse,
     CodeSessionScope,
     CodeSessionScopeLiteral,
@@ -889,6 +890,46 @@ class AsyncCodeSessions(ApiBaseAsync):
         )
         return decode_response(response, CodePullRequestResponse)
 
+    async def list_resources(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        session_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> CodeSessionResources:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "session_id": encode_path_param(
+                        "session_id", session_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, CodeSessionResources)
+
     async def retry(
         self,
         organization_id: UUID,
@@ -953,6 +994,7 @@ class AsyncCodeSessionsWithRawResponse:
             resource.update_preview_authorize
         )
         self.pull_request = async_to_raw_response_wrapper(resource.pull_request)
+        self.list_resources = async_to_raw_response_wrapper(resource.list_resources)
         self.retry = async_to_raw_response_wrapper(resource.retry)
 
     @property
@@ -1782,6 +1824,46 @@ class CodeSessions(ApiBaseSync):
         )
         return decode_response(response, CodePullRequestResponse)
 
+    def list_resources(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        session_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> CodeSessionResources:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "session_id": encode_path_param(
+                        "session_id", session_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, CodeSessionResources)
+
     def retry(
         self,
         organization_id: UUID,
@@ -1846,6 +1928,7 @@ class CodeSessionsWithRawResponse:
             resource.update_preview_authorize
         )
         self.pull_request = to_raw_response_wrapper(resource.pull_request)
+        self.list_resources = to_raw_response_wrapper(resource.list_resources)
         self.retry = to_raw_response_wrapper(resource.retry)
 
     @property

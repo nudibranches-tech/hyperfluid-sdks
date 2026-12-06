@@ -220,11 +220,20 @@ import java.util.Objects;
             value = AuditLogEvent.AccessRequestApprovalInvalidated.class,
             name = "access_request_approval_invalidated"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.AccessRequestNarrowed.class,
+            name = "access_request_narrowed"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.AccessRequestRejected.class,
             name = "access_request_rejected"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.AccessRequestCancelled.class,
             name = "access_request_cancelled"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.AccessRequestReplaced.class,
+            name = "access_request_replaced"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.AccessRelinquished.class,
+            name = "access_relinquished"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.AccessRequestExpired.class,
             name = "access_request_expired"),
@@ -244,6 +253,9 @@ import java.util.Objects;
             value = AuditLogEvent.AccessRequestPlatformApproved.class,
             name = "access_request_platform_approved"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.QuotaTemporaryRaiseReverted.class,
+            name = "quota_temporary_raise_reverted"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.ApprovalRuleChanged.class,
             name = "approval_rule_changed"),
     @JsonSubTypes.Type(
@@ -252,6 +264,25 @@ import java.util.Objects;
     @JsonSubTypes.Type(
             value = AuditLogEvent.DirectAccessChangeBypassedRule.class,
             name = "direct_access_change_bypassed_rule"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.DirectAccessChanged.class,
+            name = "direct_access_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.DirectAccessChangeAcknowledged.class,
+            name = "direct_access_change_acknowledged"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ServiceAccountSponsorChanged.class,
+            name = "service_account_sponsor_changed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ServiceAccountSponsorLost.class,
+            name = "service_account_sponsor_lost"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.SponsoredAccessRemoved.class,
+            name = "sponsored_access_removed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.EnvironmentClassified.class,
+            name = "environment_classified"),
+    @JsonSubTypes.Type(value = AuditLogEvent.LogInvestigation.class, name = "log_investigation"),
     @JsonSubTypes.Type(value = AuditLogEvent.CodeSessionAction.class, name = "code_session_action"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.ArgocdConnectionChanged.class,
@@ -270,7 +301,8 @@ import java.util.Objects;
             name = "argocd_revision_changed"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.ArgocdApplicationDeleted.class,
-            name = "argocd_application_deleted")
+            name = "argocd_application_deleted"),
+    @JsonSubTypes.Type(value = AuditLogEvent.McpToolCall.class, name = "mcp_tool_call")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -1826,6 +1858,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code access_request_narrowed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isAccessRequestNarrowed() {
+        return this instanceof AccessRequestNarrowed;
+    }
+
+    /**
+     * This value as the {@code access_request_narrowed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final AccessRequestNarrowed asAccessRequestNarrowed() {
+        if (this instanceof AccessRequestNarrowed) {
+            return (AccessRequestNarrowed) this;
+        }
+        throw new IllegalStateException("not the access_request_narrowed variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code access_request_rejected} variant.
      *
      * @return whether it is
@@ -1867,6 +1921,50 @@ public abstract class AuditLogEvent {
             return (AccessRequestCancelled) this;
         }
         throw new IllegalStateException("not the access_request_cancelled variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code access_request_replaced} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isAccessRequestReplaced() {
+        return this instanceof AccessRequestReplaced;
+    }
+
+    /**
+     * This value as the {@code access_request_replaced} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final AccessRequestReplaced asAccessRequestReplaced() {
+        if (this instanceof AccessRequestReplaced) {
+            return (AccessRequestReplaced) this;
+        }
+        throw new IllegalStateException("not the access_request_replaced variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code access_relinquished} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isAccessRelinquished() {
+        return this instanceof AccessRelinquished;
+    }
+
+    /**
+     * This value as the {@code access_relinquished} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final AccessRelinquished asAccessRelinquished() {
+        if (this instanceof AccessRelinquished) {
+            return (AccessRelinquished) this;
+        }
+        throw new IllegalStateException("not the access_relinquished variant: " + type());
     }
 
     /**
@@ -2003,6 +2101,29 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code quota_temporary_raise_reverted} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isQuotaTemporaryRaiseReverted() {
+        return this instanceof QuotaTemporaryRaiseReverted;
+    }
+
+    /**
+     * This value as the {@code quota_temporary_raise_reverted} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final QuotaTemporaryRaiseReverted asQuotaTemporaryRaiseReverted() {
+        if (this instanceof QuotaTemporaryRaiseReverted) {
+            return (QuotaTemporaryRaiseReverted) this;
+        }
+        throw new IllegalStateException(
+                "not the quota_temporary_raise_reverted variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code approval_rule_changed} variant.
      *
      * @return whether it is
@@ -2067,6 +2188,162 @@ public abstract class AuditLogEvent {
         }
         throw new IllegalStateException(
                 "not the direct_access_change_bypassed_rule variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code direct_access_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isDirectAccessChanged() {
+        return this instanceof DirectAccessChanged;
+    }
+
+    /**
+     * This value as the {@code direct_access_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final DirectAccessChanged asDirectAccessChanged() {
+        if (this instanceof DirectAccessChanged) {
+            return (DirectAccessChanged) this;
+        }
+        throw new IllegalStateException("not the direct_access_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code direct_access_change_acknowledged} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isDirectAccessChangeAcknowledged() {
+        return this instanceof DirectAccessChangeAcknowledged;
+    }
+
+    /**
+     * This value as the {@code direct_access_change_acknowledged} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final DirectAccessChangeAcknowledged asDirectAccessChangeAcknowledged() {
+        if (this instanceof DirectAccessChangeAcknowledged) {
+            return (DirectAccessChangeAcknowledged) this;
+        }
+        throw new IllegalStateException(
+                "not the direct_access_change_acknowledged variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code service_account_sponsor_changed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isServiceAccountSponsorChanged() {
+        return this instanceof ServiceAccountSponsorChanged;
+    }
+
+    /**
+     * This value as the {@code service_account_sponsor_changed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ServiceAccountSponsorChanged asServiceAccountSponsorChanged() {
+        if (this instanceof ServiceAccountSponsorChanged) {
+            return (ServiceAccountSponsorChanged) this;
+        }
+        throw new IllegalStateException(
+                "not the service_account_sponsor_changed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code service_account_sponsor_lost} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isServiceAccountSponsorLost() {
+        return this instanceof ServiceAccountSponsorLost;
+    }
+
+    /**
+     * This value as the {@code service_account_sponsor_lost} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ServiceAccountSponsorLost asServiceAccountSponsorLost() {
+        if (this instanceof ServiceAccountSponsorLost) {
+            return (ServiceAccountSponsorLost) this;
+        }
+        throw new IllegalStateException("not the service_account_sponsor_lost variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code sponsored_access_removed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isSponsoredAccessRemoved() {
+        return this instanceof SponsoredAccessRemoved;
+    }
+
+    /**
+     * This value as the {@code sponsored_access_removed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final SponsoredAccessRemoved asSponsoredAccessRemoved() {
+        if (this instanceof SponsoredAccessRemoved) {
+            return (SponsoredAccessRemoved) this;
+        }
+        throw new IllegalStateException("not the sponsored_access_removed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code environment_classified} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isEnvironmentClassified() {
+        return this instanceof EnvironmentClassified;
+    }
+
+    /**
+     * This value as the {@code environment_classified} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final EnvironmentClassified asEnvironmentClassified() {
+        if (this instanceof EnvironmentClassified) {
+            return (EnvironmentClassified) this;
+        }
+        throw new IllegalStateException("not the environment_classified variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code log_investigation} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isLogInvestigation() {
+        return this instanceof LogInvestigation;
+    }
+
+    /**
+     * This value as the {@code log_investigation} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final LogInvestigation asLogInvestigation() {
+        if (this instanceof LogInvestigation) {
+            return (LogInvestigation) this;
+        }
+        throw new IllegalStateException("not the log_investigation variant: " + type());
     }
 
     /**
@@ -2221,6 +2498,28 @@ public abstract class AuditLogEvent {
             return (ArgocdApplicationDeleted) this;
         }
         throw new IllegalStateException("not the argocd_application_deleted variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code mcp_tool_call} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isMcpToolCall() {
+        return this instanceof McpToolCall;
+    }
+
+    /**
+     * This value as the {@code mcp_tool_call} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final McpToolCall asMcpToolCall() {
+        if (this instanceof McpToolCall) {
+            return (McpToolCall) this;
+        }
+        throw new IllegalStateException("not the mcp_tool_call variant: " + type());
     }
 
     /**
@@ -2826,6 +3125,14 @@ public abstract class AuditLogEvent {
                 AuditLogEventAccessRequestApprovalInvalidatedVariant value);
 
         /**
+         * Visits the {@code access_request_narrowed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitAccessRequestNarrowed(AuditLogEventAccessRequestNarrowedVariant value);
+
+        /**
          * Visits the {@code access_request_rejected} variant.
          *
          * @param value the variant
@@ -2840,6 +3147,22 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitAccessRequestCancelled(AuditLogEventAccessRequestCancelledVariant value);
+
+        /**
+         * Visits the {@code access_request_replaced} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitAccessRequestReplaced(AuditLogEventAccessRequestReplacedVariant value);
+
+        /**
+         * Visits the {@code access_relinquished} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitAccessRelinquished(AuditLogEventAccessRelinquishedVariant value);
 
         /**
          * Visits the {@code access_request_expired} variant.
@@ -2891,6 +3214,14 @@ public abstract class AuditLogEvent {
                 AuditLogEventAccessRequestPlatformApprovedVariant value);
 
         /**
+         * Visits the {@code quota_temporary_raise_reverted} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitQuotaTemporaryRaiseReverted(AuditLogEventQuotaTemporaryRaiseRevertedVariant value);
+
+        /**
          * Visits the {@code approval_rule_changed} variant.
          *
          * @param value the variant
@@ -2914,6 +3245,63 @@ public abstract class AuditLogEvent {
          */
         R visitDirectAccessChangeBypassedRule(
                 AuditLogEventDirectAccessChangeBypassedRuleVariant value);
+
+        /**
+         * Visits the {@code direct_access_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitDirectAccessChanged(AuditLogEventDirectAccessChangedVariant value);
+
+        /**
+         * Visits the {@code direct_access_change_acknowledged} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitDirectAccessChangeAcknowledged(
+                AuditLogEventDirectAccessChangeAcknowledgedVariant value);
+
+        /**
+         * Visits the {@code service_account_sponsor_changed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitServiceAccountSponsorChanged(AuditLogEventServiceAccountSponsorChangedVariant value);
+
+        /**
+         * Visits the {@code service_account_sponsor_lost} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitServiceAccountSponsorLost(AuditLogEventServiceAccountSponsorLostVariant value);
+
+        /**
+         * Visits the {@code sponsored_access_removed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitSponsoredAccessRemoved(AuditLogEventSponsoredAccessRemovedVariant value);
+
+        /**
+         * Visits the {@code environment_classified} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitEnvironmentClassified(AuditLogEventEnvironmentClassifiedVariant value);
+
+        /**
+         * Visits the {@code log_investigation} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitLogInvestigation(AuditLogEventLogInvestigationVariant value);
 
         /**
          * Visits the {@code code_session_action} variant.
@@ -2970,6 +3358,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant value);
+
+        /**
+         * Visits the {@code mcp_tool_call} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitMcpToolCall(AuditLogEventMcpToolCallVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -7940,6 +8336,77 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code access_request_narrowed} variant. */
+    @JsonTypeName("access_request_narrowed")
+    public static final class AccessRequestNarrowed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventAccessRequestNarrowedVariant data;
+
+        private AccessRequestNarrowed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public AccessRequestNarrowed(AuditLogEventAccessRequestNarrowedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static AccessRequestNarrowed of(AuditLogEventAccessRequestNarrowedVariant data) {
+            return new AccessRequestNarrowed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "access_request_narrowed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventAccessRequestNarrowedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            AccessRequestNarrowed that = (AccessRequestNarrowed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "AccessRequestNarrowed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitAccessRequestNarrowed(data);
+        }
+    }
+
     /** The {@code access_request_rejected} variant. */
     @JsonTypeName("access_request_rejected")
     public static final class AccessRequestRejected extends AuditLogEvent {
@@ -8079,6 +8546,148 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitAccessRequestCancelled(data);
+        }
+    }
+
+    /** The {@code access_request_replaced} variant. */
+    @JsonTypeName("access_request_replaced")
+    public static final class AccessRequestReplaced extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventAccessRequestReplacedVariant data;
+
+        private AccessRequestReplaced() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public AccessRequestReplaced(AuditLogEventAccessRequestReplacedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static AccessRequestReplaced of(AuditLogEventAccessRequestReplacedVariant data) {
+            return new AccessRequestReplaced(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "access_request_replaced";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventAccessRequestReplacedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            AccessRequestReplaced that = (AccessRequestReplaced) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "AccessRequestReplaced{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitAccessRequestReplaced(data);
+        }
+    }
+
+    /** The {@code access_relinquished} variant. */
+    @JsonTypeName("access_relinquished")
+    public static final class AccessRelinquished extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventAccessRelinquishedVariant data;
+
+        private AccessRelinquished() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public AccessRelinquished(AuditLogEventAccessRelinquishedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static AccessRelinquished of(AuditLogEventAccessRelinquishedVariant data) {
+            return new AccessRelinquished(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "access_relinquished";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventAccessRelinquishedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            AccessRelinquished that = (AccessRelinquished) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "AccessRelinquished{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitAccessRelinquished(data);
         }
     }
 
@@ -8511,6 +9120,78 @@ public abstract class AuditLogEvent {
         }
     }
 
+    /** The {@code quota_temporary_raise_reverted} variant. */
+    @JsonTypeName("quota_temporary_raise_reverted")
+    public static final class QuotaTemporaryRaiseReverted extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventQuotaTemporaryRaiseRevertedVariant data;
+
+        private QuotaTemporaryRaiseReverted() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public QuotaTemporaryRaiseReverted(AuditLogEventQuotaTemporaryRaiseRevertedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static QuotaTemporaryRaiseReverted of(
+                AuditLogEventQuotaTemporaryRaiseRevertedVariant data) {
+            return new QuotaTemporaryRaiseReverted(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "quota_temporary_raise_reverted";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventQuotaTemporaryRaiseRevertedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            QuotaTemporaryRaiseReverted that = (QuotaTemporaryRaiseReverted) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "QuotaTemporaryRaiseReverted{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitQuotaTemporaryRaiseReverted(data);
+        }
+    }
+
     /** The {@code approval_rule_changed} variant. */
     @JsonTypeName("approval_rule_changed")
     public static final class ApprovalRuleChanged extends AuditLogEvent {
@@ -8723,6 +9404,507 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitDirectAccessChangeBypassedRule(data);
+        }
+    }
+
+    /** The {@code direct_access_changed} variant. */
+    @JsonTypeName("direct_access_changed")
+    public static final class DirectAccessChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventDirectAccessChangedVariant data;
+
+        private DirectAccessChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public DirectAccessChanged(AuditLogEventDirectAccessChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static DirectAccessChanged of(AuditLogEventDirectAccessChangedVariant data) {
+            return new DirectAccessChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "direct_access_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventDirectAccessChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            DirectAccessChanged that = (DirectAccessChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "DirectAccessChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitDirectAccessChanged(data);
+        }
+    }
+
+    /** The {@code direct_access_change_acknowledged} variant. */
+    @JsonTypeName("direct_access_change_acknowledged")
+    public static final class DirectAccessChangeAcknowledged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventDirectAccessChangeAcknowledgedVariant data;
+
+        private DirectAccessChangeAcknowledged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public DirectAccessChangeAcknowledged(
+                AuditLogEventDirectAccessChangeAcknowledgedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static DirectAccessChangeAcknowledged of(
+                AuditLogEventDirectAccessChangeAcknowledgedVariant data) {
+            return new DirectAccessChangeAcknowledged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "direct_access_change_acknowledged";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventDirectAccessChangeAcknowledgedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            DirectAccessChangeAcknowledged that = (DirectAccessChangeAcknowledged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "DirectAccessChangeAcknowledged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitDirectAccessChangeAcknowledged(data);
+        }
+    }
+
+    /** The {@code service_account_sponsor_changed} variant. */
+    @JsonTypeName("service_account_sponsor_changed")
+    public static final class ServiceAccountSponsorChanged extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventServiceAccountSponsorChangedVariant data;
+
+        private ServiceAccountSponsorChanged() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ServiceAccountSponsorChanged(AuditLogEventServiceAccountSponsorChangedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ServiceAccountSponsorChanged of(
+                AuditLogEventServiceAccountSponsorChangedVariant data) {
+            return new ServiceAccountSponsorChanged(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "service_account_sponsor_changed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventServiceAccountSponsorChangedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ServiceAccountSponsorChanged that = (ServiceAccountSponsorChanged) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ServiceAccountSponsorChanged{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitServiceAccountSponsorChanged(data);
+        }
+    }
+
+    /** The {@code service_account_sponsor_lost} variant. */
+    @JsonTypeName("service_account_sponsor_lost")
+    public static final class ServiceAccountSponsorLost extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventServiceAccountSponsorLostVariant data;
+
+        private ServiceAccountSponsorLost() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ServiceAccountSponsorLost(AuditLogEventServiceAccountSponsorLostVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ServiceAccountSponsorLost of(
+                AuditLogEventServiceAccountSponsorLostVariant data) {
+            return new ServiceAccountSponsorLost(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "service_account_sponsor_lost";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventServiceAccountSponsorLostVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ServiceAccountSponsorLost that = (ServiceAccountSponsorLost) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ServiceAccountSponsorLost{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitServiceAccountSponsorLost(data);
+        }
+    }
+
+    /** The {@code sponsored_access_removed} variant. */
+    @JsonTypeName("sponsored_access_removed")
+    public static final class SponsoredAccessRemoved extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventSponsoredAccessRemovedVariant data;
+
+        private SponsoredAccessRemoved() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public SponsoredAccessRemoved(AuditLogEventSponsoredAccessRemovedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static SponsoredAccessRemoved of(AuditLogEventSponsoredAccessRemovedVariant data) {
+            return new SponsoredAccessRemoved(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "sponsored_access_removed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventSponsoredAccessRemovedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            SponsoredAccessRemoved that = (SponsoredAccessRemoved) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "SponsoredAccessRemoved{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitSponsoredAccessRemoved(data);
+        }
+    }
+
+    /** The {@code environment_classified} variant. */
+    @JsonTypeName("environment_classified")
+    public static final class EnvironmentClassified extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventEnvironmentClassifiedVariant data;
+
+        private EnvironmentClassified() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public EnvironmentClassified(AuditLogEventEnvironmentClassifiedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static EnvironmentClassified of(AuditLogEventEnvironmentClassifiedVariant data) {
+            return new EnvironmentClassified(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "environment_classified";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventEnvironmentClassifiedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            EnvironmentClassified that = (EnvironmentClassified) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "EnvironmentClassified{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitEnvironmentClassified(data);
+        }
+    }
+
+    /** The {@code log_investigation} variant. */
+    @JsonTypeName("log_investigation")
+    public static final class LogInvestigation extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventLogInvestigationVariant data;
+
+        private LogInvestigation() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public LogInvestigation(AuditLogEventLogInvestigationVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static LogInvestigation of(AuditLogEventLogInvestigationVariant data) {
+            return new LogInvestigation(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "log_investigation";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventLogInvestigationVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            LogInvestigation that = (LogInvestigation) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "LogInvestigation{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitLogInvestigation(data);
         }
     }
 
@@ -9221,6 +10403,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitArgocdApplicationDeleted(data);
+        }
+    }
+
+    /** The {@code mcp_tool_call} variant. */
+    @JsonTypeName("mcp_tool_call")
+    public static final class McpToolCall extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventMcpToolCallVariant data;
+
+        private McpToolCall() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public McpToolCall(AuditLogEventMcpToolCallVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static McpToolCall of(AuditLogEventMcpToolCallVariant data) {
+            return new McpToolCall(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "mcp_tool_call";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventMcpToolCallVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            McpToolCall that = (McpToolCall) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "McpToolCall{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitMcpToolCall(data);
         }
     }
 

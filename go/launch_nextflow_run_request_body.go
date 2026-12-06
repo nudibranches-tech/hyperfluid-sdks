@@ -22,7 +22,7 @@ type LaunchNextflowRunRequestBody struct {
 	Pipeline string `json:"pipeline"`
 
 	// Config profiles (`-profile`).
-	Profiles []string `json:"profiles,omitempty"`
+	Profiles []string `json:"profiles,omitzero"`
 
 	// A finished run of the same environment to resume (`-resume`). Must
 	// name a run in a terminal phase with a session id.

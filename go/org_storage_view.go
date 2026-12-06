@@ -15,7 +15,7 @@ type OrgStorageView struct {
 	// Full set of `.status.conditions` from the OrgStorage CRD, surfaced
 	// to the UI so operators can see per-subsystem state
 	// (CephObjectStore, OPA, organization, STS role).
-	Conditions []ConditionView `json:"conditions,omitempty"`
+	Conditions []ConditionView `json:"conditions,omitzero"`
 
 	DefaultPerBucketQuotaGb int32 `json:"default_per_bucket_quota_gb"`
 

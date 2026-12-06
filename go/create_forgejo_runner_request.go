@@ -14,19 +14,19 @@ import "encoding/json"
 type CreateForgejoRunnerRequest struct {
 	// Names of this harbor's egress allow-lists (the same lists Dev
 	// Workstations attach) whose FQDNs the runner may also reach.
-	Allowlists []string `json:"allowlists,omitempty"`
+	Allowlists []string `json:"allowlists,omitzero"`
 
 	// Extra FQDNs the runner's `CiliumNetworkPolicy` allows egress to,
 	// beyond the mandatory set (in-cluster forge + console token endpoint).
 	// Hostnames only (HTTPS/443), validated like a workstation's extra FQDNs.
-	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitempty"`
+	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitzero"`
 
 	Flavor *RunnerFlavorDto `json:"flavor,omitempty"`
 
 	// Forgejo runner labels assigned during registration
 	// (e.g. `["ubuntu-latest", "docker"]`).  Determines which `runs-on:`
 	// tags the runner accepts.
-	Labels []string `json:"labels,omitempty"`
+	Labels []string `json:"labels,omitzero"`
 
 	// CR name — must be a valid DNS-1123 label:
 	// lowercase alphanumeric characters and hyphens only, 1–63 chars,

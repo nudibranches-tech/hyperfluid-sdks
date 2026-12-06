@@ -14,10 +14,13 @@ import "encoding/json"
 type UpdateGDrivePipelineRequest struct {
 	// HFBucket CRD name (must be Ready). The destination is resolved in the
 	// harbor that owns the bucket, which may differ from the pipeline's.
-	BucketName string `json:"bucket_name"`
+	// Exactly one of `bucket_name` and `external_destination` is required.
+	BucketName *string `json:"bucket_name,omitempty"`
 
 	// Optional prefix path within the destination bucket
 	DestinationPrefix *string `json:"destination_prefix,omitempty"`
+
+	ExternalDestination *ExternalS3Bucket `json:"external_destination,omitempty"`
 
 	// New cron expression or `"one_off"`. Omit to leave the schedule
 	// unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
@@ -37,11 +40,11 @@ func (v *UpdateGDrivePipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "UpdateGDrivePipelineRequest", "bucket_name", "source")
+	fields, err := objectFields(data, "UpdateGDrivePipelineRequest", "source")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "schedule", "source")
+	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "external_destination", "schedule", "source")
 	return nil
 }
 

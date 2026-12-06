@@ -5,6 +5,10 @@ import {
   CopyS3SourceConfigDataContainerVariantSerializer,
 } from "./copyS3SourceConfigDataContainerVariant.js";
 import {
+  type CopyS3SourceConfigExternalS3Variant,
+  CopyS3SourceConfigExternalS3VariantSerializer,
+} from "./copyS3SourceConfigExternalS3Variant.js";
+import {
   type CopyS3SourceConfigHarborBucketVariant,
   CopyS3SourceConfigHarborBucketVariantSerializer,
 } from "./copyS3SourceConfigHarborBucketVariant.js";
@@ -16,6 +20,10 @@ export interface CopyS3SourceConfigDataContainer
 export interface CopyS3SourceConfigHarborBucket
   extends CopyS3SourceConfigHarborBucketVariant {
   type: "harbor_bucket";
+}
+export interface CopyS3SourceConfigExternalS3
+  extends CopyS3SourceConfigExternalS3Variant {
+  type: "external_s3";
 }
 
 /**
@@ -31,7 +39,8 @@ export interface CopyS3SourceConfigHarborBucket
  */
 export type CopyS3SourceConfig =
   | CopyS3SourceConfigDataContainer
-  | CopyS3SourceConfigHarborBucket;
+  | CopyS3SourceConfigHarborBucket
+  | CopyS3SourceConfigExternalS3;
 
 /** Converts `CopyS3SourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CopyS3SourceConfigSerializer = {
@@ -47,6 +56,11 @@ export const CopyS3SourceConfigSerializer = {
         return {
           ...CopyS3SourceConfigHarborBucketVariantSerializer.parse(json, path),
           type: "harbor_bucket",
+        };
+      case "external_s3":
+        return {
+          ...CopyS3SourceConfigExternalS3VariantSerializer.parse(json, path),
+          type: "external_s3",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -65,6 +79,11 @@ export const CopyS3SourceConfigSerializer = {
         return {
           ...CopyS3SourceConfigHarborBucketVariantSerializer.serialize(value),
           type: "harbor_bucket",
+        };
+      case "external_s3":
+        return {
+          ...CopyS3SourceConfigExternalS3VariantSerializer.serialize(value),
+          type: "external_s3",
         };
       default:
         return value;

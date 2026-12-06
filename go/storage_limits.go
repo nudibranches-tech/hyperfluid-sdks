@@ -15,13 +15,13 @@ import "encoding/json"
 // product names; only [`VolumeProduct::COUNTED`] products are accepted.
 type StorageLimits struct {
 	// GiB per backend id, every counted product together.
-	ByBackend map[string]int64 `json:"by_backend,omitempty"`
+	ByBackend map[string]int64 `json:"by_backend,omitzero"`
 
 	// GiB per product on one backend: `{ backend: { product: GiB } }`.
-	ByBackendProduct map[string]map[string]int64 `json:"by_backend_product,omitempty"`
+	ByBackendProduct map[string]map[string]int64 `json:"by_backend_product,omitzero"`
 
 	// GiB per product, every backend together.
-	ByProduct map[string]int64 `json:"by_product,omitempty"`
+	ByProduct map[string]int64 `json:"by_product,omitzero"`
 
 	// Largest single volume, in GiB (no instance/replica multiplier).
 	MaxVolumeGb *int64 `json:"max_volume_gb,omitempty"`

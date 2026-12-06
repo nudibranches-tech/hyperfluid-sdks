@@ -135,7 +135,7 @@ test("sftp.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"zones":[{"conditions":[{"status":"sample","type":"sample"}],"enabled":true,"host_key_fingerprints":["sample"],"source_restrictions_enforceable":false,"zone_id":"sample"}]}',
+    body: '{"public_exposure_available":false,"zones":[{"conditions":[{"status":"sample","type":"sample"}],"downloads_need_small_reads":false,"enabled":true,"host_key_fingerprints":["sample"],"host_keys_scannable":true,"source_restrictions_enforceable":false,"zone_id":"sample"}]}',
   });
   await client.sftp.retrieve("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -147,7 +147,7 @@ test("sftp.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"zones":[{"conditions":[{"status":"sample","type":"sample"}],"enabled":true,"host_key_fingerprints":["sample"],"source_restrictions_enforceable":false,"zone_id":"sample"}]}',
+    body: '{"public_exposure_available":false,"zones":[{"conditions":[{"status":"sample","type":"sample"}],"downloads_need_small_reads":false,"enabled":true,"host_key_fingerprints":["sample"],"host_keys_scannable":true,"source_restrictions_enforceable":false,"zone_id":"sample"}]}',
   });
   await client.sftp.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

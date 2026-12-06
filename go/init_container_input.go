@@ -10,10 +10,10 @@ import "encoding/json"
 // starts.
 type InitContainerInput struct {
 	// Arguments passed to the entrypoint.
-	Args []string `json:"args,omitempty"`
+	Args []string `json:"args,omitzero"`
 
 	// Entrypoint. Overrides the image ENTRYPOINT when non-empty.
-	Command []string `json:"command,omitempty"`
+	Command []string `json:"command,omitzero"`
 
 	// Image repository. Omit along with `image_tag` to run the app's own
 	// image, the common case for a setup step that reuses the app's own

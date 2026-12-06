@@ -20,9 +20,9 @@ type CreateDashboardRequest struct {
 
 	RefreshIntervalSeconds *int32 `json:"refresh_interval_seconds,omitempty"`
 
-	Variables []DashboardVariable `json:"variables,omitempty"`
+	Variables []DashboardVariable `json:"variables,omitzero"`
 
-	Widgets []DashboardWidget `json:"widgets,omitempty"`
+	Widgets []DashboardWidget `json:"widgets,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

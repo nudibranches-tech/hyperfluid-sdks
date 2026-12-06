@@ -22,16 +22,16 @@ type S3GatewayDecisionLog struct {
 
 	Bucket string `json:"bucket"`
 
-	CopySource map[string]json.RawMessage `json:"copy_source,omitempty"`
+	CopySource map[string]json.RawMessage `json:"copy_source,omitzero"`
 
 	DecisionID string `json:"decision_id"`
 
-	DeleteKeys []string `json:"delete_keys,omitempty"`
+	DeleteKeys []string `json:"delete_keys,omitzero"`
 
 	DeniedKeys RequiredSlice[string] `json:"denied_keys"`
 
 	// The subset of `versions` a multi-delete's policy refused.
-	DeniedVersions []S3VersionedKey `json:"denied_versions,omitempty"`
+	DeniedVersions []S3VersionedKey `json:"denied_versions,omitzero"`
 
 	// `gateway.session.login`: the login of the SFTP session the decision belongs to.
 	Login *string `json:"login,omitempty"`
@@ -56,7 +56,7 @@ type S3GatewayDecisionLog struct {
 	// `retain_days`, `legal_hold`), as s0 put it in the input: present on a
 	// retention or legal-hold request and on a write carrying the inline
 	// lock headers, so the record names the hold or the period.
-	RequestedRetention map[string]json.RawMessage `json:"requested_retention,omitempty"`
+	RequestedRetention map[string]json.RawMessage `json:"requested_retention,omitzero"`
 
 	// `gateway.session.session_id`: joins the decision to its [`SftpSessionEventLog`] rows.
 	SessionID *string `json:"session_id,omitempty"`
@@ -73,7 +73,7 @@ type S3GatewayDecisionLog struct {
 	TraceID *string `json:"trace_id,omitempty"`
 
 	// The (key, version) pairs a versioned delete named.
-	Versions []S3VersionedKey `json:"versions,omitempty"`
+	Versions []S3VersionedKey `json:"versions,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

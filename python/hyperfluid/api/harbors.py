@@ -13,10 +13,14 @@ from ..models import (
     DataDockExternalResponseData,
     EnableSqlEngineRequest,
     EnableSqlEngineResponse,
+    EnvironmentDirectoryEntry,
+    EnvironmentGovernance,
+    EnvironmentLabel,
+    EnvironmentLabelLiteral,
     Harbor,
     HarborNetworkIsolationResponse,
 )
-from ..serialization import UNSET, Unset, to_json_value
+from ..serialization import UNSET, Unset, to_json_value, with_nulls
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -153,6 +157,38 @@ class AsyncHarbors(ApiBaseAsync):
         )
         return decode_response(response, EnableSqlEngineResponse)
 
+    async def list_organization_environments_directory(
+        self,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> builtins.list[EnvironmentDirectoryEntry]:
+        """`GET /api/v1/organizations/{organization_id}/environments/directory`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/environments/directory",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[EnvironmentDirectoryEntry])
+
     async def list(
         self,
         organization_id: UUID,
@@ -197,6 +233,100 @@ class AsyncHarbors(ApiBaseAsync):
             )
         )
         return decode_response(response, list[Harbor])
+
+    async def retrieve_governance(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> EnvironmentGovernance:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, EnvironmentGovernance)
+
+    async def update_governance(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        discoverable: bool,
+        classification: EnvironmentLabel
+        | EnvironmentLabelLiteral
+        | None
+        | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> EnvironmentGovernance:
+        """`PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`.
+
+        :param discoverable: Whether members of the organization may find the environment by name in the directory, to ask for access to it."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    with_nulls(
+                        EnvironmentGovernance(
+                            classification=t.cast(
+                                "EnvironmentLabel | None",
+                                None
+                                if isinstance(classification, Unset)
+                                else classification,
+                            ),
+                            discoverable=discoverable,
+                        ),
+                        classification=classification,
+                    ),
+                    EnvironmentGovernance,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, EnvironmentGovernance)
 
     async def retrieve_network_isolation(
         self,
@@ -244,7 +374,16 @@ class AsyncHarborsWithRawResponse:
         self.enable_sql_engine = async_to_raw_response_wrapper(
             resource.enable_sql_engine
         )
+        self.list_organization_environments_directory = async_to_raw_response_wrapper(
+            resource.list_organization_environments_directory
+        )
         self.list = async_to_raw_response_wrapper(resource.list)
+        self.retrieve_governance = async_to_raw_response_wrapper(
+            resource.retrieve_governance
+        )
+        self.update_governance = async_to_raw_response_wrapper(
+            resource.update_governance
+        )
         self.retrieve_network_isolation = async_to_raw_response_wrapper(
             resource.retrieve_network_isolation
         )
@@ -370,6 +509,38 @@ class Harbors(ApiBaseSync):
         )
         return decode_response(response, EnableSqlEngineResponse)
 
+    def list_organization_environments_directory(
+        self,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> builtins.list[EnvironmentDirectoryEntry]:
+        """`GET /api/v1/organizations/{organization_id}/environments/directory`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/environments/directory",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[EnvironmentDirectoryEntry])
+
     def list(
         self,
         organization_id: UUID,
@@ -415,6 +586,100 @@ class Harbors(ApiBaseSync):
         )
         return decode_response(response, list[Harbor])
 
+    def retrieve_governance(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> EnvironmentGovernance:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, EnvironmentGovernance)
+
+    def update_governance(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        discoverable: bool,
+        classification: EnvironmentLabel
+        | EnvironmentLabelLiteral
+        | None
+        | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> EnvironmentGovernance:
+        """`PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`.
+
+        :param discoverable: Whether members of the organization may find the environment by name in the directory, to ask for access to it."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    with_nulls(
+                        EnvironmentGovernance(
+                            classification=t.cast(
+                                "EnvironmentLabel | None",
+                                None
+                                if isinstance(classification, Unset)
+                                else classification,
+                            ),
+                            discoverable=discoverable,
+                        ),
+                        classification=classification,
+                    ),
+                    EnvironmentGovernance,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, EnvironmentGovernance)
+
     def retrieve_network_isolation(
         self,
         organization_id: UUID,
@@ -459,7 +724,12 @@ class HarborsWithRawResponse:
         self._resource = resource
         self.list_data_docks = to_raw_response_wrapper(resource.list_data_docks)
         self.enable_sql_engine = to_raw_response_wrapper(resource.enable_sql_engine)
+        self.list_organization_environments_directory = to_raw_response_wrapper(
+            resource.list_organization_environments_directory
+        )
         self.list = to_raw_response_wrapper(resource.list)
+        self.retrieve_governance = to_raw_response_wrapper(resource.retrieve_governance)
+        self.update_governance = to_raw_response_wrapper(resource.update_governance)
         self.retrieve_network_isolation = to_raw_response_wrapper(
             resource.retrieve_network_isolation
         )

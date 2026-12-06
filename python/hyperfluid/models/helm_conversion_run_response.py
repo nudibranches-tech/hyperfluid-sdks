@@ -37,8 +37,6 @@ class HelmConversionRunResponse(BaseModel):
 
     deliver: bool
 
-    engine: HelmConversionEngine
-
     harbor_id: UUID
 
     id: UUID
@@ -57,6 +55,8 @@ class HelmConversionRunResponse(BaseModel):
     """The bundle was converted against another CRD copy than this console's."""
 
     delivery: HelmConversionDeliveryResponse | None = None
+
+    engine: HelmConversionEngine | None = None
 
     failure_reason: HelmConversionRunFailureReason | None = None
 

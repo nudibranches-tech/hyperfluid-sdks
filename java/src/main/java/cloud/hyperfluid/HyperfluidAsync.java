@@ -98,6 +98,8 @@ import cloud.hyperfluid.api.KafkaTopicsAsync;
 import cloud.hyperfluid.api.ListIdentityProvidersAsync;
 import cloud.hyperfluid.api.ListInvitationsAsync;
 import cloud.hyperfluid.api.LlmCreditsAsync;
+import cloud.hyperfluid.api.LlmTokenBudgetsAsync;
+import cloud.hyperfluid.api.LogInvestigationsAsync;
 import cloud.hyperfluid.api.ManagedPostgreSqLsAsync;
 import cloud.hyperfluid.api.ManagedPostgreSqlUsersAsync;
 import cloud.hyperfluid.api.ManagedPostgresqlBackupsAsync;
@@ -269,6 +271,8 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final ListIdentityProvidersAsync listIdentityProviders;
     private final ListInvitationsAsync listInvitations;
     private final LlmCreditsAsync llmCredits;
+    private final LlmTokenBudgetsAsync llmTokenBudgets;
+    private final LogInvestigationsAsync logInvestigations;
     private final ManagedPostgreSqLsAsync managedPostgreSqLs;
     private final ManagedPostgreSqlUsersAsync managedPostgreSqlUsers;
     private final ManagedPostgresqlBackupsAsync managedPostgresqlBackups;
@@ -455,6 +459,8 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.listIdentityProviders = new ListIdentityProvidersAsync(sync.listIdentityProviders());
         this.listInvitations = new ListInvitationsAsync(sync.listInvitations());
         this.llmCredits = new LlmCreditsAsync(sync.llmCredits());
+        this.llmTokenBudgets = new LlmTokenBudgetsAsync(sync.llmTokenBudgets());
+        this.logInvestigations = new LogInvestigationsAsync(sync.logInvestigations());
         this.managedPostgreSqLs = new ManagedPostgreSqLsAsync(sync.managedPostgreSqLs());
         this.managedPostgreSqlUsers =
                 new ManagedPostgreSqlUsersAsync(sync.managedPostgreSqlUsers());
@@ -1426,6 +1432,24 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public LlmCreditsAsync llmCredits() {
         return llmCredits;
+    }
+
+    /**
+     * The {@code llm_token_budgets} operations.
+     *
+     * @return the operations
+     */
+    public LlmTokenBudgetsAsync llmTokenBudgets() {
+        return llmTokenBudgets;
+    }
+
+    /**
+     * The {@code log_investigations} operations.
+     *
+     * @return the operations
+     */
+    public LogInvestigationsAsync logInvestigations() {
+        return logInvestigations;
     }
 
     /**
@@ -2886,6 +2910,24 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public LlmCreditsAsync.WithRawResponse llmCredits() {
             return llmCredits.withRawResponse();
+        }
+
+        /**
+         * The {@code llm_token_budgets} operations.
+         *
+         * @return the operations
+         */
+        public LlmTokenBudgetsAsync.WithRawResponse llmTokenBudgets() {
+            return llmTokenBudgets.withRawResponse();
+        }
+
+        /**
+         * The {@code log_investigations} operations.
+         *
+         * @return the operations
+         */
+        public LogInvestigationsAsync.WithRawResponse logInvestigations() {
+            return logInvestigations.withRawResponse();
         }
 
         /**

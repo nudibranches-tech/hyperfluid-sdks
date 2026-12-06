@@ -28,7 +28,7 @@ type CreateSavedQueryRequest struct {
 
 	SQLText string `json:"sql_text"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	Title string `json:"title"`
 

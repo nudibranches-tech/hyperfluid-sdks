@@ -17,13 +17,13 @@ import "encoding/json"
 type CrdStatusSnapshot struct {
 	// Columns present in Trino but not declared in the CRD spec. The
 	// reconciler never drops these automatically. Empty for schemas.
-	ExtraColumns []string `json:"extraColumns,omitempty"`
+	ExtraColumns []string `json:"extraColumns,omitzero"`
 
 	Message *string `json:"message,omitempty"`
 
 	// Columns declared in the CRD spec but absent from the actual Trino
 	// table (subject to opt-in migration). Empty for schemas.
-	MissingColumns []string `json:"missingColumns,omitempty"`
+	MissingColumns []string `json:"missingColumns,omitzero"`
 
 	// `Pending` / `Ready` / `Drifted` / `Failed` / `Terminating`.
 	// Stringly-typed because `TrinoSchema` and `TrinoTable` don't share

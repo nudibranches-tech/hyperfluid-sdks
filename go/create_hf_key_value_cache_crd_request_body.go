@@ -35,7 +35,7 @@ type CreateHfKeyValueCacheCrdRequestBody struct {
 	Resources *ResourceRequirementsSpec `json:"resources,omitempty"`
 
 	// User-defined tags (DB-only).
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

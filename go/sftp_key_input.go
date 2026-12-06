@@ -5,6 +5,8 @@ package hyperfluid
 import "encoding/json"
 
 // SftpKeyInput is the SftpKeyInput object of the Hyperfluid API.
+//
+// Unknown fields are refused: a misspelt field must not be dropped silently.
 type SftpKeyInput struct {
 	// Shown in the list; the key's own comment when absent.
 	Label *string `json:"label,omitempty"`

@@ -12,9 +12,17 @@ class RequestKind(StrEnum):
     QUOTA = "quota"
     LLM_KEY_LIMIT = "llm_key_limit"
     APPROVAL_RULE_CHANGE = "approval_rule_change"
+    ROLE_CHANGE = "role_change"
+    SERVICE_ACCOUNT_ACCESS = "service_account_access"
 
 
 RequestKindLiteral: t.TypeAlias = t.Literal[
-    "permission", "feature", "quota", "llm_key_limit", "approval_rule_change"
+    "permission",
+    "feature",
+    "quota",
+    "llm_key_limit",
+    "approval_rule_change",
+    "role_change",
+    "service_account_access",
 ]
 """The values of :class:`RequestKind`, which arguments take as plain strings too."""

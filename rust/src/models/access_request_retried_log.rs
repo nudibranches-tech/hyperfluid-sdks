@@ -9,7 +9,9 @@ pub struct AccessRequestRetriedLog {
 
     pub request_id: uuid::Uuid,
 
-    /// `users.id` of the approver who retried it.
+    /// `users.id` of the approver who retried it; for a platform administrator,
+    /// their Keycloak subject (the platform realm has no `users` row), nil only
+    /// when the subject is not a UUID.
     pub retried_by: uuid::Uuid,
 
     /// Properties this version of the SDK does not know, sent back as received.

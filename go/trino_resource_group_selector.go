@@ -13,7 +13,7 @@ import "encoding/json"
 // work — and why a user-authored one would swallow every selector after it.
 type TrinoResourceGroupSelector struct {
 	// Tags the query must carry, all of them.
-	ClientTags []string `json:"clientTags,omitempty"`
+	ClientTags []string `json:"clientTags,omitzero"`
 
 	// Dotted path of the group queries matching this selector are assigned to.
 	Group string `json:"group"`

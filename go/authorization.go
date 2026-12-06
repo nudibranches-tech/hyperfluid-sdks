@@ -49,6 +49,16 @@ type AuthorizationDeleteOrganizationGroupRoleOptions struct {
 	ResourceType *string
 }
 
+// AuthorizationPreviewRoleChangeOptions carries the optional query and header parameters of
+// [Authorization.PreviewRoleChange]. Leave a field nil to omit it.
+type AuthorizationPreviewRoleChangeOptions struct {
+	// Permission ids the edit adds, separated by commas.
+	Add *string
+
+	// Permission ids the edit removes, separated by commas.
+	Remove *string
+}
+
 // AuthorizationUpdateOrganizationServiceAccountRoleOptions carries the optional query and header parameters of
 // [Authorization.UpdateOrganizationServiceAccountRole]. Leave a field nil to omit it.
 type AuthorizationUpdateOrganizationServiceAccountRoleOptions struct {
@@ -251,8 +261,10 @@ func (a *Authorization) CreateOrganizationGroupGrant(ctx context.Context, organi
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("group_id", groupID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createGrantRequestBody)
 	var out Grant
@@ -427,6 +439,29 @@ func (a *Authorization) ListOrganizationPrincipalResolvedAccess(ctx context.Cont
 	return out, nil
 }
 
+// PreviewRoleChange sends GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview.
+func (a *Authorization) PreviewRoleChange(ctx context.Context, organizationID uuid.UUID, roleID uuid.UUID, options *AuthorizationPreviewRoleChangeOptions, opts ...RequestOption) (*RoleChangePreview, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/roles/{role_id}/change-preview", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("role_id", roleID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Add != nil {
+		req.SetQueryParam("add", *options.Add)
+	}
+	if options != nil && options.Remove != nil {
+		req.SetQueryParam("remove", *options.Remove)
+	}
+	var out RoleChangePreview
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListOrganizationServiceAccountGrants sends GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants.
 func (a *Authorization) ListOrganizationServiceAccountGrants(ctx context.Context, organizationID uuid.UUID, serviceAccountID uuid.UUID, opts ...RequestOption) ([]Grant, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants", opts)
@@ -448,7 +483,10 @@ func (a *Authorization) CreateOrganizationServiceAccountGrant(ctx context.Contex
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("service_account_id", serviceAccountID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createGrantRequestBody)
@@ -526,7 +564,10 @@ func (a *Authorization) CreateOrganizationUserGrant(ctx context.Context, organiz
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("user_id", userID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createGrantRequestBody)

@@ -1,7 +1,11 @@
 // this file is @generated
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseJson, EnableSqlEngineRequestSerializer } from "../../src/index.js";
+import {
+  parseJson,
+  EnableSqlEngineRequestSerializer,
+  EnvironmentGovernanceSerializer,
+} from "../../src/index.js";
 import { mock } from "./mock.js";
 
 test("harbors.list_data_docks", async () => {
@@ -31,6 +35,20 @@ test("harbors.enable_sql_engine", async () => {
   ]);
 });
 
+test("harbors.list_organization_environments_directory", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '[{"name":"sample","slug":"sample"}]',
+  });
+  await client.harbors.listOrganizationEnvironmentsDirectory(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/environments/directory",
+  ]);
+});
+
 test("harbors.list", async () => {
   const { client, requests } = mock({
     status: 200,
@@ -40,6 +58,37 @@ test("harbors.list", async () => {
   await client.harbors.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
     "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors",
+  ]);
+});
+
+test("harbors.retrieve_governance", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"discoverable":true}',
+  });
+  await client.harbors.retrieveGovernance(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance",
+  ]);
+});
+
+test("harbors.update_governance", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"discoverable":true}',
+  });
+  await client.harbors.updateGovernance(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    EnvironmentGovernanceSerializer.parse(parseJson('{"discoverable":true}'))
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance",
   ]);
 });
 

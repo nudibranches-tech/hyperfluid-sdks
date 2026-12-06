@@ -9,9 +9,7 @@ using System.Text.Json.Serialization;
 
 namespace Hyperfluid.Models;
 
-/// <summary>
-/// An access request was rejected.
-/// </summary>
+/// <summary>The <c>AuditLogEventAccessRequestRejectedVariant</c> object.</summary>
 public sealed partial record AuditLogEventAccessRequestRejectedVariant
 {
     /// <summary>The <c>data</c> property.</summary>

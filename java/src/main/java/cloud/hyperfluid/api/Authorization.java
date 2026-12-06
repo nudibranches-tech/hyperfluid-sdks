@@ -22,6 +22,7 @@ import cloud.hyperfluid.models.PermissionCatalogEntry;
 import cloud.hyperfluid.models.ResolvedGrant;
 import cloud.hyperfluid.models.ResourceFamily;
 import cloud.hyperfluid.models.Role;
+import cloud.hyperfluid.models.RoleChangePreview;
 import cloud.hyperfluid.models.SetRolePermissionsRequestBody;
 import cloud.hyperfluid.models.UpdateGroupRequestBody;
 import cloud.hyperfluid.models.UpdateRoleRequestBody;
@@ -654,7 +655,7 @@ public final class Authorization {
                         .build();
         return client.call("POST", url)
                 .json(createGrantRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
                 .options(requestOptions)
                 .returning(Grant.class);
     }
@@ -1405,6 +1406,109 @@ public final class Authorization {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @return the response body
+     */
+    public RoleChangePreview previewRoleChange(final UUID organizationId, final UUID roleId) {
+        return previewRoleChange(
+                organizationId,
+                roleId,
+                AuthorizationPreviewRoleChangeOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public RoleChangePreview previewRoleChange(
+            final UUID organizationId,
+            final UUID roleId,
+            final AuthorizationPreviewRoleChangeOptions options) {
+        return previewRoleChange(organizationId, roleId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public RoleChangePreview previewRoleChange(
+            final UUID organizationId, final UUID roleId, final RequestOptions requestOptions) {
+        return previewRoleChange(
+                organizationId,
+                roleId,
+                AuthorizationPreviewRoleChangeOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public RoleChangePreview previewRoleChange(
+            final UUID organizationId,
+            final UUID roleId,
+            final AuthorizationPreviewRoleChangeOptions options,
+            final RequestOptions requestOptions) {
+        return exchangePreviewRoleChange(organizationId, roleId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<RoleChangePreview> exchangePreviewRoleChange(
+            final UUID organizationId,
+            final UUID roleId,
+            final AuthorizationPreviewRoleChangeOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(roleId, "role_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("roles")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "role_id",
+                                        Utils.encodePathParam("role_id", roleId, "simple", false)))
+                        .addPathSegments("change-preview");
+        String value1 = options.add().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("add", value1);
+        }
+        String value2 = options.remove().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("remove", value2);
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .options(requestOptions)
+                .returning(RoleChangePreview.class);
+    }
+
+    /**
      * {@code GET
      * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants}.
      *
@@ -1539,7 +1643,13 @@ public final class Authorization {
                         .build();
         return client.call("POST", url)
                 .json(createGrantRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "409",
+                        "422",
+                        "500")
                 .options(requestOptions)
                 .returning(Grant.class);
     }
@@ -1923,7 +2033,13 @@ public final class Authorization {
                         .build();
         return client.call("POST", url)
                 .json(createGrantRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "409",
+                        "422",
+                        "500")
                 .options(requestOptions)
                 .returning(Grant.class);
     }
@@ -3452,6 +3568,73 @@ public final class Authorization {
             return Authorization.this
                     .exchangeListOrganizationPrincipalResolvedAccess(
                             organizationId, principalType, principalId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<RoleChangePreview> previewRoleChange(
+                final UUID organizationId, final UUID roleId) {
+            return previewRoleChange(
+                    organizationId,
+                    roleId,
+                    AuthorizationPreviewRoleChangeOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<RoleChangePreview> previewRoleChange(
+                final UUID organizationId,
+                final UUID roleId,
+                final AuthorizationPreviewRoleChangeOptions options) {
+            return previewRoleChange(organizationId, roleId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<RoleChangePreview> previewRoleChange(
+                final UUID organizationId, final UUID roleId, final RequestOptions requestOptions) {
+            return previewRoleChange(
+                    organizationId,
+                    roleId,
+                    AuthorizationPreviewRoleChangeOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<RoleChangePreview> previewRoleChange(
+                final UUID organizationId,
+                final UUID roleId,
+                final AuthorizationPreviewRoleChangeOptions options,
+                final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangePreviewRoleChange(organizationId, roleId, options, requestOptions)
                     .sendRaw();
         }
 

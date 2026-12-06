@@ -140,6 +140,47 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy CODE_SESSION_RETENTION_DAYS =
             new SecurityPolicy("code_session_retention_days", Value.CODE_SESSION_RETENTION_DAYS);
 
+    /** The value {@code "access_requests_min_sensitive_approvers"}. */
+    public static final SecurityPolicy ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS =
+            new SecurityPolicy(
+                    "access_requests_min_sensitive_approvers",
+                    Value.ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS);
+
+    /** The value {@code "access_requests_approver_names"}. */
+    public static final SecurityPolicy ACCESS_REQUESTS_APPROVER_NAMES =
+            new SecurityPolicy(
+                    "access_requests_approver_names", Value.ACCESS_REQUESTS_APPROVER_NAMES);
+
+    /** The value {@code "access_requests_max_duration_hours"}. */
+    public static final SecurityPolicy ACCESS_REQUESTS_MAX_DURATION_HOURS =
+            new SecurityPolicy(
+                    "access_requests_max_duration_hours", Value.ACCESS_REQUESTS_MAX_DURATION_HOURS);
+
+    /** The value {@code "access_requests_permanent"}. */
+    public static final SecurityPolicy ACCESS_REQUESTS_PERMANENT =
+            new SecurityPolicy("access_requests_permanent", Value.ACCESS_REQUESTS_PERMANENT);
+
+    /** The value {@code "direct_access_under_dual_approval"}. */
+    public static final SecurityPolicy DIRECT_ACCESS_UNDER_DUAL_APPROVAL =
+            new SecurityPolicy(
+                    "direct_access_under_dual_approval", Value.DIRECT_ACCESS_UNDER_DUAL_APPROVAL);
+
+    /** The value {@code "environment_directory"}. */
+    public static final SecurityPolicy ENVIRONMENT_DIRECTORY =
+            new SecurityPolicy("environment_directory", Value.ENVIRONMENT_DIRECTORY);
+
+    /** The value {@code "mcp_access"}. */
+    public static final SecurityPolicy MCP_ACCESS =
+            new SecurityPolicy("mcp_access", Value.MCP_ACCESS);
+
+    /** The value {@code "mcp_write_tools"}. */
+    public static final SecurityPolicy MCP_WRITE_TOOLS =
+            new SecurityPolicy("mcp_write_tools", Value.MCP_WRITE_TOOLS);
+
+    /** The value {@code "mcp_hosted_agents"}. */
+    public static final SecurityPolicy MCP_HOSTED_AGENTS =
+            new SecurityPolicy("mcp_hosted_agents", Value.MCP_HOSTED_AGENTS);
+
     /** The value {@code "databases_internet_exposure"}. */
     public static final SecurityPolicy DATABASES_INTERNET_EXPOSURE =
             new SecurityPolicy("databases_internet_exposure", Value.DATABASES_INTERNET_EXPOSURE);
@@ -150,6 +191,10 @@ public final class SecurityPolicy implements ToQueryParam {
 
     /** The value {@code "crd_docs"}. */
     public static final SecurityPolicy CRD_DOCS = new SecurityPolicy("crd_docs", Value.CRD_DOCS);
+
+    /** The value {@code "log_investigation_agent"}. */
+    public static final SecurityPolicy LOG_INVESTIGATION_AGENT =
+            new SecurityPolicy("log_investigation_agent", Value.LOG_INVESTIGATION_AGENT);
 
     /** The value {@code "allowed_images"}. */
     public static final SecurityPolicy ALLOWED_IMAGES =
@@ -190,9 +235,24 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("helm_conversion_pull_requests", HELM_CONVERSION_PULL_REQUESTS),
                     Map.entry("code_external_model_providers", CODE_EXTERNAL_MODEL_PROVIDERS),
                     Map.entry("code_session_retention_days", CODE_SESSION_RETENTION_DAYS),
+                    Map.entry(
+                            "access_requests_min_sensitive_approvers",
+                            ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS),
+                    Map.entry("access_requests_approver_names", ACCESS_REQUESTS_APPROVER_NAMES),
+                    Map.entry(
+                            "access_requests_max_duration_hours",
+                            ACCESS_REQUESTS_MAX_DURATION_HOURS),
+                    Map.entry("access_requests_permanent", ACCESS_REQUESTS_PERMANENT),
+                    Map.entry(
+                            "direct_access_under_dual_approval", DIRECT_ACCESS_UNDER_DUAL_APPROVAL),
+                    Map.entry("environment_directory", ENVIRONMENT_DIRECTORY),
+                    Map.entry("mcp_access", MCP_ACCESS),
+                    Map.entry("mcp_write_tools", MCP_WRITE_TOOLS),
+                    Map.entry("mcp_hosted_agents", MCP_HOSTED_AGENTS),
                     Map.entry("databases_internet_exposure", DATABASES_INTERNET_EXPOSURE),
                     Map.entry("signed_images_only", SIGNED_IMAGES_ONLY),
                     Map.entry("crd_docs", CRD_DOCS),
+                    Map.entry("log_investigation_agent", LOG_INVESTIGATION_AGENT),
                     Map.entry("allowed_images", ALLOWED_IMAGES),
                     Map.entry("allowed_images_org_additions", ALLOWED_IMAGES_ORG_ADDITIONS));
 
@@ -331,12 +391,32 @@ public final class SecurityPolicy implements ToQueryParam {
         CODE_EXTERNAL_MODEL_PROVIDERS,
         /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
         CODE_SESSION_RETENTION_DAYS,
+        /** The {@code ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS} constant. */
+        ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS,
+        /** The {@code ACCESS_REQUESTS_APPROVER_NAMES} constant. */
+        ACCESS_REQUESTS_APPROVER_NAMES,
+        /** The {@code ACCESS_REQUESTS_MAX_DURATION_HOURS} constant. */
+        ACCESS_REQUESTS_MAX_DURATION_HOURS,
+        /** The {@code ACCESS_REQUESTS_PERMANENT} constant. */
+        ACCESS_REQUESTS_PERMANENT,
+        /** The {@code DIRECT_ACCESS_UNDER_DUAL_APPROVAL} constant. */
+        DIRECT_ACCESS_UNDER_DUAL_APPROVAL,
+        /** The {@code ENVIRONMENT_DIRECTORY} constant. */
+        ENVIRONMENT_DIRECTORY,
+        /** The {@code MCP_ACCESS} constant. */
+        MCP_ACCESS,
+        /** The {@code MCP_WRITE_TOOLS} constant. */
+        MCP_WRITE_TOOLS,
+        /** The {@code MCP_HOSTED_AGENTS} constant. */
+        MCP_HOSTED_AGENTS,
         /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
         DATABASES_INTERNET_EXPOSURE,
         /** The {@code SIGNED_IMAGES_ONLY} constant. */
         SIGNED_IMAGES_ONLY,
         /** The {@code CRD_DOCS} constant. */
         CRD_DOCS,
+        /** The {@code LOG_INVESTIGATION_AGENT} constant. */
+        LOG_INVESTIGATION_AGENT,
         /** The {@code ALLOWED_IMAGES} constant. */
         ALLOWED_IMAGES,
         /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
@@ -395,12 +475,32 @@ public final class SecurityPolicy implements ToQueryParam {
         CODE_EXTERNAL_MODEL_PROVIDERS,
         /** The {@code CODE_SESSION_RETENTION_DAYS} constant. */
         CODE_SESSION_RETENTION_DAYS,
+        /** The {@code ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS} constant. */
+        ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS,
+        /** The {@code ACCESS_REQUESTS_APPROVER_NAMES} constant. */
+        ACCESS_REQUESTS_APPROVER_NAMES,
+        /** The {@code ACCESS_REQUESTS_MAX_DURATION_HOURS} constant. */
+        ACCESS_REQUESTS_MAX_DURATION_HOURS,
+        /** The {@code ACCESS_REQUESTS_PERMANENT} constant. */
+        ACCESS_REQUESTS_PERMANENT,
+        /** The {@code DIRECT_ACCESS_UNDER_DUAL_APPROVAL} constant. */
+        DIRECT_ACCESS_UNDER_DUAL_APPROVAL,
+        /** The {@code ENVIRONMENT_DIRECTORY} constant. */
+        ENVIRONMENT_DIRECTORY,
+        /** The {@code MCP_ACCESS} constant. */
+        MCP_ACCESS,
+        /** The {@code MCP_WRITE_TOOLS} constant. */
+        MCP_WRITE_TOOLS,
+        /** The {@code MCP_HOSTED_AGENTS} constant. */
+        MCP_HOSTED_AGENTS,
         /** The {@code DATABASES_INTERNET_EXPOSURE} constant. */
         DATABASES_INTERNET_EXPOSURE,
         /** The {@code SIGNED_IMAGES_ONLY} constant. */
         SIGNED_IMAGES_ONLY,
         /** The {@code CRD_DOCS} constant. */
         CRD_DOCS,
+        /** The {@code LOG_INVESTIGATION_AGENT} constant. */
+        LOG_INVESTIGATION_AGENT,
         /** The {@code ALLOWED_IMAGES} constant. */
         ALLOWED_IMAGES,
         /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */

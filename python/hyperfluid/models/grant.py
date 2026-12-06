@@ -16,6 +16,9 @@ class Grant(BaseModel):
     stored: it is derived from each permission's family at projection time, so a
     grant can't drift from the permission it gates."""
 
+    created_at: datetime
+    """When the row was written."""
+
     effect: str
     """`"allow"` | `"deny"`."""
 
@@ -30,6 +33,10 @@ class Grant(BaseModel):
 
     condition: t.Any = None
     """Optional principal-attribute condition (JSONB), echoed verbatim."""
+
+    created_by: str | None = None
+    """Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
+    `system`. `None` for a row that predates the column."""
 
     expires_at: datetime | None = None
     """When set, the grant is temporary: every reader ignores it from this

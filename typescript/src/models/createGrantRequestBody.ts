@@ -1,11 +1,18 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodePath, decodeString } from "../decode.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type Effect, EffectSerializer } from "./effect.js";
 
 export interface CreateGrantRequestBody {
   effect?: Effect | undefined;
+  /**
+   * When an `allow` ends. Omit for a grant that lasts until it is revoked.
+   * At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+   */
+  expiresAt?: Date | null | undefined;
   permissionId: string;
+  /** Why access is given, recorded with the change (at most 2000 characters). */
+  reason?: string | null | undefined;
   /**
    * Optional exact-resource anchor: the immutable DB id of the one resource
    * this grant targets. Set it (with `scope_path` = that resource's exact path,
@@ -31,7 +38,9 @@ export const CreateGrantRequestBodySerializer = {
     return {
       ...extraProperties(json, [
         "effect",
+        "expires_at",
         "permission_id",
+        "reason",
         "resource_uuid",
         "scope_path",
       ]),
@@ -39,7 +48,15 @@ export const CreateGrantRequestBodySerializer = {
         json["effect"] != null
           ? EffectSerializer.parse(json["effect"], decodePath(path, "effect"))
           : undefined,
+      expiresAt:
+        json["expires_at"] != null
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
+          : json["expires_at"],
       permissionId: decodeString(json["permission_id"], path, "permission_id"),
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
       resourceUuid:
         json["resource_uuid"] != null
           ? decodeString(json["resource_uuid"], path, "resource_uuid")
@@ -53,9 +70,18 @@ export const CreateGrantRequestBodySerializer = {
 
   serialize(value: CreateGrantRequestBody): any {
     return {
-      ...extraProperties(value, ["effect", "permissionId", "resourceUuid", "scopePath"]),
+      ...extraProperties(value, [
+        "effect",
+        "expiresAt",
+        "permissionId",
+        "reason",
+        "resourceUuid",
+        "scopePath",
+      ]),
       effect: value.effect != null ? EffectSerializer.serialize(value.effect) : undefined,
+      expires_at: value.expiresAt,
       permission_id: value.permissionId,
+      reason: value.reason,
       resource_uuid: value.resourceUuid,
       scope_path: value.scopePath,
     };

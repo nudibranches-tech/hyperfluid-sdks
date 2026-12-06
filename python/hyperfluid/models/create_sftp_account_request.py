@@ -13,7 +13,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class CreateSftpAccountRequest(BaseModel):
-    """The `CreateSftpAccountRequest` object."""
+    """Unknown fields are refused: a misspelt `allowed_source_cidrs` would
+    otherwise create an unrestricted account."""
 
     access: SftpAccess | SftpAccessLiteral
 

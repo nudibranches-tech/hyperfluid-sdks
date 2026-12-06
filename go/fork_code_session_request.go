@@ -16,7 +16,7 @@ type ForkCodeSessionRequest struct {
 	// credentialed repository of another member's session (theirs never
 	// follows the fork) unless it is on the in-cluster forge; the owner's
 	// fork keeps the source's.
-	Credentials map[string]CodeSecretRefDto `json:"credentials,omitempty"`
+	Credentials map[string]CodeSecretRefDto `json:"credentials,omitzero"`
 
 	Effort *string `json:"effort,omitempty"`
 

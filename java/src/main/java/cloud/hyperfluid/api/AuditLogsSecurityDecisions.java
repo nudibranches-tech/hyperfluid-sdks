@@ -149,7 +149,7 @@ public final class AuditLogsSecurityDecisions {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value8));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
                 .options(requestOptions)
                 .returning(ListSecurityDecisionsResponse.class);
     }

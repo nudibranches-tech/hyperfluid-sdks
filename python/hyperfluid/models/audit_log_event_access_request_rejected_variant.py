@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class AuditLogEventAccessRequestRejectedVariant(BaseModel):
-    """An access request was rejected."""
+    """The `AuditLogEventAccessRequestRejectedVariant` object."""
 
     data: AccessRequestRejectedLog
 

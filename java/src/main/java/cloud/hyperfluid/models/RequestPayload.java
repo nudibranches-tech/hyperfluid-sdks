@@ -40,7 +40,11 @@ import java.util.Objects;
             name = "approval_rule_change"),
     @JsonSubTypes.Type(value = RequestPayload.Feature.class, name = "feature"),
     @JsonSubTypes.Type(value = RequestPayload.Quota.class, name = "quota"),
-    @JsonSubTypes.Type(value = RequestPayload.LlmKeyLimit.class, name = "llm_key_limit")
+    @JsonSubTypes.Type(value = RequestPayload.LlmKeyLimit.class, name = "llm_key_limit"),
+    @JsonSubTypes.Type(value = RequestPayload.RoleChange.class, name = "role_change"),
+    @JsonSubTypes.Type(
+            value = RequestPayload.ServiceAccountAccess.class,
+            name = "service_account_access")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -171,6 +175,50 @@ public abstract class RequestPayload {
     }
 
     /**
+     * Whether this is the {@code role_change} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isRoleChange() {
+        return this instanceof RoleChange;
+    }
+
+    /**
+     * This value as the {@code role_change} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final RoleChange asRoleChange() {
+        if (this instanceof RoleChange) {
+            return (RoleChange) this;
+        }
+        throw new IllegalStateException("not the role_change variant: " + kind());
+    }
+
+    /**
+     * Whether this is the {@code service_account_access} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isServiceAccountAccess() {
+        return this instanceof ServiceAccountAccess;
+    }
+
+    /**
+     * This value as the {@code service_account_access} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ServiceAccountAccess asServiceAccountAccess() {
+        if (this instanceof ServiceAccountAccess) {
+            return (ServiceAccountAccess) this;
+        }
+        throw new IllegalStateException("not the service_account_access variant: " + kind());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -246,6 +294,22 @@ public abstract class RequestPayload {
          * @return the result
          */
         R visitLlmKeyLimit(RequestPayloadLlmKeyLimitVariant value);
+
+        /**
+         * Visits the {@code role_change} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitRoleChange(RequestPayloadRoleChangeVariant value);
+
+        /**
+         * Visits the {@code service_account_access} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitServiceAccountAccess(RequestPayloadServiceAccountAccessVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -633,6 +697,148 @@ public abstract class RequestPayload {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitLlmKeyLimit(data);
+        }
+    }
+
+    /** The {@code role_change} variant. */
+    @JsonTypeName("role_change")
+    public static final class RoleChange extends RequestPayload {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "kind", allowSetters = true)
+        private RequestPayloadRoleChangeVariant data;
+
+        private RoleChange() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public RoleChange(RequestPayloadRoleChangeVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static RoleChange of(RequestPayloadRoleChangeVariant data) {
+            return new RoleChange(data);
+        }
+
+        @Override
+        @JsonProperty("kind")
+        public String kind() {
+            return "role_change";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public RequestPayloadRoleChangeVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            RoleChange that = (RoleChange) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "RoleChange{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitRoleChange(data);
+        }
+    }
+
+    /** The {@code service_account_access} variant. */
+    @JsonTypeName("service_account_access")
+    public static final class ServiceAccountAccess extends RequestPayload {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "kind", allowSetters = true)
+        private RequestPayloadServiceAccountAccessVariant data;
+
+        private ServiceAccountAccess() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ServiceAccountAccess(RequestPayloadServiceAccountAccessVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ServiceAccountAccess of(RequestPayloadServiceAccountAccessVariant data) {
+            return new ServiceAccountAccess(data);
+        }
+
+        @Override
+        @JsonProperty("kind")
+        public String kind() {
+            return "service_account_access";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public RequestPayloadServiceAccountAccessVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ServiceAccountAccess that = (ServiceAccountAccess) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ServiceAccountAccess{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitServiceAccountAccess(data);
         }
     }
 

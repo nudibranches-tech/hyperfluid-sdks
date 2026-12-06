@@ -11,13 +11,52 @@ import (
 
 // AccessRequestResponse is the AccessRequestResponse object of the Hyperfluid API.
 type AccessRequestResponse struct {
+	// When it was applied.
+	// RFC 3339 timestamp.
+	AppliedAt *time.Time `json:"applied_at,omitempty"`
+
+	AppliedEffect *AppliedEffect `json:"applied_effect,omitempty"`
+
+	// Who approved, with their addresses. Empty when the caller is the
+	// requester: they get `approvals_count`, and `approver_names` where the
+	// organization lets them see names, never an address.
 	Approvals RequiredSlice[ApprovalView] `json:"approvals"`
+
+	// Approvals recorded so far, for every reader.
+	ApprovalsCount int32 `json:"approvals_count"`
+
+	// The approvers who approved, by name and without an address. Only for the
+	// requester, only for ordinary access on an environment (or the whole
+	// organization) they can read, and only when the organization lets
+	// requesters see names.
+	ApproverNames []PersonRef `json:"approver_names,omitzero"`
+
+	AskedPayload *RequestPayload `json:"asked_payload,omitempty"`
 
 	// The caller opened it and it still awaits a decision.
 	CanCancel bool `json:"can_cancel"`
 
 	// The caller may approve, reject or retry it.
 	CanDecide bool `json:"can_decide"`
+
+	// The caller may approve it for less than was asked.
+	CanNarrow bool `json:"can_narrow"`
+
+	// The caller may give back the access this request, or a renewal chained
+	// to it, wrote and that nobody extended since (`POST .../relinquish`).
+	CanRelinquish bool `json:"can_relinquish"`
+
+	// The caller opened it, it still waits on the organization's approvers,
+	// and a reminder is due: a day after it was opened, then a day after each
+	// reminder. The daily cap across requests is checked when reminding.
+	CanRemind bool `json:"can_remind"`
+
+	// The caller opened it, it was applied with an end, and a renewal may be
+	// asked: a new request linked to this one (`POST .../renew`). The slot's
+	// extension cap is checked when asking.
+	CanRenew bool `json:"can_renew"`
+
+	Channel RequestChannel `json:"channel"`
 
 	Closure *RequestClosure `json:"closure,omitempty"`
 
@@ -26,6 +65,8 @@ type AccessRequestResponse struct {
 
 	// RFC 3339 timestamp.
 	DecidedAt *time.Time `json:"decided_at,omitempty"`
+
+	DecidedBy *PersonRef `json:"decided_by,omitempty"`
 
 	// The platform team made the decision (approved or rejected it).
 	DecidedByPlatform bool `json:"decided_by_platform"`
@@ -42,7 +83,17 @@ type AccessRequestResponse struct {
 	// An equal request was already open: this is that one.
 	Folded bool `json:"folded"`
 
+	// When the grant the request wrote or lengthened ends, as stored when it
+	// was applied. Absent for a grant with no end, for a request that wrote
+	// no grant, and for one applied before the end was recorded.
+	// RFC 3339 timestamp.
+	GrantExpiresAt *time.Time `json:"grant_expires_at,omitempty"`
+
 	ID uuid.UUID `json:"id"`
+
+	// The approvals that stopped counting (a narrowing, a loss of access, a
+	// member who left), by name. Empty for the requester.
+	InvalidatedApprovals RequiredSlice[InvalidatedApprovalView] `json:"invalidated_approvals"`
 
 	Justification string `json:"justification"`
 
@@ -57,7 +108,23 @@ type AccessRequestResponse struct {
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
+	// The console path it was asked from, harbor-relative.
+	OriginPath *string `json:"origin_path,omitempty"`
+
+	// The request this one extends (a renewal).
+	ParentRequestID *uuid.UUID `json:"parent_request_id,omitempty"`
+
 	Payload RequestPayload `json:"payload"`
+
+	// The organization had fewer than two members who could approve it, so
+	// the platform team counts as its second approver: the organization's
+	// approvals stop one short of `required_approvals` and the platform team
+	// decides next.
+	PlatformSecondApprover bool `json:"platform_second_approver"`
+
+	// The caller reads it as an auditor (`request:audit`), not as a party:
+	// every `can_*` is false and nothing in it can be acted on.
+	ReadOnly bool `json:"read_only"`
 
 	RejectionReason *string `json:"rejection_reason,omitempty"`
 
@@ -68,11 +135,22 @@ type AccessRequestResponse struct {
 	RequiredApprovals int32 `json:"required_approvals"`
 
 	// What applying it produced, e.g. `{"grant_id": ...}` or `{"already_held": true}`.
-	Result map[string]json.RawMessage `json:"result,omitempty"`
+	Result map[string]json.RawMessage `json:"result,omitzero"`
 
 	RuleKey ApprovalRuleKey `json:"rule_key"`
 
+	// An approval on the request was given by the requester themselves.
+	SelfEndorsed bool `json:"self_endorsed"`
+
 	State RequestState `json:"state"`
+
+	Suggestion *PermissionRequest `json:"suggestion,omitempty"`
+
+	// The request that replaced this one: it closed `cancelled` when the
+	// requester asked again with other terms.
+	SupersededBy *uuid.UUID `json:"superseded_by,omitempty"`
+
+	UntrustedText UntrustedText `json:"untrusted_text"`
 
 	// RFC 3339 timestamp.
 	UpdatedAt time.Time `json:"updated_at"`
@@ -88,11 +166,11 @@ func (v *AccessRequestResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "AccessRequestResponse", "approvals", "can_cancel", "can_decide", "created_at", "decided_by_platform", "expires_at", "folded", "id", "justification", "kind", "needs_platform", "organization_id", "payload", "requester", "required_approvals", "rule_key", "state", "updated_at")
+	fields, err := objectFields(data, "AccessRequestResponse", "approvals", "approvals_count", "can_cancel", "can_decide", "can_narrow", "can_relinquish", "can_remind", "can_renew", "channel", "created_at", "decided_by_platform", "expires_at", "folded", "id", "invalidated_approvals", "justification", "kind", "needs_platform", "organization_id", "payload", "platform_second_approver", "read_only", "requester", "required_approvals", "rule_key", "self_endorsed", "state", "untrusted_text", "updated_at")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "approvals", "can_cancel", "can_decide", "closure", "created_at", "decided_at", "decided_by_platform", "escalated_at", "expires_at", "folded", "id", "justification", "kind", "last_error", "needs_platform", "organization_id", "payload", "rejection_reason", "requester", "required_approvals", "result", "rule_key", "state", "updated_at")
+	v.ExtraFields = extraFields(fields, "applied_at", "applied_effect", "approvals", "approvals_count", "approver_names", "asked_payload", "can_cancel", "can_decide", "can_narrow", "can_relinquish", "can_remind", "can_renew", "channel", "closure", "created_at", "decided_at", "decided_by", "decided_by_platform", "escalated_at", "expires_at", "folded", "grant_expires_at", "id", "invalidated_approvals", "justification", "kind", "last_error", "needs_platform", "organization_id", "origin_path", "parent_request_id", "payload", "platform_second_approver", "read_only", "rejection_reason", "requester", "required_approvals", "result", "rule_key", "self_endorsed", "state", "suggestion", "superseded_by", "untrusted_text", "updated_at")
 	return nil
 }
 

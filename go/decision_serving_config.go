@@ -13,7 +13,7 @@ type DecisionServingConfig struct {
 
 	// Pins the surfaces this serving exposes (e.g. `[chat-logprobs]` for a
 	// guard model); absent means derived from the runtime and runner.
-	Surfaces []DecisionSurface `json:"surfaces,omitempty"`
+	Surfaces []DecisionSurface `json:"surfaces,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

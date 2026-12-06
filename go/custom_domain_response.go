@@ -18,7 +18,7 @@ type CustomDomainResponse struct {
 
 	// Addresses this FQDN currently resolves to, as last observed by the operator.
 	// Populated when the entry is stuck in `pendingDns`.
-	ObservedAddresses []string `json:"observed_addresses,omitempty"`
+	ObservedAddresses []string `json:"observed_addresses,omitzero"`
 
 	// Per-domain lifecycle from `status.customDomains[]`. One of
 	// `pendingVerification`, `conflict`, `pendingDns`, `provisioning`, `ready`,

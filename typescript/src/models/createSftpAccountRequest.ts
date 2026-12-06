@@ -3,7 +3,10 @@ import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SftpAccess, SftpAccessSerializer } from "./sftpAccess.js";
 import { type SftpKeyInput, SftpKeyInputSerializer } from "./sftpKeyInput.js";
-
+/**
+ * Unknown fields are refused: a misspelt `allowed_source_cidrs` would
+ * otherwise create an unrestricted account.
+ */
 export interface CreateSftpAccountRequest {
   access: SftpAccess;
   /** Absent: no restriction. `[]`: no source allowed. */

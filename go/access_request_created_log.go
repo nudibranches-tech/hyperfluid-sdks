@@ -12,10 +12,17 @@ import (
 //
 // A member opened a request.
 type AccessRequestCreatedLog struct {
+	// How it reached the API: `console`, `cli` or `link`. Absent on an event
+	// written before the channel was recorded.
+	Channel *string `json:"channel,omitempty"`
+
 	// `permission`, `approval_rule_change`, ...
 	Kind string `json:"kind"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
+
+	// The request this one extends (a renewal); absent for a first ask.
+	ParentRequestID *uuid.UUID `json:"parent_request_id,omitempty"`
 
 	RequestID uuid.UUID `json:"request_id"`
 
@@ -45,7 +52,7 @@ func (v *AccessRequestCreatedLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "kind", "organization_id", "request_id", "requester_id", "required_approvals", "rule_key", "summary")
+	v.ExtraFields = extraFields(fields, "channel", "kind", "organization_id", "parent_request_id", "request_id", "requester_id", "required_approvals", "rule_key", "summary")
 	return nil
 }
 

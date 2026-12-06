@@ -11,12 +11,12 @@ type BucketLifecycleUpdatedLog struct {
 	// `user:<user id>` or `sa:<client id>`.
 	Actor string `json:"actor"`
 
-	Current []LifecycleRuleAudit `json:"current,omitempty"`
+	Current []LifecycleRuleAudit `json:"current,omitzero"`
 
 	// `console` (REST) or `s3` (delegated).
 	Origin string `json:"origin"`
 
-	Previous []LifecycleRuleAudit `json:"previous,omitempty"`
+	Previous []LifecycleRuleAudit `json:"previous,omitzero"`
 
 	// `<environment slug>/<object name>`.
 	ResourceID string `json:"resource_id"`

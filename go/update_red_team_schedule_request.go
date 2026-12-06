@@ -32,7 +32,7 @@ type UpdateRedTeamScheduleRequest struct {
 
 	Profile RedTeamProfile `json:"profile"`
 
-	ScopePaths []string `json:"scope_paths,omitempty"`
+	ScopePaths []string `json:"scope_paths,omitzero"`
 
 	// Makes the caller the owner: how a manager takes over a schedule whose
 	// owner lost the permission.

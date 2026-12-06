@@ -197,6 +197,56 @@ impl AuthorizationDeleteOrganizationGroupRoleOptions {
     }
 }
 
+/// Query and header parameters of [`Authorization::preview_role_change`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct AuthorizationPreviewRoleChangeOptions {
+    /// Permission ids the edit adds, separated by commas.
+    pub add: Option<String>,
+    /// Permission ids the edit removes, separated by commas.
+    pub remove: Option<String>,
+}
+
+impl AuthorizationPreviewRoleChangeOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            add: None,
+            remove: None,
+        }
+    }
+
+    /// Sets the `add` query parameter.
+    #[must_use]
+    #[allow(clippy::should_implement_trait)]
+    pub fn add(mut self, add: impl Into<String>) -> Self {
+        self.add = Some(add.into());
+        self
+    }
+
+    /// Sets the `add` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_add(mut self, add: Option<String>) -> Self {
+        self.add = add;
+        self
+    }
+
+    /// Sets the `remove` query parameter.
+    #[must_use]
+    pub fn remove(mut self, remove: impl Into<String>) -> Self {
+        self.remove = Some(remove.into());
+        self
+    }
+
+    /// Sets the `remove` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_remove(mut self, remove: Option<String>) -> Self {
+        self.remove = remove;
+        self
+    }
+}
+
 /// Query and header parameters of [`Authorization::update_organization_service_account_role`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
@@ -692,7 +742,7 @@ impl Authorization {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
     pub fn create_organization_group_grant(
         &self,
         organization_id: uuid::Uuid,
@@ -936,6 +986,32 @@ impl Authorization {
         .json(&self.cfg)
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    pub fn preview_role_change(
+        &self,
+        organization_id: uuid::Uuid,
+        role_id: uuid::Uuid,
+        options: impl Into<Option<AuthorizationPreviewRoleChangeOptions>>,
+    ) -> crate::api::Call<crate::models::RoleChangePreview> {
+        let AuthorizationPreviewRoleChangeOptions { add, remove } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/roles/{role_id}/change-preview",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
+        .with_optional_query_param("add", add)
+        .with_optional_query_param("remove", remove)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants`.
     ///
     /// # Errors
@@ -960,7 +1036,7 @@ impl Authorization {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409, 422, 500).
     pub fn create_organization_service_account_grant(
         &self,
         organization_id: uuid::Uuid,
@@ -1062,7 +1138,7 @@ impl Authorization {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409, 422, 500).
     pub fn create_organization_user_grant(
         &self,
         organization_id: uuid::Uuid,

@@ -35,7 +35,7 @@ type ServiceLinkAuditLog struct {
 	// `<port>/<protocol>`: against the target's declaration at create, and the
 	// ports the link had opened at delete. A name can later be rebound to
 	// another number, so `ports` alone does not say which port was opened.
-	ResolvedPorts []string `json:"resolved_ports,omitempty"`
+	ResolvedPorts []string `json:"resolved_ports,omitzero"`
 
 	// `<harbor_slug>/<link_name>`, named `resource_id` so the audit-log API's
 	// `event->'data'->>'resource_id'` filter reaches this event.

@@ -3,6 +3,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::{
     file_sorter_source_config_data_container_variant::FileSorterSourceConfigDataContainerVariant,
+    file_sorter_source_config_external_s3_variant::FileSorterSourceConfigExternalS3Variant,
     file_sorter_source_config_harbor_bucket_variant::FileSorterSourceConfigHarborBucketVariant,
 };
 use crate::models::codec;
@@ -27,6 +28,7 @@ use crate::models::codec;
 pub enum FileSorterSourceConfig {
     DataContainer(FileSorterSourceConfigDataContainerVariant),
     HarborBucket(FileSorterSourceConfigHarborBucketVariant),
+    ExternalS3(FileSorterSourceConfigExternalS3Variant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -38,6 +40,7 @@ impl FileSorterSourceConfig {
         match self {
             Self::DataContainer(_) => Some("data_container"),
             Self::HarborBucket(_) => Some("harbor_bucket"),
+            Self::ExternalS3(_) => Some("external_s3"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -55,6 +58,12 @@ impl From<FileSorterSourceConfigHarborBucketVariant> for FileSorterSourceConfig 
     }
 }
 
+impl From<FileSorterSourceConfigExternalS3Variant> for FileSorterSourceConfig {
+    fn from(value: FileSorterSourceConfigExternalS3Variant) -> Self {
+        Self::ExternalS3(value)
+    }
+}
+
 impl Serialize for FileSorterSourceConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -63,6 +72,9 @@ impl Serialize for FileSorterSourceConfig {
             }
             Self::HarborBucket(value) => {
                 codec::internally_tagged(serializer, "type", "harbor_bucket", value)
+            }
+            Self::ExternalS3(value) => {
+                codec::internally_tagged(serializer, "type", "external_s3", value)
             }
             Self::Unknown(value) => value.serialize(serializer),
         }
@@ -75,6 +87,7 @@ impl<'de> Deserialize<'de> for FileSorterSourceConfig {
         Ok(match tag.as_str() {
             "data_container" => Self::DataContainer(codec::from_value(value)?),
             "harbor_bucket" => Self::HarborBucket(codec::from_value(value)?),
+            "external_s3" => Self::ExternalS3(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

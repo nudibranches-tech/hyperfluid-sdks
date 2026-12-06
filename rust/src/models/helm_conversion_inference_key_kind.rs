@@ -3,16 +3,19 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// What an inference-key secret holds. The key proxy picks the upstream
-/// header from it (`x-api-key` for an Anthropic API key, `Authorization:
-/// Bearer` plus the OAuth beta header for a Claude subscription token, bearer
-/// for OpenRouter), so the kind is declared, never sniffed from the value.
+/// Where a run's model comes from: an OpenRouter key, sent as a bearer token
+/// by the key proxy, or a model the organization serves on Hyperfluid, reached
+/// through its LLM gateway with a key minted for the run. The kind is
+/// declared, never sniffed from the value.
+///
+/// The two Anthropic kinds served the retired `claudeCode` engine. Like it,
+/// they are read and never written: settings naming one are refused, and a
+/// CR or a row an earlier release stored still parses.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum HelmConversionInferenceKeyKind {
-    AnthropicApiKey,
-    ClaudeOauthToken,
     OpenRouterKey,
+    HyperfluidModel,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -22,9 +25,8 @@ impl HelmConversionInferenceKeyKind {
     #[must_use]
     pub fn as_str(&self) -> &str {
         match self {
-            Self::AnthropicApiKey => "anthropicApiKey",
-            Self::ClaudeOauthToken => "claudeOauthToken",
             Self::OpenRouterKey => "openRouterKey",
+            Self::HyperfluidModel => "hyperfluidModel",
             Self::Unknown(value) => value,
         }
     }
@@ -33,9 +35,8 @@ impl HelmConversionInferenceKeyKind {
 impl From<&str> for HelmConversionInferenceKeyKind {
     fn from(value: &str) -> Self {
         match value {
-            "anthropicApiKey" => Self::AnthropicApiKey,
-            "claudeOauthToken" => Self::ClaudeOauthToken,
             "openRouterKey" => Self::OpenRouterKey,
+            "hyperfluidModel" => Self::HyperfluidModel,
             other => Self::Unknown(other.to_owned()),
         }
     }

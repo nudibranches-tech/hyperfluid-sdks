@@ -52,7 +52,7 @@ public sealed partial record HelmConversionRunResponse
 
     /// <summary>The <c>engine</c> property.</summary>
     [JsonPropertyName("engine")]
-    public required HelmConversionEngine Engine { get; init; }
+    public HelmConversionEngine? Engine { get; init; }
 
     /// <summary>The <c>failure_reason</c> property.</summary>
     [JsonPropertyName("failure_reason")]

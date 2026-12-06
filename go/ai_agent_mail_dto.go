@@ -19,7 +19,7 @@ import (
 type AiAgentMailDto struct {
 	// Senders the agent answers (substring/domain match against the parsed
 	// address). Empty = answer everyone. Both modes.
-	AllowedSenders []string `json:"allowed_senders,omitempty"`
+	AllowedSenders []string `json:"allowed_senders,omitzero"`
 
 	// Friendly name recipients see instead of the bare address
 	// (`Support Assistant <agent@example.com>`), so several agents sharing a

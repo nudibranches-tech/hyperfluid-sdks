@@ -15,8 +15,12 @@ import cloud.hyperfluid.models.PipelinesPage;
 import cloud.hyperfluid.models.Ref;
 import cloud.hyperfluid.models.RefStatus;
 import cloud.hyperfluid.models.RefreshCredentialsSummary;
+import cloud.hyperfluid.models.SetPipelineOffPeakRequest;
 import cloud.hyperfluid.models.TestImapConnectionRequest;
 import cloud.hyperfluid.models.TestImapConnectionResponse;
+import cloud.hyperfluid.models.TestS3ConnectionRequest;
+import cloud.hyperfluid.models.TestS3ConnectionResponse;
+import cloud.hyperfluid.models.TriggerAt;
 import cloud.hyperfluid.models.UpdatePipelineConfigRequest;
 import cloud.hyperfluid.models.UpdatePipelineRequest;
 import cloud.hyperfluid.models.UpdateRefRequest;
@@ -264,6 +268,60 @@ public final class Pipelines {
     }
 
     /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param testS3ConnectionRequest the request body
+     * @return the response body
+     */
+    public TestS3ConnectionResponse testS3Connection(
+            final UUID organizationId, final TestS3ConnectionRequest testS3ConnectionRequest) {
+        return testS3Connection(organizationId, testS3ConnectionRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param testS3ConnectionRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TestS3ConnectionResponse testS3Connection(
+            final UUID organizationId,
+            final TestS3ConnectionRequest testS3ConnectionRequest,
+            final RequestOptions requestOptions) {
+        return exchangeTestS3Connection(organizationId, testS3ConnectionRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<TestS3ConnectionResponse> exchangeTestS3Connection(
+            final UUID organizationId,
+            final TestS3ConnectionRequest testS3ConnectionRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(testS3ConnectionRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("pipelines/test-s3-connection")
+                        .build();
+        return client.call("POST", url)
+                .json(testS3ConnectionRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "422", "500")
+                .options(requestOptions)
+                .returning(TestS3ConnectionResponse.class);
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -503,6 +561,81 @@ public final class Pipelines {
                         "404",
                         "409",
                         "500")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+     * D17).
+     *
+     * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+     * stated, so an omitted field there means "automatic", and a client that only suspends a
+     * pipeline must not clear this setting.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param setPipelineOffPeakRequest the request body
+     */
+    public void updateOffPeak(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineOffPeakRequest setPipelineOffPeakRequest) {
+        updateOffPeak(organizationId, pipelineId, setPipelineOffPeakRequest, RequestOptions.none());
+    }
+
+    /**
+     * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+     * D17).
+     *
+     * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+     * stated, so an omitted field there means "automatic", and a client that only suspends a
+     * pipeline must not clear this setting.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param setPipelineOffPeakRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void updateOffPeak(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+            final RequestOptions requestOptions) {
+        exchangeUpdateOffPeak(organizationId, pipelineId, setPipelineOffPeakRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeUpdateOffPeak(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(pipelineId, "pipeline_id");
+        Objects.requireNonNull(setPipelineOffPeakRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("pipelines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "pipeline_id",
+                                        Utils.encodePathParam(
+                                                "pipeline_id", pipelineId, "simple", false)))
+                        .addPathSegments("off-peak")
+                        .build();
+        return client.call("PUT", url)
+                .json(setPipelineOffPeakRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -807,7 +940,21 @@ public final class Pipelines {
      * @param pipelineId the {@code pipeline_id} path parameter
      */
     public void trigger(final UUID organizationId, final UUID pipelineId) {
-        trigger(organizationId, pipelineId, RequestOptions.none());
+        trigger(organizationId, pipelineId, PipelinesTriggerOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param options the optional parameters
+     */
+    public void trigger(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final PipelinesTriggerOptions options) {
+        trigger(organizationId, pipelineId, options, RequestOptions.none());
     }
 
     /**
@@ -819,14 +966,34 @@ public final class Pipelines {
      */
     public void trigger(
             final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        exchangeTrigger(organizationId, pipelineId, requestOptions).send();
+        trigger(organizationId, pipelineId, PipelinesTriggerOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void trigger(
+            final UUID organizationId,
+            final UUID pipelineId,
+            final PipelinesTriggerOptions options,
+            final RequestOptions requestOptions) {
+        exchangeTrigger(organizationId, pipelineId, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<Void> exchangeTrigger(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
+            final UUID organizationId,
+            final UUID pipelineId,
+            final PipelinesTriggerOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(pipelineId, "pipeline_id");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
                         .addEncodedPathSegment(
@@ -843,10 +1010,19 @@ public final class Pipelines {
                                         "pipeline_id",
                                         Utils.encodePathParam(
                                                 "pipeline_id", pipelineId, "simple", false)))
-                        .addPathSegments("trigger")
-                        .build();
-        return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                        .addPathSegments("trigger");
+        TriggerAt value1 = options.at().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("at", Utils.serializeQueryParam(value1));
+        }
+        return client.call("POST", url.build())
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -1223,6 +1399,36 @@ public final class Pipelines {
         }
 
         /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param testS3ConnectionRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<TestS3ConnectionResponse> testS3Connection(
+                final UUID organizationId, final TestS3ConnectionRequest testS3ConnectionRequest) {
+            return testS3Connection(organizationId, testS3ConnectionRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param testS3ConnectionRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TestS3ConnectionResponse> testS3Connection(
+                final UUID organizationId,
+                final TestS3ConnectionRequest testS3ConnectionRequest,
+                final RequestOptions requestOptions) {
+            return Pipelines.this
+                    .exchangeTestS3Connection(
+                            organizationId, testS3ConnectionRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -1353,6 +1559,52 @@ public final class Pipelines {
             return Pipelines.this
                     .exchangeUpdateConfig(
                             organizationId, pipelineId, updatePipelineConfigRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+         * D17).
+         *
+         * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+         * stated, so an omitted field there means "automatic", and a client that only suspends a
+         * pipeline must not clear this setting.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param setPipelineOffPeakRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> updateOffPeak(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final SetPipelineOffPeakRequest setPipelineOffPeakRequest) {
+            return updateOffPeak(
+                    organizationId, pipelineId, setPipelineOffPeakRequest, RequestOptions.none());
+        }
+
+        /**
+         * Restrict a pipeline to the platform's off-peak windows, or lift the restriction (ADR-0084
+         * D17).
+         *
+         * <p>A separate route rather than a field of the pipeline PATCH: that body is applied as
+         * stated, so an omitted field there means "automatic", and a client that only suspends a
+         * pipeline must not clear this setting.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param setPipelineOffPeakRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> updateOffPeak(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final SetPipelineOffPeakRequest setPipelineOffPeakRequest,
+                final RequestOptions requestOptions) {
+            return Pipelines.this
+                    .exchangeUpdateOffPeak(
+                            organizationId, pipelineId, setPipelineOffPeakRequest, requestOptions)
                     .sendRaw();
         }
 
@@ -1538,7 +1790,26 @@ public final class Pipelines {
          * @return the status, headers and body
          */
         public ApiResponse<Void> trigger(final UUID organizationId, final UUID pipelineId) {
-            return trigger(organizationId, pipelineId, RequestOptions.none());
+            return trigger(
+                    organizationId,
+                    pipelineId,
+                    PipelinesTriggerOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> trigger(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final PipelinesTriggerOptions options) {
+            return trigger(organizationId, pipelineId, options, RequestOptions.none());
         }
 
         /**
@@ -1553,8 +1824,26 @@ public final class Pipelines {
                 final UUID organizationId,
                 final UUID pipelineId,
                 final RequestOptions requestOptions) {
+            return trigger(
+                    organizationId, pipelineId, PipelinesTriggerOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> trigger(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final PipelinesTriggerOptions options,
+                final RequestOptions requestOptions) {
             return Pipelines.this
-                    .exchangeTrigger(organizationId, pipelineId, requestOptions)
+                    .exchangeTrigger(organizationId, pipelineId, options, requestOptions)
                     .sendRaw();
         }
 

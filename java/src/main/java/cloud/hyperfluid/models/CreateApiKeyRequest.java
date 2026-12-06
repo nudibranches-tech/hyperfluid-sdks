@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -32,6 +33,10 @@ public final class CreateApiKeyRequest {
     @JsonProperty("expires_in_days")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> expiresInDays = JsonField.missing();
+
+    @JsonProperty("harbor_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> harborId = JsonField.missing();
 
     @JsonProperty("max_llm_rpm")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -53,6 +58,7 @@ public final class CreateApiKeyRequest {
 
     private CreateApiKeyRequest(Builder builder) {
         this.expiresInDays = builder.expiresInDays;
+        this.harborId = builder.harborId;
         this.maxLlmRpm = builder.maxLlmRpm;
         this.maxLlmTpm = builder.maxLlmTpm;
         this.name = builder.name;
@@ -77,6 +83,7 @@ public final class CreateApiKeyRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.expiresInDays = expiresInDays;
+        builder.harborId = harborId;
         builder.maxLlmRpm = maxLlmRpm;
         builder.maxLlmTpm = maxLlmTpm;
         builder.name = name;
@@ -92,6 +99,19 @@ public final class CreateApiKeyRequest {
      */
     public Optional<Integer> expiresInDays() {
         return expiresInDays.asOptional();
+    }
+
+    /**
+     * The environment (harbor) the key is bound to, for the LLM token budgets (ADR-0084 D14). It
+     * must belong to the organization, is fixed at creation, and is REQUIRED once the organization
+     * has an environment-scoped token budget: an unbound key would otherwise be a way out of it.
+     * Absent on an organization with no such budget: the key counts under the <code>unassigned
+     * </code> environment.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> harborId() {
+        return harborId.asOptional();
     }
 
     /**
@@ -161,6 +181,7 @@ public final class CreateApiKeyRequest {
         }
         CreateApiKeyRequest that = (CreateApiKeyRequest) o;
         return Objects.equals(expiresInDays, that.expiresInDays)
+                && Objects.equals(harborId, that.harborId)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
                 && Objects.equals(maxLlmTpm, that.maxLlmTpm)
                 && Objects.equals(name, that.name)
@@ -171,7 +192,7 @@ public final class CreateApiKeyRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
-                expiresInDays, maxLlmRpm, maxLlmTpm, name, scopes, additionalProperties);
+                expiresInDays, harborId, maxLlmRpm, maxLlmTpm, name, scopes, additionalProperties);
     }
 
     @Override
@@ -179,6 +200,8 @@ public final class CreateApiKeyRequest {
         return "CreateApiKeyRequest{"
                 + "expiresInDays="
                 + expiresInDays
+                + ", harborId="
+                + harborId
                 + ", maxLlmRpm="
                 + maxLlmRpm
                 + ", maxLlmTpm="
@@ -195,6 +218,7 @@ public final class CreateApiKeyRequest {
     /** Builds {@link CreateApiKeyRequest}. */
     public static final class Builder {
         private JsonField<Integer> expiresInDays = JsonField.missing();
+        private JsonField<UUID> harborId = JsonField.missing();
         private JsonField<Integer> maxLlmRpm = JsonField.missing();
         private JsonField<Long> maxLlmTpm = JsonField.missing();
         private String name;
@@ -211,6 +235,21 @@ public final class CreateApiKeyRequest {
          */
         public Builder expiresInDays(Integer expiresInDays) {
             this.expiresInDays = JsonField.ofNullable(expiresInDays);
+            return this;
+        }
+
+        /**
+         * The environment (harbor) the key is bound to, for the LLM token budgets (ADR-0084 D14).
+         * It must belong to the organization, is fixed at creation, and is REQUIRED once the
+         * organization has an environment-scoped token budget: an unbound key would otherwise be a
+         * way out of it. Absent on an organization with no such budget: the key counts under the
+         * <code>unassigned</code> environment.
+         *
+         * @param harborId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder harborId(UUID harborId) {
+            this.harborId = JsonField.ofNullable(harborId);
             return this;
         }
 

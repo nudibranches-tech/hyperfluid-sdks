@@ -13,7 +13,7 @@ type PostMessageRequest struct {
 	// Images attached to the turn (pasted / dropped / picked in the composer).
 	// Each becomes a `data:` URL `file` part next to the text part. `content`
 	// may be empty when at least one attachment is present.
-	Attachments []MessageAttachment `json:"attachments,omitempty"`
+	Attachments []MessageAttachment `json:"attachments,omitzero"`
 
 	// Raw user content; the BFF wraps it in the opencode message envelope.
 	Content string `json:"content"`

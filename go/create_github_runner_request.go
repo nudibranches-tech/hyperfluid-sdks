@@ -18,7 +18,7 @@ type CreateGithubRunnerRequest struct {
 	// the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
 	// opens that port instead (`deb.debian.org:80`,
 	// `registry.corp.example:5000`).
-	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitempty"`
+	ExtraEgressFqdns []string `json:"extra_egress_fqdns,omitzero"`
 
 	Flavor *RunnerFlavorDto `json:"flavor,omitempty"`
 

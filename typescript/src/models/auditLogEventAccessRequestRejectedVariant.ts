@@ -5,7 +5,7 @@ import {
   type AccessRequestRejectedLog,
   AccessRequestRejectedLogSerializer,
 } from "./accessRequestRejectedLog.js";
-/** An access request was rejected. */
+
 export interface AuditLogEventAccessRequestRejectedVariant {
   data: AccessRequestRejectedLog;
   type: "access_request_rejected";

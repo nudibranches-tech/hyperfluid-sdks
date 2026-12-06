@@ -5,7 +5,7 @@
 pub struct HelmConversionSettingsUpdatedLog {
     pub harbor_id: uuid::Uuid,
 
-    /// `anthropicApiKey`, `claudeOauthToken` or `openRouterKey`.
+    /// `openRouterKey` or `hyperfluidModel` (`anthropicApiKey` and `claudeOauthToken` in entries written before they were retired).
     pub inference_key_kind: Option<String>,
 
     pub inference_key_secret_id: Option<uuid::Uuid>,

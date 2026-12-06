@@ -5,6 +5,9 @@ package hyperfluid
 import "encoding/json"
 
 // PatchSftpAccountRequest is the PatchSftpAccountRequest object of the Hyperfluid API.
+//
+// Unknown fields are refused, the immutable `login` included: a change the
+// account cannot take is never answered 200 as if it had been made.
 type PatchSftpAccountRequest struct {
 	Access *Nullable[SftpAccess] `json:"access,omitempty"`
 

@@ -3,7 +3,7 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import EnableSqlEngineRequest
+from hyperfluid.models import EnableSqlEngineRequest, EnvironmentGovernance
 
 from perseid_mock import call, decode, mock
 
@@ -37,6 +37,21 @@ class HarborsTest(unittest.TestCase):
             ],
         )
 
+    def test_list_organization_environments_directory(self) -> None:
+        client, requests = mock(
+            200, "application/json", '[{"name":"sample","slug":"sample"}]'
+        )
+        call(
+            client.harbors.list_organization_environments_directory,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/environments/directory"
+            ],
+        )
+
     def test_list(self) -> None:
         client, requests = mock(
             200,
@@ -47,6 +62,35 @@ class HarborsTest(unittest.TestCase):
         self.assertEqual(
             requests,
             ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors"],
+        )
+
+    def test_retrieve_governance(self) -> None:
+        client, requests = mock(200, "application/json", '{"discoverable":true}')
+        call(
+            client.harbors.retrieve_governance,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance"
+            ],
+        )
+
+    def test_update_governance(self) -> None:
+        client, requests = mock(200, "application/json", '{"discoverable":true}')
+        call(
+            client.harbors.update_governance,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            body=decode(EnvironmentGovernance, '{"discoverable":true}'),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance"
+            ],
         )
 
     def test_retrieve_network_isolation(self) -> None:

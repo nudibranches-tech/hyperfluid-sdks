@@ -13,6 +13,7 @@ import cloud.hyperfluid.models.CodeContextUsage;
 import cloud.hyperfluid.models.CodePullRequestRequest;
 import cloud.hyperfluid.models.CodePullRequestResponse;
 import cloud.hyperfluid.models.CodeSessionNetwork;
+import cloud.hyperfluid.models.CodeSessionResources;
 import cloud.hyperfluid.models.CodeSessionResponse;
 import cloud.hyperfluid.models.CodeSessionScope;
 import cloud.hyperfluid.models.CodeSessionSummary;
@@ -1452,6 +1453,77 @@ public final class CodeSessions {
     }
 
     /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @return the response body
+     */
+    public CodeSessionResources listResources(
+            final UUID organizationId, final UUID harborId, final UUID sessionId) {
+        return listResources(organizationId, harborId, sessionId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param sessionId the {@code session_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public CodeSessionResources listResources(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final RequestOptions requestOptions) {
+        return exchangeListResources(organizationId, harborId, sessionId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<CodeSessionResources> exchangeListResources(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID sessionId,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(sessionId, "session_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("code/sessions")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "session_id",
+                                        Utils.encodePathParam(
+                                                "session_id", sessionId, "simple", false)))
+                        .addPathSegments("resources")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
+                .options(requestOptions)
+                .returning(CodeSessionResources.class);
+    }
+
+    /**
      * {@code POST
      * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry}.
      *
@@ -2309,6 +2381,40 @@ public final class CodeSessions {
                             sessionId,
                             codePullRequestRequest,
                             requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<CodeSessionResources> listResources(
+                final UUID organizationId, final UUID harborId, final UUID sessionId) {
+            return listResources(organizationId, harborId, sessionId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param sessionId the {@code session_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<CodeSessionResources> listResources(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID sessionId,
+                final RequestOptions requestOptions) {
+            return CodeSessions.this
+                    .exchangeListResources(organizationId, harborId, sessionId, requestOptions)
                     .sendRaw();
         }
 

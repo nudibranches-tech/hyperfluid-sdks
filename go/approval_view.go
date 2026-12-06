@@ -5,6 +5,8 @@ package hyperfluid
 import (
 	"encoding/json"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 // ApprovalView is the ApprovalView object of the Hyperfluid API.
@@ -13,8 +15,15 @@ type ApprovalView struct {
 
 	Comment *string `json:"comment,omitempty"`
 
+	Context *AccessRequestImpact `json:"context,omitempty"`
+
+	// A frozen context was recorded with this approval.
+	ContextRecorded bool `json:"context_recorded"`
+
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
+
+	ID uuid.UUID `json:"id"`
 
 	Kind ApprovalKind `json:"kind"`
 
@@ -29,11 +38,11 @@ func (v *ApprovalView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ApprovalView", "approver", "created_at", "kind")
+	fields, err := objectFields(data, "ApprovalView", "approver", "context_recorded", "created_at", "id", "kind")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "approver", "comment", "created_at", "kind")
+	v.ExtraFields = extraFields(fields, "approver", "comment", "context", "context_recorded", "created_at", "id", "kind")
 	return nil
 }
 

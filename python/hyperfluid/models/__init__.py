@@ -35,6 +35,16 @@ if _t.TYPE_CHECKING:
         AccessCheckRequestBodyParam,
     )
     from .access_check_result import AccessCheckResult
+    from .access_explanation import AccessExplanation
+    from .access_inventory_page import AccessInventoryPage
+    from .access_line import AccessLine
+    from .access_origin import AccessOrigin
+    from .access_origin_direct_variant import AccessOriginDirectVariant
+    from .access_origin_invitation_variant import AccessOriginInvitationVariant
+    from .access_origin_request_variant import AccessOriginRequestVariant
+    from .access_origin_system_variant import AccessOriginSystemVariant
+    from .access_origin_unknown_variant import AccessOriginUnknownVariant
+    from .access_relinquished_log import AccessRelinquishedLog
     from .access_request_applied_log import AccessRequestAppliedLog
     from .access_request_apply_failed_log import AccessRequestApplyFailedLog
     from .access_request_approval_invalidated_log import (
@@ -45,11 +55,19 @@ if _t.TYPE_CHECKING:
     from .access_request_created_log import AccessRequestCreatedLog
     from .access_request_escalated_log import AccessRequestEscalatedLog
     from .access_request_expired_log import AccessRequestExpiredLog
+    from .access_request_impact import AccessRequestImpact
     from .access_request_list_response import AccessRequestListResponse
+    from .access_request_narrowed_log import AccessRequestNarrowedLog
     from .access_request_platform_approved_log import AccessRequestPlatformApprovedLog
+    from .access_request_preview import AccessRequestPreview
+    from .access_request_register_item import AccessRequestRegisterItem
+    from .access_request_register_page import AccessRequestRegisterPage
     from .access_request_rejected_log import AccessRequestRejectedLog
+    from .access_request_replaced_log import AccessRequestReplacedLog
     from .access_request_response import AccessRequestResponse
     from .access_request_retried_log import AccessRequestRetriedLog
+    from .access_request_summary import AccessRequestSummary
+    from .access_through import AccessThrough, AccessThroughLiteral
     from .account_credential import AccountCredential
     from .account_identity_provider import AccountIdentityProvider
     from .account_overview import AccountOverview
@@ -59,6 +77,11 @@ if _t.TYPE_CHECKING:
         AcknowledgeChangelogsRequest,
         AcknowledgeChangelogsRequestParam,
     )
+    from .acknowledge_direct_access_change_body import (
+        AcknowledgeDirectAccessChangeBody,
+        AcknowledgeDirectAccessChangeBodyParam,
+    )
+    from .acknowledgement import Acknowledgement
     from .action_parameter import ActionParameter, ActionParameterParam
     from .action_result import ActionResult
     from .action_type import ActionType
@@ -200,6 +223,7 @@ if _t.TYPE_CHECKING:
     from .app_protocol import AppProtocol, AppProtocolLiteral
     from .app_template_response import AppTemplateResponse
     from .app_usage_ref import AppUsageRef
+    from .applied_effect import AppliedEffect, AppliedEffectLiteral
     from .applied_proposal import AppliedProposal
     from .apply_approval_preset_response import ApplyApprovalPresetResponse
     from .apply_manifests_request import (
@@ -211,6 +235,7 @@ if _t.TYPE_CHECKING:
         ApplyOntologyProposalRequest,
         ApplyOntologyProposalRequestParam,
     )
+    from .approval_comment_view import ApprovalCommentView
     from .approval_kind import ApprovalKind, ApprovalKindLiteral
     from .approval_rule import ApprovalRule
     from .approval_rule_change_request import (
@@ -218,9 +243,11 @@ if _t.TYPE_CHECKING:
         ApprovalRuleChangeRequestParam,
     )
     from .approval_rule_changed_log import ApprovalRuleChangedLog
+    from .approval_rule_history_entry import ApprovalRuleHistoryEntry
     from .approval_rule_key import ApprovalRuleKey, ApprovalRuleKeyLiteral
     from .approval_rules_response import ApprovalRulesResponse
     from .approval_view import ApprovalView
+    from .approver_group import ApproverGroup, ApproverGroupLiteral
     from .archive_download_response import ArchiveDownloadResponse
     from .archive_export_request import ArchiveExportRequest, ArchiveExportRequestParam
     from .archive_file_type import ArchiveFileType, ArchiveFileTypeLiteral
@@ -364,6 +391,9 @@ if _t.TYPE_CHECKING:
     from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
     from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
     from .audit_log_event import AuditLogEvent
+    from .audit_log_event_access_relinquished_variant import (
+        AuditLogEventAccessRelinquishedVariant,
+    )
     from .audit_log_event_access_request_applied_variant import (
         AuditLogEventAccessRequestAppliedVariant,
     )
@@ -388,11 +418,17 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_access_request_expired_variant import (
         AuditLogEventAccessRequestExpiredVariant,
     )
+    from .audit_log_event_access_request_narrowed_variant import (
+        AuditLogEventAccessRequestNarrowedVariant,
+    )
     from .audit_log_event_access_request_platform_approved_variant import (
         AuditLogEventAccessRequestPlatformApprovedVariant,
     )
     from .audit_log_event_access_request_rejected_variant import (
         AuditLogEventAccessRequestRejectedVariant,
+    )
+    from .audit_log_event_access_request_replaced_variant import (
+        AuditLogEventAccessRequestReplacedVariant,
     )
     from .audit_log_event_access_request_retried_variant import (
         AuditLogEventAccessRequestRetriedVariant,
@@ -448,8 +484,17 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_data_dock_opa_evaluation_variant import (
         AuditLogEventDataDockOpaEvaluationVariant,
     )
+    from .audit_log_event_direct_access_change_acknowledged_variant import (
+        AuditLogEventDirectAccessChangeAcknowledgedVariant,
+    )
     from .audit_log_event_direct_access_change_bypassed_rule_variant import (
         AuditLogEventDirectAccessChangeBypassedRuleVariant,
+    )
+    from .audit_log_event_direct_access_changed_variant import (
+        AuditLogEventDirectAccessChangedVariant,
+    )
+    from .audit_log_event_environment_classified_variant import (
+        AuditLogEventEnvironmentClassifiedVariant,
     )
     from .audit_log_event_helm_conversion_branch_pushed_variant import (
         AuditLogEventHelmConversionBranchPushedVariant,
@@ -481,6 +526,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_helm_conversion_settings_updated_variant import (
         AuditLogEventHelmConversionSettingsUpdatedVariant,
     )
+    from .audit_log_event_log_investigation_variant import (
+        AuditLogEventLogInvestigationVariant,
+    )
     from .audit_log_event_managed_postgresql_import_created_variant import (
         AuditLogEventManagedPostgresqlImportCreatedVariant,
     )
@@ -490,6 +538,7 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_matrix_bot_relogin_requested_variant import (
         AuditLogEventMatrixBotReloginRequestedVariant,
     )
+    from .audit_log_event_mcp_tool_call_variant import AuditLogEventMcpToolCallVariant
     from .audit_log_event_network_edge_cut_variant import (
         AuditLogEventNetworkEdgeCutVariant,
     )
@@ -512,6 +561,9 @@ if _t.TYPE_CHECKING:
         AuditLogEventPlatformUplinkEventVariant,
     )
     from .audit_log_event_port_forward_variant import AuditLogEventPortForwardVariant
+    from .audit_log_event_quota_temporary_raise_reverted_variant import (
+        AuditLogEventQuotaTemporaryRaiseRevertedVariant,
+    )
     from .audit_log_event_red_team_finding_handed_off_variant import (
         AuditLogEventRedTeamFindingHandedOffVariant,
     )
@@ -563,6 +615,12 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_service_account_credentials_issued_variant import (
         AuditLogEventServiceAccountCredentialsIssuedVariant,
     )
+    from .audit_log_event_service_account_sponsor_changed_variant import (
+        AuditLogEventServiceAccountSponsorChangedVariant,
+    )
+    from .audit_log_event_service_account_sponsor_lost_variant import (
+        AuditLogEventServiceAccountSponsorLostVariant,
+    )
     from .audit_log_event_service_link_created_variant import (
         AuditLogEventServiceLinkCreatedVariant,
     )
@@ -586,6 +644,9 @@ if _t.TYPE_CHECKING:
         AuditLogEventSftpKeyRevokedVariant,
     )
     from .audit_log_event_sftp_session_variant import AuditLogEventSftpSessionVariant
+    from .audit_log_event_sponsored_access_removed_variant import (
+        AuditLogEventSponsoredAccessRemovedVariant,
+    )
     from .audit_log_event_temporary_grant_expired_variant import (
         AuditLogEventTemporaryGrantExpiredVariant,
     )
@@ -633,6 +694,8 @@ if _t.TYPE_CHECKING:
     from .authz_organization_policy_revoked_log import AuthzOrganizationPolicyRevokedLog
     from .auto_suspend_input import AutoSuspendInput, AutoSuspendInputParam
     from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
+    from .availability import Availability
+    from .availability_state import AvailabilityState, AvailabilityStateLiteral
     from .available_image import AvailableImage
     from .backend_driver import BackendDriver, BackendDriverLiteral
     from .backup_origin import BackupOrigin, BackupOriginLiteral
@@ -706,6 +769,8 @@ if _t.TYPE_CHECKING:
         BucketVersioningStatusLiteral,
     )
     from .budget_author import BudgetAuthor, BudgetAuthorLiteral
+    from .budget_window import BudgetWindow, BudgetWindowLiteral
+    from .budgets_overview import BudgetsOverview
     from .canonical_refs import CanonicalRefs
     from .capacity_usage_item_response import CapacityUsageItemResponse
     from .catalog_exposure_response import CatalogExposureResponse
@@ -721,6 +786,7 @@ if _t.TYPE_CHECKING:
     from .changelog_entry_response import ChangelogEntryResponse
     from .channel_body import ChannelBody, ChannelBodyParam
     from .channel_kind import ChannelKind, ChannelKindLiteral
+    from .channel_test_dto import ChannelTestDto
     from .chart_encodings import ChartEncodings, ChartEncodingsParam
     from .chart_options import ChartOptions, ChartOptionsParam
     from .chart_type import ChartType, ChartTypeLiteral
@@ -731,6 +797,7 @@ if _t.TYPE_CHECKING:
         CheckOrganizationNameAvailabilityResponseData,
     )
     from .checkout_request import CheckoutRequest, CheckoutRequestParam
+    from .class_source import ClassSource, ClassSourceLiteral
     from .classification_config import ClassificationConfig, ClassificationConfigParam
     from .classification_stats_response import ClassificationStatsResponse
     from .cli_version_response import CliVersionResponse
@@ -816,6 +883,7 @@ if _t.TYPE_CHECKING:
         CodeSessionPurposeDto,
         CodeSessionPurposeDtoLiteral,
     )
+    from .code_session_resources import CodeSessionResources
     from .code_session_response import CodeSessionResponse
     from .code_session_scope import CodeSessionScope, CodeSessionScopeLiteral
     from .code_session_summary import CodeSessionSummary
@@ -911,6 +979,10 @@ if _t.TYPE_CHECKING:
         CopyDestinationConfigDataContainerVariant,
         CopyDestinationConfigDataContainerVariantParam,
     )
+    from .copy_destination_config_external_s3_variant import (
+        CopyDestinationConfigExternalS3Variant,
+        CopyDestinationConfigExternalS3VariantParam,
+    )
     from .copy_destination_config_harbor_bucket_variant import (
         CopyDestinationConfigHarborBucketVariant,
         CopyDestinationConfigHarborBucketVariantParam,
@@ -919,6 +991,10 @@ if _t.TYPE_CHECKING:
     from .copy_s3_source_config_data_container_variant import (
         CopyS3SourceConfigDataContainerVariant,
         CopyS3SourceConfigDataContainerVariantParam,
+    )
+    from .copy_s3_source_config_external_s3_variant import (
+        CopyS3SourceConfigExternalS3Variant,
+        CopyS3SourceConfigExternalS3VariantParam,
     )
     from .copy_s3_source_config_harbor_bucket_variant import (
         CopyS3SourceConfigHarborBucketVariant,
@@ -1093,6 +1169,10 @@ if _t.TYPE_CHECKING:
     from .create_link_type_request import (
         CreateLinkTypeRequest,
         CreateLinkTypeRequestParam,
+    )
+    from .create_log_investigation_request import (
+        CreateLogInvestigationRequest,
+        CreateLogInvestigationRequestParam,
     )
     from .create_managed_postgresql_backup_crd_request_body import (
         CreateManagedPostgresqlBackupCrdRequestBody,
@@ -1410,9 +1490,14 @@ if _t.TYPE_CHECKING:
         DigestSignaturesRequestParam,
     )
     from .digest_signatures_response import DigestSignaturesResponse
+    from .direct_access_change_acknowledged_log import DirectAccessChangeAcknowledgedLog
     from .direct_access_change_bypassed_rule_log import (
         DirectAccessChangeBypassedRuleLog,
     )
+    from .direct_access_change_page import DirectAccessChangePage
+    from .direct_access_change_response import DirectAccessChangeResponse
+    from .direct_access_changed_log import DirectAccessChangedLog
+    from .direct_change_text import DirectChangeText
     from .discard_request import DiscardRequest, DiscardRequestParam
     from .document_kind import DocumentKind, DocumentKindLiteral
     from .domain_verification_response import DomainVerificationResponse
@@ -1450,6 +1535,9 @@ if _t.TYPE_CHECKING:
     )
     from .egress_flow_summary_dto import EgressFlowSummaryDto
     from .egress_verdict_dto import EgressVerdictDto, EgressVerdictDtoLiteral
+    from .eligibility_basis import EligibilityBasis
+    from .eligibility_source import EligibilitySource
+    from .eligibility_via import EligibilityVia, EligibilityViaLiteral
     from .email_auth_policy import EmailAuthPolicy, EmailAuthPolicyLiteral
     from .enable_sql_engine_request import (
         EnableSqlEngineRequest,
@@ -1457,24 +1545,44 @@ if _t.TYPE_CHECKING:
     )
     from .enable_sql_engine_response import EnableSqlEngineResponse
     from .encryption_at_rest import EncryptionAtRest, EncryptionAtRestLiteral
+    from .ending_access_ref import EndingAccessRef
     from .enforcement_status import EnforcementStatus, EnforcementStatusLiteral
     from .engine import Engine, EngineLiteral
     from .env_var_input import EnvVarInput, EnvVarInputParam
     from .env_var_spec_response import EnvVarSpecResponse
+    from .environment_classification import (
+        EnvironmentClassification,
+        EnvironmentClassificationLiteral,
+    )
+    from .environment_classified_log import EnvironmentClassifiedLog
+    from .environment_directory_entry import EnvironmentDirectoryEntry
+    from .environment_governance import (
+        EnvironmentGovernance,
+        EnvironmentGovernanceParam,
+    )
+    from .environment_label import EnvironmentLabel, EnvironmentLabelLiteral
     from .environment_map_node import EnvironmentMapNode
     from .environment_map_response import EnvironmentMapResponse
+    from .environment_ref import EnvironmentRef
+    from .evidence import Evidence
     from .evidence_item import EvidenceItem
+    from .evidence_link import EvidenceLink
+    from .evidence_link_kind import EvidenceLinkKind, EvidenceLinkKindLiteral
     from .excluded_block import ExcludedBlock
     from .execute_action_request import ExecuteActionRequest, ExecuteActionRequestParam
     from .execute_request import ExecuteRequest, ExecuteRequestParam
     from .execution import Execution
+    from .explain_access_body import ExplainAccessBody, ExplainAccessBodyParam
+    from .explain_reason import ExplainReason, ExplainReasonLiteral
     from .exposed_table_ref import ExposedTableRef, ExposedTableRefParam
     from .exposure_mode import ExposureMode, ExposureModeLiteral
     from .extension_catalog_item import ExtensionCatalogItem
+    from .extension_chain import ExtensionChain
     from .extension_ensure import ExtensionEnsure, ExtensionEnsureLiteral
     from .extension_phase import ExtensionPhase, ExtensionPhaseLiteral
     from .extension_request_item import ExtensionRequestItem, ExtensionRequestItemParam
     from .extension_status import ExtensionStatus
+    from .external_s3_bucket import ExternalS3Bucket, ExternalS3BucketParam
     from .faker_field_type import FakerFieldType
     from .faker_schema_overview import FakerSchemaOverview
     from .faker_table_field_options import (
@@ -1522,15 +1630,24 @@ if _t.TYPE_CHECKING:
         FileSorterSourceConfigDataContainerVariant,
         FileSorterSourceConfigDataContainerVariantParam,
     )
+    from .file_sorter_source_config_external_s3_variant import (
+        FileSorterSourceConfigExternalS3Variant,
+        FileSorterSourceConfigExternalS3VariantParam,
+    )
     from .file_sorter_source_config_harbor_bucket_variant import (
         FileSorterSourceConfigHarborBucketVariant,
         FileSorterSourceConfigHarborBucketVariantParam,
     )
     from .finding import Finding
     from .finding_filter import FindingFilter, FindingFilterParam
+    from .fix_target import FixTarget, FixTargetLiteral
     from .fixable_counts import FixableCounts
     from .flow_direction import FlowDirection, FlowDirectionLiteral
     from .flow_verdict import FlowVerdict, FlowVerdictLiteral
+    from .follow_up_log_investigation_request import (
+        FollowUpLogInvestigationRequest,
+        FollowUpLogInvestigationRequestParam,
+    )
     from .forge_alignment_response import ForgeAlignmentResponse
     from .forgejo_repo_entry import ForgejoRepoEntry
     from .forgejo_runner_response import ForgejoRunnerResponse
@@ -1611,6 +1728,7 @@ if _t.TYPE_CHECKING:
     from .grant import Grant
     from .group import Group
     from .group_member import GroupMember
+    from .group_ref import GroupRef
     from .harbor import Harbor
     from .harbor_budget_cell import HarborBudgetCell
     from .harbor_budget_response import HarborBudgetResponse
@@ -1695,6 +1813,7 @@ if _t.TYPE_CHECKING:
     )
     from .hf_volume_phase import HfVolumePhase, HfVolumePhaseLiteral
     from .histogram_bucket_dto import HistogramBucketDto
+    from .holders_summary import HoldersSummary
     from .iceberg_column_definition import (
         IcebergColumnDefinition,
         IcebergColumnDefinitionParam,
@@ -1726,6 +1845,8 @@ if _t.TYPE_CHECKING:
     from .image_source_status import ImageSourceStatus
     from .image_source_syncs_page import ImageSourceSyncsPage
     from .imap_transport_config import ImapTransportConfig
+    from .impact_key import ImpactKey
+    from .impact_scope import ImpactScope
     from .import_api_extra_filter import ImportApiExtraFilter, ImportApiExtraFilterParam
     from .import_column_type import ImportColumnType, ImportColumnTypeLiteral
     from .import_file_format import ImportFileFormat, ImportFileFormatLiteral
@@ -1741,6 +1862,10 @@ if _t.TYPE_CHECKING:
     from .inbound_email_destination_config_data_container_variant import (
         InboundEmailDestinationConfigDataContainerVariant,
         InboundEmailDestinationConfigDataContainerVariantParam,
+    )
+    from .inbound_email_destination_config_external_s3_variant import (
+        InboundEmailDestinationConfigExternalS3Variant,
+        InboundEmailDestinationConfigExternalS3VariantParam,
     )
     from .inbound_email_destination_config_harbor_bucket_variant import (
         InboundEmailDestinationConfigHarborBucketVariant,
@@ -1771,6 +1896,32 @@ if _t.TYPE_CHECKING:
         InternetExposureState,
         InternetExposureStateLiteral,
     )
+    from .invalidated_approval_view import InvalidatedApprovalView
+    from .invalidation_reason import InvalidationReason, InvalidationReasonLiteral
+    from .inventory_counts import InventoryCounts
+    from .inventory_filter import InventoryFilter, InventoryFilterLiteral
+    from .investigation_confidence import (
+        InvestigationConfidence,
+        InvestigationConfidenceLiteral,
+    )
+    from .investigation_resource_kind import (
+        InvestigationResourceKind,
+        InvestigationResourceKindLiteral,
+    )
+    from .investigation_subject import InvestigationSubject, InvestigationSubjectParam
+    from .investigation_subject_container_app_variant import (
+        InvestigationSubjectContainerAppVariant,
+        InvestigationSubjectContainerAppVariantParam,
+    )
+    from .investigation_subject_managed_postgresql_variant import (
+        InvestigationSubjectManagedPostgresqlVariant,
+        InvestigationSubjectManagedPostgresqlVariantParam,
+    )
+    from .investigation_subject_organization_variant import (
+        InvestigationSubjectOrganizationVariant,
+        InvestigationSubjectOrganizationVariantParam,
+    )
+    from .investigation_subject_view import InvestigationSubjectView
     from .invitation_delivery import InvitationDelivery, InvitationDeliveryLiteral
     from .invitation_email_status import (
         InvitationEmailStatus,
@@ -1823,6 +1974,7 @@ if _t.TYPE_CHECKING:
         LifecycleTransitionInputParam,
     )
     from .lift_agent_verdict_body import LiftAgentVerdictBody, LiftAgentVerdictBodyParam
+    from .limit_source import LimitSource, LimitSourceLiteral
     from .link_forgejo_credential_request import (
         LinkForgejoCredentialRequest,
         LinkForgejoCredentialRequestParam,
@@ -1857,11 +2009,53 @@ if _t.TYPE_CHECKING:
         LlmKeyLimitRateVariantParam,
     )
     from .llm_key_limit_request import LlmKeyLimitRequest, LlmKeyLimitRequestParam
+    from .load_cell import LoadCell
     from .local_check import LocalCheck
     from .log_entry_dto import LogEntryDto
+    from .log_investigation_action import (
+        LogInvestigationAction,
+        LogInvestigationActionLiteral,
+    )
+    from .log_investigation_event import LogInvestigationEvent
+    from .log_investigation_event_masked_total_variant import (
+        LogInvestigationEventMaskedTotalVariant,
+    )
+    from .log_investigation_event_reconnect_variant import (
+        LogInvestigationEventReconnectVariant,
+    )
+    from .log_investigation_event_result_variant import (
+        LogInvestigationEventResultVariant,
+    )
+    from .log_investigation_event_run_status_variant import (
+        LogInvestigationEventRunStatusVariant,
+    )
+    from .log_investigation_event_step_finished_variant import (
+        LogInvestigationEventStepFinishedVariant,
+    )
+    from .log_investigation_event_step_started_variant import (
+        LogInvestigationEventStepStartedVariant,
+    )
+    from .log_investigation_event_user_message_variant import (
+        LogInvestigationEventUserMessageVariant,
+    )
+    from .log_investigation_feedback_request import (
+        LogInvestigationFeedbackRequest,
+        LogInvestigationFeedbackRequestParam,
+    )
+    from .log_investigation_log import LogInvestigationLog
+    from .log_investigation_response import LogInvestigationResponse
+    from .log_investigation_result import LogInvestigationResult
+    from .log_investigation_result_found_variant import (
+        LogInvestigationResultFoundVariant,
+    )
+    from .log_investigation_result_inconclusive_variant import (
+        LogInvestigationResultInconclusiveVariant,
+    )
+    from .log_investigation_summary import LogInvestigationSummary
     from .log_level import LogLevel, LogLevelLiteral
     from .log_source_dto import LogSourceDto
     from .log_stream import LogStream, LogStreamLiteral
+    from .log_view import LogView, LogViewParam
     from .logs_include import LogsInclude, LogsIncludeLiteral
     from .logs_parts_dto import LogsPartsDto
     from .managed_mail_config_response import ManagedMailConfigResponse
@@ -1909,6 +2103,7 @@ if _t.TYPE_CHECKING:
     from .manifest_result import ManifestResult
     from .manifests_applied_log import ManifestsAppliedLog
     from .map_badge import MapBadge
+    from .masked_count import MaskedCount
     from .matched_finding import MatchedFinding
     from .matching_tag import MatchingTag
     from .matrix_auto_join_dto import MatrixAutoJoinDto, MatrixAutoJoinDtoLiteral
@@ -1927,6 +2122,8 @@ if _t.TYPE_CHECKING:
         MatrixUnencryptedRoomsDto,
         MatrixUnencryptedRoomsDtoLiteral,
     )
+    from .mcp_tool_call_log import McpToolCallLog
+    from .mcp_tool_call_outcome import McpToolCallOutcome, McpToolCallOutcomeLiteral
     from .medallion_tier import MedallionTier, MedallionTierLiteral
     from .message_attachment import MessageAttachment, MessageAttachmentParam
     from .message_author_kind import MessageAuthorKind, MessageAuthorKindLiteral
@@ -1953,9 +2150,11 @@ if _t.TYPE_CHECKING:
     from .model_catalog_response import ModelCatalogResponse
     from .model_config import ModelConfig
     from .model_option import ModelOption
+    from .model_owner import ModelOwner, ModelOwnerLiteral
     from .model_protocol import ModelProtocol, ModelProtocolLiteral
     from .model_resources import ModelResources
     from .model_runtime import ModelRuntime, ModelRuntimeLiteral
+    from .model_service_class import ModelServiceClass
     from .model_serving_phase import ModelServingPhase, ModelServingPhaseLiteral
     from .model_serving_response import ModelServingResponse
     from .model_type import ModelType, ModelTypeLiteral
@@ -1966,6 +2165,10 @@ if _t.TYPE_CHECKING:
         MoveWorkstationPathRequestParam,
     )
     from .multipart_part_url import MultipartPartUrl
+    from .narrow_access_request_body import (
+        NarrowAccessRequestBody,
+        NarrowAccessRequestBodyParam,
+    )
     from .network_condition import NetworkCondition, NetworkConditionLiteral
     from .network_direction import NetworkDirection, NetworkDirectionLiteral
     from .network_edge import NetworkEdge
@@ -1979,6 +2182,9 @@ if _t.TYPE_CHECKING:
     from .network_node_kind import NetworkNodeKind, NetworkNodeKindLiteral
     from .network_protocol import NetworkProtocol, NetworkProtocolLiteral
     from .network_verdict import NetworkVerdict, NetworkVerdictLiteral
+    from .next_action import NextAction
+    from .next_action_keep_digging_variant import NextActionKeepDiggingVariant
+    from .next_action_widen_window_variant import NextActionWidenWindowVariant
     from .nextflow_crd_response import NextflowCrdResponse
     from .nextflow_crd_status_response import NextflowCrdStatusResponse
     from .nextflow_defaults_response import NextflowDefaultsResponse
@@ -2037,12 +2243,16 @@ if _t.TYPE_CHECKING:
         OcrProviderConfigMistralVariant,
         OcrProviderConfigMistralVariantParam,
     )
+    from .off_peak_mode import OffPeakMode, OffPeakModeLiteral
+    from .off_peak_state import OffPeakState
+    from .off_peak_window import OffPeakWindow
     from .ontology_proposal import OntologyProposal, OntologyProposalParam
     from .opa_decision_log import OpaDecisionLog
     from .open_data_catalog_response import OpenDataCatalogResponse
     from .open_data_column_response import OpenDataColumnResponse
     from .open_data_dataset_response import OpenDataDatasetResponse
     from .open_data_source_config import OpenDataSourceConfig, OpenDataSourceConfigParam
+    from .open_request_ref_view import OpenRequestRefView
     from .open_virtual_desktop_session_response import OpenVirtualDesktopSessionResponse
     from .option_availability import OptionAvailability
     from .org import Org
@@ -2065,6 +2275,7 @@ if _t.TYPE_CHECKING:
     from .organization_policy import OrganizationPolicy
     from .organization_quota_response import OrganizationQuotaResponse
     from .organization_workload_view import OrganizationWorkloadView
+    from .own_usage_cell import OwnUsageCell
     from .panel_kind import PanelKind, PanelKindLiteral
     from .part_status import PartStatus, PartStatusLiteral
     from .partition_input import PartitionInput, PartitionInputParam
@@ -2146,6 +2357,7 @@ if _t.TYPE_CHECKING:
         PatchVolumeCrdRequestBody,
         PatchVolumeCrdRequestBodyParam,
     )
+    from .pause_reason import PauseReason, PauseReasonLiteral
     from .pending_permission import PendingPermission
     from .pending_question import PendingQuestion
     from .permission_action import PermissionAction, PermissionActionLiteral
@@ -2171,6 +2383,8 @@ if _t.TYPE_CHECKING:
     from .persistence_access import PersistenceAccess, PersistenceAccessLiteral
     from .persistence_input import PersistenceInput, PersistenceInputParam
     from .persistence_response import PersistenceResponse
+    from .person_name import PersonName
+    from .person_ref import PersonRef
     from .person_view import PersonView
     from .pipeline_detail_field import PipelineDetailField
     from .pipeline_detail_group import PipelineDetailGroup
@@ -2210,6 +2424,8 @@ if _t.TYPE_CHECKING:
     from .placement_group_option import PlacementGroupOption
     from .placement_product import PlacementProduct, PlacementProductLiteral
     from .placement_source import PlacementSource, PlacementSourceLiteral
+    from .planned_effect import PlannedEffect, PlannedEffectLiteral
+    from .planned_write import PlannedWrite
     from .platform import Platform
     from .platform_admin_action_log import PlatformAdminActionLog
     from .platform_role import PlatformRole, PlatformRoleLiteral
@@ -2264,9 +2480,11 @@ if _t.TYPE_CHECKING:
         PreviewImageSourceRequestParam,
     )
     from .preview_image_source_response import PreviewImageSourceResponse
+    from .preview_outcome import PreviewOutcome, PreviewOutcomeLiteral
     from .preview_port import PreviewPort
     from .preview_ports_response import PreviewPortsResponse
     from .preview_posture import PreviewPosture, PreviewPostureLiteral
+    from .principal_ref import PrincipalRef
     from .principal_usage import PrincipalUsage
     from .principal_usage_time_point import PrincipalUsageTimePoint
     from .prior_status import PriorStatus, PriorStatusLiteral
@@ -2277,6 +2495,7 @@ if _t.TYPE_CHECKING:
     from .public_signup_page_copy import PublicSignupPageCopy
     from .public_signup_page_settings import PublicSignupPageSettings
     from .public_signup_size_option import PublicSignupSizeOption
+    from .purge_log_investigations_response import PurgeLogInvestigationsResponse
     from .put_argocd_connection_request import (
         PutArgocdConnectionRequest,
         PutArgocdConnectionRequestParam,
@@ -2299,6 +2518,7 @@ if _t.TYPE_CHECKING:
     from .quota_request import QuotaRequest, QuotaRequestParam
     from .quota_resource_type import QuotaResourceType, QuotaResourceTypeLiteral
     from .quota_status import QuotaStatus, QuotaStatusLiteral
+    from .quota_temporary_raise_reverted_log import QuotaTemporaryRaiseRevertedLog
     from .quota_usage_item_response import QuotaUsageItemResponse
     from .rabbit_mq_plugin import RabbitMqPlugin, RabbitMqPluginLiteral
     from .rate_axis import RateAxis, RateAxisLiteral
@@ -2396,10 +2616,12 @@ if _t.TYPE_CHECKING:
         RegisterInvitationRequest,
         RegisterInvitationRequestParam,
     )
+    from .register_person import RegisterPerson
     from .register_red_team_repository_request import (
         RegisterRedTeamRepositoryRequest,
         RegisterRedTeamRepositoryRequestParam,
     )
+    from .register_route import RegisterRoute, RegisterRouteLiteral
     from .registry_project_response import RegistryProjectResponse
     from .registry_project_usage_response import RegistryProjectUsageResponse
     from .registry_proxies_response import RegistryProxiesResponse
@@ -2417,10 +2639,15 @@ if _t.TYPE_CHECKING:
         RenameTerminalRequest,
         RenameTerminalRequestParam,
     )
+    from .renew_access_request_body import (
+        RenewAccessRequestBody,
+        RenewAccessRequestBodyParam,
+    )
     from .replace_workstation_scm_credential_request import (
         ReplaceWorkstationScmCredentialRequest,
         ReplaceWorkstationScmCredentialRequestParam,
     )
+    from .request_channel import RequestChannel, RequestChannelLiteral
     from .request_closure import RequestClosure, RequestClosureLiteral
     from .request_kind import RequestKind, RequestKindLiteral
     from .request_payload import RequestPayload, RequestPayloadParam
@@ -2444,6 +2671,14 @@ if _t.TYPE_CHECKING:
         RequestPayloadQuotaVariant,
         RequestPayloadQuotaVariantParam,
     )
+    from .request_payload_role_change_variant import (
+        RequestPayloadRoleChangeVariant,
+        RequestPayloadRoleChangeVariantParam,
+    )
+    from .request_payload_service_account_access_variant import (
+        RequestPayloadServiceAccountAccessVariant,
+        RequestPayloadServiceAccountAccessVariantParam,
+    )
     from .request_state import RequestState, RequestStateLiteral
     from .rescan_response import RescanResponse
     from .rescan_scope import RescanScope, RescanScopeLiteral
@@ -2462,6 +2697,7 @@ if _t.TYPE_CHECKING:
     from .resource_mode import ResourceMode, ResourceModeLiteral
     from .resource_origin import ResourceOrigin
     from .resource_overview_response import ResourceOverviewResponse
+    from .resource_ref import ResourceRef
     from .resource_requirements_spec import (
         ResourceRequirementsSpec,
         ResourceRequirementsSpecParam,
@@ -2481,11 +2717,20 @@ if _t.TYPE_CHECKING:
     from .rightsizing_direction import RightsizingDirection, RightsizingDirectionLiteral
     from .rightsizing_suggestion_response import RightsizingSuggestionResponse
     from .risk_class import RiskClass, RiskClassLiteral
+    from .risk_tag import RiskTag, RiskTagLiteral
     from .role import Role
+    from .role_change_preview import RoleChangePreview
+    from .role_change_request import RoleChangeRequest, RoleChangeRequestParam
+    from .role_holders import RoleHolders
+    from .role_ref import RoleRef
     from .rule_conditions import RuleConditions, RuleConditionsParam
     from .rule_id import RuleId, RuleIdLiteral
     from .rule_match import RuleMatch
     from .rule_origin import RuleOrigin, RuleOriginLiteral
+    from .rule_summary import RuleSummary
+    from .ruled_out import RuledOut
+    from .run_outcome import RunOutcome, RunOutcomeLiteral
+    from .run_status import RunStatus, RunStatusLiteral
     from .runner_flavor_catalog_entry import RunnerFlavorCatalogEntry
     from .runner_flavor_catalog_response import RunnerFlavorCatalogResponse
     from .runner_flavor_dto import RunnerFlavorDto, RunnerFlavorDtoParam
@@ -2553,6 +2798,7 @@ if _t.TYPE_CHECKING:
     from .scan_trigger import ScanTrigger, ScanTriggerLiteral
     from .schedule_state import ScheduleState
     from .scheduled_run_status import ScheduledRunStatus, ScheduledRunStatusLiteral
+    from .scheduling_policy import SchedulingPolicy, SchedulingPolicyLiteral
     from .scm_branch import ScmBranch
     from .scm_credential_change_action import (
         ScmCredentialChangeAction,
@@ -2570,6 +2816,7 @@ if _t.TYPE_CHECKING:
     from .scm_repository_access import ScmRepositoryAccess
     from .scm_secret_scope import ScmSecretScope, ScmSecretScopeLiteral
     from .scm_token_verification import ScmTokenVerification
+    from .scope_budget import ScopeBudget
     from .scoped_bucket_request import ScopedBucketRequest, ScopedBucketRequestParam
     from .scored_reason import ScoredReason
     from .search_mode import SearchMode, SearchModeLiteral
@@ -2605,9 +2852,18 @@ if _t.TYPE_CHECKING:
         SecurityResourceTypeLiteral,
     )
     from .security_summary_response import SecuritySummaryResponse
+    from .selected_log_line import SelectedLogLine, SelectedLogLineParam
+    from .self_limit import SelfLimit
+    from .self_limit_input import SelfLimitInput, SelfLimitInputParam
+    from .self_limits import SelfLimits
     from .sender_pattern import SenderPattern, SenderPatternParam
     from .sensitivity_level import SensitivityLevel, SensitivityLevelLiteral
     from .service_account import ServiceAccount
+    from .service_account_access import ServiceAccountAccess
+    from .service_account_access_request import (
+        ServiceAccountAccessRequest,
+        ServiceAccountAccessRequestParam,
+    )
     from .service_account_attributes_response import ServiceAccountAttributesResponse
     from .service_account_crd_config import ServiceAccountCrdConfig
     from .service_account_credentials_action import (
@@ -2617,6 +2873,10 @@ if _t.TYPE_CHECKING:
     from .service_account_credentials_issued_log import (
         ServiceAccountCredentialsIssuedLog,
     )
+    from .service_account_impact import ServiceAccountImpact
+    from .service_account_sponsor import ServiceAccountSponsor
+    from .service_account_sponsor_changed_log import ServiceAccountSponsorChangedLog
+    from .service_account_sponsor_lost_log import ServiceAccountSponsorLostLog
     from .service_link_audit_endpoint import ServiceLinkAuditEndpoint
     from .service_link_audit_log import ServiceLinkAuditLog
     from .service_link_kind import ServiceLinkKind, ServiceLinkKindLiteral
@@ -2656,6 +2916,10 @@ if _t.TYPE_CHECKING:
         SetOrganizationLogsRetentionRequestBody,
         SetOrganizationLogsRetentionRequestBodyParam,
     )
+    from .set_pipeline_off_peak_request import (
+        SetPipelineOffPeakRequest,
+        SetPipelineOffPeakRequestParam,
+    )
     from .set_placement_default_request import (
         SetPlacementDefaultRequest,
         SetPlacementDefaultRequestParam,
@@ -2664,9 +2928,14 @@ if _t.TYPE_CHECKING:
         SetRolePermissionsRequestBody,
         SetRolePermissionsRequestBodyParam,
     )
+    from .set_self_limits_request import SetSelfLimitsRequest, SetSelfLimitsRequestParam
     from .set_service_account_attributes_request import (
         SetServiceAccountAttributesRequest,
         SetServiceAccountAttributesRequestParam,
+    )
+    from .set_service_account_sponsor_request import (
+        SetServiceAccountSponsorRequest,
+        SetServiceAccountSponsorRequestParam,
     )
     from .set_thresholds_body import SetThresholdsBody, SetThresholdsBodyParam
     from .set_user_attributes_request import (
@@ -2732,11 +3001,14 @@ if _t.TYPE_CHECKING:
     )
     from .skill_response import SkillResponse
     from .skipped_preview_port import SkippedPreviewPort
+    from .slot_history import SlotHistory
+    from .slot_usage import SlotUsage
     from .sort_dir import SortDir, SortDirLiteral
     from .source_sync_event import SourceSyncEvent
     from .source_sync_kind import SourceSyncKind, SourceSyncKindLiteral
     from .spend_budget import SpendBudget
     from .spend_window import SpendWindow, SpendWindowLiteral
+    from .sponsored_access_removed_log import SponsoredAccessRemovedLog
     from .spread_level import SpreadLevel, SpreadLevelLiteral
     from .sql_copilot_repair_context import (
         SqlCopilotRepairContext,
@@ -2753,12 +3025,17 @@ if _t.TYPE_CHECKING:
         StartRedTeamRunRequest,
         StartRedTeamRunRequestParam,
     )
+    from .steer_log_investigation_request import (
+        SteerLogInvestigationRequest,
+        SteerLogInvestigationRequestParam,
+    )
     from .storage_limit_cell import StorageLimitCell
     from .storage_limit_matrix import StorageLimitMatrix
     from .storage_limit_scope import StorageLimitScope, StorageLimitScopeLiteral
     from .storage_limits import StorageLimits
     from .storage_zone_view import StorageZoneView
     from .stored_validation_error import StoredValidationError
+    from .suggested_fix import SuggestedFix
     from .support_ticket_event_response import SupportTicketEventResponse
     from .support_ticket_message_response import SupportTicketMessageResponse
     from .support_ticket_response import SupportTicketResponse
@@ -2788,6 +3065,7 @@ if _t.TYPE_CHECKING:
     from .system_one_request import SystemOneRequest, SystemOneRequestParam
     from .system_one_response import SystemOneResponse
     from .system_one_usage import SystemOneUsage
+    from .system_role import SystemRole, SystemRoleLiteral
     from .table_classification_response import TableClassificationResponse
     from .table_column_response import TableColumnResponse
     from .table_data_product_response import TableDataProductResponse
@@ -2800,6 +3078,8 @@ if _t.TYPE_CHECKING:
     from .tag_report import TagReport
     from .tag_response import TagResponse
     from .tags_response import TagsResponse
+    from .target_line import TargetLine
+    from .target_summary import TargetSummary
     from .template_faker_field import TemplateFakerField
     from .temporary_grant_expired_log import TemporaryGrantExpiredLog
     from .test_argocd_connection_request import (
@@ -2837,11 +3117,18 @@ if _t.TYPE_CHECKING:
     )
     from .test_oci_login_response import TestOciLoginResponse
     from .test_oci_login_verdict import TestOciLoginVerdict, TestOciLoginVerdictLiteral
+    from .test_s3_connection_request import (
+        TestS3ConnectionRequest,
+        TestS3ConnectionRequestParam,
+    )
+    from .test_s3_connection_response import TestS3ConnectionResponse
     from .ticket_category import TicketCategory, TicketCategoryLiteral
     from .ticket_priority import TicketPriority, TicketPriorityLiteral
     from .ticket_status import TicketStatus, TicketStatusLiteral
     from .timeseries_metric import TimeseriesMetric, TimeseriesMetricLiteral
     from .tiny_query_limits_response import TinyQueryLimitsResponse
+    from .tool_error_code import ToolErrorCode, ToolErrorCodeLiteral
+    from .tool_name import ToolName, ToolNameLiteral
     from .tool_permission import ToolPermission, ToolPermissionParam
     from .top_dimension import TopDimension, TopDimensionLiteral
     from .trace_kind import TraceKind, TraceKindLiteral
@@ -2852,6 +3139,7 @@ if _t.TYPE_CHECKING:
         TransferDashboardRequest,
         TransferDashboardRequestParam,
     )
+    from .trigger_at import TriggerAt, TriggerAtLiteral
     from .trino_catalog import TrinoCatalog
     from .trino_connector_descriptor_response import TrinoConnectorDescriptorResponse
     from .trino_internal_config import TrinoInternalConfig, TrinoInternalConfigParam
@@ -2867,6 +3155,7 @@ if _t.TYPE_CHECKING:
     from .trino_schema import TrinoSchema
     from .unified_catalog_response import UnifiedCatalogResponse
     from .unit import Unit, UnitLiteral
+    from .untrusted_text import UntrustedText
     from .update_account_profile import UpdateAccountProfile, UpdateAccountProfileParam
     from .update_action_type_request import (
         UpdateActionTypeRequest,
@@ -3070,6 +3359,7 @@ if _t.TYPE_CHECKING:
     from .user_attributes_entry import UserAttributesEntry
     from .user_context_response import UserContextResponse
     from .user_denial_count import UserDenialCount
+    from .user_message_kind import UserMessageKind, UserMessageKindLiteral
     from .user_with_roles import UserWithRoles
     from .validation_plan import ValidationPlan
     from .value import Value
@@ -3185,6 +3475,7 @@ if _t.TYPE_CHECKING:
     from .volumes_usage_response import VolumesUsageResponse
     from .vulnerability_counts import VulnerabilityCounts
     from .warning_severity import WarningSeverity, WarningSeverityLiteral
+    from .widen_window_request import WidenWindowRequest, WidenWindowRequestParam
     from .widget_chart import WidgetChart, WidgetChartParam
     from .widget_health import WidgetHealth
     from .widget_layout import WidgetLayout, WidgetLayoutParam
@@ -3245,6 +3536,16 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccessCheckRequestBody": "access_check_request_body",
     "AccessCheckRequestBodyParam": "access_check_request_body",
     "AccessCheckResult": "access_check_result",
+    "AccessExplanation": "access_explanation",
+    "AccessInventoryPage": "access_inventory_page",
+    "AccessLine": "access_line",
+    "AccessOrigin": "access_origin",
+    "AccessOriginDirectVariant": "access_origin_direct_variant",
+    "AccessOriginInvitationVariant": "access_origin_invitation_variant",
+    "AccessOriginRequestVariant": "access_origin_request_variant",
+    "AccessOriginSystemVariant": "access_origin_system_variant",
+    "AccessOriginUnknownVariant": "access_origin_unknown_variant",
+    "AccessRelinquishedLog": "access_relinquished_log",
     "AccessRequestAppliedLog": "access_request_applied_log",
     "AccessRequestApplyFailedLog": "access_request_apply_failed_log",
     "AccessRequestApprovalInvalidatedLog": "access_request_approval_invalidated_log",
@@ -3253,11 +3554,20 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccessRequestCreatedLog": "access_request_created_log",
     "AccessRequestEscalatedLog": "access_request_escalated_log",
     "AccessRequestExpiredLog": "access_request_expired_log",
+    "AccessRequestImpact": "access_request_impact",
     "AccessRequestListResponse": "access_request_list_response",
+    "AccessRequestNarrowedLog": "access_request_narrowed_log",
     "AccessRequestPlatformApprovedLog": "access_request_platform_approved_log",
+    "AccessRequestPreview": "access_request_preview",
+    "AccessRequestRegisterItem": "access_request_register_item",
+    "AccessRequestRegisterPage": "access_request_register_page",
     "AccessRequestRejectedLog": "access_request_rejected_log",
+    "AccessRequestReplacedLog": "access_request_replaced_log",
     "AccessRequestResponse": "access_request_response",
     "AccessRequestRetriedLog": "access_request_retried_log",
+    "AccessRequestSummary": "access_request_summary",
+    "AccessThrough": "access_through",
+    "AccessThroughLiteral": "access_through",
     "AccountCredential": "account_credential",
     "AccountIdentityProvider": "account_identity_provider",
     "AccountOverview": "account_overview",
@@ -3265,6 +3575,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccountSession": "account_session",
     "AcknowledgeChangelogsRequest": "acknowledge_changelogs_request",
     "AcknowledgeChangelogsRequestParam": "acknowledge_changelogs_request",
+    "AcknowledgeDirectAccessChangeBody": "acknowledge_direct_access_change_body",
+    "AcknowledgeDirectAccessChangeBodyParam": "acknowledge_direct_access_change_body",
+    "Acknowledgement": "acknowledgement",
     "ActionParameter": "action_parameter",
     "ActionParameterParam": "action_parameter",
     "ActionResult": "action_result",
@@ -3391,6 +3704,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AppProtocolLiteral": "app_protocol",
     "AppTemplateResponse": "app_template_response",
     "AppUsageRef": "app_usage_ref",
+    "AppliedEffect": "applied_effect",
+    "AppliedEffectLiteral": "applied_effect",
     "AppliedProposal": "applied_proposal",
     "ApplyApprovalPresetResponse": "apply_approval_preset_response",
     "ApplyManifestsRequest": "apply_manifests_request",
@@ -3398,16 +3713,20 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ApplyManifestsResponse": "apply_manifests_response",
     "ApplyOntologyProposalRequest": "apply_ontology_proposal_request",
     "ApplyOntologyProposalRequestParam": "apply_ontology_proposal_request",
+    "ApprovalCommentView": "approval_comment_view",
     "ApprovalKind": "approval_kind",
     "ApprovalKindLiteral": "approval_kind",
     "ApprovalRule": "approval_rule",
     "ApprovalRuleChangeRequest": "approval_rule_change_request",
     "ApprovalRuleChangeRequestParam": "approval_rule_change_request",
     "ApprovalRuleChangedLog": "approval_rule_changed_log",
+    "ApprovalRuleHistoryEntry": "approval_rule_history_entry",
     "ApprovalRuleKey": "approval_rule_key",
     "ApprovalRuleKeyLiteral": "approval_rule_key",
     "ApprovalRulesResponse": "approval_rules_response",
     "ApprovalView": "approval_view",
+    "ApproverGroup": "approver_group",
+    "ApproverGroupLiteral": "approver_group",
     "ArchiveDownloadResponse": "archive_download_response",
     "ArchiveExportRequest": "archive_export_request",
     "ArchiveExportRequestParam": "archive_export_request",
@@ -3536,6 +3855,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditEntryKind": "audit_entry_kind",
     "AuditEntryKindLiteral": "audit_entry_kind",
     "AuditLogEvent": "audit_log_event",
+    "AuditLogEventAccessRelinquishedVariant": "audit_log_event_access_relinquished_variant",
     "AuditLogEventAccessRequestAppliedVariant": "audit_log_event_access_request_applied_variant",
     "AuditLogEventAccessRequestApplyFailedVariant": "audit_log_event_access_request_apply_failed_variant",
     "AuditLogEventAccessRequestApprovalInvalidatedVariant": "audit_log_event_access_request_approval_invalidated_variant",
@@ -3544,8 +3864,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventAccessRequestCreatedVariant": "audit_log_event_access_request_created_variant",
     "AuditLogEventAccessRequestEscalatedVariant": "audit_log_event_access_request_escalated_variant",
     "AuditLogEventAccessRequestExpiredVariant": "audit_log_event_access_request_expired_variant",
+    "AuditLogEventAccessRequestNarrowedVariant": "audit_log_event_access_request_narrowed_variant",
     "AuditLogEventAccessRequestPlatformApprovedVariant": "audit_log_event_access_request_platform_approved_variant",
     "AuditLogEventAccessRequestRejectedVariant": "audit_log_event_access_request_rejected_variant",
+    "AuditLogEventAccessRequestReplacedVariant": "audit_log_event_access_request_replaced_variant",
     "AuditLogEventAccessRequestRetriedVariant": "audit_log_event_access_request_retried_variant",
     "AuditLogEventAiAgentMatrixReloginRequestedVariant": "audit_log_event_ai_agent_matrix_relogin_requested_variant",
     "AuditLogEventApprovalRuleChangedVariant": "audit_log_event_approval_rule_changed_variant",
@@ -3564,7 +3886,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
     "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
+    "AuditLogEventDirectAccessChangeAcknowledgedVariant": "audit_log_event_direct_access_change_acknowledged_variant",
     "AuditLogEventDirectAccessChangeBypassedRuleVariant": "audit_log_event_direct_access_change_bypassed_rule_variant",
+    "AuditLogEventDirectAccessChangedVariant": "audit_log_event_direct_access_changed_variant",
+    "AuditLogEventEnvironmentClassifiedVariant": "audit_log_event_environment_classified_variant",
     "AuditLogEventHelmConversionBranchPushedVariant": "audit_log_event_helm_conversion_branch_pushed_variant",
     "AuditLogEventHelmConversionDeliveryAttemptedVariant": "audit_log_event_helm_conversion_delivery_attempted_variant",
     "AuditLogEventHelmConversionDeliveryFailedVariant": "audit_log_event_helm_conversion_delivery_failed_variant",
@@ -3575,9 +3900,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventHelmConversionRunCancelledVariant": "audit_log_event_helm_conversion_run_cancelled_variant",
     "AuditLogEventHelmConversionRunStartedVariant": "audit_log_event_helm_conversion_run_started_variant",
     "AuditLogEventHelmConversionSettingsUpdatedVariant": "audit_log_event_helm_conversion_settings_updated_variant",
+    "AuditLogEventLogInvestigationVariant": "audit_log_event_log_investigation_variant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
     "AuditLogEventManifestsAppliedVariant": "audit_log_event_manifests_applied_variant",
     "AuditLogEventMatrixBotReloginRequestedVariant": "audit_log_event_matrix_bot_relogin_requested_variant",
+    "AuditLogEventMcpToolCallVariant": "audit_log_event_mcp_tool_call_variant",
     "AuditLogEventNetworkEdgeCutVariant": "audit_log_event_network_edge_cut_variant",
     "AuditLogEventNetworkEdgeRestoredVariant": "audit_log_event_network_edge_restored_variant",
     "AuditLogEventObjectStorageOwnerKeyRevealedVariant": "audit_log_event_object_storage_owner_key_revealed_variant",
@@ -3586,6 +3913,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventPlatformAdminActionVariant": "audit_log_event_platform_admin_action_variant",
     "AuditLogEventPlatformUplinkEventVariant": "audit_log_event_platform_uplink_event_variant",
     "AuditLogEventPortForwardVariant": "audit_log_event_port_forward_variant",
+    "AuditLogEventQuotaTemporaryRaiseRevertedVariant": "audit_log_event_quota_temporary_raise_reverted_variant",
     "AuditLogEventRedTeamFindingHandedOffVariant": "audit_log_event_red_team_finding_handed_off_variant",
     "AuditLogEventRedTeamFindingTriagedVariant": "audit_log_event_red_team_finding_triaged_variant",
     "AuditLogEventRedTeamFindingsExportedVariant": "audit_log_event_red_team_findings_exported_variant",
@@ -3603,6 +3931,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventScmCredentialChangedVariant": "audit_log_event_scm_credential_changed_variant",
     "AuditLogEventSecurityDecisionVariant": "audit_log_event_security_decision_variant",
     "AuditLogEventServiceAccountCredentialsIssuedVariant": "audit_log_event_service_account_credentials_issued_variant",
+    "AuditLogEventServiceAccountSponsorChangedVariant": "audit_log_event_service_account_sponsor_changed_variant",
+    "AuditLogEventServiceAccountSponsorLostVariant": "audit_log_event_service_account_sponsor_lost_variant",
     "AuditLogEventServiceLinkCreatedVariant": "audit_log_event_service_link_created_variant",
     "AuditLogEventServiceLinkDeletedVariant": "audit_log_event_service_link_deleted_variant",
     "AuditLogEventSftpAccountCreatedVariant": "audit_log_event_sftp_account_created_variant",
@@ -3612,6 +3942,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventSftpKeyAddedVariant": "audit_log_event_sftp_key_added_variant",
     "AuditLogEventSftpKeyRevokedVariant": "audit_log_event_sftp_key_revoked_variant",
     "AuditLogEventSftpSessionVariant": "audit_log_event_sftp_session_variant",
+    "AuditLogEventSponsoredAccessRemovedVariant": "audit_log_event_sponsored_access_removed_variant",
     "AuditLogEventTemporaryGrantExpiredVariant": "audit_log_event_temporary_grant_expired_variant",
     "AuditLogEventTrinoQueryCompletedVariant": "audit_log_event_trino_query_completed_variant",
     "AuditLogEventType": "audit_log_event_type",
@@ -3639,6 +3970,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AutoSuspendInputParam": "auto_suspend_input",
     "AutoscalingSpec": "autoscaling_spec",
     "AutoscalingSpecParam": "autoscaling_spec",
+    "Availability": "availability",
+    "AvailabilityState": "availability_state",
+    "AvailabilityStateLiteral": "availability_state",
     "AvailableImage": "available_image",
     "BackendDriver": "backend_driver",
     "BackendDriverLiteral": "backend_driver",
@@ -3703,6 +4037,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BucketVersioningStatusLiteral": "bucket_versioning_status",
     "BudgetAuthor": "budget_author",
     "BudgetAuthorLiteral": "budget_author",
+    "BudgetWindow": "budget_window",
+    "BudgetWindowLiteral": "budget_window",
+    "BudgetsOverview": "budgets_overview",
     "CanonicalRefs": "canonical_refs",
     "CapacityUsageItemResponse": "capacity_usage_item_response",
     "CatalogExposureResponse": "catalog_exposure_response",
@@ -3722,6 +4059,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ChannelBodyParam": "channel_body",
     "ChannelKind": "channel_kind",
     "ChannelKindLiteral": "channel_kind",
+    "ChannelTestDto": "channel_test_dto",
     "ChartEncodings": "chart_encodings",
     "ChartEncodingsParam": "chart_encodings",
     "ChartOptions": "chart_options",
@@ -3735,6 +4073,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CheckOrganizationNameAvailabilityResponseData": "check_organization_name_availability_response_data",
     "CheckoutRequest": "checkout_request",
     "CheckoutRequestParam": "checkout_request",
+    "ClassSource": "class_source",
+    "ClassSourceLiteral": "class_source",
     "ClassificationConfig": "classification_config",
     "ClassificationConfigParam": "classification_config",
     "ClassificationStatsResponse": "classification_stats_response",
@@ -3804,6 +4144,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeSessionPhaseDtoLiteral": "code_session_phase_dto",
     "CodeSessionPurposeDto": "code_session_purpose_dto",
     "CodeSessionPurposeDtoLiteral": "code_session_purpose_dto",
+    "CodeSessionResources": "code_session_resources",
     "CodeSessionResponse": "code_session_response",
     "CodeSessionScope": "code_session_scope",
     "CodeSessionScopeLiteral": "code_session_scope",
@@ -3896,12 +4237,16 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CopyDestinationConfigParam": "copy_destination_config",
     "CopyDestinationConfigDataContainerVariant": "copy_destination_config_data_container_variant",
     "CopyDestinationConfigDataContainerVariantParam": "copy_destination_config_data_container_variant",
+    "CopyDestinationConfigExternalS3Variant": "copy_destination_config_external_s3_variant",
+    "CopyDestinationConfigExternalS3VariantParam": "copy_destination_config_external_s3_variant",
     "CopyDestinationConfigHarborBucketVariant": "copy_destination_config_harbor_bucket_variant",
     "CopyDestinationConfigHarborBucketVariantParam": "copy_destination_config_harbor_bucket_variant",
     "CopyS3SourceConfig": "copy_s3_source_config",
     "CopyS3SourceConfigParam": "copy_s3_source_config",
     "CopyS3SourceConfigDataContainerVariant": "copy_s3_source_config_data_container_variant",
     "CopyS3SourceConfigDataContainerVariantParam": "copy_s3_source_config_data_container_variant",
+    "CopyS3SourceConfigExternalS3Variant": "copy_s3_source_config_external_s3_variant",
+    "CopyS3SourceConfigExternalS3VariantParam": "copy_s3_source_config_external_s3_variant",
     "CopyS3SourceConfigHarborBucketVariant": "copy_s3_source_config_harbor_bucket_variant",
     "CopyS3SourceConfigHarborBucketVariantParam": "copy_s3_source_config_harbor_bucket_variant",
     "CopySourceConfig": "copy_source_config",
@@ -4006,6 +4351,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateKafkaHfTopicRequestParam": "create_kafka_hf_topic_request",
     "CreateLinkTypeRequest": "create_link_type_request",
     "CreateLinkTypeRequestParam": "create_link_type_request",
+    "CreateLogInvestigationRequest": "create_log_investigation_request",
+    "CreateLogInvestigationRequestParam": "create_log_investigation_request",
     "CreateManagedPostgresqlBackupCrdRequestBody": "create_managed_postgresql_backup_crd_request_body",
     "CreateManagedPostgresqlBackupCrdRequestBodyParam": "create_managed_postgresql_backup_crd_request_body",
     "CreateManagedPostgresqlCrdRequestBody": "create_managed_postgresql_crd_request_body",
@@ -4236,7 +4583,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DigestSignaturesRequest": "digest_signatures_request",
     "DigestSignaturesRequestParam": "digest_signatures_request",
     "DigestSignaturesResponse": "digest_signatures_response",
+    "DirectAccessChangeAcknowledgedLog": "direct_access_change_acknowledged_log",
     "DirectAccessChangeBypassedRuleLog": "direct_access_change_bypassed_rule_log",
+    "DirectAccessChangePage": "direct_access_change_page",
+    "DirectAccessChangeResponse": "direct_access_change_response",
+    "DirectAccessChangedLog": "direct_access_changed_log",
+    "DirectChangeText": "direct_change_text",
     "DiscardRequest": "discard_request",
     "DiscardRequestParam": "discard_request",
     "DocumentKind": "document_kind",
@@ -4272,6 +4624,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EgressFlowSummaryDto": "egress_flow_summary_dto",
     "EgressVerdictDto": "egress_verdict_dto",
     "EgressVerdictDtoLiteral": "egress_verdict_dto",
+    "EligibilityBasis": "eligibility_basis",
+    "EligibilitySource": "eligibility_source",
+    "EligibilityVia": "eligibility_via",
+    "EligibilityViaLiteral": "eligibility_via",
     "EmailAuthPolicy": "email_auth_policy",
     "EmailAuthPolicyLiteral": "email_auth_policy",
     "EnableSqlEngineRequest": "enable_sql_engine_request",
@@ -4279,6 +4635,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnableSqlEngineResponse": "enable_sql_engine_response",
     "EncryptionAtRest": "encryption_at_rest",
     "EncryptionAtRestLiteral": "encryption_at_rest",
+    "EndingAccessRef": "ending_access_ref",
     "EnforcementStatus": "enforcement_status",
     "EnforcementStatusLiteral": "enforcement_status",
     "Engine": "engine",
@@ -4286,20 +4643,38 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnvVarInput": "env_var_input",
     "EnvVarInputParam": "env_var_input",
     "EnvVarSpecResponse": "env_var_spec_response",
+    "EnvironmentClassification": "environment_classification",
+    "EnvironmentClassificationLiteral": "environment_classification",
+    "EnvironmentClassifiedLog": "environment_classified_log",
+    "EnvironmentDirectoryEntry": "environment_directory_entry",
+    "EnvironmentGovernance": "environment_governance",
+    "EnvironmentGovernanceParam": "environment_governance",
+    "EnvironmentLabel": "environment_label",
+    "EnvironmentLabelLiteral": "environment_label",
     "EnvironmentMapNode": "environment_map_node",
     "EnvironmentMapResponse": "environment_map_response",
+    "EnvironmentRef": "environment_ref",
+    "Evidence": "evidence",
     "EvidenceItem": "evidence_item",
+    "EvidenceLink": "evidence_link",
+    "EvidenceLinkKind": "evidence_link_kind",
+    "EvidenceLinkKindLiteral": "evidence_link_kind",
     "ExcludedBlock": "excluded_block",
     "ExecuteActionRequest": "execute_action_request",
     "ExecuteActionRequestParam": "execute_action_request",
     "ExecuteRequest": "execute_request",
     "ExecuteRequestParam": "execute_request",
     "Execution": "execution",
+    "ExplainAccessBody": "explain_access_body",
+    "ExplainAccessBodyParam": "explain_access_body",
+    "ExplainReason": "explain_reason",
+    "ExplainReasonLiteral": "explain_reason",
     "ExposedTableRef": "exposed_table_ref",
     "ExposedTableRefParam": "exposed_table_ref",
     "ExposureMode": "exposure_mode",
     "ExposureModeLiteral": "exposure_mode",
     "ExtensionCatalogItem": "extension_catalog_item",
+    "ExtensionChain": "extension_chain",
     "ExtensionEnsure": "extension_ensure",
     "ExtensionEnsureLiteral": "extension_ensure",
     "ExtensionPhase": "extension_phase",
@@ -4307,6 +4682,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ExtensionRequestItem": "extension_request_item",
     "ExtensionRequestItemParam": "extension_request_item",
     "ExtensionStatus": "extension_status",
+    "ExternalS3Bucket": "external_s3_bucket",
+    "ExternalS3BucketParam": "external_s3_bucket",
     "FakerFieldType": "faker_field_type",
     "FakerSchemaOverview": "faker_schema_overview",
     "FakerTableFieldOptions": "faker_table_field_options",
@@ -4340,16 +4717,22 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FileSorterSourceConfigParam": "file_sorter_source_config",
     "FileSorterSourceConfigDataContainerVariant": "file_sorter_source_config_data_container_variant",
     "FileSorterSourceConfigDataContainerVariantParam": "file_sorter_source_config_data_container_variant",
+    "FileSorterSourceConfigExternalS3Variant": "file_sorter_source_config_external_s3_variant",
+    "FileSorterSourceConfigExternalS3VariantParam": "file_sorter_source_config_external_s3_variant",
     "FileSorterSourceConfigHarborBucketVariant": "file_sorter_source_config_harbor_bucket_variant",
     "FileSorterSourceConfigHarborBucketVariantParam": "file_sorter_source_config_harbor_bucket_variant",
     "Finding": "finding",
     "FindingFilter": "finding_filter",
     "FindingFilterParam": "finding_filter",
+    "FixTarget": "fix_target",
+    "FixTargetLiteral": "fix_target",
     "FixableCounts": "fixable_counts",
     "FlowDirection": "flow_direction",
     "FlowDirectionLiteral": "flow_direction",
     "FlowVerdict": "flow_verdict",
     "FlowVerdictLiteral": "flow_verdict",
+    "FollowUpLogInvestigationRequest": "follow_up_log_investigation_request",
+    "FollowUpLogInvestigationRequestParam": "follow_up_log_investigation_request",
     "ForgeAlignmentResponse": "forge_alignment_response",
     "ForgejoRepoEntry": "forgejo_repo_entry",
     "ForgejoRunnerResponse": "forgejo_runner_response",
@@ -4413,6 +4796,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Grant": "grant",
     "Group": "group",
     "GroupMember": "group_member",
+    "GroupRef": "group_ref",
     "HfBucketDetail": "hf_bucket_detail",
     "HfBucketView": "hf_bucket_view",
     "Harbor": "harbor",
@@ -4476,6 +4860,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "HfVolumePhase": "hf_volume_phase",
     "HfVolumePhaseLiteral": "hf_volume_phase",
     "HistogramBucketDto": "histogram_bucket_dto",
+    "HoldersSummary": "holders_summary",
     "IcebergColumnDefinition": "iceberg_column_definition",
     "IcebergColumnDefinitionParam": "iceberg_column_definition",
     "IcebergConnectorDataContainer": "iceberg_connector_data_container",
@@ -4504,6 +4889,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ImageSourceStatus": "image_source_status",
     "ImageSourceSyncsPage": "image_source_syncs_page",
     "ImapTransportConfig": "imap_transport_config",
+    "ImpactKey": "impact_key",
+    "ImpactScope": "impact_scope",
     "ImportApiExtraFilter": "import_api_extra_filter",
     "ImportApiExtraFilterParam": "import_api_extra_filter",
     "ImportColumnType": "import_column_type",
@@ -4517,6 +4904,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InboundEmailDestinationConfigParam": "inbound_email_destination_config",
     "InboundEmailDestinationConfigDataContainerVariant": "inbound_email_destination_config_data_container_variant",
     "InboundEmailDestinationConfigDataContainerVariantParam": "inbound_email_destination_config_data_container_variant",
+    "InboundEmailDestinationConfigExternalS3Variant": "inbound_email_destination_config_external_s3_variant",
+    "InboundEmailDestinationConfigExternalS3VariantParam": "inbound_email_destination_config_external_s3_variant",
     "InboundEmailDestinationConfigHarborBucketVariant": "inbound_email_destination_config_harbor_bucket_variant",
     "InboundEmailDestinationConfigHarborBucketVariantParam": "inbound_email_destination_config_harbor_bucket_variant",
     "InboundEmailExtractionConfig": "inbound_email_extraction_config",
@@ -4536,6 +4925,25 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InstanceUsageDto": "instance_usage_dto",
     "InternetExposureState": "internet_exposure_state",
     "InternetExposureStateLiteral": "internet_exposure_state",
+    "InvalidatedApprovalView": "invalidated_approval_view",
+    "InvalidationReason": "invalidation_reason",
+    "InvalidationReasonLiteral": "invalidation_reason",
+    "InventoryCounts": "inventory_counts",
+    "InventoryFilter": "inventory_filter",
+    "InventoryFilterLiteral": "inventory_filter",
+    "InvestigationConfidence": "investigation_confidence",
+    "InvestigationConfidenceLiteral": "investigation_confidence",
+    "InvestigationResourceKind": "investigation_resource_kind",
+    "InvestigationResourceKindLiteral": "investigation_resource_kind",
+    "InvestigationSubject": "investigation_subject",
+    "InvestigationSubjectParam": "investigation_subject",
+    "InvestigationSubjectContainerAppVariant": "investigation_subject_container_app_variant",
+    "InvestigationSubjectContainerAppVariantParam": "investigation_subject_container_app_variant",
+    "InvestigationSubjectManagedPostgresqlVariant": "investigation_subject_managed_postgresql_variant",
+    "InvestigationSubjectManagedPostgresqlVariantParam": "investigation_subject_managed_postgresql_variant",
+    "InvestigationSubjectOrganizationVariant": "investigation_subject_organization_variant",
+    "InvestigationSubjectOrganizationVariantParam": "investigation_subject_organization_variant",
+    "InvestigationSubjectView": "investigation_subject_view",
     "InvitationDelivery": "invitation_delivery",
     "InvitationDeliveryLiteral": "invitation_delivery",
     "InvitationEmailStatus": "invitation_email_status",
@@ -4579,6 +4987,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LifecycleTransitionInputParam": "lifecycle_transition_input",
     "LiftAgentVerdictBody": "lift_agent_verdict_body",
     "LiftAgentVerdictBodyParam": "lift_agent_verdict_body",
+    "LimitSource": "limit_source",
+    "LimitSourceLiteral": "limit_source",
     "LinkForgejoCredentialRequest": "link_forgejo_credential_request",
     "LinkForgejoCredentialRequestParam": "link_forgejo_credential_request",
     "LinkForgejoCredentialResponse": "link_forgejo_credential_response",
@@ -4607,13 +5017,34 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LlmKeyLimitRateVariantParam": "llm_key_limit_rate_variant",
     "LlmKeyLimitRequest": "llm_key_limit_request",
     "LlmKeyLimitRequestParam": "llm_key_limit_request",
+    "LoadCell": "load_cell",
     "LocalCheck": "local_check",
     "LogEntryDto": "log_entry_dto",
+    "LogInvestigationAction": "log_investigation_action",
+    "LogInvestigationActionLiteral": "log_investigation_action",
+    "LogInvestigationEvent": "log_investigation_event",
+    "LogInvestigationEventMaskedTotalVariant": "log_investigation_event_masked_total_variant",
+    "LogInvestigationEventReconnectVariant": "log_investigation_event_reconnect_variant",
+    "LogInvestigationEventResultVariant": "log_investigation_event_result_variant",
+    "LogInvestigationEventRunStatusVariant": "log_investigation_event_run_status_variant",
+    "LogInvestigationEventStepFinishedVariant": "log_investigation_event_step_finished_variant",
+    "LogInvestigationEventStepStartedVariant": "log_investigation_event_step_started_variant",
+    "LogInvestigationEventUserMessageVariant": "log_investigation_event_user_message_variant",
+    "LogInvestigationFeedbackRequest": "log_investigation_feedback_request",
+    "LogInvestigationFeedbackRequestParam": "log_investigation_feedback_request",
+    "LogInvestigationLog": "log_investigation_log",
+    "LogInvestigationResponse": "log_investigation_response",
+    "LogInvestigationResult": "log_investigation_result",
+    "LogInvestigationResultFoundVariant": "log_investigation_result_found_variant",
+    "LogInvestigationResultInconclusiveVariant": "log_investigation_result_inconclusive_variant",
+    "LogInvestigationSummary": "log_investigation_summary",
     "LogLevel": "log_level",
     "LogLevelLiteral": "log_level",
     "LogSourceDto": "log_source_dto",
     "LogStream": "log_stream",
     "LogStreamLiteral": "log_stream",
+    "LogView": "log_view",
+    "LogViewParam": "log_view",
     "LogsInclude": "logs_include",
     "LogsIncludeLiteral": "logs_include",
     "LogsPartsDto": "logs_parts_dto",
@@ -4645,6 +5076,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManifestResult": "manifest_result",
     "ManifestsAppliedLog": "manifests_applied_log",
     "MapBadge": "map_badge",
+    "MaskedCount": "masked_count",
     "MatchedFinding": "matched_finding",
     "MatchingTag": "matching_tag",
     "MatrixAutoJoinDto": "matrix_auto_join_dto",
@@ -4668,6 +5100,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MatrixPresetDtoLiteral": "matrix_preset_dto",
     "MatrixUnencryptedRoomsDto": "matrix_unencrypted_rooms_dto",
     "MatrixUnencryptedRoomsDtoLiteral": "matrix_unencrypted_rooms_dto",
+    "McpToolCallLog": "mcp_tool_call_log",
+    "McpToolCallOutcome": "mcp_tool_call_outcome",
+    "McpToolCallOutcomeLiteral": "mcp_tool_call_outcome",
     "MedallionTier": "medallion_tier",
     "MedallionTierLiteral": "medallion_tier",
     "MessageAttachment": "message_attachment",
@@ -4699,11 +5134,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ModelCatalogResponse": "model_catalog_response",
     "ModelConfig": "model_config",
     "ModelOption": "model_option",
+    "ModelOwner": "model_owner",
+    "ModelOwnerLiteral": "model_owner",
     "ModelProtocol": "model_protocol",
     "ModelProtocolLiteral": "model_protocol",
     "ModelResources": "model_resources",
     "ModelRuntime": "model_runtime",
     "ModelRuntimeLiteral": "model_runtime",
+    "ModelServiceClass": "model_service_class",
     "ModelServingPhase": "model_serving_phase",
     "ModelServingPhaseLiteral": "model_serving_phase",
     "ModelServingResponse": "model_serving_response",
@@ -4714,6 +5152,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MoveWorkstationPathRequest": "move_workstation_path_request",
     "MoveWorkstationPathRequestParam": "move_workstation_path_request",
     "MultipartPartUrl": "multipart_part_url",
+    "NarrowAccessRequestBody": "narrow_access_request_body",
+    "NarrowAccessRequestBodyParam": "narrow_access_request_body",
     "NetworkCondition": "network_condition",
     "NetworkConditionLiteral": "network_condition",
     "NetworkDirection": "network_direction",
@@ -4730,6 +5170,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "NetworkProtocolLiteral": "network_protocol",
     "NetworkVerdict": "network_verdict",
     "NetworkVerdictLiteral": "network_verdict",
+    "NextAction": "next_action",
+    "NextActionKeepDiggingVariant": "next_action_keep_digging_variant",
+    "NextActionWidenWindowVariant": "next_action_widen_window_variant",
     "NextflowCrdResponse": "nextflow_crd_response",
     "NextflowCrdStatusResponse": "nextflow_crd_status_response",
     "NextflowDefaultsResponse": "nextflow_defaults_response",
@@ -4784,6 +5227,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OcrProviderConfigLocalVariantParam": "ocr_provider_config_local_variant",
     "OcrProviderConfigMistralVariant": "ocr_provider_config_mistral_variant",
     "OcrProviderConfigMistralVariantParam": "ocr_provider_config_mistral_variant",
+    "OffPeakMode": "off_peak_mode",
+    "OffPeakModeLiteral": "off_peak_mode",
+    "OffPeakState": "off_peak_state",
+    "OffPeakWindow": "off_peak_window",
     "OntologyProposal": "ontology_proposal",
     "OntologyProposalParam": "ontology_proposal",
     "OpenDataCatalogResponse": "open_data_catalog_response",
@@ -4791,6 +5238,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpenDataDatasetResponse": "open_data_dataset_response",
     "OpenDataSourceConfig": "open_data_source_config",
     "OpenDataSourceConfigParam": "open_data_source_config",
+    "OpenRequestRefView": "open_request_ref_view",
     "OpenVirtualDesktopSessionResponse": "open_virtual_desktop_session_response",
     "OptionAvailability": "option_availability",
     "Org": "org",
@@ -4816,6 +5264,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OrganizationPolicy": "organization_policy",
     "OrganizationQuotaResponse": "organization_quota_response",
     "OrganizationWorkloadView": "organization_workload_view",
+    "OwnUsageCell": "own_usage_cell",
     "PanelKind": "panel_kind",
     "PanelKindLiteral": "panel_kind",
     "PartStatus": "part_status",
@@ -4863,6 +5312,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PatchVirtualMachineCrdRequestBodyParam": "patch_virtual_machine_crd_request_body",
     "PatchVolumeCrdRequestBody": "patch_volume_crd_request_body",
     "PatchVolumeCrdRequestBodyParam": "patch_volume_crd_request_body",
+    "PauseReason": "pause_reason",
+    "PauseReasonLiteral": "pause_reason",
     "PendingPermission": "pending_permission",
     "PendingQuestion": "pending_question",
     "PermissionAction": "permission_action",
@@ -4890,6 +5341,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PersistenceInput": "persistence_input",
     "PersistenceInputParam": "persistence_input",
     "PersistenceResponse": "persistence_response",
+    "PersonName": "person_name",
+    "PersonRef": "person_ref",
     "PersonView": "person_view",
     "PipelineDetailField": "pipeline_detail_field",
     "PipelineDetailGroup": "pipeline_detail_group",
@@ -4926,6 +5379,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PlacementProductLiteral": "placement_product",
     "PlacementSource": "placement_source",
     "PlacementSourceLiteral": "placement_source",
+    "PlannedEffect": "planned_effect",
+    "PlannedEffectLiteral": "planned_effect",
+    "PlannedWrite": "planned_write",
     "Platform": "platform",
     "PlatformAdminActionLog": "platform_admin_action_log",
     "PlatformRole": "platform_role",
@@ -4968,10 +5424,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PreviewImageSourceRequest": "preview_image_source_request",
     "PreviewImageSourceRequestParam": "preview_image_source_request",
     "PreviewImageSourceResponse": "preview_image_source_response",
+    "PreviewOutcome": "preview_outcome",
+    "PreviewOutcomeLiteral": "preview_outcome",
     "PreviewPort": "preview_port",
     "PreviewPortsResponse": "preview_ports_response",
     "PreviewPosture": "preview_posture",
     "PreviewPostureLiteral": "preview_posture",
+    "PrincipalRef": "principal_ref",
     "PrincipalUsage": "principal_usage",
     "PrincipalUsageTimePoint": "principal_usage_time_point",
     "PriorStatus": "prior_status",
@@ -4986,6 +5445,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PublicSignupPageCopy": "public_signup_page_copy",
     "PublicSignupPageSettings": "public_signup_page_settings",
     "PublicSignupSizeOption": "public_signup_size_option",
+    "PurgeLogInvestigationsResponse": "purge_log_investigations_response",
     "PutArgocdConnectionRequest": "put_argocd_connection_request",
     "PutArgocdConnectionRequestParam": "put_argocd_connection_request",
     "QueryHistoryEntry": "query_history_entry",
@@ -5009,6 +5469,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "QuotaResourceTypeLiteral": "quota_resource_type",
     "QuotaStatus": "quota_status",
     "QuotaStatusLiteral": "quota_status",
+    "QuotaTemporaryRaiseRevertedLog": "quota_temporary_raise_reverted_log",
     "QuotaUsageItemResponse": "quota_usage_item_response",
     "RabbitMqPlugin": "rabbit_mq_plugin",
     "RabbitMqPluginLiteral": "rabbit_mq_plugin",
@@ -5101,8 +5562,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegisterHelmConversionRepositoryRequestParam": "register_helm_conversion_repository_request",
     "RegisterInvitationRequest": "register_invitation_request",
     "RegisterInvitationRequestParam": "register_invitation_request",
+    "RegisterPerson": "register_person",
     "RegisterRedTeamRepositoryRequest": "register_red_team_repository_request",
     "RegisterRedTeamRepositoryRequestParam": "register_red_team_repository_request",
+    "RegisterRoute": "register_route",
+    "RegisterRouteLiteral": "register_route",
     "RegistryProjectResponse": "registry_project_response",
     "RegistryProjectUsageResponse": "registry_project_usage_response",
     "RegistryProxiesResponse": "registry_proxies_response",
@@ -5116,8 +5580,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Remediation": "remediation",
     "RenameTerminalRequest": "rename_terminal_request",
     "RenameTerminalRequestParam": "rename_terminal_request",
+    "RenewAccessRequestBody": "renew_access_request_body",
+    "RenewAccessRequestBodyParam": "renew_access_request_body",
     "ReplaceWorkstationScmCredentialRequest": "replace_workstation_scm_credential_request",
     "ReplaceWorkstationScmCredentialRequestParam": "replace_workstation_scm_credential_request",
+    "RequestChannel": "request_channel",
+    "RequestChannelLiteral": "request_channel",
     "RequestClosure": "request_closure",
     "RequestClosureLiteral": "request_closure",
     "RequestKind": "request_kind",
@@ -5134,6 +5602,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RequestPayloadPermissionVariantParam": "request_payload_permission_variant",
     "RequestPayloadQuotaVariant": "request_payload_quota_variant",
     "RequestPayloadQuotaVariantParam": "request_payload_quota_variant",
+    "RequestPayloadRoleChangeVariant": "request_payload_role_change_variant",
+    "RequestPayloadRoleChangeVariantParam": "request_payload_role_change_variant",
+    "RequestPayloadServiceAccountAccessVariant": "request_payload_service_account_access_variant",
+    "RequestPayloadServiceAccountAccessVariantParam": "request_payload_service_account_access_variant",
     "RequestState": "request_state",
     "RequestStateLiteral": "request_state",
     "RescanResponse": "rescan_response",
@@ -5155,6 +5627,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ResourceModeLiteral": "resource_mode",
     "ResourceOrigin": "resource_origin",
     "ResourceOverviewResponse": "resource_overview_response",
+    "ResourceRef": "resource_ref",
     "ResourceRequirementsSpec": "resource_requirements_spec",
     "ResourceRequirementsSpecParam": "resource_requirements_spec",
     "ResourceSource": "resource_source",
@@ -5178,7 +5651,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RightsizingSuggestionResponse": "rightsizing_suggestion_response",
     "RiskClass": "risk_class",
     "RiskClassLiteral": "risk_class",
+    "RiskTag": "risk_tag",
+    "RiskTagLiteral": "risk_tag",
     "Role": "role",
+    "RoleChangePreview": "role_change_preview",
+    "RoleChangeRequest": "role_change_request",
+    "RoleChangeRequestParam": "role_change_request",
+    "RoleHolders": "role_holders",
+    "RoleRef": "role_ref",
     "RuleConditions": "rule_conditions",
     "RuleConditionsParam": "rule_conditions",
     "RuleId": "rule_id",
@@ -5186,6 +5666,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RuleMatch": "rule_match",
     "RuleOrigin": "rule_origin",
     "RuleOriginLiteral": "rule_origin",
+    "RuleSummary": "rule_summary",
+    "RuledOut": "ruled_out",
+    "RunOutcome": "run_outcome",
+    "RunOutcomeLiteral": "run_outcome",
+    "RunStatus": "run_status",
+    "RunStatusLiteral": "run_status",
     "RunnerFlavorCatalogEntry": "runner_flavor_catalog_entry",
     "RunnerFlavorCatalogResponse": "runner_flavor_catalog_response",
     "RunnerFlavorDto": "runner_flavor_dto",
@@ -5242,6 +5728,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ScheduleState": "schedule_state",
     "ScheduledRunStatus": "scheduled_run_status",
     "ScheduledRunStatusLiteral": "scheduled_run_status",
+    "SchedulingPolicy": "scheduling_policy",
+    "SchedulingPolicyLiteral": "scheduling_policy",
     "ScmBranch": "scm_branch",
     "ScmCredentialChangeAction": "scm_credential_change_action",
     "ScmCredentialChangeActionLiteral": "scm_credential_change_action",
@@ -5262,6 +5750,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ScmSecretScope": "scm_secret_scope",
     "ScmSecretScopeLiteral": "scm_secret_scope",
     "ScmTokenVerification": "scm_token_verification",
+    "ScopeBudget": "scope_budget",
     "ScopedBucketRequest": "scoped_bucket_request",
     "ScopedBucketRequestParam": "scoped_bucket_request",
     "ScoredReason": "scored_reason",
@@ -5302,16 +5791,29 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecurityResourceType": "security_resource_type",
     "SecurityResourceTypeLiteral": "security_resource_type",
     "SecuritySummaryResponse": "security_summary_response",
+    "SelectedLogLine": "selected_log_line",
+    "SelectedLogLineParam": "selected_log_line",
+    "SelfLimit": "self_limit",
+    "SelfLimitInput": "self_limit_input",
+    "SelfLimitInputParam": "self_limit_input",
+    "SelfLimits": "self_limits",
     "SenderPattern": "sender_pattern",
     "SenderPatternParam": "sender_pattern",
     "SensitivityLevel": "sensitivity_level",
     "SensitivityLevelLiteral": "sensitivity_level",
     "ServiceAccount": "service_account",
+    "ServiceAccountAccess": "service_account_access",
+    "ServiceAccountAccessRequest": "service_account_access_request",
+    "ServiceAccountAccessRequestParam": "service_account_access_request",
     "ServiceAccountAttributesResponse": "service_account_attributes_response",
     "ServiceAccountCrdConfig": "service_account_crd_config",
     "ServiceAccountCredentialsAction": "service_account_credentials_action",
     "ServiceAccountCredentialsActionLiteral": "service_account_credentials_action",
     "ServiceAccountCredentialsIssuedLog": "service_account_credentials_issued_log",
+    "ServiceAccountImpact": "service_account_impact",
+    "ServiceAccountSponsor": "service_account_sponsor",
+    "ServiceAccountSponsorChangedLog": "service_account_sponsor_changed_log",
+    "ServiceAccountSponsorLostLog": "service_account_sponsor_lost_log",
     "ServiceLinkAuditEndpoint": "service_link_audit_endpoint",
     "ServiceLinkAuditLog": "service_link_audit_log",
     "ServiceLinkKind": "service_link_kind",
@@ -5343,12 +5845,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetOrgSettingsBodyParam": "set_org_settings_body",
     "SetOrganizationLogsRetentionRequestBody": "set_organization_logs_retention_request_body",
     "SetOrganizationLogsRetentionRequestBodyParam": "set_organization_logs_retention_request_body",
+    "SetPipelineOffPeakRequest": "set_pipeline_off_peak_request",
+    "SetPipelineOffPeakRequestParam": "set_pipeline_off_peak_request",
     "SetPlacementDefaultRequest": "set_placement_default_request",
     "SetPlacementDefaultRequestParam": "set_placement_default_request",
     "SetRolePermissionsRequestBody": "set_role_permissions_request_body",
     "SetRolePermissionsRequestBodyParam": "set_role_permissions_request_body",
+    "SetSelfLimitsRequest": "set_self_limits_request",
+    "SetSelfLimitsRequestParam": "set_self_limits_request",
     "SetServiceAccountAttributesRequest": "set_service_account_attributes_request",
     "SetServiceAccountAttributesRequestParam": "set_service_account_attributes_request",
+    "SetServiceAccountSponsorRequest": "set_service_account_sponsor_request",
+    "SetServiceAccountSponsorRequestParam": "set_service_account_sponsor_request",
     "SetThresholdsBody": "set_thresholds_body",
     "SetThresholdsBodyParam": "set_thresholds_body",
     "SetUserAttributesRequest": "set_user_attributes_request",
@@ -5412,6 +5920,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SkillRegistryScopeDtoLiteral": "skill_registry_scope_dto",
     "SkillResponse": "skill_response",
     "SkippedPreviewPort": "skipped_preview_port",
+    "SlotHistory": "slot_history",
+    "SlotUsage": "slot_usage",
     "SortDir": "sort_dir",
     "SortDirLiteral": "sort_dir",
     "SourceSyncEvent": "source_sync_event",
@@ -5420,6 +5930,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SpendBudget": "spend_budget",
     "SpendWindow": "spend_window",
     "SpendWindowLiteral": "spend_window",
+    "SponsoredAccessRemovedLog": "sponsored_access_removed_log",
     "SpreadLevel": "spread_level",
     "SpreadLevelLiteral": "spread_level",
     "SqlCopilotRepairContext": "sql_copilot_repair_context",
@@ -5432,6 +5943,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "StartHelmConversionRunRequestParam": "start_helm_conversion_run_request",
     "StartRedTeamRunRequest": "start_red_team_run_request",
     "StartRedTeamRunRequestParam": "start_red_team_run_request",
+    "SteerLogInvestigationRequest": "steer_log_investigation_request",
+    "SteerLogInvestigationRequestParam": "steer_log_investigation_request",
     "StorageLimitCell": "storage_limit_cell",
     "StorageLimitMatrix": "storage_limit_matrix",
     "StorageLimitScope": "storage_limit_scope",
@@ -5439,6 +5952,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "StorageLimits": "storage_limits",
     "StorageZoneView": "storage_zone_view",
     "StoredValidationError": "stored_validation_error",
+    "SuggestedFix": "suggested_fix",
     "SupportTicketEventResponse": "support_ticket_event_response",
     "SupportTicketMessageResponse": "support_ticket_message_response",
     "SupportTicketResponse": "support_ticket_response",
@@ -5463,6 +5977,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SystemOneRequestParam": "system_one_request",
     "SystemOneResponse": "system_one_response",
     "SystemOneUsage": "system_one_usage",
+    "SystemRole": "system_role",
+    "SystemRoleLiteral": "system_role",
     "TableClassificationResponse": "table_classification_response",
     "TableColumnResponse": "table_column_response",
     "TableDataProductResponse": "table_data_product_response",
@@ -5474,6 +5990,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TagReport": "tag_report",
     "TagResponse": "tag_response",
     "TagsResponse": "tags_response",
+    "TargetLine": "target_line",
+    "TargetSummary": "target_summary",
     "TemplateFakerField": "template_faker_field",
     "TemporaryGrantExpiredLog": "temporary_grant_expired_log",
     "TestArgocdConnectionRequest": "test_argocd_connection_request",
@@ -5498,6 +6016,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TestOciLoginResponse": "test_oci_login_response",
     "TestOciLoginVerdict": "test_oci_login_verdict",
     "TestOciLoginVerdictLiteral": "test_oci_login_verdict",
+    "TestS3ConnectionRequest": "test_s3_connection_request",
+    "TestS3ConnectionRequestParam": "test_s3_connection_request",
+    "TestS3ConnectionResponse": "test_s3_connection_response",
     "TicketCategory": "ticket_category",
     "TicketCategoryLiteral": "ticket_category",
     "TicketPriority": "ticket_priority",
@@ -5507,6 +6028,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TimeseriesMetric": "timeseries_metric",
     "TimeseriesMetricLiteral": "timeseries_metric",
     "TinyQueryLimitsResponse": "tiny_query_limits_response",
+    "ToolErrorCode": "tool_error_code",
+    "ToolErrorCodeLiteral": "tool_error_code",
+    "ToolName": "tool_name",
+    "ToolNameLiteral": "tool_name",
     "ToolPermission": "tool_permission",
     "ToolPermissionParam": "tool_permission",
     "TopDimension": "top_dimension",
@@ -5519,6 +6044,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TrafficScopeLiteral": "traffic_scope",
     "TransferDashboardRequest": "transfer_dashboard_request",
     "TransferDashboardRequestParam": "transfer_dashboard_request",
+    "TriggerAt": "trigger_at",
+    "TriggerAtLiteral": "trigger_at",
     "TrinoCatalog": "trino_catalog",
     "TrinoConnectorDescriptorResponse": "trino_connector_descriptor_response",
     "TrinoInternalConfig": "trino_internal_config",
@@ -5536,6 +6063,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UnifiedCatalogResponse": "unified_catalog_response",
     "Unit": "unit",
     "UnitLiteral": "unit",
+    "UntrustedText": "untrusted_text",
     "UpdateAccountProfile": "update_account_profile",
     "UpdateAccountProfileParam": "update_account_profile",
     "UpdateActionTypeRequest": "update_action_type_request",
@@ -5648,6 +6176,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UserAttributesEntry": "user_attributes_entry",
     "UserContextResponse": "user_context_response",
     "UserDenialCount": "user_denial_count",
+    "UserMessageKind": "user_message_kind",
+    "UserMessageKindLiteral": "user_message_kind",
     "UserWithRoles": "user_with_roles",
     "ValidationPlan": "validation_plan",
     "Value": "value",
@@ -5741,6 +6271,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VulnerabilityCounts": "vulnerability_counts",
     "WarningSeverity": "warning_severity",
     "WarningSeverityLiteral": "warning_severity",
+    "WidenWindowRequest": "widen_window_request",
+    "WidenWindowRequestParam": "widen_window_request",
     "WidgetChart": "widget_chart",
     "WidgetChartParam": "widget_chart",
     "WidgetHealth": "widget_health",
@@ -5820,6 +6352,16 @@ __all__ = [
     "AccessCheckRequestBody",
     "AccessCheckRequestBodyParam",
     "AccessCheckResult",
+    "AccessExplanation",
+    "AccessInventoryPage",
+    "AccessLine",
+    "AccessOrigin",
+    "AccessOriginDirectVariant",
+    "AccessOriginInvitationVariant",
+    "AccessOriginRequestVariant",
+    "AccessOriginSystemVariant",
+    "AccessOriginUnknownVariant",
+    "AccessRelinquishedLog",
     "AccessRequestAppliedLog",
     "AccessRequestApplyFailedLog",
     "AccessRequestApprovalInvalidatedLog",
@@ -5828,11 +6370,20 @@ __all__ = [
     "AccessRequestCreatedLog",
     "AccessRequestEscalatedLog",
     "AccessRequestExpiredLog",
+    "AccessRequestImpact",
     "AccessRequestListResponse",
+    "AccessRequestNarrowedLog",
     "AccessRequestPlatformApprovedLog",
+    "AccessRequestPreview",
+    "AccessRequestRegisterItem",
+    "AccessRequestRegisterPage",
     "AccessRequestRejectedLog",
+    "AccessRequestReplacedLog",
     "AccessRequestResponse",
     "AccessRequestRetriedLog",
+    "AccessRequestSummary",
+    "AccessThrough",
+    "AccessThroughLiteral",
     "AccountCredential",
     "AccountIdentityProvider",
     "AccountOverview",
@@ -5840,6 +6391,9 @@ __all__ = [
     "AccountSession",
     "AcknowledgeChangelogsRequest",
     "AcknowledgeChangelogsRequestParam",
+    "AcknowledgeDirectAccessChangeBody",
+    "AcknowledgeDirectAccessChangeBodyParam",
+    "Acknowledgement",
     "ActionParameter",
     "ActionParameterParam",
     "ActionResult",
@@ -5966,6 +6520,8 @@ __all__ = [
     "AppProtocolLiteral",
     "AppTemplateResponse",
     "AppUsageRef",
+    "AppliedEffect",
+    "AppliedEffectLiteral",
     "AppliedProposal",
     "ApplyApprovalPresetResponse",
     "ApplyManifestsRequest",
@@ -5973,16 +6529,20 @@ __all__ = [
     "ApplyManifestsResponse",
     "ApplyOntologyProposalRequest",
     "ApplyOntologyProposalRequestParam",
+    "ApprovalCommentView",
     "ApprovalKind",
     "ApprovalKindLiteral",
     "ApprovalRule",
     "ApprovalRuleChangeRequest",
     "ApprovalRuleChangeRequestParam",
     "ApprovalRuleChangedLog",
+    "ApprovalRuleHistoryEntry",
     "ApprovalRuleKey",
     "ApprovalRuleKeyLiteral",
     "ApprovalRulesResponse",
     "ApprovalView",
+    "ApproverGroup",
+    "ApproverGroupLiteral",
     "ArchiveDownloadResponse",
     "ArchiveExportRequest",
     "ArchiveExportRequestParam",
@@ -6111,6 +6671,7 @@ __all__ = [
     "AuditEntryKind",
     "AuditEntryKindLiteral",
     "AuditLogEvent",
+    "AuditLogEventAccessRelinquishedVariant",
     "AuditLogEventAccessRequestAppliedVariant",
     "AuditLogEventAccessRequestApplyFailedVariant",
     "AuditLogEventAccessRequestApprovalInvalidatedVariant",
@@ -6119,8 +6680,10 @@ __all__ = [
     "AuditLogEventAccessRequestCreatedVariant",
     "AuditLogEventAccessRequestEscalatedVariant",
     "AuditLogEventAccessRequestExpiredVariant",
+    "AuditLogEventAccessRequestNarrowedVariant",
     "AuditLogEventAccessRequestPlatformApprovedVariant",
     "AuditLogEventAccessRequestRejectedVariant",
+    "AuditLogEventAccessRequestReplacedVariant",
     "AuditLogEventAccessRequestRetriedVariant",
     "AuditLogEventAiAgentMatrixReloginRequestedVariant",
     "AuditLogEventApprovalRuleChangedVariant",
@@ -6139,7 +6702,10 @@ __all__ = [
     "AuditLogEventConsoleAuthzDecisionVariant",
     "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
+    "AuditLogEventDirectAccessChangeAcknowledgedVariant",
     "AuditLogEventDirectAccessChangeBypassedRuleVariant",
+    "AuditLogEventDirectAccessChangedVariant",
+    "AuditLogEventEnvironmentClassifiedVariant",
     "AuditLogEventHelmConversionBranchPushedVariant",
     "AuditLogEventHelmConversionDeliveryAttemptedVariant",
     "AuditLogEventHelmConversionDeliveryFailedVariant",
@@ -6150,9 +6716,11 @@ __all__ = [
     "AuditLogEventHelmConversionRunCancelledVariant",
     "AuditLogEventHelmConversionRunStartedVariant",
     "AuditLogEventHelmConversionSettingsUpdatedVariant",
+    "AuditLogEventLogInvestigationVariant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant",
     "AuditLogEventManifestsAppliedVariant",
     "AuditLogEventMatrixBotReloginRequestedVariant",
+    "AuditLogEventMcpToolCallVariant",
     "AuditLogEventNetworkEdgeCutVariant",
     "AuditLogEventNetworkEdgeRestoredVariant",
     "AuditLogEventObjectStorageOwnerKeyRevealedVariant",
@@ -6161,6 +6729,7 @@ __all__ = [
     "AuditLogEventPlatformAdminActionVariant",
     "AuditLogEventPlatformUplinkEventVariant",
     "AuditLogEventPortForwardVariant",
+    "AuditLogEventQuotaTemporaryRaiseRevertedVariant",
     "AuditLogEventRedTeamFindingHandedOffVariant",
     "AuditLogEventRedTeamFindingTriagedVariant",
     "AuditLogEventRedTeamFindingsExportedVariant",
@@ -6178,6 +6747,8 @@ __all__ = [
     "AuditLogEventScmCredentialChangedVariant",
     "AuditLogEventSecurityDecisionVariant",
     "AuditLogEventServiceAccountCredentialsIssuedVariant",
+    "AuditLogEventServiceAccountSponsorChangedVariant",
+    "AuditLogEventServiceAccountSponsorLostVariant",
     "AuditLogEventServiceLinkCreatedVariant",
     "AuditLogEventServiceLinkDeletedVariant",
     "AuditLogEventSftpAccountCreatedVariant",
@@ -6187,6 +6758,7 @@ __all__ = [
     "AuditLogEventSftpKeyAddedVariant",
     "AuditLogEventSftpKeyRevokedVariant",
     "AuditLogEventSftpSessionVariant",
+    "AuditLogEventSponsoredAccessRemovedVariant",
     "AuditLogEventTemporaryGrantExpiredVariant",
     "AuditLogEventTrinoQueryCompletedVariant",
     "AuditLogEventType",
@@ -6214,6 +6786,9 @@ __all__ = [
     "AutoSuspendInputParam",
     "AutoscalingSpec",
     "AutoscalingSpecParam",
+    "Availability",
+    "AvailabilityState",
+    "AvailabilityStateLiteral",
     "AvailableImage",
     "BackendDriver",
     "BackendDriverLiteral",
@@ -6278,6 +6853,9 @@ __all__ = [
     "BucketVersioningStatusLiteral",
     "BudgetAuthor",
     "BudgetAuthorLiteral",
+    "BudgetWindow",
+    "BudgetWindowLiteral",
+    "BudgetsOverview",
     "CanonicalRefs",
     "CapacityUsageItemResponse",
     "CatalogExposureResponse",
@@ -6297,6 +6875,7 @@ __all__ = [
     "ChannelBodyParam",
     "ChannelKind",
     "ChannelKindLiteral",
+    "ChannelTestDto",
     "ChartEncodings",
     "ChartEncodingsParam",
     "ChartOptions",
@@ -6310,6 +6889,8 @@ __all__ = [
     "CheckOrganizationNameAvailabilityResponseData",
     "CheckoutRequest",
     "CheckoutRequestParam",
+    "ClassSource",
+    "ClassSourceLiteral",
     "ClassificationConfig",
     "ClassificationConfigParam",
     "ClassificationStatsResponse",
@@ -6379,6 +6960,7 @@ __all__ = [
     "CodeSessionPhaseDtoLiteral",
     "CodeSessionPurposeDto",
     "CodeSessionPurposeDtoLiteral",
+    "CodeSessionResources",
     "CodeSessionResponse",
     "CodeSessionScope",
     "CodeSessionScopeLiteral",
@@ -6471,12 +7053,16 @@ __all__ = [
     "CopyDestinationConfigParam",
     "CopyDestinationConfigDataContainerVariant",
     "CopyDestinationConfigDataContainerVariantParam",
+    "CopyDestinationConfigExternalS3Variant",
+    "CopyDestinationConfigExternalS3VariantParam",
     "CopyDestinationConfigHarborBucketVariant",
     "CopyDestinationConfigHarborBucketVariantParam",
     "CopyS3SourceConfig",
     "CopyS3SourceConfigParam",
     "CopyS3SourceConfigDataContainerVariant",
     "CopyS3SourceConfigDataContainerVariantParam",
+    "CopyS3SourceConfigExternalS3Variant",
+    "CopyS3SourceConfigExternalS3VariantParam",
     "CopyS3SourceConfigHarborBucketVariant",
     "CopyS3SourceConfigHarborBucketVariantParam",
     "CopySourceConfig",
@@ -6581,6 +7167,8 @@ __all__ = [
     "CreateKafkaHfTopicRequestParam",
     "CreateLinkTypeRequest",
     "CreateLinkTypeRequestParam",
+    "CreateLogInvestigationRequest",
+    "CreateLogInvestigationRequestParam",
     "CreateManagedPostgresqlBackupCrdRequestBody",
     "CreateManagedPostgresqlBackupCrdRequestBodyParam",
     "CreateManagedPostgresqlCrdRequestBody",
@@ -6811,7 +7399,12 @@ __all__ = [
     "DigestSignaturesRequest",
     "DigestSignaturesRequestParam",
     "DigestSignaturesResponse",
+    "DirectAccessChangeAcknowledgedLog",
     "DirectAccessChangeBypassedRuleLog",
+    "DirectAccessChangePage",
+    "DirectAccessChangeResponse",
+    "DirectAccessChangedLog",
+    "DirectChangeText",
     "DiscardRequest",
     "DiscardRequestParam",
     "DocumentKind",
@@ -6847,6 +7440,10 @@ __all__ = [
     "EgressFlowSummaryDto",
     "EgressVerdictDto",
     "EgressVerdictDtoLiteral",
+    "EligibilityBasis",
+    "EligibilitySource",
+    "EligibilityVia",
+    "EligibilityViaLiteral",
     "EmailAuthPolicy",
     "EmailAuthPolicyLiteral",
     "EnableSqlEngineRequest",
@@ -6854,6 +7451,7 @@ __all__ = [
     "EnableSqlEngineResponse",
     "EncryptionAtRest",
     "EncryptionAtRestLiteral",
+    "EndingAccessRef",
     "EnforcementStatus",
     "EnforcementStatusLiteral",
     "Engine",
@@ -6861,20 +7459,38 @@ __all__ = [
     "EnvVarInput",
     "EnvVarInputParam",
     "EnvVarSpecResponse",
+    "EnvironmentClassification",
+    "EnvironmentClassificationLiteral",
+    "EnvironmentClassifiedLog",
+    "EnvironmentDirectoryEntry",
+    "EnvironmentGovernance",
+    "EnvironmentGovernanceParam",
+    "EnvironmentLabel",
+    "EnvironmentLabelLiteral",
     "EnvironmentMapNode",
     "EnvironmentMapResponse",
+    "EnvironmentRef",
+    "Evidence",
     "EvidenceItem",
+    "EvidenceLink",
+    "EvidenceLinkKind",
+    "EvidenceLinkKindLiteral",
     "ExcludedBlock",
     "ExecuteActionRequest",
     "ExecuteActionRequestParam",
     "ExecuteRequest",
     "ExecuteRequestParam",
     "Execution",
+    "ExplainAccessBody",
+    "ExplainAccessBodyParam",
+    "ExplainReason",
+    "ExplainReasonLiteral",
     "ExposedTableRef",
     "ExposedTableRefParam",
     "ExposureMode",
     "ExposureModeLiteral",
     "ExtensionCatalogItem",
+    "ExtensionChain",
     "ExtensionEnsure",
     "ExtensionEnsureLiteral",
     "ExtensionPhase",
@@ -6882,6 +7498,8 @@ __all__ = [
     "ExtensionRequestItem",
     "ExtensionRequestItemParam",
     "ExtensionStatus",
+    "ExternalS3Bucket",
+    "ExternalS3BucketParam",
     "FakerFieldType",
     "FakerSchemaOverview",
     "FakerTableFieldOptions",
@@ -6915,16 +7533,22 @@ __all__ = [
     "FileSorterSourceConfigParam",
     "FileSorterSourceConfigDataContainerVariant",
     "FileSorterSourceConfigDataContainerVariantParam",
+    "FileSorterSourceConfigExternalS3Variant",
+    "FileSorterSourceConfigExternalS3VariantParam",
     "FileSorterSourceConfigHarborBucketVariant",
     "FileSorterSourceConfigHarborBucketVariantParam",
     "Finding",
     "FindingFilter",
     "FindingFilterParam",
+    "FixTarget",
+    "FixTargetLiteral",
     "FixableCounts",
     "FlowDirection",
     "FlowDirectionLiteral",
     "FlowVerdict",
     "FlowVerdictLiteral",
+    "FollowUpLogInvestigationRequest",
+    "FollowUpLogInvestigationRequestParam",
     "ForgeAlignmentResponse",
     "ForgejoRepoEntry",
     "ForgejoRunnerResponse",
@@ -6988,6 +7612,7 @@ __all__ = [
     "Grant",
     "Group",
     "GroupMember",
+    "GroupRef",
     "HfBucketDetail",
     "HfBucketView",
     "Harbor",
@@ -7051,6 +7676,7 @@ __all__ = [
     "HfVolumePhase",
     "HfVolumePhaseLiteral",
     "HistogramBucketDto",
+    "HoldersSummary",
     "IcebergColumnDefinition",
     "IcebergColumnDefinitionParam",
     "IcebergConnectorDataContainer",
@@ -7079,6 +7705,8 @@ __all__ = [
     "ImageSourceStatus",
     "ImageSourceSyncsPage",
     "ImapTransportConfig",
+    "ImpactKey",
+    "ImpactScope",
     "ImportApiExtraFilter",
     "ImportApiExtraFilterParam",
     "ImportColumnType",
@@ -7092,6 +7720,8 @@ __all__ = [
     "InboundEmailDestinationConfigParam",
     "InboundEmailDestinationConfigDataContainerVariant",
     "InboundEmailDestinationConfigDataContainerVariantParam",
+    "InboundEmailDestinationConfigExternalS3Variant",
+    "InboundEmailDestinationConfigExternalS3VariantParam",
     "InboundEmailDestinationConfigHarborBucketVariant",
     "InboundEmailDestinationConfigHarborBucketVariantParam",
     "InboundEmailExtractionConfig",
@@ -7111,6 +7741,25 @@ __all__ = [
     "InstanceUsageDto",
     "InternetExposureState",
     "InternetExposureStateLiteral",
+    "InvalidatedApprovalView",
+    "InvalidationReason",
+    "InvalidationReasonLiteral",
+    "InventoryCounts",
+    "InventoryFilter",
+    "InventoryFilterLiteral",
+    "InvestigationConfidence",
+    "InvestigationConfidenceLiteral",
+    "InvestigationResourceKind",
+    "InvestigationResourceKindLiteral",
+    "InvestigationSubject",
+    "InvestigationSubjectParam",
+    "InvestigationSubjectContainerAppVariant",
+    "InvestigationSubjectContainerAppVariantParam",
+    "InvestigationSubjectManagedPostgresqlVariant",
+    "InvestigationSubjectManagedPostgresqlVariantParam",
+    "InvestigationSubjectOrganizationVariant",
+    "InvestigationSubjectOrganizationVariantParam",
+    "InvestigationSubjectView",
     "InvitationDelivery",
     "InvitationDeliveryLiteral",
     "InvitationEmailStatus",
@@ -7154,6 +7803,8 @@ __all__ = [
     "LifecycleTransitionInputParam",
     "LiftAgentVerdictBody",
     "LiftAgentVerdictBodyParam",
+    "LimitSource",
+    "LimitSourceLiteral",
     "LinkForgejoCredentialRequest",
     "LinkForgejoCredentialRequestParam",
     "LinkForgejoCredentialResponse",
@@ -7182,13 +7833,34 @@ __all__ = [
     "LlmKeyLimitRateVariantParam",
     "LlmKeyLimitRequest",
     "LlmKeyLimitRequestParam",
+    "LoadCell",
     "LocalCheck",
     "LogEntryDto",
+    "LogInvestigationAction",
+    "LogInvestigationActionLiteral",
+    "LogInvestigationEvent",
+    "LogInvestigationEventMaskedTotalVariant",
+    "LogInvestigationEventReconnectVariant",
+    "LogInvestigationEventResultVariant",
+    "LogInvestigationEventRunStatusVariant",
+    "LogInvestigationEventStepFinishedVariant",
+    "LogInvestigationEventStepStartedVariant",
+    "LogInvestigationEventUserMessageVariant",
+    "LogInvestigationFeedbackRequest",
+    "LogInvestigationFeedbackRequestParam",
+    "LogInvestigationLog",
+    "LogInvestigationResponse",
+    "LogInvestigationResult",
+    "LogInvestigationResultFoundVariant",
+    "LogInvestigationResultInconclusiveVariant",
+    "LogInvestigationSummary",
     "LogLevel",
     "LogLevelLiteral",
     "LogSourceDto",
     "LogStream",
     "LogStreamLiteral",
+    "LogView",
+    "LogViewParam",
     "LogsInclude",
     "LogsIncludeLiteral",
     "LogsPartsDto",
@@ -7220,6 +7892,7 @@ __all__ = [
     "ManifestResult",
     "ManifestsAppliedLog",
     "MapBadge",
+    "MaskedCount",
     "MatchedFinding",
     "MatchingTag",
     "MatrixAutoJoinDto",
@@ -7243,6 +7916,9 @@ __all__ = [
     "MatrixPresetDtoLiteral",
     "MatrixUnencryptedRoomsDto",
     "MatrixUnencryptedRoomsDtoLiteral",
+    "McpToolCallLog",
+    "McpToolCallOutcome",
+    "McpToolCallOutcomeLiteral",
     "MedallionTier",
     "MedallionTierLiteral",
     "MessageAttachment",
@@ -7274,11 +7950,14 @@ __all__ = [
     "ModelCatalogResponse",
     "ModelConfig",
     "ModelOption",
+    "ModelOwner",
+    "ModelOwnerLiteral",
     "ModelProtocol",
     "ModelProtocolLiteral",
     "ModelResources",
     "ModelRuntime",
     "ModelRuntimeLiteral",
+    "ModelServiceClass",
     "ModelServingPhase",
     "ModelServingPhaseLiteral",
     "ModelServingResponse",
@@ -7289,6 +7968,8 @@ __all__ = [
     "MoveWorkstationPathRequest",
     "MoveWorkstationPathRequestParam",
     "MultipartPartUrl",
+    "NarrowAccessRequestBody",
+    "NarrowAccessRequestBodyParam",
     "NetworkCondition",
     "NetworkConditionLiteral",
     "NetworkDirection",
@@ -7305,6 +7986,9 @@ __all__ = [
     "NetworkProtocolLiteral",
     "NetworkVerdict",
     "NetworkVerdictLiteral",
+    "NextAction",
+    "NextActionKeepDiggingVariant",
+    "NextActionWidenWindowVariant",
     "NextflowCrdResponse",
     "NextflowCrdStatusResponse",
     "NextflowDefaultsResponse",
@@ -7359,6 +8043,10 @@ __all__ = [
     "OcrProviderConfigLocalVariantParam",
     "OcrProviderConfigMistralVariant",
     "OcrProviderConfigMistralVariantParam",
+    "OffPeakMode",
+    "OffPeakModeLiteral",
+    "OffPeakState",
+    "OffPeakWindow",
     "OntologyProposal",
     "OntologyProposalParam",
     "OpenDataCatalogResponse",
@@ -7366,6 +8054,7 @@ __all__ = [
     "OpenDataDatasetResponse",
     "OpenDataSourceConfig",
     "OpenDataSourceConfigParam",
+    "OpenRequestRefView",
     "OpenVirtualDesktopSessionResponse",
     "OptionAvailability",
     "Org",
@@ -7391,6 +8080,7 @@ __all__ = [
     "OrganizationPolicy",
     "OrganizationQuotaResponse",
     "OrganizationWorkloadView",
+    "OwnUsageCell",
     "PanelKind",
     "PanelKindLiteral",
     "PartStatus",
@@ -7438,6 +8128,8 @@ __all__ = [
     "PatchVirtualMachineCrdRequestBodyParam",
     "PatchVolumeCrdRequestBody",
     "PatchVolumeCrdRequestBodyParam",
+    "PauseReason",
+    "PauseReasonLiteral",
     "PendingPermission",
     "PendingQuestion",
     "PermissionAction",
@@ -7465,6 +8157,8 @@ __all__ = [
     "PersistenceInput",
     "PersistenceInputParam",
     "PersistenceResponse",
+    "PersonName",
+    "PersonRef",
     "PersonView",
     "PipelineDetailField",
     "PipelineDetailGroup",
@@ -7501,6 +8195,9 @@ __all__ = [
     "PlacementProductLiteral",
     "PlacementSource",
     "PlacementSourceLiteral",
+    "PlannedEffect",
+    "PlannedEffectLiteral",
+    "PlannedWrite",
     "Platform",
     "PlatformAdminActionLog",
     "PlatformRole",
@@ -7543,10 +8240,13 @@ __all__ = [
     "PreviewImageSourceRequest",
     "PreviewImageSourceRequestParam",
     "PreviewImageSourceResponse",
+    "PreviewOutcome",
+    "PreviewOutcomeLiteral",
     "PreviewPort",
     "PreviewPortsResponse",
     "PreviewPosture",
     "PreviewPostureLiteral",
+    "PrincipalRef",
     "PrincipalUsage",
     "PrincipalUsageTimePoint",
     "PriorStatus",
@@ -7561,6 +8261,7 @@ __all__ = [
     "PublicSignupPageCopy",
     "PublicSignupPageSettings",
     "PublicSignupSizeOption",
+    "PurgeLogInvestigationsResponse",
     "PutArgocdConnectionRequest",
     "PutArgocdConnectionRequestParam",
     "QueryHistoryEntry",
@@ -7584,6 +8285,7 @@ __all__ = [
     "QuotaResourceTypeLiteral",
     "QuotaStatus",
     "QuotaStatusLiteral",
+    "QuotaTemporaryRaiseRevertedLog",
     "QuotaUsageItemResponse",
     "RabbitMqPlugin",
     "RabbitMqPluginLiteral",
@@ -7676,8 +8378,11 @@ __all__ = [
     "RegisterHelmConversionRepositoryRequestParam",
     "RegisterInvitationRequest",
     "RegisterInvitationRequestParam",
+    "RegisterPerson",
     "RegisterRedTeamRepositoryRequest",
     "RegisterRedTeamRepositoryRequestParam",
+    "RegisterRoute",
+    "RegisterRouteLiteral",
     "RegistryProjectResponse",
     "RegistryProjectUsageResponse",
     "RegistryProxiesResponse",
@@ -7691,8 +8396,12 @@ __all__ = [
     "Remediation",
     "RenameTerminalRequest",
     "RenameTerminalRequestParam",
+    "RenewAccessRequestBody",
+    "RenewAccessRequestBodyParam",
     "ReplaceWorkstationScmCredentialRequest",
     "ReplaceWorkstationScmCredentialRequestParam",
+    "RequestChannel",
+    "RequestChannelLiteral",
     "RequestClosure",
     "RequestClosureLiteral",
     "RequestKind",
@@ -7709,6 +8418,10 @@ __all__ = [
     "RequestPayloadPermissionVariantParam",
     "RequestPayloadQuotaVariant",
     "RequestPayloadQuotaVariantParam",
+    "RequestPayloadRoleChangeVariant",
+    "RequestPayloadRoleChangeVariantParam",
+    "RequestPayloadServiceAccountAccessVariant",
+    "RequestPayloadServiceAccountAccessVariantParam",
     "RequestState",
     "RequestStateLiteral",
     "RescanResponse",
@@ -7730,6 +8443,7 @@ __all__ = [
     "ResourceModeLiteral",
     "ResourceOrigin",
     "ResourceOverviewResponse",
+    "ResourceRef",
     "ResourceRequirementsSpec",
     "ResourceRequirementsSpecParam",
     "ResourceSource",
@@ -7753,7 +8467,14 @@ __all__ = [
     "RightsizingSuggestionResponse",
     "RiskClass",
     "RiskClassLiteral",
+    "RiskTag",
+    "RiskTagLiteral",
     "Role",
+    "RoleChangePreview",
+    "RoleChangeRequest",
+    "RoleChangeRequestParam",
+    "RoleHolders",
+    "RoleRef",
     "RuleConditions",
     "RuleConditionsParam",
     "RuleId",
@@ -7761,6 +8482,12 @@ __all__ = [
     "RuleMatch",
     "RuleOrigin",
     "RuleOriginLiteral",
+    "RuleSummary",
+    "RuledOut",
+    "RunOutcome",
+    "RunOutcomeLiteral",
+    "RunStatus",
+    "RunStatusLiteral",
     "RunnerFlavorCatalogEntry",
     "RunnerFlavorCatalogResponse",
     "RunnerFlavorDto",
@@ -7817,6 +8544,8 @@ __all__ = [
     "ScheduleState",
     "ScheduledRunStatus",
     "ScheduledRunStatusLiteral",
+    "SchedulingPolicy",
+    "SchedulingPolicyLiteral",
     "ScmBranch",
     "ScmCredentialChangeAction",
     "ScmCredentialChangeActionLiteral",
@@ -7837,6 +8566,7 @@ __all__ = [
     "ScmSecretScope",
     "ScmSecretScopeLiteral",
     "ScmTokenVerification",
+    "ScopeBudget",
     "ScopedBucketRequest",
     "ScopedBucketRequestParam",
     "ScoredReason",
@@ -7877,16 +8607,29 @@ __all__ = [
     "SecurityResourceType",
     "SecurityResourceTypeLiteral",
     "SecuritySummaryResponse",
+    "SelectedLogLine",
+    "SelectedLogLineParam",
+    "SelfLimit",
+    "SelfLimitInput",
+    "SelfLimitInputParam",
+    "SelfLimits",
     "SenderPattern",
     "SenderPatternParam",
     "SensitivityLevel",
     "SensitivityLevelLiteral",
     "ServiceAccount",
+    "ServiceAccountAccess",
+    "ServiceAccountAccessRequest",
+    "ServiceAccountAccessRequestParam",
     "ServiceAccountAttributesResponse",
     "ServiceAccountCrdConfig",
     "ServiceAccountCredentialsAction",
     "ServiceAccountCredentialsActionLiteral",
     "ServiceAccountCredentialsIssuedLog",
+    "ServiceAccountImpact",
+    "ServiceAccountSponsor",
+    "ServiceAccountSponsorChangedLog",
+    "ServiceAccountSponsorLostLog",
     "ServiceLinkAuditEndpoint",
     "ServiceLinkAuditLog",
     "ServiceLinkKind",
@@ -7918,12 +8661,18 @@ __all__ = [
     "SetOrgSettingsBodyParam",
     "SetOrganizationLogsRetentionRequestBody",
     "SetOrganizationLogsRetentionRequestBodyParam",
+    "SetPipelineOffPeakRequest",
+    "SetPipelineOffPeakRequestParam",
     "SetPlacementDefaultRequest",
     "SetPlacementDefaultRequestParam",
     "SetRolePermissionsRequestBody",
     "SetRolePermissionsRequestBodyParam",
+    "SetSelfLimitsRequest",
+    "SetSelfLimitsRequestParam",
     "SetServiceAccountAttributesRequest",
     "SetServiceAccountAttributesRequestParam",
+    "SetServiceAccountSponsorRequest",
+    "SetServiceAccountSponsorRequestParam",
     "SetThresholdsBody",
     "SetThresholdsBodyParam",
     "SetUserAttributesRequest",
@@ -7987,6 +8736,8 @@ __all__ = [
     "SkillRegistryScopeDtoLiteral",
     "SkillResponse",
     "SkippedPreviewPort",
+    "SlotHistory",
+    "SlotUsage",
     "SortDir",
     "SortDirLiteral",
     "SourceSyncEvent",
@@ -7995,6 +8746,7 @@ __all__ = [
     "SpendBudget",
     "SpendWindow",
     "SpendWindowLiteral",
+    "SponsoredAccessRemovedLog",
     "SpreadLevel",
     "SpreadLevelLiteral",
     "SqlCopilotRepairContext",
@@ -8007,6 +8759,8 @@ __all__ = [
     "StartHelmConversionRunRequestParam",
     "StartRedTeamRunRequest",
     "StartRedTeamRunRequestParam",
+    "SteerLogInvestigationRequest",
+    "SteerLogInvestigationRequestParam",
     "StorageLimitCell",
     "StorageLimitMatrix",
     "StorageLimitScope",
@@ -8014,6 +8768,7 @@ __all__ = [
     "StorageLimits",
     "StorageZoneView",
     "StoredValidationError",
+    "SuggestedFix",
     "SupportTicketEventResponse",
     "SupportTicketMessageResponse",
     "SupportTicketResponse",
@@ -8038,6 +8793,8 @@ __all__ = [
     "SystemOneRequestParam",
     "SystemOneResponse",
     "SystemOneUsage",
+    "SystemRole",
+    "SystemRoleLiteral",
     "TableClassificationResponse",
     "TableColumnResponse",
     "TableDataProductResponse",
@@ -8049,6 +8806,8 @@ __all__ = [
     "TagReport",
     "TagResponse",
     "TagsResponse",
+    "TargetLine",
+    "TargetSummary",
     "TemplateFakerField",
     "TemporaryGrantExpiredLog",
     "TestArgocdConnectionRequest",
@@ -8073,6 +8832,9 @@ __all__ = [
     "TestOciLoginResponse",
     "TestOciLoginVerdict",
     "TestOciLoginVerdictLiteral",
+    "TestS3ConnectionRequest",
+    "TestS3ConnectionRequestParam",
+    "TestS3ConnectionResponse",
     "TicketCategory",
     "TicketCategoryLiteral",
     "TicketPriority",
@@ -8082,6 +8844,10 @@ __all__ = [
     "TimeseriesMetric",
     "TimeseriesMetricLiteral",
     "TinyQueryLimitsResponse",
+    "ToolErrorCode",
+    "ToolErrorCodeLiteral",
+    "ToolName",
+    "ToolNameLiteral",
     "ToolPermission",
     "ToolPermissionParam",
     "TopDimension",
@@ -8094,6 +8860,8 @@ __all__ = [
     "TrafficScopeLiteral",
     "TransferDashboardRequest",
     "TransferDashboardRequestParam",
+    "TriggerAt",
+    "TriggerAtLiteral",
     "TrinoCatalog",
     "TrinoConnectorDescriptorResponse",
     "TrinoInternalConfig",
@@ -8111,6 +8879,7 @@ __all__ = [
     "UnifiedCatalogResponse",
     "Unit",
     "UnitLiteral",
+    "UntrustedText",
     "UpdateAccountProfile",
     "UpdateAccountProfileParam",
     "UpdateActionTypeRequest",
@@ -8223,6 +8992,8 @@ __all__ = [
     "UserAttributesEntry",
     "UserContextResponse",
     "UserDenialCount",
+    "UserMessageKind",
+    "UserMessageKindLiteral",
     "UserWithRoles",
     "ValidationPlan",
     "Value",
@@ -8316,6 +9087,8 @@ __all__ = [
     "VulnerabilityCounts",
     "WarningSeverity",
     "WarningSeverityLiteral",
+    "WidenWindowRequest",
+    "WidenWindowRequestParam",
     "WidgetChart",
     "WidgetChartParam",
     "WidgetHealth",

@@ -20,7 +20,7 @@ type ChartEncodings struct {
 	X *string `json:"x,omitempty"`
 
 	// Columns for the y series (cartesian charts, one line/bar per column).
-	Y []string `json:"y,omitempty"`
+	Y []string `json:"y,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

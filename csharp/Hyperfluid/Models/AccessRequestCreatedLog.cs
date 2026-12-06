@@ -15,6 +15,13 @@ namespace Hyperfluid.Models;
 public sealed partial record AccessRequestCreatedLog
 {
     /// <summary>
+    /// How it reached the API: <c>console</c>, <c>cli</c> or <c>link</c>. Absent on an event
+    /// written before the channel was recorded.
+    /// </summary>
+    [JsonPropertyName("channel")]
+    public string? Channel { get; init; }
+
+    /// <summary>
     /// <c>permission</c>, <c>approval_rule_change</c>, ...
     /// </summary>
     [JsonPropertyName("kind")]
@@ -23,6 +30,12 @@ public sealed partial record AccessRequestCreatedLog
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
     public required Guid OrganizationId { get; init; }
+
+    /// <summary>
+    /// The request this one extends (a renewal); absent for a first ask.
+    /// </summary>
+    [JsonPropertyName("parent_request_id")]
+    public Guid? ParentRequestId { get; init; }
 
     /// <summary>The <c>request_id</c> property.</summary>
     [JsonPropertyName("request_id")]
@@ -59,8 +72,10 @@ public sealed partial record AccessRequestCreatedLog
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AccessRequestCreatedLog? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Channel, other.Channel)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
+        && global::Hyperfluid.Equality.Equal(ParentRequestId, other.ParentRequestId)
         && global::Hyperfluid.Equality.Equal(RequestId, other.RequestId)
         && global::Hyperfluid.Equality.Equal(RequesterId, other.RequesterId)
         && global::Hyperfluid.Equality.Equal(RequiredApprovals, other.RequiredApprovals)
@@ -72,8 +87,10 @@ public sealed partial record AccessRequestCreatedLog
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Channel));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
+        hash.Add(global::Hyperfluid.Equality.Hash(ParentRequestId));
         hash.Add(global::Hyperfluid.Equality.Hash(RequestId));
         hash.Add(global::Hyperfluid.Equality.Hash(RequesterId));
         hash.Add(global::Hyperfluid.Equality.Hash(RequiredApprovals));

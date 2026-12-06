@@ -6,7 +6,7 @@ import "encoding/json"
 
 // Remediation is the Remediation object of the Hyperfluid API.
 type Remediation struct {
-	CodeChanges []CodeChange `json:"code_changes,omitempty"`
+	CodeChanges []CodeChange `json:"code_changes,omitzero"`
 
 	Strategy string `json:"strategy"`
 

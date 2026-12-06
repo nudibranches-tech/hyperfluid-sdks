@@ -43,7 +43,8 @@ import java.util.Objects;
         defaultImpl = CopyS3SourceConfig.Unrecognized.class)
 @JsonSubTypes({
     @JsonSubTypes.Type(value = CopyS3SourceConfig.DataContainer.class, name = "data_container"),
-    @JsonSubTypes.Type(value = CopyS3SourceConfig.HarborBucket.class, name = "harbor_bucket")
+    @JsonSubTypes.Type(value = CopyS3SourceConfig.HarborBucket.class, name = "harbor_bucket"),
+    @JsonSubTypes.Type(value = CopyS3SourceConfig.ExternalS3.class, name = "external_s3")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -108,6 +109,28 @@ public abstract class CopyS3SourceConfig {
     }
 
     /**
+     * Whether this is the {@code external_s3} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isExternalS3() {
+        return this instanceof ExternalS3;
+    }
+
+    /**
+     * This value as the {@code external_s3} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ExternalS3 asExternalS3() {
+        if (this instanceof ExternalS3) {
+            return (ExternalS3) this;
+        }
+        throw new IllegalStateException("not the external_s3 variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -159,6 +182,14 @@ public abstract class CopyS3SourceConfig {
          * @return the result
          */
         R visitHarborBucket(CopyS3SourceConfigHarborBucketVariant value);
+
+        /**
+         * Visits the {@code external_s3} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitExternalS3(CopyS3SourceConfigExternalS3Variant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -333,6 +364,77 @@ public abstract class CopyS3SourceConfig {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitHarborBucket(data);
+        }
+    }
+
+    /** The {@code external_s3} variant. */
+    @JsonTypeName("external_s3")
+    public static final class ExternalS3 extends CopyS3SourceConfig {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private CopyS3SourceConfigExternalS3Variant data;
+
+        private ExternalS3() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ExternalS3(CopyS3SourceConfigExternalS3Variant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ExternalS3 of(CopyS3SourceConfigExternalS3Variant data) {
+            return new ExternalS3(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "external_s3";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public CopyS3SourceConfigExternalS3Variant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ExternalS3 that = (ExternalS3) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ExternalS3{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitExternalS3(data);
         }
     }
 

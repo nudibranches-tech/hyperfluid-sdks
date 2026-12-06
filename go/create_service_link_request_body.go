@@ -14,11 +14,11 @@ type CreateServiceLinkRequestBody struct {
 	// VM declares them under. A virtual machine target needs this or a
 	// non-empty `target_ports`: a link opens the explicit list it was created
 	// with, never every declared port and never one declared later.
-	TargetPortNames []string `json:"target_port_names,omitempty"`
+	TargetPortNames []string `json:"target_port_names,omitzero"`
 
 	// Specific target ports to open. Empty ⇒ the operator resolves the default
 	// (a ContainerApp's primary port, or a fixed-port kind's known port).
-	TargetPorts []ServiceLinkPort `json:"target_ports,omitempty"`
+	TargetPorts []ServiceLinkPort `json:"target_ports,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -10,7 +10,7 @@ type ModelServingResponse struct {
 
 	// The decision surfaces this serving exposes, as published by the
 	// operator (decision servings only; `None` otherwise).
-	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitempty"`
+	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitzero"`
 
 	// Human-readable display name
 	DisplayName string `json:"display_name"`

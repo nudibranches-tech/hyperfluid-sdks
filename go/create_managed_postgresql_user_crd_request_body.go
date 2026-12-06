@@ -12,7 +12,7 @@ type CreateManagedPostgresqlUserCrdRequestBody struct {
 	PermissionLevel *PermissionLevel `json:"permission_level,omitempty"`
 
 	// User-defined tags (DB-only).
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// Postgres role name. Lowercase letters, digits and underscores; must start
 	// with a letter or underscore. The CRD `metadata.name` is derived by

@@ -19,11 +19,11 @@ type UpdateDataDockSecuritySettingsBody struct {
 
 	ReadOnlyMode *bool `json:"read_only_mode,omitempty"`
 
-	RlsEnabledCatalogs []string `json:"rls_enabled_catalogs,omitempty"`
+	RlsEnabledCatalogs []string `json:"rls_enabled_catalogs,omitzero"`
 
-	RlsEnabledSchemas []string `json:"rls_enabled_schemas,omitempty"`
+	RlsEnabledSchemas []string `json:"rls_enabled_schemas,omitzero"`
 
-	RlsEnabledTables []string `json:"rls_enabled_tables,omitempty"`
+	RlsEnabledTables []string `json:"rls_enabled_tables,omitzero"`
 
 	RlsLabelColumn *string `json:"rls_label_column,omitempty"`
 

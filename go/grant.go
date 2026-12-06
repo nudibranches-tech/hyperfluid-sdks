@@ -19,6 +19,14 @@ type Grant struct {
 	// Optional principal-attribute condition (JSONB), echoed verbatim.
 	Condition json.RawMessage `json:"condition,omitempty"`
 
+	// When the row was written.
+	// RFC 3339 timestamp.
+	CreatedAt time.Time `json:"created_at"`
+
+	// Who wrote it: `user:<id>`, `service_account:<id>`, `request:<id>` or
+	// `system`. `None` for a row that predates the column.
+	CreatedBy *string `json:"created_by,omitempty"`
+
 	// `"allow"` | `"deny"`.
 	Effect string `json:"effect"`
 
@@ -67,11 +75,11 @@ func (v *Grant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "Grant", "effect", "id", "organization_id", "principal_id", "principal_type")
+	fields, err := objectFields(data, "Grant", "created_at", "effect", "id", "organization_id", "principal_id", "principal_type")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "condition", "effect", "expires_at", "id", "organization_id", "permission_id", "principal_id", "principal_type", "resource_uuid", "role_id", "scope_path", "source_request_id")
+	v.ExtraFields = extraFields(fields, "condition", "created_at", "created_by", "effect", "expires_at", "id", "organization_id", "permission_id", "principal_id", "principal_type", "resource_uuid", "role_id", "scope_path", "source_request_id")
 	return nil
 }
 

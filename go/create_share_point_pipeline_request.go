@@ -20,13 +20,16 @@ import (
 // renaming it would churn the OpenAPI schema, the generated console client and
 // the CLI's progenitor types for no behavioural gain.
 type CreateSharePointPipelineRequest struct {
-	// HFBucket CRD name (must be Ready)
-	BucketName string `json:"bucket_name"`
+	// HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+	// `external_destination` is required.
+	BucketName *string `json:"bucket_name,omitempty"`
 
 	Decision *DecideStepConfig `json:"decision,omitempty"`
 
 	// Optional prefix path within the destination bucket
 	DestinationPrefix *string `json:"destination_prefix,omitempty"`
+
+	ExternalDestination *ExternalS3Bucket `json:"external_destination,omitempty"`
 
 	Extraction *GDriveExtractionConfig `json:"extraction,omitempty"`
 
@@ -48,11 +51,11 @@ func (v *CreateSharePointPipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "CreateSharePointPipelineRequest", "bucket_name", "harbor_id", "pipeline", "source")
+	fields, err := objectFields(data, "CreateSharePointPipelineRequest", "harbor_id", "pipeline", "source")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "decision", "destination_prefix", "extraction", "harbor_id", "pipeline", "source")
+	v.ExtraFields = extraFields(fields, "bucket_name", "decision", "destination_prefix", "external_destination", "extraction", "harbor_id", "pipeline", "source")
 	return nil
 }
 

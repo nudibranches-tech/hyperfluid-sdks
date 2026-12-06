@@ -7,6 +7,8 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.DownloadServiceAccountResponse;
 import cloud.hyperfluid.models.ListServiceAccountsResponseData;
+import cloud.hyperfluid.models.ServiceAccountSponsor;
+import cloud.hyperfluid.models.SetServiceAccountSponsorRequest;
 
 import okhttp3.HttpUrl;
 
@@ -64,6 +66,149 @@ public final class ServiceAccounts {
      */
     public ServiceAccountsCrd crd() {
         return crd;
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @return the response body
+     */
+    public ServiceAccountSponsor retrieveSponsor(
+            final UUID organizationId, final UUID serviceAccountId) {
+        return retrieveSponsor(organizationId, serviceAccountId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ServiceAccountSponsor retrieveSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveSponsor(organizationId, serviceAccountId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ServiceAccountSponsor> exchangeRetrieveSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(serviceAccountId, "service_account_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("service-accounts")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "service_account_id",
+                                        Utils.encodePathParam(
+                                                "service_account_id",
+                                                serviceAccountId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("sponsor")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(ServiceAccountSponsor.class);
+    }
+
+    /**
+     * {@code PUT
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @param setServiceAccountSponsorRequest the request body
+     * @return the response body
+     */
+    public ServiceAccountSponsor updateSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest) {
+        return updateSponsor(
+                organizationId,
+                serviceAccountId,
+                setServiceAccountSponsorRequest,
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT
+     * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param serviceAccountId the {@code service_account_id} path parameter
+     * @param setServiceAccountSponsorRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ServiceAccountSponsor updateSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateSponsor(
+                        organizationId,
+                        serviceAccountId,
+                        setServiceAccountSponsorRequest,
+                        requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<ServiceAccountSponsor> exchangeUpdateSponsor(
+            final UUID organizationId,
+            final UUID serviceAccountId,
+            final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(serviceAccountId, "service_account_id");
+        Objects.requireNonNull(setServiceAccountSponsorRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("service-accounts")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "service_account_id",
+                                        Utils.encodePathParam(
+                                                "service_account_id",
+                                                serviceAccountId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("sponsor")
+                        .build();
+        return client.call("PUT", url)
+                .json(setServiceAccountSponsorRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "422")
+                .options(requestOptions)
+                .returning(ServiceAccountSponsor.class);
     }
 
     /**
@@ -224,6 +369,81 @@ public final class ServiceAccounts {
          */
         public ServiceAccountsCrd.WithRawResponse crd() {
             return ServiceAccounts.this.crd.withRawResponse();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ServiceAccountSponsor> retrieveSponsor(
+                final UUID organizationId, final UUID serviceAccountId) {
+            return retrieveSponsor(organizationId, serviceAccountId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ServiceAccountSponsor> retrieveSponsor(
+                final UUID organizationId,
+                final UUID serviceAccountId,
+                final RequestOptions requestOptions) {
+            return ServiceAccounts.this
+                    .exchangeRetrieveSponsor(organizationId, serviceAccountId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code PUT
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @param setServiceAccountSponsorRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<ServiceAccountSponsor> updateSponsor(
+                final UUID organizationId,
+                final UUID serviceAccountId,
+                final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest) {
+            return updateSponsor(
+                    organizationId,
+                    serviceAccountId,
+                    setServiceAccountSponsorRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT
+         * /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param serviceAccountId the {@code service_account_id} path parameter
+         * @param setServiceAccountSponsorRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ServiceAccountSponsor> updateSponsor(
+                final UUID organizationId,
+                final UUID serviceAccountId,
+                final SetServiceAccountSponsorRequest setServiceAccountSponsorRequest,
+                final RequestOptions requestOptions) {
+            return ServiceAccounts.this
+                    .exchangeUpdateSponsor(
+                            organizationId,
+                            serviceAccountId,
+                            setServiceAccountSponsorRequest,
+                            requestOptions)
+                    .sendRaw();
         }
 
         /**

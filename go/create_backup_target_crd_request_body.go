@@ -25,7 +25,7 @@ type CreateBackupTargetCrdRequestBody struct {
 	Source BackupTargetSourceRequest `json:"source"`
 
 	// User-defined tags (DB-only, not stored in CRD)
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

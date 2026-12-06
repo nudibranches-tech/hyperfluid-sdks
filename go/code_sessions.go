@@ -353,6 +353,24 @@ func (a *CodeSessions) PullRequest(ctx context.Context, organizationID uuid.UUID
 	return &out, nil
 }
 
+// ListResources sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources.
+func (a *CodeSessions) ListResources(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, opts ...RequestOption) (*CodeSessionResources, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("session_id", sessionID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	var out CodeSessionResources
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // Retry sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry.
 func (a *CodeSessions) Retry(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, sessionID uuid.UUID, opts ...RequestOption) (*CodeSessionResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry", opts)

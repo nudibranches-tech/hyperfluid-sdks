@@ -46,6 +46,26 @@ async fn enable_sql_engine() {
 }
 
 #[tokio::test]
+async fn list_organization_environments_directory() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"[{"name":"sample","slug":"sample"}]"#,
+    );
+    client
+        .harbors()
+        .list_organization_environments_directory(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/environments/directory"]
+    );
+}
+
+#[tokio::test]
 async fn list() {
     let (client, requests) = mock(
         200,
@@ -64,6 +84,35 @@ async fn list() {
         *requests.lock().unwrap(),
         ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors"]
     );
+}
+
+#[tokio::test]
+async fn retrieve_governance() {
+    let (client, requests) = mock(200, Some("application/json"), r#"{"discoverable":true}"#);
+    client
+        .harbors()
+        .retrieve_governance(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance"]);
+}
+
+#[tokio::test]
+async fn update_governance() {
+    let (client, requests) = mock(200, Some("application/json"), r#"{"discoverable":true}"#);
+    client
+        .harbors()
+        .update_governance(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            decode::<hyperfluid::models::EnvironmentGovernance>(r#"{"discoverable":true}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/governance"]);
 }
 
 #[tokio::test]

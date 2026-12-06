@@ -10,7 +10,7 @@ type CreateAirflowCrdRequestBody struct {
 	// `AIRFLOW__SECTION__KEY`). Platform-owned keys — executor, auth,
 	// execution API, database, remote logging, secrets backend — are refused
 	// with a 400 listing them.
-	Config map[string]string `json:"config,omitempty"`
+	Config map[string]string `json:"config,omitzero"`
 
 	// Name of an existing bucket (in the Harbor namespace) to use for DAG
 	// delivery. When omitted, the operator provisions a dedicated HFBucket
@@ -40,7 +40,7 @@ type CreateAirflowCrdRequestBody struct {
 	SleepMode *bool `json:"sleep_mode,omitempty"`
 
 	// User-defined tags (DB-only, not stored in the CRD).
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// `count/pods` ceiling for the environment's task namespace. Omitted or
 	// `0` leaves the platform default in charge (nothing is persisted).

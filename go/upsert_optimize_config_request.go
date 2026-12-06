@@ -13,13 +13,13 @@ type UpsertOptimizeConfigRequest struct {
 
 	CompactFilesSizeThreshold *string `json:"compact_files_size_threshold,omitempty"`
 
-	ExcludePatterns []string `json:"exclude_patterns,omitempty"`
+	ExcludePatterns []string `json:"exclude_patterns,omitzero"`
 
 	ExpireSnapshotsEnabled *bool `json:"expire_snapshots_enabled,omitempty"`
 
 	ExpireSnapshotsRetention *string `json:"expire_snapshots_retention,omitempty"`
 
-	IncludePatterns []string `json:"include_patterns,omitempty"`
+	IncludePatterns []string `json:"include_patterns,omitzero"`
 
 	MaxDurationMinutes *int32 `json:"max_duration_minutes,omitempty"`
 

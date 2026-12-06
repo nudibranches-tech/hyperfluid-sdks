@@ -9,7 +9,7 @@ type CreateCodeSessionRequest struct {
 	// opencode agent (`build`, `plan`…).
 	Agent *string `json:"agent,omitempty"`
 
-	Attachments []MessageAttachment `json:"attachments,omitempty"`
+	Attachments []MessageAttachment `json:"attachments,omitzero"`
 
 	// One of the model's `efforts`.
 	Effort *string `json:"effort,omitempty"`
@@ -30,7 +30,7 @@ type CreateCodeSessionRequest struct {
 
 	// At most 10, on any hosts; empty = a scratch sandbox with an empty
 	// workspace. The first is the primary one.
-	Repositories []CodeRepositoryInput `json:"repositories,omitempty"`
+	Repositories []CodeRepositoryInput `json:"repositories,omitzero"`
 
 	Visibility *CodeVisibilityDto `json:"visibility,omitempty"`
 

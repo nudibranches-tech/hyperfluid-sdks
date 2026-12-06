@@ -40,8 +40,14 @@ public readonly partial record struct HelmConversionRunFailureReason(string Valu
     /// <summary><c>model_unresolved</c></summary>
     public static HelmConversionRunFailureReason ModelUnresolved { get; } = new("model_unresolved");
 
+    /// <summary><c>model_refused</c></summary>
+    public static HelmConversionRunFailureReason ModelRefused { get; } = new("model_refused");
+
     /// <summary><c>inference_key_unreadable</c></summary>
     public static HelmConversionRunFailureReason InferenceKeyUnreadable { get; } = new("inference_key_unreadable");
+
+    /// <summary><c>key_mint_failed</c></summary>
+    public static HelmConversionRunFailureReason KeyMintFailed { get; } = new("key_mint_failed");
 
     /// <summary><c>policy_apply_failed</c></summary>
     public static HelmConversionRunFailureReason PolicyApplyFailed { get; } = new("policy_apply_failed");
@@ -85,7 +91,9 @@ public readonly partial record struct HelmConversionRunFailureReason(string Valu
                 or "chart_dependencies_missing"
                 or "render_failed"
                 or "model_unresolved"
+                or "model_refused"
                 or "inference_key_unreadable"
+                or "key_mint_failed"
                 or "policy_apply_failed"
                 or "engine_failed"
                 or "token_budget_exhausted"
@@ -127,8 +135,14 @@ public readonly partial record struct HelmConversionRunFailureReason(string Valu
         /// <summary><c>model_unresolved</c></summary>
         public const string ModelUnresolved = "model_unresolved";
 
+        /// <summary><c>model_refused</c></summary>
+        public const string ModelRefused = "model_refused";
+
         /// <summary><c>inference_key_unreadable</c></summary>
         public const string InferenceKeyUnreadable = "inference_key_unreadable";
+
+        /// <summary><c>key_mint_failed</c></summary>
+        public const string KeyMintFailed = "key_mint_failed";
 
         /// <summary><c>policy_apply_failed</c></summary>
         public const string PolicyApplyFailed = "policy_apply_failed";

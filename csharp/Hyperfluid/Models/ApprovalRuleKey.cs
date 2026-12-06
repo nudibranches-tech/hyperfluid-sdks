@@ -28,8 +28,12 @@ public readonly partial record struct ApprovalRuleKey(string Value) : IStringEnu
     /// <summary><c>llm_key_limit</c></summary>
     public static ApprovalRuleKey LlmKeyLimit { get; } = new("llm_key_limit");
 
+    /// <summary><c>service_account</c></summary>
+    public static ApprovalRuleKey ServiceAccount { get; } = new("service_account");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "permission" or "permission_sensitive" or "feature" or "quota" or "llm_key_limit";
+    public bool IsKnown =>
+        Value is "permission" or "permission_sensitive" or "feature" or "quota" or "llm_key_limit" or "service_account";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -48,6 +52,9 @@ public readonly partial record struct ApprovalRuleKey(string Value) : IStringEnu
 
         /// <summary><c>llm_key_limit</c></summary>
         public const string LlmKeyLimit = "llm_key_limit";
+
+        /// <summary><c>service_account</c></summary>
+        public const string ServiceAccount = "service_account";
     }
 
     static ApprovalRuleKey IStringEnum<ApprovalRuleKey>.FromValue(string value) => new(value);

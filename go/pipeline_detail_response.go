@@ -28,6 +28,8 @@ type PipelineDetailResponse struct {
 
 	Name string `json:"name"`
 
+	OffPeak *OffPeakMode `json:"off_peak,omitempty"`
+
 	// Cron expression for scheduled pipelines, or "one_off" for one-time runs.
 	Schedule string `json:"schedule"`
 
@@ -52,7 +54,7 @@ func (v *PipelineDetailResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "destination_prefix", "groups", "harbor_id", "id", "name", "schedule", "status", "suspended", "type")
+	v.ExtraFields = extraFields(fields, "created_at", "destination_prefix", "groups", "harbor_id", "id", "name", "off_peak", "schedule", "status", "suspended", "type")
 	return nil
 }
 

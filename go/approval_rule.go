@@ -13,6 +13,16 @@ type ApprovalRule struct {
 
 	Key ApprovalRuleKey `json:"key"`
 
+	// The count is the one the organization had before two approvers became
+	// the default for sensitive access, and it never chose it.
+	LegacyDefault bool `json:"legacy_default"`
+
+	// The fewest approvers the platform team asks of every organization for
+	// this key; absent when the key has no floor.
+	PlatformFloor *int32 `json:"platform_floor,omitempty"`
+
+	// What applies: the organization's rule (or the built-in count), raised
+	// to the platform floor when there is one.
 	RequiredApprovals int32 `json:"required_approvals"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -26,11 +36,11 @@ func (v *ApprovalRule) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ApprovalRule", "is_default", "key", "required_approvals")
+	fields, err := objectFields(data, "ApprovalRule", "is_default", "key", "legacy_default", "required_approvals")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "is_default", "key", "required_approvals")
+	v.ExtraFields = extraFields(fields, "is_default", "key", "legacy_default", "platform_floor", "required_approvals")
 	return nil
 }
 

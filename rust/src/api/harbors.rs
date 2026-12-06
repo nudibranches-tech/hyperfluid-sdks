@@ -194,6 +194,24 @@ impl Harbors {
         .json(&self.cfg)
     }
 
+    /// `GET /api/v1/organizations/{organization_id}/environments/directory`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn list_organization_environments_directory(
+        &self,
+        organization_id: uuid::Uuid,
+    ) -> crate::api::Call<Vec<crate::models::EnvironmentDirectoryEntry>> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/environments/directory",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// Lists the harbors the caller may read: all of them with an org-wide
     /// `harbor:read`, otherwise only those a harbor-scoped grant reaches.
     ///
@@ -223,6 +241,48 @@ impl Harbors {
         .with_optional_query_param("slug", slug)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_governance(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::EnvironmentGovernance> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn update_governance(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        environment_governance: crate::models::EnvironmentGovernance,
+    ) -> crate::api::Call<crate::models::EnvironmentGovernance> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_body_param(environment_governance)
         .with_options(&self.options)
         .json(&self.cfg)
     }

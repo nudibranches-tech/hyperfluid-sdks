@@ -8,7 +8,11 @@ import { decodeObject, decodeString } from "../decode.js";
 export interface AccessRequestRetriedLog {
   organizationId: string;
   requestId: string;
-  /** `users.id` of the approver who retried it. */
+  /**
+   * `users.id` of the approver who retried it; for a platform administrator,
+   * their Keycloak subject (the platform realm has no `users` row), nil only
+   * when the subject is not a UUID.
+   */
   retriedBy: string;
 }
 

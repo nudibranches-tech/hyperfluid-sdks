@@ -5,11 +5,14 @@ package hyperfluid
 import "encoding/json"
 
 // CreateSftpAccountRequest is the CreateSftpAccountRequest object of the Hyperfluid API.
+//
+// Unknown fields are refused: a misspelt `allowed_source_cidrs` would
+// otherwise create an unrestricted account.
 type CreateSftpAccountRequest struct {
 	Access SftpAccess `json:"access"`
 
 	// Absent: no restriction. `[]`: no source allowed.
-	AllowedSourceCidrs []string `json:"allowed_source_cidrs,omitempty"`
+	AllowedSourceCidrs []string `json:"allowed_source_cidrs,omitzero"`
 
 	// At least one.
 	AuthorizedKeys RequiredSlice[SftpKeyInput] `json:"authorized_keys"`

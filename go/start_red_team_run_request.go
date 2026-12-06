@@ -31,7 +31,7 @@ type StartRedTeamRunRequest struct {
 
 	RepositoryID uuid.UUID `json:"repository_id"`
 
-	ScopePaths []string `json:"scope_paths,omitempty"`
+	ScopePaths []string `json:"scope_paths,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

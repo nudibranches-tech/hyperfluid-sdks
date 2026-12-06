@@ -9,7 +9,7 @@ type UpdateCodeSessionRequest struct {
 	// Repositories to add, validated as on create (10 in all at most, each
 	// with a credential serving its host). The sandbox clones them when it
 	// next starts, between turns; `repositories[].cloned` reports it.
-	AddRepositories []CodeRepositoryInput `json:"add_repositories,omitempty"`
+	AddRepositories []CodeRepositoryInput `json:"add_repositories,omitzero"`
 
 	PermissionMode *Nullable[CodePermissionModeDto] `json:"permission_mode,omitempty"`
 

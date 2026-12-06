@@ -317,6 +317,23 @@ public interface ICodeSessionsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="sessionId">The <c>session_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<CodeSessionResources> ListResourcesAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid sessionId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/retry</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -588,6 +605,20 @@ public interface ICodeSessionsApiWithRawResponse
         Guid harborId,
         Guid sessionId,
         CodePullRequestRequest codePullRequestRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ICodeSessionsApi.ListResourcesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="sessionId">The <c>session_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<CodeSessionResources>> ListResourcesAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid sessionId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -900,6 +931,21 @@ public sealed partial class CodeSessionsApi : ICodeSessionsApi
                 requestOptions,
                 cancellationToken
             )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<CodeSessionResources> ListResourcesAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid sessionId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListResourcesAsync(organizationId, harborId, sessionId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -1746,6 +1792,55 @@ public sealed class CodeSessionsApiWithRawResponse : ICodeSessionsApiWithRawResp
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.CodePullRequestResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<CodeSessionResources>> ListResourcesAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid sessionId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var sessionIdSegment = ApiRequest.EncodePathParam(
+            "session_id",
+            sessionId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/code/sessions/{sessionIdSegment}/resources",
+            "code_sessions.list_resources"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.CodeSessionResources,
             requestOptions,
             cancellationToken
         );

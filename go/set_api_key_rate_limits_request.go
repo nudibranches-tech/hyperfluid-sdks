@@ -10,10 +10,30 @@ import "encoding/json"
 // absent (or null) axis CLEARS that ceiling, because clearing one is exactly
 // the operation an admin performs to loosen a limit and a merge patch would
 // read it as "leave it alone" (the same rule ADR-0039 applies to policies).
+//
+// The LLM token budget fields (ADR-0084) behave the other way round: omitted
+// is KEPT, so a client that predates them cannot wipe a budget by saving a
+// rate limit, and an explicit `null` clears a budget or the lane.
 type SetAPIKeyRateLimitsRequest struct {
+	// The lane (`interactive` or `batch`) the key's calls take when the call
+	// names none. Omitted: kept; `null`: cleared.
+	DefaultLane *string `json:"default_lane,omitempty"`
+
 	MaxLlmRpm *int32 `json:"max_llm_rpm,omitempty"`
 
 	MaxLlmTpm *int64 `json:"max_llm_tpm,omitempty"`
+
+	// Tokens this key may count per calendar month. Same rules as
+	// `slot_tokens`.
+	MonthTokens *int64 `json:"month_tokens,omitempty"`
+
+	// Refuse the key outside the off-peak windows. Omitted: kept.
+	OffPeakOnly *bool `json:"off_peak_only,omitempty"`
+
+	// Tokens this key may count per 2h slot, stored as the organization's own
+	// `api_key` budget. Positive and not above the contract. Omitted: kept;
+	// `null`: removed.
+	SlotTokens *int64 `json:"slot_tokens,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -30,7 +50,7 @@ func (v *SetAPIKeyRateLimitsRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "max_llm_rpm", "max_llm_tpm")
+	v.ExtraFields = extraFields(fields, "default_lane", "max_llm_rpm", "max_llm_tpm", "month_tokens", "off_peak_only", "slot_tokens")
 	return nil
 }
 

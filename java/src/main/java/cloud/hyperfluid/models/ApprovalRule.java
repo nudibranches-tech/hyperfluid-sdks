@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -16,6 +17,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * A rule as an organization sees it.
@@ -35,6 +37,13 @@ public final class ApprovalRule {
     @JsonProperty("key")
     private ApprovalRuleKey key;
 
+    @JsonProperty("legacy_default")
+    private Boolean legacyDefault;
+
+    @JsonProperty("platform_floor")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> platformFloor = JsonField.missing();
+
     @JsonProperty("required_approvals")
     private Integer requiredApprovals;
 
@@ -45,6 +54,8 @@ public final class ApprovalRule {
     private ApprovalRule(Builder builder) {
         this.isDefault = builder.isDefault;
         this.key = builder.key;
+        this.legacyDefault = builder.legacyDefault;
+        this.platformFloor = builder.platformFloor;
         this.requiredApprovals = builder.requiredApprovals;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -67,6 +78,8 @@ public final class ApprovalRule {
         Builder builder = new Builder();
         builder.isDefault = isDefault;
         builder.key = key;
+        builder.legacyDefault = legacyDefault;
+        builder.platformFloor = platformFloor;
         builder.requiredApprovals = requiredApprovals;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -91,7 +104,28 @@ public final class ApprovalRule {
     }
 
     /**
-     * The {@code required_approvals} property.
+     * The count is the one the organization had before two approvers became the default for
+     * sensitive access, and it never chose it.
+     *
+     * @return the value, never null
+     */
+    public Boolean legacyDefault() {
+        return Utils.required(legacyDefault, "legacy_default");
+    }
+
+    /**
+     * The fewest approvers the platform team asks of every organization for this key; absent when
+     * the key has no floor.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> platformFloor() {
+        return platformFloor.asOptional();
+    }
+
+    /**
+     * What applies: the organization's rule (or the built-in count), raised to the platform floor
+     * when there is one.
      *
      * @return the value, never null
      */
@@ -129,13 +163,21 @@ public final class ApprovalRule {
         ApprovalRule that = (ApprovalRule) o;
         return Objects.equals(isDefault, that.isDefault)
                 && Objects.equals(key, that.key)
+                && Objects.equals(legacyDefault, that.legacyDefault)
+                && Objects.equals(platformFloor, that.platformFloor)
                 && Objects.equals(requiredApprovals, that.requiredApprovals)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(isDefault, key, requiredApprovals, additionalProperties);
+        return Objects.hash(
+                isDefault,
+                key,
+                legacyDefault,
+                platformFloor,
+                requiredApprovals,
+                additionalProperties);
     }
 
     @Override
@@ -145,6 +187,10 @@ public final class ApprovalRule {
                 + isDefault
                 + ", key="
                 + key
+                + ", legacyDefault="
+                + legacyDefault
+                + ", platformFloor="
+                + platformFloor
                 + ", requiredApprovals="
                 + requiredApprovals
                 + ", additionalProperties="
@@ -156,6 +202,8 @@ public final class ApprovalRule {
     public static final class Builder {
         private Boolean isDefault;
         private ApprovalRuleKey key;
+        private Boolean legacyDefault;
+        private JsonField<Integer> platformFloor = JsonField.missing();
         private Integer requiredApprovals;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -184,7 +232,32 @@ public final class ApprovalRule {
         }
 
         /**
-         * The {@code required_approvals} property.
+         * The count is the one the organization had before two approvers became the default for
+         * sensitive access, and it never chose it.
+         *
+         * @param legacyDefault the value
+         * @return this builder
+         */
+        public Builder legacyDefault(Boolean legacyDefault) {
+            this.legacyDefault = legacyDefault;
+            return this;
+        }
+
+        /**
+         * The fewest approvers the platform team asks of every organization for this key; absent
+         * when the key has no floor.
+         *
+         * @param platformFloor the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder platformFloor(Integer platformFloor) {
+            this.platformFloor = JsonField.ofNullable(platformFloor);
+            return this;
+        }
+
+        /**
+         * What applies: the organization's rule (or the built-in count), raised to the platform
+         * floor when there is one.
          *
          * @param requiredApprovals the value
          * @return this builder
@@ -237,6 +310,7 @@ public final class ApprovalRule {
         public ApprovalRule build() {
             Utils.checkRequired(isDefault, "is_default");
             Utils.checkRequired(key, "key");
+            Utils.checkRequired(legacyDefault, "legacy_default");
             Utils.checkRequired(requiredApprovals, "required_approvals");
             return new ApprovalRule(this);
         }

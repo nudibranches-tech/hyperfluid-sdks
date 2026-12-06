@@ -17,7 +17,9 @@ class HelmConversionRunFailureReason(StrEnum):
     CHART_DEPENDENCIES_MISSING = "chart_dependencies_missing"
     RENDER_FAILED = "render_failed"
     MODEL_UNRESOLVED = "model_unresolved"
+    MODEL_REFUSED = "model_refused"
     INFERENCE_KEY_UNREADABLE = "inference_key_unreadable"
+    KEY_MINT_FAILED = "key_mint_failed"
     POLICY_APPLY_FAILED = "policy_apply_failed"
     ENGINE_FAILED = "engine_failed"
     TOKEN_BUDGET_EXHAUSTED = "token_budget_exhausted"
@@ -40,7 +42,9 @@ HelmConversionRunFailureReasonLiteral: t.TypeAlias = t.Literal[
     "chart_dependencies_missing",
     "render_failed",
     "model_unresolved",
+    "model_refused",
     "inference_key_unreadable",
+    "key_mint_failed",
     "policy_apply_failed",
     "engine_failed",
     "token_budget_exhausted",

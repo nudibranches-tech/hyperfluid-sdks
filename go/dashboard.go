@@ -41,7 +41,7 @@ type Dashboard struct {
 	UpdatedAt time.Time `json:"updated_at"`
 
 	// Dashboard-level filters (issue #2948).
-	Variables []DashboardVariable `json:"variables,omitempty"`
+	Variables []DashboardVariable `json:"variables,omitzero"`
 
 	Widgets RequiredSlice[DashboardWidget] `json:"widgets"`
 

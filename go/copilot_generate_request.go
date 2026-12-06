@@ -17,10 +17,10 @@ type CopilotGenerateRequest struct {
 
 	// Titles of widgets already on the dashboard, so the copilot avoids
 	// duplicates and builds complementary ones (issue #2955).
-	ExistingWidgetTitles []string `json:"existing_widget_titles,omitempty"`
+	ExistingWidgetTitles []string `json:"existing_widget_titles,omitzero"`
 
 	// Prior conversation turns for context (issue #2955). Bounded server-side.
-	History []CopilotTurn `json:"history,omitempty"`
+	History []CopilotTurn `json:"history,omitzero"`
 
 	// Model override; defaults to the platform's generation model.
 	Model *string `json:"model,omitempty"`

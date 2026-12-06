@@ -1,6 +1,8 @@
 // this file is @generated
 use super::{sftp_access::SftpAccess, sftp_key_input::SftpKeyInput};
 
+/// Unknown fields are refused: a misspelt `allowed_source_cidrs` would
+/// otherwise create an unrestricted account.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CreateSftpAccountRequest {
     pub access: SftpAccess,

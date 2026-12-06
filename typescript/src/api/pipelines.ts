@@ -29,6 +29,10 @@ import {
   RefreshCredentialsSummarySerializer,
 } from "../models/refreshCredentialsSummary.js";
 import {
+  type SetPipelineOffPeakRequest,
+  SetPipelineOffPeakRequestSerializer,
+} from "../models/setPipelineOffPeakRequest.js";
+import {
   type TestImapConnectionRequest,
   TestImapConnectionRequestSerializer,
 } from "../models/testImapConnectionRequest.js";
@@ -36,6 +40,15 @@ import {
   type TestImapConnectionResponse,
   TestImapConnectionResponseSerializer,
 } from "../models/testImapConnectionResponse.js";
+import {
+  type TestS3ConnectionRequest,
+  TestS3ConnectionRequestSerializer,
+} from "../models/testS3ConnectionRequest.js";
+import {
+  type TestS3ConnectionResponse,
+  TestS3ConnectionResponseSerializer,
+} from "../models/testS3ConnectionResponse.js";
+import type { TriggerAt } from "../models/triggerAt.js";
 import {
   type UpdatePipelineConfigRequest,
   UpdatePipelineConfigRequestSerializer,
@@ -89,6 +102,16 @@ export interface PipelinesCountPipelineRefsOptions {
   locked?: boolean | undefined;
   updatedAtBefore?: Date | undefined;
   updatedAtAfter?: Date | undefined;
+}
+
+/** The query and header parameters of `trigger`. */
+export interface PipelinesTriggerOptions {
+  /**
+   * `now` (the default) starts the run at once; `offpeak` starts it at the
+   * beginning of the next off-peak window, or at once when a window is open
+   * or the platform has no off-peak calendar in force.
+   */
+  at?: TriggerAt | undefined;
 }
 
 /** The query and header parameters of `listRefsList`. */
@@ -190,6 +213,26 @@ export class Pipelines {
     );
   }
 
+  /** `POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection`. */
+  public testS3Connection(
+    organizationId: string,
+    testS3ConnectionRequest: TestS3ConnectionRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<TestS3ConnectionResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/pipelines/test-s3-connection"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(TestS3ConnectionRequestSerializer.serialize(testS3ConnectionRequest));
+    return request.send(
+      this.requestCtx,
+      TestS3ConnectionResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
   /** `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}`. */
   public retrieve(
     organizationId: string,
@@ -265,6 +308,33 @@ export class Pipelines {
     request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
     request.setBody(
       UpdatePipelineConfigRequestSerializer.serialize(updatePipelineConfigRequest)
+    );
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /**
+   * Restrict a pipeline to the platform's off-peak windows, or lift the
+   * restriction (ADR-0084 D17).
+   *
+   * A separate route rather than a field of the pipeline PATCH: that body is
+   * applied as stated, so an omitted field there means "automatic", and a
+   * client that only suspends a pipeline must not clear this setting.
+   */
+  public updateOffPeak(
+    organizationId: string,
+    pipelineId: string,
+    setPipelineOffPeakRequest: SetPipelineOffPeakRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
+    request.setBody(
+      SetPipelineOffPeakRequestSerializer.serialize(setPipelineOffPeakRequest)
     );
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
@@ -361,6 +431,7 @@ export class Pipelines {
   public trigger(
     organizationId: string,
     pipelineId: string,
+    options?: PipelinesTriggerOptions,
     requestOptions?: RequestOptions
   ): APIPromise<void> {
     const request = new HyperfluidRequest(
@@ -370,6 +441,7 @@ export class Pipelines {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
+    request.setQueryParam("at", options?.at);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 

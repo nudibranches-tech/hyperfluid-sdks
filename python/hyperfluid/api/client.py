@@ -599,6 +599,18 @@ if t.TYPE_CHECKING:
         LlmCredits,
         LlmCreditsWithRawResponse,
     )
+    from .llm_token_budgets import (
+        AsyncLlmTokenBudgets,
+        AsyncLlmTokenBudgetsWithRawResponse,
+        LlmTokenBudgets,
+        LlmTokenBudgetsWithRawResponse,
+    )
+    from .log_investigations import (
+        AsyncLogInvestigations,
+        AsyncLogInvestigationsWithRawResponse,
+        LogInvestigations,
+        LogInvestigationsWithRawResponse,
+    )
     from .managed_postgre_sq_ls import (
         AsyncManagedPostgreSqLs,
         AsyncManagedPostgreSqLsWithRawResponse,
@@ -1820,6 +1832,20 @@ class Hyperfluid:
         from .llm_credits import LlmCredits
 
         return LlmCredits(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def llm_token_budgets(self) -> LlmTokenBudgets:
+        """The llm token budgets API."""
+        from .llm_token_budgets import LlmTokenBudgets
+
+        return LlmTokenBudgets(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def log_investigations(self) -> LogInvestigations:
+        """The log investigations API."""
+        from .log_investigations import LogInvestigations
+
+        return LogInvestigations(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def managed_postgre_sq_ls(self) -> ManagedPostgreSqLs:
@@ -3053,6 +3079,20 @@ class HyperfluidWithRawResponse:
         from .llm_credits import LlmCreditsWithRawResponse
 
         return LlmCreditsWithRawResponse(self._client.llm_credits)
+
+    @property
+    def llm_token_budgets(self) -> LlmTokenBudgetsWithRawResponse:
+        """The llm token budgets API."""
+        from .llm_token_budgets import LlmTokenBudgetsWithRawResponse
+
+        return LlmTokenBudgetsWithRawResponse(self._client.llm_token_budgets)
+
+    @property
+    def log_investigations(self) -> LogInvestigationsWithRawResponse:
+        """The log investigations API."""
+        from .log_investigations import LogInvestigationsWithRawResponse
+
+        return LogInvestigationsWithRawResponse(self._client.log_investigations)
 
     @property
     def managed_postgre_sq_ls(self) -> ManagedPostgreSqLsWithRawResponse:
@@ -4350,6 +4390,20 @@ class AsyncHyperfluid:
         return AsyncLlmCredits(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def llm_token_budgets(self) -> AsyncLlmTokenBudgets:
+        """The llm token budgets API."""
+        from .llm_token_budgets import AsyncLlmTokenBudgets
+
+        return AsyncLlmTokenBudgets(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def log_investigations(self) -> AsyncLogInvestigations:
+        """The log investigations API."""
+        from .log_investigations import AsyncLogInvestigations
+
+        return AsyncLogInvestigations(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def managed_postgre_sq_ls(self) -> AsyncManagedPostgreSqLs:
         """The managed postgre sq ls API."""
         from .managed_postgre_sq_ls import AsyncManagedPostgreSqLs
@@ -5611,6 +5665,20 @@ class AsyncHyperfluidWithRawResponse:
         from .llm_credits import AsyncLlmCreditsWithRawResponse
 
         return AsyncLlmCreditsWithRawResponse(self._client.llm_credits)
+
+    @property
+    def llm_token_budgets(self) -> AsyncLlmTokenBudgetsWithRawResponse:
+        """The llm token budgets API."""
+        from .llm_token_budgets import AsyncLlmTokenBudgetsWithRawResponse
+
+        return AsyncLlmTokenBudgetsWithRawResponse(self._client.llm_token_budgets)
+
+    @property
+    def log_investigations(self) -> AsyncLogInvestigationsWithRawResponse:
+        """The log investigations API."""
+        from .log_investigations import AsyncLogInvestigationsWithRawResponse
+
+        return AsyncLogInvestigationsWithRawResponse(self._client.log_investigations)
 
     @property
     def managed_postgre_sq_ls(self) -> AsyncManagedPostgreSqLsWithRawResponse:

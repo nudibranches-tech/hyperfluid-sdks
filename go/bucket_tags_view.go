@@ -12,14 +12,14 @@ type BucketTagsView struct {
 	// The tags the backend holds, as the operator last read them back, the
 	// platform's ownership tag left out. Absent: not read back yet, or the
 	// backend cannot say.
-	Applied []BucketTagInput `json:"applied,omitempty"`
+	Applied []BucketTagInput `json:"applied,omitzero"`
 
 	// Whether Hyperfluid manages the bucket's tags (the spec holds them).
 	Managed bool `json:"managed"`
 
 	// The tags the bucket's spec asks for. Absent: Hyperfluid does not
 	// manage the bucket's tags (any it holds were set outside Hyperfluid).
-	Wanted []BucketTagInput `json:"wanted,omitempty"`
+	Wanted []BucketTagInput `json:"wanted,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

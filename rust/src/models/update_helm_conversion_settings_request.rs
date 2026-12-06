@@ -1,16 +1,20 @@
 // this file is @generated
 use super::helm_conversion_inference_key_kind::HelmConversionInferenceKeyKind;
 
-/// `PUT /settings`. The key and its kind go together: both or neither.
+/// `PUT /settings`. A key and its kind go together: both or neither. A
+/// Hyperfluid model (`hyperfluidModel`) is the one kind that names no secret,
+/// and needs a `model`.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateHelmConversionSettingsRequest {
     pub inference_key_kind: Option<Option<HelmConversionInferenceKeyKind>>,
 
     /// An organization-scoped plaintext secret holding the environment's key
-    /// for the engine's provider.
+    /// for the engine's provider. Absent for a Hyperfluid model.
     pub inference_key_secret_id: Option<Option<uuid::Uuid>>,
 
-    /// The model runs use; absent: the platform default.
+    /// The model runs use; absent: the platform default for an OpenRouter
+    /// key. For a Hyperfluid model, the gateway model's reference
+    /// (`sapience:shared/<name>` or `sapience:flavor/<name>`), required.
     pub model: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.

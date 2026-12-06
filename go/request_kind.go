@@ -10,11 +10,13 @@ type RequestKind string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	RequestKindPermission         RequestKind = "permission"
-	RequestKindFeature            RequestKind = "feature"
-	RequestKindQuota              RequestKind = "quota"
-	RequestKindLlmKeyLimit        RequestKind = "llm_key_limit"
-	RequestKindApprovalRuleChange RequestKind = "approval_rule_change"
+	RequestKindPermission           RequestKind = "permission"
+	RequestKindFeature              RequestKind = "feature"
+	RequestKindQuota                RequestKind = "quota"
+	RequestKindLlmKeyLimit          RequestKind = "llm_key_limit"
+	RequestKindApprovalRuleChange   RequestKind = "approval_rule_change"
+	RequestKindRoleChange           RequestKind = "role_change"
+	RequestKindServiceAccountAccess RequestKind = "service_account_access"
 )
 
 // AllRequestKindValues lists every RequestKind value known to this SDK version.
@@ -24,6 +26,8 @@ var AllRequestKindValues = []RequestKind{
 	RequestKindQuota,
 	RequestKindLlmKeyLimit,
 	RequestKindApprovalRuleChange,
+	RequestKindRoleChange,
+	RequestKindServiceAccountAccess,
 }
 
 // String returns the wire representation of the value.

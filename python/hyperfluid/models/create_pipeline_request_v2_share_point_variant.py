@@ -9,6 +9,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .decide_step_config import DecideStepConfig, DecideStepConfigParam
+    from .external_s3_bucket import ExternalS3Bucket, ExternalS3BucketParam
     from .g_drive_extraction_config import (
         GDriveExtractionConfig,
         GDriveExtractionConfigParam,
@@ -24,9 +25,6 @@ if t.TYPE_CHECKING:
 class CreatePipelineRequestV2SharePointVariant(BaseModel):
     """SharePoint: download files from a SharePoint document library into S3"""
 
-    bucket_name: str
-    """HFBucket CRD name (must be Ready)"""
-
     harbor_id: UUID
     """Harbor UUID that owns the destination bucket"""
 
@@ -36,10 +34,18 @@ class CreatePipelineRequestV2SharePointVariant(BaseModel):
 
     type: t.Literal["share_point"] = "share_point"
 
+    bucket_name: str | None | Unset = UNSET
+    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    `external_destination` is required."""
+
     decision: DecideStepConfig | DecideStepConfigParam | None | Unset = UNSET
 
     destination_prefix: str | None | Unset = UNSET
     """Optional prefix path within the destination bucket"""
+
+    external_destination: ExternalS3Bucket | ExternalS3BucketParam | None | Unset = (
+        UNSET
+    )
 
     extraction: GDriveExtractionConfig | GDriveExtractionConfigParam | None | Unset = (
         UNSET
@@ -47,9 +53,6 @@ class CreatePipelineRequestV2SharePointVariant(BaseModel):
 
 
 class _CreatePipelineRequestV2SharePointVariantParamRequired(t.TypedDict):
-    bucket_name: str
-    """HFBucket CRD name (must be Ready)"""
-
     harbor_id: UUID
     """Harbor UUID that owns the destination bucket"""
 
@@ -65,9 +68,15 @@ class CreatePipelineRequestV2SharePointVariantParam(
 ):
     """The JSON of :class:`CreatePipelineRequestV2SharePointVariant` as a dict, keyed by its JSON names: methods take either."""
 
+    bucket_name: str | None
+    """HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    `external_destination` is required."""
+
     decision: DecideStepConfig | DecideStepConfigParam | None
 
     destination_prefix: str | None
     """Optional prefix path within the destination bucket"""
+
+    external_destination: ExternalS3Bucket | ExternalS3BucketParam | None
 
     extraction: GDriveExtractionConfig | GDriveExtractionConfigParam | None

@@ -935,6 +935,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventAccessRequestApprovalInvalidatedVariant value) =>
         new AccessRequestApprovalInvalidated(value);
 
+    /// <summary>The <c>access_request_narrowed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestNarrowed(AuditLogEventAccessRequestNarrowedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_narrowed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestNarrowed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestNarrowedVariant value) =>
+        new AccessRequestNarrowed(value);
+
     /// <summary>The <c>access_request_rejected</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record AccessRequestRejected(AuditLogEventAccessRequestRejectedVariant Value) : AuditLogEvent
@@ -960,6 +973,32 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventAccessRequestCancelledVariant value) =>
         new AccessRequestCancelled(value);
+
+    /// <summary>The <c>access_request_replaced</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRequestReplaced(AuditLogEventAccessRequestReplacedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_request_replaced";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRequestReplaced"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRequestReplacedVariant value) =>
+        new AccessRequestReplaced(value);
+
+    /// <summary>The <c>access_relinquished</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record AccessRelinquished(AuditLogEventAccessRelinquishedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "access_relinquished";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AccessRelinquished"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAccessRelinquishedVariant value) =>
+        new AccessRelinquished(value);
 
     /// <summary>The <c>access_request_expired</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -1040,6 +1079,20 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventAccessRequestPlatformApprovedVariant value) =>
         new AccessRequestPlatformApproved(value);
 
+    /// <summary>The <c>quota_temporary_raise_reverted</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record QuotaTemporaryRaiseReverted(AuditLogEventQuotaTemporaryRaiseRevertedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "quota_temporary_raise_reverted";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="QuotaTemporaryRaiseReverted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventQuotaTemporaryRaiseRevertedVariant value) =>
+        new QuotaTemporaryRaiseReverted(value);
+
     /// <summary>The <c>approval_rule_changed</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record ApprovalRuleChanged(AuditLogEventApprovalRuleChangedVariant Value) : AuditLogEvent
@@ -1079,6 +1132,99 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventDirectAccessChangeBypassedRuleVariant value) =>
         new DirectAccessChangeBypassedRule(value);
+
+    /// <summary>The <c>direct_access_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record DirectAccessChanged(AuditLogEventDirectAccessChangedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "direct_access_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DirectAccessChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventDirectAccessChangedVariant value) =>
+        new DirectAccessChanged(value);
+
+    /// <summary>The <c>direct_access_change_acknowledged</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record DirectAccessChangeAcknowledged(AuditLogEventDirectAccessChangeAcknowledgedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "direct_access_change_acknowledged";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DirectAccessChangeAcknowledged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventDirectAccessChangeAcknowledgedVariant value) =>
+        new DirectAccessChangeAcknowledged(value);
+
+    /// <summary>The <c>service_account_sponsor_changed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ServiceAccountSponsorChanged(AuditLogEventServiceAccountSponsorChangedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "service_account_sponsor_changed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ServiceAccountSponsorChanged"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventServiceAccountSponsorChangedVariant value) =>
+        new ServiceAccountSponsorChanged(value);
+
+    /// <summary>The <c>service_account_sponsor_lost</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ServiceAccountSponsorLost(AuditLogEventServiceAccountSponsorLostVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "service_account_sponsor_lost";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ServiceAccountSponsorLost"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventServiceAccountSponsorLostVariant value) =>
+        new ServiceAccountSponsorLost(value);
+
+    /// <summary>The <c>sponsored_access_removed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record SponsoredAccessRemoved(AuditLogEventSponsoredAccessRemovedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "sponsored_access_removed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SponsoredAccessRemoved"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSponsoredAccessRemovedVariant value) =>
+        new SponsoredAccessRemoved(value);
+
+    /// <summary>The <c>environment_classified</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record EnvironmentClassified(AuditLogEventEnvironmentClassifiedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "environment_classified";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="EnvironmentClassified"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventEnvironmentClassifiedVariant value) =>
+        new EnvironmentClassified(value);
+
+    /// <summary>The <c>log_investigation</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record LogInvestigation(AuditLogEventLogInvestigationVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "log_investigation";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="LogInvestigation"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventLogInvestigationVariant value) =>
+        new LogInvestigation(value);
 
     /// <summary>The <c>code_session_action</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -1170,6 +1316,18 @@ public abstract partial record AuditLogEvent
     /// <param name="value">The fields of the variant.</param>
     public static implicit operator AuditLogEvent(AuditLogEventArgocdApplicationDeletedVariant value) =>
         new ArgocdApplicationDeleted(value);
+
+    /// <summary>The <c>mcp_tool_call</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record McpToolCall(AuditLogEventMcpToolCallVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "mcp_tool_call";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="McpToolCall"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventMcpToolCallVariant value) => new McpToolCall(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
@@ -1406,11 +1564,20 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "access_request_approval_invalidated" => new AuditLogEvent.AccessRequestApprovalInvalidated(
                 Json.Deserialize<AuditLogEventAccessRequestApprovalInvalidatedVariant>(root, options)
             ),
+            "access_request_narrowed" => new AuditLogEvent.AccessRequestNarrowed(
+                Json.Deserialize<AuditLogEventAccessRequestNarrowedVariant>(root, options)
+            ),
             "access_request_rejected" => new AuditLogEvent.AccessRequestRejected(
                 Json.Deserialize<AuditLogEventAccessRequestRejectedVariant>(root, options)
             ),
             "access_request_cancelled" => new AuditLogEvent.AccessRequestCancelled(
                 Json.Deserialize<AuditLogEventAccessRequestCancelledVariant>(root, options)
+            ),
+            "access_request_replaced" => new AuditLogEvent.AccessRequestReplaced(
+                Json.Deserialize<AuditLogEventAccessRequestReplacedVariant>(root, options)
+            ),
+            "access_relinquished" => new AuditLogEvent.AccessRelinquished(
+                Json.Deserialize<AuditLogEventAccessRelinquishedVariant>(root, options)
             ),
             "access_request_expired" => new AuditLogEvent.AccessRequestExpired(
                 Json.Deserialize<AuditLogEventAccessRequestExpiredVariant>(root, options)
@@ -1430,6 +1597,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "access_request_platform_approved" => new AuditLogEvent.AccessRequestPlatformApproved(
                 Json.Deserialize<AuditLogEventAccessRequestPlatformApprovedVariant>(root, options)
             ),
+            "quota_temporary_raise_reverted" => new AuditLogEvent.QuotaTemporaryRaiseReverted(
+                Json.Deserialize<AuditLogEventQuotaTemporaryRaiseRevertedVariant>(root, options)
+            ),
             "approval_rule_changed" => new AuditLogEvent.ApprovalRuleChanged(
                 Json.Deserialize<AuditLogEventApprovalRuleChangedVariant>(root, options)
             ),
@@ -1438,6 +1608,27 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "direct_access_change_bypassed_rule" => new AuditLogEvent.DirectAccessChangeBypassedRule(
                 Json.Deserialize<AuditLogEventDirectAccessChangeBypassedRuleVariant>(root, options)
+            ),
+            "direct_access_changed" => new AuditLogEvent.DirectAccessChanged(
+                Json.Deserialize<AuditLogEventDirectAccessChangedVariant>(root, options)
+            ),
+            "direct_access_change_acknowledged" => new AuditLogEvent.DirectAccessChangeAcknowledged(
+                Json.Deserialize<AuditLogEventDirectAccessChangeAcknowledgedVariant>(root, options)
+            ),
+            "service_account_sponsor_changed" => new AuditLogEvent.ServiceAccountSponsorChanged(
+                Json.Deserialize<AuditLogEventServiceAccountSponsorChangedVariant>(root, options)
+            ),
+            "service_account_sponsor_lost" => new AuditLogEvent.ServiceAccountSponsorLost(
+                Json.Deserialize<AuditLogEventServiceAccountSponsorLostVariant>(root, options)
+            ),
+            "sponsored_access_removed" => new AuditLogEvent.SponsoredAccessRemoved(
+                Json.Deserialize<AuditLogEventSponsoredAccessRemovedVariant>(root, options)
+            ),
+            "environment_classified" => new AuditLogEvent.EnvironmentClassified(
+                Json.Deserialize<AuditLogEventEnvironmentClassifiedVariant>(root, options)
+            ),
+            "log_investigation" => new AuditLogEvent.LogInvestigation(
+                Json.Deserialize<AuditLogEventLogInvestigationVariant>(root, options)
             ),
             "code_session_action" => new AuditLogEvent.CodeSessionAction(
                 Json.Deserialize<AuditLogEventCodeSessionActionVariant>(root, options)
@@ -1459,6 +1650,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             ),
             "argocd_application_deleted" => new AuditLogEvent.ArgocdApplicationDeleted(
                 Json.Deserialize<AuditLogEventArgocdApplicationDeletedVariant>(root, options)
+            ),
+            "mcp_tool_call" => new AuditLogEvent.McpToolCall(
+                Json.Deserialize<AuditLogEventMcpToolCallVariant>(root, options)
             ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
@@ -1681,10 +1875,19 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.AccessRequestApprovalInvalidated variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.AccessRequestNarrowed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.AccessRequestRejected variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AccessRequestCancelled variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRequestReplaced variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.AccessRelinquished variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AccessRequestExpired variant:
@@ -1705,6 +1908,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             case AuditLogEvent.AccessRequestPlatformApproved variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
+            case AuditLogEvent.QuotaTemporaryRaiseReverted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
             case AuditLogEvent.ApprovalRuleChanged variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
@@ -1712,6 +1918,27 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.DirectAccessChangeBypassedRule variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.DirectAccessChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.DirectAccessChangeAcknowledged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ServiceAccountSponsorChanged variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ServiceAccountSponsorLost variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.SponsoredAccessRemoved variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.EnvironmentClassified variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.LogInvestigation variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.CodeSessionAction variant:
@@ -1733,6 +1960,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.ArgocdApplicationDeleted variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.McpToolCall variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

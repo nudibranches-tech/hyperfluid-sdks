@@ -54,7 +54,7 @@ type CreateComputeDockCrdRequestBody struct {
 	RestAPIReplicas *int32 `json:"rest_api_replicas,omitempty"`
 
 	// User-defined tags (DB-only, not stored in the CRD).
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// Slinky image tag shared by all Slurm components. When omitted the
 	// operator uses its configured default.

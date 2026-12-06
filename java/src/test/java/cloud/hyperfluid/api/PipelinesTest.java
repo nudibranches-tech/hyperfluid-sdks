@@ -43,12 +43,30 @@ class PipelinesTest {
     }
 
     @Test
+    void testS3Connection() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200, "application/json", "{\"message\":\"sample\",\"success\":true}");
+        mock.client
+                .pipelines()
+                .testS3Connection(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.TestS3ConnectionRequest.class,
+                                "{\"bucket_name\":\"sample\",\"credentials_secret\":{\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"secret_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"},\"endpoint\":\"sample\"}"));
+        assertEquals(
+                List.of(
+                        "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/test-s3-connection"),
+                mock.requests);
+    }
+
+    @Test
     void retrieve() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"groups\":[{\"fields\":[{\"copyable\":false,\"label\":\"sample\",\"sensitive\":false,\"value\":\"sample\"}],\"title\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"schedule\":\"sample\",\"status\":true,\"suspended\":false,\"type\":\"sample\"}");
+                        "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"groups\":[{\"fields\":[{\"copyable\":false,\"label\":\"sample\",\"sensitive\":false,\"value\":\"sample\"}],\"title\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"schedule\":\"sample\",\"status\":false,\"suspended\":true,\"type\":\"sample\"}");
         mock.client
                 .pipelines()
                 .retrieve(
@@ -103,10 +121,26 @@ class PipelinesTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.UpdatePipelineConfigRequest.class,
-                                "{\"type\":\"share_point\",\"bucket_name\":\"sample\",\"source\":{\"client_id\":\"sample\",\"site_url\":\"sample\",\"tenant_id\":\"sample\"}}"));
+                                "{\"type\":\"share_point\",\"source\":{\"client_id\":\"sample\",\"site_url\":\"sample\",\"tenant_id\":\"sample\"}}"));
         assertEquals(
                 List.of(
                         "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config"),
+                mock.requests);
+    }
+
+    @Test
+    void updateOffPeak() throws Exception {
+        PerseidMock mock = new PerseidMock(204, null, "");
+        mock.client
+                .pipelines()
+                .updateOffPeak(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.SetPipelineOffPeakRequest.class, "{}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/off-peak"),
                 mock.requests);
     }
 

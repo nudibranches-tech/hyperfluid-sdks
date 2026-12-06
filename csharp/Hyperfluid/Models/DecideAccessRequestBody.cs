@@ -18,6 +18,16 @@ public sealed partial record DecideAccessRequestBody
     [JsonPropertyName("comment")]
     public string? Comment { get; init; }
 
+    /// <summary>
+    /// The <c>impact_hash</c> of the impact you read for this request
+    /// (<c>GET .../impact</c>). The decision is refused with <c>IMPACT_CHANGED</c> when
+    /// the request, or what approving it would do, is no longer what it was.
+    /// Required for a request for access; a request of another kind has no
+    /// impact and ignores it.
+    /// </summary>
+    [JsonPropertyName("impact_hash")]
+    public string? ImpactHash { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -28,6 +38,7 @@ public sealed partial record DecideAccessRequestBody
     public bool Equals(DecideAccessRequestBody? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Comment, other.Comment)
+        && global::Hyperfluid.Equality.Equal(ImpactHash, other.ImpactHash)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -35,6 +46,7 @@ public sealed partial record DecideAccessRequestBody
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Comment));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImpactHash));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

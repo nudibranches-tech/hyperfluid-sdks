@@ -38,6 +38,10 @@ public sealed partial record ModelConfig
     [JsonPropertyName("maxModelLen")]
     public int? MaxModelLen { get; init; }
 
+    /// <summary>The <c>schedulingPolicy</c> property.</summary>
+    [JsonPropertyName("schedulingPolicy")]
+    public SchedulingPolicy? SchedulingPolicy { get; init; }
+
     /// <summary>
     /// Served model name override
     /// </summary>
@@ -63,6 +67,7 @@ public sealed partial record ModelConfig
         && global::Hyperfluid.Equality.Equal(ExtraArgs, other.ExtraArgs)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(MaxModelLen, other.MaxModelLen)
+        && global::Hyperfluid.Equality.Equal(SchedulingPolicy, other.SchedulingPolicy)
         && global::Hyperfluid.Equality.Equal(ServedModelName, other.ServedModelName)
         && global::Hyperfluid.Equality.Equal(StorageUri, other.StorageUri)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -75,6 +80,7 @@ public sealed partial record ModelConfig
         hash.Add(global::Hyperfluid.Equality.Hash(ExtraArgs));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxModelLen));
+        hash.Add(global::Hyperfluid.Equality.Hash(SchedulingPolicy));
         hash.Add(global::Hyperfluid.Equality.Hash(ServedModelName));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageUri));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

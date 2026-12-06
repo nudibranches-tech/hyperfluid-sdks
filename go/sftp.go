@@ -71,6 +71,7 @@ func (a *Sftp) DeleteHarborSftpAccount(ctx context.Context, harborID uuid.UUID, 
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }
@@ -84,6 +85,7 @@ func (a *Sftp) UpdateHarborSftpAccount(ctx context.Context, harborID uuid.UUID, 
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(patchSftpAccountRequest)
@@ -122,6 +124,7 @@ func (a *Sftp) DeleteHarborSftpAccountKey(ctx context.Context, harborID uuid.UUI
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }
@@ -165,6 +168,7 @@ func (a *Sftp) Update(ctx context.Context, organizationID uuid.UUID, patchSftpSe
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(patchSftpSettingsRequest)

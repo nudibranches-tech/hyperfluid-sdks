@@ -37,6 +37,10 @@ public final class ApiKeyResponse {
     @JsonProperty("created_by")
     private UUID createdBy;
 
+    @JsonProperty("default_lane")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> defaultLane = JsonField.missing();
+
     @JsonProperty("effective_max_llm_rpm")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> effectiveMaxLlmRpm = JsonField.missing();
@@ -48,6 +52,10 @@ public final class ApiKeyResponse {
     @JsonProperty("expires_at")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
+
+    @JsonProperty("harbor_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> harborId = JsonField.missing();
 
     @JsonProperty("id")
     private UUID id;
@@ -67,8 +75,19 @@ public final class ApiKeyResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> maxLlmTpm = JsonField.missing();
 
+    @JsonProperty("month_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> monthTokens = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
+
+    @JsonProperty("off_peak_only")
+    private Boolean offPeakOnly;
+
+    @JsonProperty("owner_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> ownerName = JsonField.missing();
 
     @JsonProperty("platform_max_llm_rpm")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -81,6 +100,10 @@ public final class ApiKeyResponse {
     @JsonProperty("scopes")
     private List<String> scopes;
 
+    @JsonProperty("slot_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> slotTokens = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ApiKeyResponse() {}
@@ -88,18 +111,24 @@ public final class ApiKeyResponse {
     private ApiKeyResponse(Builder builder) {
         this.createdAt = builder.createdAt;
         this.createdBy = builder.createdBy;
+        this.defaultLane = builder.defaultLane;
         this.effectiveMaxLlmRpm = builder.effectiveMaxLlmRpm;
         this.effectiveMaxLlmTpm = builder.effectiveMaxLlmTpm;
         this.expiresAt = builder.expiresAt;
+        this.harborId = builder.harborId;
         this.id = builder.id;
         this.keyPrefix = builder.keyPrefix;
         this.lastUsedAt = builder.lastUsedAt;
         this.maxLlmRpm = builder.maxLlmRpm;
         this.maxLlmTpm = builder.maxLlmTpm;
+        this.monthTokens = builder.monthTokens;
         this.name = builder.name;
+        this.offPeakOnly = builder.offPeakOnly;
+        this.ownerName = builder.ownerName;
         this.platformMaxLlmRpm = builder.platformMaxLlmRpm;
         this.platformMaxLlmTpm = builder.platformMaxLlmTpm;
         this.scopes = Utils.copyList(builder.scopes);
+        this.slotTokens = builder.slotTokens;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -121,18 +150,24 @@ public final class ApiKeyResponse {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
         builder.createdBy = createdBy;
+        builder.defaultLane = defaultLane;
         builder.effectiveMaxLlmRpm = effectiveMaxLlmRpm;
         builder.effectiveMaxLlmTpm = effectiveMaxLlmTpm;
         builder.expiresAt = expiresAt;
+        builder.harborId = harborId;
         builder.id = id;
         builder.keyPrefix = keyPrefix;
         builder.lastUsedAt = lastUsedAt;
         builder.maxLlmRpm = maxLlmRpm;
         builder.maxLlmTpm = maxLlmTpm;
+        builder.monthTokens = monthTokens;
         builder.name = name;
+        builder.offPeakOnly = offPeakOnly;
+        builder.ownerName = ownerName;
         builder.platformMaxLlmRpm = platformMaxLlmRpm;
         builder.platformMaxLlmTpm = platformMaxLlmTpm;
         builder.scopes = Utils.mutableList(scopes);
+        builder.slotTokens = slotTokens;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -155,6 +190,16 @@ public final class ApiKeyResponse {
      */
     public UUID createdBy() {
         return Utils.required(createdBy, "created_by");
+    }
+
+    /**
+     * The lane (<code>interactive</code> or <code>batch</code>) the key's calls take when the call
+     * names none.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> defaultLane() {
+        return defaultLane.asOptional();
     }
 
     /**
@@ -182,6 +227,16 @@ public final class ApiKeyResponse {
      */
     public Optional<OffsetDateTime> expiresAt() {
         return expiresAt.asOptional();
+    }
+
+    /**
+     * The environment the key is bound to (ADR-0084 D14). Absent: the key counts under the <code>
+     * unassigned</code> environment.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> harborId() {
+        return harborId.asOptional();
     }
 
     /**
@@ -230,12 +285,41 @@ public final class ApiKeyResponse {
     }
 
     /**
+     * The organization's own month budget on this key, in counted tokens.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> monthTokens() {
+        return monthTokens.asOptional();
+    }
+
+    /**
      * The {@code name} property.
      *
      * @return the value, never null
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * The key is refused outside the off-peak windows. The key's own flag: a pipeline's
+     * restriction, which a tenant cannot change, is not shown here.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> offPeakOnly() {
+        return Optional.ofNullable(offPeakOnly);
+    }
+
+    /**
+     * The creator's name on the organization listing; <code>None</code> there when no member of the
+     * organization holds that subject or has a name, and on every other response.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> ownerName() {
+        return ownerName.asOptional();
     }
 
     /**
@@ -268,6 +352,15 @@ public final class ApiKeyResponse {
     }
 
     /**
+     * The organization's own slot budget on this key, in counted tokens.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> slotTokens() {
+        return slotTokens.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -297,18 +390,24 @@ public final class ApiKeyResponse {
         ApiKeyResponse that = (ApiKeyResponse) o;
         return Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(createdBy, that.createdBy)
+                && Objects.equals(defaultLane, that.defaultLane)
                 && Objects.equals(effectiveMaxLlmRpm, that.effectiveMaxLlmRpm)
                 && Objects.equals(effectiveMaxLlmTpm, that.effectiveMaxLlmTpm)
                 && Objects.equals(expiresAt, that.expiresAt)
+                && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
                 && Objects.equals(keyPrefix, that.keyPrefix)
                 && Objects.equals(lastUsedAt, that.lastUsedAt)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
                 && Objects.equals(maxLlmTpm, that.maxLlmTpm)
+                && Objects.equals(monthTokens, that.monthTokens)
                 && Objects.equals(name, that.name)
+                && Objects.equals(offPeakOnly, that.offPeakOnly)
+                && Objects.equals(ownerName, that.ownerName)
                 && Objects.equals(platformMaxLlmRpm, that.platformMaxLlmRpm)
                 && Objects.equals(platformMaxLlmTpm, that.platformMaxLlmTpm)
                 && Objects.equals(scopes, that.scopes)
+                && Objects.equals(slotTokens, that.slotTokens)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -317,18 +416,24 @@ public final class ApiKeyResponse {
         return Objects.hash(
                 createdAt,
                 createdBy,
+                defaultLane,
                 effectiveMaxLlmRpm,
                 effectiveMaxLlmTpm,
                 expiresAt,
+                harborId,
                 id,
                 keyPrefix,
                 lastUsedAt,
                 maxLlmRpm,
                 maxLlmTpm,
+                monthTokens,
                 name,
+                offPeakOnly,
+                ownerName,
                 platformMaxLlmRpm,
                 platformMaxLlmTpm,
                 scopes,
+                slotTokens,
                 additionalProperties);
     }
 
@@ -339,12 +444,16 @@ public final class ApiKeyResponse {
                 + createdAt
                 + ", createdBy="
                 + createdBy
+                + ", defaultLane="
+                + defaultLane
                 + ", effectiveMaxLlmRpm="
                 + effectiveMaxLlmRpm
                 + ", effectiveMaxLlmTpm="
                 + effectiveMaxLlmTpm
                 + ", expiresAt="
                 + expiresAt
+                + ", harborId="
+                + harborId
                 + ", id="
                 + id
                 + ", keyPrefix="
@@ -355,14 +464,22 @@ public final class ApiKeyResponse {
                 + maxLlmRpm
                 + ", maxLlmTpm="
                 + maxLlmTpm
+                + ", monthTokens="
+                + monthTokens
                 + ", name="
                 + name
+                + ", offPeakOnly="
+                + offPeakOnly
+                + ", ownerName="
+                + ownerName
                 + ", platformMaxLlmRpm="
                 + platformMaxLlmRpm
                 + ", platformMaxLlmTpm="
                 + platformMaxLlmTpm
                 + ", scopes="
                 + scopes
+                + ", slotTokens="
+                + slotTokens
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -372,18 +489,24 @@ public final class ApiKeyResponse {
     public static final class Builder {
         private OffsetDateTime createdAt;
         private UUID createdBy;
+        private JsonField<String> defaultLane = JsonField.missing();
         private JsonField<Integer> effectiveMaxLlmRpm = JsonField.missing();
         private JsonField<Long> effectiveMaxLlmTpm = JsonField.missing();
         private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
+        private JsonField<UUID> harborId = JsonField.missing();
         private UUID id;
         private String keyPrefix;
         private JsonField<OffsetDateTime> lastUsedAt = JsonField.missing();
         private JsonField<Integer> maxLlmRpm = JsonField.missing();
         private JsonField<Long> maxLlmTpm = JsonField.missing();
+        private JsonField<Long> monthTokens = JsonField.missing();
         private String name;
+        private Boolean offPeakOnly;
+        private JsonField<String> ownerName = JsonField.missing();
         private JsonField<Integer> platformMaxLlmRpm = JsonField.missing();
         private JsonField<Long> platformMaxLlmTpm = JsonField.missing();
         private List<String> scopes;
+        private JsonField<Long> slotTokens = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -409,6 +532,18 @@ public final class ApiKeyResponse {
          */
         public Builder createdBy(UUID createdBy) {
             this.createdBy = createdBy;
+            return this;
+        }
+
+        /**
+         * The lane (<code>interactive</code> or <code>batch</code>) the key's calls take when the
+         * call names none.
+         *
+         * @param defaultLane the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder defaultLane(String defaultLane) {
+            this.defaultLane = JsonField.ofNullable(defaultLane);
             return this;
         }
 
@@ -442,6 +577,18 @@ public final class ApiKeyResponse {
          */
         public Builder expiresAt(OffsetDateTime expiresAt) {
             this.expiresAt = JsonField.ofNullable(expiresAt);
+            return this;
+        }
+
+        /**
+         * The environment the key is bound to (ADR-0084 D14). Absent: the key counts under the
+         * <code>unassigned</code> environment.
+         *
+         * @param harborId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder harborId(UUID harborId) {
+            this.harborId = JsonField.ofNullable(harborId);
             return this;
         }
 
@@ -501,6 +648,17 @@ public final class ApiKeyResponse {
         }
 
         /**
+         * The organization's own month budget on this key, in counted tokens.
+         *
+         * @param monthTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder monthTokens(Long monthTokens) {
+            this.monthTokens = JsonField.ofNullable(monthTokens);
+            return this;
+        }
+
+        /**
          * The {@code name} property.
          *
          * @param name the value
@@ -508,6 +666,30 @@ public final class ApiKeyResponse {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * The key is refused outside the off-peak windows. The key's own flag: a pipeline's
+         * restriction, which a tenant cannot change, is not shown here.
+         *
+         * @param offPeakOnly the value
+         * @return this builder
+         */
+        public Builder offPeakOnly(Boolean offPeakOnly) {
+            this.offPeakOnly = offPeakOnly;
+            return this;
+        }
+
+        /**
+         * The creator's name on the organization listing; <code>None</code> there when no member of
+         * the organization holds that subject or has a name, and on every other response.
+         *
+         * @param ownerName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder ownerName(String ownerName) {
+            this.ownerName = JsonField.ofNullable(ownerName);
             return this;
         }
 
@@ -557,6 +739,17 @@ public final class ApiKeyResponse {
                 this.scopes = new ArrayList<>();
             }
             this.scopes.add(item);
+            return this;
+        }
+
+        /**
+         * The organization's own slot budget on this key, in counted tokens.
+         *
+         * @param slotTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder slotTokens(Long slotTokens) {
+            this.slotTokens = JsonField.ofNullable(slotTokens);
             return this;
         }
 

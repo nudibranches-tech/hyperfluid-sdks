@@ -31,13 +31,22 @@ public final class RequestKind implements ToQueryParam {
     public static final RequestKind APPROVAL_RULE_CHANGE =
             new RequestKind("approval_rule_change", Value.APPROVAL_RULE_CHANGE);
 
+    /** The value {@code "role_change"}. */
+    public static final RequestKind ROLE_CHANGE = new RequestKind("role_change", Value.ROLE_CHANGE);
+
+    /** The value {@code "service_account_access"}. */
+    public static final RequestKind SERVICE_ACCOUNT_ACCESS =
+            new RequestKind("service_account_access", Value.SERVICE_ACCOUNT_ACCESS);
+
     private static final Map<String, RequestKind> constants =
             Map.ofEntries(
                     Map.entry("permission", PERMISSION),
                     Map.entry("feature", FEATURE),
                     Map.entry("quota", QUOTA),
                     Map.entry("llm_key_limit", LLM_KEY_LIMIT),
-                    Map.entry("approval_rule_change", APPROVAL_RULE_CHANGE));
+                    Map.entry("approval_rule_change", APPROVAL_RULE_CHANGE),
+                    Map.entry("role_change", ROLE_CHANGE),
+                    Map.entry("service_account_access", SERVICE_ACCOUNT_ACCESS));
 
     private final String value;
     private final Value variant;
@@ -133,7 +142,11 @@ public final class RequestKind implements ToQueryParam {
         /** The {@code LLM_KEY_LIMIT} constant. */
         LLM_KEY_LIMIT,
         /** The {@code APPROVAL_RULE_CHANGE} constant. */
-        APPROVAL_RULE_CHANGE
+        APPROVAL_RULE_CHANGE,
+        /** The {@code ROLE_CHANGE} constant. */
+        ROLE_CHANGE,
+        /** The {@code SERVICE_ACCOUNT_ACCESS} constant. */
+        SERVICE_ACCOUNT_ACCESS
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -148,6 +161,10 @@ public final class RequestKind implements ToQueryParam {
         LLM_KEY_LIMIT,
         /** The {@code APPROVAL_RULE_CHANGE} constant. */
         APPROVAL_RULE_CHANGE,
+        /** The {@code ROLE_CHANGE} constant. */
+        ROLE_CHANGE,
+        /** The {@code SERVICE_ACCOUNT_ACCESS} constant. */
+        SERVICE_ACCOUNT_ACCESS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

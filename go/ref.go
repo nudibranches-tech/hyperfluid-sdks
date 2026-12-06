@@ -28,7 +28,7 @@ type Ref struct {
 	// Format `hf:pipelines:{kind}[:{qualifier}]::{value}` — see
 	// `crate::models::labels` for builders. Used by retriable steps to skip
 	// already-completed work and by routing steps to record produced paths.
-	Labels []string `json:"labels,omitempty"`
+	Labels []string `json:"labels,omitzero"`
 
 	// RFC 3339 timestamp.
 	LockedAt *time.Time `json:"locked_at,omitempty"`

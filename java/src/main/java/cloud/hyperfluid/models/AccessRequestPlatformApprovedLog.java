@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -12,10 +13,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -31,6 +34,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AccessRequestPlatformApprovedLog {
+    @JsonProperty("approved_value")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> approvedValue = JsonField.missing();
+
     @JsonProperty("decided_by")
     private String decidedBy;
 
@@ -40,14 +47,20 @@ public final class AccessRequestPlatformApprovedLog {
     @JsonProperty("request_id")
     private UUID requestId;
 
+    @JsonProperty("until")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> until = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private AccessRequestPlatformApprovedLog() {}
 
     private AccessRequestPlatformApprovedLog(Builder builder) {
+        this.approvedValue = builder.approvedValue;
         this.decidedBy = builder.decidedBy;
         this.organizationId = builder.organizationId;
         this.requestId = builder.requestId;
+        this.until = builder.until;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -67,11 +80,22 @@ public final class AccessRequestPlatformApprovedLog {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.approvedValue = approvedValue;
         builder.decidedBy = decidedBy;
         builder.organizationId = organizationId;
         builder.requestId = requestId;
+        builder.until = until;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The value approved when it is lower than the one asked (a quota).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> approvedValue() {
+        return approvedValue.asOptional();
     }
 
     /**
@@ -102,6 +126,15 @@ public final class AccessRequestPlatformApprovedLog {
     }
 
     /**
+     * The end of a time-limited raise: the quota returns to what it was then.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> until() {
+        return until.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -129,26 +162,33 @@ public final class AccessRequestPlatformApprovedLog {
             return false;
         }
         AccessRequestPlatformApprovedLog that = (AccessRequestPlatformApprovedLog) o;
-        return Objects.equals(decidedBy, that.decidedBy)
+        return Objects.equals(approvedValue, that.approvedValue)
+                && Objects.equals(decidedBy, that.decidedBy)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(requestId, that.requestId)
+                && Objects.equals(until, that.until)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(decidedBy, organizationId, requestId, additionalProperties);
+        return Objects.hash(
+                approvedValue, decidedBy, organizationId, requestId, until, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "AccessRequestPlatformApprovedLog{"
-                + "decidedBy="
+                + "approvedValue="
+                + approvedValue
+                + ", decidedBy="
                 + decidedBy
                 + ", organizationId="
                 + organizationId
                 + ", requestId="
                 + requestId
+                + ", until="
+                + until
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -156,12 +196,25 @@ public final class AccessRequestPlatformApprovedLog {
 
     /** Builds {@link AccessRequestPlatformApprovedLog}. */
     public static final class Builder {
+        private JsonField<Long> approvedValue = JsonField.missing();
         private String decidedBy;
         private UUID organizationId;
         private UUID requestId;
+        private JsonField<OffsetDateTime> until = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The value approved when it is lower than the one asked (a quota).
+         *
+         * @param approvedValue the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder approvedValue(Long approvedValue) {
+            this.approvedValue = JsonField.ofNullable(approvedValue);
+            return this;
+        }
 
         /**
          * <code>platform:</code>.
@@ -193,6 +246,17 @@ public final class AccessRequestPlatformApprovedLog {
          */
         public Builder requestId(UUID requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * The end of a time-limited raise: the quota returns to what it was then.
+         *
+         * @param until the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder until(OffsetDateTime until) {
+            this.until = JsonField.ofNullable(until);
             return this;
         }
 

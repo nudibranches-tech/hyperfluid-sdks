@@ -4,6 +4,14 @@
 pub struct CreateApiKeyRequest {
     pub expires_in_days: Option<Option<i32>>,
 
+    /// The environment (harbor) the key is bound to, for the LLM token budgets
+    /// (ADR-0084 D14). It must belong to the organization, is fixed at creation,
+    /// and is REQUIRED once the organization has an environment-scoped token
+    /// budget: an unbound key would otherwise be a way out of it. Absent on an
+    /// organization with no such budget: the key counts under the
+    /// `unassigned` environment.
+    pub harbor_id: Option<Option<uuid::Uuid>>,
+
     /// Optional per-key inference rate ceilings (ADR-0040) — how much of the
     /// organization's own rate this key may use. Absent = no key-level ceiling;
     /// the org's ceiling and the platform policy still apply.
@@ -25,6 +33,7 @@ impl CreateApiKeyRequest {
     pub fn new(name: impl Into<String>) -> Self {
         Self {
             expires_in_days: None,
+            harbor_id: None,
             max_llm_rpm: None,
             max_llm_tpm: None,
             name: name.into(),
@@ -44,6 +53,20 @@ impl CreateApiKeyRequest {
     #[must_use]
     pub fn clear_expires_in_days(mut self) -> Self {
         self.expires_in_days = Some(None);
+        self
+    }
+
+    /// Sets `harbor_id`.
+    #[must_use]
+    pub fn harbor_id(mut self, harbor_id: impl Into<uuid::Uuid>) -> Self {
+        self.harbor_id = Some(Some(harbor_id.into()));
+        self
+    }
+
+    /// Sends `harbor_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_harbor_id(mut self) -> Self {
+        self.harbor_id = Some(None);
         self
     }
 
@@ -87,17 +110,19 @@ impl crate::models::codec::Decode for CreateApiKeyRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("expires_in_days")?;
-        let field_1 = fields.nullable("max_llm_rpm")?;
-        let field_2 = fields.nullable("max_llm_tpm")?;
-        let field_3 = fields.required("name")?;
-        let field_4 = fields.optional("scopes")?;
+        let field_1 = fields.nullable("harbor_id")?;
+        let field_2 = fields.nullable("max_llm_rpm")?;
+        let field_3 = fields.nullable("max_llm_tpm")?;
+        let field_4 = fields.required("name")?;
+        let field_5 = fields.optional("scopes")?;
         let rest = fields.rest()?;
         Ok(Self {
             expires_in_days: field_0,
-            max_llm_rpm: field_1,
-            max_llm_tpm: field_2,
-            name: field_3,
-            scopes: field_4,
+            harbor_id: field_1,
+            max_llm_rpm: field_2,
+            max_llm_tpm: field_3,
+            name: field_4,
+            scopes: field_5,
             extra: rest,
         })
     }
@@ -109,6 +134,7 @@ impl crate::models::codec::Encode for CreateApiKeyRequest {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "expires_in_days", &self.expires_in_days)?;
+        crate::models::codec::put_some(out, "harbor_id", &self.harbor_id)?;
         crate::models::codec::put_some(out, "max_llm_rpm", &self.max_llm_rpm)?;
         crate::models::codec::put_some(out, "max_llm_tpm", &self.max_llm_tpm)?;
         out.put("name", &self.name)?;

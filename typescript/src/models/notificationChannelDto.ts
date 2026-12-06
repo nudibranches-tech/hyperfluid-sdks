@@ -9,6 +9,7 @@ import {
   decodeString,
 } from "../decode.js";
 import { type ChannelKind, ChannelKindSerializer } from "./channelKind.js";
+import { type ChannelTestDto, ChannelTestDtoSerializer } from "./channelTestDto.js";
 import { type MatrixChannelDto, MatrixChannelDtoSerializer } from "./matrixChannelDto.js";
 
 export interface NotificationChannelDto {
@@ -16,6 +17,7 @@ export interface NotificationChannelDto {
   enabled: boolean;
   id: string;
   kind: ChannelKind | (string & {});
+  lastTest?: ChannelTestDto | null | undefined;
   matrix?: MatrixChannelDto | null | undefined;
   name: string;
   /** Email channels only. Empty means "the organization's admins". */
@@ -38,6 +40,7 @@ export const NotificationChannelDtoSerializer = {
         "enabled",
         "id",
         "kind",
+        "last_test",
         "matrix",
         "name",
         "recipients",
@@ -48,6 +51,13 @@ export const NotificationChannelDtoSerializer = {
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       id: decodeString(json["id"], path, "id"),
       kind: ChannelKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      lastTest:
+        json["last_test"] != null
+          ? ChannelTestDtoSerializer.parse(
+              json["last_test"],
+              decodePath(path, "last_test")
+            )
+          : json["last_test"],
       matrix:
         json["matrix"] != null
           ? MatrixChannelDtoSerializer.parse(json["matrix"], decodePath(path, "matrix"))
@@ -74,6 +84,7 @@ export const NotificationChannelDtoSerializer = {
         "enabled",
         "id",
         "kind",
+        "lastTest",
         "matrix",
         "name",
         "recipients",
@@ -84,6 +95,10 @@ export const NotificationChannelDtoSerializer = {
       enabled: value.enabled,
       id: value.id,
       kind: ChannelKindSerializer.serialize(value.kind),
+      last_test:
+        value.lastTest != null
+          ? ChannelTestDtoSerializer.serialize(value.lastTest)
+          : value.lastTest,
       matrix:
         value.matrix != null
           ? MatrixChannelDtoSerializer.serialize(value.matrix)

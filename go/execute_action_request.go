@@ -11,7 +11,7 @@ import "encoding/json"
 // row and is required for `modify`/`delete` (ignored for `create`).
 type ExecuteActionRequest struct {
 	// `parameter api_name -> value`. Each key must name a declared parameter.
-	Parameters map[string]json.RawMessage `json:"parameters,omitempty"`
+	Parameters map[string]json.RawMessage `json:"parameters,omitzero"`
 
 	// Primary-key value of the row to modify/delete (rendered via the PK
 	// property's typed literal). Required for `modify`/`delete`.

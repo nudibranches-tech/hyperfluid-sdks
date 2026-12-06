@@ -5,26 +5,28 @@ package hyperfluid
 // HelmConversionInferenceKeyKind is one of [AllHelmConversionInferenceKeyKindValues], or a value this SDK version
 // does not know.
 //
-// What an inference-key secret holds. The key proxy picks the upstream
-// header from it (`x-api-key` for an Anthropic API key, `Authorization:
-// Bearer` plus the OAuth beta header for a Claude subscription token, bearer
-// for OpenRouter), so the kind is declared, never sniffed from the value.
+// Where a run's model comes from: an OpenRouter key, sent as a bearer token
+// by the key proxy, or a model the organization serves on Hyperfluid, reached
+// through its LLM gateway with a key minted for the run. The kind is
+// declared, never sniffed from the value.
+//
+// The two Anthropic kinds served the retired `claudeCode` engine. Like it,
+// they are read and never written: settings naming one are refused, and a
+// CR or a row an earlier release stored still parses.
 type HelmConversionInferenceKeyKind string
 
 // Known values of HelmConversionInferenceKeyKind.
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	HelmConversionInferenceKeyKindAnthropicAPIKey  HelmConversionInferenceKeyKind = "anthropicApiKey"
-	HelmConversionInferenceKeyKindClaudeOauthToken HelmConversionInferenceKeyKind = "claudeOauthToken"
-	HelmConversionInferenceKeyKindOpenRouterKey    HelmConversionInferenceKeyKind = "openRouterKey"
+	HelmConversionInferenceKeyKindOpenRouterKey   HelmConversionInferenceKeyKind = "openRouterKey"
+	HelmConversionInferenceKeyKindHyperfluidModel HelmConversionInferenceKeyKind = "hyperfluidModel"
 )
 
 // AllHelmConversionInferenceKeyKindValues lists every HelmConversionInferenceKeyKind value known to this SDK version.
 var AllHelmConversionInferenceKeyKindValues = []HelmConversionInferenceKeyKind{
-	HelmConversionInferenceKeyKindAnthropicAPIKey,
-	HelmConversionInferenceKeyKindClaudeOauthToken,
 	HelmConversionInferenceKeyKindOpenRouterKey,
+	HelmConversionInferenceKeyKindHyperfluidModel,
 }
 
 // String returns the wire representation of the value.

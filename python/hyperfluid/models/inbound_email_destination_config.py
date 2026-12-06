@@ -8,6 +8,10 @@ from .inbound_email_destination_config_data_container_variant import (
     InboundEmailDestinationConfigDataContainerVariant,
     InboundEmailDestinationConfigDataContainerVariantParam,
 )
+from .inbound_email_destination_config_external_s3_variant import (
+    InboundEmailDestinationConfigExternalS3Variant,
+    InboundEmailDestinationConfigExternalS3VariantParam,
+)
 from .inbound_email_destination_config_harbor_bucket_variant import (
     InboundEmailDestinationConfigHarborBucketVariant,
     InboundEmailDestinationConfigHarborBucketVariantParam,
@@ -16,12 +20,14 @@ from .inbound_email_destination_config_harbor_bucket_variant import (
 InboundEmailDestinationConfig: t.TypeAlias = t.Annotated[
     InboundEmailDestinationConfigDataContainerVariant
     | InboundEmailDestinationConfigHarborBucketVariant
+    | InboundEmailDestinationConfigExternalS3Variant
     | UnknownVariant,
     Discriminator(
         "type",
         {
             "data_container": InboundEmailDestinationConfigDataContainerVariant,
             "harbor_bucket": InboundEmailDestinationConfigHarborBucketVariant,
+            "external_s3": InboundEmailDestinationConfigExternalS3Variant,
         },
     ),
 ]
@@ -39,5 +45,6 @@ Told apart by `type`; a variant this SDK version does not know is an `UnknownVar
 InboundEmailDestinationConfigParam: t.TypeAlias = (
     InboundEmailDestinationConfigDataContainerVariantParam
     | InboundEmailDestinationConfigHarborBucketVariantParam
+    | InboundEmailDestinationConfigExternalS3VariantParam
 )
 """The JSON of a :data:`InboundEmailDestinationConfig` variant as a dict, its `type` naming it: methods take either."""

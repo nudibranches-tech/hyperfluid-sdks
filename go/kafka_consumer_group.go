@@ -12,7 +12,7 @@ type KafkaConsumerGroup struct {
 
 	State string `json:"state"`
 
-	Topics []string `json:"topics,omitempty"`
+	Topics []string `json:"topics,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

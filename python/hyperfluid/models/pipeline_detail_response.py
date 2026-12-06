@@ -9,6 +9,7 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .off_peak_mode import OffPeakMode
     from .pipeline_detail_group import PipelineDetailGroup
 
 
@@ -40,3 +41,5 @@ class PipelineDetailResponse(BaseModel):
     destination_prefix: str | None = None
     """The destination prefix applied to all files written to the destination bucket.
     Used to construct the correct S3 browser path from a source-relative ref key."""
+
+    off_peak: OffPeakMode | None = None

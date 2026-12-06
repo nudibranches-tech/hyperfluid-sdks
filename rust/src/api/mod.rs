@@ -35,6 +35,8 @@ pub type ErrorBody = crate::models::ApiErrorBody;
 
 mod accept_invitation;
 mod access_requests;
+mod access_requests_access;
+mod access_requests_access_direct_changes;
 mod access_requests_approval_rules;
 mod access_requests_requests;
 mod account;
@@ -183,6 +185,10 @@ mod list_identity_providers;
 mod list_invitations;
 mod llm_credits;
 mod llm_credits_budgets;
+mod llm_token_budgets;
+mod llm_token_budgets_budgets;
+mod llm_token_budgets_budgets_limits;
+mod log_investigations;
 mod managed_postgre_sq_ls;
 mod managed_postgre_sq_ls_harbors;
 mod managed_postgre_sq_ls_harbors_managed_postgresqls;
@@ -305,8 +311,15 @@ mod workstation_templates;
 pub use self::{
     accept_invitation::AcceptInvitation,
     access_requests::AccessRequests,
+    access_requests_access::{AccessRequestsAccess, AccessRequestsAccessListInventoryOptions},
+    access_requests_access_direct_changes::{
+        AccessRequestsAccessDirectChanges, AccessRequestsAccessDirectChangesListOptions,
+    },
     access_requests_approval_rules::AccessRequestsApprovalRules,
-    access_requests_requests::{AccessRequestsRequests, AccessRequestsRequestsListMineOptions},
+    access_requests_requests::{
+        AccessRequestsRequests, AccessRequestsRequestsListMineOptions,
+        AccessRequestsRequestsListRegisterOptions,
+    },
     account::Account,
     agent_verdicts::AgentVerdicts,
     ai_agents::AiAgents,
@@ -352,7 +365,8 @@ pub use self::{
         Authorization, AuthorizationDeleteOrganizationGroupRoleOptions,
         AuthorizationDeleteOrganizationServiceAccountRoleOptions,
         AuthorizationDeleteOrganizationUserRoleOptions, AuthorizationListOrganizationAccessOptions,
-        AuthorizationListRolesOptions, AuthorizationUpdateOrganizationGroupRoleOptions,
+        AuthorizationListRolesOptions, AuthorizationPreviewRoleChangeOptions,
+        AuthorizationUpdateOrganizationGroupRoleOptions,
         AuthorizationUpdateOrganizationServiceAccountRoleOptions,
         AuthorizationUpdateOrganizationUserRoleOptions,
     },
@@ -524,6 +538,15 @@ pub use self::{
     list_invitations::ListInvitations,
     llm_credits::{LlmCredits, LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions},
     llm_credits_budgets::LlmCreditsBudgets,
+    llm_token_budgets::{
+        LlmTokenBudgets, LlmTokenBudgetsRetrieveOrganizationSapienceAvailabilityOptions,
+    },
+    llm_token_budgets_budgets::{LlmTokenBudgetsBudgets, LlmTokenBudgetsBudgetsListSlotsOptions},
+    llm_token_budgets_budgets_limits::LlmTokenBudgetsBudgetsLimits,
+    log_investigations::{
+        LogInvestigations, LogInvestigationsDeleteAllOptions, LogInvestigationsListEventsOptions,
+        LogInvestigationsListOptions,
+    },
     managed_postgre_sq_ls::ManagedPostgreSqLs,
     managed_postgre_sq_ls_harbors::ManagedPostgreSqLsHarbors,
     managed_postgre_sq_ls_harbors_managed_postgresqls::ManagedPostgreSqLsHarborsManagedPostgresqls,
@@ -639,7 +662,7 @@ pub use self::{
     },
     pipelines::{
         Pipelines, PipelinesCountPipelineRefsOptions, PipelinesListOptions,
-        PipelinesListRefsListOptions,
+        PipelinesListRefsListOptions, PipelinesTriggerOptions,
     },
     pipelines_runs::{PipelinesRuns, PipelinesRunsListLogsOptions},
     pipelines_stats_api::{PipelinesStatsApi, PipelinesStatsApiGetPipelinesStatsOptions},
@@ -748,6 +771,39 @@ pub use self::{
 pub(crate) mod pages {
     use super::pagination::Fields;
     use crate::models;
+    pub(crate) static ACCESS_REQUESTS_ACCESS_LIST_INVENTORY: Fields<
+        models::AccessInventoryPage,
+        models::AccessLine,
+    > = Fields {
+        items: |page| Some(&page.lines),
+        items_mut: |page| Some(&mut page.lines),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static ACCESS_REQUESTS_ACCESS_DIRECT_CHANGES_LIST: Fields<
+        models::DirectAccessChangePage,
+        models::DirectAccessChangeResponse,
+    > = Fields {
+        items: |page| Some(&page.changes),
+        items_mut: |page| Some(&mut page.changes),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static ACCESS_REQUESTS_REQUESTS_LIST_REGISTER: Fields<
+        models::AccessRequestRegisterPage,
+        models::AccessRequestRegisterItem,
+    > = Fields {
+        items: |page| Some(&page.items),
+        items_mut: |page| Some(&mut page.items),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
     pub(crate) static AUDIT_LOGS_GET_AUDIT_LOGS_HANDLER: Fields<
         models::AuditLogPageListAuditLogItem,
         models::AuditLogPageListAuditLogItemDataItem,

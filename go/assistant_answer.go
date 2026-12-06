@@ -14,9 +14,9 @@ import "encoding/json"
 type AssistantAnswer struct {
 	Answer string `json:"answer"`
 
-	SuggestedActions []string `json:"suggested_actions,omitempty"`
+	SuggestedActions []string `json:"suggested_actions,omitzero"`
 
-	SuggestedObjectTypes []string `json:"suggested_object_types,omitempty"`
+	SuggestedObjectTypes []string `json:"suggested_object_types,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

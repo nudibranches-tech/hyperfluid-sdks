@@ -22,7 +22,7 @@ type ScmTokenVerification struct {
 
 	MissingScopes RequiredSlice[string] `json:"missing_scopes"`
 
-	Scopes []string `json:"scopes,omitempty"`
+	Scopes []string `json:"scopes,omitzero"`
 
 	State ScmCredentialState `json:"state"`
 

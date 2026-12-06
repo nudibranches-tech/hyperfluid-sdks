@@ -30,6 +30,40 @@ func (a *ServiceAccounts) Crd() *ServiceAccountsCrd {
 	return &ServiceAccountsCrd{client: a.client}
 }
 
+// RetrieveSponsor sends GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor.
+func (a *ServiceAccounts) RetrieveSponsor(ctx context.Context, organizationID uuid.UUID, serviceAccountID uuid.UUID, opts ...RequestOption) (*ServiceAccountSponsor, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("service_account_id", serviceAccountID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out ServiceAccountSponsor
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateSponsor sends PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor.
+func (a *ServiceAccounts) UpdateSponsor(ctx context.Context, organizationID uuid.UUID, serviceAccountID uuid.UUID, setServiceAccountSponsorRequest SetServiceAccountSponsorRequest, opts ...RequestOption) (*ServiceAccountSponsor, error) {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/sponsor", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("service_account_id", serviceAccountID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setServiceAccountSponsorRequest)
+	var out ServiceAccountSponsor
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // List sends GET /api/v1/orgs/{organization_id}/service-accounts.
 func (a *ServiceAccounts) List(ctx context.Context, organizationID uuid.UUID, options *ServiceAccountsListOptions, opts ...RequestOption) (*ListServiceAccountsResponseData, error) {
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/service-accounts", opts)

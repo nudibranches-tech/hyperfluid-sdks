@@ -6,7 +6,7 @@ import "encoding/json"
 
 // CreateKafkaHfTopicRequest is the CreateKafkaHFTopicRequest object of the Hyperfluid API.
 type CreateKafkaHfTopicRequest struct {
-	Config map[string]string `json:"config,omitempty"`
+	Config map[string]string `json:"config,omitzero"`
 
 	Name string `json:"name"`
 

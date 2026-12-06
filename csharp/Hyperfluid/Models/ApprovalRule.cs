@@ -24,7 +24,24 @@ public sealed partial record ApprovalRule
     [JsonPropertyName("key")]
     public required ApprovalRuleKey Key { get; init; }
 
-    /// <summary>The <c>required_approvals</c> property.</summary>
+    /// <summary>
+    /// The count is the one the organization had before two approvers became
+    /// the default for sensitive access, and it never chose it.
+    /// </summary>
+    [JsonPropertyName("legacy_default")]
+    public required bool LegacyDefault { get; init; }
+
+    /// <summary>
+    /// The fewest approvers the platform team asks of every organization for
+    /// this key; absent when the key has no floor.
+    /// </summary>
+    [JsonPropertyName("platform_floor")]
+    public int? PlatformFloor { get; init; }
+
+    /// <summary>
+    /// What applies: the organization's rule (or the built-in count), raised
+    /// to the platform floor when there is one.
+    /// </summary>
     [JsonPropertyName("required_approvals")]
     public required int RequiredApprovals { get; init; }
 
@@ -39,6 +56,8 @@ public sealed partial record ApprovalRule
         other is not null
         && global::Hyperfluid.Equality.Equal(IsDefault, other.IsDefault)
         && global::Hyperfluid.Equality.Equal(Key, other.Key)
+        && global::Hyperfluid.Equality.Equal(LegacyDefault, other.LegacyDefault)
+        && global::Hyperfluid.Equality.Equal(PlatformFloor, other.PlatformFloor)
         && global::Hyperfluid.Equality.Equal(RequiredApprovals, other.RequiredApprovals)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -48,6 +67,8 @@ public sealed partial record ApprovalRule
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(IsDefault));
         hash.Add(global::Hyperfluid.Equality.Hash(Key));
+        hash.Add(global::Hyperfluid.Equality.Hash(LegacyDefault));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlatformFloor));
         hash.Add(global::Hyperfluid.Equality.Hash(RequiredApprovals));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

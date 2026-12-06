@@ -11,6 +11,7 @@ export const ApprovalRuleKey = {
   Feature: "feature",
   Quota: "quota",
   LlmKeyLimit: "llm_key_limit",
+  ServiceAccount: "service_account",
 } as const;
 export type ApprovalRuleKey = (typeof ApprovalRuleKey)[keyof typeof ApprovalRuleKey];
 

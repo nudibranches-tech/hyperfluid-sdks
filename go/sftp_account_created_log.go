@@ -21,7 +21,7 @@ type SftpAccountCreatedLog struct {
 	Actor uuid.UUID `json:"actor"`
 
 	// `null`: no source restriction; `[]`: no source allowed.
-	AllowedSourceCidrs []string `json:"allowed_source_cidrs,omitempty"`
+	AllowedSourceCidrs []string `json:"allowed_source_cidrs,omitzero"`
 
 	Bucket string `json:"bucket"`
 

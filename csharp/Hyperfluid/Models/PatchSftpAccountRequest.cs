@@ -9,7 +9,10 @@ using System.Text.Json.Serialization;
 
 namespace Hyperfluid.Models;
 
-/// <summary>The <c>PatchSftpAccountRequest</c> object.</summary>
+/// <summary>
+/// Unknown fields are refused, the immutable <c>login</c> included: a change the
+/// account cannot take is never answered 200 as if it had been made.
+/// </summary>
 public sealed partial record PatchSftpAccountRequest
 {
     /// <summary>The <c>access</c> property.</summary>

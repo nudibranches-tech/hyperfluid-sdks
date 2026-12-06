@@ -155,10 +155,16 @@ type AuditLogEvent struct {
 	AccessRequestApproved *AuditLogEventAccessRequestApprovedVariant `json:"-"`
 	// AccessRequestApprovalInvalidated is set when Type is AuditLogEventAccessRequestApprovalInvalidated.
 	AccessRequestApprovalInvalidated *AuditLogEventAccessRequestApprovalInvalidatedVariant `json:"-"`
+	// AccessRequestNarrowed is set when Type is AuditLogEventAccessRequestNarrowed.
+	AccessRequestNarrowed *AuditLogEventAccessRequestNarrowedVariant `json:"-"`
 	// AccessRequestRejected is set when Type is AuditLogEventAccessRequestRejected.
 	AccessRequestRejected *AuditLogEventAccessRequestRejectedVariant `json:"-"`
 	// AccessRequestCancelled is set when Type is AuditLogEventAccessRequestCancelled.
 	AccessRequestCancelled *AuditLogEventAccessRequestCancelledVariant `json:"-"`
+	// AccessRequestReplaced is set when Type is AuditLogEventAccessRequestReplaced.
+	AccessRequestReplaced *AuditLogEventAccessRequestReplacedVariant `json:"-"`
+	// AccessRelinquished is set when Type is AuditLogEventAccessRelinquished.
+	AccessRelinquished *AuditLogEventAccessRelinquishedVariant `json:"-"`
 	// AccessRequestExpired is set when Type is AuditLogEventAccessRequestExpired.
 	AccessRequestExpired *AuditLogEventAccessRequestExpiredVariant `json:"-"`
 	// AccessRequestApplied is set when Type is AuditLogEventAccessRequestApplied.
@@ -171,12 +177,28 @@ type AuditLogEvent struct {
 	AccessRequestEscalated *AuditLogEventAccessRequestEscalatedVariant `json:"-"`
 	// AccessRequestPlatformApproved is set when Type is AuditLogEventAccessRequestPlatformApproved.
 	AccessRequestPlatformApproved *AuditLogEventAccessRequestPlatformApprovedVariant `json:"-"`
+	// QuotaTemporaryRaiseReverted is set when Type is AuditLogEventQuotaTemporaryRaiseReverted.
+	QuotaTemporaryRaiseReverted *AuditLogEventQuotaTemporaryRaiseRevertedVariant `json:"-"`
 	// ApprovalRuleChanged is set when Type is AuditLogEventApprovalRuleChanged.
 	ApprovalRuleChanged *AuditLogEventApprovalRuleChangedVariant `json:"-"`
 	// TemporaryGrantExpired is set when Type is AuditLogEventTemporaryGrantExpired.
 	TemporaryGrantExpired *AuditLogEventTemporaryGrantExpiredVariant `json:"-"`
 	// DirectAccessChangeBypassedRule is set when Type is AuditLogEventDirectAccessChangeBypassedRule.
 	DirectAccessChangeBypassedRule *AuditLogEventDirectAccessChangeBypassedRuleVariant `json:"-"`
+	// DirectAccessChanged is set when Type is AuditLogEventDirectAccessChanged.
+	DirectAccessChanged *AuditLogEventDirectAccessChangedVariant `json:"-"`
+	// DirectAccessChangeAcknowledged is set when Type is AuditLogEventDirectAccessChangeAcknowledged.
+	DirectAccessChangeAcknowledged *AuditLogEventDirectAccessChangeAcknowledgedVariant `json:"-"`
+	// ServiceAccountSponsorChanged is set when Type is AuditLogEventServiceAccountSponsorChanged.
+	ServiceAccountSponsorChanged *AuditLogEventServiceAccountSponsorChangedVariant `json:"-"`
+	// ServiceAccountSponsorLost is set when Type is AuditLogEventServiceAccountSponsorLost.
+	ServiceAccountSponsorLost *AuditLogEventServiceAccountSponsorLostVariant `json:"-"`
+	// SponsoredAccessRemoved is set when Type is AuditLogEventSponsoredAccessRemoved.
+	SponsoredAccessRemoved *AuditLogEventSponsoredAccessRemovedVariant `json:"-"`
+	// EnvironmentClassified is set when Type is AuditLogEventEnvironmentClassified.
+	EnvironmentClassified *AuditLogEventEnvironmentClassifiedVariant `json:"-"`
+	// LogInvestigation is set when Type is AuditLogEventLogInvestigation.
+	LogInvestigation *AuditLogEventLogInvestigationVariant `json:"-"`
 	// CodeSessionAction is set when Type is AuditLogEventCodeSessionAction.
 	CodeSessionAction *AuditLogEventCodeSessionActionVariant `json:"-"`
 	// ArgocdConnectionChanged is set when Type is AuditLogEventArgocdConnectionChanged.
@@ -191,6 +213,8 @@ type AuditLogEvent struct {
 	ArgocdRevisionChanged *AuditLogEventArgocdRevisionChangedVariant `json:"-"`
 	// ArgocdApplicationDeleted is set when Type is AuditLogEventArgocdApplicationDeleted.
 	ArgocdApplicationDeleted *AuditLogEventArgocdApplicationDeletedVariant `json:"-"`
+	// McpToolCall is set when Type is AuditLogEventMcpToolCall.
+	McpToolCall *AuditLogEventMcpToolCallVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -274,17 +298,28 @@ const (
 	AuditLogEventAccessRequestCreated               AuditLogEventDiscriminator = "access_request_created"
 	AuditLogEventAccessRequestApproved              AuditLogEventDiscriminator = "access_request_approved"
 	AuditLogEventAccessRequestApprovalInvalidated   AuditLogEventDiscriminator = "access_request_approval_invalidated"
+	AuditLogEventAccessRequestNarrowed              AuditLogEventDiscriminator = "access_request_narrowed"
 	AuditLogEventAccessRequestRejected              AuditLogEventDiscriminator = "access_request_rejected"
 	AuditLogEventAccessRequestCancelled             AuditLogEventDiscriminator = "access_request_cancelled"
+	AuditLogEventAccessRequestReplaced              AuditLogEventDiscriminator = "access_request_replaced"
+	AuditLogEventAccessRelinquished                 AuditLogEventDiscriminator = "access_relinquished"
 	AuditLogEventAccessRequestExpired               AuditLogEventDiscriminator = "access_request_expired"
 	AuditLogEventAccessRequestApplied               AuditLogEventDiscriminator = "access_request_applied"
 	AuditLogEventAccessRequestApplyFailed           AuditLogEventDiscriminator = "access_request_apply_failed"
 	AuditLogEventAccessRequestRetried               AuditLogEventDiscriminator = "access_request_retried"
 	AuditLogEventAccessRequestEscalated             AuditLogEventDiscriminator = "access_request_escalated"
 	AuditLogEventAccessRequestPlatformApproved      AuditLogEventDiscriminator = "access_request_platform_approved"
+	AuditLogEventQuotaTemporaryRaiseReverted        AuditLogEventDiscriminator = "quota_temporary_raise_reverted"
 	AuditLogEventApprovalRuleChanged                AuditLogEventDiscriminator = "approval_rule_changed"
 	AuditLogEventTemporaryGrantExpired              AuditLogEventDiscriminator = "temporary_grant_expired"
 	AuditLogEventDirectAccessChangeBypassedRule     AuditLogEventDiscriminator = "direct_access_change_bypassed_rule"
+	AuditLogEventDirectAccessChanged                AuditLogEventDiscriminator = "direct_access_changed"
+	AuditLogEventDirectAccessChangeAcknowledged     AuditLogEventDiscriminator = "direct_access_change_acknowledged"
+	AuditLogEventServiceAccountSponsorChanged       AuditLogEventDiscriminator = "service_account_sponsor_changed"
+	AuditLogEventServiceAccountSponsorLost          AuditLogEventDiscriminator = "service_account_sponsor_lost"
+	AuditLogEventSponsoredAccessRemoved             AuditLogEventDiscriminator = "sponsored_access_removed"
+	AuditLogEventEnvironmentClassified              AuditLogEventDiscriminator = "environment_classified"
+	AuditLogEventLogInvestigation                   AuditLogEventDiscriminator = "log_investigation"
 	AuditLogEventCodeSessionAction                  AuditLogEventDiscriminator = "code_session_action"
 	AuditLogEventArgocdConnectionChanged            AuditLogEventDiscriminator = "argocd_connection_changed"
 	AuditLogEventArgocdSyncRequested                AuditLogEventDiscriminator = "argocd_sync_requested"
@@ -292,6 +327,7 @@ const (
 	AuditLogEventArgocdAutoSyncResumed              AuditLogEventDiscriminator = "argocd_auto_sync_resumed"
 	AuditLogEventArgocdRevisionChanged              AuditLogEventDiscriminator = "argocd_revision_changed"
 	AuditLogEventArgocdApplicationDeleted           AuditLogEventDiscriminator = "argocd_application_deleted"
+	AuditLogEventMcpToolCall                        AuditLogEventDiscriminator = "mcp_tool_call"
 )
 
 // NewAuditLogEventDataDockOpaEvaluation builds a AuditLogEvent holding the data_dock_opa_evaluation variant.
@@ -639,6 +675,11 @@ func NewAuditLogEventAccessRequestApprovalInvalidated(value AuditLogEventAccessR
 	return AuditLogEvent{Type: AuditLogEventAccessRequestApprovalInvalidated, AccessRequestApprovalInvalidated: &value}
 }
 
+// NewAuditLogEventAccessRequestNarrowed builds a AuditLogEvent holding the access_request_narrowed variant.
+func NewAuditLogEventAccessRequestNarrowed(value AuditLogEventAccessRequestNarrowedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventAccessRequestNarrowed, AccessRequestNarrowed: &value}
+}
+
 // NewAuditLogEventAccessRequestRejected builds a AuditLogEvent holding the access_request_rejected variant.
 func NewAuditLogEventAccessRequestRejected(value AuditLogEventAccessRequestRejectedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventAccessRequestRejected, AccessRequestRejected: &value}
@@ -647,6 +688,16 @@ func NewAuditLogEventAccessRequestRejected(value AuditLogEventAccessRequestRejec
 // NewAuditLogEventAccessRequestCancelled builds a AuditLogEvent holding the access_request_cancelled variant.
 func NewAuditLogEventAccessRequestCancelled(value AuditLogEventAccessRequestCancelledVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventAccessRequestCancelled, AccessRequestCancelled: &value}
+}
+
+// NewAuditLogEventAccessRequestReplaced builds a AuditLogEvent holding the access_request_replaced variant.
+func NewAuditLogEventAccessRequestReplaced(value AuditLogEventAccessRequestReplacedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventAccessRequestReplaced, AccessRequestReplaced: &value}
+}
+
+// NewAuditLogEventAccessRelinquished builds a AuditLogEvent holding the access_relinquished variant.
+func NewAuditLogEventAccessRelinquished(value AuditLogEventAccessRelinquishedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventAccessRelinquished, AccessRelinquished: &value}
 }
 
 // NewAuditLogEventAccessRequestExpired builds a AuditLogEvent holding the access_request_expired variant.
@@ -679,6 +730,11 @@ func NewAuditLogEventAccessRequestPlatformApproved(value AuditLogEventAccessRequ
 	return AuditLogEvent{Type: AuditLogEventAccessRequestPlatformApproved, AccessRequestPlatformApproved: &value}
 }
 
+// NewAuditLogEventQuotaTemporaryRaiseReverted builds a AuditLogEvent holding the quota_temporary_raise_reverted variant.
+func NewAuditLogEventQuotaTemporaryRaiseReverted(value AuditLogEventQuotaTemporaryRaiseRevertedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventQuotaTemporaryRaiseReverted, QuotaTemporaryRaiseReverted: &value}
+}
+
 // NewAuditLogEventApprovalRuleChanged builds a AuditLogEvent holding the approval_rule_changed variant.
 func NewAuditLogEventApprovalRuleChanged(value AuditLogEventApprovalRuleChangedVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventApprovalRuleChanged, ApprovalRuleChanged: &value}
@@ -692,6 +748,41 @@ func NewAuditLogEventTemporaryGrantExpired(value AuditLogEventTemporaryGrantExpi
 // NewAuditLogEventDirectAccessChangeBypassedRule builds a AuditLogEvent holding the direct_access_change_bypassed_rule variant.
 func NewAuditLogEventDirectAccessChangeBypassedRule(value AuditLogEventDirectAccessChangeBypassedRuleVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventDirectAccessChangeBypassedRule, DirectAccessChangeBypassedRule: &value}
+}
+
+// NewAuditLogEventDirectAccessChanged builds a AuditLogEvent holding the direct_access_changed variant.
+func NewAuditLogEventDirectAccessChanged(value AuditLogEventDirectAccessChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventDirectAccessChanged, DirectAccessChanged: &value}
+}
+
+// NewAuditLogEventDirectAccessChangeAcknowledged builds a AuditLogEvent holding the direct_access_change_acknowledged variant.
+func NewAuditLogEventDirectAccessChangeAcknowledged(value AuditLogEventDirectAccessChangeAcknowledgedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventDirectAccessChangeAcknowledged, DirectAccessChangeAcknowledged: &value}
+}
+
+// NewAuditLogEventServiceAccountSponsorChanged builds a AuditLogEvent holding the service_account_sponsor_changed variant.
+func NewAuditLogEventServiceAccountSponsorChanged(value AuditLogEventServiceAccountSponsorChangedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventServiceAccountSponsorChanged, ServiceAccountSponsorChanged: &value}
+}
+
+// NewAuditLogEventServiceAccountSponsorLost builds a AuditLogEvent holding the service_account_sponsor_lost variant.
+func NewAuditLogEventServiceAccountSponsorLost(value AuditLogEventServiceAccountSponsorLostVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventServiceAccountSponsorLost, ServiceAccountSponsorLost: &value}
+}
+
+// NewAuditLogEventSponsoredAccessRemoved builds a AuditLogEvent holding the sponsored_access_removed variant.
+func NewAuditLogEventSponsoredAccessRemoved(value AuditLogEventSponsoredAccessRemovedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventSponsoredAccessRemoved, SponsoredAccessRemoved: &value}
+}
+
+// NewAuditLogEventEnvironmentClassified builds a AuditLogEvent holding the environment_classified variant.
+func NewAuditLogEventEnvironmentClassified(value AuditLogEventEnvironmentClassifiedVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventEnvironmentClassified, EnvironmentClassified: &value}
+}
+
+// NewAuditLogEventLogInvestigation builds a AuditLogEvent holding the log_investigation variant.
+func NewAuditLogEventLogInvestigation(value AuditLogEventLogInvestigationVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventLogInvestigation, LogInvestigation: &value}
 }
 
 // NewAuditLogEventCodeSessionAction builds a AuditLogEvent holding the code_session_action variant.
@@ -729,13 +820,18 @@ func NewAuditLogEventArgocdApplicationDeleted(value AuditLogEventArgocdApplicati
 	return AuditLogEvent{Type: AuditLogEventArgocdApplicationDeleted, ArgocdApplicationDeleted: &value}
 }
 
+// NewAuditLogEventMcpToolCall builds a AuditLogEvent holding the mcp_tool_call variant.
+func NewAuditLogEventMcpToolCall(value AuditLogEventMcpToolCallVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventMcpToolCall, McpToolCall: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the AuditLogEvent* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventSftpSession, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventManifestsApplied, AuditLogEventHelmConversionRepositoryRegistered, AuditLogEventHelmConversionRepositoryDeleted, AuditLogEventHelmConversionPullRequestsConsent, AuditLogEventHelmConversionSettingsUpdated, AuditLogEventHelmConversionRunStarted, AuditLogEventHelmConversionRunCancelled, AuditLogEventHelmConversionDeliveryAttempted, AuditLogEventHelmConversionBranchPushed, AuditLogEventHelmConversionPullRequestOpened, AuditLogEventHelmConversionDeliveryFailed, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated, AuditLogEventSftpExposureChanged, AuditLogEventSftpAccountCreated, AuditLogEventSftpAccountDeleted, AuditLogEventSftpAccountUpdated, AuditLogEventSftpKeyAdded, AuditLogEventSftpKeyRevoked, AuditLogEventVirtualDesktopSession, AuditLogEventAccessRequestCreated, AuditLogEventAccessRequestApproved, AuditLogEventAccessRequestApprovalInvalidated, AuditLogEventAccessRequestRejected, AuditLogEventAccessRequestCancelled, AuditLogEventAccessRequestExpired, AuditLogEventAccessRequestApplied, AuditLogEventAccessRequestApplyFailed, AuditLogEventAccessRequestRetried, AuditLogEventAccessRequestEscalated, AuditLogEventAccessRequestPlatformApproved, AuditLogEventApprovalRuleChanged, AuditLogEventTemporaryGrantExpired, AuditLogEventDirectAccessChangeBypassedRule, AuditLogEventCodeSessionAction, AuditLogEventArgocdConnectionChanged, AuditLogEventArgocdSyncRequested, AuditLogEventArgocdAutoSyncPaused, AuditLogEventArgocdAutoSyncResumed, AuditLogEventArgocdRevisionChanged, AuditLogEventArgocdApplicationDeleted:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventSftpSession, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventManifestsApplied, AuditLogEventHelmConversionRepositoryRegistered, AuditLogEventHelmConversionRepositoryDeleted, AuditLogEventHelmConversionPullRequestsConsent, AuditLogEventHelmConversionSettingsUpdated, AuditLogEventHelmConversionRunStarted, AuditLogEventHelmConversionRunCancelled, AuditLogEventHelmConversionDeliveryAttempted, AuditLogEventHelmConversionBranchPushed, AuditLogEventHelmConversionPullRequestOpened, AuditLogEventHelmConversionDeliveryFailed, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated, AuditLogEventSftpExposureChanged, AuditLogEventSftpAccountCreated, AuditLogEventSftpAccountDeleted, AuditLogEventSftpAccountUpdated, AuditLogEventSftpKeyAdded, AuditLogEventSftpKeyRevoked, AuditLogEventVirtualDesktopSession, AuditLogEventAccessRequestCreated, AuditLogEventAccessRequestApproved, AuditLogEventAccessRequestApprovalInvalidated, AuditLogEventAccessRequestNarrowed, AuditLogEventAccessRequestRejected, AuditLogEventAccessRequestCancelled, AuditLogEventAccessRequestReplaced, AuditLogEventAccessRelinquished, AuditLogEventAccessRequestExpired, AuditLogEventAccessRequestApplied, AuditLogEventAccessRequestApplyFailed, AuditLogEventAccessRequestRetried, AuditLogEventAccessRequestEscalated, AuditLogEventAccessRequestPlatformApproved, AuditLogEventQuotaTemporaryRaiseReverted, AuditLogEventApprovalRuleChanged, AuditLogEventTemporaryGrantExpired, AuditLogEventDirectAccessChangeBypassedRule, AuditLogEventDirectAccessChanged, AuditLogEventDirectAccessChangeAcknowledged, AuditLogEventServiceAccountSponsorChanged, AuditLogEventServiceAccountSponsorLost, AuditLogEventSponsoredAccessRemoved, AuditLogEventEnvironmentClassified, AuditLogEventLogInvestigation, AuditLogEventCodeSessionAction, AuditLogEventArgocdConnectionChanged, AuditLogEventArgocdSyncRequested, AuditLogEventArgocdAutoSyncPaused, AuditLogEventArgocdAutoSyncResumed, AuditLogEventArgocdRevisionChanged, AuditLogEventArgocdApplicationDeleted, AuditLogEventMcpToolCall:
 		return true
 	}
 	return false
@@ -1099,6 +1195,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "access_request_approval_invalidated", u.AccessRequestApprovalInvalidated)
+	case AuditLogEventAccessRequestNarrowed:
+		if u.AccessRequestNarrowed == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "access_request_narrowed", u.AccessRequestNarrowed)
 	case AuditLogEventAccessRequestRejected:
 		if u.AccessRequestRejected == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1109,6 +1210,16 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "access_request_cancelled", u.AccessRequestCancelled)
+	case AuditLogEventAccessRequestReplaced:
+		if u.AccessRequestReplaced == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "access_request_replaced", u.AccessRequestReplaced)
+	case AuditLogEventAccessRelinquished:
+		if u.AccessRelinquished == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "access_relinquished", u.AccessRelinquished)
 	case AuditLogEventAccessRequestExpired:
 		if u.AccessRequestExpired == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1139,6 +1250,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "access_request_platform_approved", u.AccessRequestPlatformApproved)
+	case AuditLogEventQuotaTemporaryRaiseReverted:
+		if u.QuotaTemporaryRaiseReverted == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "quota_temporary_raise_reverted", u.QuotaTemporaryRaiseReverted)
 	case AuditLogEventApprovalRuleChanged:
 		if u.ApprovalRuleChanged == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1154,6 +1270,41 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "direct_access_change_bypassed_rule", u.DirectAccessChangeBypassedRule)
+	case AuditLogEventDirectAccessChanged:
+		if u.DirectAccessChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "direct_access_changed", u.DirectAccessChanged)
+	case AuditLogEventDirectAccessChangeAcknowledged:
+		if u.DirectAccessChangeAcknowledged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "direct_access_change_acknowledged", u.DirectAccessChangeAcknowledged)
+	case AuditLogEventServiceAccountSponsorChanged:
+		if u.ServiceAccountSponsorChanged == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "service_account_sponsor_changed", u.ServiceAccountSponsorChanged)
+	case AuditLogEventServiceAccountSponsorLost:
+		if u.ServiceAccountSponsorLost == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "service_account_sponsor_lost", u.ServiceAccountSponsorLost)
+	case AuditLogEventSponsoredAccessRemoved:
+		if u.SponsoredAccessRemoved == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "sponsored_access_removed", u.SponsoredAccessRemoved)
+	case AuditLogEventEnvironmentClassified:
+		if u.EnvironmentClassified == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "environment_classified", u.EnvironmentClassified)
+	case AuditLogEventLogInvestigation:
+		if u.LogInvestigation == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "log_investigation", u.LogInvestigation)
 	case AuditLogEventCodeSessionAction:
 		if u.CodeSessionAction == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1189,6 +1340,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "argocd_application_deleted", u.ArgocdApplicationDeleted)
+	case AuditLogEventMcpToolCall:
+		if u.McpToolCall == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "mcp_tool_call", u.McpToolCall)
 	}
 
 	if len(u.raw) > 0 {
@@ -1423,12 +1579,21 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventAccessRequestApprovalInvalidated:
 		u.AccessRequestApprovalInvalidated = new(AuditLogEventAccessRequestApprovalInvalidatedVariant)
 		return json.Unmarshal(data, u.AccessRequestApprovalInvalidated)
+	case AuditLogEventAccessRequestNarrowed:
+		u.AccessRequestNarrowed = new(AuditLogEventAccessRequestNarrowedVariant)
+		return json.Unmarshal(data, u.AccessRequestNarrowed)
 	case AuditLogEventAccessRequestRejected:
 		u.AccessRequestRejected = new(AuditLogEventAccessRequestRejectedVariant)
 		return json.Unmarshal(data, u.AccessRequestRejected)
 	case AuditLogEventAccessRequestCancelled:
 		u.AccessRequestCancelled = new(AuditLogEventAccessRequestCancelledVariant)
 		return json.Unmarshal(data, u.AccessRequestCancelled)
+	case AuditLogEventAccessRequestReplaced:
+		u.AccessRequestReplaced = new(AuditLogEventAccessRequestReplacedVariant)
+		return json.Unmarshal(data, u.AccessRequestReplaced)
+	case AuditLogEventAccessRelinquished:
+		u.AccessRelinquished = new(AuditLogEventAccessRelinquishedVariant)
+		return json.Unmarshal(data, u.AccessRelinquished)
 	case AuditLogEventAccessRequestExpired:
 		u.AccessRequestExpired = new(AuditLogEventAccessRequestExpiredVariant)
 		return json.Unmarshal(data, u.AccessRequestExpired)
@@ -1447,6 +1612,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventAccessRequestPlatformApproved:
 		u.AccessRequestPlatformApproved = new(AuditLogEventAccessRequestPlatformApprovedVariant)
 		return json.Unmarshal(data, u.AccessRequestPlatformApproved)
+	case AuditLogEventQuotaTemporaryRaiseReverted:
+		u.QuotaTemporaryRaiseReverted = new(AuditLogEventQuotaTemporaryRaiseRevertedVariant)
+		return json.Unmarshal(data, u.QuotaTemporaryRaiseReverted)
 	case AuditLogEventApprovalRuleChanged:
 		u.ApprovalRuleChanged = new(AuditLogEventApprovalRuleChangedVariant)
 		return json.Unmarshal(data, u.ApprovalRuleChanged)
@@ -1456,6 +1624,27 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventDirectAccessChangeBypassedRule:
 		u.DirectAccessChangeBypassedRule = new(AuditLogEventDirectAccessChangeBypassedRuleVariant)
 		return json.Unmarshal(data, u.DirectAccessChangeBypassedRule)
+	case AuditLogEventDirectAccessChanged:
+		u.DirectAccessChanged = new(AuditLogEventDirectAccessChangedVariant)
+		return json.Unmarshal(data, u.DirectAccessChanged)
+	case AuditLogEventDirectAccessChangeAcknowledged:
+		u.DirectAccessChangeAcknowledged = new(AuditLogEventDirectAccessChangeAcknowledgedVariant)
+		return json.Unmarshal(data, u.DirectAccessChangeAcknowledged)
+	case AuditLogEventServiceAccountSponsorChanged:
+		u.ServiceAccountSponsorChanged = new(AuditLogEventServiceAccountSponsorChangedVariant)
+		return json.Unmarshal(data, u.ServiceAccountSponsorChanged)
+	case AuditLogEventServiceAccountSponsorLost:
+		u.ServiceAccountSponsorLost = new(AuditLogEventServiceAccountSponsorLostVariant)
+		return json.Unmarshal(data, u.ServiceAccountSponsorLost)
+	case AuditLogEventSponsoredAccessRemoved:
+		u.SponsoredAccessRemoved = new(AuditLogEventSponsoredAccessRemovedVariant)
+		return json.Unmarshal(data, u.SponsoredAccessRemoved)
+	case AuditLogEventEnvironmentClassified:
+		u.EnvironmentClassified = new(AuditLogEventEnvironmentClassifiedVariant)
+		return json.Unmarshal(data, u.EnvironmentClassified)
+	case AuditLogEventLogInvestigation:
+		u.LogInvestigation = new(AuditLogEventLogInvestigationVariant)
+		return json.Unmarshal(data, u.LogInvestigation)
 	case AuditLogEventCodeSessionAction:
 		u.CodeSessionAction = new(AuditLogEventCodeSessionActionVariant)
 		return json.Unmarshal(data, u.CodeSessionAction)
@@ -1477,6 +1666,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventArgocdApplicationDeleted:
 		u.ArgocdApplicationDeleted = new(AuditLogEventArgocdApplicationDeletedVariant)
 		return json.Unmarshal(data, u.ArgocdApplicationDeleted)
+	case AuditLogEventMcpToolCall:
+		u.McpToolCall = new(AuditLogEventMcpToolCallVariant)
+		return json.Unmarshal(data, u.McpToolCall)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

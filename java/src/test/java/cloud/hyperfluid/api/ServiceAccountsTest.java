@@ -10,6 +10,39 @@ import java.util.List;
 class ServiceAccountsTest {
 
     @Test
+    void retrieveSponsor() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"removed_grants\":-2147483648}");
+        mock.client
+                .serviceAccounts()
+                .retrieveSponsor(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor"),
+                mock.requests);
+    }
+
+    @Test
+    void updateSponsor() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"removed_grants\":-2147483648}");
+        mock.client
+                .serviceAccounts()
+                .updateSponsor(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.SetServiceAccountSponsorRequest.class,
+                                "{\"user_id\":\"00000000-0000-0000-0000-000000000000\"}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor"),
+                mock.requests);
+    }
+
+    @Test
     void list() throws Exception {
         PerseidMock mock =
                 new PerseidMock(

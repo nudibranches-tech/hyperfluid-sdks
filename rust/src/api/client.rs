@@ -679,6 +679,18 @@ impl Hyperfluid {
         super::LlmCredits::new(self.cfg.clone())
     }
 
+    /// The llm token budgets API.
+    #[must_use]
+    pub fn llm_token_budgets(&self) -> super::LlmTokenBudgets {
+        super::LlmTokenBudgets::new(self.cfg.clone())
+    }
+
+    /// The log investigations API.
+    #[must_use]
+    pub fn log_investigations(&self) -> super::LogInvestigations {
+        super::LogInvestigations::new(self.cfg.clone())
+    }
+
     /// The managed postgre sq ls API.
     #[must_use]
     pub fn managed_postgre_sq_ls(&self) -> super::ManagedPostgreSqLs {

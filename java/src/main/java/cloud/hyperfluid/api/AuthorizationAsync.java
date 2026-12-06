@@ -20,6 +20,7 @@ import cloud.hyperfluid.models.PermissionCatalogEntry;
 import cloud.hyperfluid.models.ResolvedGrant;
 import cloud.hyperfluid.models.ResourceFamily;
 import cloud.hyperfluid.models.Role;
+import cloud.hyperfluid.models.RoleChangePreview;
 import cloud.hyperfluid.models.SetRolePermissionsRequestBody;
 import cloud.hyperfluid.models.UpdateGroupRequestBody;
 import cloud.hyperfluid.models.UpdateRoleRequestBody;
@@ -788,6 +789,72 @@ public final class AuthorizationAsync {
             final RequestOptions requestOptions) {
         return sync.exchangeListOrganizationPrincipalResolvedAccess(
                         organizationId, principalType, principalId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<RoleChangePreview> previewRoleChange(
+            final UUID organizationId, final UUID roleId) {
+        return previewRoleChange(
+                organizationId,
+                roleId,
+                AuthorizationPreviewRoleChangeOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<RoleChangePreview> previewRoleChange(
+            final UUID organizationId,
+            final UUID roleId,
+            final AuthorizationPreviewRoleChangeOptions options) {
+        return previewRoleChange(organizationId, roleId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<RoleChangePreview> previewRoleChange(
+            final UUID organizationId, final UUID roleId, final RequestOptions requestOptions) {
+        return previewRoleChange(
+                organizationId,
+                roleId,
+                AuthorizationPreviewRoleChangeOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<RoleChangePreview> previewRoleChange(
+            final UUID organizationId,
+            final UUID roleId,
+            final AuthorizationPreviewRoleChangeOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangePreviewRoleChange(organizationId, roleId, options, requestOptions)
                 .sendAsync();
     }
 
@@ -2318,6 +2385,72 @@ public final class AuthorizationAsync {
                         final RequestOptions requestOptions) {
             return sync.exchangeListOrganizationPrincipalResolvedAccess(
                             organizationId, principalType, principalId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RoleChangePreview>> previewRoleChange(
+                final UUID organizationId, final UUID roleId) {
+            return previewRoleChange(
+                    organizationId,
+                    roleId,
+                    AuthorizationPreviewRoleChangeOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RoleChangePreview>> previewRoleChange(
+                final UUID organizationId,
+                final UUID roleId,
+                final AuthorizationPreviewRoleChangeOptions options) {
+            return previewRoleChange(organizationId, roleId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RoleChangePreview>> previewRoleChange(
+                final UUID organizationId, final UUID roleId, final RequestOptions requestOptions) {
+            return previewRoleChange(
+                    organizationId,
+                    roleId,
+                    AuthorizationPreviewRoleChangeOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RoleChangePreview>> previewRoleChange(
+                final UUID organizationId,
+                final UUID roleId,
+                final AuthorizationPreviewRoleChangeOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangePreviewRoleChange(organizationId, roleId, options, requestOptions)
                     .sendRawAsync();
         }
 

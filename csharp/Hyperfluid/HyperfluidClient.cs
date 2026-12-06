@@ -303,6 +303,12 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>llm_credits</c> operations.</summary>
     ILlmCreditsApi LlmCredits { get; }
 
+    /// <summary>The <c>llm_token_budgets</c> operations.</summary>
+    ILlmTokenBudgetsApi LlmTokenBudgets { get; }
+
+    /// <summary>The <c>log_investigations</c> operations.</summary>
+    ILogInvestigationsApi LogInvestigations { get; }
+
     /// <summary>The <c>managed_postgre_sq_ls</c> operations.</summary>
     IManagedPostgreSqLsApi ManagedPostgreSqLs { get; }
 
@@ -616,6 +622,8 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ListIdentityProviders = new(_transport);
         ListInvitations = new(_transport);
         LlmCredits = new(_transport);
+        LlmTokenBudgets = new(_transport);
+        LogInvestigations = new(_transport);
         ManagedPostgreSqLs = new(_transport);
         ManagedPostgreSqlUsers = new(_transport);
         ManagedPostgresqlBackups = new(_transport);
@@ -789,6 +797,8 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ListIdentityProviders = new(_transport);
         ListInvitations = new(_transport);
         LlmCredits = new(_transport);
+        LlmTokenBudgets = new(_transport);
+        LogInvestigations = new(_transport);
         ManagedPostgreSqLs = new(_transport);
         ManagedPostgreSqlUsers = new(_transport);
         ManagedPostgresqlBackups = new(_transport);
@@ -1355,6 +1365,16 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public LlmCreditsApi LlmCredits { get; }
 
     ILlmCreditsApi IHyperfluidClient.LlmCredits => LlmCredits;
+
+    /// <summary>The <c>llm_token_budgets</c> operations.</summary>
+    public LlmTokenBudgetsApi LlmTokenBudgets { get; }
+
+    ILlmTokenBudgetsApi IHyperfluidClient.LlmTokenBudgets => LlmTokenBudgets;
+
+    /// <summary>The <c>log_investigations</c> operations.</summary>
+    public LogInvestigationsApi LogInvestigations { get; }
+
+    ILogInvestigationsApi IHyperfluidClient.LogInvestigations => LogInvestigations;
 
     /// <summary>The <c>managed_postgre_sq_ls</c> operations.</summary>
     public ManagedPostgreSqLsApi ManagedPostgreSqLs { get; }

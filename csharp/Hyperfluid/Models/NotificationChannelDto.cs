@@ -28,6 +28,10 @@ public sealed partial record NotificationChannelDto
     [JsonPropertyName("kind")]
     public required ChannelKind Kind { get; init; }
 
+    /// <summary>The <c>last_test</c> property.</summary>
+    [JsonPropertyName("last_test")]
+    public ChannelTestDto? LastTest { get; init; }
+
     /// <summary>The <c>matrix</c> property.</summary>
     [JsonPropertyName("matrix")]
     public MatrixChannelDto? Matrix { get; init; }
@@ -66,6 +70,7 @@ public sealed partial record NotificationChannelDto
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
+        && global::Hyperfluid.Equality.Equal(LastTest, other.LastTest)
         && global::Hyperfluid.Equality.Equal(Matrix, other.Matrix)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Recipients, other.Recipients)
@@ -81,6 +86,7 @@ public sealed partial record NotificationChannelDto
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
+        hash.Add(global::Hyperfluid.Equality.Hash(LastTest));
         hash.Add(global::Hyperfluid.Equality.Hash(Matrix));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Recipients));

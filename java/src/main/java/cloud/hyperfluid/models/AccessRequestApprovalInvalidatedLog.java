@@ -20,7 +20,8 @@ import java.util.UUID;
 
 /**
  * A recorded approval failed the eligibility re-check (the approver lost the access they were
- * approving with), so it was deleted and the request went back to <code>pending</code>.
+ * approving with, or left the organization), so it stopped counting, moved to the record of
+ * invalidated approvals, and the request went back to <code>pending</code>.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

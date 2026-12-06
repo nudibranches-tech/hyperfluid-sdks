@@ -3,6 +3,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::{
     copy_s3_source_config_data_container_variant::CopyS3SourceConfigDataContainerVariant,
+    copy_s3_source_config_external_s3_variant::CopyS3SourceConfigExternalS3Variant,
     copy_s3_source_config_harbor_bucket_variant::CopyS3SourceConfigHarborBucketVariant,
 };
 use crate::models::codec;
@@ -23,6 +24,7 @@ use crate::models::codec;
 pub enum CopyS3SourceConfig {
     DataContainer(CopyS3SourceConfigDataContainerVariant),
     HarborBucket(CopyS3SourceConfigHarborBucketVariant),
+    ExternalS3(CopyS3SourceConfigExternalS3Variant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -34,6 +36,7 @@ impl CopyS3SourceConfig {
         match self {
             Self::DataContainer(_) => Some("data_container"),
             Self::HarborBucket(_) => Some("harbor_bucket"),
+            Self::ExternalS3(_) => Some("external_s3"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -51,6 +54,12 @@ impl From<CopyS3SourceConfigHarborBucketVariant> for CopyS3SourceConfig {
     }
 }
 
+impl From<CopyS3SourceConfigExternalS3Variant> for CopyS3SourceConfig {
+    fn from(value: CopyS3SourceConfigExternalS3Variant) -> Self {
+        Self::ExternalS3(value)
+    }
+}
+
 impl Serialize for CopyS3SourceConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -59,6 +68,9 @@ impl Serialize for CopyS3SourceConfig {
             }
             Self::HarborBucket(value) => {
                 codec::internally_tagged(serializer, "type", "harbor_bucket", value)
+            }
+            Self::ExternalS3(value) => {
+                codec::internally_tagged(serializer, "type", "external_s3", value)
             }
             Self::Unknown(value) => value.serialize(serializer),
         }
@@ -71,6 +83,7 @@ impl<'de> Deserialize<'de> for CopyS3SourceConfig {
         Ok(match tag.as_str() {
             "data_container" => Self::DataContainer(codec::from_value(value)?),
             "harbor_bucket" => Self::HarborBucket(codec::from_value(value)?),
+            "external_s3" => Self::ExternalS3(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

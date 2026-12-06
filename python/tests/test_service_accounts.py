@@ -3,10 +3,48 @@
 import unittest
 from uuid import UUID
 
-from perseid_mock import call, mock
+from hyperfluid.models import SetServiceAccountSponsorRequest
+
+from perseid_mock import call, decode, mock
 
 
 class ServiceAccountsTest(unittest.TestCase):
+    def test_retrieve_sponsor(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"removed_grants":-2147483648}'
+        )
+        call(
+            client.service_accounts.retrieve_sponsor,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor"
+            ],
+        )
+
+    def test_update_sponsor(self) -> None:
+        client, requests = mock(
+            200, "application/json", '{"removed_grants":-2147483648}'
+        )
+        call(
+            client.service_accounts.update_sponsor,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            body=decode(
+                SetServiceAccountSponsorRequest,
+                '{"user_id":"00000000-0000-0000-0000-000000000000"}',
+            ),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/sponsor"
+            ],
+        )
+
     def test_list(self) -> None:
         client, requests = mock(
             200,

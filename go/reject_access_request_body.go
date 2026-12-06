@@ -6,8 +6,17 @@ import "encoding/json"
 
 // RejectAccessRequestBody is the RejectAccessRequestBody object of the Hyperfluid API.
 type RejectAccessRequestBody struct {
+	// The `impact_hash` of the impact you read for this request
+	// (`GET .../impact`). The decision is refused with `IMPACT_CHANGED` when
+	// the request, or what approving it would do, is no longer what it was.
+	// Optional: rejecting is safe on a changed request, but a digest that is
+	// sent is checked.
+	ImpactHash *string `json:"impact_hash,omitempty"`
+
 	// Why it is rejected, 1 to 2000 characters. Shown to the requester.
 	Reason string `json:"reason"`
+
+	Suggestion *PermissionRequest `json:"suggestion,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -24,7 +33,7 @@ func (v *RejectAccessRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "reason")
+	v.ExtraFields = extraFields(fields, "impact_hash", "reason", "suggestion")
 	return nil
 }
 

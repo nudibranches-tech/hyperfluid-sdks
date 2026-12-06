@@ -35,7 +35,7 @@ type CreateVirtualMachineCrdRequestBody struct {
 	// rest of the environment, and the VM gets a stable address
 	// (`vm-<name>`). Absent or empty declares none: the VM is closed to its
 	// environment until ports are declared.
-	NetworkPorts []VirtualMachinePortDto `json:"network_ports,omitempty"`
+	NetworkPorts []VirtualMachinePortDto `json:"network_ports,omitzero"`
 
 	// The placement group to run in (ADR-0070), `shared-pool` included.
 	// Absent takes the defaults, resolved by the platform when the VM is
@@ -59,7 +59,7 @@ type CreateVirtualMachineCrdRequestBody struct {
 	Running *bool `json:"running,omitempty"`
 
 	// User-defined tags (DB-only).
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitzero"`
 
 	// Name of a secret-manager entry holding cloud-init user-data. Consumed
 	// once at first boot, so it cannot be changed afterwards.

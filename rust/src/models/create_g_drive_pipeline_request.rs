@@ -1,19 +1,23 @@
 // this file is @generated
 use super::{
-    decide_step_config::DecideStepConfig, g_drive_extraction_config::GDriveExtractionConfig,
-    g_drive_source_config::GDriveSourceConfig, pipeline_metadata::PipelineMetadata,
+    decide_step_config::DecideStepConfig, external_s3_bucket::ExternalS3Bucket,
+    g_drive_extraction_config::GDriveExtractionConfig, g_drive_source_config::GDriveSourceConfig,
+    pipeline_metadata::PipelineMetadata,
 };
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CreateGDrivePipelineRequest {
-    /// HFBucket CRD name (must be Ready)
-    pub bucket_name: String,
+    /// HFBucket CRD name (must be Ready). Exactly one of `bucket_name` and
+    /// `external_destination` is required.
+    pub bucket_name: Option<String>,
 
     pub decision: Option<DecideStepConfig>,
 
     /// Optional prefix path within the destination bucket
     pub destination_prefix: Option<String>,
+
+    pub external_destination: Option<ExternalS3Bucket>,
 
     pub extraction: Option<GDriveExtractionConfig>,
 
@@ -32,15 +36,15 @@ impl CreateGDrivePipelineRequest {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
-        bucket_name: impl Into<String>,
         harbor_id: uuid::Uuid,
         pipeline: PipelineMetadata,
         source: GDriveSourceConfig,
     ) -> Self {
         Self {
-            bucket_name: bucket_name.into(),
+            bucket_name: None,
             decision: None,
             destination_prefix: None,
+            external_destination: None,
             extraction: None,
             harbor_id,
             pipeline,
@@ -53,22 +57,24 @@ impl CreateGDrivePipelineRequest {
 impl crate::models::codec::Decode for CreateGDrivePipelineRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("bucket_name")?;
+        let field_0 = fields.optional("bucket_name")?;
         let field_1 = fields.optional("decision")?;
         let field_2 = fields.optional("destination_prefix")?;
-        let field_3 = fields.optional("extraction")?;
-        let field_4 = fields.required("harbor_id")?;
-        let field_5 = fields.required("pipeline")?;
-        let field_6 = fields.required("source")?;
+        let field_3 = fields.optional("external_destination")?;
+        let field_4 = fields.optional("extraction")?;
+        let field_5 = fields.required("harbor_id")?;
+        let field_6 = fields.required("pipeline")?;
+        let field_7 = fields.required("source")?;
         let rest = fields.rest()?;
         Ok(Self {
             bucket_name: field_0,
             decision: field_1,
             destination_prefix: field_2,
-            extraction: field_3,
-            harbor_id: field_4,
-            pipeline: field_5,
-            source: field_6,
+            external_destination: field_3,
+            extraction: field_4,
+            harbor_id: field_5,
+            pipeline: field_6,
+            source: field_7,
             extra: rest,
         })
     }
@@ -79,9 +85,10 @@ impl crate::models::codec::Encode for CreateGDrivePipelineRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        out.put("bucket_name", &self.bucket_name)?;
+        crate::models::codec::put_some(out, "bucket_name", &self.bucket_name)?;
         crate::models::codec::put_some(out, "decision", &self.decision)?;
         crate::models::codec::put_some(out, "destination_prefix", &self.destination_prefix)?;
+        crate::models::codec::put_some(out, "external_destination", &self.external_destination)?;
         crate::models::codec::put_some(out, "extraction", &self.extraction)?;
         out.put("harbor_id", &self.harbor_id)?;
         out.put("pipeline", &self.pipeline)?;

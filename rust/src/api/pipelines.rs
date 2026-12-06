@@ -221,6 +221,38 @@ impl PipelinesCountPipelineRefsOptions {
     }
 }
 
+/// Query and header parameters of [`Pipelines::trigger`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct PipelinesTriggerOptions {
+    /// `now` (the default) starts the run at once; `offpeak` starts it at the
+    /// beginning of the next off-peak window, or at once when a window is open
+    /// or the platform has no off-peak calendar in force.
+    pub at: Option<TriggerAt>,
+}
+
+impl PipelinesTriggerOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { at: None }
+    }
+
+    /// Sets the `at` query parameter.
+    #[must_use]
+    pub fn at(mut self, at: impl Into<TriggerAt>) -> Self {
+        self.at = Some(at.into());
+        self
+    }
+
+    /// Sets the `at` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_at(mut self, at: Option<TriggerAt>) -> Self {
+        self.at = at;
+        self
+    }
+}
+
 /// Query and header parameters of [`Pipelines::list_refs_list`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
@@ -541,6 +573,26 @@ impl Pipelines {
         .json(&self.cfg)
     }
 
+    /// `POST /api/v1/organizations/{organization_id}/pipelines/test-s3-connection`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 422, 500).
+    pub fn test_s3_connection(
+        &self,
+        organization_id: uuid::Uuid,
+        test_s3_connection_request: crate::models::TestS3ConnectionRequest,
+    ) -> crate::api::Call<crate::models::TestS3ConnectionResponse> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/organizations/{organization_id}/pipelines/test-s3-connection",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_body_param(test_s3_connection_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}`.
     ///
     /// # Errors
@@ -626,6 +678,35 @@ impl Pipelines {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_body_param(update_pipeline_config_request)
+        .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// Restrict a pipeline to the platform's off-peak windows, or lift the
+    /// restriction (ADR-0084 D17).
+    ///
+    /// A separate route rather than a field of the pipeline PATCH: that body is
+    /// applied as stated, so an omitted field there means "automatic", and a
+    /// client that only suspends a pipeline must not clear this setting.
+    ///
+    /// `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn update_off_peak(
+        &self,
+        organization_id: uuid::Uuid,
+        pipeline_id: uuid::Uuid,
+        set_pipeline_off_peak_request: crate::models::SetPipelineOffPeakRequest,
+    ) -> crate::api::Call<()> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/off-peak",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
+        .with_body_param(set_pipeline_off_peak_request)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -742,18 +823,22 @@ impl Pipelines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
     pub fn trigger(
         &self,
         organization_id: uuid::Uuid,
         pipeline_id: uuid::Uuid,
+        options: impl Into<Option<PipelinesTriggerOptions>>,
     ) -> crate::api::Call<()> {
+        let PipelinesTriggerOptions { at } = options.into().unwrap_or_default();
+
         crate::request::Request::new(
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
+        .with_optional_query_param("at", at)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

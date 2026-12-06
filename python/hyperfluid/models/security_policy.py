@@ -44,9 +44,19 @@ class SecurityPolicy(StrEnum):
     HELM_CONVERSION_PULL_REQUESTS = "helm_conversion_pull_requests"
     CODE_EXTERNAL_MODEL_PROVIDERS = "code_external_model_providers"
     CODE_SESSION_RETENTION_DAYS = "code_session_retention_days"
+    ACCESS_REQUESTS_MIN_SENSITIVE_APPROVERS = "access_requests_min_sensitive_approvers"
+    ACCESS_REQUESTS_APPROVER_NAMES = "access_requests_approver_names"
+    ACCESS_REQUESTS_MAX_DURATION_HOURS = "access_requests_max_duration_hours"
+    ACCESS_REQUESTS_PERMANENT = "access_requests_permanent"
+    DIRECT_ACCESS_UNDER_DUAL_APPROVAL = "direct_access_under_dual_approval"
+    ENVIRONMENT_DIRECTORY = "environment_directory"
+    MCP_ACCESS = "mcp_access"
+    MCP_WRITE_TOOLS = "mcp_write_tools"
+    MCP_HOSTED_AGENTS = "mcp_hosted_agents"
     DATABASES_INTERNET_EXPOSURE = "databases_internet_exposure"
     SIGNED_IMAGES_ONLY = "signed_images_only"
     CRD_DOCS = "crd_docs"
+    LOG_INVESTIGATION_AGENT = "log_investigation_agent"
     ALLOWED_IMAGES = "allowed_images"
     ALLOWED_IMAGES_ORG_ADDITIONS = "allowed_images_org_additions"
 
@@ -77,9 +87,19 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "helm_conversion_pull_requests",
     "code_external_model_providers",
     "code_session_retention_days",
+    "access_requests_min_sensitive_approvers",
+    "access_requests_approver_names",
+    "access_requests_max_duration_hours",
+    "access_requests_permanent",
+    "direct_access_under_dual_approval",
+    "environment_directory",
+    "mcp_access",
+    "mcp_write_tools",
+    "mcp_hosted_agents",
     "databases_internet_exposure",
     "signed_images_only",
     "crd_docs",
+    "log_investigation_agent",
     "allowed_images",
     "allowed_images_org_additions",
 ]

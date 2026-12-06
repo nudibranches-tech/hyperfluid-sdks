@@ -4,6 +4,9 @@ from __future__ import annotations
 import typing as t
 
 from ..serialization import Discriminator, UnknownVariant
+from .audit_log_event_access_relinquished_variant import (
+    AuditLogEventAccessRelinquishedVariant,
+)
 from .audit_log_event_access_request_applied_variant import (
     AuditLogEventAccessRequestAppliedVariant,
 )
@@ -28,11 +31,17 @@ from .audit_log_event_access_request_escalated_variant import (
 from .audit_log_event_access_request_expired_variant import (
     AuditLogEventAccessRequestExpiredVariant,
 )
+from .audit_log_event_access_request_narrowed_variant import (
+    AuditLogEventAccessRequestNarrowedVariant,
+)
 from .audit_log_event_access_request_platform_approved_variant import (
     AuditLogEventAccessRequestPlatformApprovedVariant,
 )
 from .audit_log_event_access_request_rejected_variant import (
     AuditLogEventAccessRequestRejectedVariant,
+)
+from .audit_log_event_access_request_replaced_variant import (
+    AuditLogEventAccessRequestReplacedVariant,
 )
 from .audit_log_event_access_request_retried_variant import (
     AuditLogEventAccessRequestRetriedVariant,
@@ -86,8 +95,17 @@ from .audit_log_event_container_app_image_synced_variant import (
 from .audit_log_event_data_dock_opa_evaluation_variant import (
     AuditLogEventDataDockOpaEvaluationVariant,
 )
+from .audit_log_event_direct_access_change_acknowledged_variant import (
+    AuditLogEventDirectAccessChangeAcknowledgedVariant,
+)
 from .audit_log_event_direct_access_change_bypassed_rule_variant import (
     AuditLogEventDirectAccessChangeBypassedRuleVariant,
+)
+from .audit_log_event_direct_access_changed_variant import (
+    AuditLogEventDirectAccessChangedVariant,
+)
+from .audit_log_event_environment_classified_variant import (
+    AuditLogEventEnvironmentClassifiedVariant,
 )
 from .audit_log_event_helm_conversion_branch_pushed_variant import (
     AuditLogEventHelmConversionBranchPushedVariant,
@@ -119,6 +137,9 @@ from .audit_log_event_helm_conversion_run_started_variant import (
 from .audit_log_event_helm_conversion_settings_updated_variant import (
     AuditLogEventHelmConversionSettingsUpdatedVariant,
 )
+from .audit_log_event_log_investigation_variant import (
+    AuditLogEventLogInvestigationVariant,
+)
 from .audit_log_event_managed_postgresql_import_created_variant import (
     AuditLogEventManagedPostgresqlImportCreatedVariant,
 )
@@ -128,6 +149,7 @@ from .audit_log_event_manifests_applied_variant import (
 from .audit_log_event_matrix_bot_relogin_requested_variant import (
     AuditLogEventMatrixBotReloginRequestedVariant,
 )
+from .audit_log_event_mcp_tool_call_variant import AuditLogEventMcpToolCallVariant
 from .audit_log_event_network_edge_cut_variant import AuditLogEventNetworkEdgeCutVariant
 from .audit_log_event_network_edge_restored_variant import (
     AuditLogEventNetworkEdgeRestoredVariant,
@@ -148,6 +170,9 @@ from .audit_log_event_platform_uplink_event_variant import (
     AuditLogEventPlatformUplinkEventVariant,
 )
 from .audit_log_event_port_forward_variant import AuditLogEventPortForwardVariant
+from .audit_log_event_quota_temporary_raise_reverted_variant import (
+    AuditLogEventQuotaTemporaryRaiseRevertedVariant,
+)
 from .audit_log_event_red_team_finding_handed_off_variant import (
     AuditLogEventRedTeamFindingHandedOffVariant,
 )
@@ -199,6 +224,12 @@ from .audit_log_event_security_decision_variant import (
 from .audit_log_event_service_account_credentials_issued_variant import (
     AuditLogEventServiceAccountCredentialsIssuedVariant,
 )
+from .audit_log_event_service_account_sponsor_changed_variant import (
+    AuditLogEventServiceAccountSponsorChangedVariant,
+)
+from .audit_log_event_service_account_sponsor_lost_variant import (
+    AuditLogEventServiceAccountSponsorLostVariant,
+)
 from .audit_log_event_service_link_created_variant import (
     AuditLogEventServiceLinkCreatedVariant,
 )
@@ -220,6 +251,9 @@ from .audit_log_event_sftp_exposure_changed_variant import (
 from .audit_log_event_sftp_key_added_variant import AuditLogEventSftpKeyAddedVariant
 from .audit_log_event_sftp_key_revoked_variant import AuditLogEventSftpKeyRevokedVariant
 from .audit_log_event_sftp_session_variant import AuditLogEventSftpSessionVariant
+from .audit_log_event_sponsored_access_removed_variant import (
+    AuditLogEventSponsoredAccessRemovedVariant,
+)
 from .audit_log_event_temporary_grant_expired_variant import (
     AuditLogEventTemporaryGrantExpiredVariant,
 )
@@ -324,17 +358,28 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventAccessRequestCreatedVariant
     | AuditLogEventAccessRequestApprovedVariant
     | AuditLogEventAccessRequestApprovalInvalidatedVariant
+    | AuditLogEventAccessRequestNarrowedVariant
     | AuditLogEventAccessRequestRejectedVariant
     | AuditLogEventAccessRequestCancelledVariant
+    | AuditLogEventAccessRequestReplacedVariant
+    | AuditLogEventAccessRelinquishedVariant
     | AuditLogEventAccessRequestExpiredVariant
     | AuditLogEventAccessRequestAppliedVariant
     | AuditLogEventAccessRequestApplyFailedVariant
     | AuditLogEventAccessRequestRetriedVariant
     | AuditLogEventAccessRequestEscalatedVariant
     | AuditLogEventAccessRequestPlatformApprovedVariant
+    | AuditLogEventQuotaTemporaryRaiseRevertedVariant
     | AuditLogEventApprovalRuleChangedVariant
     | AuditLogEventTemporaryGrantExpiredVariant
     | AuditLogEventDirectAccessChangeBypassedRuleVariant
+    | AuditLogEventDirectAccessChangedVariant
+    | AuditLogEventDirectAccessChangeAcknowledgedVariant
+    | AuditLogEventServiceAccountSponsorChangedVariant
+    | AuditLogEventServiceAccountSponsorLostVariant
+    | AuditLogEventSponsoredAccessRemovedVariant
+    | AuditLogEventEnvironmentClassifiedVariant
+    | AuditLogEventLogInvestigationVariant
     | AuditLogEventCodeSessionActionVariant
     | AuditLogEventArgocdConnectionChangedVariant
     | AuditLogEventArgocdSyncRequestedVariant
@@ -342,6 +387,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventArgocdAutoSyncResumedVariant
     | AuditLogEventArgocdRevisionChangedVariant
     | AuditLogEventArgocdApplicationDeletedVariant
+    | AuditLogEventMcpToolCallVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -415,17 +461,28 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "access_request_created": AuditLogEventAccessRequestCreatedVariant,
             "access_request_approved": AuditLogEventAccessRequestApprovedVariant,
             "access_request_approval_invalidated": AuditLogEventAccessRequestApprovalInvalidatedVariant,
+            "access_request_narrowed": AuditLogEventAccessRequestNarrowedVariant,
             "access_request_rejected": AuditLogEventAccessRequestRejectedVariant,
             "access_request_cancelled": AuditLogEventAccessRequestCancelledVariant,
+            "access_request_replaced": AuditLogEventAccessRequestReplacedVariant,
+            "access_relinquished": AuditLogEventAccessRelinquishedVariant,
             "access_request_expired": AuditLogEventAccessRequestExpiredVariant,
             "access_request_applied": AuditLogEventAccessRequestAppliedVariant,
             "access_request_apply_failed": AuditLogEventAccessRequestApplyFailedVariant,
             "access_request_retried": AuditLogEventAccessRequestRetriedVariant,
             "access_request_escalated": AuditLogEventAccessRequestEscalatedVariant,
             "access_request_platform_approved": AuditLogEventAccessRequestPlatformApprovedVariant,
+            "quota_temporary_raise_reverted": AuditLogEventQuotaTemporaryRaiseRevertedVariant,
             "approval_rule_changed": AuditLogEventApprovalRuleChangedVariant,
             "temporary_grant_expired": AuditLogEventTemporaryGrantExpiredVariant,
             "direct_access_change_bypassed_rule": AuditLogEventDirectAccessChangeBypassedRuleVariant,
+            "direct_access_changed": AuditLogEventDirectAccessChangedVariant,
+            "direct_access_change_acknowledged": AuditLogEventDirectAccessChangeAcknowledgedVariant,
+            "service_account_sponsor_changed": AuditLogEventServiceAccountSponsorChangedVariant,
+            "service_account_sponsor_lost": AuditLogEventServiceAccountSponsorLostVariant,
+            "sponsored_access_removed": AuditLogEventSponsoredAccessRemovedVariant,
+            "environment_classified": AuditLogEventEnvironmentClassifiedVariant,
+            "log_investigation": AuditLogEventLogInvestigationVariant,
             "code_session_action": AuditLogEventCodeSessionActionVariant,
             "argocd_connection_changed": AuditLogEventArgocdConnectionChangedVariant,
             "argocd_sync_requested": AuditLogEventArgocdSyncRequestedVariant,
@@ -433,6 +490,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "argocd_auto_sync_resumed": AuditLogEventArgocdAutoSyncResumedVariant,
             "argocd_revision_changed": AuditLogEventArgocdRevisionChangedVariant,
             "argocd_application_deleted": AuditLogEventArgocdApplicationDeletedVariant,
+            "mcp_tool_call": AuditLogEventMcpToolCallVariant,
         },
     ),
 ]

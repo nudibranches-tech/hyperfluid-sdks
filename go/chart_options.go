@@ -21,7 +21,7 @@ type ChartOptions struct {
 	Text *string `json:"text,omitempty"`
 
 	// KPI thresholds for a `stat` widget, ascending by `at` (issue #2959).
-	Thresholds []KpiThreshold `json:"thresholds,omitempty"`
+	Thresholds []KpiThreshold `json:"thresholds,omitzero"`
 
 	// Unit suffix rendered next to values (e.g. "€", "ms", "%").
 	Unit *string `json:"unit,omitempty"`

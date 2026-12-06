@@ -37,7 +37,7 @@ type DataDockSearchRequest struct {
 	// Columns each returned record carries; defaults to `columns`. List what a
 	// reader needs beside the searched text, such as a document name or an id.
 	// A row's `rls_labels` are never returned (#3788).
-	ReturnColumns []string `json:"return_columns,omitempty"`
+	ReturnColumns []string `json:"return_columns,omitzero"`
 
 	// Schema containing the table.
 	Schema string `json:"schema"`

@@ -10,33 +10,31 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * What an inference-key secret holds. The key proxy picks the upstream header from it (<code>
- * x-api-key</code> for an Anthropic API key, <code>Authorization:
- * Bearer</code> plus the OAuth beta header for a Claude subscription token, bearer for OpenRouter),
- * so the kind is declared, never sniffed from the value.
+ * Where a run's model comes from: an OpenRouter key, sent as a bearer token by the key proxy, or a
+ * model the organization serves on Hyperfluid, reached through its LLM gateway with a key minted
+ * for the run. The kind is declared, never sniffed from the value.
+ *
+ * <p>The two Anthropic kinds served the retired <code>claudeCode</code> engine. Like it, they are
+ * read and never written: settings naming one are refused, and a CR or a row an earlier release
+ * stored still parses.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
  * them.
  */
 public final class HelmConversionInferenceKeyKind implements ToQueryParam {
-    /** The value {@code "anthropicApiKey"}. */
-    public static final HelmConversionInferenceKeyKind ANTHROPIC_API_KEY =
-            new HelmConversionInferenceKeyKind("anthropicApiKey", Value.ANTHROPIC_API_KEY);
-
-    /** The value {@code "claudeOauthToken"}. */
-    public static final HelmConversionInferenceKeyKind CLAUDE_OAUTH_TOKEN =
-            new HelmConversionInferenceKeyKind("claudeOauthToken", Value.CLAUDE_OAUTH_TOKEN);
-
     /** The value {@code "openRouterKey"}. */
     public static final HelmConversionInferenceKeyKind OPEN_ROUTER_KEY =
             new HelmConversionInferenceKeyKind("openRouterKey", Value.OPEN_ROUTER_KEY);
 
+    /** The value {@code "hyperfluidModel"}. */
+    public static final HelmConversionInferenceKeyKind HYPERFLUID_MODEL =
+            new HelmConversionInferenceKeyKind("hyperfluidModel", Value.HYPERFLUID_MODEL);
+
     private static final Map<String, HelmConversionInferenceKeyKind> constants =
             Map.ofEntries(
-                    Map.entry("anthropicApiKey", ANTHROPIC_API_KEY),
-                    Map.entry("claudeOauthToken", CLAUDE_OAUTH_TOKEN),
-                    Map.entry("openRouterKey", OPEN_ROUTER_KEY));
+                    Map.entry("openRouterKey", OPEN_ROUTER_KEY),
+                    Map.entry("hyperfluidModel", HYPERFLUID_MODEL));
 
     private final String value;
     private final Value variant;
@@ -127,22 +125,18 @@ public final class HelmConversionInferenceKeyKind implements ToQueryParam {
 
     /** The values this version of the SDK knows. */
     public enum Known {
-        /** The {@code ANTHROPIC_API_KEY} constant. */
-        ANTHROPIC_API_KEY,
-        /** The {@code CLAUDE_OAUTH_TOKEN} constant. */
-        CLAUDE_OAUTH_TOKEN,
         /** The {@code OPEN_ROUTER_KEY} constant. */
-        OPEN_ROUTER_KEY
+        OPEN_ROUTER_KEY,
+        /** The {@code HYPERFLUID_MODEL} constant. */
+        HYPERFLUID_MODEL
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
-        /** The {@code ANTHROPIC_API_KEY} constant. */
-        ANTHROPIC_API_KEY,
-        /** The {@code CLAUDE_OAUTH_TOKEN} constant. */
-        CLAUDE_OAUTH_TOKEN,
         /** The {@code OPEN_ROUTER_KEY} constant. */
         OPEN_ROUTER_KEY,
+        /** The {@code HYPERFLUID_MODEL} constant. */
+        HYPERFLUID_MODEL,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

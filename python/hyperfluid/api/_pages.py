@@ -4,6 +4,10 @@
 from __future__ import annotations
 
 from ..models import (
+    AccessInventoryPage,
+    AccessLine,
+    AccessRequestRegisterItem,
+    AccessRequestRegisterPage,
     AuditLogPageAuditEntry,
     AuditLogPageAuditEntryDataItem,
     AuditLogPageListAuditLogItem,
@@ -13,6 +17,8 @@ from ..models import (
     CatalogModel,
     CreditLedgerLine,
     CreditLedgerResponse,
+    DirectAccessChangePage,
+    DirectAccessChangeResponse,
     IcebergOptimizeRun,
     IcebergOptimizeRunsPage,
     ImageSourceSyncsPage,
@@ -44,6 +50,12 @@ from ..models import (
 from ._pagination import AsyncPage, SyncPage
 
 __all__ = [
+    "AsyncAccessRequestsAccessListInventoryPage",
+    "AccessRequestsAccessListInventoryPage",
+    "AsyncAccessRequestsAccessDirectChangesListPage",
+    "AccessRequestsAccessDirectChangesListPage",
+    "AsyncAccessRequestsRequestsListRegisterPage",
+    "AccessRequestsRequestsListRegisterPage",
     "AsyncAuditLogsGetAuditLogsHandlerPage",
     "AuditLogsGetAuditLogsHandlerPage",
     "AsyncAuditLogsGetAuditLogHandlerPage",
@@ -83,6 +95,45 @@ __all__ = [
     "AsyncVolumesListPage",
     "VolumesListPage",
 ]
+
+
+class AccessRequestsAccessListInventoryPage(
+    SyncPage[AccessLine, AccessInventoryPage], AccessInventoryPage
+):
+    """A page of :class:`AccessLine`, and the :class:`AccessInventoryPage` response of its request."""
+
+
+class AsyncAccessRequestsAccessListInventoryPage(
+    AsyncPage[AccessLine, AccessInventoryPage], AccessInventoryPage
+):
+    """A page of :class:`AccessLine`, and the :class:`AccessInventoryPage` response of its request."""
+
+
+class AccessRequestsAccessDirectChangesListPage(
+    SyncPage[DirectAccessChangeResponse, DirectAccessChangePage], DirectAccessChangePage
+):
+    """A page of :class:`DirectAccessChangeResponse`, and the :class:`DirectAccessChangePage` response of its request."""
+
+
+class AsyncAccessRequestsAccessDirectChangesListPage(
+    AsyncPage[DirectAccessChangeResponse, DirectAccessChangePage],
+    DirectAccessChangePage,
+):
+    """A page of :class:`DirectAccessChangeResponse`, and the :class:`DirectAccessChangePage` response of its request."""
+
+
+class AccessRequestsRequestsListRegisterPage(
+    SyncPage[AccessRequestRegisterItem, AccessRequestRegisterPage],
+    AccessRequestRegisterPage,
+):
+    """A page of :class:`AccessRequestRegisterItem`, and the :class:`AccessRequestRegisterPage` response of its request."""
+
+
+class AsyncAccessRequestsRequestsListRegisterPage(
+    AsyncPage[AccessRequestRegisterItem, AccessRequestRegisterPage],
+    AccessRequestRegisterPage,
+):
+    """A page of :class:`AccessRequestRegisterItem`, and the :class:`AccessRequestRegisterPage` response of its request."""
 
 
 class AuditLogsGetAuditLogsHandlerPage(

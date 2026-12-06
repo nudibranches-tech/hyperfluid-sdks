@@ -45,7 +45,7 @@ type ManagedPostgresqlResponse struct {
 
 	// Archives this database wrote before it moved to another backup target,
 	// each restorable to a point inside its span until `expires_at`.
-	EarlierRecoveryWindows []EarlierRecoveryWindow `json:"earlier_recovery_windows,omitempty"`
+	EarlierRecoveryWindows []EarlierRecoveryWindow `json:"earlier_recovery_windows,omitzero"`
 
 	Engine string `json:"engine"`
 

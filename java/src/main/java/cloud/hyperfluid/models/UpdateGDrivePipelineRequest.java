@@ -36,11 +36,16 @@ import java.util.Optional;
         setterVisibility = Visibility.NONE)
 public final class UpdateGDrivePipelineRequest {
     @JsonProperty("bucket_name")
-    private String bucketName;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bucketName = JsonField.missing();
 
     @JsonProperty("destination_prefix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> destinationPrefix = JsonField.missing();
+
+    @JsonProperty("external_destination")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ExternalS3Bucket> externalDestination = JsonField.missing();
 
     @JsonProperty("schedule")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -56,6 +61,7 @@ public final class UpdateGDrivePipelineRequest {
     private UpdateGDrivePipelineRequest(Builder builder) {
         this.bucketName = builder.bucketName;
         this.destinationPrefix = builder.destinationPrefix;
+        this.externalDestination = builder.externalDestination;
         this.schedule = builder.schedule;
         this.source = builder.source;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -79,6 +85,7 @@ public final class UpdateGDrivePipelineRequest {
         Builder builder = new Builder();
         builder.bucketName = bucketName;
         builder.destinationPrefix = destinationPrefix;
+        builder.externalDestination = externalDestination;
         builder.schedule = schedule;
         builder.source = source;
         builder.additionalProperties.putAll(additionalProperties);
@@ -87,12 +94,13 @@ public final class UpdateGDrivePipelineRequest {
 
     /**
      * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns the
-     * bucket, which may differ from the pipeline's.
+     * bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name</code> and
+     * <code>external_destination</code> is required.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String bucketName() {
-        return Utils.required(bucketName, "bucket_name");
+    public Optional<String> bucketName() {
+        return bucketName.asOptional();
     }
 
     /**
@@ -102,6 +110,15 @@ public final class UpdateGDrivePipelineRequest {
      */
     public Optional<String> destinationPrefix() {
         return destinationPrefix.asOptional();
+    }
+
+    /**
+     * The {@code external_destination} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ExternalS3Bucket> externalDestination() {
+        return externalDestination.asOptional();
     }
 
     /**
@@ -154,6 +171,7 @@ public final class UpdateGDrivePipelineRequest {
         UpdateGDrivePipelineRequest that = (UpdateGDrivePipelineRequest) o;
         return Objects.equals(bucketName, that.bucketName)
                 && Objects.equals(destinationPrefix, that.destinationPrefix)
+                && Objects.equals(externalDestination, that.externalDestination)
                 && Objects.equals(schedule, that.schedule)
                 && Objects.equals(source, that.source)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -161,7 +179,13 @@ public final class UpdateGDrivePipelineRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(bucketName, destinationPrefix, schedule, source, additionalProperties);
+        return Objects.hash(
+                bucketName,
+                destinationPrefix,
+                externalDestination,
+                schedule,
+                source,
+                additionalProperties);
     }
 
     @Override
@@ -171,6 +195,8 @@ public final class UpdateGDrivePipelineRequest {
                 + bucketName
                 + ", destinationPrefix="
                 + destinationPrefix
+                + ", externalDestination="
+                + externalDestination
                 + ", schedule="
                 + schedule
                 + ", source="
@@ -182,8 +208,9 @@ public final class UpdateGDrivePipelineRequest {
 
     /** Builds {@link UpdateGDrivePipelineRequest}. */
     public static final class Builder {
-        private String bucketName;
+        private JsonField<String> bucketName = JsonField.missing();
         private JsonField<String> destinationPrefix = JsonField.missing();
+        private JsonField<ExternalS3Bucket> externalDestination = JsonField.missing();
         private JsonField<String> schedule = JsonField.missing();
         private UpdateGDriveSourceConfig source;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -192,13 +219,14 @@ public final class UpdateGDrivePipelineRequest {
 
         /**
          * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns
-         * the bucket, which may differ from the pipeline's.
+         * the bucket, which may differ from the pipeline's. Exactly one of <code>bucket_name</code>
+         * and <code>external_destination</code> is required.
          *
-         * @param bucketName the value
+         * @param bucketName the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder bucketName(String bucketName) {
-            this.bucketName = bucketName;
+            this.bucketName = JsonField.ofNullable(bucketName);
             return this;
         }
 
@@ -210,6 +238,17 @@ public final class UpdateGDrivePipelineRequest {
          */
         public Builder destinationPrefix(String destinationPrefix) {
             this.destinationPrefix = JsonField.ofNullable(destinationPrefix);
+            return this;
+        }
+
+        /**
+         * The {@code external_destination} property.
+         *
+         * @param externalDestination the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder externalDestination(ExternalS3Bucket externalDestination) {
+            this.externalDestination = JsonField.ofNullable(externalDestination);
             return this;
         }
 
@@ -278,7 +317,6 @@ public final class UpdateGDrivePipelineRequest {
          * @throws IllegalStateException when a required property is not set
          */
         public UpdateGDrivePipelineRequest build() {
-            Utils.checkRequired(bucketName, "bucket_name");
             Utils.checkRequired(source, "source");
             return new UpdateGDrivePipelineRequest(this);
         }

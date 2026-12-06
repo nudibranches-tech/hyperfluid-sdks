@@ -12,7 +12,7 @@ import (
 type HelmConversionSettingsUpdatedLog struct {
 	HarborID uuid.UUID `json:"harbor_id"`
 
-	// `anthropicApiKey`, `claudeOauthToken` or `openRouterKey`.
+	// `openRouterKey` or `hyperfluidModel` (`anthropicApiKey` and `claudeOauthToken` in entries written before they were retired).
 	InferenceKeyKind *string `json:"inference_key_kind,omitempty"`
 
 	InferenceKeySecretID *uuid.UUID `json:"inference_key_secret_id,omitempty"`

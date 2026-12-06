@@ -11,11 +11,11 @@ import "encoding/json"
 // pipeline-source list). The baseline is not editable and never appears here.
 type NextflowEgressRequest struct {
 	// Names of the harbor's egress allow-lists to attach.
-	Allowlists []string `json:"allowlists,omitempty"`
+	Allowlists []string `json:"allowlists,omitzero"`
 
 	// Public FQDNs the head and tasks may reach on 443 (`example.com`,
 	// `*.example.org`). No IP literals, no bare wildcards.
-	Fqdns []string `json:"fqdns,omitempty"`
+	Fqdns []string `json:"fqdns,omitzero"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.

@@ -4,7 +4,7 @@ import { decodeObject, decodeString } from "../decode.js";
 
 export interface HelmConversionSettingsUpdatedLog {
   harborId: string;
-  /** `anthropicApiKey`, `claudeOauthToken` or `openRouterKey`. */
+  /** `openRouterKey` or `hyperfluidModel` (`anthropicApiKey` and `claudeOauthToken` in entries written before they were retired). */
   inferenceKeyKind?: string | null | undefined;
   inferenceKeySecretId?: string | null | undefined;
   model?: string | null | undefined;

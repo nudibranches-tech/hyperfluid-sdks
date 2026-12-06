@@ -14,7 +14,7 @@ type CreateOrganizationPolicyRequestBody struct {
 
 	// Conditions that must ALL hold for access; otherwise the guardrail denies.
 	// Keys include the principal's `role`, RLS attributes, and request context.
-	Requirements []Condition `json:"requirements,omitempty"`
+	Requirements []Condition `json:"requirements,omitzero"`
 
 	// Resource id pattern within the family: exact, ancestor folder, or a
 	// `*`-suffixed wildcard (e.g. `prod/asia/*`).

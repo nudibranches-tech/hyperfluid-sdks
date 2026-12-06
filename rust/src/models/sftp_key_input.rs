@@ -1,5 +1,6 @@
 // this file is @generated
 
+/// Unknown fields are refused: a misspelt field must not be dropped silently.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SftpKeyInput {
     /// Shown in the list; the key's own comment when absent.

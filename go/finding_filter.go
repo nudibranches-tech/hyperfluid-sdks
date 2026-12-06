@@ -9,7 +9,7 @@ import "encoding/json"
 // Which findings count. A finding counts when it passes every filter set.
 type FindingFilter struct {
 	// The finding has at least one of these classes.
-	ClassesAny []RiskClass `json:"classes_any,omitempty"`
+	ClassesAny []RiskClass `json:"classes_any,omitzero"`
 
 	// Only findings a fixed version exists for.
 	FixableOnly *bool `json:"fixable_only,omitempty"`

@@ -5,8 +5,6 @@ package hyperfluid
 import "encoding/json"
 
 // AuditLogEventAccessRequestRejectedVariant is the AuditLogEventAccessRequestRejectedVariant object of the Hyperfluid API.
-//
-// An access request was rejected.
 type AuditLogEventAccessRequestRejectedVariant struct {
 	Data AccessRequestRejectedLog `json:"data"`
 

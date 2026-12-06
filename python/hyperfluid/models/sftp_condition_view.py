@@ -9,7 +9,10 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class SftpConditionView(BaseModel):
-    """One of the SFTP conditions the operator sets (`SftpReady`, `SftpExposed`)."""
+    """One of the SFTP conditions the operator sets (`SftpReady`, `SftpExposed`).
+    The console turns `reason` into its own words. The operator's message is
+    left out: it names the platform's Helm keys, Gateway and port range, which
+    are the platform operator's business, not the organization's (ADR-0067 D9)."""
 
     status: str
     """"True" | "False" | "Unknown"."""
@@ -17,7 +20,5 @@ class SftpConditionView(BaseModel):
     type: str
 
     last_transition_time: datetime | None = None
-
-    message: str | None = None
 
     reason: str | None = None

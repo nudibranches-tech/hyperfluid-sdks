@@ -26,8 +26,22 @@ public readonly partial record struct RequestKind(string Value) : IStringEnum<Re
     /// <summary><c>approval_rule_change</c></summary>
     public static RequestKind ApprovalRuleChange { get; } = new("approval_rule_change");
 
+    /// <summary><c>role_change</c></summary>
+    public static RequestKind RoleChange { get; } = new("role_change");
+
+    /// <summary><c>service_account_access</c></summary>
+    public static RequestKind ServiceAccountAccess { get; } = new("service_account_access");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "permission" or "feature" or "quota" or "llm_key_limit" or "approval_rule_change";
+    public bool IsKnown =>
+        Value
+            is "permission"
+                or "feature"
+                or "quota"
+                or "llm_key_limit"
+                or "approval_rule_change"
+                or "role_change"
+                or "service_account_access";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -46,6 +60,12 @@ public readonly partial record struct RequestKind(string Value) : IStringEnum<Re
 
         /// <summary><c>approval_rule_change</c></summary>
         public const string ApprovalRuleChange = "approval_rule_change";
+
+        /// <summary><c>role_change</c></summary>
+        public const string RoleChange = "role_change";
+
+        /// <summary><c>service_account_access</c></summary>
+        public const string ServiceAccountAccess = "service_account_access";
     }
 
     static RequestKind IStringEnum<RequestKind>.FromValue(string value) => new(value);

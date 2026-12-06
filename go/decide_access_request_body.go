@@ -9,6 +9,13 @@ type DecideAccessRequestBody struct {
 	// An optional note kept with the approval, at most 2000 characters.
 	Comment *string `json:"comment,omitempty"`
 
+	// The `impact_hash` of the impact you read for this request
+	// (`GET .../impact`). The decision is refused with `IMPACT_CHANGED` when
+	// the request, or what approving it would do, is no longer what it was.
+	// Required for a request for access; a request of another kind has no
+	// impact and ignores it.
+	ImpactHash *string `json:"impact_hash,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -24,7 +31,7 @@ func (v *DecideAccessRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "comment")
+	v.ExtraFields = extraFields(fields, "comment", "impact_hash")
 	return nil
 }
 

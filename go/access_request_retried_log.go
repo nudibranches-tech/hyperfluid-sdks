@@ -17,7 +17,9 @@ type AccessRequestRetriedLog struct {
 
 	RequestID uuid.UUID `json:"request_id"`
 
-	// `users.id` of the approver who retried it.
+	// `users.id` of the approver who retried it; for a platform administrator,
+	// their Keycloak subject (the platform realm has no `users` row), nil only
+	// when the subject is not a UUID.
 	RetriedBy uuid.UUID `json:"retried_by"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

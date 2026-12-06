@@ -5,15 +5,19 @@ from ..serialization import StrEnum
 
 
 class HelmConversionEngine(StrEnum):
-    """Who converts (plan README, V6). `claudeCode` is the Claude Code CLI behind
-    the key proxy, `openCode` the opencode runner with an OpenRouter key.
-    `local` is reserved: the console and the operator both refuse it in v1
-    (`engine_not_available`)."""
+    """Who converts (plan README, V6). `openCode` is the opencode v2 runner with
+    an OpenRouter key behind the key proxy. `local` is reserved: the console
+    and the operator both refuse it (`engine_not_available`).
 
-    CLAUDE_CODE = "claudeCode"
+    `claudeCode` (the Claude Code CLI) is retired with the `ws-base/default`
+    image (ADR-0074, #6032). It is read and never written: a request naming it
+    is refused, and a CR an earlier release created still parses, so the
+    controller keeps watching it and fails it at its next reconcile. It is in
+    no schema, the CRD's and the API's alike."""
+
     OPEN_CODE = "openCode"
     LOCAL = "local"
 
 
-HelmConversionEngineLiteral: t.TypeAlias = t.Literal["claudeCode", "openCode", "local"]
+HelmConversionEngineLiteral: t.TypeAlias = t.Literal["openCode", "local"]
 """The values of :class:`HelmConversionEngine`, which arguments take as plain strings too."""

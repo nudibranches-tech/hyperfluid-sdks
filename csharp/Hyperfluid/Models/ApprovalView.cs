@@ -20,9 +20,23 @@ public sealed partial record ApprovalView
     [JsonPropertyName("comment")]
     public string? Comment { get; init; }
 
+    /// <summary>The <c>context</c> property.</summary>
+    [JsonPropertyName("context")]
+    public AccessRequestImpact? Context { get; init; }
+
+    /// <summary>
+    /// A frozen context was recorded with this approval.
+    /// </summary>
+    [JsonPropertyName("context_recorded")]
+    public required bool ContextRecorded { get; init; }
+
     /// <summary>The <c>created_at</c> property.</summary>
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>The <c>id</c> property.</summary>
+    [JsonPropertyName("id")]
+    public required Guid Id { get; init; }
 
     /// <summary>The <c>kind</c> property.</summary>
     [JsonPropertyName("kind")]
@@ -39,7 +53,10 @@ public sealed partial record ApprovalView
         other is not null
         && global::Hyperfluid.Equality.Equal(Approver, other.Approver)
         && global::Hyperfluid.Equality.Equal(Comment, other.Comment)
+        && global::Hyperfluid.Equality.Equal(Context, other.Context)
+        && global::Hyperfluid.Equality.Equal(ContextRecorded, other.ContextRecorded)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -49,7 +66,10 @@ public sealed partial record ApprovalView
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Approver));
         hash.Add(global::Hyperfluid.Equality.Hash(Comment));
+        hash.Add(global::Hyperfluid.Equality.Hash(Context));
+        hash.Add(global::Hyperfluid.Equality.Hash(ContextRecorded));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

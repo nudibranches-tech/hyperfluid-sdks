@@ -19,4 +19,14 @@ class ApprovalRule(BaseModel):
 
     key: ApprovalRuleKey
 
+    legacy_default: bool
+    """The count is the one the organization had before two approvers became
+    the default for sensitive access, and it never chose it."""
+
     required_approvals: int
+    """What applies: the organization's rule (or the built-in count), raised
+    to the platform floor when there is one."""
+
+    platform_floor: int | None = None
+    """The fewest approvers the platform team asks of every organization for
+    this key; absent when the key has no floor."""

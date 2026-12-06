@@ -25,6 +25,7 @@ const (
 	CustomLimitFieldMaxGpus                 CustomLimitField = "max_gpus"
 	CustomLimitFieldMaxPipelineRunsMonthly  CustomLimitField = "max_pipeline_runs_monthly"
 	CustomLimitFieldMaxLlmTokensMonthly     CustomLimitField = "max_llm_tokens_monthly"
+	CustomLimitFieldMaxLlmTokensPerSlot     CustomLimitField = "max_llm_tokens_per_slot"
 	CustomLimitFieldMaxLlmRpm               CustomLimitField = "max_llm_rpm"
 	CustomLimitFieldMaxLlmTpm               CustomLimitField = "max_llm_tpm"
 	CustomLimitFieldMaxAPICallsDaily        CustomLimitField = "max_api_calls_daily"
@@ -48,6 +49,7 @@ var AllCustomLimitFieldValues = []CustomLimitField{
 	CustomLimitFieldMaxGpus,
 	CustomLimitFieldMaxPipelineRunsMonthly,
 	CustomLimitFieldMaxLlmTokensMonthly,
+	CustomLimitFieldMaxLlmTokensPerSlot,
 	CustomLimitFieldMaxLlmRpm,
 	CustomLimitFieldMaxLlmTpm,
 	CustomLimitFieldMaxAPICallsDaily,

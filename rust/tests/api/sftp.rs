@@ -141,7 +141,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"zones":[{"conditions":[{"status":"sample","type":"sample"}],"enabled":true,"host_key_fingerprints":["sample"],"source_restrictions_enforceable":false,"zone_id":"sample"}]}"#,
+        r#"{"public_exposure_available":false,"zones":[{"conditions":[{"status":"sample","type":"sample"}],"downloads_need_small_reads":false,"enabled":true,"host_key_fingerprints":["sample"],"host_keys_scannable":true,"source_restrictions_enforceable":false,"zone_id":"sample"}]}"#,
     );
     client
         .sftp()
@@ -159,7 +159,7 @@ async fn update() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"zones":[{"conditions":[{"status":"sample","type":"sample"}],"enabled":true,"host_key_fingerprints":["sample"],"source_restrictions_enforceable":false,"zone_id":"sample"}]}"#,
+        r#"{"public_exposure_available":false,"zones":[{"conditions":[{"status":"sample","type":"sample"}],"downloads_need_small_reads":false,"enabled":true,"host_key_fingerprints":["sample"],"host_keys_scannable":true,"source_restrictions_enforceable":false,"zone_id":"sample"}]}"#,
     );
     client
         .sftp()

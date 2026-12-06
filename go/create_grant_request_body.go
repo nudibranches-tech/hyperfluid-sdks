@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"encoding/json"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -12,7 +13,15 @@ import (
 type CreateGrantRequestBody struct {
 	Effect *Effect `json:"effect,omitempty"`
 
+	// When an `allow` ends. Omit for a grant that lasts until it is revoked.
+	// At most 365 days ahead; a `deny` cannot expire (`GRANT_EXPIRY_INVALID`).
+	// RFC 3339 timestamp.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
 	PermissionID uuid.UUID `json:"permission_id"`
+
+	// Why access is given, recorded with the change (at most 2000 characters).
+	Reason *string `json:"reason,omitempty"`
 
 	// Optional exact-resource anchor: the immutable DB id of the one resource
 	// this grant targets. Set it (with `scope_path` = that resource's exact path,
@@ -43,7 +52,7 @@ func (v *CreateGrantRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "effect", "permission_id", "resource_uuid", "scope_path")
+	v.ExtraFields = extraFields(fields, "effect", "expires_at", "permission_id", "reason", "resource_uuid", "scope_path")
 	return nil
 }
 

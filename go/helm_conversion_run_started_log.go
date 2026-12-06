@@ -14,12 +14,13 @@ type HelmConversionRunStartedLog struct {
 
 	Deliver bool `json:"deliver"`
 
-	// `claudeCode` or `openCode`.
+	// `openCode` (`claudeCode` in entries written before it was retired).
 	Engine string `json:"engine"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
 
-	InferenceKeySecretID uuid.UUID `json:"inference_key_secret_id"`
+	// Absent for a run on a model of the organization's gateway, which holds no key.
+	InferenceKeySecretID *uuid.UUID `json:"inference_key_secret_id,omitempty"`
 
 	RepositoryID uuid.UUID `json:"repository_id"`
 
@@ -38,7 +39,7 @@ func (v *HelmConversionRunStartedLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "HelmConversionRunStartedLog", "clone_secret_id", "deliver", "engine", "harbor_id", "inference_key_secret_id", "repository_id", "run_id")
+	fields, err := objectFields(data, "HelmConversionRunStartedLog", "clone_secret_id", "deliver", "engine", "harbor_id", "repository_id", "run_id")
 	if err != nil {
 		return err
 	}

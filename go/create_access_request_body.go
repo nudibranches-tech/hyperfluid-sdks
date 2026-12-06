@@ -6,9 +6,17 @@ import "encoding/json"
 
 // CreateAccessRequestBody is the CreateAccessRequestBody object of the Hyperfluid API.
 type CreateAccessRequestBody struct {
+	Channel *RequestChannel `json:"channel,omitempty"`
+
 	// Why the access is needed, 1 to 2000 characters. Shown to the approvers
 	// in the console; never copied into an email or the audit log.
 	Justification string `json:"justification"`
+
+	// The console page the request was asked from, so the requester can be
+	// sent back: a harbor-relative path of `[a-z0-9/_\-.$]`, at most 512
+	// characters, with no scheme, no host and no `..`. One leading `/` is
+	// dropped. Anything else is refused with 400.
+	OriginPath *string `json:"origin_path,omitempty"`
 
 	Payload RequestPayload `json:"payload"`
 
@@ -27,7 +35,7 @@ func (v *CreateAccessRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "justification", "payload")
+	v.ExtraFields = extraFields(fields, "channel", "justification", "origin_path", "payload")
 	return nil
 }
 

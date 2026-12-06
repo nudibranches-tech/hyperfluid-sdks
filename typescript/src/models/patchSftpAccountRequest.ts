@@ -2,7 +2,10 @@
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SftpAccess, SftpAccessSerializer } from "./sftpAccess.js";
-
+/**
+ * Unknown fields are refused, the immutable `login` included: a change the
+ * account cannot take is never answered 200 as if it had been made.
+ */
 export interface PatchSftpAccountRequest {
   access?: SftpAccess | null | undefined;
   /**

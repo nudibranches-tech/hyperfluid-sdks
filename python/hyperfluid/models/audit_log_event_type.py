@@ -76,17 +76,28 @@ class AuditLogEventType(StrEnum):
     ACCESS_REQUEST_CREATED = "access_request_created"
     ACCESS_REQUEST_APPROVED = "access_request_approved"
     ACCESS_REQUEST_APPROVAL_INVALIDATED = "access_request_approval_invalidated"
+    ACCESS_REQUEST_NARROWED = "access_request_narrowed"
     ACCESS_REQUEST_REJECTED = "access_request_rejected"
     ACCESS_REQUEST_CANCELLED = "access_request_cancelled"
+    ACCESS_REQUEST_REPLACED = "access_request_replaced"
+    ACCESS_RELINQUISHED = "access_relinquished"
     ACCESS_REQUEST_EXPIRED = "access_request_expired"
     ACCESS_REQUEST_APPLIED = "access_request_applied"
     ACCESS_REQUEST_APPLY_FAILED = "access_request_apply_failed"
     ACCESS_REQUEST_RETRIED = "access_request_retried"
     ACCESS_REQUEST_ESCALATED = "access_request_escalated"
     ACCESS_REQUEST_PLATFORM_APPROVED = "access_request_platform_approved"
+    QUOTA_TEMPORARY_RAISE_REVERTED = "quota_temporary_raise_reverted"
     APPROVAL_RULE_CHANGED = "approval_rule_changed"
     TEMPORARY_GRANT_EXPIRED = "temporary_grant_expired"
     DIRECT_ACCESS_CHANGE_BYPASSED_RULE = "direct_access_change_bypassed_rule"
+    DIRECT_ACCESS_CHANGED = "direct_access_changed"
+    DIRECT_ACCESS_CHANGE_ACKNOWLEDGED = "direct_access_change_acknowledged"
+    SERVICE_ACCOUNT_SPONSOR_CHANGED = "service_account_sponsor_changed"
+    SERVICE_ACCOUNT_SPONSOR_LOST = "service_account_sponsor_lost"
+    SPONSORED_ACCESS_REMOVED = "sponsored_access_removed"
+    ENVIRONMENT_CLASSIFIED = "environment_classified"
+    LOG_INVESTIGATION = "log_investigation"
     CODE_SESSION_ACTION = "code_session_action"
     ARGOCD_CONNECTION_CHANGED = "argocd_connection_changed"
     ARGOCD_SYNC_REQUESTED = "argocd_sync_requested"
@@ -94,6 +105,7 @@ class AuditLogEventType(StrEnum):
     ARGOCD_AUTO_SYNC_RESUMED = "argocd_auto_sync_resumed"
     ARGOCD_REVISION_CHANGED = "argocd_revision_changed"
     ARGOCD_APPLICATION_DELETED = "argocd_application_deleted"
+    MCP_TOOL_CALL = "mcp_tool_call"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -166,17 +178,28 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "access_request_created",
     "access_request_approved",
     "access_request_approval_invalidated",
+    "access_request_narrowed",
     "access_request_rejected",
     "access_request_cancelled",
+    "access_request_replaced",
+    "access_relinquished",
     "access_request_expired",
     "access_request_applied",
     "access_request_apply_failed",
     "access_request_retried",
     "access_request_escalated",
     "access_request_platform_approved",
+    "quota_temporary_raise_reverted",
     "approval_rule_changed",
     "temporary_grant_expired",
     "direct_access_change_bypassed_rule",
+    "direct_access_changed",
+    "direct_access_change_acknowledged",
+    "service_account_sponsor_changed",
+    "service_account_sponsor_lost",
+    "sponsored_access_removed",
+    "environment_classified",
+    "log_investigation",
     "code_session_action",
     "argocd_connection_changed",
     "argocd_sync_requested",
@@ -184,5 +207,6 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "argocd_auto_sync_resumed",
     "argocd_revision_changed",
     "argocd_application_deleted",
+    "mcp_tool_call",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

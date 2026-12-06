@@ -17,7 +17,7 @@ public sealed partial record HelmConversionSettingsUpdatedLog
     public required Guid HarborId { get; init; }
 
     /// <summary>
-    /// <c>anthropicApiKey</c>, <c>claudeOauthToken</c> or <c>openRouterKey</c>.
+    /// <c>openRouterKey</c> or <c>hyperfluidModel</c> (<c>anthropicApiKey</c> and <c>claudeOauthToken</c> in entries written before they were retired).
     /// </summary>
     [JsonPropertyName("inference_key_kind")]
     public string? InferenceKeyKind { get; init; }

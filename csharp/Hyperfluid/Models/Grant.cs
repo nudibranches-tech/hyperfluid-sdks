@@ -24,6 +24,19 @@ public sealed partial record Grant
     public JsonNode? Condition { get; init; }
 
     /// <summary>
+    /// When the row was written.
+    /// </summary>
+    [JsonPropertyName("created_at")]
+    public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// Who wrote it: <c>user:&lt;id&gt;</c>, <c>service_account:&lt;id&gt;</c>, <c>request:&lt;id&gt;</c> or
+    /// <c>system</c>. <c>None</c> for a row that predates the column.
+    /// </summary>
+    [JsonPropertyName("created_by")]
+    public string? CreatedBy { get; init; }
+
+    /// <summary>
     /// <c>"allow"</c> | <c>"deny"</c>.
     /// </summary>
     [JsonPropertyName("effect")]
@@ -97,6 +110,8 @@ public sealed partial record Grant
     public bool Equals(Grant? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Condition, other.Condition)
+        && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(CreatedBy, other.CreatedBy)
         && global::Hyperfluid.Equality.Equal(Effect, other.Effect)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -115,6 +130,8 @@ public sealed partial record Grant
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Condition));
+        hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(CreatedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(Effect));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

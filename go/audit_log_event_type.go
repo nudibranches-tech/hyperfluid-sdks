@@ -79,17 +79,28 @@ const (
 	AuditLogEventTypeAccessRequestCreated               AuditLogEventType = "access_request_created"
 	AuditLogEventTypeAccessRequestApproved              AuditLogEventType = "access_request_approved"
 	AuditLogEventTypeAccessRequestApprovalInvalidated   AuditLogEventType = "access_request_approval_invalidated"
+	AuditLogEventTypeAccessRequestNarrowed              AuditLogEventType = "access_request_narrowed"
 	AuditLogEventTypeAccessRequestRejected              AuditLogEventType = "access_request_rejected"
 	AuditLogEventTypeAccessRequestCancelled             AuditLogEventType = "access_request_cancelled"
+	AuditLogEventTypeAccessRequestReplaced              AuditLogEventType = "access_request_replaced"
+	AuditLogEventTypeAccessRelinquished                 AuditLogEventType = "access_relinquished"
 	AuditLogEventTypeAccessRequestExpired               AuditLogEventType = "access_request_expired"
 	AuditLogEventTypeAccessRequestApplied               AuditLogEventType = "access_request_applied"
 	AuditLogEventTypeAccessRequestApplyFailed           AuditLogEventType = "access_request_apply_failed"
 	AuditLogEventTypeAccessRequestRetried               AuditLogEventType = "access_request_retried"
 	AuditLogEventTypeAccessRequestEscalated             AuditLogEventType = "access_request_escalated"
 	AuditLogEventTypeAccessRequestPlatformApproved      AuditLogEventType = "access_request_platform_approved"
+	AuditLogEventTypeQuotaTemporaryRaiseReverted        AuditLogEventType = "quota_temporary_raise_reverted"
 	AuditLogEventTypeApprovalRuleChanged                AuditLogEventType = "approval_rule_changed"
 	AuditLogEventTypeTemporaryGrantExpired              AuditLogEventType = "temporary_grant_expired"
 	AuditLogEventTypeDirectAccessChangeBypassedRule     AuditLogEventType = "direct_access_change_bypassed_rule"
+	AuditLogEventTypeDirectAccessChanged                AuditLogEventType = "direct_access_changed"
+	AuditLogEventTypeDirectAccessChangeAcknowledged     AuditLogEventType = "direct_access_change_acknowledged"
+	AuditLogEventTypeServiceAccountSponsorChanged       AuditLogEventType = "service_account_sponsor_changed"
+	AuditLogEventTypeServiceAccountSponsorLost          AuditLogEventType = "service_account_sponsor_lost"
+	AuditLogEventTypeSponsoredAccessRemoved             AuditLogEventType = "sponsored_access_removed"
+	AuditLogEventTypeEnvironmentClassified              AuditLogEventType = "environment_classified"
+	AuditLogEventTypeLogInvestigation                   AuditLogEventType = "log_investigation"
 	AuditLogEventTypeCodeSessionAction                  AuditLogEventType = "code_session_action"
 	AuditLogEventTypeArgocdConnectionChanged            AuditLogEventType = "argocd_connection_changed"
 	AuditLogEventTypeArgocdSyncRequested                AuditLogEventType = "argocd_sync_requested"
@@ -97,6 +108,7 @@ const (
 	AuditLogEventTypeArgocdAutoSyncResumed              AuditLogEventType = "argocd_auto_sync_resumed"
 	AuditLogEventTypeArgocdRevisionChanged              AuditLogEventType = "argocd_revision_changed"
 	AuditLogEventTypeArgocdApplicationDeleted           AuditLogEventType = "argocd_application_deleted"
+	AuditLogEventTypeMcpToolCall                        AuditLogEventType = "mcp_tool_call"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -170,17 +182,28 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeAccessRequestCreated,
 	AuditLogEventTypeAccessRequestApproved,
 	AuditLogEventTypeAccessRequestApprovalInvalidated,
+	AuditLogEventTypeAccessRequestNarrowed,
 	AuditLogEventTypeAccessRequestRejected,
 	AuditLogEventTypeAccessRequestCancelled,
+	AuditLogEventTypeAccessRequestReplaced,
+	AuditLogEventTypeAccessRelinquished,
 	AuditLogEventTypeAccessRequestExpired,
 	AuditLogEventTypeAccessRequestApplied,
 	AuditLogEventTypeAccessRequestApplyFailed,
 	AuditLogEventTypeAccessRequestRetried,
 	AuditLogEventTypeAccessRequestEscalated,
 	AuditLogEventTypeAccessRequestPlatformApproved,
+	AuditLogEventTypeQuotaTemporaryRaiseReverted,
 	AuditLogEventTypeApprovalRuleChanged,
 	AuditLogEventTypeTemporaryGrantExpired,
 	AuditLogEventTypeDirectAccessChangeBypassedRule,
+	AuditLogEventTypeDirectAccessChanged,
+	AuditLogEventTypeDirectAccessChangeAcknowledged,
+	AuditLogEventTypeServiceAccountSponsorChanged,
+	AuditLogEventTypeServiceAccountSponsorLost,
+	AuditLogEventTypeSponsoredAccessRemoved,
+	AuditLogEventTypeEnvironmentClassified,
+	AuditLogEventTypeLogInvestigation,
 	AuditLogEventTypeCodeSessionAction,
 	AuditLogEventTypeArgocdConnectionChanged,
 	AuditLogEventTypeArgocdSyncRequested,
@@ -188,6 +211,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeArgocdAutoSyncResumed,
 	AuditLogEventTypeArgocdRevisionChanged,
 	AuditLogEventTypeArgocdApplicationDeleted,
+	AuditLogEventTypeMcpToolCall,
 }
 
 // String returns the wire representation of the value.

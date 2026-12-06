@@ -1,5 +1,7 @@
 // this file is @generated
-use super::update_g_drive_source_config::UpdateGDriveSourceConfig;
+use super::{
+    external_s3_bucket::ExternalS3Bucket, update_g_drive_source_config::UpdateGDriveSourceConfig,
+};
 
 /// Update a GDrive connector's settings. Same contract as
 /// [`UpdateSharePointPipelineRequest`] - see it for what is and is not
@@ -11,10 +13,13 @@ use super::update_g_drive_source_config::UpdateGDriveSourceConfig;
 pub struct UpdateGDrivePipelineRequest {
     /// HFBucket CRD name (must be Ready). The destination is resolved in the
     /// harbor that owns the bucket, which may differ from the pipeline's.
-    pub bucket_name: String,
+    /// Exactly one of `bucket_name` and `external_destination` is required.
+    pub bucket_name: Option<String>,
 
     /// Optional prefix path within the destination bucket
     pub destination_prefix: Option<String>,
+
+    pub external_destination: Option<ExternalS3Bucket>,
 
     /// New cron expression or `"one_off"`. Omit to leave the schedule
     /// unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
@@ -30,10 +35,11 @@ pub struct UpdateGDrivePipelineRequest {
 impl UpdateGDrivePipelineRequest {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(bucket_name: impl Into<String>, source: UpdateGDriveSourceConfig) -> Self {
+    pub fn new(source: UpdateGDriveSourceConfig) -> Self {
         Self {
-            bucket_name: bucket_name.into(),
+            bucket_name: None,
             destination_prefix: None,
+            external_destination: None,
             schedule: None,
             source,
             extra: serde_json::Map::new(),
@@ -44,16 +50,18 @@ impl UpdateGDrivePipelineRequest {
 impl crate::models::codec::Decode for UpdateGDrivePipelineRequest {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.required("bucket_name")?;
+        let field_0 = fields.optional("bucket_name")?;
         let field_1 = fields.optional("destination_prefix")?;
-        let field_2 = fields.optional("schedule")?;
-        let field_3 = fields.required("source")?;
+        let field_2 = fields.optional("external_destination")?;
+        let field_3 = fields.optional("schedule")?;
+        let field_4 = fields.required("source")?;
         let rest = fields.rest()?;
         Ok(Self {
             bucket_name: field_0,
             destination_prefix: field_1,
-            schedule: field_2,
-            source: field_3,
+            external_destination: field_2,
+            schedule: field_3,
+            source: field_4,
             extra: rest,
         })
     }
@@ -64,8 +72,9 @@ impl crate::models::codec::Encode for UpdateGDrivePipelineRequest {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
-        out.put("bucket_name", &self.bucket_name)?;
+        crate::models::codec::put_some(out, "bucket_name", &self.bucket_name)?;
         crate::models::codec::put_some(out, "destination_prefix", &self.destination_prefix)?;
+        crate::models::codec::put_some(out, "external_destination", &self.external_destination)?;
         crate::models::codec::put_some(out, "schedule", &self.schedule)?;
         out.put("source", &self.source)?;
         crate::models::codec::flatten(out, &self.extra)

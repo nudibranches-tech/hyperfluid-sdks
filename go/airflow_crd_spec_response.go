@@ -11,7 +11,7 @@ import "encoding/json"
 // config overrides, task quota) plus the operator-owned `status`.
 type AirflowCrdSpecResponse struct {
 	// `airflow.cfg` overrides (`section.key` → value); `None` = none set.
-	Config map[string]string `json:"config,omitempty"`
+	Config map[string]string `json:"config,omitzero"`
 
 	CPULimit *string `json:"cpu_limit,omitempty"`
 

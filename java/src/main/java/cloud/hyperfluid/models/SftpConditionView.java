@@ -22,6 +22,9 @@ import java.util.Optional;
 
 /**
  * One of the SFTP conditions the operator sets (<code>SftpReady</code>, <code>SftpExposed</code>).
+ * The console turns <code>reason</code> into its own words. The operator's message is left out: it
+ * names the platform's Helm keys, Gateway and port range, which are the platform operator's
+ * business, not the organization's (ADR-0067 D9).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -35,10 +38,6 @@ public final class SftpConditionView {
     @JsonProperty("last_transition_time")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> lastTransitionTime = JsonField.missing();
-
-    @JsonProperty("message")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> message = JsonField.missing();
 
     @JsonProperty("reason")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -56,7 +55,6 @@ public final class SftpConditionView {
 
     private SftpConditionView(Builder builder) {
         this.lastTransitionTime = builder.lastTransitionTime;
-        this.message = builder.message;
         this.reason = builder.reason;
         this.status = builder.status;
         this.type = builder.type;
@@ -80,7 +78,6 @@ public final class SftpConditionView {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.lastTransitionTime = lastTransitionTime;
-        builder.message = message;
         builder.reason = reason;
         builder.status = status;
         builder.type = type;
@@ -95,15 +92,6 @@ public final class SftpConditionView {
      */
     public Optional<OffsetDateTime> lastTransitionTime() {
         return lastTransitionTime.asOptional();
-    }
-
-    /**
-     * The {@code message} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> message() {
-        return message.asOptional();
     }
 
     /**
@@ -162,7 +150,6 @@ public final class SftpConditionView {
         }
         SftpConditionView that = (SftpConditionView) o;
         return Objects.equals(lastTransitionTime, that.lastTransitionTime)
-                && Objects.equals(message, that.message)
                 && Objects.equals(reason, that.reason)
                 && Objects.equals(status, that.status)
                 && Objects.equals(type, that.type)
@@ -171,8 +158,7 @@ public final class SftpConditionView {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                lastTransitionTime, message, reason, status, type, additionalProperties);
+        return Objects.hash(lastTransitionTime, reason, status, type, additionalProperties);
     }
 
     @Override
@@ -180,8 +166,6 @@ public final class SftpConditionView {
         return "SftpConditionView{"
                 + "lastTransitionTime="
                 + lastTransitionTime
-                + ", message="
-                + message
                 + ", reason="
                 + reason
                 + ", status="
@@ -196,7 +180,6 @@ public final class SftpConditionView {
     /** Builds {@link SftpConditionView}. */
     public static final class Builder {
         private JsonField<OffsetDateTime> lastTransitionTime = JsonField.missing();
-        private JsonField<String> message = JsonField.missing();
         private JsonField<String> reason = JsonField.missing();
         private String status;
         private String type;
@@ -212,17 +195,6 @@ public final class SftpConditionView {
          */
         public Builder lastTransitionTime(OffsetDateTime lastTransitionTime) {
             this.lastTransitionTime = JsonField.ofNullable(lastTransitionTime);
-            return this;
-        }
-
-        /**
-         * The {@code message} property.
-         *
-         * @param message the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder message(String message) {
-            this.message = JsonField.ofNullable(message);
             return this;
         }
 

@@ -38,7 +38,7 @@ type CodeProfileResponse struct {
 	Size *CodeSandboxSizeDto `json:"size,omitempty"`
 
 	// The registries the profile's sessions mount.
-	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitempty"`
+	SkillRegistries []SkillRegistryRefDto `json:"skill_registries,omitzero"`
 
 	Variables RequiredSlice[CodeVariableDto] `json:"variables"`
 

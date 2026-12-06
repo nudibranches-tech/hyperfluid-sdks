@@ -25,6 +25,13 @@ public sealed partial record ApiKeyResponse
     public required Guid CreatedBy { get; init; }
 
     /// <summary>
+    /// The lane (<c>interactive</c> or <c>batch</c>) the key's calls take when the call
+    /// names none.
+    /// </summary>
+    [JsonPropertyName("default_lane")]
+    public string? DefaultLane { get; init; }
+
+    /// <summary>
     /// What the gateway enforces: the tighter of the two above, per axis.
     /// </summary>
     [JsonPropertyName("effective_max_llm_rpm")]
@@ -37,6 +44,13 @@ public sealed partial record ApiKeyResponse
     /// <summary>The <c>expires_at</c> property.</summary>
     [JsonPropertyName("expires_at")]
     public DateTimeOffset? ExpiresAt { get; init; }
+
+    /// <summary>
+    /// The environment the key is bound to (ADR-0084 D14). Absent: the key
+    /// counts under the <c>unassigned</c> environment.
+    /// </summary>
+    [JsonPropertyName("harbor_id")]
+    public Guid? HarborId { get; init; }
 
     /// <summary>The <c>id</c> property.</summary>
     [JsonPropertyName("id")]
@@ -60,9 +74,30 @@ public sealed partial record ApiKeyResponse
     [JsonPropertyName("max_llm_tpm")]
     public long? MaxLlmTpm { get; init; }
 
+    /// <summary>
+    /// The organization's own month budget on this key, in counted tokens.
+    /// </summary>
+    [JsonPropertyName("month_tokens")]
+    public long? MonthTokens { get; init; }
+
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
+
+    /// <summary>
+    /// The key is refused outside the off-peak windows. The key's own flag: a
+    /// pipeline's restriction, which a tenant cannot change, is not shown here.
+    /// </summary>
+    [JsonPropertyName("off_peak_only")]
+    public bool? OffPeakOnly { get; init; }
+
+    /// <summary>
+    /// The creator's name on the organization listing; <c>None</c> there when no
+    /// member of the organization holds that subject or has a name, and on
+    /// every other response.
+    /// </summary>
+    [JsonPropertyName("owner_name")]
+    public string? OwnerName { get; init; }
 
     /// <summary>
     /// The platform admin's cap on this key. Read-only for the tenant, and
@@ -80,6 +115,12 @@ public sealed partial record ApiKeyResponse
     [JsonPropertyName("scopes")]
     public required IReadOnlyList<string> Scopes { get; init; }
 
+    /// <summary>
+    /// The organization's own slot budget on this key, in counted tokens.
+    /// </summary>
+    [JsonPropertyName("slot_tokens")]
+    public long? SlotTokens { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -91,18 +132,24 @@ public sealed partial record ApiKeyResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(CreatedBy, other.CreatedBy)
+        && global::Hyperfluid.Equality.Equal(DefaultLane, other.DefaultLane)
         && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmRpm, other.EffectiveMaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmTpm, other.EffectiveMaxLlmTpm)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
+        && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(KeyPrefix, other.KeyPrefix)
         && global::Hyperfluid.Equality.Equal(LastUsedAt, other.LastUsedAt)
         && global::Hyperfluid.Equality.Equal(MaxLlmRpm, other.MaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(MaxLlmTpm, other.MaxLlmTpm)
+        && global::Hyperfluid.Equality.Equal(MonthTokens, other.MonthTokens)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(OffPeakOnly, other.OffPeakOnly)
+        && global::Hyperfluid.Equality.Equal(OwnerName, other.OwnerName)
         && global::Hyperfluid.Equality.Equal(PlatformMaxLlmRpm, other.PlatformMaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(PlatformMaxLlmTpm, other.PlatformMaxLlmTpm)
         && global::Hyperfluid.Equality.Equal(Scopes, other.Scopes)
+        && global::Hyperfluid.Equality.Equal(SlotTokens, other.SlotTokens)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -111,18 +158,24 @@ public sealed partial record ApiKeyResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedBy));
+        hash.Add(global::Hyperfluid.Equality.Hash(DefaultLane));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmTpm));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(KeyPrefix));
         hash.Add(global::Hyperfluid.Equality.Hash(LastUsedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(MonthTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(OffPeakOnly));
+        hash.Add(global::Hyperfluid.Equality.Hash(OwnerName));
         hash.Add(global::Hyperfluid.Equality.Hash(PlatformMaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(PlatformMaxLlmTpm));
         hash.Add(global::Hyperfluid.Equality.Hash(Scopes));
+        hash.Add(global::Hyperfluid.Equality.Hash(SlotTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

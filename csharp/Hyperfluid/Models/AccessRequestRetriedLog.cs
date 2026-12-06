@@ -24,7 +24,9 @@ public sealed partial record AccessRequestRetriedLog
     public required Guid RequestId { get; init; }
 
     /// <summary>
-    /// <c>users.id</c> of the approver who retried it.
+    /// <c>users.id</c> of the approver who retried it; for a platform administrator,
+    /// their Keycloak subject (the platform realm has no <c>users</c> row), nil only
+    /// when the subject is not a UUID.
     /// </summary>
     [JsonPropertyName("retried_by")]
     public required Guid RetriedBy { get; init; }

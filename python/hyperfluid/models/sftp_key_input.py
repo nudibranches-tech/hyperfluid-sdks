@@ -9,7 +9,7 @@ from ..serialization import UNSET, BaseModel, Unset
 
 @dataclasses.dataclass(kw_only=True)
 class SftpKeyInput(BaseModel):
-    """The `SftpKeyInput` object."""
+    """Unknown fields are refused: a misspelt field must not be dropped silently."""
 
     public_key: str
     """One OpenSSH public key line, `ssh-ed25519` or `ecdsa-sha2-nistp256`."""

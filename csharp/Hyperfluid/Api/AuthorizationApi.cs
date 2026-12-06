@@ -146,8 +146,10 @@ public interface IAuthorizationApi
     /// <param name="createGrantRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<Grant> CreateOrganizationGroupGrantAsync(
         Guid organizationId,
         Guid groupId,
@@ -313,6 +315,23 @@ public interface IAuthorizationApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/roles/{role_id}/change-preview</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<RoleChangePreview> PreviewRoleChangeAsync(
+        Guid organizationId,
+        Guid roleId,
+        AuthorizationPreviewRoleChangeOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="serviceAccountId">The <c>service_account_id</c> path parameter.</param>
@@ -332,7 +351,10 @@ public interface IAuthorizationApi
     /// <param name="createGrantRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<Grant> CreateOrganizationServiceAccountGrantAsync(
         Guid organizationId,
@@ -399,7 +421,10 @@ public interface IAuthorizationApi
     /// <param name="createGrantRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<Grant> CreateOrganizationUserGrantAsync(
         Guid organizationId,
@@ -863,6 +888,20 @@ public interface IAuthorizationApiWithRawResponse
         Guid organizationId,
         string principalType,
         Guid principalId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.PreviewRoleChangeAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<RoleChangePreview>> PreviewRoleChangeAsync(
+        Guid organizationId,
+        Guid roleId,
+        AuthorizationPreviewRoleChangeOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -1432,6 +1471,21 @@ public sealed partial class AuthorizationApi : IAuthorizationApi
                 requestOptions,
                 cancellationToken
             )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<RoleChangePreview> PreviewRoleChangeAsync(
+        Guid organizationId,
+        Guid roleId,
+        AuthorizationPreviewRoleChangeOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .PreviewRoleChangeAsync(organizationId, roleId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -2099,8 +2153,10 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createGrantRequestBody, HyperfluidJsonContext.Default.CreateGrantRequestBody);
         return _transport.SendJsonAsync(
@@ -2524,6 +2580,50 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
     }
 
     /// <inheritdoc/>
+    public Task<ApiResponse<RoleChangePreview>> PreviewRoleChangeAsync(
+        Guid organizationId,
+        Guid roleId,
+        AuthorizationPreviewRoleChangeOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var roleIdSegment = ApiRequest.EncodePathParam(
+            "role_id",
+            roleId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/roles/{roleIdSegment}/change-preview",
+            "authorization.preview_role_change"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("add", options?.Add);
+        request.AddQuery("remove", options?.Remove);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.RoleChangePreview,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<List<Grant>>> ListOrganizationServiceAccountGrantsAsync(
         Guid organizationId,
         Guid serviceAccountId,
@@ -2594,7 +2694,10 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createGrantRequestBody, HyperfluidJsonContext.Default.CreateGrantRequestBody);
@@ -2773,7 +2876,10 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createGrantRequestBody, HyperfluidJsonContext.Default.CreateGrantRequestBody);

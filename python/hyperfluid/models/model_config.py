@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .decision_serving_config import DecisionServingConfig
+    from .scheduling_policy import SchedulingPolicy
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -17,6 +18,7 @@ class ModelConfig(BaseModel):
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {
         "extra_args": "extraArgs",
         "max_model_len": "maxModelLen",
+        "scheduling_policy": "schedulingPolicy",
         "served_model_name": "servedModelName",
         "storage_uri": "storageUri",
     }
@@ -33,6 +35,8 @@ class ModelConfig(BaseModel):
 
     max_model_len: int | None = None
     """Maximum model context length (vLLM --max-model-len)"""
+
+    scheduling_policy: SchedulingPolicy | None = None
 
     served_model_name: str | None = None
     """Served model name override"""

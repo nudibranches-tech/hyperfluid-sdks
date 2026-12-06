@@ -16,7 +16,7 @@ type DomainVerificationResponse struct {
 
 	// ContainerApps in the same org that have a `customDomain` falling under this apex.
 	// Always empty in list responses to avoid N+1 K8s calls — populated on detail only.
-	AppsUsing []AppUsageRef `json:"appsUsing,omitempty"`
+	AppsUsing []AppUsageRef `json:"appsUsing,omitzero"`
 
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"createdAt"`

@@ -27,6 +27,10 @@ import {
   CodeSessionNetworkSerializer,
 } from "../models/codeSessionNetwork.js";
 import {
+  type CodeSessionResources,
+  CodeSessionResourcesSerializer,
+} from "../models/codeSessionResources.js";
+import {
   type CodeSessionResponse,
   CodeSessionResponseSerializer,
 } from "../models/codeSessionResponse.js";
@@ -494,6 +498,28 @@ export class CodeSessions {
     return request.send(
       this.requestCtx,
       CodePullRequestResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources`. */
+  public listResources(
+    organizationId: string,
+    harborId: string,
+    sessionId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<CodeSessionResources> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/resources"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("session_id", sessionId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      CodeSessionResourcesSerializer.parse,
       requestOptions
     );
   }

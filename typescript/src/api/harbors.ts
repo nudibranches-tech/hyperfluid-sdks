@@ -12,6 +12,14 @@ import {
   type EnableSqlEngineResponse,
   EnableSqlEngineResponseSerializer,
 } from "../models/enableSqlEngineResponse.js";
+import {
+  type EnvironmentDirectoryEntry,
+  EnvironmentDirectoryEntrySerializer,
+} from "../models/environmentDirectoryEntry.js";
+import {
+  type EnvironmentGovernance,
+  EnvironmentGovernanceSerializer,
+} from "../models/environmentGovernance.js";
 import { type Harbor, HarborSerializer } from "../models/harbor.js";
 import {
   type HarborNetworkIsolationResponse,
@@ -95,6 +103,27 @@ export class Harbors {
     );
   }
 
+  /** `GET /api/v1/organizations/{organization_id}/environments/directory`. */
+  public listOrganizationEnvironmentsDirectory(
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<EnvironmentDirectoryEntry[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/environments/directory"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          EnvironmentDirectoryEntrySerializer.parse(item, decodePath(p, i))
+        ),
+      requestOptions
+    );
+  }
+
   /**
    * Lists the harbors the caller may read: all of them with an org-wide
    * `harbor:read`, otherwise only those a harbor-scoped grant reaches.
@@ -120,6 +149,48 @@ export class Harbors {
         decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
           HarborSerializer.parse(item, decodePath(p, i))
         ),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`. */
+  public retrieveGovernance(
+    organizationId: string,
+    harborId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<EnvironmentGovernance> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      EnvironmentGovernanceSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance`. */
+  public updateGovernance(
+    organizationId: string,
+    harborId: string,
+    environmentGovernance: EnvironmentGovernance,
+    requestOptions?: RequestOptions
+  ): APIPromise<EnvironmentGovernance> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setBody(EnvironmentGovernanceSerializer.serialize(environmentGovernance));
+    return request.send(
+      this.requestCtx,
+      EnvironmentGovernanceSerializer.parse,
       requestOptions
     );
   }

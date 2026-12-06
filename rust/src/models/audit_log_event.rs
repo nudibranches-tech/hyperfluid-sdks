@@ -2,6 +2,7 @@
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::{
+    audit_log_event_access_relinquished_variant::AuditLogEventAccessRelinquishedVariant,
     audit_log_event_access_request_applied_variant::AuditLogEventAccessRequestAppliedVariant,
     audit_log_event_access_request_apply_failed_variant::AuditLogEventAccessRequestApplyFailedVariant,
     audit_log_event_access_request_approval_invalidated_variant::AuditLogEventAccessRequestApprovalInvalidatedVariant,
@@ -10,8 +11,10 @@ use super::{
     audit_log_event_access_request_created_variant::AuditLogEventAccessRequestCreatedVariant,
     audit_log_event_access_request_escalated_variant::AuditLogEventAccessRequestEscalatedVariant,
     audit_log_event_access_request_expired_variant::AuditLogEventAccessRequestExpiredVariant,
+    audit_log_event_access_request_narrowed_variant::AuditLogEventAccessRequestNarrowedVariant,
     audit_log_event_access_request_platform_approved_variant::AuditLogEventAccessRequestPlatformApprovedVariant,
     audit_log_event_access_request_rejected_variant::AuditLogEventAccessRequestRejectedVariant,
+    audit_log_event_access_request_replaced_variant::AuditLogEventAccessRequestReplacedVariant,
     audit_log_event_access_request_retried_variant::AuditLogEventAccessRequestRetriedVariant,
     audit_log_event_ai_agent_matrix_relogin_requested_variant::AuditLogEventAiAgentMatrixReloginRequestedVariant,
     audit_log_event_approval_rule_changed_variant::AuditLogEventApprovalRuleChangedVariant,
@@ -30,7 +33,10 @@ use super::{
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
     audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
+    audit_log_event_direct_access_change_acknowledged_variant::AuditLogEventDirectAccessChangeAcknowledgedVariant,
     audit_log_event_direct_access_change_bypassed_rule_variant::AuditLogEventDirectAccessChangeBypassedRuleVariant,
+    audit_log_event_direct_access_changed_variant::AuditLogEventDirectAccessChangedVariant,
+    audit_log_event_environment_classified_variant::AuditLogEventEnvironmentClassifiedVariant,
     audit_log_event_helm_conversion_branch_pushed_variant::AuditLogEventHelmConversionBranchPushedVariant,
     audit_log_event_helm_conversion_delivery_attempted_variant::AuditLogEventHelmConversionDeliveryAttemptedVariant,
     audit_log_event_helm_conversion_delivery_failed_variant::AuditLogEventHelmConversionDeliveryFailedVariant,
@@ -41,9 +47,11 @@ use super::{
     audit_log_event_helm_conversion_run_cancelled_variant::AuditLogEventHelmConversionRunCancelledVariant,
     audit_log_event_helm_conversion_run_started_variant::AuditLogEventHelmConversionRunStartedVariant,
     audit_log_event_helm_conversion_settings_updated_variant::AuditLogEventHelmConversionSettingsUpdatedVariant,
+    audit_log_event_log_investigation_variant::AuditLogEventLogInvestigationVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
     audit_log_event_manifests_applied_variant::AuditLogEventManifestsAppliedVariant,
     audit_log_event_matrix_bot_relogin_requested_variant::AuditLogEventMatrixBotReloginRequestedVariant,
+    audit_log_event_mcp_tool_call_variant::AuditLogEventMcpToolCallVariant,
     audit_log_event_network_edge_cut_variant::AuditLogEventNetworkEdgeCutVariant,
     audit_log_event_network_edge_restored_variant::AuditLogEventNetworkEdgeRestoredVariant,
     audit_log_event_object_storage_owner_key_revealed_variant::AuditLogEventObjectStorageOwnerKeyRevealedVariant,
@@ -52,6 +60,7 @@ use super::{
     audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
     audit_log_event_platform_uplink_event_variant::AuditLogEventPlatformUplinkEventVariant,
     audit_log_event_port_forward_variant::AuditLogEventPortForwardVariant,
+    audit_log_event_quota_temporary_raise_reverted_variant::AuditLogEventQuotaTemporaryRaiseRevertedVariant,
     audit_log_event_red_team_finding_handed_off_variant::AuditLogEventRedTeamFindingHandedOffVariant,
     audit_log_event_red_team_finding_triaged_variant::AuditLogEventRedTeamFindingTriagedVariant,
     audit_log_event_red_team_findings_exported_variant::AuditLogEventRedTeamFindingsExportedVariant,
@@ -69,6 +78,8 @@ use super::{
     audit_log_event_scm_credential_changed_variant::AuditLogEventScmCredentialChangedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
     audit_log_event_service_account_credentials_issued_variant::AuditLogEventServiceAccountCredentialsIssuedVariant,
+    audit_log_event_service_account_sponsor_changed_variant::AuditLogEventServiceAccountSponsorChangedVariant,
+    audit_log_event_service_account_sponsor_lost_variant::AuditLogEventServiceAccountSponsorLostVariant,
     audit_log_event_service_link_created_variant::AuditLogEventServiceLinkCreatedVariant,
     audit_log_event_service_link_deleted_variant::AuditLogEventServiceLinkDeletedVariant,
     audit_log_event_sftp_account_created_variant::AuditLogEventSftpAccountCreatedVariant,
@@ -78,6 +89,7 @@ use super::{
     audit_log_event_sftp_key_added_variant::AuditLogEventSftpKeyAddedVariant,
     audit_log_event_sftp_key_revoked_variant::AuditLogEventSftpKeyRevokedVariant,
     audit_log_event_sftp_session_variant::AuditLogEventSftpSessionVariant,
+    audit_log_event_sponsored_access_removed_variant::AuditLogEventSponsoredAccessRemovedVariant,
     audit_log_event_temporary_grant_expired_variant::AuditLogEventTemporaryGrantExpiredVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_virtual_desktop_session_variant::AuditLogEventVirtualDesktopSessionVariant,
@@ -165,17 +177,28 @@ pub enum AuditLogEvent {
     AccessRequestCreated(AuditLogEventAccessRequestCreatedVariant),
     AccessRequestApproved(AuditLogEventAccessRequestApprovedVariant),
     AccessRequestApprovalInvalidated(AuditLogEventAccessRequestApprovalInvalidatedVariant),
+    AccessRequestNarrowed(AuditLogEventAccessRequestNarrowedVariant),
     AccessRequestRejected(AuditLogEventAccessRequestRejectedVariant),
     AccessRequestCancelled(AuditLogEventAccessRequestCancelledVariant),
+    AccessRequestReplaced(AuditLogEventAccessRequestReplacedVariant),
+    AccessRelinquished(AuditLogEventAccessRelinquishedVariant),
     AccessRequestExpired(AuditLogEventAccessRequestExpiredVariant),
     AccessRequestApplied(AuditLogEventAccessRequestAppliedVariant),
     AccessRequestApplyFailed(AuditLogEventAccessRequestApplyFailedVariant),
     AccessRequestRetried(AuditLogEventAccessRequestRetriedVariant),
     AccessRequestEscalated(AuditLogEventAccessRequestEscalatedVariant),
     AccessRequestPlatformApproved(AuditLogEventAccessRequestPlatformApprovedVariant),
+    QuotaTemporaryRaiseReverted(AuditLogEventQuotaTemporaryRaiseRevertedVariant),
     ApprovalRuleChanged(AuditLogEventApprovalRuleChangedVariant),
     TemporaryGrantExpired(AuditLogEventTemporaryGrantExpiredVariant),
     DirectAccessChangeBypassedRule(AuditLogEventDirectAccessChangeBypassedRuleVariant),
+    DirectAccessChanged(AuditLogEventDirectAccessChangedVariant),
+    DirectAccessChangeAcknowledged(AuditLogEventDirectAccessChangeAcknowledgedVariant),
+    ServiceAccountSponsorChanged(AuditLogEventServiceAccountSponsorChangedVariant),
+    ServiceAccountSponsorLost(AuditLogEventServiceAccountSponsorLostVariant),
+    SponsoredAccessRemoved(AuditLogEventSponsoredAccessRemovedVariant),
+    EnvironmentClassified(AuditLogEventEnvironmentClassifiedVariant),
+    LogInvestigation(AuditLogEventLogInvestigationVariant),
     CodeSessionAction(AuditLogEventCodeSessionActionVariant),
     ArgocdConnectionChanged(AuditLogEventArgocdConnectionChangedVariant),
     ArgocdSyncRequested(AuditLogEventArgocdSyncRequestedVariant),
@@ -183,6 +206,7 @@ pub enum AuditLogEvent {
     ArgocdAutoSyncResumed(AuditLogEventArgocdAutoSyncResumedVariant),
     ArgocdRevisionChanged(AuditLogEventArgocdRevisionChangedVariant),
     ArgocdApplicationDeleted(AuditLogEventArgocdApplicationDeletedVariant),
+    McpToolCall(AuditLogEventMcpToolCallVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -267,17 +291,28 @@ impl AuditLogEvent {
             Self::AccessRequestApprovalInvalidated(_) => {
                 Some("access_request_approval_invalidated")
             }
+            Self::AccessRequestNarrowed(_) => Some("access_request_narrowed"),
             Self::AccessRequestRejected(_) => Some("access_request_rejected"),
             Self::AccessRequestCancelled(_) => Some("access_request_cancelled"),
+            Self::AccessRequestReplaced(_) => Some("access_request_replaced"),
+            Self::AccessRelinquished(_) => Some("access_relinquished"),
             Self::AccessRequestExpired(_) => Some("access_request_expired"),
             Self::AccessRequestApplied(_) => Some("access_request_applied"),
             Self::AccessRequestApplyFailed(_) => Some("access_request_apply_failed"),
             Self::AccessRequestRetried(_) => Some("access_request_retried"),
             Self::AccessRequestEscalated(_) => Some("access_request_escalated"),
             Self::AccessRequestPlatformApproved(_) => Some("access_request_platform_approved"),
+            Self::QuotaTemporaryRaiseReverted(_) => Some("quota_temporary_raise_reverted"),
             Self::ApprovalRuleChanged(_) => Some("approval_rule_changed"),
             Self::TemporaryGrantExpired(_) => Some("temporary_grant_expired"),
             Self::DirectAccessChangeBypassedRule(_) => Some("direct_access_change_bypassed_rule"),
+            Self::DirectAccessChanged(_) => Some("direct_access_changed"),
+            Self::DirectAccessChangeAcknowledged(_) => Some("direct_access_change_acknowledged"),
+            Self::ServiceAccountSponsorChanged(_) => Some("service_account_sponsor_changed"),
+            Self::ServiceAccountSponsorLost(_) => Some("service_account_sponsor_lost"),
+            Self::SponsoredAccessRemoved(_) => Some("sponsored_access_removed"),
+            Self::EnvironmentClassified(_) => Some("environment_classified"),
+            Self::LogInvestigation(_) => Some("log_investigation"),
             Self::CodeSessionAction(_) => Some("code_session_action"),
             Self::ArgocdConnectionChanged(_) => Some("argocd_connection_changed"),
             Self::ArgocdSyncRequested(_) => Some("argocd_sync_requested"),
@@ -285,6 +320,7 @@ impl AuditLogEvent {
             Self::ArgocdAutoSyncResumed(_) => Some("argocd_auto_sync_resumed"),
             Self::ArgocdRevisionChanged(_) => Some("argocd_revision_changed"),
             Self::ArgocdApplicationDeleted(_) => Some("argocd_application_deleted"),
+            Self::McpToolCall(_) => Some("mcp_tool_call"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -704,6 +740,12 @@ impl From<AuditLogEventAccessRequestApprovalInvalidatedVariant> for AuditLogEven
     }
 }
 
+impl From<AuditLogEventAccessRequestNarrowedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestNarrowedVariant) -> Self {
+        Self::AccessRequestNarrowed(value)
+    }
+}
+
 impl From<AuditLogEventAccessRequestRejectedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventAccessRequestRejectedVariant) -> Self {
         Self::AccessRequestRejected(value)
@@ -713,6 +755,18 @@ impl From<AuditLogEventAccessRequestRejectedVariant> for AuditLogEvent {
 impl From<AuditLogEventAccessRequestCancelledVariant> for AuditLogEvent {
     fn from(value: AuditLogEventAccessRequestCancelledVariant) -> Self {
         Self::AccessRequestCancelled(value)
+    }
+}
+
+impl From<AuditLogEventAccessRequestReplacedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRequestReplacedVariant) -> Self {
+        Self::AccessRequestReplaced(value)
+    }
+}
+
+impl From<AuditLogEventAccessRelinquishedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAccessRelinquishedVariant) -> Self {
+        Self::AccessRelinquished(value)
     }
 }
 
@@ -752,6 +806,12 @@ impl From<AuditLogEventAccessRequestPlatformApprovedVariant> for AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventQuotaTemporaryRaiseRevertedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventQuotaTemporaryRaiseRevertedVariant) -> Self {
+        Self::QuotaTemporaryRaiseReverted(value)
+    }
+}
+
 impl From<AuditLogEventApprovalRuleChangedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventApprovalRuleChangedVariant) -> Self {
         Self::ApprovalRuleChanged(value)
@@ -767,6 +827,48 @@ impl From<AuditLogEventTemporaryGrantExpiredVariant> for AuditLogEvent {
 impl From<AuditLogEventDirectAccessChangeBypassedRuleVariant> for AuditLogEvent {
     fn from(value: AuditLogEventDirectAccessChangeBypassedRuleVariant) -> Self {
         Self::DirectAccessChangeBypassedRule(value)
+    }
+}
+
+impl From<AuditLogEventDirectAccessChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventDirectAccessChangedVariant) -> Self {
+        Self::DirectAccessChanged(value)
+    }
+}
+
+impl From<AuditLogEventDirectAccessChangeAcknowledgedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventDirectAccessChangeAcknowledgedVariant) -> Self {
+        Self::DirectAccessChangeAcknowledged(value)
+    }
+}
+
+impl From<AuditLogEventServiceAccountSponsorChangedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventServiceAccountSponsorChangedVariant) -> Self {
+        Self::ServiceAccountSponsorChanged(value)
+    }
+}
+
+impl From<AuditLogEventServiceAccountSponsorLostVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventServiceAccountSponsorLostVariant) -> Self {
+        Self::ServiceAccountSponsorLost(value)
+    }
+}
+
+impl From<AuditLogEventSponsoredAccessRemovedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSponsoredAccessRemovedVariant) -> Self {
+        Self::SponsoredAccessRemoved(value)
+    }
+}
+
+impl From<AuditLogEventEnvironmentClassifiedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventEnvironmentClassifiedVariant) -> Self {
+        Self::EnvironmentClassified(value)
+    }
+}
+
+impl From<AuditLogEventLogInvestigationVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventLogInvestigationVariant) -> Self {
+        Self::LogInvestigation(value)
     }
 }
 
@@ -809,6 +911,12 @@ impl From<AuditLogEventArgocdRevisionChangedVariant> for AuditLogEvent {
 impl From<AuditLogEventArgocdApplicationDeletedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventArgocdApplicationDeletedVariant) -> Self {
         Self::ArgocdApplicationDeleted(value)
+    }
+}
+
+impl From<AuditLogEventMcpToolCallVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventMcpToolCallVariant) -> Self {
+        Self::McpToolCall(value)
     }
 }
 
@@ -1073,11 +1181,20 @@ impl Serialize for AuditLogEvent {
                 "access_request_approval_invalidated",
                 value,
             ),
+            Self::AccessRequestNarrowed(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_narrowed", value)
+            }
             Self::AccessRequestRejected(value) => {
                 codec::internally_tagged(serializer, "type", "access_request_rejected", value)
             }
             Self::AccessRequestCancelled(value) => {
                 codec::internally_tagged(serializer, "type", "access_request_cancelled", value)
+            }
+            Self::AccessRequestReplaced(value) => {
+                codec::internally_tagged(serializer, "type", "access_request_replaced", value)
+            }
+            Self::AccessRelinquished(value) => {
+                codec::internally_tagged(serializer, "type", "access_relinquished", value)
             }
             Self::AccessRequestExpired(value) => {
                 codec::internally_tagged(serializer, "type", "access_request_expired", value)
@@ -1100,6 +1217,12 @@ impl Serialize for AuditLogEvent {
                 "access_request_platform_approved",
                 value,
             ),
+            Self::QuotaTemporaryRaiseReverted(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "quota_temporary_raise_reverted",
+                value,
+            ),
             Self::ApprovalRuleChanged(value) => {
                 codec::internally_tagged(serializer, "type", "approval_rule_changed", value)
             }
@@ -1112,6 +1235,33 @@ impl Serialize for AuditLogEvent {
                 "direct_access_change_bypassed_rule",
                 value,
             ),
+            Self::DirectAccessChanged(value) => {
+                codec::internally_tagged(serializer, "type", "direct_access_changed", value)
+            }
+            Self::DirectAccessChangeAcknowledged(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "direct_access_change_acknowledged",
+                value,
+            ),
+            Self::ServiceAccountSponsorChanged(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "service_account_sponsor_changed",
+                value,
+            ),
+            Self::ServiceAccountSponsorLost(value) => {
+                codec::internally_tagged(serializer, "type", "service_account_sponsor_lost", value)
+            }
+            Self::SponsoredAccessRemoved(value) => {
+                codec::internally_tagged(serializer, "type", "sponsored_access_removed", value)
+            }
+            Self::EnvironmentClassified(value) => {
+                codec::internally_tagged(serializer, "type", "environment_classified", value)
+            }
+            Self::LogInvestigation(value) => {
+                codec::internally_tagged(serializer, "type", "log_investigation", value)
+            }
             Self::CodeSessionAction(value) => {
                 codec::internally_tagged(serializer, "type", "code_session_action", value)
             }
@@ -1132,6 +1282,9 @@ impl Serialize for AuditLogEvent {
             }
             Self::ArgocdApplicationDeleted(value) => {
                 codec::internally_tagged(serializer, "type", "argocd_application_deleted", value)
+            }
+            Self::McpToolCall(value) => {
+                codec::internally_tagged(serializer, "type", "mcp_tool_call", value)
             }
             Self::Unknown(value) => value.serialize(serializer),
         }
@@ -1267,8 +1420,11 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "access_request_approval_invalidated" => {
                 Self::AccessRequestApprovalInvalidated(codec::from_value(value)?)
             }
+            "access_request_narrowed" => Self::AccessRequestNarrowed(codec::from_value(value)?),
             "access_request_rejected" => Self::AccessRequestRejected(codec::from_value(value)?),
             "access_request_cancelled" => Self::AccessRequestCancelled(codec::from_value(value)?),
+            "access_request_replaced" => Self::AccessRequestReplaced(codec::from_value(value)?),
+            "access_relinquished" => Self::AccessRelinquished(codec::from_value(value)?),
             "access_request_expired" => Self::AccessRequestExpired(codec::from_value(value)?),
             "access_request_applied" => Self::AccessRequestApplied(codec::from_value(value)?),
             "access_request_apply_failed" => {
@@ -1279,11 +1435,27 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "access_request_platform_approved" => {
                 Self::AccessRequestPlatformApproved(codec::from_value(value)?)
             }
+            "quota_temporary_raise_reverted" => {
+                Self::QuotaTemporaryRaiseReverted(codec::from_value(value)?)
+            }
             "approval_rule_changed" => Self::ApprovalRuleChanged(codec::from_value(value)?),
             "temporary_grant_expired" => Self::TemporaryGrantExpired(codec::from_value(value)?),
             "direct_access_change_bypassed_rule" => {
                 Self::DirectAccessChangeBypassedRule(codec::from_value(value)?)
             }
+            "direct_access_changed" => Self::DirectAccessChanged(codec::from_value(value)?),
+            "direct_access_change_acknowledged" => {
+                Self::DirectAccessChangeAcknowledged(codec::from_value(value)?)
+            }
+            "service_account_sponsor_changed" => {
+                Self::ServiceAccountSponsorChanged(codec::from_value(value)?)
+            }
+            "service_account_sponsor_lost" => {
+                Self::ServiceAccountSponsorLost(codec::from_value(value)?)
+            }
+            "sponsored_access_removed" => Self::SponsoredAccessRemoved(codec::from_value(value)?),
+            "environment_classified" => Self::EnvironmentClassified(codec::from_value(value)?),
+            "log_investigation" => Self::LogInvestigation(codec::from_value(value)?),
             "code_session_action" => Self::CodeSessionAction(codec::from_value(value)?),
             "argocd_connection_changed" => Self::ArgocdConnectionChanged(codec::from_value(value)?),
             "argocd_sync_requested" => Self::ArgocdSyncRequested(codec::from_value(value)?),
@@ -1293,6 +1465,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "argocd_application_deleted" => {
                 Self::ArgocdApplicationDeleted(codec::from_value(value)?)
             }
+            "mcp_tool_call" => Self::McpToolCall(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

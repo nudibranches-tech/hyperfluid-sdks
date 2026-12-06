@@ -43,6 +43,10 @@ public final class NotificationChannelDto {
     @JsonProperty("kind")
     private ChannelKind kind;
 
+    @JsonProperty("last_test")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ChannelTestDto> lastTest = JsonField.missing();
+
     @JsonProperty("matrix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<MatrixChannelDto> matrix = JsonField.missing();
@@ -69,6 +73,7 @@ public final class NotificationChannelDto {
         this.enabled = builder.enabled;
         this.id = builder.id;
         this.kind = builder.kind;
+        this.lastTest = builder.lastTest;
         this.matrix = builder.matrix;
         this.name = builder.name;
         this.recipients = Utils.copyList(builder.recipients);
@@ -97,6 +102,7 @@ public final class NotificationChannelDto {
         builder.enabled = enabled;
         builder.id = id;
         builder.kind = kind;
+        builder.lastTest = lastTest;
         builder.matrix = matrix;
         builder.name = name;
         builder.recipients = Utils.mutableList(recipients);
@@ -140,6 +146,15 @@ public final class NotificationChannelDto {
      */
     public ChannelKind kind() {
         return Utils.required(kind, "kind");
+    }
+
+    /**
+     * The {@code last_test} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ChannelTestDto> lastTest() {
+        return lastTest.asOptional();
     }
 
     /**
@@ -219,6 +234,7 @@ public final class NotificationChannelDto {
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(id, that.id)
                 && Objects.equals(kind, that.kind)
+                && Objects.equals(lastTest, that.lastTest)
                 && Objects.equals(matrix, that.matrix)
                 && Objects.equals(name, that.name)
                 && Objects.equals(recipients, that.recipients)
@@ -234,6 +250,7 @@ public final class NotificationChannelDto {
                 enabled,
                 id,
                 kind,
+                lastTest,
                 matrix,
                 name,
                 recipients,
@@ -253,6 +270,8 @@ public final class NotificationChannelDto {
                 + id
                 + ", kind="
                 + kind
+                + ", lastTest="
+                + lastTest
                 + ", matrix="
                 + matrix
                 + ", name="
@@ -274,6 +293,7 @@ public final class NotificationChannelDto {
         private Boolean enabled;
         private UUID id;
         private ChannelKind kind;
+        private JsonField<ChannelTestDto> lastTest = JsonField.missing();
         private JsonField<MatrixChannelDto> matrix = JsonField.missing();
         private String name;
         private List<String> recipients;
@@ -324,6 +344,17 @@ public final class NotificationChannelDto {
          */
         public Builder kind(ChannelKind kind) {
             this.kind = kind;
+            return this;
+        }
+
+        /**
+         * The {@code last_test} property.
+         *
+         * @param lastTest the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder lastTest(ChannelTestDto lastTest) {
+            this.lastTest = JsonField.ofNullable(lastTest);
             return this;
         }
 
