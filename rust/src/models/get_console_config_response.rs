@@ -29,6 +29,11 @@ pub struct GetConsoleConfigResponse {
     /// Available Ceph zones for DataDock creation.
     pub ceph_zones: Vec<CephZoneResponse>,
 
+    /// Keycloak client id `hfctl` signs a user in with (ADR-0082), in the
+    /// organization's realm under `oidc_base_url`. Absent when the platform
+    /// does not accept user login from the CLI.
+    pub cli_public_client_id: Option<String>,
+
     /// The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod).
     pub console_base_domain: String,
 
@@ -105,6 +110,7 @@ impl GetConsoleConfigResponse {
             bifrost_api_url: bifrost_api_url.into(),
             bifrost_sql_endpoint: bifrost_sql_endpoint.into(),
             ceph_zones,
+            cli_public_client_id: None,
             console_base_domain: console_base_domain.into(),
             console_public_url: console_public_url.into(),
             console_service_account_client_id: console_service_account_client_id.into(),
@@ -132,20 +138,21 @@ impl crate::models::codec::Decode for GetConsoleConfigResponse {
         let field_2 = fields.required("bifrost_api_url")?;
         let field_3 = fields.required("bifrost_sql_endpoint")?;
         let field_4 = fields.required("ceph_zones")?;
-        let field_5 = fields.required("console_base_domain")?;
-        let field_6 = fields.required("console_public_url")?;
-        let field_7 = fields.required("console_service_account_client_id")?;
-        let field_8 = fields.optional("custom_domain_target")?;
-        let field_9 = fields.required("feature_flags")?;
-        let field_10 = fields.required("llm_gateway_public_url")?;
-        let field_11 = fields.required("managed_mail")?;
-        let field_12 = fields.required("oidc_base_url")?;
-        let field_13 = fields.required("oidc_expected_audiences")?;
-        let field_14 = fields.optional("preview_host_suffix")?;
-        let field_15 = fields.required("sapience_api_url")?;
-        let field_16 = fields.optional("tunnel_base_url")?;
-        let field_17 = fields.optional("volume_backups_enabled")?;
-        let field_18 = fields.optional("volume_storage_catalogue")?;
+        let field_5 = fields.optional("cli_public_client_id")?;
+        let field_6 = fields.required("console_base_domain")?;
+        let field_7 = fields.required("console_public_url")?;
+        let field_8 = fields.required("console_service_account_client_id")?;
+        let field_9 = fields.optional("custom_domain_target")?;
+        let field_10 = fields.required("feature_flags")?;
+        let field_11 = fields.required("llm_gateway_public_url")?;
+        let field_12 = fields.required("managed_mail")?;
+        let field_13 = fields.required("oidc_base_url")?;
+        let field_14 = fields.required("oidc_expected_audiences")?;
+        let field_15 = fields.optional("preview_host_suffix")?;
+        let field_16 = fields.required("sapience_api_url")?;
+        let field_17 = fields.optional("tunnel_base_url")?;
+        let field_18 = fields.optional("volume_backups_enabled")?;
+        let field_19 = fields.optional("volume_storage_catalogue")?;
         let rest = fields.rest()?;
         Ok(Self {
             app_version: field_0,
@@ -153,20 +160,21 @@ impl crate::models::codec::Decode for GetConsoleConfigResponse {
             bifrost_api_url: field_2,
             bifrost_sql_endpoint: field_3,
             ceph_zones: field_4,
-            console_base_domain: field_5,
-            console_public_url: field_6,
-            console_service_account_client_id: field_7,
-            custom_domain_target: field_8,
-            feature_flags: field_9,
-            llm_gateway_public_url: field_10,
-            managed_mail: field_11,
-            oidc_base_url: field_12,
-            oidc_expected_audiences: field_13,
-            preview_host_suffix: field_14,
-            sapience_api_url: field_15,
-            tunnel_base_url: field_16,
-            volume_backups_enabled: field_17,
-            volume_storage_catalogue: field_18,
+            cli_public_client_id: field_5,
+            console_base_domain: field_6,
+            console_public_url: field_7,
+            console_service_account_client_id: field_8,
+            custom_domain_target: field_9,
+            feature_flags: field_10,
+            llm_gateway_public_url: field_11,
+            managed_mail: field_12,
+            oidc_base_url: field_13,
+            oidc_expected_audiences: field_14,
+            preview_host_suffix: field_15,
+            sapience_api_url: field_16,
+            tunnel_base_url: field_17,
+            volume_backups_enabled: field_18,
+            volume_storage_catalogue: field_19,
             extra: rest,
         })
     }
@@ -182,6 +190,7 @@ impl crate::models::codec::Encode for GetConsoleConfigResponse {
         out.put("bifrost_api_url", &self.bifrost_api_url)?;
         out.put("bifrost_sql_endpoint", &self.bifrost_sql_endpoint)?;
         out.put("ceph_zones", &self.ceph_zones)?;
+        crate::models::codec::put_some(out, "cli_public_client_id", &self.cli_public_client_id)?;
         out.put("console_base_domain", &self.console_base_domain)?;
         out.put("console_public_url", &self.console_public_url)?;
         out.put(

@@ -146,6 +146,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>allowed_images_org_additions</c></summary>
     public static SecurityPolicy AllowedImagesOrgAdditions { get; } = new("allowed_images_org_additions");
 
+    /// <summary><c>hfctl_device_login</c></summary>
+    public static SecurityPolicy HfctlDeviceLogin { get; } = new("hfctl_device_login");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -188,7 +191,8 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "crd_docs"
                 or "log_investigation_agent"
                 or "allowed_images"
-                or "allowed_images_org_additions";
+                or "allowed_images_org_additions"
+                or "hfctl_device_login";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -312,6 +316,9 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>allowed_images_org_additions</c></summary>
         public const string AllowedImagesOrgAdditions = "allowed_images_org_additions";
+
+        /// <summary><c>hfctl_device_login</c></summary>
+        public const string HfctlDeviceLogin = "hfctl_device_login";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

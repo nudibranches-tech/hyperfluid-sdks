@@ -26,6 +26,11 @@ type GetConsoleConfigResponse struct {
 	// Available Ceph zones for DataDock creation.
 	CephZones RequiredSlice[CephZoneResponse] `json:"ceph_zones"`
 
+	// Keycloak client id `hfctl` signs a user in with (ADR-0082), in the
+	// organization's realm under `oidc_base_url`. Absent when the platform
+	// does not accept user login from the CLI.
+	CliPublicClientID *string `json:"cli_public_client_id,omitempty"`
+
 	// The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod).
 	ConsoleBaseDomain string `json:"console_base_domain"`
 
@@ -89,7 +94,7 @@ func (v *GetConsoleConfigResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url", "tunnel_base_url", "volume_backups_enabled", "volume_storage_catalogue")
+	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "cli_public_client_id", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url", "tunnel_base_url", "volume_backups_enabled", "volume_storage_catalogue")
 	return nil
 }
 

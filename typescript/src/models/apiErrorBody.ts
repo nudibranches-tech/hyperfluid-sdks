@@ -3,6 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 
 export interface ApiErrorBody {
+  /** The refusal's stable code, usually a SCREAMING_SNAKE_CASE string */
+  code?: unknown | undefined;
   /** The reason, on a surface that answers `{"error":{"type","message"}}` or `{"error":".."}` */
   error?: unknown | undefined;
   /** Validation detail of a 422: a string or a map of field errors */
@@ -19,6 +21,7 @@ export const ApiErrorBodySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "code",
         "error",
         "errors",
         "message",
@@ -26,6 +29,7 @@ export const ApiErrorBodySerializer = {
         "required_permission",
         "resource",
       ]),
+      code: json["code"],
       error: json["error"],
       errors: json["errors"],
       message:
@@ -50,6 +54,7 @@ export const ApiErrorBodySerializer = {
   serialize(value: ApiErrorBody): any {
     return {
       ...extraProperties(value, [
+        "code",
         "error",
         "errors",
         "message",
@@ -57,6 +62,7 @@ export const ApiErrorBodySerializer = {
         "requiredPermission",
         "resource",
       ]),
+      code: value.code,
       error: value.error,
       errors: value.errors,
       message: value.message,

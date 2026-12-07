@@ -59,6 +59,7 @@ pub enum SecurityPolicy {
     LogInvestigationAgent,
     AllowedImages,
     AllowedImagesOrgAdditions,
+    HfctlDeviceLogin,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -108,6 +109,7 @@ impl SecurityPolicy {
             Self::LogInvestigationAgent => "log_investigation_agent",
             Self::AllowedImages => "allowed_images",
             Self::AllowedImagesOrgAdditions => "allowed_images_org_additions",
+            Self::HfctlDeviceLogin => "hfctl_device_login",
             Self::Unknown(value) => value,
         }
     }
@@ -156,6 +158,7 @@ impl From<&str> for SecurityPolicy {
             "log_investigation_agent" => Self::LogInvestigationAgent,
             "allowed_images" => Self::AllowedImages,
             "allowed_images_org_additions" => Self::AllowedImagesOrgAdditions,
+            "hfctl_device_login" => Self::HfctlDeviceLogin,
             other => Self::Unknown(other.to_owned()),
         }
     }
