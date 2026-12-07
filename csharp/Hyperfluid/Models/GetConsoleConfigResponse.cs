@@ -46,6 +46,14 @@ public sealed partial record GetConsoleConfigResponse
     public required IReadOnlyList<CephZoneResponse> CephZones { get; init; }
 
     /// <summary>
+    /// Keycloak client id <c>hfctl</c> signs a user in with (ADR-0082), in the
+    /// organization's realm under <c>oidc_base_url</c>. Absent when the platform
+    /// does not accept user login from the CLI.
+    /// </summary>
+    [JsonPropertyName("cli_public_client_id")]
+    public string? CliPublicClientId { get; init; }
+
+    /// <summary>
     /// The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod).
     /// </summary>
     [JsonPropertyName("console_base_domain")]
@@ -141,6 +149,7 @@ public sealed partial record GetConsoleConfigResponse
         && global::Hyperfluid.Equality.Equal(BifrostApiUrl, other.BifrostApiUrl)
         && global::Hyperfluid.Equality.Equal(BifrostSqlEndpoint, other.BifrostSqlEndpoint)
         && global::Hyperfluid.Equality.Equal(CephZones, other.CephZones)
+        && global::Hyperfluid.Equality.Equal(CliPublicClientId, other.CliPublicClientId)
         && global::Hyperfluid.Equality.Equal(ConsoleBaseDomain, other.ConsoleBaseDomain)
         && global::Hyperfluid.Equality.Equal(ConsolePublicUrl, other.ConsolePublicUrl)
         && global::Hyperfluid.Equality.Equal(ConsoleServiceAccountClientId, other.ConsoleServiceAccountClientId)
@@ -166,6 +175,7 @@ public sealed partial record GetConsoleConfigResponse
         hash.Add(global::Hyperfluid.Equality.Hash(BifrostApiUrl));
         hash.Add(global::Hyperfluid.Equality.Hash(BifrostSqlEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(CephZones));
+        hash.Add(global::Hyperfluid.Equality.Hash(CliPublicClientId));
         hash.Add(global::Hyperfluid.Equality.Hash(ConsoleBaseDomain));
         hash.Add(global::Hyperfluid.Equality.Hash(ConsolePublicUrl));
         hash.Add(global::Hyperfluid.Equality.Hash(ConsoleServiceAccountClientId));

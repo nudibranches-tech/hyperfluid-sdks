@@ -63,6 +63,11 @@ class GetConsoleConfigResponse(BaseModel):
     never sees. The serving URL is `ContainerApp.status.endpoint`, or
     `status.customDomains[]` for a bring-your-own domain."""
 
+    cli_public_client_id: str | None = None
+    """Keycloak client id `hfctl` signs a user in with (ADR-0082), in the
+    organization's realm under `oidc_base_url`. Absent when the platform
+    does not accept user login from the CLI."""
+
     custom_domain_target: CustomDomainTargetResponse | None = None
 
     preview_host_suffix: str | None = None

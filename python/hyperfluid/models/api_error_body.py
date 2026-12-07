@@ -11,6 +11,9 @@ from ..serialization import BaseModel
 class ApiErrorBody(BaseModel):
     """The `ApiErrorBody` object."""
 
+    code: t.Any = None
+    """The refusal's stable code, usually a SCREAMING_SNAKE_CASE string"""
+
     error: t.Any = None
     """The reason, on a surface that answers `{"error":{"type","message"}}` or `{"error":".."}`"""
 

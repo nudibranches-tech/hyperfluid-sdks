@@ -6,6 +6,9 @@ import "encoding/json"
 
 // APIErrorBody is the ApiErrorBody object of the Hyperfluid API.
 type APIErrorBody struct {
+	// The refusal's stable code, usually a SCREAMING_SNAKE_CASE string
+	Code json.RawMessage `json:"code,omitempty"`
+
 	// The reason, on a surface that answers `{"error":{"type","message"}}` or `{"error":".."}`
 	Error json.RawMessage `json:"error,omitempty"`
 
@@ -35,7 +38,7 @@ func (v *APIErrorBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "error", "errors", "message", "organization_id", "required_permission", "resource")
+	v.ExtraFields = extraFields(fields, "code", "error", "errors", "message", "organization_id", "required_permission", "resource")
 	return nil
 }
 

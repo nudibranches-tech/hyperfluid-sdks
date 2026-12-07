@@ -3,6 +3,9 @@
 #[derive(Clone, Debug, Default, PartialEq)]
 #[non_exhaustive]
 pub struct ApiErrorBody {
+    /// The refusal's stable code, usually a SCREAMING_SNAKE_CASE string
+    pub code: Option<serde_json::Value>,
+
     /// The reason, on a surface that answers `{"error":{"type","message"}}` or `{"error":".."}`
     pub error: Option<serde_json::Value>,
 
@@ -26,6 +29,7 @@ impl ApiErrorBody {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            code: None,
             error: None,
             errors: None,
             message: None,
@@ -40,20 +44,22 @@ impl ApiErrorBody {
 impl crate::models::codec::Decode for ApiErrorBody {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.optional("error")?;
-        let field_1 = fields.optional("errors")?;
-        let field_2 = fields.optional("message")?;
-        let field_3 = fields.optional("organization_id")?;
-        let field_4 = fields.optional("required_permission")?;
-        let field_5 = fields.optional("resource")?;
+        let field_0 = fields.optional("code")?;
+        let field_1 = fields.optional("error")?;
+        let field_2 = fields.optional("errors")?;
+        let field_3 = fields.optional("message")?;
+        let field_4 = fields.optional("organization_id")?;
+        let field_5 = fields.optional("required_permission")?;
+        let field_6 = fields.optional("resource")?;
         let rest = fields.rest()?;
         Ok(Self {
-            error: field_0,
-            errors: field_1,
-            message: field_2,
-            organization_id: field_3,
-            required_permission: field_4,
-            resource: field_5,
+            code: field_0,
+            error: field_1,
+            errors: field_2,
+            message: field_3,
+            organization_id: field_4,
+            required_permission: field_5,
+            resource: field_6,
             extra: rest,
         })
     }
@@ -64,6 +70,7 @@ impl crate::models::codec::Encode for ApiErrorBody {
         &self,
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "code", &self.code)?;
         crate::models::codec::put_some(out, "error", &self.error)?;
         crate::models::codec::put_some(out, "errors", &self.errors)?;
         crate::models::codec::put_some(out, "message", &self.message)?;

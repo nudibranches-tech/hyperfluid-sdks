@@ -13,6 +13,12 @@ namespace Hyperfluid.Models;
 public sealed partial record ApiErrorBody
 {
     /// <summary>
+    /// The refusal's stable code, usually a SCREAMING_SNAKE_CASE string
+    /// </summary>
+    [JsonPropertyName("code")]
+    public JsonNode? Code { get; init; }
+
+    /// <summary>
     /// The reason, on a surface that answers <c>{"error":{"type","message"}}</c> or <c>{"error":".."}</c>
     /// </summary>
     [JsonPropertyName("error")]
@@ -49,6 +55,7 @@ public sealed partial record ApiErrorBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ApiErrorBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Code, other.Code)
         && global::Hyperfluid.Equality.Equal(Error, other.Error)
         && global::Hyperfluid.Equality.Equal(Errors, other.Errors)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
@@ -61,6 +68,7 @@ public sealed partial record ApiErrorBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Code));
         hash.Add(global::Hyperfluid.Equality.Hash(Error));
         hash.Add(global::Hyperfluid.Equality.Hash(Errors));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));

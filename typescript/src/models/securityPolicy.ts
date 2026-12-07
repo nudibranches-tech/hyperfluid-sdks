@@ -56,6 +56,7 @@ export const SecurityPolicy = {
   LogInvestigationAgent: "log_investigation_agent",
   AllowedImages: "allowed_images",
   AllowedImagesOrgAdditions: "allowed_images_org_additions",
+  HfctlDeviceLogin: "hfctl_device_login",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

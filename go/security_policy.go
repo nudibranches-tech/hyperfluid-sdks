@@ -70,6 +70,7 @@ const (
 	SecurityPolicyLogInvestigationAgent               SecurityPolicy = "log_investigation_agent"
 	SecurityPolicyAllowedImages                       SecurityPolicy = "allowed_images"
 	SecurityPolicyAllowedImagesOrgAdditions           SecurityPolicy = "allowed_images_org_additions"
+	SecurityPolicyHfctlDeviceLogin                    SecurityPolicy = "hfctl_device_login"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -114,6 +115,7 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyLogInvestigationAgent,
 	SecurityPolicyAllowedImages,
 	SecurityPolicyAllowedImagesOrgAdditions,
+	SecurityPolicyHfctlDeviceLogin,
 }
 
 // String returns the wire representation of the value.

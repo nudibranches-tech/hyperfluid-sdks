@@ -59,6 +59,7 @@ class SecurityPolicy(StrEnum):
     LOG_INVESTIGATION_AGENT = "log_investigation_agent"
     ALLOWED_IMAGES = "allowed_images"
     ALLOWED_IMAGES_ORG_ADDITIONS = "allowed_images_org_additions"
+    HFCTL_DEVICE_LOGIN = "hfctl_device_login"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -102,5 +103,6 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "log_investigation_agent",
     "allowed_images",
     "allowed_images_org_additions",
+    "hfctl_device_login",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

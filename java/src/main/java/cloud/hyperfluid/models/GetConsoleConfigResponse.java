@@ -45,6 +45,10 @@ public final class GetConsoleConfigResponse {
     @JsonProperty("ceph_zones")
     private List<CephZoneResponse> cephZones;
 
+    @JsonProperty("cli_public_client_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> cliPublicClientId = JsonField.missing();
+
     @JsonProperty("console_base_domain")
     private String consoleBaseDomain;
 
@@ -100,6 +104,7 @@ public final class GetConsoleConfigResponse {
         this.bifrostApiUrl = builder.bifrostApiUrl;
         this.bifrostSqlEndpoint = builder.bifrostSqlEndpoint;
         this.cephZones = Utils.copyList(builder.cephZones);
+        this.cliPublicClientId = builder.cliPublicClientId;
         this.consoleBaseDomain = builder.consoleBaseDomain;
         this.consolePublicUrl = builder.consolePublicUrl;
         this.consoleServiceAccountClientId = builder.consoleServiceAccountClientId;
@@ -138,6 +143,7 @@ public final class GetConsoleConfigResponse {
         builder.bifrostApiUrl = bifrostApiUrl;
         builder.bifrostSqlEndpoint = bifrostSqlEndpoint;
         builder.cephZones = Utils.mutableList(cephZones);
+        builder.cliPublicClientId = cliPublicClientId;
         builder.consoleBaseDomain = consoleBaseDomain;
         builder.consolePublicUrl = consolePublicUrl;
         builder.consoleServiceAccountClientId = consoleServiceAccountClientId;
@@ -207,6 +213,17 @@ public final class GetConsoleConfigResponse {
      */
     public List<CephZoneResponse> cephZones() {
         return Utils.required(cephZones, "ceph_zones");
+    }
+
+    /**
+     * Keycloak client id <code>hfctl</code> signs a user in with (ADR-0082), in the organization's
+     * realm under <code>oidc_base_url</code>. Absent when the platform does not accept user login
+     * from the CLI.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> cliPublicClientId() {
+        return cliPublicClientId.asOptional();
     }
 
     /**
@@ -381,6 +398,7 @@ public final class GetConsoleConfigResponse {
                 && Objects.equals(bifrostApiUrl, that.bifrostApiUrl)
                 && Objects.equals(bifrostSqlEndpoint, that.bifrostSqlEndpoint)
                 && Objects.equals(cephZones, that.cephZones)
+                && Objects.equals(cliPublicClientId, that.cliPublicClientId)
                 && Objects.equals(consoleBaseDomain, that.consoleBaseDomain)
                 && Objects.equals(consolePublicUrl, that.consolePublicUrl)
                 && Objects.equals(consoleServiceAccountClientId, that.consoleServiceAccountClientId)
@@ -406,6 +424,7 @@ public final class GetConsoleConfigResponse {
                 bifrostApiUrl,
                 bifrostSqlEndpoint,
                 cephZones,
+                cliPublicClientId,
                 consoleBaseDomain,
                 consolePublicUrl,
                 consoleServiceAccountClientId,
@@ -436,6 +455,8 @@ public final class GetConsoleConfigResponse {
                 + bifrostSqlEndpoint
                 + ", cephZones="
                 + cephZones
+                + ", cliPublicClientId="
+                + cliPublicClientId
                 + ", consoleBaseDomain="
                 + consoleBaseDomain
                 + ", consolePublicUrl="
@@ -476,6 +497,7 @@ public final class GetConsoleConfigResponse {
         private String bifrostApiUrl;
         private String bifrostSqlEndpoint;
         private List<CephZoneResponse> cephZones;
+        private JsonField<String> cliPublicClientId = JsonField.missing();
         private String consoleBaseDomain;
         private String consolePublicUrl;
         private String consoleServiceAccountClientId;
@@ -568,6 +590,19 @@ public final class GetConsoleConfigResponse {
                 this.cephZones = new ArrayList<>();
             }
             this.cephZones.add(item);
+            return this;
+        }
+
+        /**
+         * Keycloak client id <code>hfctl</code> signs a user in with (ADR-0082), in the
+         * organization's realm under <code>oidc_base_url</code>. Absent when the platform does not
+         * accept user login from the CLI.
+         *
+         * @param cliPublicClientId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cliPublicClientId(String cliPublicClientId) {
+            this.cliPublicClientId = JsonField.ofNullable(cliPublicClientId);
             return this;
         }
 

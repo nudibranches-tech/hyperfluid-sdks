@@ -204,6 +204,10 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy ALLOWED_IMAGES_ORG_ADDITIONS =
             new SecurityPolicy("allowed_images_org_additions", Value.ALLOWED_IMAGES_ORG_ADDITIONS);
 
+    /** The value {@code "hfctl_device_login"}. */
+    public static final SecurityPolicy HFCTL_DEVICE_LOGIN =
+            new SecurityPolicy("hfctl_device_login", Value.HFCTL_DEVICE_LOGIN);
+
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
                     Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
@@ -254,7 +258,8 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("crd_docs", CRD_DOCS),
                     Map.entry("log_investigation_agent", LOG_INVESTIGATION_AGENT),
                     Map.entry("allowed_images", ALLOWED_IMAGES),
-                    Map.entry("allowed_images_org_additions", ALLOWED_IMAGES_ORG_ADDITIONS));
+                    Map.entry("allowed_images_org_additions", ALLOWED_IMAGES_ORG_ADDITIONS),
+                    Map.entry("hfctl_device_login", HFCTL_DEVICE_LOGIN));
 
     private final String value;
     private final Value variant;
@@ -420,7 +425,9 @@ public final class SecurityPolicy implements ToQueryParam {
         /** The {@code ALLOWED_IMAGES} constant. */
         ALLOWED_IMAGES,
         /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
-        ALLOWED_IMAGES_ORG_ADDITIONS
+        ALLOWED_IMAGES_ORG_ADDITIONS,
+        /** The {@code HFCTL_DEVICE_LOGIN} constant. */
+        HFCTL_DEVICE_LOGIN
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -505,6 +512,8 @@ public final class SecurityPolicy implements ToQueryParam {
         ALLOWED_IMAGES,
         /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
         ALLOWED_IMAGES_ORG_ADDITIONS,
+        /** The {@code HFCTL_DEVICE_LOGIN} constant. */
+        HFCTL_DEVICE_LOGIN,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

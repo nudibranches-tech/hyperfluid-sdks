@@ -40,6 +40,12 @@ export interface GetConsoleConfigResponse {
   bifrostSqlEndpoint: string;
   /** Available Ceph zones for DataDock creation. */
   cephZones: CephZoneResponse[];
+  /**
+   * Keycloak client id `hfctl` signs a user in with (ADR-0082), in the
+   * organization's realm under `oidc_base_url`. Absent when the platform
+   * does not accept user login from the CLI.
+   */
+  cliPublicClientId?: string | null | undefined;
   /** The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod). */
   consoleBaseDomain: string;
   /**
@@ -97,6 +103,7 @@ export const GetConsoleConfigResponseSerializer = {
         "bifrost_api_url",
         "bifrost_sql_endpoint",
         "ceph_zones",
+        "cli_public_client_id",
         "console_base_domain",
         "console_public_url",
         "console_service_account_client_id",
@@ -130,6 +137,10 @@ export const GetConsoleConfigResponseSerializer = {
         (item: any, p: string, i: number) =>
           CephZoneResponseSerializer.parse(item, decodePath(p, i))
       ),
+      cliPublicClientId:
+        json["cli_public_client_id"] != null
+          ? decodeString(json["cli_public_client_id"], path, "cli_public_client_id")
+          : json["cli_public_client_id"],
       consoleBaseDomain: decodeString(
         json["console_base_domain"],
         path,
@@ -206,6 +217,7 @@ export const GetConsoleConfigResponseSerializer = {
         "bifrostApiUrl",
         "bifrostSqlEndpoint",
         "cephZones",
+        "cliPublicClientId",
         "consoleBaseDomain",
         "consolePublicUrl",
         "consoleServiceAccountClientId",
@@ -228,6 +240,7 @@ export const GetConsoleConfigResponseSerializer = {
       ceph_zones: value.cephZones.map((item: any) =>
         CephZoneResponseSerializer.serialize(item)
       ),
+      cli_public_client_id: value.cliPublicClientId,
       console_base_domain: value.consoleBaseDomain,
       console_public_url: value.consolePublicUrl,
       console_service_account_client_id: value.consoleServiceAccountClientId,

@@ -27,6 +27,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ApiErrorBody {
+    @JsonProperty("code")
+    private Object code;
+
     @JsonProperty("error")
     private Object error;
 
@@ -54,6 +57,7 @@ public final class ApiErrorBody {
     private ApiErrorBody() {}
 
     private ApiErrorBody(Builder builder) {
+        this.code = builder.code;
         this.error = builder.error;
         this.errors = builder.errors;
         this.message = builder.message;
@@ -79,6 +83,7 @@ public final class ApiErrorBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.code = code;
         builder.error = error;
         builder.errors = errors;
         builder.message = message;
@@ -87,6 +92,15 @@ public final class ApiErrorBody {
         builder.resource = resource;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The refusal's stable code, usually a SCREAMING_SNAKE_CASE string
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Object> code() {
+        return Optional.ofNullable(code);
     }
 
     /**
@@ -172,7 +186,8 @@ public final class ApiErrorBody {
             return false;
         }
         ApiErrorBody that = (ApiErrorBody) o;
-        return Objects.equals(error, that.error)
+        return Objects.equals(code, that.code)
+                && Objects.equals(error, that.error)
                 && Objects.equals(errors, that.errors)
                 && Objects.equals(message, that.message)
                 && Objects.equals(organizationId, that.organizationId)
@@ -184,6 +199,7 @@ public final class ApiErrorBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                code,
                 error,
                 errors,
                 message,
@@ -196,7 +212,9 @@ public final class ApiErrorBody {
     @Override
     public String toString() {
         return "ApiErrorBody{"
-                + "error="
+                + "code="
+                + code
+                + ", error="
                 + error
                 + ", errors="
                 + errors
@@ -215,6 +233,7 @@ public final class ApiErrorBody {
 
     /** Builds {@link ApiErrorBody}. */
     public static final class Builder {
+        private Object code;
         private Object error;
         private Object errors;
         private JsonField<String> message = JsonField.missing();
@@ -224,6 +243,17 @@ public final class ApiErrorBody {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The refusal's stable code, usually a SCREAMING_SNAKE_CASE string
+         *
+         * @param code the value
+         * @return this builder
+         */
+        public Builder code(Object code) {
+            this.code = code;
+            return this;
+        }
 
         /**
          * The reason, on a surface that answers <code>{"error":{"type","message"}}</code> or <code>
