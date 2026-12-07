@@ -5317,7 +5317,7 @@
             }
           },
           "403": {
-            "description": "Caller is not the workstation owner",
+            "description": "Caller is not the workstation owner, or the token comes from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12643,8 +12643,8 @@
               }
             }
           },
-          "404": {
-            "description": "Bucket not found",
+          "403": {
+            "description": "Not allowed to reach this bucket, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12653,8 +12653,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "Bucket not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -12701,8 +12701,8 @@
           "204": {
             "description": "Object deleted"
           },
-          "404": {
-            "description": "Bucket not found, or a key ending in '/' that names no object (a folder: use the folder delete)",
+          "403": {
+            "description": "Not allowed to reach this bucket, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12711,8 +12711,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "Bucket not found, or a key ending in '/' that names no object (a folder: use the folder delete)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12774,8 +12774,8 @@
               "application/octet-stream": {}
             }
           },
-          "404": {
-            "description": "Bucket or object not found",
+          "403": {
+            "description": "Not allowed to reach this bucket, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12784,8 +12784,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "Bucket or object not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -12853,7 +12853,7 @@
             }
           },
           "403": {
-            "description": "Not allowed to list and delete objects under the folder",
+            "description": "Not allowed to list and delete objects under the folder, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12926,7 +12926,7 @@
             "description": "Object uploaded"
           },
           "403": {
-            "description": "Not allowed to write here, or `QUOTA_EXCEEDED`: the bucket or the organization is over its storage quota",
+            "description": "Not allowed to write here, or `QUOTA_EXCEEDED`: the bucket or the organization is over its storage quota, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13031,7 +13031,7 @@
             }
           },
           "403": {
-            "description": "Not allowed to list this prefix",
+            "description": "Not allowed to list this prefix, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13108,7 +13108,7 @@
             "description": "Version deleted"
           },
           "403": {
-            "description": "Not allowed to delete object versions",
+            "description": "Not allowed to delete object versions, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13177,7 +13177,7 @@
             "description": "Version restored as the current one"
           },
           "403": {
-            "description": "Not allowed to read the version or to write the object",
+            "description": "Not allowed to read the version or to write the object, or a token from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14542,7 +14542,7 @@
             }
           },
           "403": {
-            "description": "The caller is not a member of this harbor's organization, so it cannot be issued a credential in it",
+            "description": "The caller is not a member of this harbor's organization, so it cannot be issued a credential in it, or the token comes from hfctl (`CLI_TOKEN_NOT_ALLOWED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -32207,7 +32207,7 @@
             }
           },
           "403": {
-            "description": "Only the owner previews, a service account cannot, or the organization's audit posture blocks previews",
+            "description": "Only the owner previews, a service account cannot, a token from hfctl cannot (`CLI_TOKEN_NOT_ALLOWED`), or the organization's audit posture blocks previews",
             "content": {
               "application/json": {
                 "schema": {
@@ -98837,6 +98837,11 @@
             },
             "description": "Available Ceph zones for DataDock creation."
           },
+          "cli_public_client_id": {
+            "type": "string",
+            "description": "Keycloak client id `hfctl` signs a user in with (ADR-0082), in the\norganization's realm under `oidc_base_url`. Absent when the platform\ndoes not accept user login from the CLI.",
+            "nullable": true
+          },
           "console_base_domain": {
             "type": "string",
             "description": "The base domain for the console (e.g., \"localhost\" for dev, \"hyperfluid.app\" for prod)."
@@ -121436,7 +121441,8 @@
           "crd_docs",
           "log_investigation_agent",
           "allowed_images",
-          "allowed_images_org_additions"
+          "allowed_images_org_additions",
+          "hfctl_device_login"
         ]
       },
       "SecurityPolicyValue": {
@@ -131529,6 +131535,9 @@
           "message": {
             "type": "string",
             "nullable": true
+          },
+          "code": {
+            "description": "The refusal's stable code, usually a SCREAMING_SNAKE_CASE string"
           },
           "required_permission": {
             "type": "string",
