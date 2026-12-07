@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.13.0...rust/v0.13.1) (2026-12-07)
+
+
+### Features
+
+* **api:** update `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`, `DELETE /api/dev/workstations/{id}`, `DELETE /api/dev/workstations/{id}/agent/file` and 2806 more ([ab5069f](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ab5069fada6061b2eed9126cfa8e9d57ee9164e1))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#57](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/57)) ([ab5069f](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ab5069fada6061b2eed9126cfa8e9d57ee9164e1))
+
 ## [0.13.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.12.0...rust/v0.13.0) (2026-12-06)
 
 
