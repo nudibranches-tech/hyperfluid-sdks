@@ -12,6 +12,7 @@ import cloud.hyperfluid.models.EnvironmentDirectoryEntry;
 import cloud.hyperfluid.models.EnvironmentGovernance;
 import cloud.hyperfluid.models.Harbor;
 import cloud.hyperfluid.models.HarborNetworkIsolationResponse;
+import cloud.hyperfluid.models.SetHarborNetworkIsolationRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -506,6 +507,81 @@ public final class Harbors {
                 .returning(HarborNetworkIsolationResponse.class);
     }
 
+    /**
+     * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+     *
+     * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders the
+     * network policies of the harbor's workloads on its next reconcile.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param setHarborNetworkIsolationRequest the request body
+     * @return the response body
+     */
+    public HarborNetworkIsolationResponse updateNetworkIsolation(
+            final UUID organizationId,
+            final UUID harborId,
+            final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest) {
+        return updateNetworkIsolation(
+                organizationId, harborId, setHarborNetworkIsolationRequest, RequestOptions.none());
+    }
+
+    /**
+     * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+     *
+     * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders the
+     * network policies of the harbor's workloads on its next reconcile.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param setHarborNetworkIsolationRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public HarborNetworkIsolationResponse updateNetworkIsolation(
+            final UUID organizationId,
+            final UUID harborId,
+            final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateNetworkIsolation(
+                        organizationId, harborId, setHarborNetworkIsolationRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<HarborNetworkIsolationResponse> exchangeUpdateNetworkIsolation(
+            final UUID organizationId,
+            final UUID harborId,
+            final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(setHarborNetworkIsolationRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("network-isolation")
+                        .build();
+        return client.call("PUT", url)
+                .json(setHarborNetworkIsolationRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(HarborNetworkIsolationResponse.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -769,6 +845,54 @@ public final class Harbors {
                 final RequestOptions requestOptions) {
             return Harbors.this
                     .exchangeRetrieveNetworkIsolation(organizationId, harborId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+         *
+         * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders
+         * the network policies of the harbor's workloads on its next reconcile.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param setHarborNetworkIsolationRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<HarborNetworkIsolationResponse> updateNetworkIsolation(
+                final UUID organizationId,
+                final UUID harborId,
+                final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest) {
+            return updateNetworkIsolation(
+                    organizationId,
+                    harborId,
+                    setHarborNetworkIsolationRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+         *
+         * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders
+         * the network policies of the harbor's workloads on its next reconcile.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param setHarborNetworkIsolationRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<HarborNetworkIsolationResponse> updateNetworkIsolation(
+                final UUID organizationId,
+                final UUID harborId,
+                final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+                final RequestOptions requestOptions) {
+            return Harbors.this
+                    .exchangeUpdateNetworkIsolation(
+                            organizationId,
+                            harborId,
+                            setHarborNetworkIsolationRequest,
+                            requestOptions)
                     .sendRaw();
         }
     }

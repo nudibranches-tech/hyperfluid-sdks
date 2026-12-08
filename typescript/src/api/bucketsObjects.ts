@@ -47,10 +47,12 @@ export interface BucketsObjectsUploadOptions {
   key: string;
 }
 
-/** The buckets objects operations, reached through the client's `buckets.objects`. */
+/**
+ * The buckets objects operations, reached through the client's `buckets.objects`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class BucketsObjects {
   private _versions?: BucketsObjectsVersions;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The versions operations. */

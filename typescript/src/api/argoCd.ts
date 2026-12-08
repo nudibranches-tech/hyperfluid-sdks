@@ -13,11 +13,13 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The argo cd operations, reached through the client's `argoCd`. */
+/**
+ * The argo cd operations, reached through the client's `argoCd`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ArgoCd {
   private _applications?: ArgoCdApplications;
   private _connection?: ArgoCdConnection;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The applications operations. */

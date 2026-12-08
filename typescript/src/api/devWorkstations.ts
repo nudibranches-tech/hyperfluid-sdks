@@ -46,10 +46,12 @@ export interface DevWorkstationsDeleteDevWorkstationOptions {
   skipFinalBackup?: boolean | undefined;
 }
 
-/** The dev workstations operations, reached through the client's `devWorkstations`. */
+/**
+ * The dev workstations operations, reached through the client's `devWorkstations`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstations {
   private _terminals?: DevWorkstationsTerminals;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The terminals operations. */

@@ -306,4 +306,31 @@ impl Harbors {
         .with_options(&self.options)
         .json(&self.cfg)
     }
+
+    /// Switch a harbor between `lenient` and `strict` east-west isolation.
+    ///
+    /// Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
+    /// the network policies of the harbor's workloads on its next reconcile.
+    ///
+    /// `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn update_network_isolation(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        set_harbor_network_isolation_request: crate::models::SetHarborNetworkIsolationRequest,
+    ) -> crate::api::Call<crate::models::HarborNetworkIsolationResponse> {
+        crate::request::Request::new(
+            http::Method::PUT,
+            "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_body_param(set_harbor_network_isolation_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
 }

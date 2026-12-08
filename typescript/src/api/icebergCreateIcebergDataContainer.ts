@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg create iceberg data container operations, reached through the client's `icebergCreateIcebergDataContainer`. */
+/**
+ * The iceberg create iceberg data container operations, reached through the client's `icebergCreateIcebergDataContainer`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergCreateIcebergDataContainer {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/data-containers/iceberg`. */

@@ -24,9 +24,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The workstation templates operations, reached through the client's `workstationTemplates`. */
+/**
+ * The workstation templates operations, reached through the client's `workstationTemplates`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class WorkstationTemplates {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

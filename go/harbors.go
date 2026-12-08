@@ -168,3 +168,26 @@ func (a *Harbors) RetrieveNetworkIsolation(ctx context.Context, organizationID u
 	}
 	return &out, nil
 }
+
+// UpdateNetworkIsolation sends PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation.
+//
+// Switch a harbor between `lenient` and `strict` east-west isolation.
+//
+// Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
+// the network policies of the harbor's workloads on its next reconcile.
+func (a *Harbors) UpdateNetworkIsolation(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, setHarborNetworkIsolationRequest SetHarborNetworkIsolationRequest, opts ...RequestOption) (*HarborNetworkIsolationResponse, error) {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setHarborNetworkIsolationRequest)
+	var out HarborNetworkIsolationResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}

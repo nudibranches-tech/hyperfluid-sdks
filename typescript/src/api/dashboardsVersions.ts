@@ -13,9 +13,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dashboards versions operations, reached through the client's `dashboards.versions`. */
+/**
+ * The dashboards versions operations, reached through the client's `dashboards.versions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DashboardsVersions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions`. */

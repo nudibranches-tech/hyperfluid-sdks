@@ -36,9 +36,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The git hub runners operations, reached through the client's `gitHubRunners`. */
+/**
+ * The git hub runners operations, reached through the client's `gitHubRunners`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class GitHubRunners {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** List the org's `GithubConnection`s (metadata only, never credentials). */

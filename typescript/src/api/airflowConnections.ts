@@ -24,9 +24,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The airflow connections operations, reached through the client's `airflowConnections`. */
+/**
+ * The airflow connections operations, reached through the client's `airflowConnections`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AirflowConnections {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/connections`. */

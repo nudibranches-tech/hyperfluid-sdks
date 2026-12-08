@@ -4,11 +4,13 @@ import { ManagedPostgreSqLsHarbors } from "./managedPostgreSqLsHarbors.js";
 import { ManagedPostgreSqLsManagedPostgresqls } from "./managedPostgreSqLsManagedPostgresqls.js";
 import type { HyperfluidRequestContext } from "../request.js";
 
-/** The managed postgre sq ls operations, reached through the client's `managedPostgreSqLs`. */
+/**
+ * The managed postgre sq ls operations, reached through the client's `managedPostgreSqLs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgreSqLs {
   private _harbors?: ManagedPostgreSqLsHarbors;
   private _managedPostgresqls?: ManagedPostgreSqLsManagedPostgresqls;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The harbors operations. */

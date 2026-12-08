@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The get invitation preview operations, reached through the client's `getInvitationPreview`. */
+/**
+ * The get invitation preview operations, reached through the client's `getInvitationPreview`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class GetInvitationPreview {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/invitations/{token}/preview`. */

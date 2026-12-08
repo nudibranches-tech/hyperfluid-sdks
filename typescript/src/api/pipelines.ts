@@ -129,11 +129,13 @@ export interface PipelinesListRefsListOptions {
   offset?: number | undefined;
 }
 
-/** The pipelines operations, reached through the client's `pipelines`. */
+/**
+ * The pipelines operations, reached through the client's `pipelines`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Pipelines {
   private _runs?: PipelinesRuns;
   private _stats?: PipelinesStatsApi;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The runs operations. */

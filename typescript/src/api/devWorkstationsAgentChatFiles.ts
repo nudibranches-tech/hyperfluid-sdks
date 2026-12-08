@@ -45,9 +45,11 @@ export interface DevWorkstationsAgentChatFilesFindOptions {
   limit?: number | undefined;
 }
 
-/** The dev workstations agent chat files operations, reached through the client's `devWorkstationsAgentChat.files`. */
+/**
+ * The dev workstations agent chat files operations, reached through the client's `devWorkstationsAgentChat.files`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAgentChatFiles {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/files`. */

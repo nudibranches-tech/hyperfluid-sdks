@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The check name availability operations, reached through the client's `checkNameAvailability`. */
+/**
+ * The check name availability operations, reached through the client's `checkNameAvailability`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CheckNameAvailability {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{name}/available`. */

@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The security policies operations, reached through the client's `securityPolicies`. */
+/**
+ * The security policies operations, reached through the client's `securityPolicies`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SecurityPolicies {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Effective security policies for the organization. */

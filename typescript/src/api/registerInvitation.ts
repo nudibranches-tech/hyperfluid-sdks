@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The register invitation operations, reached through the client's `registerInvitation`. */
+/**
+ * The register invitation operations, reached through the client's `registerInvitation`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RegisterInvitation {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/invitations/{token}/register`. */

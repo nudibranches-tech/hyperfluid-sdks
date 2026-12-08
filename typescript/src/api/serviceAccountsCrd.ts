@@ -23,9 +23,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The service accounts crd operations, reached through the client's `serviceAccounts.crd`. */
+/**
+ * The service accounts crd operations, reached through the client's `serviceAccounts.crd`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ServiceAccountsCrd {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/service-accounts/crd`. */

@@ -98,9 +98,11 @@ export interface MonitoringDevWorkstationsListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring dev workstations operations, reached through the client's `monitoring.devWorkstations`. */
+/**
+ * The monitoring dev workstations operations, reached through the client's `monitoring.devWorkstations`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringDevWorkstations {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get historical logs for a dev workstation. */

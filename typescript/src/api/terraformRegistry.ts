@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The terraform registry operations, reached through the client's `terraformRegistry`. */
+/**
+ * The terraform registry operations, reached through the client's `terraformRegistry`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class TerraformRegistry {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /v1/providers/{namespace}/{provider_type}/versions`. */

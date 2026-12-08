@@ -32,9 +32,11 @@ export interface ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackup
   limit?: number | undefined;
 }
 
-/** The managed postgresql backups operations, reached through the client's `managedPostgresqlBackups`. */
+/**
+ * The managed postgresql backups operations, reached through the client's `managedPostgresqlBackups`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgresqlBackups {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}`. */

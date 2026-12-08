@@ -4,11 +4,13 @@ import { ContainerAppsGitSourceContainerApps } from "./containerAppsGitSourceCon
 import { ContainerAppsGitSourceHarbors } from "./containerAppsGitSourceHarbors.js";
 import type { HyperfluidRequestContext } from "../request.js";
 
-/** The container apps git source operations, reached through the client's `containerAppsGitSource`. */
+/**
+ * The container apps git source operations, reached through the client's `containerAppsGitSource`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ContainerAppsGitSource {
   private _containerApps?: ContainerAppsGitSourceContainerApps;
   private _harbors?: ContainerAppsGitSourceHarbors;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The container apps operations. */

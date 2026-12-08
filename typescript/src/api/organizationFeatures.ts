@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The organization features operations, reached through the client's `organizationFeatures`. */
+/**
+ * The organization features operations, reached through the client's `organizationFeatures`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OrganizationFeatures {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Effective feature flags for the organization. */

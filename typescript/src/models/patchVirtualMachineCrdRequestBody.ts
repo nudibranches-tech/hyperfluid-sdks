@@ -9,17 +9,46 @@ import {
 } from "../decode.js";
 import { type PlacementEditDto, PlacementEditDtoSerializer } from "./placementEditDto.js";
 import {
+  type VirtualMachineBootDiskPatch,
+  VirtualMachineBootDiskPatchSerializer,
+} from "./virtualMachineBootDiskPatch.js";
+import {
+  type VirtualMachineMediaDto,
+  VirtualMachineMediaDtoSerializer,
+} from "./virtualMachineMediaDto.js";
+import {
   type VirtualMachinePortDto,
   VirtualMachinePortDtoSerializer,
 } from "./virtualMachinePortDto.js";
+import {
+  type VirtualMachineResourcesPatch,
+  VirtualMachineResourcesPatchSerializer,
+} from "./virtualMachineResourcesPatch.js";
 import {
   type VolumeBackupInput,
   VolumeBackupInputSerializer,
 } from "./volumeBackupInput.js";
 
 export interface PatchVirtualMachineCrdRequestBody {
+  bootDisk?: VirtualMachineBootDiskPatch | null | undefined;
+  /**
+   * The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,
+   * `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It
+   * sets the boot precedence: boot-layout devices it leaves out still boot
+   * after it, in the built-in order. Staged. `[]` returns to the built-in
+   * order; absent leaves it untouched.
+   */
+  bootOrder?: string[] | null | undefined;
   /** Optional description (DB-only, not stored in CRD). */
   description?: string | null | undefined;
+  /**
+   * The ISO images attached as CD-ROMs (at most 2), replacing the spec's
+   * (ADR-0079 D6). Staged: applied at the next restart or start, each
+   * imported as soon as it is staged. `[]` removes them all; absent leaves
+   * them untouched. Images come from the media catalogue
+   * (`GET …/virtual-machines/{instance_id}/media-catalog`).
+   */
+  media?: VirtualMachineMediaDto[] | null | undefined;
   /**
    * The ports the guest serves, replacing the declared ones. Only declared
    * ports are reachable from the rest of the environment. Absent leaves the
@@ -39,6 +68,7 @@ export interface PatchVirtualMachineCrdRequestBody {
    * an installer image. Takes effect at the next restart.
    */
   removeInstallMedia?: boolean | null | undefined;
+  resources?: VirtualMachineResourcesPatch | null | undefined;
   /** Set to `true` to start the VM, `false` to stop it. */
   running?: boolean | null | undefined;
   /** User-defined tags (DB-only, not stored in CRD). */
@@ -52,19 +82,45 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "boot_disk",
+        "boot_order",
         "description",
+        "media",
         "network_ports",
         "placement",
         "port_forward",
         "remove_install_media",
+        "resources",
         "running",
         "tags",
         "volume_backup",
       ]),
+      bootDisk:
+        json["boot_disk"] != null
+          ? VirtualMachineBootDiskPatchSerializer.parse(
+              json["boot_disk"],
+              decodePath(path, "boot_disk")
+            )
+          : json["boot_disk"],
+      bootOrder:
+        json["boot_order"] != null
+          ? decodeList(
+              json["boot_order"],
+              path,
+              "boot_order",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["boot_order"],
       description:
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      media:
+        json["media"] != null
+          ? decodeList(json["media"], path, "media", (item: any, p: string, i: number) =>
+              VirtualMachineMediaDtoSerializer.parse(item, decodePath(p, i))
+            )
+          : json["media"],
       networkPorts:
         json["network_ports"] != null
           ? decodeList(
@@ -90,6 +146,13 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
         json["remove_install_media"] != null
           ? decodeBoolean(json["remove_install_media"], path, "remove_install_media")
           : json["remove_install_media"],
+      resources:
+        json["resources"] != null
+          ? VirtualMachineResourcesPatchSerializer.parse(
+              json["resources"],
+              decodePath(path, "resources")
+            )
+          : json["resources"],
       running:
         json["running"] != null
           ? decodeBoolean(json["running"], path, "running")
@@ -113,16 +176,31 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
   serialize(value: PatchVirtualMachineCrdRequestBody): any {
     return {
       ...extraProperties(value, [
+        "bootDisk",
+        "bootOrder",
         "description",
+        "media",
         "networkPorts",
         "placement",
         "portForward",
         "removeInstallMedia",
+        "resources",
         "running",
         "tags",
         "volumeBackup",
       ]),
+      boot_disk:
+        value.bootDisk != null
+          ? VirtualMachineBootDiskPatchSerializer.serialize(value.bootDisk)
+          : value.bootDisk,
+      boot_order: value.bootOrder,
       description: value.description,
+      media:
+        value.media != null
+          ? value.media.map((item: any) =>
+              VirtualMachineMediaDtoSerializer.serialize(item)
+            )
+          : value.media,
       network_ports:
         value.networkPorts != null
           ? value.networkPorts.map((item: any) =>
@@ -135,6 +213,10 @@ export const PatchVirtualMachineCrdRequestBodySerializer = {
           : value.placement,
       port_forward: value.portForward,
       remove_install_media: value.removeInstallMedia,
+      resources:
+        value.resources != null
+          ? VirtualMachineResourcesPatchSerializer.serialize(value.resources)
+          : value.resources,
       running: value.running,
       tags: value.tags,
       volume_backup:

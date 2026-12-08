@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The verify signup request operations, reached through the client's `verifySignupRequest`. */
+/**
+ * The verify signup request operations, reached through the client's `verifySignupRequest`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VerifySignupRequest {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

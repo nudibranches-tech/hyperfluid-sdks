@@ -7,9 +7,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The revoke invitation operations, reached through the client's `revokeInvitation`. */
+/**
+ * The revoke invitation operations, reached through the client's `revokeInvitation`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RevokeInvitation {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `DELETE /api/v1/organizations/{organization_id}/invitations/{invitation_id}`. */

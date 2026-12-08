@@ -40,10 +40,12 @@ export interface NetworkMapRetrieveOptions {
   includeDeclared?: boolean | undefined;
 }
 
-/** The network map operations, reached through the client's `networkMap`. */
+/**
+ * The network map operations, reached through the client's `networkMap`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class NetworkMap {
   private _edges?: NetworkMapEdges;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The edges operations. */

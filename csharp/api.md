@@ -1341,6 +1341,7 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<EnvironmentGovernance> client.Harbors.RetrieveGovernanceAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](Hyperfluid/Models/EnvironmentGovernance.cs) |
 | `Task<EnvironmentGovernance> client.Harbors.UpdateGovernanceAsync(Guid organizationId, Guid harborId, EnvironmentGovernance environmentGovernance)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](Hyperfluid/Models/EnvironmentGovernance.cs) |
 | `Task<HarborNetworkIsolationResponse> client.Harbors.RetrieveNetworkIsolationAsync(Guid organizationId, Guid harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](Hyperfluid/Models/HarborNetworkIsolationResponse.cs) |
+| `Task<HarborNetworkIsolationResponse> client.Harbors.UpdateNetworkIsolationAsync(Guid organizationId, Guid harborId, SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](Hyperfluid/Models/HarborNetworkIsolationResponse.cs) |
 
 ### Harbors crd
 
@@ -2774,6 +2775,10 @@ the properties of the response body; enumerated, every item of every page. Model
 | `Task<VirtualMachineResponse> client.VirtualMachines.RetrieveAsync(Guid organizationId, Guid instanceId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](Hyperfluid/Models/VirtualMachineResponse.cs) |
 | `Task client.VirtualMachines.DeleteCrdAsync(Guid organizationId, Guid instanceId)` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
 | `Task client.VirtualMachines.UpdateCrdAsync(Guid organizationId, Guid instanceId, PatchVirtualMachineCrdRequestBody patchVirtualMachineCrdRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `Task<VirtualMachineImageCatalog> client.VirtualMachines.RetrieveMediaCatalogAsync(Guid organizationId, Guid instanceId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](Hyperfluid/Models/VirtualMachineImageCatalog.cs) |
+| `Task client.VirtualMachines.DeletePendingChangesAsync(Guid organizationId, Guid instanceId)` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
+| `Task<RestartVirtualMachineResponse> client.VirtualMachines.RestartAsync(Guid organizationId, Guid instanceId)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](Hyperfluid/Models/RestartVirtualMachineResponse.cs) |
+| `Task<ReleaseRootDiskResponse> client.VirtualMachines.RootDiskReleaseAsync(Guid organizationId, Guid instanceId, ReleaseRootDiskRequestBody releaseRootDiskRequestBody)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release` | [`ReleaseRootDiskResponse`](Hyperfluid/Models/ReleaseRootDiskResponse.cs) |
 
 ### Virtual machines disks
 

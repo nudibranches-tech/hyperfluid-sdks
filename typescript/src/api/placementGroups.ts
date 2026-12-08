@@ -24,10 +24,12 @@ export interface PlacementGroupsListOptions {
   product?: PlacementProduct | undefined;
 }
 
-/** The placement groups operations, reached through the client's `placementGroups`. */
+/**
+ * The placement groups operations, reached through the client's `placementGroups`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class PlacementGroups {
   private _defaults?: PlacementGroupsDefaults;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The defaults operations. */

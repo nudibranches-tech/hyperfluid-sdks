@@ -44,6 +44,7 @@ const (
 	AuditLogEventTypeNetworkEdgeCut                     AuditLogEventType = "network_edge_cut"
 	AuditLogEventTypeNetworkEdgeRestored                AuditLogEventType = "network_edge_restored"
 	AuditLogEventTypeVolumeLifecycle                    AuditLogEventType = "volume_lifecycle"
+	AuditLogEventTypeVirtualMachineChange               AuditLogEventType = "virtual_machine_change"
 	AuditLogEventTypePortForward                        AuditLogEventType = "port_forward"
 	AuditLogEventTypePlatformUplinkEvent                AuditLogEventType = "platform_uplink_event"
 	AuditLogEventTypeServiceAccountCredentialsIssued    AuditLogEventType = "service_account_credentials_issued"
@@ -147,6 +148,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeNetworkEdgeCut,
 	AuditLogEventTypeNetworkEdgeRestored,
 	AuditLogEventTypeVolumeLifecycle,
+	AuditLogEventTypeVirtualMachineChange,
 	AuditLogEventTypePortForward,
 	AuditLogEventTypePlatformUplinkEvent,
 	AuditLogEventTypeServiceAccountCredentialsIssued,

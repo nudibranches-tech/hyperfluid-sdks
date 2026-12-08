@@ -90,9 +90,11 @@ export interface DevWorkstationsGitOpsListDevWorkstationAgentGitPrsOptions {
   repo?: string | undefined;
 }
 
-/** The dev workstations git ops operations, reached through the client's `devWorkstationsGitOps`. */
+/**
+ * The dev workstations git ops operations, reached through the client's `devWorkstationsGitOps`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsGitOps {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/git/branches`. */

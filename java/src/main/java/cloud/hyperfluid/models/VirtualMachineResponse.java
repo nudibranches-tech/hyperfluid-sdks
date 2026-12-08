@@ -31,6 +31,18 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class VirtualMachineResponse {
+    @JsonProperty("applied")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VirtualMachineAppliedDto> applied = JsonField.missing();
+
+    @JsonProperty("boot_disk")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> bootDisk = JsonField.missing();
+
+    @JsonProperty("boot_order")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> bootOrder = JsonField.missing();
+
     @JsonProperty("capabilities")
     private Object capabilities;
 
@@ -81,6 +93,10 @@ public final class VirtualMachineResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> ipAddress = JsonField.missing();
 
+    @JsonProperty("media")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<VirtualMachineMediaDto>> media = JsonField.missing();
+
     @JsonProperty("memory")
     private String memory;
 
@@ -92,6 +108,10 @@ public final class VirtualMachineResponse {
 
     @JsonProperty("organization_id")
     private UUID organizationId;
+
+    @JsonProperty("pending_restart")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> pendingRestart = JsonField.missing();
 
     @JsonProperty("phase")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -106,6 +126,10 @@ public final class VirtualMachineResponse {
 
     @JsonProperty("port_forward_allowed")
     private Boolean portForwardAllowed;
+
+    @JsonProperty("root_disk_released")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> rootDiskReleased = JsonField.missing();
 
     @JsonProperty("running")
     private Boolean running;
@@ -140,6 +164,9 @@ public final class VirtualMachineResponse {
     private VirtualMachineResponse() {}
 
     private VirtualMachineResponse(Builder builder) {
+        this.applied = builder.applied;
+        this.bootDisk = builder.bootDisk;
+        this.bootOrder = builder.bootOrder.map(Utils::copyList);
         this.capabilities = builder.capabilities;
         this.conditions = builder.conditions;
         this.cpu = builder.cpu;
@@ -155,14 +182,17 @@ public final class VirtualMachineResponse {
         this.importProgress = builder.importProgress;
         this.installMedia = builder.installMedia;
         this.ipAddress = builder.ipAddress;
+        this.media = builder.media.map(Utils::copyList);
         this.memory = builder.memory;
         this.name = builder.name;
         this.network = builder.network;
         this.organizationId = builder.organizationId;
+        this.pendingRestart = builder.pendingRestart;
         this.phase = builder.phase;
         this.placement = builder.placement;
         this.portForward = builder.portForward;
         this.portForwardAllowed = builder.portForwardAllowed;
+        this.rootDiskReleased = builder.rootDiskReleased;
         this.running = builder.running;
         this.slug = builder.slug;
         this.tags = Utils.copyList(builder.tags);
@@ -190,6 +220,9 @@ public final class VirtualMachineResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.applied = applied;
+        builder.bootDisk = bootDisk;
+        builder.bootOrder = bootOrder.map(Utils::mutableList);
         builder.capabilities = capabilities;
         builder.conditions = conditions;
         builder.cpu = cpu;
@@ -205,14 +238,17 @@ public final class VirtualMachineResponse {
         builder.importProgress = importProgress;
         builder.installMedia = installMedia;
         builder.ipAddress = ipAddress;
+        builder.media = media.map(Utils::mutableList);
         builder.memory = memory;
         builder.name = name;
         builder.network = network;
         builder.organizationId = organizationId;
+        builder.pendingRestart = pendingRestart;
         builder.phase = phase;
         builder.placement = placement;
         builder.portForward = portForward;
         builder.portForwardAllowed = portForwardAllowed;
+        builder.rootDiskReleased = rootDiskReleased;
         builder.running = running;
         builder.slug = slug;
         builder.tags = Utils.mutableList(tags);
@@ -223,6 +259,36 @@ public final class VirtualMachineResponse {
         builder.volumeBackupTarget = volumeBackupTarget;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code applied} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VirtualMachineAppliedDto> applied() {
+        return applied.asOptional();
+    }
+
+    /**
+     * The volume the virtual machine asks to boot from instead of its root disk (<code>
+     * spec.bootDisk</code>, ADR-0079 D6), applied at the next restart. Set by the single-VM read
+     * only; absent means the root disk.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> bootDisk() {
+        return bootDisk.asOptional();
+    }
+
+    /**
+     * The boot order the virtual machine asks for (<code>spec.bootOrder</code>), applied at the
+     * next restart. Set by the single-VM read only; absent means the built-in order.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> bootOrder() {
+        return bootOrder.asOptional();
     }
 
     /**
@@ -364,6 +430,16 @@ public final class VirtualMachineResponse {
     }
 
     /**
+     * The ISO images the virtual machine asks for as CD-ROMs (<code>spec.media</code>), applied at
+     * the next restart. Set by the single-VM read only.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<VirtualMachineMediaDto>> media() {
+        return media.asOptional();
+    }
+
+    /**
      * The {@code memory} property.
      *
      * @return the value, never null
@@ -397,6 +473,16 @@ public final class VirtualMachineResponse {
      */
     public UUID organizationId() {
         return Utils.required(organizationId, "organization_id");
+    }
+
+    /**
+     * Whether the virtual machine has changes only a restart applies (its <code>RestartRequired
+     * </code> condition is True; the reason says which kind). Absent from an older console.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> pendingRestart() {
+        return pendingRestart.asOptional();
     }
 
     /**
@@ -439,6 +525,17 @@ public final class VirtualMachineResponse {
      */
     public Optional<Boolean> portForwardAllowed() {
         return Optional.ofNullable(portForwardAllowed);
+    }
+
+    /**
+     * Whether the root disk was handed over to a volume (<code>spec.rootDisk.released</code>,
+     * ADR-0079 D7). Set by the single-VM read only; absent means the virtual machine still owns its
+     * root disk.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> rootDiskReleased() {
+        return rootDiskReleased.asOptional();
     }
 
     /**
@@ -543,7 +640,10 @@ public final class VirtualMachineResponse {
             return false;
         }
         VirtualMachineResponse that = (VirtualMachineResponse) o;
-        return Objects.equals(capabilities, that.capabilities)
+        return Objects.equals(applied, that.applied)
+                && Objects.equals(bootDisk, that.bootDisk)
+                && Objects.equals(bootOrder, that.bootOrder)
+                && Objects.equals(capabilities, that.capabilities)
                 && Objects.equals(conditions, that.conditions)
                 && Objects.equals(cpu, that.cpu)
                 && Objects.equals(createdAt, that.createdAt)
@@ -558,14 +658,17 @@ public final class VirtualMachineResponse {
                 && Objects.equals(importProgress, that.importProgress)
                 && Objects.equals(installMedia, that.installMedia)
                 && Objects.equals(ipAddress, that.ipAddress)
+                && Objects.equals(media, that.media)
                 && Objects.equals(memory, that.memory)
                 && Objects.equals(name, that.name)
                 && Objects.equals(network, that.network)
                 && Objects.equals(organizationId, that.organizationId)
+                && Objects.equals(pendingRestart, that.pendingRestart)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(placement, that.placement)
                 && Objects.equals(portForward, that.portForward)
                 && Objects.equals(portForwardAllowed, that.portForwardAllowed)
+                && Objects.equals(rootDiskReleased, that.rootDiskReleased)
                 && Objects.equals(running, that.running)
                 && Objects.equals(slug, that.slug)
                 && Objects.equals(tags, that.tags)
@@ -580,6 +683,9 @@ public final class VirtualMachineResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                applied,
+                bootDisk,
+                bootOrder,
                 capabilities,
                 conditions,
                 cpu,
@@ -595,14 +701,17 @@ public final class VirtualMachineResponse {
                 importProgress,
                 installMedia,
                 ipAddress,
+                media,
                 memory,
                 name,
                 network,
                 organizationId,
+                pendingRestart,
                 phase,
                 placement,
                 portForward,
                 portForwardAllowed,
+                rootDiskReleased,
                 running,
                 slug,
                 tags,
@@ -617,7 +726,13 @@ public final class VirtualMachineResponse {
     @Override
     public String toString() {
         return "VirtualMachineResponse{"
-                + "capabilities="
+                + "applied="
+                + applied
+                + ", bootDisk="
+                + bootDisk
+                + ", bootOrder="
+                + bootOrder
+                + ", capabilities="
                 + capabilities
                 + ", conditions="
                 + conditions
@@ -647,6 +762,8 @@ public final class VirtualMachineResponse {
                 + installMedia
                 + ", ipAddress="
                 + ipAddress
+                + ", media="
+                + media
                 + ", memory="
                 + memory
                 + ", name="
@@ -655,6 +772,8 @@ public final class VirtualMachineResponse {
                 + network
                 + ", organizationId="
                 + organizationId
+                + ", pendingRestart="
+                + pendingRestart
                 + ", phase="
                 + phase
                 + ", placement="
@@ -663,6 +782,8 @@ public final class VirtualMachineResponse {
                 + portForward
                 + ", portForwardAllowed="
                 + portForwardAllowed
+                + ", rootDiskReleased="
+                + rootDiskReleased
                 + ", running="
                 + running
                 + ", slug="
@@ -686,6 +807,9 @@ public final class VirtualMachineResponse {
 
     /** Builds {@link VirtualMachineResponse}. */
     public static final class Builder {
+        private JsonField<VirtualMachineAppliedDto> applied = JsonField.missing();
+        private JsonField<String> bootDisk = JsonField.missing();
+        private JsonField<List<String>> bootOrder = JsonField.missing();
         private Object capabilities;
         private Object conditions;
         private String cpu;
@@ -701,14 +825,17 @@ public final class VirtualMachineResponse {
         private JsonField<Integer> importProgress = JsonField.missing();
         private JsonField<InstallMedia> installMedia = JsonField.missing();
         private JsonField<String> ipAddress = JsonField.missing();
+        private JsonField<List<VirtualMachineMediaDto>> media = JsonField.missing();
         private String memory;
         private String name;
         private VirtualMachineNetworkResponse network;
         private UUID organizationId;
+        private JsonField<Boolean> pendingRestart = JsonField.missing();
         private JsonField<String> phase = JsonField.missing();
         private JsonField<WorkloadPlacementView> placement = JsonField.missing();
         private Boolean portForward;
         private Boolean portForwardAllowed;
+        private JsonField<Boolean> rootDiskReleased = JsonField.missing();
         private Boolean running;
         private String slug;
         private List<String> tags;
@@ -720,6 +847,58 @@ public final class VirtualMachineResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code applied} property.
+         *
+         * @param applied the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder applied(VirtualMachineAppliedDto applied) {
+            this.applied = JsonField.ofNullable(applied);
+            return this;
+        }
+
+        /**
+         * The volume the virtual machine asks to boot from instead of its root disk (<code>
+         * spec.bootDisk</code>, ADR-0079 D6), applied at the next restart. Set by the single-VM
+         * read only; absent means the root disk.
+         *
+         * @param bootDisk the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bootDisk(String bootDisk) {
+            this.bootDisk = JsonField.ofNullable(bootDisk);
+            return this;
+        }
+
+        /**
+         * The boot order the virtual machine asks for (<code>spec.bootOrder</code>), applied at the
+         * next restart. Set by the single-VM read only; absent means the built-in order.
+         *
+         * @param bootOrder the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bootOrder(List<String> bootOrder) {
+            this.bootOrder = JsonField.ofNullable(Utils.mutableList(bootOrder));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code boot_order}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addBootOrderItem(String item) {
+            List<String> items = this.bootOrder.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.bootOrder = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
 
         /**
          * Observed guest capabilities: which consoles are attached, whether the guest agent is
@@ -904,6 +1083,34 @@ public final class VirtualMachineResponse {
         }
 
         /**
+         * The ISO images the virtual machine asks for as CD-ROMs (<code>spec.media</code>), applied
+         * at the next restart. Set by the single-VM read only.
+         *
+         * @param media the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder media(List<VirtualMachineMediaDto> media) {
+            this.media = JsonField.ofNullable(Utils.mutableList(media));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code media}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addMediaItem(VirtualMachineMediaDto item) {
+            List<VirtualMachineMediaDto> items = this.media.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.media = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
          * The {@code memory} property.
          *
          * @param memory the value
@@ -944,6 +1151,18 @@ public final class VirtualMachineResponse {
          */
         public Builder organizationId(UUID organizationId) {
             this.organizationId = organizationId;
+            return this;
+        }
+
+        /**
+         * Whether the virtual machine has changes only a restart applies (its <code>RestartRequired
+         * </code> condition is True; the reason says which kind). Absent from an older console.
+         *
+         * @param pendingRestart the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder pendingRestart(Boolean pendingRestart) {
+            this.pendingRestart = JsonField.ofNullable(pendingRestart);
             return this;
         }
 
@@ -994,6 +1213,19 @@ public final class VirtualMachineResponse {
          */
         public Builder portForwardAllowed(Boolean portForwardAllowed) {
             this.portForwardAllowed = portForwardAllowed;
+            return this;
+        }
+
+        /**
+         * Whether the root disk was handed over to a volume (<code>spec.rootDisk.released</code>,
+         * ADR-0079 D7). Set by the single-VM read only; absent means the virtual machine still owns
+         * its root disk.
+         *
+         * @param rootDiskReleased the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder rootDiskReleased(Boolean rootDiskReleased) {
+            this.rootDiskReleased = JsonField.ofNullable(rootDiskReleased);
             return this;
         }
 

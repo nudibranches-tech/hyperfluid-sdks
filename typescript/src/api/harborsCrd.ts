@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The harbors crd operations, reached through the client's `harbors.crd`. */
+/**
+ * The harbors crd operations, reached through the client's `harbors.crd`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class HarborsCrd {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/harbors/crd`. */

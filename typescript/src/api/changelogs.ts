@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The changelogs operations, reached through the client's `changelogs`. */
+/**
+ * The changelogs operations, reached through the client's `changelogs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Changelogs {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

@@ -25,6 +25,8 @@ class UpdateSecretRequestBody(BaseModel):
     tags: list[str] | None | Unset = UNSET
 
     value: t.Any = None
+    """A new value, in the shape the secret's type calls for (see the create
+    request); a value of another shape is refused with a `400`."""
 
 
 class UpdateSecretRequestBodyParam(t.TypedDict, total=False):
@@ -44,3 +46,5 @@ class UpdateSecretRequestBodyParam(t.TypedDict, total=False):
     tags: list[str] | None
 
     value: t.Any
+    """A new value, in the shape the secret's type calls for (see the create
+    request); a value of another shape is refused with a `400`."""

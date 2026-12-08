@@ -15,10 +15,12 @@ export interface LlmTokenBudgetsRetrieveOrganizationSapienceAvailabilityOptions 
   model: string;
 }
 
-/** The llm token budgets operations, reached through the client's `llmTokenBudgets`. */
+/**
+ * The llm token budgets operations, reached through the client's `llmTokenBudgets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class LlmTokenBudgets {
   private _budgets?: LlmTokenBudgetsBudgets;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The budgets operations. */

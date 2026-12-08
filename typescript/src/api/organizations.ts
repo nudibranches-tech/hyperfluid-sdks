@@ -38,9 +38,11 @@ export interface OrganizationsCheckNameAvailabilityOptions {
   slug: string;
 }
 
-/** The organizations operations, reached through the client's `organizations`. */
+/**
+ * The organizations operations, reached through the client's `organizations`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Organizations {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations`. */

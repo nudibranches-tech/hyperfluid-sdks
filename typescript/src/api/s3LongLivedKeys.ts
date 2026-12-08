@@ -16,10 +16,12 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The s3 long lived keys operations, reached through the client's `s3LongLivedKeys`. */
+/**
+ * The s3 long lived keys operations, reached through the client's `s3LongLivedKeys`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class S3LongLivedKeys {
   private _s3Keys?: S3LongLivedKeysS3Keys;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The s3 keys operations. */

@@ -11,6 +11,10 @@ import {
 } from "../decode.js";
 import { type InstallMedia, InstallMediaSerializer } from "./installMedia.js";
 import {
+  type VirtualMachineAppliedDto,
+  VirtualMachineAppliedDtoSerializer,
+} from "./virtualMachineAppliedDto.js";
+import {
   type VirtualMachineDesktopResponse,
   VirtualMachineDesktopResponseSerializer,
 } from "./virtualMachineDesktopResponse.js";
@@ -18,6 +22,10 @@ import {
   type VirtualMachineDiskDto,
   VirtualMachineDiskDtoSerializer,
 } from "./virtualMachineDiskDto.js";
+import {
+  type VirtualMachineMediaDto,
+  VirtualMachineMediaDtoSerializer,
+} from "./virtualMachineMediaDto.js";
 import {
   type VirtualMachineNetworkResponse,
   VirtualMachineNetworkResponseSerializer,
@@ -28,6 +36,19 @@ import {
 } from "./workloadPlacementView.js";
 
 export interface VirtualMachineResponse {
+  applied?: VirtualMachineAppliedDto | null | undefined;
+  /**
+   * The volume the virtual machine asks to boot from instead of its root
+   * disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
+   * by the single-VM read only; absent means the root disk.
+   */
+  bootDisk?: string | null | undefined;
+  /**
+   * The boot order the virtual machine asks for (`spec.bootOrder`),
+   * applied at the next restart. Set by the single-VM read only; absent
+   * means the built-in order.
+   */
+  bootOrder?: string[] | null | undefined;
   /**
    * Observed guest capabilities: which consoles are attached, whether the
    * guest agent is connected, and the guest OS when it reports one. `None`
@@ -56,10 +77,21 @@ export interface VirtualMachineResponse {
   importProgress?: number | null | undefined;
   installMedia?: (InstallMedia | (string & {})) | null | undefined;
   ipAddress?: string | null | undefined;
+  /**
+   * The ISO images the virtual machine asks for as CD-ROMs (`spec.media`),
+   * applied at the next restart. Set by the single-VM read only.
+   */
+  media?: VirtualMachineMediaDto[] | null | undefined;
   memory: string;
   name: string;
   network: VirtualMachineNetworkResponse;
   organizationId: string;
+  /**
+   * Whether the virtual machine has changes only a restart applies (its
+   * `RestartRequired` condition is True; the reason says which kind).
+   * Absent from an older console.
+   */
+  pendingRestart?: boolean | null | undefined;
   phase?: string | null | undefined;
   placement?: WorkloadPlacementView | null | undefined;
   /**
@@ -78,6 +110,12 @@ export interface VirtualMachineResponse {
    * An older console does not send it.
    */
   portForwardAllowed?: boolean | undefined;
+  /**
+   * Whether the root disk was handed over to a volume
+   * (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
+   * only; absent means the virtual machine still owns its root disk.
+   */
+  rootDiskReleased?: boolean | null | undefined;
   running: boolean;
   slug: string;
   tags: string[];
@@ -99,6 +137,9 @@ export const VirtualMachineResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "applied",
+        "boot_disk",
+        "boot_order",
         "capabilities",
         "conditions",
         "cpu",
@@ -114,14 +155,17 @@ export const VirtualMachineResponseSerializer = {
         "import_progress",
         "install_media",
         "ip_address",
+        "media",
         "memory",
         "name",
         "network",
         "organization_id",
+        "pending_restart",
         "phase",
         "placement",
         "port_forward",
         "port_forward_allowed",
+        "root_disk_released",
         "running",
         "slug",
         "tags",
@@ -131,6 +175,26 @@ export const VirtualMachineResponseSerializer = {
         "volume_backup_enabled",
         "volume_backup_target",
       ]),
+      applied:
+        json["applied"] != null
+          ? VirtualMachineAppliedDtoSerializer.parse(
+              json["applied"],
+              decodePath(path, "applied")
+            )
+          : json["applied"],
+      bootDisk:
+        json["boot_disk"] != null
+          ? decodeString(json["boot_disk"], path, "boot_disk")
+          : json["boot_disk"],
+      bootOrder:
+        json["boot_order"] != null
+          ? decodeList(
+              json["boot_order"],
+              path,
+              "boot_order",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["boot_order"],
       capabilities: json["capabilities"],
       conditions: json["conditions"],
       cpu: decodeString(json["cpu"], path, "cpu"),
@@ -169,6 +233,12 @@ export const VirtualMachineResponseSerializer = {
         json["ip_address"] != null
           ? decodeString(json["ip_address"], path, "ip_address")
           : json["ip_address"],
+      media:
+        json["media"] != null
+          ? decodeList(json["media"], path, "media", (item: any, p: string, i: number) =>
+              VirtualMachineMediaDtoSerializer.parse(item, decodePath(p, i))
+            )
+          : json["media"],
       memory: decodeString(json["memory"], path, "memory"),
       name: decodeString(json["name"], path, "name"),
       network: VirtualMachineNetworkResponseSerializer.parse(
@@ -176,6 +246,10 @@ export const VirtualMachineResponseSerializer = {
         decodePath(path, "network")
       ),
       organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      pendingRestart:
+        json["pending_restart"] != null
+          ? decodeBoolean(json["pending_restart"], path, "pending_restart")
+          : json["pending_restart"],
       phase:
         json["phase"] != null
           ? decodeString(json["phase"], path, "phase")
@@ -195,6 +269,10 @@ export const VirtualMachineResponseSerializer = {
         json["port_forward_allowed"] != null
           ? decodeBoolean(json["port_forward_allowed"], path, "port_forward_allowed")
           : undefined,
+      rootDiskReleased:
+        json["root_disk_released"] != null
+          ? decodeBoolean(json["root_disk_released"], path, "root_disk_released")
+          : json["root_disk_released"],
       running: decodeBoolean(json["running"], path, "running"),
       slug: decodeString(json["slug"], path, "slug"),
       tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
@@ -223,6 +301,9 @@ export const VirtualMachineResponseSerializer = {
   serialize(value: VirtualMachineResponse): any {
     return {
       ...extraProperties(value, [
+        "applied",
+        "bootDisk",
+        "bootOrder",
         "capabilities",
         "conditions",
         "cpu",
@@ -238,14 +319,17 @@ export const VirtualMachineResponseSerializer = {
         "importProgress",
         "installMedia",
         "ipAddress",
+        "media",
         "memory",
         "name",
         "network",
         "organizationId",
+        "pendingRestart",
         "phase",
         "placement",
         "portForward",
         "portForwardAllowed",
+        "rootDiskReleased",
         "running",
         "slug",
         "tags",
@@ -255,6 +339,12 @@ export const VirtualMachineResponseSerializer = {
         "volumeBackupEnabled",
         "volumeBackupTarget",
       ]),
+      applied:
+        value.applied != null
+          ? VirtualMachineAppliedDtoSerializer.serialize(value.applied)
+          : value.applied,
+      boot_disk: value.bootDisk,
+      boot_order: value.bootOrder,
       capabilities: value.capabilities,
       conditions: value.conditions,
       cpu: value.cpu,
@@ -278,10 +368,17 @@ export const VirtualMachineResponseSerializer = {
           ? InstallMediaSerializer.serialize(value.installMedia)
           : value.installMedia,
       ip_address: value.ipAddress,
+      media:
+        value.media != null
+          ? value.media.map((item: any) =>
+              VirtualMachineMediaDtoSerializer.serialize(item)
+            )
+          : value.media,
       memory: value.memory,
       name: value.name,
       network: VirtualMachineNetworkResponseSerializer.serialize(value.network),
       organization_id: value.organizationId,
+      pending_restart: value.pendingRestart,
       phase: value.phase,
       placement:
         value.placement != null
@@ -289,6 +386,7 @@ export const VirtualMachineResponseSerializer = {
           : value.placement,
       port_forward: value.portForward,
       port_forward_allowed: value.portForwardAllowed,
+      root_disk_released: value.rootDiskReleased,
       running: value.running,
       slug: value.slug,
       tags: value.tags,

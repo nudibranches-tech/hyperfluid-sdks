@@ -1346,6 +1346,7 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `EnvironmentGovernance client.harbors().retrieveGovernance(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](src/main/java/cloud/hyperfluid/models/EnvironmentGovernance.java) |
 | `EnvironmentGovernance client.harbors().updateGovernance(UUID organizationId, UUID harborId, EnvironmentGovernance environmentGovernance)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](src/main/java/cloud/hyperfluid/models/EnvironmentGovernance.java) |
 | `HarborNetworkIsolationResponse client.harbors().retrieveNetworkIsolation(UUID organizationId, UUID harborId)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/main/java/cloud/hyperfluid/models/HarborNetworkIsolationResponse.java) |
+| `HarborNetworkIsolationResponse client.harbors().updateNetworkIsolation(UUID organizationId, UUID harborId, SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/main/java/cloud/hyperfluid/models/HarborNetworkIsolationResponse.java) |
 
 ### Harbors crd
 
@@ -2779,6 +2780,10 @@ the response body as received. The async client's pages have `nextPage()`, `forE
 | `VirtualMachineResponse client.virtualMachines().retrieve(UUID organizationId, UUID instanceId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](src/main/java/cloud/hyperfluid/models/VirtualMachineResponse.java) |
 | `void client.virtualMachines().deleteCrd(UUID organizationId, UUID instanceId)` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
 | `void client.virtualMachines().updateCrd(UUID organizationId, UUID instanceId, PatchVirtualMachineCrdRequestBody patchVirtualMachineCrdRequestBody)` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `VirtualMachineImageCatalog client.virtualMachines().retrieveMediaCatalog(UUID organizationId, UUID instanceId)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](src/main/java/cloud/hyperfluid/models/VirtualMachineImageCatalog.java) |
+| `void client.virtualMachines().deletePendingChanges(UUID organizationId, UUID instanceId)` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
+| `RestartVirtualMachineResponse client.virtualMachines().restart(UUID organizationId, UUID instanceId)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](src/main/java/cloud/hyperfluid/models/RestartVirtualMachineResponse.java) |
+| `ReleaseRootDiskResponse client.virtualMachines().rootDiskRelease(UUID organizationId, UUID instanceId, ReleaseRootDiskRequestBody releaseRootDiskRequestBody)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release` | [`ReleaseRootDiskResponse`](src/main/java/cloud/hyperfluid/models/ReleaseRootDiskResponse.java) |
 
 ### Virtual machines disks
 

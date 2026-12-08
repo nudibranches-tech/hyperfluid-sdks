@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations preview ports operations, reached through the client's `devWorkstationsPreviewPorts`. */
+/**
+ * The dev workstations preview ports operations, reached through the client's `devWorkstationsPreviewPorts`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsPreviewPorts {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/ports`. */

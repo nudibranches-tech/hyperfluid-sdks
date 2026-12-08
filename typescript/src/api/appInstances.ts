@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The app instances operations, reached through the client's `appInstances`. */
+/**
+ * The app instances operations, reached through the client's `appInstances`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AppInstances {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances`. */

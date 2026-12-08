@@ -470,6 +470,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventVolumeLifecycleVariant value) =>
         new VolumeLifecycle(value);
 
+    /// <summary>The <c>virtual_machine_change</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VirtualMachineChange(AuditLogEventVirtualMachineChangeVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "virtual_machine_change";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VirtualMachineChange"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVirtualMachineChangeVariant value) =>
+        new VirtualMachineChange(value);
+
     /// <summary>The <c>port_forward</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record PortForward(AuditLogEventPortForwardVariant Value) : AuditLogEvent
@@ -1459,6 +1472,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "volume_lifecycle" => new AuditLogEvent.VolumeLifecycle(
                 Json.Deserialize<AuditLogEventVolumeLifecycleVariant>(root, options)
             ),
+            "virtual_machine_change" => new AuditLogEvent.VirtualMachineChange(
+                Json.Deserialize<AuditLogEventVirtualMachineChangeVariant>(root, options)
+            ),
             "port_forward" => new AuditLogEvent.PortForward(
                 Json.Deserialize<AuditLogEventPortForwardVariant>(root, options)
             ),
@@ -1768,6 +1784,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.VolumeLifecycle variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VirtualMachineChange variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.PortForward variant:

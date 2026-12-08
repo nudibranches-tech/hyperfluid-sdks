@@ -6,6 +6,9 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .disk_apply_mode import DiskApplyMode, DiskApplyModeLiteral
+
 
 @dataclasses.dataclass(kw_only=True)
 class AttachVirtualMachineDiskRequestBody(BaseModel):
@@ -18,6 +21,8 @@ class AttachVirtualMachineDiskRequestBody(BaseModel):
 
     volume_name: str
     """Name of a volume of the virtual machine's environment."""
+
+    apply: DiskApplyMode | DiskApplyModeLiteral | None | Unset = UNSET
 
     reason: str | None | Unset = UNSET
     """Why the disk of a desktop that is not yours is changed (1 to 500
@@ -40,6 +45,8 @@ class AttachVirtualMachineDiskRequestBodyParam(
     _AttachVirtualMachineDiskRequestBodyParamRequired, total=False
 ):
     """The JSON of :class:`AttachVirtualMachineDiskRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    apply: DiskApplyMode | DiskApplyModeLiteral | None
 
     reason: str | None
     """Why the disk of a desktop that is not yours is changed (1 to 500

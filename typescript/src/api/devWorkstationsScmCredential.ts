@@ -45,9 +45,11 @@ export interface DevWorkstationsScmCredentialCheckHealthOptions {
   refresh?: boolean | undefined;
 }
 
-/** The dev workstations scm credential operations, reached through the client's `devWorkstationsScmCredential`. */
+/**
+ * The dev workstations scm credential operations, reached through the client's `devWorkstationsScmCredential`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsScmCredential {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `PUT /api/dev/workstations/{id}/scm-credential`. */

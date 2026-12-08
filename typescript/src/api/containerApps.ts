@@ -65,11 +65,13 @@ export interface ContainerAppsRetrievePlatformUrlOptions {
   name: string;
 }
 
-/** The container apps operations, reached through the client's `containerApps`. */
+/**
+ * The container apps operations, reached through the client's `containerApps`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ContainerApps {
   private _crd?: ContainerAppsCrd;
   private _pods?: ContainerAppsPods;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The crd operations. */

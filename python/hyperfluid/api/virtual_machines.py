@@ -14,8 +14,14 @@ from ..models import (
     CreateVirtualMachineDesktopBody,
     PatchVirtualMachineCrdRequestBody,
     PlacementEditDto,
+    ReleaseRootDiskRequestBody,
+    ReleaseRootDiskResponse,
+    RestartVirtualMachineResponse,
+    VirtualMachineBootDiskPatch,
     VirtualMachineImageCatalog,
+    VirtualMachineMediaDto,
     VirtualMachinePortDto,
+    VirtualMachineResourcesPatch,
     VirtualMachineResponse,
     VirtualMachinesPage,
     VolumeBackupInput,
@@ -50,7 +56,10 @@ if t.TYPE_CHECKING:
     from ..models import (
         CreateVirtualMachineDesktopBodyParam,
         PlacementEditDtoParam,
+        VirtualMachineBootDiskPatchParam,
+        VirtualMachineMediaDtoParam,
         VirtualMachinePortDtoParam,
+        VirtualMachineResourcesPatchParam,
         VolumeBackupInputParam,
     )
 
@@ -336,13 +345,25 @@ class AsyncVirtualMachines(ApiBaseAsync):
         organization_id: UUID,
         instance_id: UUID,
         *,
+        boot_disk: VirtualMachineBootDiskPatch
+        | VirtualMachineBootDiskPatchParam
+        | None
+        | Unset = UNSET,
+        boot_order: builtins.list[str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        media: t.Sequence[VirtualMachineMediaDto | VirtualMachineMediaDtoParam]
+        | None
+        | Unset = UNSET,
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
         placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
         port_forward: bool | None | Unset = UNSET,
         remove_install_media: bool | None | Unset = UNSET,
+        resources: VirtualMachineResourcesPatch
+        | VirtualMachineResourcesPatchParam
+        | None
+        | Unset = UNSET,
         running: bool | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         volume_backup: VolumeBackupInput
@@ -357,7 +378,9 @@ class AsyncVirtualMachines(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
 
+        :param boot_order: The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`, `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It sets the boot precedence: boot-layout devices it leaves out still boot after it, in the built-in order. Staged. `[]` returns to the built-in order; absent leaves it untouched.
         :param description: Optional description (DB-only, not stored in CRD).
+        :param media: The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6). Staged: applied at the next restart or start, each imported as soon as it is staged. `[]` removes them all; absent leaves them untouched. Images come from the media catalogue (`GET …/virtual-machines/{instance_id}/media-catalog`).
         :param network_ports: The ports the guest serves, replacing the declared ones. Only declared ports are reachable from the rest of the environment. Absent leaves the declaration untouched; an empty list closes every port. Takes effect within seconds, without a restart.
         :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM (ADR-0062). Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
@@ -377,11 +400,15 @@ class AsyncVirtualMachines(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     PatchVirtualMachineCrdRequestBody(
+                        boot_disk=boot_disk,
+                        boot_order=boot_order,
                         description=description,
+                        media=media,
                         network_ports=network_ports,
                         placement=placement,
                         port_forward=port_forward,
                         remove_install_media=remove_install_media,
+                        resources=resources,
                         running=running,
                         tags=tags,
                         volume_backup=volume_backup,
@@ -399,6 +426,161 @@ class AsyncVirtualMachines(ApiBaseAsync):
             )
         )
 
+    async def retrieve_media_catalog(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineImageCatalog:
+        """`GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineImageCatalog)
+
+    async def delete_pending_changes(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes`."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def restart(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> RestartVirtualMachineResponse:
+        """`POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart`."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, RestartVirtualMachineResponse)
+
+    async def root_disk_release(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        volume_name: str,
+        description: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ReleaseRootDiskResponse:
+        """`POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release`.
+
+        :param description: Optional description of the volume, at most 500 characters.
+        :param volume_name: Name of the volume the root disk becomes: a lowercase DNS-1123 label of 1 to 57 characters, unique in the environment, not starting with `vm-` or `hfvol-`."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    ReleaseRootDiskRequestBody(
+                        description=description,
+                        volume_name=volume_name,
+                    ),
+                    ReleaseRootDiskRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ReleaseRootDiskResponse)
+
 
 class AsyncVirtualMachinesWithRawResponse:
     """The methods of :class:`AsyncVirtualMachines`, returning an :class:`APIResponse`."""
@@ -413,6 +595,16 @@ class AsyncVirtualMachinesWithRawResponse:
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
+        self.retrieve_media_catalog = async_to_raw_response_wrapper(
+            resource.retrieve_media_catalog
+        )
+        self.delete_pending_changes = async_to_raw_response_wrapper(
+            resource.delete_pending_changes
+        )
+        self.restart = async_to_raw_response_wrapper(resource.restart)
+        self.root_disk_release = async_to_raw_response_wrapper(
+            resource.root_disk_release
+        )
 
     @property
     def disks(self) -> AsyncVirtualMachinesDisksWithRawResponse:
@@ -699,13 +891,25 @@ class VirtualMachines(ApiBaseSync):
         organization_id: UUID,
         instance_id: UUID,
         *,
+        boot_disk: VirtualMachineBootDiskPatch
+        | VirtualMachineBootDiskPatchParam
+        | None
+        | Unset = UNSET,
+        boot_order: builtins.list[str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        media: t.Sequence[VirtualMachineMediaDto | VirtualMachineMediaDtoParam]
+        | None
+        | Unset = UNSET,
         network_ports: t.Sequence[VirtualMachinePortDto | VirtualMachinePortDtoParam]
         | None
         | Unset = UNSET,
         placement: PlacementEditDto | PlacementEditDtoParam | None | Unset = UNSET,
         port_forward: bool | None | Unset = UNSET,
         remove_install_media: bool | None | Unset = UNSET,
+        resources: VirtualMachineResourcesPatch
+        | VirtualMachineResourcesPatchParam
+        | None
+        | Unset = UNSET,
         running: bool | None | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         volume_backup: VolumeBackupInput
@@ -720,7 +924,9 @@ class VirtualMachines(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
 
+        :param boot_order: The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`, `bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It sets the boot precedence: boot-layout devices it leaves out still boot after it, in the built-in order. Staged. `[]` returns to the built-in order; absent leaves it untouched.
         :param description: Optional description (DB-only, not stored in CRD).
+        :param media: The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6). Staged: applied at the next restart or start, each imported as soon as it is staged. `[]` removes them all; absent leaves them untouched. Images come from the media catalogue (`GET …/virtual-machines/{instance_id}/media-catalog`).
         :param network_ports: The ports the guest serves, replacing the declared ones. Only declared ports are reachable from the rest of the environment. Absent leaves the declaration untouched; an empty list closes every port. Takes effect within seconds, without a restart.
         :param port_forward: Turn port forwarding on (`true`) or off (`false`) for this VM (ADR-0062). Absent leaves it untouched. `true` is refused with 403 `PORT_FORWARD_DISABLED` while the platform keeps port forwarding off.
         :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
@@ -740,11 +946,15 @@ class VirtualMachines(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     PatchVirtualMachineCrdRequestBody(
+                        boot_disk=boot_disk,
+                        boot_order=boot_order,
                         description=description,
+                        media=media,
                         network_ports=network_ports,
                         placement=placement,
                         port_forward=port_forward,
                         remove_install_media=remove_install_media,
+                        resources=resources,
                         running=running,
                         tags=tags,
                         volume_backup=volume_backup,
@@ -762,6 +972,161 @@ class VirtualMachines(ApiBaseSync):
             )
         )
 
+    def retrieve_media_catalog(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineImageCatalog:
+        """`GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineImageCatalog)
+
+    def delete_pending_changes(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes`."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def restart(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> RestartVirtualMachineResponse:
+        """`POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart`."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, RestartVirtualMachineResponse)
+
+    def root_disk_release(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        volume_name: str,
+        description: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ReleaseRootDiskResponse:
+        """`POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release`.
+
+        :param description: Optional description of the volume, at most 500 characters.
+        :param volume_name: Name of the volume the root disk becomes: a lowercase DNS-1123 label of 1 to 57 characters, unique in the environment, not starting with `vm-` or `hfvol-`."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    ReleaseRootDiskRequestBody(
+                        description=description,
+                        volume_name=volume_name,
+                    ),
+                    ReleaseRootDiskRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ReleaseRootDiskResponse)
+
 
 class VirtualMachinesWithRawResponse:
     """The methods of :class:`VirtualMachines`, returning an :class:`APIResponse`."""
@@ -776,6 +1141,14 @@ class VirtualMachinesWithRawResponse:
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)
+        self.retrieve_media_catalog = to_raw_response_wrapper(
+            resource.retrieve_media_catalog
+        )
+        self.delete_pending_changes = to_raw_response_wrapper(
+            resource.delete_pending_changes
+        )
+        self.restart = to_raw_response_wrapper(resource.restart)
+        self.root_disk_release = to_raw_response_wrapper(resource.root_disk_release)
 
     @property
     def disks(self) -> VirtualMachinesDisksWithRawResponse:

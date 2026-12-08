@@ -7,6 +7,9 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateVirtualMachineCrdRequestBody;
 import cloud.hyperfluid.models.PatchVirtualMachineCrdRequestBody;
+import cloud.hyperfluid.models.ReleaseRootDiskRequestBody;
+import cloud.hyperfluid.models.ReleaseRootDiskResponse;
+import cloud.hyperfluid.models.RestartVirtualMachineResponse;
 import cloud.hyperfluid.models.VirtualMachineImageCatalog;
 import cloud.hyperfluid.models.VirtualMachineResponse;
 import cloud.hyperfluid.models.VirtualMachinesPage;
@@ -520,6 +523,245 @@ public final class VirtualMachines {
                 .returningNothing();
     }
 
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body
+     */
+    public VirtualMachineImageCatalog retrieveMediaCatalog(
+            final UUID organizationId, final UUID instanceId) {
+        return retrieveMediaCatalog(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public VirtualMachineImageCatalog retrieveMediaCatalog(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return exchangeRetrieveMediaCatalog(organizationId, instanceId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<VirtualMachineImageCatalog> exchangeRetrieveMediaCatalog(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(instanceId, "instance_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("virtual-machines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "instance_id",
+                                        Utils.encodePathParam(
+                                                "instance_id", instanceId, "simple", false)))
+                        .addPathSegments("media-catalog")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(VirtualMachineImageCatalog.class);
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     */
+    public void deletePendingChanges(final UUID organizationId, final UUID instanceId) {
+        deletePendingChanges(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deletePendingChanges(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        exchangeDeletePendingChanges(organizationId, instanceId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeletePendingChanges(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(instanceId, "instance_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("virtual-machines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "instance_id",
+                                        Utils.encodePathParam(
+                                                "instance_id", instanceId, "simple", false)))
+                        .addPathSegments("pending-changes")
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body
+     */
+    public RestartVirtualMachineResponse restart(final UUID organizationId, final UUID instanceId) {
+        return restart(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public RestartVirtualMachineResponse restart(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return exchangeRestart(organizationId, instanceId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<RestartVirtualMachineResponse> exchangeRestart(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(instanceId, "instance_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("virtual-machines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "instance_id",
+                                        Utils.encodePathParam(
+                                                "instance_id", instanceId, "simple", false)))
+                        .addPathSegments("restart")
+                        .build();
+        return client.call("POST", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
+                .options(requestOptions)
+                .returning(RestartVirtualMachineResponse.class);
+    }
+
+    /**
+     * {@code POST
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param releaseRootDiskRequestBody the request body
+     * @return the response body
+     */
+    public ReleaseRootDiskResponse rootDiskRelease(
+            final UUID organizationId,
+            final UUID instanceId,
+            final ReleaseRootDiskRequestBody releaseRootDiskRequestBody) {
+        return rootDiskRelease(
+                organizationId, instanceId, releaseRootDiskRequestBody, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param releaseRootDiskRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ReleaseRootDiskResponse rootDiskRelease(
+            final UUID organizationId,
+            final UUID instanceId,
+            final ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+            final RequestOptions requestOptions) {
+        return exchangeRootDiskRelease(
+                        organizationId, instanceId, releaseRootDiskRequestBody, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<ReleaseRootDiskResponse> exchangeRootDiskRelease(
+            final UUID organizationId,
+            final UUID instanceId,
+            final ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(instanceId, "instance_id");
+        Objects.requireNonNull(releaseRootDiskRequestBody, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("virtual-machines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "instance_id",
+                                        Utils.encodePathParam(
+                                                "instance_id", instanceId, "simple", false)))
+                        .addPathSegments("root-disk/release")
+                        .build();
+        return client.call("POST", url)
+                .json(releaseRootDiskRequestBody)
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "422",
+                        "500")
+                .options(requestOptions)
+                .returning(ReleaseRootDiskResponse.class);
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -775,6 +1017,137 @@ public final class VirtualMachines {
                             instanceId,
                             patchVirtualMachineCrdRequestBody,
                             requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachineImageCatalog> retrieveMediaCatalog(
+                final UUID organizationId, final UUID instanceId) {
+            return retrieveMediaCatalog(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<VirtualMachineImageCatalog> retrieveMediaCatalog(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return VirtualMachines.this
+                    .exchangeRetrieveMediaCatalog(organizationId, instanceId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deletePendingChanges(
+                final UUID organizationId, final UUID instanceId) {
+            return deletePendingChanges(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deletePendingChanges(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return VirtualMachines.this
+                    .exchangeDeletePendingChanges(organizationId, instanceId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<RestartVirtualMachineResponse> restart(
+                final UUID organizationId, final UUID instanceId) {
+            return restart(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<RestartVirtualMachineResponse> restart(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return VirtualMachines.this
+                    .exchangeRestart(organizationId, instanceId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param releaseRootDiskRequestBody the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<ReleaseRootDiskResponse> rootDiskRelease(
+                final UUID organizationId,
+                final UUID instanceId,
+                final ReleaseRootDiskRequestBody releaseRootDiskRequestBody) {
+            return rootDiskRelease(
+                    organizationId, instanceId, releaseRootDiskRequestBody, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param releaseRootDiskRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ReleaseRootDiskResponse> rootDiskRelease(
+                final UUID organizationId,
+                final UUID instanceId,
+                final ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+                final RequestOptions requestOptions) {
+            return VirtualMachines.this
+                    .exchangeRootDiskRelease(
+                            organizationId, instanceId, releaseRootDiskRequestBody, requestOptions)
                     .sendRaw();
         }
     }

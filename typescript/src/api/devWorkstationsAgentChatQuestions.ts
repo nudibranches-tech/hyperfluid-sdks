@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations agent chat questions operations, reached through the client's `devWorkstationsAgentChat.questions`. */
+/**
+ * The dev workstations agent chat questions operations, reached through the client's `devWorkstationsAgentChat.questions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAgentChatQuestions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/questions`. */

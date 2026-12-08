@@ -18,4 +18,11 @@ public sealed record VirtualMachinesDisksDetachOptions
     /// C-BG-1) and is audited with it; ignored otherwise.
     /// </summary>
     public string? Reason { get; init; }
+
+    /// <summary>
+    /// <c>restart</c> (absent) stages the detach until the next restart; <c>now</c>
+    /// detaches it from a running guest at once and applies every other
+    /// pending data-disk change with it.
+    /// </summary>
+    public DiskApplyMode? Apply { get; init; }
 }

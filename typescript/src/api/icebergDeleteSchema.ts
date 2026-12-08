@@ -7,9 +7,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg delete schema operations, reached through the client's `icebergDeleteSchema`. */
+/**
+ * The iceberg delete schema operations, reached through the client's `icebergDeleteSchema`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergDeleteSchema {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `DELETE /api/v1/data-containers/iceberg/{data_container_id}/schemas/{schema_name}`. */

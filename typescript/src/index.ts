@@ -201,9 +201,14 @@ export {
 /** The error bodies the API declares, `APIError.error` once parsed. */
 export type HyperfluidErrorBody = import("./models/apiErrorBody.js").ApiErrorBody;
 export type { Middleware } from "./middleware.js";
+export type { TokenRequest } from "./auth.js";
 export { parseJson, stringifyJson } from "./json.js";
 export { expandableId } from "./unions.js";
-export { LIB_VERSION, type RequestOptions } from "./request.js";
+export {
+  LIB_VERSION,
+  type RequestOptions,
+  type HyperfluidRequestContext,
+} from "./request.js";
 export { APIPromise } from "./apiPromise.js";
 export { Page, PagePromise } from "./pagination.js";
 export { BinaryResponse, EventStream, Stream } from "./streaming.js";
@@ -710,9 +715,12 @@ export type HyperfluidOptions = {
   retryScheduleInMs?: number[] | undefined;
   /**
    * Called before each request for a fresh bearer token, e.g. an OAuth2 access
-   * token. Takes precedence over `apiKey`.
+   * token; once more with `rejected` when the API answers `401` to it, to give a
+   * renewed one. Takes precedence over `apiKey`.
    */
-  tokenProvider?: (() => string | Promise<string>) | undefined;
+  tokenProvider?:
+    | ((request: import("./auth.js").TokenRequest) => string | Promise<string>)
+    | undefined;
 };
 
 const DEFAULT_TIMEOUT_MS = 60000;
@@ -723,6 +731,40 @@ const AUTH: { schemes: Record<string, SecurityScheme>; security: Security } = {
   },
   security: [["bearer"]],
 }; /**
+ * The request context a resource takes, from the client's options: `new Resource(context)` reaches
+ * one API without bundling the others. Reads the API key from `HYPERFLUID_API_KEY` and the
+ * base URL from `HYPERFLUID_BASE_URL` unless `options` sets them.
+ */
+export function createHyperfluidContext(
+  options: HyperfluidOptions = {}
+): HyperfluidRequestContext {
+  const token = options.apiKey ?? readEnv("HYPERFLUID_API_KEY");
+  const baseUrl = options.baseURL ?? readEnv("HYPERFLUID_BASE_URL");
+  if (baseUrl === undefined) {
+    throw new HyperfluidError(
+      "No base URL: pass the `baseURL` option or set the `HYPERFLUID_BASE_URL` environment variable."
+    );
+  }
+  const ctx: HyperfluidRequestContext = {
+    auth: AUTH,
+    token,
+    tokenProvider: options.tokenProvider,
+
+    baseUrl: baseUrl.replace(/\/+$/, ""),
+    timeout: options.timeout ?? DEFAULT_TIMEOUT_MS,
+    parseError: ApiErrorBodySerializer.parse,
+    debug: options.debug,
+    fetch: options.fetch,
+    middleware: options.middleware,
+    retryScheduleInMs: options.retryScheduleInMs,
+    maxRetries: options.maxRetries,
+    defaultHeaders: options.defaultHeaders,
+    defaultQuery: options.defaultQuery,
+  };
+  return ctx;
+}
+
+/**
  * Hyperfluid API client.
  *
  * @example
@@ -919,29 +961,7 @@ export class Hyperfluid {
    */
   public constructor(options: HyperfluidOptions = {}) {
     this.#options = options;
-    const token = options.apiKey ?? readEnv("HYPERFLUID_API_KEY");
-    const baseUrl = options.baseURL ?? readEnv("HYPERFLUID_BASE_URL");
-    if (baseUrl === undefined) {
-      throw new HyperfluidError(
-        "No base URL: pass the `baseURL` option or set the `HYPERFLUID_BASE_URL` environment variable."
-      );
-    }
-    this.requestCtx = {
-      auth: AUTH,
-      token,
-      tokenProvider: options.tokenProvider,
-
-      baseUrl: baseUrl.replace(/\/+$/, ""),
-      timeout: options.timeout ?? DEFAULT_TIMEOUT_MS,
-      parseError: ApiErrorBodySerializer.parse,
-      debug: options.debug,
-      fetch: options.fetch,
-      middleware: options.middleware,
-      retryScheduleInMs: options.retryScheduleInMs,
-      maxRetries: options.maxRetries,
-      defaultHeaders: options.defaultHeaders,
-      defaultQuery: options.defaultQuery,
-    };
+    this.requestCtx = createHyperfluidContext(options);
   }
 
   /** A client with the options of this one, `options` overriding them. */

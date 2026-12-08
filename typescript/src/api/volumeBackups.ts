@@ -58,9 +58,11 @@ export interface VolumeBackupsListOrganizationHarborVolumeRestoresOptions {
   consumerName?: string | undefined;
 }
 
-/** The volume backups operations, reached through the client's `volumeBackups`. */
+/**
+ * The volume backups operations, reached through the client's `volumeBackups`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VolumeBackups {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

@@ -4,11 +4,13 @@ import { CodeProfiles } from "./codeProfiles.js";
 import { CodeSessions } from "./codeSessions.js";
 import type { HyperfluidRequestContext } from "../request.js";
 
-/** The code operations, reached through the client's `code`. */
+/**
+ * The code operations, reached through the client's `code`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Code {
   private _profiles?: CodeProfiles;
   private _sessions?: CodeSessions;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The profiles operations. */

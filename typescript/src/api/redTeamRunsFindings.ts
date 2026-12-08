@@ -26,9 +26,11 @@ export interface RedTeamRunsFindingsRetrieveHandoffPromptOptions {
   workstationId: string;
 }
 
-/** The red team runs findings operations, reached through the client's `redTeam.runs.findings`. */
+/**
+ * The red team runs findings operations, reached through the client's `redTeam.runs.findings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedTeamRunsFindings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/runs/{run_id}/findings`. */

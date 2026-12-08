@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The get signup page copy operations, reached through the client's `getSignupPageCopy`. */
+/**
+ * The get signup page copy operations, reached through the client's `getSignupPageCopy`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class GetSignupPageCopy {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

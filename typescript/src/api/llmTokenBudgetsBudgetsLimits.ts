@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The llm token budgets budgets limits operations, reached through the client's `llmTokenBudgets.budgets.limits`. */
+/**
+ * The llm token budgets budgets limits operations, reached through the client's `llmTokenBudgets.budgets.limits`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class LlmTokenBudgetsBudgetsLimits {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The limits the organization set on itself. */

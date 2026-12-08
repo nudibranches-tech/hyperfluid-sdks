@@ -20,14 +20,16 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The red team operations, reached through the client's `redTeam`. */
+/**
+ * The red team operations, reached through the client's `redTeam`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedTeam {
   private _findings?: RedTeamFindings;
   private _repositories?: RedTeamRepositories;
   private _runs?: RedTeamRuns;
   private _schedules?: RedTeamSchedules;
   private _settings?: RedTeamSettings;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The findings operations. */

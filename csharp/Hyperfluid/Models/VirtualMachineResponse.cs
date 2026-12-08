@@ -12,6 +12,26 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>VirtualMachineResponse</c> object.</summary>
 public sealed partial record VirtualMachineResponse
 {
+    /// <summary>The <c>applied</c> property.</summary>
+    [JsonPropertyName("applied")]
+    public VirtualMachineAppliedDto? Applied { get; init; }
+
+    /// <summary>
+    /// The volume the virtual machine asks to boot from instead of its root
+    /// disk (<c>spec.bootDisk</c>, ADR-0079 D6), applied at the next restart. Set
+    /// by the single-VM read only; absent means the root disk.
+    /// </summary>
+    [JsonPropertyName("boot_disk")]
+    public string? BootDisk { get; init; }
+
+    /// <summary>
+    /// The boot order the virtual machine asks for (<c>spec.bootOrder</c>),
+    /// applied at the next restart. Set by the single-VM read only; absent
+    /// means the built-in order.
+    /// </summary>
+    [JsonPropertyName("boot_order")]
+    public IReadOnlyList<string>? BootOrder { get; init; }
+
     /// <summary>
     /// Observed guest capabilities: which consoles are attached, whether the
     /// guest agent is connected, and the guest OS when it reports one. <c>None</c>
@@ -82,6 +102,13 @@ public sealed partial record VirtualMachineResponse
     [JsonPropertyName("ip_address")]
     public string? IpAddress { get; init; }
 
+    /// <summary>
+    /// The ISO images the virtual machine asks for as CD-ROMs (<c>spec.media</c>),
+    /// applied at the next restart. Set by the single-VM read only.
+    /// </summary>
+    [JsonPropertyName("media")]
+    public IReadOnlyList<VirtualMachineMediaDto>? Media { get; init; }
+
     /// <summary>The <c>memory</c> property.</summary>
     [JsonPropertyName("memory")]
     public required string Memory { get; init; }
@@ -97,6 +124,14 @@ public sealed partial record VirtualMachineResponse
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
     public required Guid OrganizationId { get; init; }
+
+    /// <summary>
+    /// Whether the virtual machine has changes only a restart applies (its
+    /// <c>RestartRequired</c> condition is True; the reason says which kind).
+    /// Absent from an older console.
+    /// </summary>
+    [JsonPropertyName("pending_restart")]
+    public bool? PendingRestart { get; init; }
 
     /// <summary>The <c>phase</c> property.</summary>
     [JsonPropertyName("phase")]
@@ -125,6 +160,14 @@ public sealed partial record VirtualMachineResponse
     /// </summary>
     [JsonPropertyName("port_forward_allowed")]
     public bool? PortForwardAllowed { get; init; }
+
+    /// <summary>
+    /// Whether the root disk was handed over to a volume
+    /// (<c>spec.rootDisk.released</c>, ADR-0079 D7). Set by the single-VM read
+    /// only; absent means the virtual machine still owns its root disk.
+    /// </summary>
+    [JsonPropertyName("root_disk_released")]
+    public bool? RootDiskReleased { get; init; }
 
     /// <summary>The <c>running</c> property.</summary>
     [JsonPropertyName("running")]
@@ -172,6 +215,9 @@ public sealed partial record VirtualMachineResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(VirtualMachineResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Applied, other.Applied)
+        && global::Hyperfluid.Equality.Equal(BootDisk, other.BootDisk)
+        && global::Hyperfluid.Equality.Equal(BootOrder, other.BootOrder)
         && global::Hyperfluid.Equality.Equal(Capabilities, other.Capabilities)
         && global::Hyperfluid.Equality.Equal(Conditions, other.Conditions)
         && global::Hyperfluid.Equality.Equal(Cpu, other.Cpu)
@@ -187,14 +233,17 @@ public sealed partial record VirtualMachineResponse
         && global::Hyperfluid.Equality.Equal(ImportProgress, other.ImportProgress)
         && global::Hyperfluid.Equality.Equal(InstallMedia, other.InstallMedia)
         && global::Hyperfluid.Equality.Equal(IpAddress, other.IpAddress)
+        && global::Hyperfluid.Equality.Equal(Media, other.Media)
         && global::Hyperfluid.Equality.Equal(Memory, other.Memory)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
+        && global::Hyperfluid.Equality.Equal(PendingRestart, other.PendingRestart)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(PortForwardAllowed, other.PortForwardAllowed)
+        && global::Hyperfluid.Equality.Equal(RootDiskReleased, other.RootDiskReleased)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
@@ -209,6 +258,9 @@ public sealed partial record VirtualMachineResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Applied));
+        hash.Add(global::Hyperfluid.Equality.Hash(BootDisk));
+        hash.Add(global::Hyperfluid.Equality.Hash(BootOrder));
         hash.Add(global::Hyperfluid.Equality.Hash(Capabilities));
         hash.Add(global::Hyperfluid.Equality.Hash(Conditions));
         hash.Add(global::Hyperfluid.Equality.Hash(Cpu));
@@ -224,14 +276,17 @@ public sealed partial record VirtualMachineResponse
         hash.Add(global::Hyperfluid.Equality.Hash(ImportProgress));
         hash.Add(global::Hyperfluid.Equality.Hash(InstallMedia));
         hash.Add(global::Hyperfluid.Equality.Hash(IpAddress));
+        hash.Add(global::Hyperfluid.Equality.Hash(Media));
         hash.Add(global::Hyperfluid.Equality.Hash(Memory));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
+        hash.Add(global::Hyperfluid.Equality.Hash(PendingRestart));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForwardAllowed));
+        hash.Add(global::Hyperfluid.Equality.Hash(RootDiskReleased));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));

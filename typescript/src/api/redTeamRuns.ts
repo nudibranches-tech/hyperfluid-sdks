@@ -39,11 +39,13 @@ export interface RedTeamRunsListOptions {
   limit?: number | undefined;
 }
 
-/** The red team runs operations, reached through the client's `redTeam.runs`. */
+/**
+ * The red team runs operations, reached through the client's `redTeam.runs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedTeamRuns {
   private _coverage?: RedTeamRunsCoverage;
   private _findings?: RedTeamRunsFindings;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The coverage operations. */

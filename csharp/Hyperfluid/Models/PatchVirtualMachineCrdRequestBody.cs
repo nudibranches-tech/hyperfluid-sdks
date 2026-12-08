@@ -12,6 +12,24 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>PatchVirtualMachineCrdRequestBody</c> object.</summary>
 public sealed partial record PatchVirtualMachineCrdRequestBody
 {
+    /// <summary>The <c>boot_disk</c> property.</summary>
+    [JsonPropertyName("boot_disk")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<VirtualMachineBootDiskPatch?>))]
+    public MaybeUnset<VirtualMachineBootDiskPatch?> BootDisk { get; init; }
+
+    /// <summary>
+    /// The boot order, replacing the spec's (ADR-0079 D6): <c>rootDisk</c>,
+    /// <c>bootDisk</c>, <c>installer</c> or <c>media:&lt;name&gt;</c>, at most 5, distinct. It
+    /// sets the boot precedence: boot-layout devices it leaves out still boot
+    /// after it, in the built-in order. Staged. <c>[]</c> returns to the built-in
+    /// order; absent leaves it untouched.
+    /// </summary>
+    [JsonPropertyName("boot_order")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
+    public MaybeUnset<IReadOnlyList<string>?> BootOrder { get; init; }
+
     /// <summary>
     /// Optional description (DB-only, not stored in CRD).
     /// </summary>
@@ -19,6 +37,18 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Description { get; init; }
+
+    /// <summary>
+    /// The ISO images attached as CD-ROMs (at most 2), replacing the spec's
+    /// (ADR-0079 D6). Staged: applied at the next restart or start, each
+    /// imported as soon as it is staged. <c>[]</c> removes them all; absent leaves
+    /// them untouched. Images come from the media catalogue
+    /// (<c>GET …/virtual-machines/{instance_id}/media-catalog</c>).
+    /// </summary>
+    [JsonPropertyName("media")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<VirtualMachineMediaDto>?>))]
+    public MaybeUnset<IReadOnlyList<VirtualMachineMediaDto>?> Media { get; init; }
 
     /// <summary>
     /// The ports the guest serves, replacing the declared ones. Only declared
@@ -56,6 +86,12 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
     public MaybeUnset<bool?> RemoveInstallMedia { get; init; }
 
+    /// <summary>The <c>resources</c> property.</summary>
+    [JsonPropertyName("resources")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<VirtualMachineResourcesPatch?>))]
+    public MaybeUnset<VirtualMachineResourcesPatch?> Resources { get; init; }
+
     /// <summary>
     /// Set to <c>true</c> to start the VM, <c>false</c> to stop it.
     /// </summary>
@@ -87,11 +123,15 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PatchVirtualMachineCrdRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(BootDisk, other.BootDisk)
+        && global::Hyperfluid.Equality.Equal(BootOrder, other.BootOrder)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Media, other.Media)
         && global::Hyperfluid.Equality.Equal(NetworkPorts, other.NetworkPorts)
         && global::Hyperfluid.Equality.Equal(Placement, other.Placement)
         && global::Hyperfluid.Equality.Equal(PortForward, other.PortForward)
         && global::Hyperfluid.Equality.Equal(RemoveInstallMedia, other.RemoveInstallMedia)
+        && global::Hyperfluid.Equality.Equal(Resources, other.Resources)
         && global::Hyperfluid.Equality.Equal(Running, other.Running)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(VolumeBackup, other.VolumeBackup)
@@ -101,11 +141,15 @@ public sealed partial record PatchVirtualMachineCrdRequestBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(BootDisk));
+        hash.Add(global::Hyperfluid.Equality.Hash(BootOrder));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Media));
         hash.Add(global::Hyperfluid.Equality.Hash(NetworkPorts));
         hash.Add(global::Hyperfluid.Equality.Hash(Placement));
         hash.Add(global::Hyperfluid.Equality.Hash(PortForward));
         hash.Add(global::Hyperfluid.Equality.Hash(RemoveInstallMedia));
+        hash.Add(global::Hyperfluid.Equality.Hash(Resources));
         hash.Add(global::Hyperfluid.Equality.Hash(Running));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackup));

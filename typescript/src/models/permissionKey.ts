@@ -8,6 +8,7 @@ export const PermissionKey = {
   HarborCreate: "harbor:create",
   HarborRead: "harbor:read",
   HarborDelete: "harbor:delete",
+  HarborNetworkIsolationUpdate: "harbor:network_isolation_update",
   DataDockCreate: "data_dock:create",
   DataDockRead: "data_dock:read",
   DataDockUpdate: "data_dock:update",

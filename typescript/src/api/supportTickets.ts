@@ -32,10 +32,12 @@ export interface SupportTicketsListOptions {
   status?: TicketStatus | undefined;
 }
 
-/** The support tickets operations, reached through the client's `support.tickets`. */
+/**
+ * The support tickets operations, reached through the client's `support.tickets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SupportTickets {
   private _messages?: SupportTicketsMessages;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The messages operations. */

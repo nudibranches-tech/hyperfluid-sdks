@@ -20,14 +20,16 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations agent chat operations, reached through the client's `devWorkstationsAgentChat`. */
+/**
+ * The dev workstations agent chat operations, reached through the client's `devWorkstationsAgentChat`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAgentChat {
   private _files?: DevWorkstationsAgentChatFiles;
   private _permissionPolicy?: DevWorkstationsAgentChatPermissionPolicy;
   private _questions?: DevWorkstationsAgentChatQuestions;
   private _sessions?: DevWorkstationsAgentChatSessions;
   private _workspaces?: DevWorkstationsAgentChatWorkspaces;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The files operations. */

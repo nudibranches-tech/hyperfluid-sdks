@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The red team schedules operations, reached through the client's `redTeam.schedules`. */
+/**
+ * The red team schedules operations, reached through the client's `redTeam.schedules`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedTeamSchedules {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/schedules`. */

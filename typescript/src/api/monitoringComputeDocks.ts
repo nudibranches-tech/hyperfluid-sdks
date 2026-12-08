@@ -94,9 +94,11 @@ export interface MonitoringComputeDocksListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring compute docks operations, reached through the client's `monitoring.computeDocks`. */
+/**
+ * The monitoring compute docks operations, reached through the client's `monitoring.computeDocks`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringComputeDocks {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

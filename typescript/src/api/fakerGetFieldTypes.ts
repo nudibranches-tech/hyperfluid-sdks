@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The faker get field types operations, reached through the client's `fakerGetFieldTypes`. */
+/**
+ * The faker get field types operations, reached through the client's `fakerGetFieldTypes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class FakerGetFieldTypes {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/faker/field-types`. */

@@ -29,10 +29,12 @@ export interface LlmTokenBudgetsBudgetsListSlotsOptions {
   scope?: string | undefined;
 }
 
-/** The llm token budgets budgets operations, reached through the client's `llmTokenBudgets.budgets`. */
+/**
+ * The llm token budgets budgets operations, reached through the client's `llmTokenBudgets.budgets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class LlmTokenBudgetsBudgets {
   private _limits?: LlmTokenBudgetsBudgetsLimits;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The limits operations. */

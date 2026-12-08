@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The super catalog exposure handlers operations, reached through the client's `superCatalogExposureHandlers`. */
+/**
+ * The super catalog exposure handlers operations, reached through the client's `superCatalogExposureHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperCatalogExposureHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}/exposure`. */

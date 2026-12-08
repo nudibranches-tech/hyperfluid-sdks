@@ -26,9 +26,11 @@ export interface DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions {
   limit?: number | undefined;
 }
 
-/** The dev workstations audit operations, reached through the client's `devWorkstationsAudit`. */
+/**
+ * The dev workstations audit operations, reached through the client's `devWorkstationsAudit`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAudit {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/audit`. */

@@ -54,9 +54,11 @@ export interface TokenUsageTimeseriesListByPrincipalOptions {
   source?: UsageSource | undefined;
 }
 
-/** The token usage timeseries operations, reached through the client's `tokenUsage.timeseries`. */
+/**
+ * The token usage timeseries operations, reached through the client's `tokenUsage.timeseries`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class TokenUsageTimeseries {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

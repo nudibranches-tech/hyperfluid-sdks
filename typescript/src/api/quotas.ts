@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The quotas operations, reached through the client's `quotas`. */
+/**
+ * The quotas operations, reached through the client's `quotas`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Quotas {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get quota overview for an organization (profile + current usage). */

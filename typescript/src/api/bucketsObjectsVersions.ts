@@ -31,9 +31,11 @@ export interface BucketsObjectsVersionsRestoreOptions {
   versionId: string;
 }
 
-/** The buckets objects versions operations, reached through the client's `buckets.objects.versions`. */
+/**
+ * The buckets objects versions operations, reached through the client's `buckets.objects.versions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class BucketsObjectsVersions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/versions`. */

@@ -50,6 +50,7 @@ public interface IVirtualMachinesDisksApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500, 503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<VirtualMachineResponse> DetachAsync(
@@ -246,10 +247,12 @@ public sealed class VirtualMachinesDisksApiWithRawResponse : IVirtualMachinesDis
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
             new("503", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("reason", options?.Reason);
+        request.AddQuery("apply", options?.Apply);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VirtualMachineResponse,

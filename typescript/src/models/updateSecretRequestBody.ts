@@ -15,6 +15,10 @@ export interface UpdateSecretRequestBody {
    */
   scmToken?: string | null | undefined;
   tags?: string[] | null | undefined;
+  /**
+   * A new value, in the shape the secret's type calls for (see the create
+   * request); a value of another shape is refused with a `400`.
+   */
   value?: unknown | undefined;
 }
 

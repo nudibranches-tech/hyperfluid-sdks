@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The access requests approval rules operations, reached through the client's `accessRequests.approvalRules`. */
+/**
+ * The access requests approval rules operations, reached through the client's `accessRequests.approvalRules`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AccessRequestsApprovalRules {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

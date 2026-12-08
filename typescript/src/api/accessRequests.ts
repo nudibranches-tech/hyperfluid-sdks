@@ -14,12 +14,14 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The access requests operations, reached through the client's `accessRequests`. */
+/**
+ * The access requests operations, reached through the client's `accessRequests`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AccessRequests {
   private _access?: AccessRequestsAccess;
   private _approvalRules?: AccessRequestsApprovalRules;
   private _requests?: AccessRequestsRequests;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The access operations. */

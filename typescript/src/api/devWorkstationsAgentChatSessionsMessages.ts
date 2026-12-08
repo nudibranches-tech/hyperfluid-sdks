@@ -17,9 +17,11 @@ import {
 } from "../request.js";
 import type { BinaryResponse } from "../streaming.js";
 
-/** The dev workstations agent chat sessions messages operations, reached through the client's `devWorkstationsAgentChat.sessions.messages`. */
+/**
+ * The dev workstations agent chat sessions messages operations, reached through the client's `devWorkstationsAgentChat.sessions.messages`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAgentChatSessionsMessages {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages`. */

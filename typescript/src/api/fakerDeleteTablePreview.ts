@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The faker delete table preview operations, reached through the client's `fakerDeleteTablePreview`. */
+/**
+ * The faker delete table preview operations, reached through the client's `fakerDeleteTablePreview`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class FakerDeleteTablePreview {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/faker/{data_container_id}/tables/{table_id}/delete-preview`. */

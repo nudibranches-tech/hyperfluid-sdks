@@ -1,8 +1,10 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodeString } from "../decode.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
+import { type DiskApplyMode, DiskApplyModeSerializer } from "./diskApplyMode.js";
 
 export interface AttachVirtualMachineDiskRequestBody {
+  apply?: DiskApplyMode | null | undefined;
   /**
    * Why the disk of a desktop that is not yours is changed (1 to 500
    * characters). Required when the virtual machine is a desktop and the
@@ -25,7 +27,11 @@ export const AttachVirtualMachineDiskRequestBodySerializer = {
   parse(json: any, path = "$"): AttachVirtualMachineDiskRequestBody {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["reason", "serial", "volume_name"]),
+      ...extraProperties(json, ["apply", "reason", "serial", "volume_name"]),
+      apply:
+        json["apply"] != null
+          ? DiskApplyModeSerializer.parse(json["apply"], decodePath(path, "apply"))
+          : json["apply"],
       reason:
         json["reason"] != null
           ? decodeString(json["reason"], path, "reason")
@@ -37,7 +43,11 @@ export const AttachVirtualMachineDiskRequestBodySerializer = {
 
   serialize(value: AttachVirtualMachineDiskRequestBody): any {
     return {
-      ...extraProperties(value, ["reason", "serial", "volumeName"]),
+      ...extraProperties(value, ["apply", "reason", "serial", "volumeName"]),
+      apply:
+        value.apply != null
+          ? DiskApplyModeSerializer.serialize(value.apply)
+          : value.apply,
       reason: value.reason,
       serial: value.serial,
       volume_name: value.volumeName,

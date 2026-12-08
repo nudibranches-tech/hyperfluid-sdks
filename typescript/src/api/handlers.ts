@@ -10,9 +10,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The handlers operations, reached through the client's `handlers`. */
+/**
+ * The handlers operations, reached through the client's `handlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Handlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `DELETE /api/v1/data-containers/{data_container_id}`. */

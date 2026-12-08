@@ -97,10 +97,12 @@ export interface AuditLogsRetrieveLiveOptions {
   limit?: number | undefined;
 }
 
-/** The audit logs operations, reached through the client's `auditLogs`. */
+/**
+ * The audit logs operations, reached through the client's `auditLogs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AuditLogs {
   private _securityDecisions?: AuditLogsSecurityDecisions;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The security decisions operations. */

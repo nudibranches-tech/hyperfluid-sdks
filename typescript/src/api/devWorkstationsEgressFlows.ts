@@ -22,9 +22,11 @@ export interface DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions 
   verdict?: string | undefined;
 }
 
-/** The dev workstations egress flows operations, reached through the client's `devWorkstationsEgressFlows`. */
+/**
+ * The dev workstations egress flows operations, reached through the client's `devWorkstationsEgressFlows`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsEgressFlows {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/egress/flows`. */

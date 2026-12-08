@@ -50,3 +50,9 @@ func TestHarbors_RetrieveNetworkIsolation(t *testing.T) {
 	call(t, client.Harbors().RetrieveNetworkIsolation, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-isolation")
 }
+
+func TestHarbors_UpdateNetworkIsolation(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"network_isolation":"strict"}`)
+	call(t, client.Harbors().UpdateNetworkIsolation, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetHarborNetworkIsolationRequest](t, `{"network_isolation":"strict"}`))
+	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-isolation")
+}

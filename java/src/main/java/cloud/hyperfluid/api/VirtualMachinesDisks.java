@@ -6,6 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AttachVirtualMachineDiskRequestBody;
+import cloud.hyperfluid.models.DiskApplyMode;
 import cloud.hyperfluid.models.VirtualMachineResponse;
 
 import okhttp3.HttpUrl;
@@ -237,6 +238,10 @@ public final class VirtualMachinesDisks {
         if (value1 != null) {
             url.addQueryParameter("reason", value1);
         }
+        DiskApplyMode value2 = options.apply().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("apply", Utils.serializeQueryParam(value2));
+        }
         return client.call("DELETE", url.build())
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
@@ -244,6 +249,7 @@ public final class VirtualMachinesDisks {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500",
                         "503")
                 .options(requestOptions)

@@ -18,9 +18,11 @@ export interface DevWorkstationsForgejoListDevForgejoRepositoriesOptions {
   q?: string | undefined;
 }
 
-/** The dev workstations forgejo operations, reached through the client's `devWorkstationsForgejo`. */
+/**
+ * The dev workstations forgejo operations, reached through the client's `devWorkstationsForgejo`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsForgejo {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/forgejo/{harbor_id}/repositories`. */

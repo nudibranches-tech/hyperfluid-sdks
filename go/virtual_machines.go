@@ -214,3 +214,72 @@ func (a *VirtualMachines) UpdateCrd(ctx context.Context, organizationID uuid.UUI
 	req.SetJSONBody(patchVirtualMachineCrdRequestBody)
 	return a.client.execute(ctx, req, nil)
 }
+
+// RetrieveMediaCatalog sends GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog.
+func (a *VirtualMachines) RetrieveMediaCatalog(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) (*VirtualMachineImageCatalog, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out VirtualMachineImageCatalog
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeletePendingChanges sends DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes.
+func (a *VirtualMachines) DeletePendingChanges(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// Restart sends POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart.
+func (a *VirtualMachines) Restart(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) (*RestartVirtualMachineResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out RestartVirtualMachineResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RootDiskRelease sends POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release.
+func (a *VirtualMachines) RootDiskRelease(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, releaseRootDiskRequestBody ReleaseRootDiskRequestBody, opts ...RequestOption) (*ReleaseRootDiskResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(releaseRootDiskRequestBody)
+	var out ReleaseRootDiskResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}

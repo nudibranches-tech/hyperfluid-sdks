@@ -23,9 +23,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The registry views proxies operations, reached through the client's `registryViews.proxies`. */
+/**
+ * The registry views proxies operations, reached through the client's `registryViews.proxies`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RegistryViewsProxies {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** List the harbor's registry proxies with their state. Member role. */

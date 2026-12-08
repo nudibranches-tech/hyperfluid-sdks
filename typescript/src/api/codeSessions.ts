@@ -90,7 +90,10 @@ export interface CodeSessionsRetrieveNetworkOptions {
   sinceSecs?: number | undefined;
 }
 
-/** The code sessions operations, reached through the client's `code.sessions`. */
+/**
+ * The code sessions operations, reached through the client's `code.sessions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CodeSessions {
   private _byName?: CodeSessionsByName;
   private _files?: CodeSessionsFiles;
@@ -98,7 +101,6 @@ export class CodeSessions {
   private _permissions?: CodeSessionsPermissions;
   private _questions?: CodeSessionsQuestions;
   private _queue?: CodeSessionsQueue;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The by name operations. */

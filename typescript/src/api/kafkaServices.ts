@@ -30,9 +30,11 @@ export interface KafkaServicesListOptions {
   offset?: number | undefined;
 }
 
-/** The kafka services operations, reached through the client's `kafkaServices`. */
+/**
+ * The kafka services operations, reached through the client's `kafkaServices`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class KafkaServices {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/kafka-services/{kafka_service_id}`. */

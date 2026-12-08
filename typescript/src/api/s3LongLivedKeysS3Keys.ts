@@ -28,9 +28,11 @@ export interface S3LongLivedKeysS3KeysRevokeOptions {
   zoneId?: string | undefined;
 }
 
-/** The s3 long lived keys s3 keys operations, reached through the client's `s3LongLivedKeys.s3Keys`. */
+/**
+ * The s3 long lived keys s3 keys operations, reached through the client's `s3LongLivedKeys.s3Keys`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class S3LongLivedKeysS3Keys {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/harbors/{harbor_id}/s3-keys`. */

@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ai agents sessions operations, reached through the client's `aiAgents.sessions`. */
+/**
+ * The ai agents sessions operations, reached through the client's `aiAgents.sessions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AiAgentsSessions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions`. */

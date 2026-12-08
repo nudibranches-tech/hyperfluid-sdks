@@ -125,6 +125,72 @@ public interface IVirtualMachinesApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<VirtualMachineImageCatalog> RetrieveMediaCatalogAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task DeletePendingChangesAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<RestartVirtualMachineResponse> RestartAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="releaseRootDiskRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ReleaseRootDiskResponse> RootDiskReleaseAsync(
+        Guid organizationId,
+        Guid instanceId,
+        ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>virtual_machines</c> operations, returning the status and headers of the response with its body.</summary>
@@ -207,6 +273,56 @@ public interface IVirtualMachinesApiWithRawResponse
         Guid organizationId,
         Guid instanceId,
         PatchVirtualMachineCrdRequestBody patchVirtualMachineCrdRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IVirtualMachinesApi.RetrieveMediaCatalogAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<VirtualMachineImageCatalog>> RetrieveMediaCatalogAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IVirtualMachinesApi.DeletePendingChangesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> DeletePendingChangesAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IVirtualMachinesApi.RestartAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<RestartVirtualMachineResponse>> RestartAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IVirtualMachinesApi.RootDiskReleaseAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="releaseRootDiskRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ReleaseRootDiskResponse>> RootDiskReleaseAsync(
+        Guid organizationId,
+        Guid instanceId,
+        ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -335,6 +451,63 @@ public sealed partial class VirtualMachinesApi : IVirtualMachinesApi
             requestOptions,
             cancellationToken
         );
+
+    /// <inheritdoc/>
+    public async Task<VirtualMachineImageCatalog> RetrieveMediaCatalogAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveMediaCatalogAsync(organizationId, instanceId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public Task DeletePendingChangesAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) => WithRawResponse.DeletePendingChangesAsync(organizationId, instanceId, requestOptions, cancellationToken);
+
+    /// <inheritdoc/>
+    public async Task<RestartVirtualMachineResponse> RestartAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RestartAsync(organizationId, instanceId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<ReleaseRootDiskResponse> RootDiskReleaseAsync(
+        Guid organizationId,
+        Guid instanceId,
+        ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RootDiskReleaseAsync(
+                organizationId,
+                instanceId,
+                releaseRootDiskRequestBody,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>virtual_machines</c> operations, returning the status and headers of the response with its body.</summary>
@@ -612,6 +785,173 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
             HyperfluidJsonContext.Default.PatchVirtualMachineCrdRequestBody
         );
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<VirtualMachineImageCatalog>> RetrieveMediaCatalogAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var instanceIdSegment = ApiRequest.EncodePathParam(
+            "instance_id",
+            instanceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/virtual-machines/{instanceIdSegment}/media-catalog",
+            "virtual_machines.retrieve_media_catalog"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.VirtualMachineImageCatalog,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> DeletePendingChangesAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var instanceIdSegment = ApiRequest.EncodePathParam(
+            "instance_id",
+            instanceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Delete,
+            $"/api/v1/organizations/{organizationIdSegment}/virtual-machines/{instanceIdSegment}/pending-changes",
+            "virtual_machines.delete_pending_changes"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<RestartVirtualMachineResponse>> RestartAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var instanceIdSegment = ApiRequest.EncodePathParam(
+            "instance_id",
+            instanceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/virtual-machines/{instanceIdSegment}/restart",
+            "virtual_machines.restart"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.RestartVirtualMachineResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ReleaseRootDiskResponse>> RootDiskReleaseAsync(
+        Guid organizationId,
+        Guid instanceId,
+        ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(releaseRootDiskRequestBody);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var instanceIdSegment = ApiRequest.EncodePathParam(
+            "instance_id",
+            instanceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/virtual-machines/{instanceIdSegment}/root-disk/release",
+            "virtual_machines.root_disk_release"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(releaseRootDiskRequestBody, HyperfluidJsonContext.Default.ReleaseRootDiskRequestBody);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ReleaseRootDiskResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 }
 

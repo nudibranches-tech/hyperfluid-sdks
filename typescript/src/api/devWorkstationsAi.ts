@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations ai operations, reached through the client's `devWorkstationsAi`. */
+/**
+ * The dev workstations ai operations, reached through the client's `devWorkstationsAi`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAi {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/dev/workstations/{id}/ai/edit`. */

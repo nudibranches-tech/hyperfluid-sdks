@@ -46,9 +46,7 @@ class AccessRequestsRequestsTest(unittest.TestCase):
         call(
             client.access_requests.requests.explain,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(
-                ExplainAccessBody, '{"checks":[{"action":"dev_workstation:update"}]}'
-            ),
+            body=decode(ExplainAccessBody, '{"checks":[{"action":"registry:read"}]}'),
         )
         self.assertEqual(
             requests,

@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The faker create schema operations, reached through the client's `fakerCreateSchema`. */
+/**
+ * The faker create schema operations, reached through the client's `fakerCreateSchema`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class FakerCreateSchema {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/data-containers/faker/{data_container_id}/schemas`. */

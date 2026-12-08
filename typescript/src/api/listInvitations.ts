@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The list invitations operations, reached through the client's `listInvitations`. */
+/**
+ * The list invitations operations, reached through the client's `listInvitations`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ListInvitations {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/invitations`. */

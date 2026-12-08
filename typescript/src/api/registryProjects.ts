@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The registry projects operations, reached through the client's `registryProjects`. */
+/**
+ * The registry projects operations, reached through the client's `registryProjects`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RegistryProjects {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects`. */

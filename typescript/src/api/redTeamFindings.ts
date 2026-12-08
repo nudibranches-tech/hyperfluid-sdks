@@ -41,9 +41,11 @@ export interface RedTeamFindingsListOptions {
   triageState?: RedTeamTriageState | undefined;
 }
 
-/** The red team findings operations, reached through the client's `redTeam.findings`. */
+/**
+ * The red team findings operations, reached through the client's `redTeam.findings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedTeamFindings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/findings`. */

@@ -19,9 +19,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ai agents channels slack operations, reached through the client's `aiAgents.channels.slack`. */
+/**
+ * The ai agents channels slack operations, reached through the client's `aiAgents.channels.slack`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AiAgentsChannelsSlack {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `PUT /api/v1/organizations/{organization_id}/ai-agents/{id}/channels/slack`. */

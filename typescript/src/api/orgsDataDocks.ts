@@ -19,9 +19,11 @@ export interface OrgsDataDocksListOptions {
   slug?: string | undefined;
 }
 
-/** The orgs data docks operations, reached through the client's `orgs.dataDocks`. */
+/**
+ * The orgs data docks operations, reached through the client's `orgs.dataDocks`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OrgsDataDocks {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/orgs/{organization_id}/data-docks`. */

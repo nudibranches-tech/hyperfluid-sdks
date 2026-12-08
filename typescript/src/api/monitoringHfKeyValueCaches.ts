@@ -94,9 +94,11 @@ export interface MonitoringHfKeyValueCachesListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring hf key value caches operations, reached through the client's `monitoring.hfKeyValueCaches`. */
+/**
+ * The monitoring hf key value caches operations, reached through the client's `monitoring.hfKeyValueCaches`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringHfKeyValueCaches {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get historical logs for a Valkey cache (HfKeyValueCache). */

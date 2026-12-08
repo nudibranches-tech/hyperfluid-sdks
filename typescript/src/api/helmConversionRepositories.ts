@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The helm conversion repositories operations, reached through the client's `helmConversion.repositories`. */
+/**
+ * The helm conversion repositories operations, reached through the client's `helmConversion.repositories`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class HelmConversionRepositories {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/repositories`. */

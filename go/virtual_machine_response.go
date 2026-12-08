@@ -11,6 +11,18 @@ import (
 
 // VirtualMachineResponse is the VirtualMachineResponse object of the Hyperfluid API.
 type VirtualMachineResponse struct {
+	Applied *VirtualMachineAppliedDto `json:"applied,omitempty"`
+
+	// The volume the virtual machine asks to boot from instead of its root
+	// disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
+	// by the single-VM read only; absent means the root disk.
+	BootDisk *string `json:"boot_disk,omitempty"`
+
+	// The boot order the virtual machine asks for (`spec.bootOrder`),
+	// applied at the next restart. Set by the single-VM read only; absent
+	// means the built-in order.
+	BootOrder []string `json:"boot_order,omitzero"`
+
 	// Observed guest capabilities: which consoles are attached, whether the
 	// guest agent is connected, and the guest OS when it reports one. `None`
 	// until the operator has seen a `VirtualMachineInstance`.
@@ -49,6 +61,10 @@ type VirtualMachineResponse struct {
 
 	IPAddress *string `json:"ip_address,omitempty"`
 
+	// The ISO images the virtual machine asks for as CD-ROMs (`spec.media`),
+	// applied at the next restart. Set by the single-VM read only.
+	Media []VirtualMachineMediaDto `json:"media,omitzero"`
+
 	Memory string `json:"memory"`
 
 	Name string `json:"name"`
@@ -56,6 +72,11 @@ type VirtualMachineResponse struct {
 	Network VirtualMachineNetworkResponse `json:"network"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
+
+	// Whether the virtual machine has changes only a restart applies (its
+	// `RestartRequired` condition is True; the reason says which kind).
+	// Absent from an older console.
+	PendingRestart *bool `json:"pending_restart,omitempty"`
 
 	Phase *string `json:"phase,omitempty"`
 
@@ -74,6 +95,11 @@ type VirtualMachineResponse struct {
 	// (`port_forward`) can take effect. Read-only, never accepted as input.
 	// An older console does not send it.
 	PortForwardAllowed *bool `json:"port_forward_allowed,omitempty"`
+
+	// Whether the root disk was handed over to a volume
+	// (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
+	// only; absent means the virtual machine still owns its root disk.
+	RootDiskReleased *bool `json:"root_disk_released,omitempty"`
 
 	Running bool `json:"running"`
 
@@ -110,7 +136,7 @@ func (v *VirtualMachineResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "capabilities", "conditions", "cpu", "created_at", "description", "desktop", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "memory", "name", "network", "organization_id", "phase", "placement", "port_forward", "port_forward_allowed", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name", "volume_backup_enabled", "volume_backup_target")
+	v.ExtraFields = extraFields(fields, "applied", "boot_disk", "boot_order", "capabilities", "conditions", "cpu", "created_at", "description", "desktop", "disk", "disks", "harbor_id", "id", "image_key", "image_source_ref", "import_progress", "install_media", "ip_address", "media", "memory", "name", "network", "organization_id", "pending_restart", "phase", "placement", "port_forward", "port_forward_allowed", "root_disk_released", "running", "slug", "tags", "updated_at", "user_data_secret_name", "vmi_name", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

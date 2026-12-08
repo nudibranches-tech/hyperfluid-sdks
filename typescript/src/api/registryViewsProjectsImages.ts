@@ -29,9 +29,11 @@ export interface RegistryViewsProjectsImagesScanOptions {
   reference?: string | undefined;
 }
 
-/** The registry views projects images operations, reached through the client's `registryViews.projects.images`. */
+/**
+ * The registry views projects images operations, reached through the client's `registryViews.projects.images`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RegistryViewsProjectsImages {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

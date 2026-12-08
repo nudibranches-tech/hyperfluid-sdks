@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations repositories operations, reached through the client's `devWorkstationsRepositories`. */
+/**
+ * The dev workstations repositories operations, reached through the client's `devWorkstationsRepositories`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsRepositories {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/repositories`. */

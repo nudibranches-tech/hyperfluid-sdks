@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The super catalog handlers operations, reached through the client's `superCatalogHandlers`. */
+/**
+ * The super catalog handlers operations, reached through the client's `superCatalogHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperCatalogHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-docks/{data_dock_id}/catalogs`. */

@@ -159,6 +159,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType VOLUME_LIFECYCLE =
             new AuditLogEventType("volume_lifecycle", Value.VOLUME_LIFECYCLE);
 
+    /** The value {@code "virtual_machine_change"}. */
+    public static final AuditLogEventType VIRTUAL_MACHINE_CHANGE =
+            new AuditLogEventType("virtual_machine_change", Value.VIRTUAL_MACHINE_CHANGE);
+
     /** The value {@code "port_forward"}. */
     public static final AuditLogEventType PORT_FORWARD =
             new AuditLogEventType("port_forward", Value.PORT_FORWARD);
@@ -481,6 +485,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("network_edge_cut", NETWORK_EDGE_CUT),
                     Map.entry("network_edge_restored", NETWORK_EDGE_RESTORED),
                     Map.entry("volume_lifecycle", VOLUME_LIFECYCLE),
+                    Map.entry("virtual_machine_change", VIRTUAL_MACHINE_CHANGE),
                     Map.entry("port_forward", PORT_FORWARD),
                     Map.entry("platform_uplink_event", PLATFORM_UPLINK_EVENT),
                     Map.entry(
@@ -718,6 +723,8 @@ public final class AuditLogEventType implements ToQueryParam {
         NETWORK_EDGE_RESTORED,
         /** The {@code VOLUME_LIFECYCLE} constant. */
         VOLUME_LIFECYCLE,
+        /** The {@code VIRTUAL_MACHINE_CHANGE} constant. */
+        VIRTUAL_MACHINE_CHANGE,
         /** The {@code PORT_FORWARD} constant. */
         PORT_FORWARD,
         /** The {@code PLATFORM_UPLINK_EVENT} constant. */
@@ -920,6 +927,8 @@ public final class AuditLogEventType implements ToQueryParam {
         NETWORK_EDGE_RESTORED,
         /** The {@code VOLUME_LIFECYCLE} constant. */
         VOLUME_LIFECYCLE,
+        /** The {@code VIRTUAL_MACHINE_CHANGE} constant. */
+        VIRTUAL_MACHINE_CHANGE,
         /** The {@code PORT_FORWARD} constant. */
         PORT_FORWARD,
         /** The {@code PLATFORM_UPLINK_EVENT} constant. */

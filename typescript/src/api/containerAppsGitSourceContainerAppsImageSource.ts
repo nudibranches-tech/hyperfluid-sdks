@@ -37,9 +37,11 @@ export interface ContainerAppsGitSourceContainerAppsImageSourceListSyncsOptions 
   cursor?: string | undefined;
 }
 
-/** The container apps git source container apps image source operations, reached through the client's `containerAppsGitSource.containerApps.imageSource`. */
+/**
+ * The container apps git source container apps image source operations, reached through the client's `containerAppsGitSource.containerApps.imageSource`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ContainerAppsGitSourceContainerAppsImageSource {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/check`. */

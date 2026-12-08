@@ -23,9 +23,11 @@ export interface AirflowsPodsListLogsOptions {
   container?: string | undefined;
 }
 
-/** The airflows pods operations, reached through the client's `airflows.pods`. */
+/**
+ * The airflows pods operations, reached through the client's `airflows.pods`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AirflowsPods {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods`. */

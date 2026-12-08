@@ -23,9 +23,11 @@ export interface PipelinesStatsApiGetPipelinesStatsOptions {
   harborId?: string | undefined;
 }
 
-/** The pipelines stats operations, reached through the client's `pipelines.stats`. */
+/**
+ * The pipelines stats operations, reached through the client's `pipelines.stats`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class PipelinesStatsApi {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/pipelines/stats`. */

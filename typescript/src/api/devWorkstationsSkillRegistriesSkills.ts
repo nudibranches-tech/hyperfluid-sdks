@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations skill registries skills operations, reached through the client's `devWorkstationsSkillRegistries.skills`. */
+/**
+ * The dev workstations skill registries skills operations, reached through the client's `devWorkstationsSkillRegistries.skills`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsSkillRegistriesSkills {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

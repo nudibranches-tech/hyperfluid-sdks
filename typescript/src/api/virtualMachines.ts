@@ -9,6 +9,18 @@ import {
   PatchVirtualMachineCrdRequestBodySerializer,
 } from "../models/patchVirtualMachineCrdRequestBody.js";
 import {
+  type ReleaseRootDiskRequestBody,
+  ReleaseRootDiskRequestBodySerializer,
+} from "../models/releaseRootDiskRequestBody.js";
+import {
+  type ReleaseRootDiskResponse,
+  ReleaseRootDiskResponseSerializer,
+} from "../models/releaseRootDiskResponse.js";
+import {
+  type RestartVirtualMachineResponse,
+  RestartVirtualMachineResponseSerializer,
+} from "../models/restartVirtualMachineResponse.js";
+import {
   type VirtualMachineImageCatalog,
   VirtualMachineImageCatalogSerializer,
 } from "../models/virtualMachineImageCatalog.js";
@@ -42,10 +54,12 @@ export interface VirtualMachinesListOptions {
   search?: string | undefined;
 }
 
-/** The virtual machines operations, reached through the client's `virtualMachines`. */
+/**
+ * The virtual machines operations, reached through the client's `virtualMachines`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VirtualMachines {
   private _disks?: VirtualMachinesDisks;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The disks operations. */
@@ -209,5 +223,85 @@ export class VirtualMachines {
       )
     );
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog`. */
+  public retrieveMediaCatalog(
+    organizationId: string,
+    instanceId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<VirtualMachineImageCatalog> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("instance_id", instanceId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      VirtualMachineImageCatalogSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes`. */
+  public deletePendingChanges(
+    organizationId: string,
+    instanceId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("instance_id", instanceId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart`. */
+  public restart(
+    organizationId: string,
+    instanceId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<RestartVirtualMachineResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("instance_id", instanceId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      RestartVirtualMachineResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release`. */
+  public rootDiskRelease(
+    organizationId: string,
+    instanceId: string,
+    releaseRootDiskRequestBody: ReleaseRootDiskRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<ReleaseRootDiskResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("instance_id", instanceId, "simple", false);
+    request.setBody(
+      ReleaseRootDiskRequestBodySerializer.serialize(releaseRootDiskRequestBody)
+    );
+    return request.send(
+      this.requestCtx,
+      ReleaseRootDiskResponseSerializer.parse,
+      requestOptions
+    );
   }
 }

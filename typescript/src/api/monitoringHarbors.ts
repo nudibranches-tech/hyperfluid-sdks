@@ -47,10 +47,12 @@ export interface MonitoringHarborsRetrieveVirtualMachinesUsageOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring harbors operations, reached through the client's `monitoring.harbors`. */
+/**
+ * The monitoring harbors operations, reached through the client's `monitoring.harbors`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringHarbors {
   private _githubRunners?: MonitoringHarborsGithubRunners;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The github runners operations. */

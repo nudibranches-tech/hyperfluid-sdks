@@ -25,10 +25,12 @@ export interface LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
   offset?: number | undefined;
 }
 
-/** The llm credits operations, reached through the client's `llmCredits`. */
+/**
+ * The llm credits operations, reached through the client's `llmCredits`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class LlmCredits {
   private _budgets?: LlmCreditsBudgets;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The budgets operations. */

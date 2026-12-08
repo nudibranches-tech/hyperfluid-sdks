@@ -36,9 +36,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The compute docks operations, reached through the client's `computeDocks`. */
+/**
+ * The compute docks operations, reached through the client's `computeDocks`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ComputeDocks {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/compute-docks/{compute_dock_id}/ssh/sign`. */

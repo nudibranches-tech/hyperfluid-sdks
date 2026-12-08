@@ -19,9 +19,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The argo cd applications revisions operations, reached through the client's `argoCd.applications.revisions`. */
+/**
+ * The argo cd applications revisions operations, reached through the client's `argoCd.applications.revisions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ArgoCdApplicationsRevisions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/argocd/applications/{app}/revision`. */

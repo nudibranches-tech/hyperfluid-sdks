@@ -49,10 +49,12 @@ export interface DevWorkstationsFilesSearchWorkstationOptions {
   limit?: number | undefined;
 }
 
-/** The dev workstations files operations, reached through the client's `devWorkstationsFiles`. */
+/**
+ * The dev workstations files operations, reached through the client's `devWorkstationsFiles`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsFiles {
   private _file?: DevWorkstationsFilesFile;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The file operations. */

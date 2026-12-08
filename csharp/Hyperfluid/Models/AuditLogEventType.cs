@@ -113,6 +113,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>volume_lifecycle</c></summary>
     public static AuditLogEventType VolumeLifecycle { get; } = new("volume_lifecycle");
 
+    /// <summary><c>virtual_machine_change</c></summary>
+    public static AuditLogEventType VirtualMachineChange { get; } = new("virtual_machine_change");
+
     /// <summary><c>port_forward</c></summary>
     public static AuditLogEventType PortForward { get; } = new("port_forward");
 
@@ -352,6 +355,7 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "network_edge_cut"
                 or "network_edge_restored"
                 or "volume_lifecycle"
+                or "virtual_machine_change"
                 or "port_forward"
                 or "platform_uplink_event"
                 or "service_account_credentials_issued"
@@ -522,6 +526,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>volume_lifecycle</c></summary>
         public const string VolumeLifecycle = "volume_lifecycle";
+
+        /// <summary><c>virtual_machine_change</c></summary>
+        public const string VirtualMachineChange = "virtual_machine_change";
 
         /// <summary><c>port_forward</c></summary>
         public const string PortForward = "port_forward";

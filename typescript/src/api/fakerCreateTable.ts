@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The faker create table operations, reached through the client's `fakerCreateTable`. */
+/**
+ * The faker create table operations, reached through the client's `fakerCreateTable`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class FakerCreateTable {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/data-containers/faker/{data_container_id}/schemas/{schema_id}/tables`. */

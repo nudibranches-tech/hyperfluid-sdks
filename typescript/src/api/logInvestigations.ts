@@ -67,9 +67,11 @@ export interface LogInvestigationsListEventsOptions {
   afterSeq?: number | undefined;
 }
 
-/** The log investigations operations, reached through the client's `logInvestigations`. */
+/**
+ * The log investigations operations, reached through the client's `logInvestigations`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class LogInvestigations {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The caller's own runs, newest first. Someone else's runs are never listed. */

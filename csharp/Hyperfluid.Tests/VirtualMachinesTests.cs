@@ -14,7 +14,7 @@ public class VirtualMachinesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"data\":[{\"cpu\":\"sample\",\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"disk\":\"sample\",\"disks\":[{\"guest_path\":\"sample\",\"serial\":\"sample\",\"state\":\"PendingRestart\",\"volume_name\":\"sample\"}],\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"image_key\":\"sample\",\"image_source_ref\":\"sample\",\"memory\":\"sample\",\"name\":\"sample\",\"network\":{\"ports\":[{\"container_port\":-123456789,\"name\":\"sample\"}],\"service_state\":\"Ready\"},\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"running\":true,\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}],\"limit\":9007199254740993,\"page\":-9007199254740993,\"total\":9007199254740993}"
+            "{\"data\":[{\"cpu\":\"sample\",\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"disk\":\"sample\",\"disks\":[{\"guest_path\":\"sample\",\"serial\":\"sample\",\"state\":\"PendingStart\",\"volume_name\":\"sample\"}],\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"image_key\":\"sample\",\"image_source_ref\":\"sample\",\"memory\":\"sample\",\"name\":\"sample\",\"network\":{\"ports\":[{\"container_port\":-123456789,\"name\":\"sample\"}],\"service_state\":\"ApplyFailed\"},\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"running\":true,\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}],\"limit\":9007199254740993,\"page\":-9007199254740993,\"total\":9007199254740993}"
         );
         await mock.Client.VirtualMachines.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -35,7 +35,7 @@ public class VirtualMachinesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"cpu\":\"sample\",\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"disk\":\"sample\",\"disks\":[{\"guest_path\":\"sample\",\"serial\":\"sample\",\"state\":\"Attaching\",\"volume_name\":\"sample\"}],\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"image_key\":\"sample\",\"image_source_ref\":\"sample\",\"memory\":\"sample\",\"name\":\"sample\",\"network\":{\"ports\":[{\"container_port\":123456789,\"name\":\"sample\"}],\"service_state\":\"Ready\"},\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"running\":true,\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
+            "{\"cpu\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"disk\":\"sample\",\"disks\":[{\"guest_path\":\"sample\",\"serial\":\"sample\",\"state\":\"PendingRestart\",\"volume_name\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"image_key\":\"sample\",\"image_source_ref\":\"sample\",\"memory\":\"sample\",\"name\":\"sample\",\"network\":{\"ports\":[{\"container_port\":2147483647,\"name\":\"sample\"}],\"service_state\":\"InvalidName\"},\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"running\":true,\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
         );
         await mock.Client.VirtualMachines.CreateCrdAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -80,7 +80,7 @@ public class VirtualMachinesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"cpu\":\"sample\",\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"disk\":\"sample\",\"disks\":[{\"guest_path\":\"sample\",\"serial\":\"sample\",\"state\":\"Attaching\",\"volume_name\":\"sample\"}],\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"image_key\":\"sample\",\"image_source_ref\":\"sample\",\"memory\":\"sample\",\"name\":\"sample\",\"network\":{\"ports\":[{\"container_port\":123456789,\"name\":\"sample\"}],\"service_state\":\"Ready\"},\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"running\":true,\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
+            "{\"cpu\":\"sample\",\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"disk\":\"sample\",\"disks\":[{\"guest_path\":\"sample\",\"serial\":\"sample\",\"state\":\"PendingRestart\",\"volume_name\":\"sample\"}],\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"image_key\":\"sample\",\"image_source_ref\":\"sample\",\"memory\":\"sample\",\"name\":\"sample\",\"network\":{\"ports\":[{\"container_port\":2147483647,\"name\":\"sample\"}],\"service_state\":\"InvalidName\"},\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"running\":true,\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
         );
         await mock.Client.VirtualMachines.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -125,6 +125,79 @@ public class VirtualMachinesTests
             new[]
             {
                 "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task RetrieveMediaCatalog()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"sources\":[{\"images\":[{\"description\":\"sample\",\"key\":\"sample\"}],\"name\":\"sample\"}]}"
+        );
+        await mock.Client.VirtualMachines.RetrieveMediaCatalogAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/media-catalog",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task DeletePendingChanges()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.VirtualMachines.DeletePendingChangesAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/pending-changes",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task Restart()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"restart_request\":\"sample\"}");
+        await mock.Client.VirtualMachines.RestartAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/restart",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task RootDiskRelease()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"volume_name\":\"sample\"}");
+        await mock.Client.VirtualMachines.RootDiskReleaseAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.ReleaseRootDiskRequestBody>("{\"volume_name\":\"sample\"}")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/root-disk/release",
             },
             mock.Requests
         );

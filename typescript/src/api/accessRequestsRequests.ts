@@ -89,9 +89,11 @@ export interface AccessRequestsRequestsListRegisterOptions {
   route?: RegisterRoute | undefined;
 }
 
-/** The access requests requests operations, reached through the client's `accessRequests.requests`. */
+/**
+ * The access requests requests operations, reached through the client's `accessRequests.requests`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AccessRequestsRequests {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

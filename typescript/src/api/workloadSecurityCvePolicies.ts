@@ -23,10 +23,12 @@ export interface WorkloadSecurityCvePoliciesListEnforcementsOptions {
   includeReleased?: boolean | undefined;
 }
 
-/** The workload security cve policies operations, reached through the client's `workloadSecurity.cvePolicies`. */
+/**
+ * The workload security cve policies operations, reached through the client's `workloadSecurity.cvePolicies`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class WorkloadSecurityCvePolicies {
   private _rules?: WorkloadSecurityCvePoliciesRules;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The rules operations. */

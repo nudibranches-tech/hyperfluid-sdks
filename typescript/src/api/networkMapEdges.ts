@@ -28,9 +28,11 @@ export interface NetworkMapEdgesRetrieveTrafficOptions {
   sinceSecs?: number | undefined;
 }
 
-/** The network map edges operations, reached through the client's `networkMap.edges`. */
+/**
+ * The network map edges operations, reached through the client's `networkMap.edges`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class NetworkMapEdges {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

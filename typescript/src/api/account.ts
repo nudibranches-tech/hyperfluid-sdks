@@ -24,9 +24,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The account operations, reached through the client's `account`. */
+/**
+ * The account operations, reached through the client's `account`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Account {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get the caller's account: profile, sign-in methods and linked identity providers. */

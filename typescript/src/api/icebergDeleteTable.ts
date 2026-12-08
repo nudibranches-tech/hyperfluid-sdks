@@ -7,9 +7,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg delete table operations, reached through the client's `icebergDeleteTable`. */
+/**
+ * The iceberg delete table operations, reached through the client's `icebergDeleteTable`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergDeleteTable {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

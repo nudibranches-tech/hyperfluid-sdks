@@ -69,9 +69,11 @@ export interface ConvertersFileToTableBody {
   tableName?: string | null | undefined;
 }
 
-/** The converters operations, reached through the client's `converters`. */
+/**
+ * The converters operations, reached through the client's `converters`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Converters {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The shared models operations, reached through the client's `sharedModels`. */
+/**
+ * The shared models operations, reached through the client's `sharedModels`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SharedModels {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/shared-models`. */

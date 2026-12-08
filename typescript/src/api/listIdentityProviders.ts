@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The list identity providers operations, reached through the client's `listIdentityProviders`. */
+/**
+ * The list identity providers operations, reached through the client's `listIdentityProviders`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ListIdentityProviders {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/invitations/{token}/identity-providers`. */

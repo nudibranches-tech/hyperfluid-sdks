@@ -141,7 +141,14 @@ public final class CreateSecretRequestBody {
     }
 
     /**
-     * The {@code value} property.
+     * The value itself, in the shape <code>secret_type</code> calls for: a JSON string for <code>
+     * plaintext</code>, any JSON document for <code>json</code>, <code>{auths: {&lt;registry&gt;:
+     * {username, password, auth}}}</code> for <code>oci_registry_config</code>, and <code>
+     * {provider,
+     * token, username?, base_url?}</code> for <code>scm_credential</code>. A value of another shape
+     * is refused with a <code>400</code>. Not the <code>{type, value}</code> object the value
+     * endpoint answers with: that form is still accepted for <code>plaintext</code> and <code>json
+     * </code>, for clients written against it, and stored as the bare value.
      *
      * @return the value, never null
      */
@@ -300,7 +307,15 @@ public final class CreateSecretRequestBody {
         }
 
         /**
-         * The {@code value} property.
+         * The value itself, in the shape <code>secret_type</code> calls for: a JSON string for
+         * <code>plaintext</code>, any JSON document for <code>json</code>, <code>
+         * {auths: {&lt;registry&gt;:
+         * {username, password, auth}}}</code> for <code>oci_registry_config</code>, and <code>
+         * {provider,
+         * token, username?, base_url?}</code> for <code>scm_credential</code>. A value of another
+         * shape is refused with a <code>400</code>. Not the <code>{type, value}</code> object the
+         * value endpoint answers with: that form is still accepted for <code>plaintext</code> and
+         * <code>json</code>, for clients written against it, and stored as the bare value.
          *
          * @param value the value
          * @return this builder

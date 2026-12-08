@@ -26,9 +26,11 @@ export interface RedTeamRepositoriesRetrieveTrendOptions {
   limit?: number | undefined;
 }
 
-/** The red team repositories operations, reached through the client's `redTeam.repositories`. */
+/**
+ * The red team repositories operations, reached through the client's `redTeam.repositories`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedTeamRepositories {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/red-team/repositories`. */

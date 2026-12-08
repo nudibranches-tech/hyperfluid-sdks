@@ -657,6 +657,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_virtual_desktop_session_variant import (
         AuditLogEventVirtualDesktopSessionVariant,
     )
+    from .audit_log_event_virtual_machine_change_variant import (
+        AuditLogEventVirtualMachineChangeVariant,
+    )
     from .audit_log_event_virtual_machine_console_session_variant import (
         AuditLogEventVirtualMachineConsoleSessionVariant,
     )
@@ -1499,6 +1502,7 @@ if _t.TYPE_CHECKING:
     from .direct_access_changed_log import DirectAccessChangedLog
     from .direct_change_text import DirectChangeText
     from .discard_request import DiscardRequest, DiscardRequestParam
+    from .disk_apply_mode import DiskApplyMode, DiskApplyModeLiteral
     from .document_kind import DocumentKind, DocumentKindLiteral
     from .domain_verification_response import DomainVerificationResponse
     from .domain_verification_state_dto import (
@@ -2634,6 +2638,11 @@ if _t.TYPE_CHECKING:
         RejectAccessRequestBody,
         RejectAccessRequestBodyParam,
     )
+    from .release_root_disk_request_body import (
+        ReleaseRootDiskRequestBody,
+        ReleaseRootDiskRequestBodyParam,
+    )
+    from .release_root_disk_response import ReleaseRootDiskResponse
     from .remediation import Remediation
     from .rename_terminal_request import (
         RenameTerminalRequest,
@@ -2708,6 +2717,7 @@ if _t.TYPE_CHECKING:
     from .resource_tier_catalog_entry import ResourceTierCatalogEntry
     from .resource_tier_catalog_response import ResourceTierCatalogResponse
     from .restart_row import RestartRow
+    from .restart_virtual_machine_response import RestartVirtualMachineResponse
     from .restore_from_backup import RestoreFromBackup, RestoreFromBackupParam
     from .restriction_evaluation_result import RestrictionEvaluationResult
     from .results_page import ResultsPage
@@ -2905,6 +2915,10 @@ if _t.TYPE_CHECKING:
     from .set_bucket_versioning_request import (
         SetBucketVersioningRequest,
         SetBucketVersioningRequestParam,
+    )
+    from .set_harbor_network_isolation_request import (
+        SetHarborNetworkIsolationRequest,
+        SetHarborNetworkIsolationRequestParam,
     )
     from .set_key_budget_body import SetKeyBudgetBody, SetKeyBudgetBodyParam
     from .set_managed_postgresql_extensions_request_body import (
@@ -3394,6 +3408,17 @@ if _t.TYPE_CHECKING:
         VirtualDesktopSessionPhase,
         VirtualDesktopSessionPhaseLiteral,
     )
+    from .virtual_machine_applied_disk_dto import VirtualMachineAppliedDiskDto
+    from .virtual_machine_applied_dto import VirtualMachineAppliedDto
+    from .virtual_machine_boot_disk_patch import (
+        VirtualMachineBootDiskPatch,
+        VirtualMachineBootDiskPatchParam,
+    )
+    from .virtual_machine_change_action import (
+        VirtualMachineChangeAction,
+        VirtualMachineChangeActionLiteral,
+    )
+    from .virtual_machine_change_log import VirtualMachineChangeLog
     from .virtual_machine_console_session_log import VirtualMachineConsoleSessionLog
     from .virtual_machine_desktop_response import VirtualMachineDesktopResponse
     from .virtual_machine_disk_dto import VirtualMachineDiskDto
@@ -3404,6 +3429,10 @@ if _t.TYPE_CHECKING:
     from .virtual_machine_image_catalog import VirtualMachineImageCatalog
     from .virtual_machine_image_catalog_image import VirtualMachineImageCatalogImage
     from .virtual_machine_image_catalog_source import VirtualMachineImageCatalogSource
+    from .virtual_machine_media_dto import (
+        VirtualMachineMediaDto,
+        VirtualMachineMediaDtoParam,
+    )
     from .virtual_machine_network_response import VirtualMachineNetworkResponse
     from .virtual_machine_port_dto import (
         VirtualMachinePortDto,
@@ -3412,6 +3441,10 @@ if _t.TYPE_CHECKING:
     from .virtual_machine_port_protocol import (
         VirtualMachinePortProtocol,
         VirtualMachinePortProtocolLiteral,
+    )
+    from .virtual_machine_resources_patch import (
+        VirtualMachineResourcesPatch,
+        VirtualMachineResourcesPatchParam,
     )
     from .virtual_machine_response import VirtualMachineResponse
     from .virtual_machine_service_state import (
@@ -3948,6 +3981,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventType": "audit_log_event_type",
     "AuditLogEventTypeLiteral": "audit_log_event_type",
     "AuditLogEventVirtualDesktopSessionVariant": "audit_log_event_virtual_desktop_session_variant",
+    "AuditLogEventVirtualMachineChangeVariant": "audit_log_event_virtual_machine_change_variant",
     "AuditLogEventVirtualMachineConsoleSessionVariant": "audit_log_event_virtual_machine_console_session_variant",
     "AuditLogEventVolumeBackupActionVariant": "audit_log_event_volume_backup_action_variant",
     "AuditLogEventVolumeBackupWorkspaceAccessedVariant": "audit_log_event_volume_backup_workspace_accessed_variant",
@@ -4591,6 +4625,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DirectChangeText": "direct_change_text",
     "DiscardRequest": "discard_request",
     "DiscardRequestParam": "discard_request",
+    "DiskApplyMode": "disk_apply_mode",
+    "DiskApplyModeLiteral": "disk_apply_mode",
     "DocumentKind": "document_kind",
     "DocumentKindLiteral": "document_kind",
     "DomainVerificationResponse": "domain_verification_response",
@@ -5577,6 +5613,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegistryUsageResponse": "registry_usage_response",
     "RejectAccessRequestBody": "reject_access_request_body",
     "RejectAccessRequestBodyParam": "reject_access_request_body",
+    "ReleaseRootDiskRequestBody": "release_root_disk_request_body",
+    "ReleaseRootDiskRequestBodyParam": "release_root_disk_request_body",
+    "ReleaseRootDiskResponse": "release_root_disk_response",
     "Remediation": "remediation",
     "RenameTerminalRequest": "rename_terminal_request",
     "RenameTerminalRequestParam": "rename_terminal_request",
@@ -5639,6 +5678,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ResourceTierCatalogEntry": "resource_tier_catalog_entry",
     "ResourceTierCatalogResponse": "resource_tier_catalog_response",
     "RestartRow": "restart_row",
+    "RestartVirtualMachineResponse": "restart_virtual_machine_response",
     "RestoreFromBackup": "restore_from_backup",
     "RestoreFromBackupParam": "restore_from_backup",
     "RestrictionEvaluationResult": "restriction_evaluation_result",
@@ -5837,6 +5877,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetBucketObjectLockRequestParam": "set_bucket_object_lock_request",
     "SetBucketVersioningRequest": "set_bucket_versioning_request",
     "SetBucketVersioningRequestParam": "set_bucket_versioning_request",
+    "SetHarborNetworkIsolationRequest": "set_harbor_network_isolation_request",
+    "SetHarborNetworkIsolationRequestParam": "set_harbor_network_isolation_request",
     "SetKeyBudgetBody": "set_key_budget_body",
     "SetKeyBudgetBodyParam": "set_key_budget_body",
     "SetManagedPostgresqlExtensionsRequestBody": "set_managed_postgresql_extensions_request_body",
@@ -6203,6 +6245,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualDesktopSessionLog": "virtual_desktop_session_log",
     "VirtualDesktopSessionPhase": "virtual_desktop_session_phase",
     "VirtualDesktopSessionPhaseLiteral": "virtual_desktop_session_phase",
+    "VirtualMachineAppliedDiskDto": "virtual_machine_applied_disk_dto",
+    "VirtualMachineAppliedDto": "virtual_machine_applied_dto",
+    "VirtualMachineBootDiskPatch": "virtual_machine_boot_disk_patch",
+    "VirtualMachineBootDiskPatchParam": "virtual_machine_boot_disk_patch",
+    "VirtualMachineChangeAction": "virtual_machine_change_action",
+    "VirtualMachineChangeActionLiteral": "virtual_machine_change_action",
+    "VirtualMachineChangeLog": "virtual_machine_change_log",
     "VirtualMachineConsoleSessionLog": "virtual_machine_console_session_log",
     "VirtualMachineDesktopResponse": "virtual_machine_desktop_response",
     "VirtualMachineDiskDto": "virtual_machine_disk_dto",
@@ -6211,11 +6260,15 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachineImageCatalog": "virtual_machine_image_catalog",
     "VirtualMachineImageCatalogImage": "virtual_machine_image_catalog_image",
     "VirtualMachineImageCatalogSource": "virtual_machine_image_catalog_source",
+    "VirtualMachineMediaDto": "virtual_machine_media_dto",
+    "VirtualMachineMediaDtoParam": "virtual_machine_media_dto",
     "VirtualMachineNetworkResponse": "virtual_machine_network_response",
     "VirtualMachinePortDto": "virtual_machine_port_dto",
     "VirtualMachinePortDtoParam": "virtual_machine_port_dto",
     "VirtualMachinePortProtocol": "virtual_machine_port_protocol",
     "VirtualMachinePortProtocolLiteral": "virtual_machine_port_protocol",
+    "VirtualMachineResourcesPatch": "virtual_machine_resources_patch",
+    "VirtualMachineResourcesPatchParam": "virtual_machine_resources_patch",
     "VirtualMachineResponse": "virtual_machine_response",
     "VirtualMachineServiceState": "virtual_machine_service_state",
     "VirtualMachineServiceStateLiteral": "virtual_machine_service_state",
@@ -6764,6 +6817,7 @@ __all__ = [
     "AuditLogEventType",
     "AuditLogEventTypeLiteral",
     "AuditLogEventVirtualDesktopSessionVariant",
+    "AuditLogEventVirtualMachineChangeVariant",
     "AuditLogEventVirtualMachineConsoleSessionVariant",
     "AuditLogEventVolumeBackupActionVariant",
     "AuditLogEventVolumeBackupWorkspaceAccessedVariant",
@@ -7407,6 +7461,8 @@ __all__ = [
     "DirectChangeText",
     "DiscardRequest",
     "DiscardRequestParam",
+    "DiskApplyMode",
+    "DiskApplyModeLiteral",
     "DocumentKind",
     "DocumentKindLiteral",
     "DomainVerificationResponse",
@@ -8393,6 +8449,9 @@ __all__ = [
     "RegistryUsageResponse",
     "RejectAccessRequestBody",
     "RejectAccessRequestBodyParam",
+    "ReleaseRootDiskRequestBody",
+    "ReleaseRootDiskRequestBodyParam",
+    "ReleaseRootDiskResponse",
     "Remediation",
     "RenameTerminalRequest",
     "RenameTerminalRequestParam",
@@ -8455,6 +8514,7 @@ __all__ = [
     "ResourceTierCatalogEntry",
     "ResourceTierCatalogResponse",
     "RestartRow",
+    "RestartVirtualMachineResponse",
     "RestoreFromBackup",
     "RestoreFromBackupParam",
     "RestrictionEvaluationResult",
@@ -8653,6 +8713,8 @@ __all__ = [
     "SetBucketObjectLockRequestParam",
     "SetBucketVersioningRequest",
     "SetBucketVersioningRequestParam",
+    "SetHarborNetworkIsolationRequest",
+    "SetHarborNetworkIsolationRequestParam",
     "SetKeyBudgetBody",
     "SetKeyBudgetBodyParam",
     "SetManagedPostgresqlExtensionsRequestBody",
@@ -9019,6 +9081,13 @@ __all__ = [
     "VirtualDesktopSessionLog",
     "VirtualDesktopSessionPhase",
     "VirtualDesktopSessionPhaseLiteral",
+    "VirtualMachineAppliedDiskDto",
+    "VirtualMachineAppliedDto",
+    "VirtualMachineBootDiskPatch",
+    "VirtualMachineBootDiskPatchParam",
+    "VirtualMachineChangeAction",
+    "VirtualMachineChangeActionLiteral",
+    "VirtualMachineChangeLog",
     "VirtualMachineConsoleSessionLog",
     "VirtualMachineDesktopResponse",
     "VirtualMachineDiskDto",
@@ -9027,11 +9096,15 @@ __all__ = [
     "VirtualMachineImageCatalog",
     "VirtualMachineImageCatalogImage",
     "VirtualMachineImageCatalogSource",
+    "VirtualMachineMediaDto",
+    "VirtualMachineMediaDtoParam",
     "VirtualMachineNetworkResponse",
     "VirtualMachinePortDto",
     "VirtualMachinePortDtoParam",
     "VirtualMachinePortProtocol",
     "VirtualMachinePortProtocolLiteral",
+    "VirtualMachineResourcesPatch",
+    "VirtualMachineResourcesPatchParam",
     "VirtualMachineResponse",
     "VirtualMachineServiceState",
     "VirtualMachineServiceStateLiteral",

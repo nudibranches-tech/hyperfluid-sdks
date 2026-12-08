@@ -10,9 +10,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The alerting matrix bots operations, reached through the client's `alertingMatrixBots`. */
+/**
+ * The alerting matrix bots operations, reached through the client's `alertingMatrixBots`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertingMatrixBots {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/alerting/matrix-bots`. */

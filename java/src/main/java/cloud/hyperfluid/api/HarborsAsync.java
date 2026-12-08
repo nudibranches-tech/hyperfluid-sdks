@@ -10,6 +10,7 @@ import cloud.hyperfluid.models.EnvironmentDirectoryEntry;
 import cloud.hyperfluid.models.EnvironmentGovernance;
 import cloud.hyperfluid.models.Harbor;
 import cloud.hyperfluid.models.HarborNetworkIsolationResponse;
+import cloud.hyperfluid.models.SetHarborNetworkIsolationRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -297,6 +298,47 @@ public final class HarborsAsync {
                 .sendAsync();
     }
 
+    /**
+     * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+     *
+     * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders the
+     * network policies of the harbor's workloads on its next reconcile.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param setHarborNetworkIsolationRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<HarborNetworkIsolationResponse> updateNetworkIsolation(
+            final UUID organizationId,
+            final UUID harborId,
+            final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest) {
+        return updateNetworkIsolation(
+                organizationId, harborId, setHarborNetworkIsolationRequest, RequestOptions.none());
+    }
+
+    /**
+     * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+     *
+     * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders the
+     * network policies of the harbor's workloads on its next reconcile.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param setHarborNetworkIsolationRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<HarborNetworkIsolationResponse> updateNetworkIsolation(
+            final UUID organizationId,
+            final UUID harborId,
+            final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateNetworkIsolation(
+                        organizationId, harborId, setHarborNetworkIsolationRequest, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -559,6 +601,55 @@ public final class HarborsAsync {
                         final UUID harborId,
                         final RequestOptions requestOptions) {
             return sync.exchangeRetrieveNetworkIsolation(organizationId, harborId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+         *
+         * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders
+         * the network policies of the harbor's workloads on its next reconcile.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param setHarborNetworkIsolationRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<HarborNetworkIsolationResponse>>
+                updateNetworkIsolation(
+                        final UUID organizationId,
+                        final UUID harborId,
+                        final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest) {
+            return updateNetworkIsolation(
+                    organizationId,
+                    harborId,
+                    setHarborNetworkIsolationRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Switch a harbor between <code>lenient</code> and <code>strict</code> east-west isolation.
+         *
+         * <p>Writes <code>spec.networkIsolation</code> on the Harbor CR; the operator re-renders
+         * the network policies of the harbor's workloads on its next reconcile.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param setHarborNetworkIsolationRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<HarborNetworkIsolationResponse>>
+                updateNetworkIsolation(
+                        final UUID organizationId,
+                        final UUID harborId,
+                        final SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeUpdateNetworkIsolation(
+                            organizationId,
+                            harborId,
+                            setHarborNetworkIsolationRequest,
+                            requestOptions)
                     .sendRawAsync();
         }
     }

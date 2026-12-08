@@ -94,9 +94,11 @@ export interface MonitoringModelServingsListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring model servings operations, reached through the client's `monitoring.modelServings`. */
+/**
+ * The monitoring model servings operations, reached through the client's `monitoring.modelServings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringModelServings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get historical logs for a model serving deployment. */

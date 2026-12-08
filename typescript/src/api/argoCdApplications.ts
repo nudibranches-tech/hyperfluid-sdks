@@ -45,10 +45,12 @@ export interface ArgoCdApplicationsDeleteOptions {
   cascade?: boolean | undefined;
 }
 
-/** The argo cd applications operations, reached through the client's `argoCd.applications`. */
+/**
+ * The argo cd applications operations, reached through the client's `argoCd.applications`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ArgoCdApplications {
   private _revisions?: ArgoCdApplicationsRevisions;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The revisions operations. */

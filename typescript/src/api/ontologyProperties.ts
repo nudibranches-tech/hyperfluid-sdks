@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ontology properties operations, reached through the client's `ontology.properties`. */
+/**
+ * The ontology properties operations, reached through the client's `ontology.properties`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OntologyProperties {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}`. */

@@ -174,9 +174,11 @@ export interface PetiteRequeteRetrieveTinyQuerySchemaOptions {
   refresh?: boolean | undefined;
 }
 
-/** The petite requete operations, reached through the client's `petiteRequete`. */
+/**
+ * The petite requete operations, reached through the client's `petiteRequete`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class PetiteRequete {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries`. */

@@ -5,6 +5,9 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateVirtualMachineCrdRequestBody;
 import cloud.hyperfluid.models.PatchVirtualMachineCrdRequestBody;
+import cloud.hyperfluid.models.ReleaseRootDiskRequestBody;
+import cloud.hyperfluid.models.ReleaseRootDiskResponse;
+import cloud.hyperfluid.models.RestartVirtualMachineResponse;
 import cloud.hyperfluid.models.VirtualMachineImageCatalog;
 import cloud.hyperfluid.models.VirtualMachineResponse;
 import cloud.hyperfluid.models.VirtualMachinesPage;
@@ -302,6 +305,124 @@ public final class VirtualMachinesAsync {
                 .sendAsync();
     }
 
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachineImageCatalog> retrieveMediaCatalog(
+            final UUID organizationId, final UUID instanceId) {
+        return retrieveMediaCatalog(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<VirtualMachineImageCatalog> retrieveMediaCatalog(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveMediaCatalog(organizationId, instanceId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deletePendingChanges(
+            final UUID organizationId, final UUID instanceId) {
+        return deletePendingChanges(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deletePendingChanges(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return sync.exchangeDeletePendingChanges(organizationId, instanceId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<RestartVirtualMachineResponse> restart(
+            final UUID organizationId, final UUID instanceId) {
+        return restart(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<RestartVirtualMachineResponse> restart(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return sync.exchangeRestart(organizationId, instanceId, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code POST
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param releaseRootDiskRequestBody the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<ReleaseRootDiskResponse> rootDiskRelease(
+            final UUID organizationId,
+            final UUID instanceId,
+            final ReleaseRootDiskRequestBody releaseRootDiskRequestBody) {
+        return rootDiskRelease(
+                organizationId, instanceId, releaseRootDiskRequestBody, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST
+     * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param releaseRootDiskRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ReleaseRootDiskResponse> rootDiskRelease(
+            final UUID organizationId,
+            final UUID instanceId,
+            final ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRootDiskRelease(
+                        organizationId, instanceId, releaseRootDiskRequestBody, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -559,6 +680,132 @@ public final class VirtualMachinesAsync {
                             instanceId,
                             patchVirtualMachineCrdRequestBody,
                             requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachineImageCatalog>> retrieveMediaCatalog(
+                final UUID organizationId, final UUID instanceId) {
+            return retrieveMediaCatalog(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<VirtualMachineImageCatalog>> retrieveMediaCatalog(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveMediaCatalog(organizationId, instanceId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deletePendingChanges(
+                final UUID organizationId, final UUID instanceId) {
+            return deletePendingChanges(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deletePendingChanges(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDeletePendingChanges(organizationId, instanceId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RestartVirtualMachineResponse>> restart(
+                final UUID organizationId, final UUID instanceId) {
+            return restart(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RestartVirtualMachineResponse>> restart(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRestart(organizationId, instanceId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param releaseRootDiskRequestBody the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ReleaseRootDiskResponse>> rootDiskRelease(
+                final UUID organizationId,
+                final UUID instanceId,
+                final ReleaseRootDiskRequestBody releaseRootDiskRequestBody) {
+            return rootDiskRelease(
+                    organizationId, instanceId, releaseRootDiskRequestBody, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST
+         * /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param releaseRootDiskRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ReleaseRootDiskResponse>> rootDiskRelease(
+                final UUID organizationId,
+                final UUID instanceId,
+                final ReleaseRootDiskRequestBody releaseRootDiskRequestBody,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRootDiskRelease(
+                            organizationId, instanceId, releaseRootDiskRequestBody, requestOptions)
                     .sendRawAsync();
         }
     }

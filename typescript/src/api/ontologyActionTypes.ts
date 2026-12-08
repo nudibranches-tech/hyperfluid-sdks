@@ -22,9 +22,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ontology action types operations, reached through the client's `ontology.actionTypes`. */
+/**
+ * The ontology action types operations, reached through the client's `ontology.actionTypes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OntologyActionTypes {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/orgs/{organization_id}/ontology/action-types`. */

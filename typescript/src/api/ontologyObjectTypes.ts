@@ -30,10 +30,12 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ontology object types operations, reached through the client's `ontology.objectTypes`. */
+/**
+ * The ontology object types operations, reached through the client's `ontology.objectTypes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OntologyObjectTypes {
   private _instances?: OntologyObjectTypesInstances;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The instances operations. */

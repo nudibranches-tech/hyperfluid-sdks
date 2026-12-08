@@ -35,12 +35,14 @@ export interface WorkloadSecurityListRestartsOptions {
   window?: string | undefined;
 }
 
-/** The workload security operations, reached through the client's `workloadSecurity`. */
+/**
+ * The workload security operations, reached through the client's `workloadSecurity`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class WorkloadSecurity {
   private _cvePolicies?: WorkloadSecurityCvePolicies;
   private _settings?: WorkloadSecuritySettings;
   private _workloads?: WorkloadSecurityWorkloads;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The cve policies operations. */

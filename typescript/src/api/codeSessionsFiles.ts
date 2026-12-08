@@ -37,9 +37,11 @@ export interface CodeSessionsFilesListOptions {
   repository?: string | undefined;
 }
 
-/** The code sessions files operations, reached through the client's `code.sessions.files`. */
+/**
+ * The code sessions files operations, reached through the client's `code.sessions.files`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CodeSessionsFiles {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/file`. */

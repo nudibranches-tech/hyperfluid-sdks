@@ -22,11 +22,13 @@ export interface ManagedPostgreSqLsManagedPostgresqlsListLogsOptions {
   follow?: boolean | undefined;
 }
 
-/** The managed postgre sq ls managed postgresqls operations, reached through the client's `managedPostgreSqLs.managedPostgresqls`. */
+/**
+ * The managed postgre sq ls managed postgresqls operations, reached through the client's `managedPostgreSqLs.managedPostgresqls`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgreSqLsManagedPostgresqls {
   private _crd?: ManagedPostgreSqLsManagedPostgresqlsCrd;
   private _extensions?: ManagedPostgreSqLsManagedPostgresqlsExtensions;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The crd operations. */

@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The super internet exposure handlers operations, reached through the client's `superInternetExposureHandlers`. */
+/**
+ * The super internet exposure handlers operations, reached through the client's `superInternetExposureHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperInternetExposureHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-docks/{data_dock_id}/internet-exposure`. */
