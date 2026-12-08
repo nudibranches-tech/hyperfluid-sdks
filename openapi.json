@@ -93315,6 +93315,13 @@
             "description": "One-line summary. The operator puts it in the rendered front matter, so\nit is what an agent reads when deciding whether to load the skill.",
             "nullable": true
           },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillFileDto"
+            },
+            "description": "Supporting files created with the skill. Defaults to none."
+          },
           "name": {
             "type": "string",
             "description": "Slug, same rules as a registry name."
@@ -124113,7 +124120,7 @@
           "context_tokens": {
             "type": "integer",
             "format": "int32",
-            "description": "Flavor-only: the active target's served context window.",
+            "description": "Served context window; a flavor carries its active target's.",
             "minimum": 0,
             "nullable": true
           },
@@ -124187,6 +124194,11 @@
           "protocol": {
             "$ref": "#/components/schemas/ModelProtocol"
           },
+          "quantization": {
+            "type": "string",
+            "description": "Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a\nflavor carries its active target's. `null` when unknown. `serde(default)`\nfor a gateway that predates the field.",
+            "nullable": true
+          },
           "reasoning_efforts": {
             "type": "array",
             "items": {
@@ -124220,7 +124232,7 @@
           },
           "tool_calling": {
             "type": "boolean",
-            "description": "Flavor-only: whether the active target advertises tool calling.",
+            "description": "Whether the model advertises tool calling; a flavor carries its active\ntarget's.",
             "nullable": true
           },
           "transcription_price_micro_credits_per_second": {
@@ -124441,6 +124453,24 @@
           }
         }
       },
+      "SkillFileDto": {
+        "type": "object",
+        "description": "A supporting file of a skill, such as `resources/container_app.md`. It lands\nnext to `SKILL.md` in the skill directory inside the workstation.",
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "The file's text, at most 48 KiB."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path relative to the skill directory: at most 3 `/`-separated segments,\neach starting and ending with a letter or digit and made of letters,\ndigits, `.`, `_` and `-` (no `__`). `SKILL.md` is reserved."
+          }
+        }
+      },
       "SkillRegistryCatalogEntry": {
         "type": "object",
         "description": "One catalog row: everything the picker needs, no skill bodies.",
@@ -124451,6 +124481,7 @@
           "auto_attach",
           "revision",
           "skill_count",
+          "file_count",
           "has_root_doc"
         ],
         "properties": {
@@ -124464,6 +124495,11 @@
           "display_name": {
             "type": "string",
             "nullable": true
+          },
+          "file_count": {
+            "type": "integer",
+            "description": "Total number of supporting files across the registry's skills (a count,\nnever content).",
+            "minimum": 0
           },
           "has_root_doc": {
             "type": "boolean",
@@ -124598,7 +124634,8 @@
         "description": "One skill of a registry, with its markdown body.\n\n`content` is the body **only**: the YAML front matter (including the skill's\n`name` and `description`) is composed by the operator when it renders the\nfile into the workstation, so a body that starts with `---` is rejected on\nwrite.",
         "required": [
           "name",
-          "content"
+          "content",
+          "files"
         ],
         "properties": {
           "content": {
@@ -124612,6 +124649,13 @@
           "description": {
             "type": "string",
             "nullable": true
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillFileDto"
+            },
+            "description": "Supporting files, ordered by path. Empty when the skill is a body only."
           },
           "id": {
             "type": "string",
@@ -128680,6 +128724,14 @@
           "description": {
             "type": "string",
             "description": "Empty string clears it.",
+            "nullable": true
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillFileDto"
+            },
+            "description": "Absent keeps the stored supporting files. Present REPLACES the whole set\n(an empty list removes them all).",
             "nullable": true
           }
         }
