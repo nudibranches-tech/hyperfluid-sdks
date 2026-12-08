@@ -6,7 +6,7 @@ async fn list_dev_harbor_skill_registries() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"auto_attach":false,"has_root_doc":true,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"harbor","skill_count":9007199254740993}]"#,
+        r#"[{"auto_attach":false,"file_count":9007199254740993,"has_root_doc":false,"name":"sample","read_only":true,"revision":-9007199254740993,"scope":"platform","skill_count":-9007199254740993}]"#,
     );
     client
         .dev_workstations_skill_registries()
@@ -24,7 +24,7 @@ async fn create_dev_harbor_skill_registry() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}"#,
+        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}"#,
     );
     client
         .dev_workstations_skill_registries()
@@ -45,7 +45,7 @@ async fn retrieve_dev_harbor_skill_registry_platform() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}"#,
+        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}"#,
     );
     client
         .dev_workstations_skill_registries()
@@ -63,7 +63,7 @@ async fn retrieve_dev_harbor_skill_registry() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}"#,
+        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}"#,
     );
     client
         .dev_workstations_skill_registries()
@@ -95,7 +95,7 @@ async fn update_dev_harbor_skill_registry() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}"#,
+        r#"{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}"#,
     );
     client
         .dev_workstations_skill_registries()

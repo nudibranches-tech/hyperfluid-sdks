@@ -3398,6 +3398,8 @@ export type { SignupIntendedUseOption } from "./signupIntendedUseOption.js";
 export { SignupIntendedUseOptionSerializer } from "./signupIntendedUseOption.js";
 export type { SignupRequesterKindOption } from "./signupRequesterKindOption.js";
 export { SignupRequesterKindOptionSerializer } from "./signupRequesterKindOption.js";
+export type { SkillFileDto } from "./skillFileDto.js";
+export { SkillFileDtoSerializer } from "./skillFileDto.js";
 export type { SkillRegistryCatalogEntry } from "./skillRegistryCatalogEntry.js";
 export { SkillRegistryCatalogEntrySerializer } from "./skillRegistryCatalogEntry.js";
 export type { SkillRegistryRefDto } from "./skillRegistryRefDto.js";

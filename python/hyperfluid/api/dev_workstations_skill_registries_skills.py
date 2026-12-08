@@ -9,6 +9,7 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     CreateSkillRequest,
+    SkillFileDto,
     SkillResponse,
     UpdateSkillRequest,
 )
@@ -24,7 +25,9 @@ from .common import (
 )
 
 if t.TYPE_CHECKING:
-    pass
+    from ..models import (
+        SkillFileDtoParam,
+    )
 
 
 class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
@@ -45,6 +48,7 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
         content: str,
         name: str,
         description: str | None | Unset = UNSET,
+        files: t.Sequence[SkillFileDto | SkillFileDtoParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -56,6 +60,7 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
 
         :param content: Markdown body, without YAML front matter.
         :param description: One-line summary. The operator puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
+        :param files: Supporting files created with the skill. Defaults to none.
         :param name: Slug, same rules as a registry name."""
         response = await self._request(
             ApiRequest(
@@ -73,6 +78,7 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
                     CreateSkillRequest(
                         content=content,
                         description=description,
+                        files=files,
                         name=name,
                     ),
                     CreateSkillRequest,
@@ -137,6 +143,7 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
         *,
         content: str | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        files: t.Sequence[SkillFileDto | SkillFileDtoParam] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -146,7 +153,8 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
         """Patch a skill's description or body. `name` is immutable.
 
         :param content: Replaces the body when present. Never cleared: a skill with no body is not a skill.
-        :param description: Empty string clears it."""
+        :param description: Empty string clears it.
+        :param files: Absent keeps the stored supporting files. Present REPLACES the whole set (an empty list removes them all)."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -166,6 +174,7 @@ class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
                     UpdateSkillRequest(
                         content=content,
                         description=description,
+                        files=files,
                     ),
                     UpdateSkillRequest,
                 ),
@@ -207,6 +216,7 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
         content: str,
         name: str,
         description: str | None | Unset = UNSET,
+        files: t.Sequence[SkillFileDto | SkillFileDtoParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -218,6 +228,7 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
 
         :param content: Markdown body, without YAML front matter.
         :param description: One-line summary. The operator puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
+        :param files: Supporting files created with the skill. Defaults to none.
         :param name: Slug, same rules as a registry name."""
         response = self._request(
             ApiRequest(
@@ -235,6 +246,7 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
                     CreateSkillRequest(
                         content=content,
                         description=description,
+                        files=files,
                         name=name,
                     ),
                     CreateSkillRequest,
@@ -299,6 +311,7 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
         *,
         content: str | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
+        files: t.Sequence[SkillFileDto | SkillFileDtoParam] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -308,7 +321,8 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
         """Patch a skill's description or body. `name` is immutable.
 
         :param content: Replaces the body when present. Never cleared: a skill with no body is not a skill.
-        :param description: Empty string clears it."""
+        :param description: Empty string clears it.
+        :param files: Absent keeps the stored supporting files. Present REPLACES the whole set (an empty list removes them all)."""
         response = self._request(
             ApiRequest(
                 method="patch",
@@ -328,6 +342,7 @@ class DevWorkstationsSkillRegistriesSkills(ApiBaseSync):
                     UpdateSkillRequest(
                         content=content,
                         description=description,
+                        files=files,
                     ),
                     UpdateSkillRequest,
                 ),

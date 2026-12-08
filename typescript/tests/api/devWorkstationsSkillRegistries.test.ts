@@ -12,7 +12,7 @@ test("dev_workstations_skill_registries.list_dev_harbor_skill_registries", async
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"auto_attach":false,"has_root_doc":true,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"harbor","skill_count":9007199254740993}]',
+    body: '[{"auto_attach":false,"file_count":9007199254740993,"has_root_doc":false,"name":"sample","read_only":true,"revision":-9007199254740993,"scope":"platform","skill_count":-9007199254740993}]',
   });
   await client.devWorkstationsSkillRegistries.listDevHarborSkillRegistries(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6"
@@ -26,7 +26,7 @@ test("dev_workstations_skill_registries.create_dev_harbor_skill_registry", async
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
   });
   await client.devWorkstationsSkillRegistries.createDevHarborSkillRegistry(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -41,7 +41,7 @@ test("dev_workstations_skill_registries.retrieve_dev_harbor_skill_registry_platf
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
   });
   await client.devWorkstationsSkillRegistries.retrieveDevHarborSkillRegistryPlatform(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -56,7 +56,7 @@ test("dev_workstations_skill_registries.retrieve_dev_harbor_skill_registry", asy
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
   });
   await client.devWorkstationsSkillRegistries.retrieveDevHarborSkillRegistry(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -86,7 +86,7 @@ test("dev_workstations_skill_registries.update_dev_harbor_skill_registry", async
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+    body: '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
   });
   await client.devWorkstationsSkillRegistries.updateDevHarborSkillRegistry(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

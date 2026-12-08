@@ -1,4 +1,5 @@
 // this file is @generated
+use super::skill_file_dto::SkillFileDto;
 
 /// One skill of a registry, with its markdown body.
 ///
@@ -15,6 +16,9 @@ pub struct SkillResponse {
 
     pub description: Option<String>,
 
+    /// Supporting files, ordered by path. Empty when the skill is a body only.
+    pub files: Vec<SkillFileDto>,
+
     /// `null` for a skill of a platform registry — it has no row.
     pub id: Option<uuid::Uuid>,
 
@@ -29,11 +33,16 @@ pub struct SkillResponse {
 impl SkillResponse {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(content: impl Into<String>, name: impl Into<String>) -> Self {
+    pub fn new(
+        content: impl Into<String>,
+        files: Vec<SkillFileDto>,
+        name: impl Into<String>,
+    ) -> Self {
         Self {
             content: content.into(),
             created_at: None,
             description: None,
+            files,
             id: None,
             name: name.into(),
             updated_at: None,
@@ -48,17 +57,19 @@ impl crate::models::codec::Decode for SkillResponse {
         let field_0 = fields.required("content")?;
         let field_1 = fields.optional("created_at")?;
         let field_2 = fields.optional("description")?;
-        let field_3 = fields.optional("id")?;
-        let field_4 = fields.required("name")?;
-        let field_5 = fields.optional("updated_at")?;
+        let field_3 = fields.required("files")?;
+        let field_4 = fields.optional("id")?;
+        let field_5 = fields.required("name")?;
+        let field_6 = fields.optional("updated_at")?;
         let rest = fields.rest()?;
         Ok(Self {
             content: field_0,
             created_at: field_1,
             description: field_2,
-            id: field_3,
-            name: field_4,
-            updated_at: field_5,
+            files: field_3,
+            id: field_4,
+            name: field_5,
+            updated_at: field_6,
             extra: rest,
         })
     }
@@ -72,6 +83,7 @@ impl crate::models::codec::Encode for SkillResponse {
         out.put("content", &self.content)?;
         crate::models::codec::put_some(out, "created_at", &self.created_at)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        out.put("files", &self.files)?;
         crate::models::codec::put_some(out, "id", &self.id)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "updated_at", &self.updated_at)?;

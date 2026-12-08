@@ -10,7 +10,7 @@ type SharedModelResponse struct {
 	// one shown to users as "active").
 	ActiveModel *string `json:"active_model,omitempty"`
 
-	// Flavor-only: the active target's served context window.
+	// Served context window; a flavor carries its active target's.
 	ContextTokens *int32 `json:"context_tokens,omitempty"`
 
 	// CPU resources
@@ -74,6 +74,11 @@ type SharedModelResponse struct {
 
 	Protocol *ModelProtocol `json:"protocol,omitempty"`
 
+	// Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
+	// flavor carries its active target's. `null` when unknown. `serde(default)`
+	// for a gateway that predates the field.
+	Quantization *string `json:"quantization,omitempty"`
+
 	// Reasoning efforts the serving declares (a flavor carries its active
 	// target's); empty = no effort menu. `serde(default)` for a gateway that
 	// predates the field.
@@ -109,7 +114,8 @@ type SharedModelResponse struct {
 	// Served model name (the OpenAI `model` id)
 	ServedModelName *string `json:"served_model_name,omitempty"`
 
-	// Flavor-only: whether the active target advertises tool calling.
+	// Whether the model advertises tool calling; a flavor carries its active
+	// target's.
 	ToolCalling *bool `json:"tool_calling,omitempty"`
 
 	// Price of one second of transcribed audio in micro-credits, as the
@@ -143,7 +149,7 @@ func (v *SharedModelResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "default_reasoning_effort", "endpoint", "gpu", "kind", "max_output_tokens", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "reasoning_efforts", "reasoning_kind", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
+	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "decision_price_micro_credits", "decision_surfaces", "default_reasoning_effort", "endpoint", "gpu", "kind", "max_output_tokens", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "quantization", "reasoning_efforts", "reasoning_kind", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "transcription_price_micro_credits_per_second", "unservable_detail", "unservable_reason")
 	return nil
 }
 

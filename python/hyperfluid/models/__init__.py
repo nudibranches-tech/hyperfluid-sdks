@@ -3006,6 +3006,7 @@ if _t.TYPE_CHECKING:
     from .signup_field_mode import SignupFieldMode, SignupFieldModeLiteral
     from .signup_intended_use_option import SignupIntendedUseOption
     from .signup_requester_kind_option import SignupRequesterKindOption
+    from .skill_file_dto import SkillFileDto, SkillFileDtoParam
     from .skill_registry_catalog_entry import SkillRegistryCatalogEntry
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
     from .skill_registry_response import SkillRegistryResponse
@@ -5954,6 +5955,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SignupFieldModeLiteral": "signup_field_mode",
     "SignupIntendedUseOption": "signup_intended_use_option",
     "SignupRequesterKindOption": "signup_requester_kind_option",
+    "SkillFileDto": "skill_file_dto",
+    "SkillFileDtoParam": "skill_file_dto",
     "SkillRegistryCatalogEntry": "skill_registry_catalog_entry",
     "SkillRegistryRefDto": "skill_registry_ref_dto",
     "SkillRegistryRefDtoParam": "skill_registry_ref_dto",
@@ -8790,6 +8793,8 @@ __all__ = [
     "SignupFieldModeLiteral",
     "SignupIntendedUseOption",
     "SignupRequesterKindOption",
+    "SkillFileDto",
+    "SkillFileDtoParam",
     "SkillRegistryCatalogEntry",
     "SkillRegistryRefDto",
     "SkillRegistryRefDtoParam",

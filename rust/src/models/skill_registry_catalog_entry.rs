@@ -11,6 +11,10 @@ pub struct SkillRegistryCatalogEntry {
 
     pub display_name: Option<String>,
 
+    /// Total number of supporting files across the registry's skills (a count,
+    /// never content).
+    pub file_count: i64,
+
     /// Whether the registry ships a `REGISTRY.md`.
     pub has_root_doc: bool,
 
@@ -39,6 +43,7 @@ impl SkillRegistryCatalogEntry {
     #[must_use]
     pub fn new(
         auto_attach: bool,
+        file_count: i64,
         has_root_doc: bool,
         name: impl Into<String>,
         read_only: bool,
@@ -50,6 +55,7 @@ impl SkillRegistryCatalogEntry {
             auto_attach,
             description: None,
             display_name: None,
+            file_count,
             has_root_doc,
             id: None,
             name: name.into(),
@@ -69,27 +75,29 @@ impl crate::models::codec::Decode for SkillRegistryCatalogEntry {
         let field_0 = fields.required("auto_attach")?;
         let field_1 = fields.optional("description")?;
         let field_2 = fields.optional("display_name")?;
-        let field_3 = fields.required("has_root_doc")?;
-        let field_4 = fields.optional("id")?;
-        let field_5 = fields.required("name")?;
-        let field_6 = fields.required("read_only")?;
-        let field_7 = fields.required("revision")?;
-        let field_8 = fields.required("scope")?;
-        let field_9 = fields.required("skill_count")?;
-        let field_10 = fields.optional("updated_at")?;
+        let field_3 = fields.required("file_count")?;
+        let field_4 = fields.required("has_root_doc")?;
+        let field_5 = fields.optional("id")?;
+        let field_6 = fields.required("name")?;
+        let field_7 = fields.required("read_only")?;
+        let field_8 = fields.required("revision")?;
+        let field_9 = fields.required("scope")?;
+        let field_10 = fields.required("skill_count")?;
+        let field_11 = fields.optional("updated_at")?;
         let rest = fields.rest()?;
         Ok(Self {
             auto_attach: field_0,
             description: field_1,
             display_name: field_2,
-            has_root_doc: field_3,
-            id: field_4,
-            name: field_5,
-            read_only: field_6,
-            revision: field_7,
-            scope: field_8,
-            skill_count: field_9,
-            updated_at: field_10,
+            file_count: field_3,
+            has_root_doc: field_4,
+            id: field_5,
+            name: field_6,
+            read_only: field_7,
+            revision: field_8,
+            scope: field_9,
+            skill_count: field_10,
+            updated_at: field_11,
             extra: rest,
         })
     }
@@ -103,6 +111,7 @@ impl crate::models::codec::Encode for SkillRegistryCatalogEntry {
         out.put("auto_attach", &self.auto_attach)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "display_name", &self.display_name)?;
+        out.put("file_count", &self.file_count)?;
         out.put("has_root_doc", &self.has_root_doc)?;
         crate::models::codec::put_some(out, "id", &self.id)?;
         out.put("name", &self.name)?;

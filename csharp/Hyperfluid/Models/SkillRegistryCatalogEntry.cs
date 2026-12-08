@@ -27,6 +27,13 @@ public sealed partial record SkillRegistryCatalogEntry
     public string? DisplayName { get; init; }
 
     /// <summary>
+    /// Total number of supporting files across the registry's skills (a count,
+    /// never content).
+    /// </summary>
+    [JsonPropertyName("file_count")]
+    public required long FileCount { get; init; }
+
+    /// <summary>
     /// Whether the registry ships a <c>REGISTRY.md</c>.
     /// </summary>
     [JsonPropertyName("has_root_doc")]
@@ -76,6 +83,7 @@ public sealed partial record SkillRegistryCatalogEntry
         && global::Hyperfluid.Equality.Equal(AutoAttach, other.AutoAttach)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
+        && global::Hyperfluid.Equality.Equal(FileCount, other.FileCount)
         && global::Hyperfluid.Equality.Equal(HasRootDoc, other.HasRootDoc)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -93,6 +101,7 @@ public sealed partial record SkillRegistryCatalogEntry
         hash.Add(global::Hyperfluid.Equality.Hash(AutoAttach));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
+        hash.Add(global::Hyperfluid.Equality.Hash(FileCount));
         hash.Add(global::Hyperfluid.Equality.Hash(HasRootDoc));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

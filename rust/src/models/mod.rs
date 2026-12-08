@@ -1704,6 +1704,7 @@ pub mod signal_thresholds_dto;
 pub mod signup_field_mode;
 pub mod signup_intended_use_option;
 pub mod signup_requester_kind_option;
+pub mod skill_file_dto;
 pub mod skill_registry_catalog_entry;
 pub mod skill_registry_ref_dto;
 pub mod skill_registry_response;
@@ -3162,7 +3163,7 @@ pub use self::{
     sign_compute_dock_ssh_key_response::SignComputeDockSshKeyResponse,
     signal_bindings_dto::SignalBindingsDto, signal_thresholds_dto::SignalThresholdsDto,
     signup_field_mode::SignupFieldMode, signup_intended_use_option::SignupIntendedUseOption,
-    signup_requester_kind_option::SignupRequesterKindOption,
+    signup_requester_kind_option::SignupRequesterKindOption, skill_file_dto::SkillFileDto,
     skill_registry_catalog_entry::SkillRegistryCatalogEntry,
     skill_registry_ref_dto::SkillRegistryRefDto, skill_registry_response::SkillRegistryResponse,
     skill_registry_scope_dto::SkillRegistryScopeDto, skill_response::SkillResponse,

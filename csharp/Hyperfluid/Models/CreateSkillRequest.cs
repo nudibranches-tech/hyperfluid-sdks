@@ -28,6 +28,12 @@ public sealed partial record CreateSkillRequest
     public string? Description { get; init; }
 
     /// <summary>
+    /// Supporting files created with the skill. Defaults to none.
+    /// </summary>
+    [JsonPropertyName("files")]
+    public IReadOnlyList<SkillFileDto>? Files { get; init; }
+
+    /// <summary>
     /// Slug, same rules as a registry name.
     /// </summary>
     [JsonPropertyName("name")]
@@ -44,6 +50,7 @@ public sealed partial record CreateSkillRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(Content, other.Content)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Files, other.Files)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -53,6 +60,7 @@ public sealed partial record CreateSkillRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Content));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Files));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

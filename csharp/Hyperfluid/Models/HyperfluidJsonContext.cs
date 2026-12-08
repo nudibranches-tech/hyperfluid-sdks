@@ -1706,6 +1706,7 @@ namespace Hyperfluid.Models;
 [JsonSerializable(typeof(SignupFieldMode))]
 [JsonSerializable(typeof(SignupIntendedUseOption))]
 [JsonSerializable(typeof(SignupRequesterKindOption))]
+[JsonSerializable(typeof(SkillFileDto))]
 [JsonSerializable(typeof(SkillRegistryCatalogEntry))]
 [JsonSerializable(typeof(SkillRegistryRefDto))]
 [JsonSerializable(typeof(SkillRegistryResponse))]

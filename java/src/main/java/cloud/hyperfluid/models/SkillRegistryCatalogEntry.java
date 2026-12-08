@@ -44,6 +44,9 @@ public final class SkillRegistryCatalogEntry {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> displayName = JsonField.missing();
 
+    @JsonProperty("file_count")
+    private Long fileCount;
+
     @JsonProperty("has_root_doc")
     private Boolean hasRootDoc;
 
@@ -78,6 +81,7 @@ public final class SkillRegistryCatalogEntry {
         this.autoAttach = builder.autoAttach;
         this.description = builder.description;
         this.displayName = builder.displayName;
+        this.fileCount = builder.fileCount;
         this.hasRootDoc = builder.hasRootDoc;
         this.id = builder.id;
         this.name = builder.name;
@@ -108,6 +112,7 @@ public final class SkillRegistryCatalogEntry {
         builder.autoAttach = autoAttach;
         builder.description = description;
         builder.displayName = displayName;
+        builder.fileCount = fileCount;
         builder.hasRootDoc = hasRootDoc;
         builder.id = id;
         builder.name = name;
@@ -145,6 +150,15 @@ public final class SkillRegistryCatalogEntry {
      */
     public Optional<String> displayName() {
         return displayName.asOptional();
+    }
+
+    /**
+     * Total number of supporting files across the registry's skills (a count, never content).
+     *
+     * @return the value, never null
+     */
+    public Long fileCount() {
+        return Utils.required(fileCount, "file_count");
     }
 
     /**
@@ -250,6 +264,7 @@ public final class SkillRegistryCatalogEntry {
         return Objects.equals(autoAttach, that.autoAttach)
                 && Objects.equals(description, that.description)
                 && Objects.equals(displayName, that.displayName)
+                && Objects.equals(fileCount, that.fileCount)
                 && Objects.equals(hasRootDoc, that.hasRootDoc)
                 && Objects.equals(id, that.id)
                 && Objects.equals(name, that.name)
@@ -267,6 +282,7 @@ public final class SkillRegistryCatalogEntry {
                 autoAttach,
                 description,
                 displayName,
+                fileCount,
                 hasRootDoc,
                 id,
                 name,
@@ -287,6 +303,8 @@ public final class SkillRegistryCatalogEntry {
                 + description
                 + ", displayName="
                 + displayName
+                + ", fileCount="
+                + fileCount
                 + ", hasRootDoc="
                 + hasRootDoc
                 + ", id="
@@ -313,6 +331,7 @@ public final class SkillRegistryCatalogEntry {
         private Boolean autoAttach;
         private JsonField<String> description = JsonField.missing();
         private JsonField<String> displayName = JsonField.missing();
+        private Long fileCount;
         private Boolean hasRootDoc;
         private JsonField<UUID> id = JsonField.missing();
         private String name;
@@ -355,6 +374,17 @@ public final class SkillRegistryCatalogEntry {
          */
         public Builder displayName(String displayName) {
             this.displayName = JsonField.ofNullable(displayName);
+            return this;
+        }
+
+        /**
+         * Total number of supporting files across the registry's skills (a count, never content).
+         *
+         * @param fileCount the value
+         * @return this builder
+         */
+        public Builder fileCount(Long fileCount) {
+            this.fileCount = fileCount;
             return this;
         }
 
@@ -488,6 +518,7 @@ public final class SkillRegistryCatalogEntry {
          */
         public SkillRegistryCatalogEntry build() {
             Utils.checkRequired(autoAttach, "auto_attach");
+            Utils.checkRequired(fileCount, "file_count");
             Utils.checkRequired(hasRootDoc, "has_root_doc");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(readOnly, "read_only");

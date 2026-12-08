@@ -14,8 +14,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -47,6 +49,9 @@ public final class SkillResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("files")
+    private List<SkillFileDto> files;
+
     @JsonProperty("id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> id = JsonField.missing();
@@ -66,6 +71,7 @@ public final class SkillResponse {
         this.content = builder.content;
         this.createdAt = builder.createdAt;
         this.description = builder.description;
+        this.files = Utils.copyList(builder.files);
         this.id = builder.id;
         this.name = builder.name;
         this.updatedAt = builder.updatedAt;
@@ -91,6 +97,7 @@ public final class SkillResponse {
         builder.content = content;
         builder.createdAt = createdAt;
         builder.description = description;
+        builder.files = Utils.mutableList(files);
         builder.id = id;
         builder.name = name;
         builder.updatedAt = updatedAt;
@@ -123,6 +130,15 @@ public final class SkillResponse {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * Supporting files, ordered by path. Empty when the skill is a body only.
+     *
+     * @return the value, never null
+     */
+    public List<SkillFileDto> files() {
+        return Utils.required(files, "files");
     }
 
     /**
@@ -183,6 +199,7 @@ public final class SkillResponse {
         return Objects.equals(content, that.content)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(description, that.description)
+                && Objects.equals(files, that.files)
                 && Objects.equals(id, that.id)
                 && Objects.equals(name, that.name)
                 && Objects.equals(updatedAt, that.updatedAt)
@@ -192,7 +209,7 @@ public final class SkillResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
-                content, createdAt, description, id, name, updatedAt, additionalProperties);
+                content, createdAt, description, files, id, name, updatedAt, additionalProperties);
     }
 
     @Override
@@ -204,6 +221,8 @@ public final class SkillResponse {
                 + createdAt
                 + ", description="
                 + description
+                + ", files="
+                + files
                 + ", id="
                 + id
                 + ", name="
@@ -220,6 +239,7 @@ public final class SkillResponse {
         private String content;
         private JsonField<OffsetDateTime> createdAt = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
+        private List<SkillFileDto> files;
         private JsonField<UUID> id = JsonField.missing();
         private String name;
         private JsonField<OffsetDateTime> updatedAt = JsonField.missing();
@@ -257,6 +277,31 @@ public final class SkillResponse {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * Supporting files, ordered by path. Empty when the skill is a body only.
+         *
+         * @param files the value
+         * @return this builder
+         */
+        public Builder files(List<SkillFileDto> files) {
+            this.files = Utils.mutableList(files);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code files}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addFilesItem(SkillFileDto item) {
+            if (this.files == null) {
+                this.files = new ArrayList<>();
+            }
+            this.files.add(item);
             return this;
         }
 
@@ -335,6 +380,7 @@ public final class SkillResponse {
          */
         public SkillResponse build() {
             Utils.checkRequired(content, "content");
+            Utils.checkRequired(files, "files");
             Utils.checkRequired(name, "name");
             return new SkillResponse(this);
         }

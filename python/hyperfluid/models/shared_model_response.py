@@ -52,7 +52,7 @@ class SharedModelResponse(BaseModel):
     one shown to users as "active")."""
 
     context_tokens: int | None = None
-    """Flavor-only: the active target's served context window."""
+    """Served context window; a flavor carries its active target's."""
 
     decision_price_micro_credits: int | None = None
     """Price of one decision in micro-credits, as the gateway bills it: the
@@ -88,6 +88,11 @@ class SharedModelResponse(BaseModel):
 
     protocol: ModelProtocol | None = None
 
+    quantization: str | None = None
+    """Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
+    flavor carries its active target's. `null` when unknown. `serde(default)`
+    for a gateway that predates the field."""
+
     reasoning_efforts: list[str] | None = None
     """Reasoning efforts the serving declares (a flavor carries its active
     target's); empty = no effort menu. `serde(default)` for a gateway that
@@ -120,7 +125,8 @@ class SharedModelResponse(BaseModel):
     """Served model name (the OpenAI `model` id)"""
 
     tool_calling: bool | None = None
-    """Flavor-only: whether the active target advertises tool calling."""
+    """Whether the model advertises tool calling; a flavor carries its active
+    target's."""
 
     transcription_price_micro_credits_per_second: int | None = None
     """Price of one second of transcribed audio in micro-credits, as the

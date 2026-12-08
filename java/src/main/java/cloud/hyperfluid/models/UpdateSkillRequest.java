@@ -13,8 +13,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -40,6 +42,10 @@ public final class UpdateSkillRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("files")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<SkillFileDto>> files = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UpdateSkillRequest() {}
@@ -47,6 +53,7 @@ public final class UpdateSkillRequest {
     private UpdateSkillRequest(Builder builder) {
         this.content = builder.content;
         this.description = builder.description;
+        this.files = builder.files.map(Utils::copyList);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -68,6 +75,7 @@ public final class UpdateSkillRequest {
         Builder builder = new Builder();
         builder.content = content;
         builder.description = description;
+        builder.files = files.map(Utils::mutableList);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -88,6 +96,16 @@ public final class UpdateSkillRequest {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * Absent keeps the stored supporting files. Present REPLACES the whole set (an empty list
+     * removes them all).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<SkillFileDto>> files() {
+        return files.asOptional();
     }
 
     /**
@@ -120,12 +138,13 @@ public final class UpdateSkillRequest {
         UpdateSkillRequest that = (UpdateSkillRequest) o;
         return Objects.equals(content, that.content)
                 && Objects.equals(description, that.description)
+                && Objects.equals(files, that.files)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(content, description, additionalProperties);
+        return Objects.hash(content, description, files, additionalProperties);
     }
 
     @Override
@@ -135,6 +154,8 @@ public final class UpdateSkillRequest {
                 + content
                 + ", description="
                 + description
+                + ", files="
+                + files
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -144,6 +165,7 @@ public final class UpdateSkillRequest {
     public static final class Builder {
         private JsonField<String> content = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
+        private JsonField<List<SkillFileDto>> files = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -167,6 +189,34 @@ public final class UpdateSkillRequest {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * Absent keeps the stored supporting files. Present REPLACES the whole set (an empty list
+         * removes them all).
+         *
+         * @param files the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder files(List<SkillFileDto> files) {
+            this.files = JsonField.ofNullable(Utils.mutableList(files));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code files}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addFilesItem(SkillFileDto item) {
+            List<SkillFileDto> items = this.files.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.files = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 

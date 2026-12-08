@@ -1147,9 +1147,9 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.dev_workstations_skill_registries.skills.create(harbor_id: UUID, registry_id: UUID, *, content: str, name: str, description=...) -> SkillResponse` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
+| `client.dev_workstations_skill_registries.skills.create(harbor_id: UUID, registry_id: UUID, *, content: str, name: str, description=..., files=...) -> SkillResponse` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
 | `client.dev_workstations_skill_registries.skills.delete(harbor_id: UUID, registry_id: UUID, skill_id: UUID) -> None` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
-| `client.dev_workstations_skill_registries.skills.update(harbor_id: UUID, registry_id: UUID, skill_id: UUID, *, content=..., description=...) -> SkillResponse` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
+| `client.dev_workstations_skill_registries.skills.update(harbor_id: UUID, registry_id: UUID, skill_id: UUID, *, content=..., description=..., files=...) -> SkillResponse` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
 
 ## Domain verifications
 
