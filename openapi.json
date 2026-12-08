@@ -36571,6 +36571,86 @@
             }
           }
         }
+      },
+      "put": {
+        "tags": [
+          "Harbors"
+        ],
+        "summary": "Switch a harbor between `lenient` and `strict` east-west isolation.",
+        "description": "Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders\nthe network policies of the harbor's workloads on its next reconcile.",
+        "operationId": "set_harbor_network_isolation",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetHarborNetworkIsolationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Harbor network isolation mode updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HarborNetworkIsolationResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing the harbor:network_isolation_update permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Harbor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-map": {
@@ -41965,7 +42045,7 @@
             }
           },
           "422": {
-            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
+            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label, codes `length` and `regex`; code `ambiguous_name` when it ends with `-cd` or `-importer` or contains `-cd-`, which would make its objects' names those of another virtual machine, when a virtual machine of the environment named `<name>-cd`, `<name>-importer` or `<name>-cd-…` exists, or when a volume of the environment adopted the root disk of an earlier virtual machine of that name) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -64801,7 +64881,7 @@
         ],
         "responses": {
           "204": {
-            "description": "Virtual machine CRD deleted successfully"
+            "description": "Virtual machine CRD deleted successfully. Its volumes are kept: the data disks, the boot volume, and a root disk handed over to a volume (ADR-0079 D7); delete a volume through its own route"
           },
           "404": {
             "description": "Virtual machine not found",
@@ -64895,7 +64975,7 @@
             }
           },
           "403": {
-            "description": "A service account attached to a workstation or an agent cannot change a virtual machine's ports, or `port_forward: true` while port forwarding is disabled (code `PORT_FORWARD_DISABLED`), or `volume_backup.enabled: false` while the `volume_backups_required` security rule is on",
+            "description": "A service account attached to a workstation or an agent cannot change a virtual machine's ports, or `port_forward: true` while port forwarding is disabled (code `PORT_FORWARD_DISABLED`), or `volume_backup.enabled: false` while the `volume_backups_required` security rule is on, or the organization's quota refuses the new `resources` (code `QUOTA_EXCEEDED`), or `volume:attach` is refused on the boot volume added or removed",
             "content": {
               "application/json": {
                 "schema": {
@@ -64905,7 +64985,7 @@
             }
           },
           "404": {
-            "description": "Virtual machine not found",
+            "description": "Virtual machine not found, or no such volume in its environment for `boot_disk.volume_name` (`VolumeNotFound`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -64915,7 +64995,7 @@
             }
           },
           "409": {
-            "description": "The installation media has already been removed",
+            "description": "The installation media has already been removed, or `OperatorNotReady` (the operator has not reported the virtual machine's applied configuration yet, retry), or `Conflict` (the virtual machine kept changing, retry), or the boot volume is `VolumeAttachedElsewhere` or `VolumeNotAttachable` (lost, failed, deleting or being re-registered), or `NoBootDevice` (the root disk was handed over to a volume and the result would run with neither a boot volume nor a CD-ROM)",
             "content": {
               "application/json": {
                 "schema": {
@@ -64925,7 +65005,7 @@
             }
           },
           "422": {
-            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
+            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`), or invalid `resources` (`resources.cpu`: `invalid_cpu`; `resources.memory`: `invalid_memory`; `resources.disk`: `invalid_disk` (also any disk change once the root disk was handed over to a volume), `disk_shrink`), or a root disk growth on a backend that cannot expand a volume, or invalid `media` (`too_many_media`, `invalid_media_name`, `reserved_media_name` (also for a new name whose import objects a virtual machine `<vm>-cd-<media>` or `<vm>-cd-<media>-importer` of the environment holds), `duplicate_media_name`, `not_an_iso`, `image_not_available`, `media_in_use`), `boot_order` (`invalid_boot_order`) or `boot_disk.volume_name` (`boot_disk_is_data_disk`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -64987,7 +65067,7 @@
             }
           },
           "403": {
-            "description": "A service account (`DESKTOP_HUMAN_ONLY`), the feature is off, the caller does not own the desktop (`DESKTOP_NOT_OWNED`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
+            "description": "A user login from hfctl (`CLI_TOKEN_NOT_ALLOWED`), a service account (`DESKTOP_HUMAN_ONLY`), the feature is off, the caller does not own the desktop (`DESKTOP_NOT_OWNED`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -65087,7 +65167,7 @@
         },
         "responses": {
           "200": {
-            "description": "The volume is attached: the virtual machine, with the new disk waiting for the operator",
+            "description": "The volume is attached: the virtual machine, with the new disk waiting for the next restart (`PendingRestart`, `AttachPendingRestart`) or, with `apply: now` or on a stopped virtual machine, for the operator",
             "content": {
               "application/json": {
                 "schema": {
@@ -65127,7 +65207,7 @@
             }
           },
           "409": {
-            "description": "`VolumeAttachedElsewhere`, `VolumeAlreadyAttached`, `VolumeStillDetaching`, `VolumeNotAttachable` (lost, failed, deleting or being re-registered), `serial_in_use` (a detaching disk still carries the serial), or `Conflict` (the virtual machine kept changing, retry)",
+            "description": "`VolumeAttachedElsewhere`, `VolumeAlreadyAttached` (also when it is this virtual machine's boot disk), `VolumeStillDetaching`, `VolumeNotAttachable` (lost, failed, deleting or being re-registered), `serial_in_use` (a detaching disk still carries the serial), `OperatorNotReady` (the operator has not reported the virtual machine's applied configuration yet, retry), or `Conflict` (the virtual machine kept changing, retry)",
             "content": {
               "application/json": {
                 "schema": {
@@ -65137,7 +65217,7 @@
             }
           },
           "422": {
-            "description": "`serial`: `invalid_serial`, `duplicate_serial`; `volume_name`: `too_many_disks`, `hotplug_ports_exhausted` (a running virtual machine of 2 GiB or less already has 3 volumes), `STORAGE_NOT_SERVING` (the volume's backend does not serve the virtual machine's placement group, or the volume is bound inside machines that group does not have or inside a machine other than the one the virtual machine's disks live in)",
+            "description": "`serial`: `invalid_serial`, `duplicate_serial`; `volume_name`: `too_many_disks`, `hotplug_ports_exhausted` (`apply: now` on a running virtual machine of 2 GiB or less would plug more than 3 volumes), `STORAGE_NOT_SERVING` (the volume's backend does not serve the virtual machine's placement group, or the volume is bound inside machines that group does not have or inside a machine other than the one the virtual machine's disks live in)",
             "content": {
               "application/json": {
                 "schema": {
@@ -65209,14 +65289,22 @@
             "description": "Why the disk of a desktop that is not yours is detached (1 to 500\ncharacters). Required when the virtual machine is a desktop and the\ncaller is not its owner, where the change is break-glass (ADR-0078,\nC-BG-1) and is audited with it; ignored otherwise.",
             "required": false,
             "schema": {
-              "type": "string",
-              "nullable": true
+              "type": "string"
+            }
+          },
+          {
+            "name": "apply",
+            "in": "query",
+            "description": "`restart` (absent) stages the detach until the next restart; `now`\ndetaches it from a running guest at once and applies every other\npending data-disk change with it.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DiskApplyMode"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "The volume is no longer in `spec.disks`: the virtual machine, with the disk on its way out",
+            "description": "The volume is no longer in `spec.disks`: the virtual machine, with the disk kept by the guest until the next restart (`Attached`, `DetachPendingRestart`) or, with `apply: now`, on its way out",
             "content": {
               "application/json": {
                 "schema": {
@@ -65256,7 +65344,17 @@
             }
           },
           "409": {
-            "description": "The volume is being registered (`VolumeNotAttachable`), or the virtual machine kept changing (`Conflict`, retry)",
+            "description": "The volume is being registered (`VolumeNotAttachable`), the operator has not reported the virtual machine's applied configuration yet (`OperatorNotReady`, retry), or the virtual machine kept changing (`Conflict`, retry)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`volume_name`: `too_many_disks`, `hotplug_ports_exhausted` (`apply: now` on a running virtual machine would plug more volumes live than it can take)",
             "content": {
               "application/json": {
                 "schema": {
@@ -65277,6 +65375,329 @@
           },
           "503": {
             "description": "The break-glass use of a desktop could not be recorded, so the disk was not changed (`AUDIT_UNAVAILABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog": {
+      "get": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "get_virtual_machine_media_catalog",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The ISO images this virtual machine can insert as CD-ROMs (`media`), with the same shape as the image catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineImageCatalog"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (`virtual_machine:update` on the virtual machine), or the organization does not have access to virtual machines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes": {
+      "delete": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "discard_virtual_machine_pending_changes",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The pending changes are discarded: the virtual machine asks again for what it booted with (also when nothing was pending)"
+          },
+          "403": {
+            "description": "The caller may not update this virtual machine, or may not attach or detach a volume the discard adds to or takes away from it (`volume:attach`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`OperatorNotReady` (the operator has not reported the virtual machine's applied configuration yet, retry), `VolumeNotAttachable` (a volume it would add or remove is being registered, retry), or `Conflict` (the virtual machine kept changing, retry)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart": {
+      "post": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "restart_virtual_machine",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Restart requested: the operator halts the virtual machine, applies its pending changes, and a pending placement move with them, and starts it again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestartVirtualMachineResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not update this virtual machine",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`OperatorNotReady` (the operator has not reported the virtual machine's applied configuration yet, retry), `NotRunning` (the virtual machine is stopped or its organization is suspended: start it instead), `NoBootDevice` (its root disk was handed over to a volume and it has neither a boot volume nor a CD-ROM), or `Conflict` (the virtual machine kept changing, retry)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release": {
+      "post": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "release_virtual_machine_root_disk",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseRootDiskRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The root disk becomes the volume `volume_name`, without a copy: the operator hands it over within seconds. The virtual machine then has no root disk: give it a boot volume or a CD-ROM before starting it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseRootDiskResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not update this virtual machine, or may not create volumes in its environment (`volume:create`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`OperatorNotReady` (retry in a moment), `VirtualMachineRunning` (stop it first), `RootDiskAlreadyReleased`, `RootDiskRestoreInProgress`, `VolumeAlreadyExists`, or `Conflict` (the virtual machine kept changing, retry)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid `volume_name` (codes `invalid_volume_name`, `reserved_name`) or `description` (code `length`), or `STORAGE_NOT_SERVING` on `volume_name`: the root disk's storage does not serve the virtual machine's placement group, so the volume could not be its boot disk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -80557,6 +80978,10 @@
           "serial"
         ],
         "properties": {
+          "apply": {
+            "$ref": "#/components/schemas/DiskApplyMode",
+            "nullable": true
+          },
           "reason": {
             "type": "string",
             "description": "Why the disk of a desktop that is not yours is changed (1 to 500\ncharacters). Required when the virtual machine is a desktop and the\ncaller is not its owner, where the change is break-glass (ADR-0078,\nC-BG-1) and is audited with it; ignored otherwise.",
@@ -81464,6 +81889,25 @@
                 "type": "string",
                 "enum": [
                   "volume_lifecycle"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A principal changed a virtual machine's configuration through the\nconsole: staged a hardware or layout change, requested the restart that\napplies it, discarded it, or released the root disk (ADR-0079).",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/VirtualMachineChangeLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "virtual_machine_change"
                 ]
               }
             }
@@ -82739,6 +83183,7 @@
           "network_edge_cut",
           "network_edge_restored",
           "volume_lifecycle",
+          "virtual_machine_change",
           "port_forward",
           "platform_uplink_event",
           "service_account_credentials_issued",
@@ -92566,7 +93011,9 @@
               "type": "string"
             }
           },
-          "value": {}
+          "value": {
+            "description": "The value itself, in the shape `secret_type` calls for: a JSON string\nfor `plaintext`, any JSON document for `json`, `{auths: {<registry>:\n{username, password, auth}}}` for `oci_registry_config`, and `{provider,\ntoken, username?, base_url?}` for `scm_credential`. A value of another\nshape is refused with a `400`. Not the `{type, value}` object the value\nendpoint answers with: that form is still accepted for `plaintext` and\n`json`, for clients written against it, and stored as the bare value."
+          }
         }
       },
       "CreateServiceAccountCrdRequestBody": {
@@ -96160,6 +96607,14 @@
             "description": "Repo-relative path to revert (`git checkout -- <path>`)."
           }
         }
+      },
+      "DiskApplyMode": {
+        "type": "string",
+        "description": "When a disk change reaches the guest (ADR-0079 D5).",
+        "enum": [
+          "restart",
+          "now"
+        ]
       },
       "DocumentKind": {
         "type": "string",
@@ -112095,9 +112550,29 @@
       "PatchVirtualMachineCrdRequestBody": {
         "type": "object",
         "properties": {
+          "boot_disk": {
+            "$ref": "#/components/schemas/VirtualMachineBootDiskPatch",
+            "nullable": true
+          },
+          "boot_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The boot order, replacing the spec's (ADR-0079 D6): `rootDisk`,\n`bootDisk`, `installer` or `media:<name>`, at most 5, distinct. It\nsets the boot precedence: boot-layout devices it leaves out still boot\nafter it, in the built-in order. Staged. `[]` returns to the built-in\norder; absent leaves it untouched.",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "description": "Optional description (DB-only, not stored in CRD).",
+            "nullable": true
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineMediaDto"
+            },
+            "description": "The ISO images attached as CD-ROMs (at most 2), replacing the spec's\n(ADR-0079 D6). Staged: applied at the next restart or start, each\nimported as soon as it is staged. `[]` removes them all; absent leaves\nthem untouched. Images come from the media catalogue\n(`GET …/virtual-machines/{instance_id}/media-catalog`).",
             "nullable": true
           },
           "network_ports": {
@@ -112120,6 +112595,10 @@
           "remove_install_media": {
             "type": "boolean",
             "description": "Set to `true` to detach the installation media of a VM installed from\nan installer image. Takes effect at the next restart.",
+            "nullable": true
+          },
+          "resources": {
+            "$ref": "#/components/schemas/VirtualMachineResourcesPatch",
             "nullable": true
           },
           "running": {
@@ -112285,6 +112764,7 @@
           "harbor:create",
           "harbor:read",
           "harbor:delete",
+          "harbor:network_isolation_update",
           "data_dock:create",
           "data_dock:read",
           "data_dock:update",
@@ -117959,6 +118439,35 @@
           }
         }
       },
+      "ReleaseRootDiskRequestBody": {
+        "type": "object",
+        "required": [
+          "volume_name"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Optional description of the volume, at most 500 characters.",
+            "nullable": true
+          },
+          "volume_name": {
+            "type": "string",
+            "description": "Name of the volume the root disk becomes: a lowercase DNS-1123 label of\n1 to 57 characters, unique in the environment, not starting with `vm-`\nor `hfvol-`."
+          }
+        }
+      },
+      "ReleaseRootDiskResponse": {
+        "type": "object",
+        "required": [
+          "volume_name"
+        ],
+        "properties": {
+          "volume_name": {
+            "type": "string",
+            "description": "The volume that now holds the root disk. It becomes `Available` once\nthe operator has handed the disk over (seconds after the write)."
+          }
+        }
+      },
       "Remediation": {
         "type": "object",
         "required": [
@@ -118711,6 +119220,18 @@
           "waiting_reason": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "RestartVirtualMachineResponse": {
+        "type": "object",
+        "required": [
+          "restart_request"
+        ],
+        "properties": {
+          "restart_request": {
+            "type": "string",
+            "description": "The token written to `spec.restartRequest`. The restart is handled\nonce the operator stamps it on the virtual machine it runs."
           }
         }
       },
@@ -122503,6 +123024,17 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/BucketVersioningRequestStatus"
+          }
+        }
+      },
+      "SetHarborNetworkIsolationRequest": {
+        "type": "object",
+        "required": [
+          "network_isolation"
+        ],
+        "properties": {
+          "network_isolation": {
+            "$ref": "#/components/schemas/NetworkIsolationView"
           }
         }
       },
@@ -127997,7 +128529,9 @@
             },
             "nullable": true
           },
-          "value": {}
+          "value": {
+            "description": "A new value, in the shape the secret's type calls for (see the create\nrequest); a value of another shape is refused with a `400`."
+          }
         }
       },
       "UpdateServiceAccountCrdRequestBody": {
@@ -128925,6 +129459,144 @@
           "break_glass"
         ]
       },
+      "VirtualMachineAppliedDiskDto": {
+        "type": "object",
+        "description": "A data disk the guest booted with.",
+        "required": [
+          "volume_name",
+          "serial"
+        ],
+        "properties": {
+          "serial": {
+            "type": "string"
+          },
+          "volume_name": {
+            "type": "string"
+          }
+        }
+      },
+      "VirtualMachineAppliedDto": {
+        "type": "object",
+        "description": "The configuration the guest booted with (ADR-0079 §C8), as the operator\nmirrors it in the CR's `status.applied`.",
+        "required": [
+          "cpu",
+          "memory",
+          "disk",
+          "media",
+          "root_disk_released",
+          "disks"
+        ],
+        "properties": {
+          "boot_disk": {
+            "type": "string",
+            "description": "The volume the guest booted from instead of its root disk.",
+            "nullable": true
+          },
+          "boot_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "cpu": {
+            "type": "string"
+          },
+          "disk": {
+            "type": "string"
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineAppliedDiskDto"
+            }
+          },
+          "installer_attached": {
+            "type": "boolean",
+            "description": "Installer images only: whether the installation media is still\nattached to the running guest.",
+            "nullable": true
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineMediaDto"
+            }
+          },
+          "memory": {
+            "type": "string"
+          },
+          "root_disk_released": {
+            "type": "boolean"
+          }
+        }
+      },
+      "VirtualMachineBootDiskPatch": {
+        "type": "object",
+        "description": "The boot disk a PATCH asks for.",
+        "properties": {
+          "volume_name": {
+            "type": "string",
+            "description": "A volume of the virtual machine's environment, or `null` for the\nbuilt-in root disk.",
+            "nullable": true
+          }
+        }
+      },
+      "VirtualMachineChangeAction": {
+        "type": "string",
+        "description": "What a principal did to a virtual machine's configuration (ADR-0079).",
+        "enum": [
+          "hardware_staged",
+          "layout_staged",
+          "restart_requested",
+          "pending_changes_discarded",
+          "root_disk_released"
+        ]
+      },
+      "VirtualMachineChangeLog": {
+        "type": "object",
+        "description": "A change of a VM's configuration made through the console (ADR-0079).",
+        "required": [
+          "organization_id",
+          "harbor_id",
+          "virtual_machine_id",
+          "virtual_machine_name",
+          "action",
+          "actor"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/VirtualMachineChangeAction"
+          },
+          "actor": {
+            "type": "string",
+            "description": "`<kind>:<console id>`, as `VolumeLifecycleLog.actor`."
+          },
+          "after": {},
+          "before": {
+            "description": "The staged fields before the write (`{cpu, memory, disk}`, `{media, bootOrder, bootDisk}`)."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "virtual_machine_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "virtual_machine_name": {
+            "type": "string"
+          },
+          "volume_name": {
+            "type": "string",
+            "description": "The adopting volume of `root_disk_released`.",
+            "nullable": true
+          }
+        }
+      },
       "VirtualMachineConsoleSessionLog": {
         "type": "object",
         "description": "Audit payload for a browser console session on a virtual machine. The\nactor is the enclosing request's `oauth_id`.\n\nThe console carries keyboard-and-screen control of the guest, so the ledger\nrecords who attached to which VM and for how long; the bytes relayed are\nnever captured.",
@@ -129119,6 +129791,29 @@
           }
         }
       },
+      "VirtualMachineMediaDto": {
+        "type": "object",
+        "description": "An ISO attached to a virtual machine as a CD-ROM (ADR-0079 D6).",
+        "required": [
+          "name",
+          "image_key"
+        ],
+        "properties": {
+          "image_key": {
+            "type": "string",
+            "description": "Object key of the ISO in that source."
+          },
+          "image_source_ref": {
+            "type": "string",
+            "description": "The image source the ISO is read from; absent means `default`.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the entry, unique on the virtual machine; the boot-order entry\nis `media:<name>`."
+          }
+        }
+      },
       "VirtualMachineNetworkResponse": {
         "type": "object",
         "description": "The network surface of a virtual machine.",
@@ -129186,6 +129881,27 @@
           "UDP"
         ]
       },
+      "VirtualMachineResourcesPatch": {
+        "type": "object",
+        "description": "The hardware a PATCH changes; an absent field keeps the spec's value.",
+        "properties": {
+          "cpu": {
+            "type": "string",
+            "description": "Whole vCPUs, e.g. `\"4\"`.",
+            "nullable": true
+          },
+          "disk": {
+            "type": "string",
+            "description": "Root disk size, e.g. `\"80Gi\"`; never below the size the guest booted with.",
+            "nullable": true
+          },
+          "memory": {
+            "type": "string",
+            "description": "Guest memory, e.g. `\"8Gi\"` (`Ki`, `Mi`, `Gi`, `Ti`).",
+            "nullable": true
+          }
+        }
+      },
       "VirtualMachineResponse": {
         "type": "object",
         "required": [
@@ -129207,6 +129923,23 @@
           "updated_at"
         ],
         "properties": {
+          "applied": {
+            "$ref": "#/components/schemas/VirtualMachineAppliedDto",
+            "nullable": true
+          },
+          "boot_disk": {
+            "type": "string",
+            "description": "The volume the virtual machine asks to boot from instead of its root\ndisk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set\nby the single-VM read only; absent means the root disk.",
+            "nullable": true
+          },
+          "boot_order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The boot order the virtual machine asks for (`spec.bootOrder`),\napplied at the next restart. Set by the single-VM read only; absent\nmeans the built-in order.",
+            "nullable": true
+          },
           "capabilities": {
             "description": "Observed guest capabilities: which consoles are attached, whether the\nguest agent is connected, and the guest OS when it reports one. `None`\nuntil the operator has seen a `VirtualMachineInstance`."
           },
@@ -129264,6 +129997,14 @@
             "type": "string",
             "nullable": true
           },
+          "media": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineMediaDto"
+            },
+            "description": "The ISO images the virtual machine asks for as CD-ROMs (`spec.media`),\napplied at the next restart. Set by the single-VM read only.",
+            "nullable": true
+          },
           "memory": {
             "type": "string"
           },
@@ -129276,6 +130017,11 @@
           "organization_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "pending_restart": {
+            "type": "boolean",
+            "description": "Whether the virtual machine has changes only a restart applies (its\n`RestartRequired` condition is True; the reason says which kind).\nAbsent from an older console.",
+            "nullable": true
           },
           "phase": {
             "type": "string",
@@ -129292,6 +130038,11 @@
           "port_forward_allowed": {
             "type": "boolean",
             "description": "Whether the platform allows port forwarding for this VM's organization:\nthe effective `virtual_machines_port_forward` security rule, which folds\nin the platform-wide `port_forward` rule and the availability. Off means\na platform administrator must allow it before the owner's flag\n(`port_forward`) can take effect. Read-only, never accepted as input.\nAn older console does not send it."
+          },
+          "root_disk_released": {
+            "type": "boolean",
+            "description": "Whether the root disk was handed over to a volume\n(`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read\nonly; absent means the virtual machine still owns its root disk.",
+            "nullable": true
           },
           "running": {
             "type": "boolean"
