@@ -41,9 +41,11 @@ export interface ArgoCdConnectionDeleteOptions {
   abandonOpenRecords?: boolean | undefined;
 }
 
-/** The argo cd connection operations, reached through the client's `argoCd.connection`. */
+/**
+ * The argo cd connection operations, reached through the client's `argoCd.connection`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ArgoCdConnection {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/argocd/connection`. */

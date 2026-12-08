@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The registries operations, reached through the client's `registries`. */
+/**
+ * The registries operations, reached through the client's `registries`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Registries {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

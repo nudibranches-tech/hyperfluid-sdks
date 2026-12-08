@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The code sessions permissions operations, reached through the client's `code.sessions.permissions`. */
+/**
+ * The code sessions permissions operations, reached through the client's `code.sessions.permissions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CodeSessionsPermissions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/permissions`. */

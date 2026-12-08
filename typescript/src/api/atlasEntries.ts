@@ -27,9 +27,11 @@ export interface AtlasEntriesListHistoryOptions {
   before?: number | undefined;
 }
 
-/** The atlas entries operations, reached through the client's `atlas.entries`. */
+/**
+ * The atlas entries operations, reached through the client's `atlas.entries`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AtlasEntries {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`. */

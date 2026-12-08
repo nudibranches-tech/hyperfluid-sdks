@@ -263,6 +263,9 @@ from .audit_log_event_trino_query_completed_variant import (
 from .audit_log_event_virtual_desktop_session_variant import (
     AuditLogEventVirtualDesktopSessionVariant,
 )
+from .audit_log_event_virtual_machine_change_variant import (
+    AuditLogEventVirtualMachineChangeVariant,
+)
 from .audit_log_event_virtual_machine_console_session_variant import (
     AuditLogEventVirtualMachineConsoleSessionVariant,
 )
@@ -323,6 +326,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventNetworkEdgeCutVariant
     | AuditLogEventNetworkEdgeRestoredVariant
     | AuditLogEventVolumeLifecycleVariant
+    | AuditLogEventVirtualMachineChangeVariant
     | AuditLogEventPortForwardVariant
     | AuditLogEventPlatformUplinkEventVariant
     | AuditLogEventServiceAccountCredentialsIssuedVariant
@@ -426,6 +430,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "network_edge_cut": AuditLogEventNetworkEdgeCutVariant,
             "network_edge_restored": AuditLogEventNetworkEdgeRestoredVariant,
             "volume_lifecycle": AuditLogEventVolumeLifecycleVariant,
+            "virtual_machine_change": AuditLogEventVirtualMachineChangeVariant,
             "port_forward": AuditLogEventPortForwardVariant,
             "platform_uplink_event": AuditLogEventPlatformUplinkEventVariant,
             "service_account_credentials_issued": AuditLogEventServiceAccountCredentialsIssuedVariant,

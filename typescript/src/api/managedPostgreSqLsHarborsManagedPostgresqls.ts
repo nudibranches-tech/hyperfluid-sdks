@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The managed postgre sq ls harbors managed postgresqls operations, reached through the client's `managedPostgreSqLs.harbors.managedPostgresqls`. */
+/**
+ * The managed postgre sq ls harbors managed postgresqls operations, reached through the client's `managedPostgreSqLs.harbors.managedPostgresqls`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgreSqLsHarborsManagedPostgresqls {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls`. */

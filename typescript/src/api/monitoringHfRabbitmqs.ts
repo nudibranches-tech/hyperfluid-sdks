@@ -94,9 +94,11 @@ export interface MonitoringHfRabbitmqsListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring hf rabbitmqs operations, reached through the client's `monitoring.hfRabbitmqs`. */
+/**
+ * The monitoring hf rabbitmqs operations, reached through the client's `monitoring.hfRabbitmqs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringHfRabbitmqs {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get historical logs for a RabbitMQ broker (HfRabbitMq). */

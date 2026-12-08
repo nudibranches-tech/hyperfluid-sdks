@@ -81,9 +81,11 @@ export interface IcebergOptimizeRunsListLogsOptions {
   include?: LogsInclude | undefined;
 }
 
-/** The iceberg optimize runs operations, reached through the client's `icebergOptimize.runs`. */
+/**
+ * The iceberg optimize runs operations, reached through the client's `icebergOptimize.runs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergOptimizeRuns {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}`. */

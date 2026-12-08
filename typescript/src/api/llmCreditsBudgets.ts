@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The llm credits budgets operations, reached through the client's `llmCredits.budgets`. */
+/**
+ * The llm credits budgets operations, reached through the client's `llmCredits.budgets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class LlmCreditsBudgets {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Every ceiling in force for this organization: its own, and its keys'. */

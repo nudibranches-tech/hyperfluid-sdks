@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The get data container operations, reached through the client's `getDataContainer`. */
+/**
+ * The get data container operations, reached through the client's `getDataContainer`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class GetDataContainer {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/{data_container_id}`. */

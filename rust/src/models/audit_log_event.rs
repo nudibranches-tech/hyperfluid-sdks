@@ -93,6 +93,7 @@ use super::{
     audit_log_event_temporary_grant_expired_variant::AuditLogEventTemporaryGrantExpiredVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_virtual_desktop_session_variant::AuditLogEventVirtualDesktopSessionVariant,
+    audit_log_event_virtual_machine_change_variant::AuditLogEventVirtualMachineChangeVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
     audit_log_event_volume_backup_workspace_accessed_variant::AuditLogEventVolumeBackupWorkspaceAccessedVariant,
@@ -142,6 +143,7 @@ pub enum AuditLogEvent {
     NetworkEdgeCut(AuditLogEventNetworkEdgeCutVariant),
     NetworkEdgeRestored(AuditLogEventNetworkEdgeRestoredVariant),
     VolumeLifecycle(AuditLogEventVolumeLifecycleVariant),
+    VirtualMachineChange(AuditLogEventVirtualMachineChangeVariant),
     PortForward(AuditLogEventPortForwardVariant),
     PlatformUplinkEvent(AuditLogEventPlatformUplinkEventVariant),
     ServiceAccountCredentialsIssued(AuditLogEventServiceAccountCredentialsIssuedVariant),
@@ -250,6 +252,7 @@ impl AuditLogEvent {
             Self::NetworkEdgeCut(_) => Some("network_edge_cut"),
             Self::NetworkEdgeRestored(_) => Some("network_edge_restored"),
             Self::VolumeLifecycle(_) => Some("volume_lifecycle"),
+            Self::VirtualMachineChange(_) => Some("virtual_machine_change"),
             Self::PortForward(_) => Some("port_forward"),
             Self::PlatformUplinkEvent(_) => Some("platform_uplink_event"),
             Self::ServiceAccountCredentialsIssued(_) => Some("service_account_credentials_issued"),
@@ -527,6 +530,12 @@ impl From<AuditLogEventNetworkEdgeRestoredVariant> for AuditLogEvent {
 impl From<AuditLogEventVolumeLifecycleVariant> for AuditLogEvent {
     fn from(value: AuditLogEventVolumeLifecycleVariant) -> Self {
         Self::VolumeLifecycle(value)
+    }
+}
+
+impl From<AuditLogEventVirtualMachineChangeVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVirtualMachineChangeVariant) -> Self {
+        Self::VirtualMachineChange(value)
     }
 }
 
@@ -1046,6 +1055,9 @@ impl Serialize for AuditLogEvent {
             Self::VolumeLifecycle(value) => {
                 codec::internally_tagged(serializer, "type", "volume_lifecycle", value)
             }
+            Self::VirtualMachineChange(value) => {
+                codec::internally_tagged(serializer, "type", "virtual_machine_change", value)
+            }
             Self::PortForward(value) => {
                 codec::internally_tagged(serializer, "type", "port_forward", value)
             }
@@ -1351,6 +1363,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "network_edge_cut" => Self::NetworkEdgeCut(codec::from_value(value)?),
             "network_edge_restored" => Self::NetworkEdgeRestored(codec::from_value(value)?),
             "volume_lifecycle" => Self::VolumeLifecycle(codec::from_value(value)?),
+            "virtual_machine_change" => Self::VirtualMachineChange(codec::from_value(value)?),
             "port_forward" => Self::PortForward(codec::from_value(value)?),
             "platform_uplink_event" => Self::PlatformUplinkEvent(codec::from_value(value)?),
             "service_account_credentials_issued" => {

@@ -37,10 +37,12 @@ export interface IcebergOptimizeListDataContainerOptimizeHistoryOptions {
   limit?: number | undefined;
 }
 
-/** The iceberg optimize operations, reached through the client's `icebergOptimize`. */
+/**
+ * The iceberg optimize operations, reached through the client's `icebergOptimize`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergOptimize {
   private _runs?: IcebergOptimizeRuns;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The runs operations. */

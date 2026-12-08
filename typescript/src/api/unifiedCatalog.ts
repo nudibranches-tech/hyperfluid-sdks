@@ -17,9 +17,11 @@ export interface UnifiedCatalogRetrieveOptions {
   harborId?: string | undefined;
 }
 
-/** The unified catalog operations, reached through the client's `unifiedCatalog`. */
+/**
+ * The unified catalog operations, reached through the client's `unifiedCatalog`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class UnifiedCatalog {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get unified catalog of all tables from Trino DataDocks */

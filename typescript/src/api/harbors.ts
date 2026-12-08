@@ -25,6 +25,10 @@ import {
   type HarborNetworkIsolationResponse,
   HarborNetworkIsolationResponseSerializer,
 } from "../models/harborNetworkIsolationResponse.js";
+import {
+  type SetHarborNetworkIsolationRequest,
+  SetHarborNetworkIsolationRequestSerializer,
+} from "../models/setHarborNetworkIsolationRequest.js";
 import { decodeList, decodePath } from "../decode.js";
 import { HarborsCrd } from "./harborsCrd.js";
 import type { APIPromise } from "../apiPromise.js";
@@ -48,10 +52,12 @@ export interface HarborsListOptions {
   offset?: number | undefined;
 }
 
-/** The harbors operations, reached through the client's `harbors`. */
+/**
+ * The harbors operations, reached through the client's `harbors`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Harbors {
   private _crd?: HarborsCrd;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The crd operations. */
@@ -208,6 +214,37 @@ export class Harbors {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      HarborNetworkIsolationResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Switch a harbor between `lenient` and `strict` east-west isolation.
+   *
+   * Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
+   * the network policies of the harbor's workloads on its next reconcile.
+   */
+  public updateNetworkIsolation(
+    organizationId: string,
+    harborId: string,
+    setHarborNetworkIsolationRequest: SetHarborNetworkIsolationRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<HarborNetworkIsolationResponse> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setBody(
+      SetHarborNetworkIsolationRequestSerializer.serialize(
+        setHarborNetworkIsolationRequest
+      )
+    );
     return request.send(
       this.requestCtx,
       HarborNetworkIsolationResponseSerializer.parse,

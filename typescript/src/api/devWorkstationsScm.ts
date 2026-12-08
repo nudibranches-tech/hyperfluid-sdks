@@ -64,9 +64,11 @@ export interface DevWorkstationsScmListScmRepositoriesOptions {
   q?: string | undefined;
 }
 
-/** The dev workstations scm operations, reached through the client's `devWorkstationsScm`. */
+/**
+ * The dev workstations scm operations, reached through the client's `devWorkstationsScm`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsScm {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/scm/{secret_id}/branches`. */

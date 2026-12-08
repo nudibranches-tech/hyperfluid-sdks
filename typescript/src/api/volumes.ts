@@ -34,9 +34,11 @@ export interface VolumesListOptions {
   search?: string | undefined;
 }
 
-/** The volumes operations, reached through the client's `volumes`. */
+/**
+ * The volumes operations, reached through the client's `volumes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Volumes {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

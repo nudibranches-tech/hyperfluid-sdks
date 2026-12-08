@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The placement groups defaults operations, reached through the client's `placementGroups.defaults`. */
+/**
+ * The placement groups defaults operations, reached through the client's `placementGroups.defaults`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class PlacementGroupsDefaults {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

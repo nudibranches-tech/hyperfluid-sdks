@@ -31,9 +31,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The container apps git source harbors container apps operations, reached through the client's `containerAppsGitSource.harbors.containerApps`. */
+/**
+ * The container apps git source harbors container apps operations, reached through the client's `containerAppsGitSource.harbors.containerApps`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ContainerAppsGitSourceHarborsContainerApps {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/forgejo-credential`. */

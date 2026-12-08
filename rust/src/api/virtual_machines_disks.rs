@@ -13,13 +13,20 @@ pub struct VirtualMachinesDisksDetachOptions {
     /// caller is not its owner, where the change is break-glass (ADR-0078,
     /// C-BG-1) and is audited with it; ignored otherwise.
     pub reason: Option<String>,
+    /// `restart` (absent) stages the detach until the next restart; `now`
+    /// detaches it from a running guest at once and applies every other
+    /// pending data-disk change with it.
+    pub apply: Option<DiskApplyMode>,
 }
 
 impl VirtualMachinesDisksDetachOptions {
     /// Options with no parameter set.
     #[must_use]
     pub fn new() -> Self {
-        Self { reason: None }
+        Self {
+            reason: None,
+            apply: None,
+        }
     }
 
     /// Sets the `reason` query parameter.
@@ -33,6 +40,20 @@ impl VirtualMachinesDisksDetachOptions {
     #[must_use]
     pub fn maybe_reason(mut self, reason: Option<String>) -> Self {
         self.reason = reason;
+        self
+    }
+
+    /// Sets the `apply` query parameter.
+    #[must_use]
+    pub fn apply(mut self, apply: impl Into<DiskApplyMode>) -> Self {
+        self.apply = Some(apply.into());
+        self
+    }
+
+    /// Sets the `apply` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_apply(mut self, apply: Option<DiskApplyMode>) -> Self {
+        self.apply = apply;
         self
     }
 }
@@ -95,7 +116,7 @@ impl VirtualMachinesDisks {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500, 503).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500, 503).
     pub fn detach(
         &self,
         organization_id: uuid::Uuid,
@@ -103,7 +124,8 @@ impl VirtualMachinesDisks {
         volume_name: &str,
         options: impl Into<Option<VirtualMachinesDisksDetachOptions>>,
     ) -> crate::api::Call<crate::models::VirtualMachineResponse> {
-        let VirtualMachinesDisksDetachOptions { reason } = options.into().unwrap_or_default();
+        let VirtualMachinesDisksDetachOptions { reason, apply } =
+            options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}")
 
@@ -111,6 +133,7 @@ impl VirtualMachinesDisks {
             .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_path_param("volume_name", volume_name)
             .with_optional_query_param("reason", reason)
+            .with_optional_query_param("apply", apply)
             .with_options(&self.options)
         .json(&self.cfg)
     }

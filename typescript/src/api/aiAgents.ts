@@ -44,13 +44,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ai agents operations, reached through the client's `aiAgents`. */
+/**
+ * The ai agents operations, reached through the client's `aiAgents`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AiAgents {
   private _channelLimits?: AiAgentsChannelLimits;
   private _channels?: AiAgentsChannels;
   private _sessions?: AiAgentsSessions;
   private _widget?: AiAgentsWidget;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The channel limits operations. */

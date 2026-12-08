@@ -19,6 +19,8 @@ type UpdateSecretRequestBody struct {
 
 	Tags []string `json:"tags,omitzero"`
 
+	// A new value, in the shape the secret's type calls for (see the create
+	// request); a value of another shape is refused with a `400`.
 	Value json.RawMessage `json:"value,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

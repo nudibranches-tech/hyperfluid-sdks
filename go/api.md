@@ -1345,6 +1345,7 @@ in the `hyperfluid` package.
 | `client.Harbors().RetrieveGovernance(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*EnvironmentGovernance, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](environment_governance.go) |
 | `client.Harbors().UpdateGovernance(ctx, organizationID uuid.UUID, harborID uuid.UUID, environmentGovernance EnvironmentGovernance) (*EnvironmentGovernance, error)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](environment_governance.go) |
 | `client.Harbors().RetrieveNetworkIsolation(ctx, organizationID uuid.UUID, harborID uuid.UUID) (*HarborNetworkIsolationResponse, error)` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](harbor_network_isolation_response.go) |
+| `client.Harbors().UpdateNetworkIsolation(ctx, organizationID uuid.UUID, harborID uuid.UUID, setHarborNetworkIsolationRequest SetHarborNetworkIsolationRequest) (*HarborNetworkIsolationResponse, error)` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](harbor_network_isolation_response.go) |
 
 ### Harbors crd
 
@@ -2792,6 +2793,10 @@ in the `hyperfluid` package.
 | `client.VirtualMachines().Retrieve(ctx, organizationID uuid.UUID, instanceID uuid.UUID) (*VirtualMachineResponse, error)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](virtual_machine_response.go) |
 | `client.VirtualMachines().DeleteCrd(ctx, organizationID uuid.UUID, instanceID uuid.UUID) error` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
 | `client.VirtualMachines().UpdateCrd(ctx, organizationID uuid.UUID, instanceID uuid.UUID, patchVirtualMachineCrdRequestBody PatchVirtualMachineCrdRequestBody) error` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.VirtualMachines().RetrieveMediaCatalog(ctx, organizationID uuid.UUID, instanceID uuid.UUID) (*VirtualMachineImageCatalog, error)` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](virtual_machine_image_catalog.go) |
+| `client.VirtualMachines().DeletePendingChanges(ctx, organizationID uuid.UUID, instanceID uuid.UUID) error` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
+| `client.VirtualMachines().Restart(ctx, organizationID uuid.UUID, instanceID uuid.UUID) (*RestartVirtualMachineResponse, error)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](restart_virtual_machine_response.go) |
+| `client.VirtualMachines().RootDiskRelease(ctx, organizationID uuid.UUID, instanceID uuid.UUID, releaseRootDiskRequestBody ReleaseRootDiskRequestBody) (*ReleaseRootDiskResponse, error)` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release` | [`ReleaseRootDiskResponse`](release_root_disk_response.go) |
 
 ### Virtual machines disks
 

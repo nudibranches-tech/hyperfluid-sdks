@@ -124,6 +124,29 @@ public interface IHarborsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Switch a harbor between <c>lenient</c> and <c>strict</c> east-west isolation.
+    /// </summary>
+    /// <remarks>
+    /// Writes <c>spec.networkIsolation</c> on the Harbor CR; the operator re-renders
+    /// the network policies of the harbor's workloads on its next reconcile.
+    /// </remarks>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="setHarborNetworkIsolationRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<HarborNetworkIsolationResponse> UpdateNetworkIsolationAsync(
+        Guid organizationId,
+        Guid harborId,
+        SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>harbors</c> operations, returning the status and headers of the response with its body.</summary>
@@ -212,6 +235,20 @@ public interface IHarborsApiWithRawResponse
     Task<ApiResponse<HarborNetworkIsolationResponse>> RetrieveNetworkIsolationAsync(
         Guid organizationId,
         Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IHarborsApi.UpdateNetworkIsolationAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="setHarborNetworkIsolationRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<HarborNetworkIsolationResponse>> UpdateNetworkIsolationAsync(
+        Guid organizationId,
+        Guid harborId,
+        SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -330,6 +367,27 @@ public sealed partial class HarborsApi : IHarborsApi
     {
         var response = await WithRawResponse
             .RetrieveNetworkIsolationAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<HarborNetworkIsolationResponse> UpdateNetworkIsolationAsync(
+        Guid organizationId,
+        Guid harborId,
+        SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateNetworkIsolationAsync(
+                organizationId,
+                harborId,
+                setHarborNetworkIsolationRequest,
+                requestOptions,
+                cancellationToken
+            )
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -609,6 +667,54 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.HarborNetworkIsolationResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<HarborNetworkIsolationResponse>> UpdateNetworkIsolationAsync(
+        Guid organizationId,
+        Guid harborId,
+        SetHarborNetworkIsolationRequest setHarborNetworkIsolationRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(setHarborNetworkIsolationRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/network-isolation",
+            "harbors.update_network_isolation"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(
+            setHarborNetworkIsolationRequest,
+            HyperfluidJsonContext.Default.SetHarborNetworkIsolationRequest
+        );
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.HarborNetworkIsolationResponse,

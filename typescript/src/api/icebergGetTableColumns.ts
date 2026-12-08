@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg get table columns operations, reached through the client's `icebergGetTableColumns`. */
+/**
+ * The iceberg get table columns operations, reached through the client's `icebergGetTableColumns`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergGetTableColumns {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

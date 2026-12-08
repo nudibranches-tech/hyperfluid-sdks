@@ -21,11 +21,13 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The registry views operations, reached through the client's `registryViews`. */
+/**
+ * The registry views operations, reached through the client's `registryViews`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RegistryViews {
   private _projects?: RegistryViewsProjects;
   private _proxies?: RegistryViewsProxies;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The projects operations. */

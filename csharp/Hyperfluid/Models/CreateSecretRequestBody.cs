@@ -41,7 +41,15 @@ public sealed partial record CreateSecretRequestBody
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
 
-    /// <summary>The <c>value</c> property.</summary>
+    /// <summary>
+    /// The value itself, in the shape <c>secret_type</c> calls for: a JSON string
+    /// for <c>plaintext</c>, any JSON document for <c>json</c>, <c>{auths: {&lt;registry&gt;:
+    /// {username, password, auth}}}</c> for <c>oci_registry_config</c>, and <c>{provider,
+    /// token, username?, base_url?}</c> for <c>scm_credential</c>. A value of another
+    /// shape is refused with a <c>400</c>. Not the <c>{type, value}</c> object the value
+    /// endpoint answers with: that form is still accepted for <c>plaintext</c> and
+    /// <c>json</c>, for clients written against it, and stored as the bare value.
+    /// </summary>
     [JsonPropertyName("value")]
     public required JsonNode Value { get; init; }
 

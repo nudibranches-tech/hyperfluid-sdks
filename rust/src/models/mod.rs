@@ -350,6 +350,7 @@ pub mod audit_log_event_temporary_grant_expired_variant;
 pub mod audit_log_event_trino_query_completed_variant;
 pub mod audit_log_event_type;
 pub mod audit_log_event_virtual_desktop_session_variant;
+pub mod audit_log_event_virtual_machine_change_variant;
 pub mod audit_log_event_virtual_machine_console_session_variant;
 pub mod audit_log_event_volume_backup_action_variant;
 pub mod audit_log_event_volume_backup_workspace_accessed_variant;
@@ -773,6 +774,7 @@ pub mod direct_access_change_response;
 pub mod direct_access_changed_log;
 pub mod direct_change_text;
 pub mod discard_request;
+pub mod disk_apply_mode;
 pub mod document_kind;
 pub mod domain_verification_response;
 pub mod domain_verification_state_dto;
@@ -1475,6 +1477,8 @@ pub mod registry_proxy_response;
 pub mod registry_response;
 pub mod registry_usage_response;
 pub mod reject_access_request_body;
+pub mod release_root_disk_request_body;
+pub mod release_root_disk_response;
 pub mod remediation;
 pub mod rename_terminal_request;
 pub mod renew_access_request_body;
@@ -1513,6 +1517,7 @@ pub mod resource_tier;
 pub mod resource_tier_catalog_entry;
 pub mod resource_tier_catalog_response;
 pub mod restart_row;
+pub mod restart_virtual_machine_response;
 pub mod restore_from_backup;
 pub mod restriction_evaluation_result;
 pub mod results_page;
@@ -1648,6 +1653,7 @@ pub mod set_bindings_body;
 pub mod set_bucket_lifecycle_request;
 pub mod set_bucket_object_lock_request;
 pub mod set_bucket_versioning_request;
+pub mod set_harbor_network_isolation_request;
 pub mod set_key_budget_body;
 pub mod set_managed_postgresql_extensions_request_body;
 pub mod set_org_settings_body;
@@ -1881,6 +1887,11 @@ pub mod virtual_desktop_end_reason;
 pub mod virtual_desktop_response;
 pub mod virtual_desktop_session_log;
 pub mod virtual_desktop_session_phase;
+pub mod virtual_machine_applied_disk_dto;
+pub mod virtual_machine_applied_dto;
+pub mod virtual_machine_boot_disk_patch;
+pub mod virtual_machine_change_action;
+pub mod virtual_machine_change_log;
 pub mod virtual_machine_console_session_log;
 pub mod virtual_machine_desktop_response;
 pub mod virtual_machine_disk_dto;
@@ -1888,9 +1899,11 @@ pub mod virtual_machine_disk_state;
 pub mod virtual_machine_image_catalog;
 pub mod virtual_machine_image_catalog_image;
 pub mod virtual_machine_image_catalog_source;
+pub mod virtual_machine_media_dto;
 pub mod virtual_machine_network_response;
 pub mod virtual_machine_port_dto;
 pub mod virtual_machine_port_protocol;
+pub mod virtual_machine_resources_patch;
 pub mod virtual_machine_response;
 pub mod virtual_machine_service_state;
 pub mod virtual_machine_usage_dto;
@@ -2227,6 +2240,7 @@ pub use self::{
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_type::AuditLogEventType,
     audit_log_event_virtual_desktop_session_variant::AuditLogEventVirtualDesktopSessionVariant,
+    audit_log_event_virtual_machine_change_variant::AuditLogEventVirtualMachineChangeVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
     audit_log_event_volume_backup_workspace_accessed_variant::AuditLogEventVolumeBackupWorkspaceAccessedVariant,
@@ -2540,7 +2554,7 @@ pub use self::{
     direct_access_change_page::DirectAccessChangePage,
     direct_access_change_response::DirectAccessChangeResponse,
     direct_access_changed_log::DirectAccessChangedLog, direct_change_text::DirectChangeText,
-    discard_request::DiscardRequest, document_kind::DocumentKind,
+    discard_request::DiscardRequest, disk_apply_mode::DiskApplyMode, document_kind::DocumentKind,
     domain_verification_response::DomainVerificationResponse,
     domain_verification_state_dto::DomainVerificationStateDto, downgrade_offer::DowngradeOffer,
     download_service_account_response::DownloadServiceAccountResponse,
@@ -3010,7 +3024,9 @@ pub use self::{
     registry_proxy_images_response::RegistryProxyImagesResponse,
     registry_proxy_response::RegistryProxyResponse, registry_response::RegistryResponse,
     registry_usage_response::RegistryUsageResponse,
-    reject_access_request_body::RejectAccessRequestBody, remediation::Remediation,
+    reject_access_request_body::RejectAccessRequestBody,
+    release_root_disk_request_body::ReleaseRootDiskRequestBody,
+    release_root_disk_response::ReleaseRootDiskResponse, remediation::Remediation,
     rename_terminal_request::RenameTerminalRequest,
     renew_access_request_body::RenewAccessRequestBody,
     replace_workstation_scm_credential_request::ReplaceWorkstationScmCredentialRequest,
@@ -3034,6 +3050,7 @@ pub use self::{
     resource_source::ResourceSource, resource_spec::ResourceSpec, resource_tier::ResourceTier,
     resource_tier_catalog_entry::ResourceTierCatalogEntry,
     resource_tier_catalog_response::ResourceTierCatalogResponse, restart_row::RestartRow,
+    restart_virtual_machine_response::RestartVirtualMachineResponse,
     restore_from_backup::RestoreFromBackup,
     restriction_evaluation_result::RestrictionEvaluationResult, results_page::ResultsPage,
     retention_audit::RetentionAudit, revoke_sessions_response::RevokeSessionsResponse,
@@ -3114,6 +3131,7 @@ pub use self::{
     set_bindings_body::SetBindingsBody, set_bucket_lifecycle_request::SetBucketLifecycleRequest,
     set_bucket_object_lock_request::SetBucketObjectLockRequest,
     set_bucket_versioning_request::SetBucketVersioningRequest,
+    set_harbor_network_isolation_request::SetHarborNetworkIsolationRequest,
     set_key_budget_body::SetKeyBudgetBody,
     set_managed_postgresql_extensions_request_body::SetManagedPostgresqlExtensionsRequestBody,
     set_org_settings_body::SetOrgSettingsBody,
@@ -3279,6 +3297,11 @@ pub use self::{
     virtual_desktop_response::VirtualDesktopResponse,
     virtual_desktop_session_log::VirtualDesktopSessionLog,
     virtual_desktop_session_phase::VirtualDesktopSessionPhase,
+    virtual_machine_applied_disk_dto::VirtualMachineAppliedDiskDto,
+    virtual_machine_applied_dto::VirtualMachineAppliedDto,
+    virtual_machine_boot_disk_patch::VirtualMachineBootDiskPatch,
+    virtual_machine_change_action::VirtualMachineChangeAction,
+    virtual_machine_change_log::VirtualMachineChangeLog,
     virtual_machine_console_session_log::VirtualMachineConsoleSessionLog,
     virtual_machine_desktop_response::VirtualMachineDesktopResponse,
     virtual_machine_disk_dto::VirtualMachineDiskDto,
@@ -3286,9 +3309,11 @@ pub use self::{
     virtual_machine_image_catalog::VirtualMachineImageCatalog,
     virtual_machine_image_catalog_image::VirtualMachineImageCatalogImage,
     virtual_machine_image_catalog_source::VirtualMachineImageCatalogSource,
+    virtual_machine_media_dto::VirtualMachineMediaDto,
     virtual_machine_network_response::VirtualMachineNetworkResponse,
     virtual_machine_port_dto::VirtualMachinePortDto,
     virtual_machine_port_protocol::VirtualMachinePortProtocol,
+    virtual_machine_resources_patch::VirtualMachineResourcesPatch,
     virtual_machine_response::VirtualMachineResponse,
     virtual_machine_service_state::VirtualMachineServiceState,
     virtual_machine_usage_dto::VirtualMachineUsageDto,

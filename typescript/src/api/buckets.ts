@@ -85,11 +85,13 @@ export interface BucketsListOptions {
   name?: string | undefined;
 }
 
-/** The buckets operations, reached through the client's `buckets`. */
+/**
+ * The buckets operations, reached through the client's `buckets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Buckets {
   private _archiveOperations?: BucketsArchiveOperations;
   private _objects?: BucketsObjects;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The archive operations operations. */

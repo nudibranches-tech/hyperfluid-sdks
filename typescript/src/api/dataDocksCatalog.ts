@@ -8,9 +8,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The data docks catalog operations, reached through the client's `dataDocks.catalog`. */
+/**
+ * The data docks catalog operations, reached through the client's `dataDocks.catalog`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DataDocksCatalog {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The part of the stored catalog the caller may see on the dock. */

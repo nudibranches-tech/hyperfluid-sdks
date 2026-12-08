@@ -41,6 +41,11 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey HARBOR_DELETE =
             new PermissionKey("harbor:delete", Value.HARBOR_DELETE);
 
+    /** The value {@code "harbor:network_isolation_update"}. */
+    public static final PermissionKey HARBOR_NETWORK_ISOLATION_UPDATE =
+            new PermissionKey(
+                    "harbor:network_isolation_update", Value.HARBOR_NETWORK_ISOLATION_UPDATE);
+
     /** The value {@code "data_dock:create"}. */
     public static final PermissionKey DATA_DOCK_CREATE =
             new PermissionKey("data_dock:create", Value.DATA_DOCK_CREATE);
@@ -1034,6 +1039,7 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("harbor:create", HARBOR_CREATE),
                     Map.entry("harbor:read", HARBOR_READ),
                     Map.entry("harbor:delete", HARBOR_DELETE),
+                    Map.entry("harbor:network_isolation_update", HARBOR_NETWORK_ISOLATION_UPDATE),
                     Map.entry("data_dock:create", DATA_DOCK_CREATE),
                     Map.entry("data_dock:read", DATA_DOCK_READ),
                     Map.entry("data_dock:update", DATA_DOCK_UPDATE),
@@ -1379,6 +1385,8 @@ public final class PermissionKey implements ToQueryParam {
         HARBOR_READ,
         /** The {@code HARBOR_DELETE} constant. */
         HARBOR_DELETE,
+        /** The {@code HARBOR_NETWORK_ISOLATION_UPDATE} constant. */
+        HARBOR_NETWORK_ISOLATION_UPDATE,
         /** The {@code DATA_DOCK_CREATE} constant. */
         DATA_DOCK_CREATE,
         /** The {@code DATA_DOCK_READ} constant. */
@@ -1881,6 +1889,8 @@ public final class PermissionKey implements ToQueryParam {
         HARBOR_READ,
         /** The {@code HARBOR_DELETE} constant. */
         HARBOR_DELETE,
+        /** The {@code HARBOR_NETWORK_ISOLATION_UPDATE} constant. */
+        HARBOR_NETWORK_ISOLATION_UPDATE,
         /** The {@code DATA_DOCK_CREATE} constant. */
         DATA_DOCK_CREATE,
         /** The {@code DATA_DOCK_READ} constant. */

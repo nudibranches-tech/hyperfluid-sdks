@@ -16,10 +16,12 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg health operations, reached through the client's `icebergHealth`. */
+/**
+ * The iceberg health operations, reached through the client's `icebergHealth`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergHealth {
   private _scan?: IcebergHealthScanApi;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The scan operations. */

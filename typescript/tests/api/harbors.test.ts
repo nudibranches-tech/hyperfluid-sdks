@@ -5,6 +5,7 @@ import {
   parseJson,
   EnableSqlEngineRequestSerializer,
   EnvironmentGovernanceSerializer,
+  SetHarborNetworkIsolationRequestSerializer,
 } from "../../src/index.js";
 import { mock } from "./mock.js";
 
@@ -104,5 +105,23 @@ test("harbors.retrieve_network_isolation", async () => {
   );
   assert.deepEqual(requests, [
     "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-isolation",
+  ]);
+});
+
+test("harbors.update_network_isolation", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"network_isolation":"strict"}',
+  });
+  await client.harbors.updateNetworkIsolation(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    SetHarborNetworkIsolationRequestSerializer.parse(
+      parseJson('{"network_isolation":"strict"}')
+    )
+  );
+  assert.deepEqual(requests, [
+    "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-isolation",
   ]);
 });

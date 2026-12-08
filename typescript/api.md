@@ -1347,6 +1347,7 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.harbors.retrieveGovernance(organizationId: string, harborId: string): APIPromise<EnvironmentGovernance>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](src/models/environmentGovernance.ts) |
 | `client.harbors.updateGovernance(organizationId: string, harborId: string, environmentGovernance: EnvironmentGovernance): APIPromise<EnvironmentGovernance>` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](src/models/environmentGovernance.ts) |
 | `client.harbors.retrieveNetworkIsolation(organizationId: string, harborId: string): APIPromise<HarborNetworkIsolationResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/models/harborNetworkIsolationResponse.ts) |
+| `client.harbors.updateNetworkIsolation(organizationId: string, harborId: string, setHarborNetworkIsolationRequest: SetHarborNetworkIsolationRequest): APIPromise<HarborNetworkIsolationResponse>` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/models/harborNetworkIsolationResponse.ts) |
 
 ### Harbors crd
 
@@ -2780,6 +2781,10 @@ A method answering a file gives a `BinaryResponse`, its body unread: `bytes()`, 
 | `client.virtualMachines.retrieve(organizationId: string, instanceId: string): APIPromise<VirtualMachineResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](src/models/virtualMachineResponse.ts) |
 | `client.virtualMachines.deleteCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
 | `client.virtualMachines.updateCrd(organizationId: string, instanceId: string, patchVirtualMachineCrdRequestBody: PatchVirtualMachineCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtualMachines.retrieveMediaCatalog(organizationId: string, instanceId: string): APIPromise<VirtualMachineImageCatalog>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](src/models/virtualMachineImageCatalog.ts) |
+| `client.virtualMachines.deletePendingChanges(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
+| `client.virtualMachines.restart(organizationId: string, instanceId: string): APIPromise<RestartVirtualMachineResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](src/models/restartVirtualMachineResponse.ts) |
+| `client.virtualMachines.rootDiskRelease(organizationId: string, instanceId: string, releaseRootDiskRequestBody: ReleaseRootDiskRequestBody): APIPromise<ReleaseRootDiskResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release` | [`ReleaseRootDiskResponse`](src/models/releaseRootDiskResponse.ts) |
 
 ### Virtual machines disks
 

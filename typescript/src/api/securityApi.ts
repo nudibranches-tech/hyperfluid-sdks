@@ -60,10 +60,12 @@ export interface SecurityApiCreateOrgContextualRestrictionOptions {
   dataDockId?: string | undefined;
 }
 
-/** The security api operations, reached through the client's `securityApi`. */
+/**
+ * The security api operations, reached through the client's `securityApi`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SecurityApi {
   private _settings?: SecuritySettings;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The settings operations. */

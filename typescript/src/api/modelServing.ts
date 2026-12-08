@@ -24,9 +24,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The model serving operations, reached through the client's `modelServing`. */
+/**
+ * The model serving operations, reached through the client's `modelServing`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ModelServing {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/model-servings`. */

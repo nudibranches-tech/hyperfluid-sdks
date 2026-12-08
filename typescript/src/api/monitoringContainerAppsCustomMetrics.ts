@@ -33,9 +33,11 @@ export interface MonitoringContainerAppsCustomMetricsListNamesOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring container apps custom metrics operations, reached through the client's `monitoring.containerApps.customMetrics`. */
+/**
+ * The monitoring container apps custom metrics operations, reached through the client's `monitoring.containerApps.customMetrics`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringContainerAppsCustomMetrics {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

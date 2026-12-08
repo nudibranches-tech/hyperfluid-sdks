@@ -1345,6 +1345,7 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.harbors.retrieve_governance(organization_id: UUID, harbor_id: UUID) -> EnvironmentGovernance` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](hyperfluid/models/environment_governance.py) |
 | `client.harbors.update_governance(organization_id: UUID, harbor_id: UUID, *, discoverable: bool, classification=...) -> EnvironmentGovernance` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](hyperfluid/models/environment_governance.py) |
 | `client.harbors.retrieve_network_isolation(organization_id: UUID, harbor_id: UUID) -> HarborNetworkIsolationResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](hyperfluid/models/harbor_network_isolation_response.py) |
+| `client.harbors.update_network_isolation(organization_id: UUID, harbor_id: UUID, *, network_isolation: NetworkIsolationView) -> HarborNetworkIsolationResponse` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](hyperfluid/models/harbor_network_isolation_response.py) |
 
 ### Harbors crd
 
@@ -2777,7 +2778,11 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 | `client.virtual_machines.retrieve_image_catalog(organization_id: UUID, harbor_id: UUID) -> VirtualMachineImageCatalog` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog` | [`VirtualMachineImageCatalog`](hyperfluid/models/virtual_machine_image_catalog.py) |
 | `client.virtual_machines.retrieve(organization_id: UUID, instance_id: UUID) -> VirtualMachineResponse` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
 | `client.virtual_machines.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
-| `client.virtual_machines.update_crd(organization_id: UUID, instance_id: UUID, *, description=..., network_ports=..., placement=..., port_forward=..., remove_install_media=..., running=..., tags=..., volume_backup=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtual_machines.update_crd(organization_id: UUID, instance_id: UUID, *, boot_disk=..., boot_order=..., description=..., media=..., network_ports=..., placement=..., port_forward=..., remove_install_media=..., resources=..., running=..., tags=..., volume_backup=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtual_machines.retrieve_media_catalog(organization_id: UUID, instance_id: UUID) -> VirtualMachineImageCatalog` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](hyperfluid/models/virtual_machine_image_catalog.py) |
+| `client.virtual_machines.delete_pending_changes(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
+| `client.virtual_machines.restart(organization_id: UUID, instance_id: UUID) -> RestartVirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](hyperfluid/models/restart_virtual_machine_response.py) |
+| `client.virtual_machines.root_disk_release(organization_id: UUID, instance_id: UUID, *, volume_name: str, description=...) -> ReleaseRootDiskResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release` | [`ReleaseRootDiskResponse`](hyperfluid/models/release_root_disk_response.py) |
 
 ### Virtual machines disks
 
@@ -2785,8 +2790,8 @@ streams them to disk. Use it in a `with` block when the body may be left unread.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.virtual_machines.disks.attach(organization_id: UUID, instance_id: UUID, *, serial: str, volume_name: str, reason=...) -> VirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
-| `client.virtual_machines.disks.detach(organization_id: UUID, instance_id: UUID, volume_name: str, *, reason=...) -> VirtualMachineResponse` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
+| `client.virtual_machines.disks.attach(organization_id: UUID, instance_id: UUID, *, serial: str, volume_name: str, apply=..., reason=...) -> VirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
+| `client.virtual_machines.disks.detach(organization_id: UUID, instance_id: UUID, volume_name: str, *, reason=..., apply=...) -> VirtualMachineResponse` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
 
 ## Volume backends
 

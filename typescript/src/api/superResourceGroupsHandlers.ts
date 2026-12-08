@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The super resource groups handlers operations, reached through the client's `superResourceGroupsHandlers`. */
+/**
+ * The super resource groups handlers operations, reached through the client's `superResourceGroupsHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperResourceGroupsHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-docks/{data_dock_id}/resource-groups`. */

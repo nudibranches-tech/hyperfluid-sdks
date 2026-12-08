@@ -23,9 +23,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The security api settings operations, reached through the client's `securityApi.settings`. */
+/**
+ * The security api settings operations, reached through the client's `securityApi.settings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SecuritySettings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get datadock security settings. */

@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The accept invitation operations, reached through the client's `acceptInvitation`. */
+/**
+ * The accept invitation operations, reached through the client's `acceptInvitation`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AcceptInvitation {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/invitations/{token}/accept`. */

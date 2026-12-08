@@ -9,9 +9,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The super organizations list users operations, reached through the client's `superOrganizationsListUsers`. */
+/**
+ * The super organizations list users operations, reached through the client's `superOrganizationsListUsers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperOrganizationsListUsers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/users`. */

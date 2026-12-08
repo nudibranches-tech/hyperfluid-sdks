@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The sapience resources operations, reached through the client's `sapienceResources`. */
+/**
+ * The sapience resources operations, reached through the client's `sapienceResources`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SapienceResources {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/sapience/gpu-resources`. */

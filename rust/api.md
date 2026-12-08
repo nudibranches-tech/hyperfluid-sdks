@@ -1343,6 +1343,7 @@ in [`src/models`](src/models), and the options structs next to their resource.
 | `client.harbors().retrieve_governance(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<EnvironmentGovernance>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](src/models/environment_governance.rs) |
 | `client.harbors().update_governance(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, environment_governance: EnvironmentGovernance) -> Call<EnvironmentGovernance>` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/governance` | [`EnvironmentGovernance`](src/models/environment_governance.rs) |
 | `client.harbors().retrieve_network_isolation(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<HarborNetworkIsolationResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/models/harbor_network_isolation_response.rs) |
+| `client.harbors().update_network_isolation(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, set_harbor_network_isolation_request: SetHarborNetworkIsolationRequest) -> Call<HarborNetworkIsolationResponse>` | `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/models/harbor_network_isolation_response.rs) |
 
 ### Harbors crd
 
@@ -2776,6 +2777,10 @@ in [`src/models`](src/models), and the options structs next to their resource.
 | `client.virtual_machines().retrieve(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<VirtualMachineResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](src/models/virtual_machine_response.rs) |
 | `client.virtual_machines().delete_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
 | `client.virtual_machines().update_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid, patch_virtual_machine_crd_request_body: PatchVirtualMachineCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtual_machines().retrieve_media_catalog(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<VirtualMachineImageCatalog>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog` | [`VirtualMachineImageCatalog`](src/models/virtual_machine_image_catalog.rs) |
+| `client.virtual_machines().delete_pending_changes(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes` | nothing |
+| `client.virtual_machines().restart(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<RestartVirtualMachineResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart` | [`RestartVirtualMachineResponse`](src/models/restart_virtual_machine_response.rs) |
+| `client.virtual_machines().root_disk_release(organization_id: uuid::Uuid, instance_id: uuid::Uuid, release_root_disk_request_body: ReleaseRootDiskRequestBody) -> Call<ReleaseRootDiskResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release` | [`ReleaseRootDiskResponse`](src/models/release_root_disk_response.rs) |
 
 ### Virtual machines disks
 

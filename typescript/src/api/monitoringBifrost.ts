@@ -99,9 +99,11 @@ export interface MonitoringBifrostRetrieveTopOptions {
   dimension: TopDimension;
 }
 
-/** The monitoring bifrost operations, reached through the client's `monitoring.bifrost`. */
+/**
+ * The monitoring bifrost operations, reached through the client's `monitoring.bifrost`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringBifrost {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

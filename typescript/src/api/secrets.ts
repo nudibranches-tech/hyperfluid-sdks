@@ -86,9 +86,11 @@ export interface SecretsDeleteDirectoryOptions {
   prefix: string;
 }
 
-/** The secrets operations, reached through the client's `secrets`. */
+/**
+ * The secrets operations, reached through the client's `secrets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Secrets {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

@@ -13,6 +13,7 @@ class PermissionKey(StrEnum):
     HARBOR_CREATE = "harbor:create"
     HARBOR_READ = "harbor:read"
     HARBOR_DELETE = "harbor:delete"
+    HARBOR_NETWORK_ISOLATION_UPDATE = "harbor:network_isolation_update"
     DATA_DOCK_CREATE = "data_dock:create"
     DATA_DOCK_READ = "data_dock:read"
     DATA_DOCK_UPDATE = "data_dock:update"
@@ -265,6 +266,7 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "harbor:create",
     "harbor:read",
     "harbor:delete",
+    "harbor:network_isolation_update",
     "data_dock:create",
     "data_dock:read",
     "data_dock:update",

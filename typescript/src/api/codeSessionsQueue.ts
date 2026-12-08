@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The code sessions queue operations, reached through the client's `code.sessions.queue`. */
+/**
+ * The code sessions queue operations, reached through the client's `code.sessions.queue`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CodeSessionsQueue {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/queue`. */

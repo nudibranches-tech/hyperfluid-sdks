@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations metrics operations, reached through the client's `devWorkstationsMetrics`. */
+/**
+ * The dev workstations metrics operations, reached through the client's `devWorkstationsMetrics`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsMetrics {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/metrics`. */

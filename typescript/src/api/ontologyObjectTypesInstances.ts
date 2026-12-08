@@ -29,9 +29,11 @@ export interface OntologyObjectTypesInstancesRetrieveLinkOptions {
   offset?: number | undefined;
 }
 
-/** The ontology object types instances operations, reached through the client's `ontology.objectTypes.instances`. */
+/**
+ * The ontology object types instances operations, reached through the client's `ontology.objectTypes.instances`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OntologyObjectTypesInstances {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

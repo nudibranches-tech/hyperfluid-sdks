@@ -42,9 +42,11 @@ export interface VolumeBackendsListOptions {
   product?: VolumeProduct | undefined;
 }
 
-/** The volume backends operations, reached through the client's `volumeBackends`. */
+/**
+ * The volume backends operations, reached through the client's `volumeBackends`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VolumeBackends {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The storage budget of one harbor. */

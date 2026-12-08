@@ -365,6 +365,10 @@ import {
   AuditLogEventVirtualDesktopSessionVariantSerializer,
 } from "./auditLogEventVirtualDesktopSessionVariant.js";
 import {
+  type AuditLogEventVirtualMachineChangeVariant,
+  AuditLogEventVirtualMachineChangeVariantSerializer,
+} from "./auditLogEventVirtualMachineChangeVariant.js";
+import {
   type AuditLogEventVirtualMachineConsoleSessionVariant,
   AuditLogEventVirtualMachineConsoleSessionVariantSerializer,
 } from "./auditLogEventVirtualMachineConsoleSessionVariant.js";
@@ -530,6 +534,10 @@ export interface AuditLogEventNetworkEdgeRestored
 export interface AuditLogEventVolumeLifecycle
   extends AuditLogEventVolumeLifecycleVariant {
   type: "volume_lifecycle";
+}
+export interface AuditLogEventVirtualMachineChange
+  extends AuditLogEventVirtualMachineChangeVariant {
+  type: "virtual_machine_change";
 }
 export interface AuditLogEventPortForward extends AuditLogEventPortForwardVariant {
   type: "port_forward";
@@ -822,6 +830,7 @@ export type AuditLogEvent =
   | AuditLogEventNetworkEdgeCut
   | AuditLogEventNetworkEdgeRestored
   | AuditLogEventVolumeLifecycle
+  | AuditLogEventVirtualMachineChange
   | AuditLogEventPortForward
   | AuditLogEventPlatformUplinkEvent
   | AuditLogEventServiceAccountCredentialsIssued
@@ -1077,6 +1086,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventVolumeLifecycleVariantSerializer.parse(json, path),
           type: "volume_lifecycle",
+        };
+      case "virtual_machine_change":
+        return {
+          ...AuditLogEventVirtualMachineChangeVariantSerializer.parse(json, path),
+          type: "virtual_machine_change",
         };
       case "port_forward":
         return {
@@ -1617,6 +1631,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventVolumeLifecycleVariantSerializer.serialize(value),
           type: "volume_lifecycle",
+        };
+      case "virtual_machine_change":
+        return {
+          ...AuditLogEventVirtualMachineChangeVariantSerializer.serialize(value),
+          type: "virtual_machine_change",
         };
       case "port_forward":
         return {

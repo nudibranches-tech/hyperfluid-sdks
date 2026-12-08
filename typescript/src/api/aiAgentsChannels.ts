@@ -17,11 +17,13 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ai agents channels operations, reached through the client's `aiAgents.channels`. */
+/**
+ * The ai agents channels operations, reached through the client's `aiAgents.channels`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AiAgentsChannels {
   private _matrix?: AiAgentsChannelsMatrix;
   private _slack?: AiAgentsChannelsSlack;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The matrix operations. */

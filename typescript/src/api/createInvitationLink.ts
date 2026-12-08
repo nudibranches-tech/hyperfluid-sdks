@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The create invitation link operations, reached through the client's `createInvitationLink`. */
+/**
+ * The create invitation link operations, reached through the client's `createInvitationLink`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CreateInvitationLink {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

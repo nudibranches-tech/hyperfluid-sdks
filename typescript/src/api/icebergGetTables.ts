@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg get tables operations, reached through the client's `icebergGetTables`. */
+/**
+ * The iceberg get tables operations, reached through the client's `icebergGetTables`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergGetTables {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/iceberg/{data_container_id}/tables`. */

@@ -9,9 +9,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The workload security cve policies rules operations, reached through the client's `workloadSecurity.cvePolicies.rules`. */
+/**
+ * The workload security cve policies rules operations, reached through the client's `workloadSecurity.cvePolicies.rules`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class WorkloadSecurityCvePoliciesRules {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

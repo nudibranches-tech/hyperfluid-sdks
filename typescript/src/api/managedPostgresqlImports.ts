@@ -69,9 +69,11 @@ export interface ManagedPostgresqlImportsUploadOptions {
   sizeBytes: number;
 }
 
-/** The managed postgresql imports operations, reached through the client's `managedPostgresqlImports`. */
+/**
+ * The managed postgresql imports operations, reached through the client's `managedPostgresqlImports`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgresqlImports {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}`. */

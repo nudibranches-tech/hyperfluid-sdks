@@ -33,9 +33,11 @@ export interface VirtualMachineUsersListOrganizationVirtualMachineUsersOptions {
   search?: string | undefined;
 }
 
-/** The virtual machine users operations, reached through the client's `virtualMachineUsers`. */
+/**
+ * The virtual machine users operations, reached through the client's `virtualMachineUsers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VirtualMachineUsers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

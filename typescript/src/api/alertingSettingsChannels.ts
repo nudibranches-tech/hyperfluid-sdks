@@ -13,9 +13,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The alerting settings channels operations, reached through the client's `alertingSettings.channels`. */
+/**
+ * The alerting settings channels operations, reached through the client's `alertingSettings.channels`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertingSettingsChannels {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/alerting/channels`. */

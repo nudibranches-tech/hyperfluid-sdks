@@ -29,9 +29,21 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PatchVirtualMachineCrdRequestBody {
+    @JsonProperty("boot_disk")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VirtualMachineBootDiskPatch> bootDisk = JsonField.missing();
+
+    @JsonProperty("boot_order")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> bootOrder = JsonField.missing();
+
     @JsonProperty("description")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
+
+    @JsonProperty("media")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<VirtualMachineMediaDto>> media = JsonField.missing();
 
     @JsonProperty("network_ports")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -48,6 +60,10 @@ public final class PatchVirtualMachineCrdRequestBody {
     @JsonProperty("remove_install_media")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> removeInstallMedia = JsonField.missing();
+
+    @JsonProperty("resources")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<VirtualMachineResourcesPatch> resources = JsonField.missing();
 
     @JsonProperty("running")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -66,11 +82,15 @@ public final class PatchVirtualMachineCrdRequestBody {
     private PatchVirtualMachineCrdRequestBody() {}
 
     private PatchVirtualMachineCrdRequestBody(Builder builder) {
+        this.bootDisk = builder.bootDisk;
+        this.bootOrder = builder.bootOrder.map(Utils::copyList);
         this.description = builder.description;
+        this.media = builder.media.map(Utils::copyList);
         this.networkPorts = builder.networkPorts.map(Utils::copyList);
         this.placement = builder.placement;
         this.portForward = builder.portForward;
         this.removeInstallMedia = builder.removeInstallMedia;
+        this.resources = builder.resources;
         this.running = builder.running;
         this.tags = builder.tags.map(Utils::copyList);
         this.volumeBackup = builder.volumeBackup;
@@ -93,16 +113,42 @@ public final class PatchVirtualMachineCrdRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.bootDisk = bootDisk;
+        builder.bootOrder = bootOrder.map(Utils::mutableList);
         builder.description = description;
+        builder.media = media.map(Utils::mutableList);
         builder.networkPorts = networkPorts.map(Utils::mutableList);
         builder.placement = placement;
         builder.portForward = portForward;
         builder.removeInstallMedia = removeInstallMedia;
+        builder.resources = resources;
         builder.running = running;
         builder.tags = tags.map(Utils::mutableList);
         builder.volumeBackup = volumeBackup;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code boot_disk} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VirtualMachineBootDiskPatch> bootDisk() {
+        return bootDisk.asOptional();
+    }
+
+    /**
+     * The boot order, replacing the spec's (ADR-0079 D6): <code>rootDisk</code>, <code>bootDisk
+     * </code>, <code>installer</code> or <code>media:&lt;name&gt;</code>, at most 5, distinct. It
+     * sets the boot precedence: boot-layout devices it leaves out still boot after it, in the
+     * built-in order. Staged. <code>[]</code> returns to the built-in order; absent leaves it
+     * untouched.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> bootOrder() {
+        return bootOrder.asOptional();
     }
 
     /**
@@ -112,6 +158,18 @@ public final class PatchVirtualMachineCrdRequestBody {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6). Staged:
+     * applied at the next restart or start, each imported as soon as it is staged. <code>[]</code>
+     * removes them all; absent leaves them untouched. Images come from the media catalogue (<code>
+     * GET …/virtual-machines/{instance_id}/media-catalog</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<VirtualMachineMediaDto>> media() {
+        return media.asOptional();
     }
 
     /**
@@ -153,6 +211,15 @@ public final class PatchVirtualMachineCrdRequestBody {
      */
     public Optional<Boolean> removeInstallMedia() {
         return removeInstallMedia.asOptional();
+    }
+
+    /**
+     * The {@code resources} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<VirtualMachineResourcesPatch> resources() {
+        return resources.asOptional();
     }
 
     /**
@@ -210,11 +277,15 @@ public final class PatchVirtualMachineCrdRequestBody {
             return false;
         }
         PatchVirtualMachineCrdRequestBody that = (PatchVirtualMachineCrdRequestBody) o;
-        return Objects.equals(description, that.description)
+        return Objects.equals(bootDisk, that.bootDisk)
+                && Objects.equals(bootOrder, that.bootOrder)
+                && Objects.equals(description, that.description)
+                && Objects.equals(media, that.media)
                 && Objects.equals(networkPorts, that.networkPorts)
                 && Objects.equals(placement, that.placement)
                 && Objects.equals(portForward, that.portForward)
                 && Objects.equals(removeInstallMedia, that.removeInstallMedia)
+                && Objects.equals(resources, that.resources)
                 && Objects.equals(running, that.running)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(volumeBackup, that.volumeBackup)
@@ -224,11 +295,15 @@ public final class PatchVirtualMachineCrdRequestBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                bootDisk,
+                bootOrder,
                 description,
+                media,
                 networkPorts,
                 placement,
                 portForward,
                 removeInstallMedia,
+                resources,
                 running,
                 tags,
                 volumeBackup,
@@ -238,8 +313,14 @@ public final class PatchVirtualMachineCrdRequestBody {
     @Override
     public String toString() {
         return "PatchVirtualMachineCrdRequestBody{"
-                + "description="
+                + "bootDisk="
+                + bootDisk
+                + ", bootOrder="
+                + bootOrder
+                + ", description="
                 + description
+                + ", media="
+                + media
                 + ", networkPorts="
                 + networkPorts
                 + ", placement="
@@ -248,6 +329,8 @@ public final class PatchVirtualMachineCrdRequestBody {
                 + portForward
                 + ", removeInstallMedia="
                 + removeInstallMedia
+                + ", resources="
+                + resources
                 + ", running="
                 + running
                 + ", tags="
@@ -261,17 +344,63 @@ public final class PatchVirtualMachineCrdRequestBody {
 
     /** Builds {@link PatchVirtualMachineCrdRequestBody}. */
     public static final class Builder {
+        private JsonField<VirtualMachineBootDiskPatch> bootDisk = JsonField.missing();
+        private JsonField<List<String>> bootOrder = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
+        private JsonField<List<VirtualMachineMediaDto>> media = JsonField.missing();
         private JsonField<List<VirtualMachinePortDto>> networkPorts = JsonField.missing();
         private JsonField<PlacementEditDto> placement = JsonField.missing();
         private JsonField<Boolean> portForward = JsonField.missing();
         private JsonField<Boolean> removeInstallMedia = JsonField.missing();
+        private JsonField<VirtualMachineResourcesPatch> resources = JsonField.missing();
         private JsonField<Boolean> running = JsonField.missing();
         private JsonField<List<String>> tags = JsonField.missing();
         private JsonField<VolumeBackupInput> volumeBackup = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code boot_disk} property.
+         *
+         * @param bootDisk the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bootDisk(VirtualMachineBootDiskPatch bootDisk) {
+            this.bootDisk = JsonField.ofNullable(bootDisk);
+            return this;
+        }
+
+        /**
+         * The boot order, replacing the spec's (ADR-0079 D6): <code>rootDisk</code>, <code>bootDisk
+         * </code>, <code>installer</code> or <code>media:&lt;name&gt;</code>, at most 5, distinct.
+         * It sets the boot precedence: boot-layout devices it leaves out still boot after it, in
+         * the built-in order. Staged. <code>[]</code> returns to the built-in order; absent leaves
+         * it untouched.
+         *
+         * @param bootOrder the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bootOrder(List<String> bootOrder) {
+            this.bootOrder = JsonField.ofNullable(Utils.mutableList(bootOrder));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code boot_order}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addBootOrderItem(String item) {
+            List<String> items = this.bootOrder.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.bootOrder = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
 
         /**
          * Optional description (DB-only, not stored in CRD).
@@ -281,6 +410,36 @@ public final class PatchVirtualMachineCrdRequestBody {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The ISO images attached as CD-ROMs (at most 2), replacing the spec's (ADR-0079 D6).
+         * Staged: applied at the next restart or start, each imported as soon as it is staged.
+         * <code>[]</code> removes them all; absent leaves them untouched. Images come from the
+         * media catalogue (<code>GET …/virtual-machines/{instance_id}/media-catalog</code>).
+         *
+         * @param media the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder media(List<VirtualMachineMediaDto> media) {
+            this.media = JsonField.ofNullable(Utils.mutableList(media));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code media}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addMediaItem(VirtualMachineMediaDto item) {
+            List<VirtualMachineMediaDto> items = this.media.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.media = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 
@@ -346,6 +505,17 @@ public final class PatchVirtualMachineCrdRequestBody {
          */
         public Builder removeInstallMedia(Boolean removeInstallMedia) {
             this.removeInstallMedia = JsonField.ofNullable(removeInstallMedia);
+            return this;
+        }
+
+        /**
+         * The {@code resources} property.
+         *
+         * @param resources the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder resources(VirtualMachineResourcesPatch resources) {
+            this.resources = JsonField.ofNullable(resources);
             return this;
         }
 

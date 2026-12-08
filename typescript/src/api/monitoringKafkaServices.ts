@@ -94,9 +94,11 @@ export interface MonitoringKafkaServicesListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring kafka services operations, reached through the client's `monitoring.kafkaServices`. */
+/**
+ * The monitoring kafka services operations, reached through the client's `monitoring.kafkaServices`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringKafkaServices {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get historical logs for a Kafka service. */

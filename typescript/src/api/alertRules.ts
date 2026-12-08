@@ -13,10 +13,12 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The alert rules operations, reached through the client's `alertRules`. */
+/**
+ * The alert rules operations, reached through the client's `alertRules`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertRules {
   private _rules?: AlertRulesRules;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The rules operations. */

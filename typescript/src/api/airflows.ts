@@ -32,10 +32,12 @@ export interface AirflowsListLogsOptions {
   tailLines?: number | undefined;
 }
 
-/** The airflows operations, reached through the client's `airflows`. */
+/**
+ * The airflows operations, reached through the client's `airflows`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Airflows {
   private _pods?: AirflowsPods;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The pods operations. */

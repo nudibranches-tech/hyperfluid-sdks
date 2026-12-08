@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The org storage harbors zones operations, reached through the client's `orgStorage.harbors.zones`. */
+/**
+ * The org storage harbors zones operations, reached through the client's `orgStorage.harbors.zones`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OrgStorageHarborsZones {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}`. */

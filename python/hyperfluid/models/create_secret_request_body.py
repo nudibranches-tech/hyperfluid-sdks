@@ -27,6 +27,13 @@ class CreateSecretRequestBody(BaseModel):
     secret_type: SecretType | SecretTypeLiteral
 
     value: t.Any
+    """The value itself, in the shape `secret_type` calls for: a JSON string
+    for `plaintext`, any JSON document for `json`, `{auths: {<registry>:
+    {username, password, auth}}}` for `oci_registry_config`, and `{provider,
+    token, username?, base_url?}` for `scm_credential`. A value of another
+    shape is refused with a `400`. Not the `{type, value}` object the value
+    endpoint answers with: that form is still accepted for `plaintext` and
+    `json`, for clients written against it, and stored as the bare value."""
 
     description: str | None | Unset = UNSET
 
@@ -48,6 +55,13 @@ class _CreateSecretRequestBodyParamRequired(t.TypedDict):
     secret_type: SecretType | SecretTypeLiteral
 
     value: t.Any
+    """The value itself, in the shape `secret_type` calls for: a JSON string
+    for `plaintext`, any JSON document for `json`, `{auths: {<registry>:
+    {username, password, auth}}}` for `oci_registry_config`, and `{provider,
+    token, username?, base_url?}` for `scm_credential`. A value of another
+    shape is refused with a `400`. Not the `{type, value}` object the value
+    endpoint answers with: that form is still accepted for `plaintext` and
+    `json`, for clients written against it, and stored as the bare value."""
 
 
 class CreateSecretRequestBodyParam(_CreateSecretRequestBodyParamRequired, total=False):

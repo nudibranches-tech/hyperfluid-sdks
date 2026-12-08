@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The support tickets messages operations, reached through the client's `support.tickets.messages`. */
+/**
+ * The support tickets messages operations, reached through the client's `support.tickets.messages`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SupportTicketsMessages {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages`. */

@@ -5,12 +5,14 @@ import { HelmConversionRuns } from "./helmConversionRuns.js";
 import { HelmConversionSettings } from "./helmConversionSettings.js";
 import type { HyperfluidRequestContext } from "../request.js";
 
-/** The helm conversion operations, reached through the client's `helmConversion`. */
+/**
+ * The helm conversion operations, reached through the client's `helmConversion`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class HelmConversion {
   private _repositories?: HelmConversionRepositories;
   private _runs?: HelmConversionRuns;
   private _settings?: HelmConversionSettings;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The repositories operations. */

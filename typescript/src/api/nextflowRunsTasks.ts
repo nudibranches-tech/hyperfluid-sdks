@@ -19,9 +19,11 @@ export interface NextflowRunsTasksListLogsOptions {
   tailLines?: number | undefined;
 }
 
-/** The nextflow runs tasks operations, reached through the client's `nextflow.runs.tasks`. */
+/**
+ * The nextflow runs tasks operations, reached through the client's `nextflow.runs.tasks`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class NextflowRunsTasks {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks`. */

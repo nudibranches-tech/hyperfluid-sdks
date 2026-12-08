@@ -85,9 +85,11 @@ export interface PipelinesRunsListLogsOptions {
   include?: LogsInclude | undefined;
 }
 
-/** The pipelines runs operations, reached through the client's `pipelines.runs`. */
+/**
+ * The pipelines runs operations, reached through the client's `pipelines.runs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class PipelinesRuns {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs`. */

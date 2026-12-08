@@ -23,9 +23,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The open data operations, reached through the client's `openData`. */
+/**
+ * The open data operations, reached through the client's `openData`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OpenData {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

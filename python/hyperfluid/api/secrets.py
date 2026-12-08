@@ -136,7 +136,8 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> SecretMetadataResponse:
         """`POST /api/v1/organizations/{organization_id}/secrets`.
 
-        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name."""
+        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name.
+        :param value: The value itself, in the shape `secret_type` calls for: a JSON string for `plaintext`, any JSON document for `json`, `{auths: {<registry>: {username, password, auth}}}` for `oci_registry_config`, and `{provider, token, username?, base_url?}` for `scm_credential`. A value of another shape is refused with a `400`. Not the `{type, value}` object the value endpoint answers with: that form is still accepted for `plaintext` and `json`, for clients written against it, and stored as the bare value."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -312,7 +313,8 @@ class AsyncSecrets(ApiBaseAsync):
         """`PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`.
 
         :param description: `null` clears the description; absent keeps the current value.
-        :param scm_token: Rotate the token of an `scm_credential` secret and keep everything else it holds (provider, username, instance URL, environment). Write-only: the browser never reads the stored credential back, so a rotation does not need to rebuild the object it replaces. Mutually exclusive with `value`, accepted alone, and only for `scm_credential` secrets. 1 to 4096 bytes with no whitespace or control characters."""
+        :param scm_token: Rotate the token of an `scm_credential` secret and keep everything else it holds (provider, username, instance URL, environment). Write-only: the browser never reads the stored credential back, so a rotation does not need to rebuild the object it replaces. Mutually exclusive with `value`, accepted alone, and only for `scm_credential` secrets. 1 to 4096 bytes with no whitespace or control characters.
+        :param value: A new value, in the shape the secret's type calls for (see the create request); a value of another shape is refused with a `400`."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -519,7 +521,8 @@ class Secrets(ApiBaseSync):
     ) -> SecretMetadataResponse:
         """`POST /api/v1/organizations/{organization_id}/secrets`.
 
-        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name."""
+        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name.
+        :param value: The value itself, in the shape `secret_type` calls for: a JSON string for `plaintext`, any JSON document for `json`, `{auths: {<registry>: {username, password, auth}}}` for `oci_registry_config`, and `{provider, token, username?, base_url?}` for `scm_credential`. A value of another shape is refused with a `400`. Not the `{type, value}` object the value endpoint answers with: that form is still accepted for `plaintext` and `json`, for clients written against it, and stored as the bare value."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -695,7 +698,8 @@ class Secrets(ApiBaseSync):
         """`PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`.
 
         :param description: `null` clears the description; absent keeps the current value.
-        :param scm_token: Rotate the token of an `scm_credential` secret and keep everything else it holds (provider, username, instance URL, environment). Write-only: the browser never reads the stored credential back, so a rotation does not need to rebuild the object it replaces. Mutually exclusive with `value`, accepted alone, and only for `scm_credential` secrets. 1 to 4096 bytes with no whitespace or control characters."""
+        :param scm_token: Rotate the token of an `scm_credential` secret and keep everything else it holds (provider, username, instance URL, environment). Write-only: the browser never reads the stored credential back, so a rotation does not need to rebuild the object it replaces. Mutually exclusive with `value`, accepted alone, and only for `scm_credential` secrets. 1 to 4096 bytes with no whitespace or control characters.
+        :param value: A new value, in the shape the secret's type calls for (see the create request); a value of another shape is refused with a `400`."""
         response = self._request(
             ApiRequest(
                 method="put",

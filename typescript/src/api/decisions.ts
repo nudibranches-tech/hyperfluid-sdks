@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The decisions operations, reached through the client's `decisions`. */
+/**
+ * The decisions operations, reached through the client's `decisions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Decisions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

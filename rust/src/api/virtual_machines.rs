@@ -270,4 +270,82 @@ impl VirtualMachines {
         .with_options(&self.options)
         .empty(&self.cfg)
     }
+
+    /// `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn retrieve_media_catalog(
+        &self,
+        organization_id: uuid::Uuid,
+        instance_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::VirtualMachineImageCatalog> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
+    pub fn delete_pending_changes(
+        &self,
+        organization_id: uuid::Uuid,
+        instance_id: uuid::Uuid,
+    ) -> crate::api::Call<()> {
+        crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
+            .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
+    pub fn restart(
+        &self,
+        organization_id: uuid::Uuid,
+        instance_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::RestartVirtualMachineResponse> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 422, 500).
+    pub fn root_disk_release(
+        &self,
+        organization_id: uuid::Uuid,
+        instance_id: uuid::Uuid,
+        release_root_disk_request_body: crate::models::ReleaseRootDiskRequestBody,
+    ) -> crate::api::Call<crate::models::ReleaseRootDiskResponse> {
+        crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
+            .with_body_param(release_root_disk_request_body)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
 }

@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations agent chat permission policy operations, reached through the client's `devWorkstationsAgentChat.permissionPolicy`. */
+/**
+ * The dev workstations agent chat permission policy operations, reached through the client's `devWorkstationsAgentChat.permissionPolicy`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAgentChatPermissionPolicy {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/permission-policy`. */

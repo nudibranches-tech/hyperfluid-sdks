@@ -26,9 +26,11 @@ export interface KafkaTopicsListKafkaServiceTopicsOptions {
   offset?: number | undefined;
 }
 
-/** The kafka topics operations, reached through the client's `kafkaTopics`. */
+/**
+ * The kafka topics operations, reached through the client's `kafkaTopics`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class KafkaTopics {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/kafka-services/{kafka_service_id}/topics`. */

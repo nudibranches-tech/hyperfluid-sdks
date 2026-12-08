@@ -7,9 +7,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The faker delete schema operations, reached through the client's `fakerDeleteSchema`. */
+/**
+ * The faker delete schema operations, reached through the client's `fakerDeleteSchema`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class FakerDeleteSchema {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `DELETE /api/v1/data-containers/faker/{data_container_id}/schemas/{schema_id}`. */

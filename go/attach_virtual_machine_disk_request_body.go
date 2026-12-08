@@ -6,6 +6,8 @@ import "encoding/json"
 
 // AttachVirtualMachineDiskRequestBody is the AttachVirtualMachineDiskRequestBody object of the Hyperfluid API.
 type AttachVirtualMachineDiskRequestBody struct {
+	Apply *DiskApplyMode `json:"apply,omitempty"`
+
 	// Why the disk of a desktop that is not yours is changed (1 to 500
 	// characters). Required when the virtual machine is a desktop and the
 	// caller is not its owner, where the change is break-glass (ADR-0078,
@@ -35,7 +37,7 @@ func (v *AttachVirtualMachineDiskRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "reason", "serial", "volume_name")
+	v.ExtraFields = extraFields(fields, "apply", "reason", "serial", "volume_name")
 	return nil
 }
 

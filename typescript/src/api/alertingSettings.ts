@@ -17,12 +17,14 @@ export interface AlertingSettingsListOrganizationAlertingEventsOptions {
   limit?: number | undefined;
 }
 
-/** The alerting settings operations, reached through the client's `alertingSettings`. */
+/**
+ * The alerting settings operations, reached through the client's `alertingSettings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertingSettings {
   private _bindings?: AlertingSettingsBindings;
   private _channels?: AlertingSettingsChannels;
   private _thresholds?: AlertingSettingsThresholds;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The bindings operations. */

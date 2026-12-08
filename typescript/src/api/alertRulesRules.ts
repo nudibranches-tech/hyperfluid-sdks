@@ -10,9 +10,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The alert rules rules operations, reached through the client's `alertRules.rules`. */
+/**
+ * The alert rules rules operations, reached through the client's `alertRules.rules`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertRulesRules {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/alerting/rules`. */

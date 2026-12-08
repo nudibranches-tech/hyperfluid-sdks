@@ -18,9 +18,11 @@ export interface CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandler
   name?: string | undefined;
 }
 
-/** The crate hf console inbound http handlers data docks data containers handlers operations, reached through the client's `crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers`. */
+/**
+ * The crate hf console inbound http handlers data docks data containers handlers operations, reached through the client's `crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-docks/{data_dock_id}/data-containers`. */

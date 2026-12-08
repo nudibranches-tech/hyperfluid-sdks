@@ -1,15 +1,19 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.DiskApplyMode;
+
 import java.util.Objects;
 import java.util.Optional;
 
 /** Optional parameters of {@code detach}, immutable: build them with {@link #builder()}. */
 public final class VirtualMachinesDisksDetachOptions {
     private final String reason;
+    private final DiskApplyMode apply;
 
     private VirtualMachinesDisksDetachOptions(Builder builder) {
         this.reason = builder.reason;
+        this.apply = builder.apply;
     }
 
     /**
@@ -38,6 +42,7 @@ public final class VirtualMachinesDisksDetachOptions {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.reason = reason;
+        builder.apply = apply;
         return builder;
     }
 
@@ -52,6 +57,17 @@ public final class VirtualMachinesDisksDetachOptions {
         return Optional.ofNullable(reason);
     }
 
+    /**
+     * <code>restart</code> (absent) stages the detach until the next restart; <code>now</code>
+     * detaches it from a running guest at once and applies every other pending data-disk change
+     * with it.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<DiskApplyMode> apply() {
+        return Optional.ofNullable(apply);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -61,22 +77,23 @@ public final class VirtualMachinesDisksDetachOptions {
             return false;
         }
         VirtualMachinesDisksDetachOptions that = (VirtualMachinesDisksDetachOptions) o;
-        return Objects.equals(reason, that.reason);
+        return Objects.equals(reason, that.reason) && Objects.equals(apply, that.apply);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(reason);
+        return Objects.hash(reason, apply);
     }
 
     @Override
     public String toString() {
-        return "VirtualMachinesDisksDetachOptions{" + "reason=" + reason + "}";
+        return "VirtualMachinesDisksDetachOptions{" + "reason=" + reason + ", apply=" + apply + "}";
     }
 
     /** Builds {@link VirtualMachinesDisksDetachOptions}. */
     public static final class Builder {
         private String reason;
+        private DiskApplyMode apply;
 
         private Builder() {}
 
@@ -90,6 +107,19 @@ public final class VirtualMachinesDisksDetachOptions {
          */
         public Builder reason(String reason) {
             this.reason = reason;
+            return this;
+        }
+
+        /**
+         * <code>restart</code> (absent) stages the detach until the next restart; <code>now</code>
+         * detaches it from a running guest at once and applies every other pending data-disk change
+         * with it.
+         *
+         * @param apply the value, null to leave it out
+         * @return this builder
+         */
+        public Builder apply(DiskApplyMode apply) {
+            this.apply = apply;
             return this;
         }
 

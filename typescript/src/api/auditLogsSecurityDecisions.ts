@@ -45,9 +45,11 @@ export interface AuditLogsSecurityDecisionsRetrieveSummaryOptions {
   to: string;
 }
 
-/** The audit logs security decisions operations, reached through the client's `auditLogs.securityDecisions`. */
+/**
+ * The audit logs security decisions operations, reached through the client's `auditLogs.securityDecisions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AuditLogsSecurityDecisions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

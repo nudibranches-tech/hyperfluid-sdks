@@ -259,7 +259,10 @@ export interface MonitoringListScheduledQueryMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring operations, reached through the client's `monitoring`. */
+/**
+ * The monitoring operations, reached through the client's `monitoring`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Monitoring {
   private _bifrost?: MonitoringBifrost;
   private _computeDocks?: MonitoringComputeDocks;
@@ -272,7 +275,6 @@ export class Monitoring {
   private _kafkaServices?: MonitoringKafkaServices;
   private _managedPostgresqls?: MonitoringManagedPostgresqls;
   private _modelServings?: MonitoringModelServings;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The bifrost operations. */

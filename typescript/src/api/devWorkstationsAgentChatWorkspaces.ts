@@ -28,9 +28,11 @@ export interface DevWorkstationsAgentChatWorkspacesListOptions {
   repo?: string | undefined;
 }
 
-/** The dev workstations agent chat workspaces operations, reached through the client's `devWorkstationsAgentChat.workspaces`. */
+/**
+ * The dev workstations agent chat workspaces operations, reached through the client's `devWorkstationsAgentChat.workspaces`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsAgentChatWorkspaces {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/workspaces`. */

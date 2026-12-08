@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations egress allowlists operations, reached through the client's `devWorkstationsEgressAllowlists`. */
+/**
+ * The dev workstations egress allowlists operations, reached through the client's `devWorkstationsEgressAllowlists`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsEgressAllowlists {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** List every `EgressAllowlist` in a harbor's workstation namespace. */

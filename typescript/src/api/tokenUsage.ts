@@ -142,10 +142,12 @@ export interface TokenUsageRetrieveSummaryOptions {
   source?: UsageSource | undefined;
 }
 
-/** The token usage operations, reached through the client's `tokenUsage`. */
+/**
+ * The token usage operations, reached through the client's `tokenUsage`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class TokenUsage {
   private _timeseries?: TokenUsageTimeseries;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The timeseries operations. */

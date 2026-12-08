@@ -28,9 +28,11 @@ export interface ContainerAppsCrdDeleteOptions {
   skipFinalBackup?: boolean | undefined;
 }
 
-/** The container apps crd operations, reached through the client's `containerApps.crd`. */
+/**
+ * The container apps crd operations, reached through the client's `containerApps.crd`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ContainerAppsCrd {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`. */

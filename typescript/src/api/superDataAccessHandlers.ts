@@ -21,9 +21,11 @@ export interface SuperDataAccessHandlersRetrieveOrgDataDockDataAccessEffectiveOp
   table: string;
 }
 
-/** The super data access handlers operations, reached through the client's `superDataAccessHandlers`. */
+/**
+ * The super data access handlers operations, reached through the client's `superDataAccessHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperDataAccessHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** What the caller may do on a table, and why not where they may not. */

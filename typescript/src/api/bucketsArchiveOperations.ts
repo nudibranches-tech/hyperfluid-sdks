@@ -28,9 +28,11 @@ export interface BucketsArchiveOperationsDownloadOptions {
   expiresIn?: number | undefined;
 }
 
-/** The buckets archive operations operations, reached through the client's `buckets.archiveOperations`. */
+/**
+ * The buckets archive operations operations, reached through the client's `buckets.archiveOperations`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class BucketsArchiveOperations {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations`. */

@@ -18,9 +18,11 @@ import {
 } from "../request.js";
 import type { BinaryResponse } from "../streaming.js";
 
-/** The code sessions messages operations, reached through the client's `code.sessions.messages`. */
+/**
+ * The code sessions messages operations, reached through the client's `code.sessions.messages`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CodeSessionsMessages {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/{session_id}/messages`. */

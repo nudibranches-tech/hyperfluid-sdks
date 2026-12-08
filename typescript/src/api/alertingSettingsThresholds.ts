@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The alerting settings thresholds operations, reached through the client's `alertingSettings.thresholds`. */
+/**
+ * The alerting settings thresholds operations, reached through the client's `alertingSettings.thresholds`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertingSettingsThresholds {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/alerting/thresholds`. */

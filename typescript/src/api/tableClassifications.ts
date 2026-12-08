@@ -35,9 +35,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The table classifications operations, reached through the client's `tableClassifications`. */
+/**
+ * The table classifications operations, reached through the client's `tableClassifications`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class TableClassifications {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** List table classifications for an organization. */

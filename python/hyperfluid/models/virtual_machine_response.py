@@ -10,8 +10,10 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .install_media import InstallMedia
+    from .virtual_machine_applied_dto import VirtualMachineAppliedDto
     from .virtual_machine_desktop_response import VirtualMachineDesktopResponse
     from .virtual_machine_disk_dto import VirtualMachineDiskDto
+    from .virtual_machine_media_dto import VirtualMachineMediaDto
     from .virtual_machine_network_response import VirtualMachineNetworkResponse
     from .workload_placement_view import WorkloadPlacementView
 
@@ -54,6 +56,18 @@ class VirtualMachineResponse(BaseModel):
 
     updated_at: datetime
 
+    applied: VirtualMachineAppliedDto | None = None
+
+    boot_disk: str | None = None
+    """The volume the virtual machine asks to boot from instead of its root
+    disk (`spec.bootDisk`, ADR-0079 D6), applied at the next restart. Set
+    by the single-VM read only; absent means the root disk."""
+
+    boot_order: list[str] | None = None
+    """The boot order the virtual machine asks for (`spec.bootOrder`),
+    applied at the next restart. Set by the single-VM read only; absent
+    means the built-in order."""
+
     capabilities: t.Any = None
     """Observed guest capabilities: which consoles are attached, whether the
     guest agent is connected, and the guest OS when it reports one. `None`
@@ -73,6 +87,15 @@ class VirtualMachineResponse(BaseModel):
 
     ip_address: str | None = None
 
+    media: list[VirtualMachineMediaDto] | None = None
+    """The ISO images the virtual machine asks for as CD-ROMs (`spec.media`),
+    applied at the next restart. Set by the single-VM read only."""
+
+    pending_restart: bool | None = None
+    """Whether the virtual machine has changes only a restart applies (its
+    `RestartRequired` condition is True; the reason says which kind).
+    Absent from an older console."""
+
     phase: str | None = None
 
     placement: WorkloadPlacementView | None = None
@@ -90,6 +113,11 @@ class VirtualMachineResponse(BaseModel):
     a platform administrator must allow it before the owner's flag
     (`port_forward`) can take effect. Read-only, never accepted as input.
     An older console does not send it."""
+
+    root_disk_released: bool | None = None
+    """Whether the root disk was handed over to a volume
+    (`spec.rootDisk.released`, ADR-0079 D7). Set by the single-VM read
+    only; absent means the virtual machine still owns its root disk."""
 
     user_data_secret_name: str | None = None
 

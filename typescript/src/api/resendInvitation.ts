@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The resend invitation operations, reached through the client's `resendInvitation`. */
+/**
+ * The resend invitation operations, reached through the client's `resendInvitation`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ResendInvitation {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend`. */

@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The create signup request operations, reached through the client's `createSignupRequest`. */
+/**
+ * The create signup request operations, reached through the client's `createSignupRequest`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CreateSignupRequest {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

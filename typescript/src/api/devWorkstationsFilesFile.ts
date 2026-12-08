@@ -66,9 +66,11 @@ export interface DevWorkstationsFilesFileUploadOptions {
   overwrite?: boolean | undefined;
 }
 
-/** The dev workstations files file operations, reached through the client's `devWorkstationsFiles.file`. */
+/**
+ * The dev workstations files file operations, reached through the client's `devWorkstationsFiles.file`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsFilesFile {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/agent/file`. */

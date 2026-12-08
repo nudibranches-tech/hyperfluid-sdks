@@ -24,9 +24,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The hf rabbit mqs operations, reached through the client's `hfRabbitMqs`. */
+/**
+ * The hf rabbit mqs operations, reached through the client's `hfRabbitMqs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class HfRabbitMqs {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs`. */

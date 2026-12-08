@@ -7,9 +7,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The code sessions by name operations, reached through the client's `code.sessions.byName`. */
+/**
+ * The code sessions by name operations, reached through the client's `code.sessions.byName`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CodeSessionsByName {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions/by-name/{name}`. */

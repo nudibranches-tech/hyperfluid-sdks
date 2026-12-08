@@ -27,6 +27,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class AttachVirtualMachineDiskRequestBody {
+    @JsonProperty("apply")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DiskApplyMode> apply = JsonField.missing();
+
     @JsonProperty("reason")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> reason = JsonField.missing();
@@ -42,6 +46,7 @@ public final class AttachVirtualMachineDiskRequestBody {
     private AttachVirtualMachineDiskRequestBody() {}
 
     private AttachVirtualMachineDiskRequestBody(Builder builder) {
+        this.apply = builder.apply;
         this.reason = builder.reason;
         this.serial = builder.serial;
         this.volumeName = builder.volumeName;
@@ -64,11 +69,21 @@ public final class AttachVirtualMachineDiskRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.apply = apply;
         builder.reason = reason;
         builder.serial = serial;
         builder.volumeName = volumeName;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code apply} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DiskApplyMode> apply() {
+        return apply.asOptional();
     }
 
     /**
@@ -130,7 +145,8 @@ public final class AttachVirtualMachineDiskRequestBody {
             return false;
         }
         AttachVirtualMachineDiskRequestBody that = (AttachVirtualMachineDiskRequestBody) o;
-        return Objects.equals(reason, that.reason)
+        return Objects.equals(apply, that.apply)
+                && Objects.equals(reason, that.reason)
                 && Objects.equals(serial, that.serial)
                 && Objects.equals(volumeName, that.volumeName)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -138,13 +154,15 @@ public final class AttachVirtualMachineDiskRequestBody {
 
     @Override
     public int hashCode() {
-        return Objects.hash(reason, serial, volumeName, additionalProperties);
+        return Objects.hash(apply, reason, serial, volumeName, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "AttachVirtualMachineDiskRequestBody{"
-                + "reason="
+                + "apply="
+                + apply
+                + ", reason="
                 + reason
                 + ", serial="
                 + serial
@@ -157,12 +175,24 @@ public final class AttachVirtualMachineDiskRequestBody {
 
     /** Builds {@link AttachVirtualMachineDiskRequestBody}. */
     public static final class Builder {
+        private JsonField<DiskApplyMode> apply = JsonField.missing();
         private JsonField<String> reason = JsonField.missing();
         private String serial;
         private String volumeName;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code apply} property.
+         *
+         * @param apply the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder apply(DiskApplyMode apply) {
+            this.apply = JsonField.ofNullable(apply);
+            return this;
+        }
 
         /**
          * Why the disk of a desktop that is not yours is changed (1 to 500 characters). Required

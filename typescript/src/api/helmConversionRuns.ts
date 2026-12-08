@@ -27,9 +27,11 @@ export interface HelmConversionRunsListOptions {
   limit?: number | undefined;
 }
 
-/** The helm conversion runs operations, reached through the client's `helmConversion.runs`. */
+/**
+ * The helm conversion runs operations, reached through the client's `helmConversion.runs`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class HelmConversionRuns {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/helm-conversion/runs`. */

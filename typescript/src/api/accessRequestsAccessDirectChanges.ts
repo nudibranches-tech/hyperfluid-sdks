@@ -30,9 +30,11 @@ export interface AccessRequestsAccessDirectChangesListOptions {
   limit?: number | undefined;
 }
 
-/** The access requests access direct changes operations, reached through the client's `accessRequests.access.directChanges`. */
+/**
+ * The access requests access direct changes operations, reached through the client's `accessRequests.access.directChanges`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AccessRequestsAccessDirectChanges {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

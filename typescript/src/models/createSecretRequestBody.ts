@@ -19,6 +19,15 @@ export interface CreateSecretRequestBody {
   scope?: SecretScope | null | undefined;
   secretType: SecretType;
   tags?: string[] | undefined;
+  /**
+   * The value itself, in the shape `secret_type` calls for: a JSON string
+   * for `plaintext`, any JSON document for `json`, `{auths: {<registry>:
+   * {username, password, auth}}}` for `oci_registry_config`, and `{provider,
+   * token, username?, base_url?}` for `scm_credential`. A value of another
+   * shape is refused with a `400`. Not the `{type, value}` object the value
+   * endpoint answers with: that form is still accepted for `plaintext` and
+   * `json`, for clients written against it, and stored as the bare value.
+   */
   value: unknown;
 }
 

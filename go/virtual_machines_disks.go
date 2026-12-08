@@ -17,6 +17,11 @@ type VirtualMachinesDisksDetachOptions struct {
 	// caller is not its owner, where the change is break-glass (ADR-0078,
 	// C-BG-1) and is audited with it; ignored otherwise.
 	Reason *string
+
+	// `restart` (absent) stages the detach until the next restart; `now`
+	// detaches it from a running guest at once and applies every other
+	// pending data-disk change with it.
+	Apply *DiskApplyMode
 }
 
 // VirtualMachinesDisks groups the virtual machines disks operations of the Hyperfluid API.
@@ -57,11 +62,15 @@ func (a *VirtualMachinesDisks) Detach(ctx context.Context, organizationID uuid.U
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 		"503": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Reason != nil {
 		req.SetQueryParam("reason", *options.Reason)
+	}
+	if options != nil && options.Apply != nil {
+		req.SetQueryParam("apply", formatValue(*options.Apply))
 	}
 	var out VirtualMachineResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {

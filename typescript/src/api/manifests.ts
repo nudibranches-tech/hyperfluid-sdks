@@ -21,9 +21,11 @@ export interface ManifestsApplyOptions {
   dryRun?: boolean | undefined;
 }
 
-/** The manifests operations, reached through the client's `manifests`. */
+/**
+ * The manifests operations, reached through the client's `manifests`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Manifests {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/manifests/apply`. */

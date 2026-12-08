@@ -23,9 +23,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The user attributes operations, reached through the client's `userAttributes`. */
+/**
+ * The user attributes operations, reached through the client's `userAttributes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class UserAttributes {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

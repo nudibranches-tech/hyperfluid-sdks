@@ -27,9 +27,11 @@ export interface ContainerAppsPodsListLogsOptions {
   container?: string | undefined;
 }
 
-/** The container apps pods operations, reached through the client's `containerApps.pods`. */
+/**
+ * The container apps pods operations, reached through the client's `containerApps.pods`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ContainerAppsPods {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods`. */

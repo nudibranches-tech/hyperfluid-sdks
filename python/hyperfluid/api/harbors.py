@@ -19,6 +19,9 @@ from ..models import (
     EnvironmentLabelLiteral,
     Harbor,
     HarborNetworkIsolationResponse,
+    NetworkIsolationView,
+    NetworkIsolationViewLiteral,
+    SetHarborNetworkIsolationRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value, with_nulls
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -364,6 +367,52 @@ class AsyncHarbors(ApiBaseAsync):
         )
         return decode_response(response, HarborNetworkIsolationResponse)
 
+    async def update_network_isolation(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        network_isolation: NetworkIsolationView | NetworkIsolationViewLiteral,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> HarborNetworkIsolationResponse:
+        """Switch a harbor between `lenient` and `strict` east-west isolation.
+
+        Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
+        the network policies of the harbor's workloads on its next reconcile."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetHarborNetworkIsolationRequest(
+                        network_isolation=network_isolation,
+                    ),
+                    SetHarborNetworkIsolationRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, HarborNetworkIsolationResponse)
+
 
 class AsyncHarborsWithRawResponse:
     """The methods of :class:`AsyncHarbors`, returning an :class:`APIResponse`."""
@@ -386,6 +435,9 @@ class AsyncHarborsWithRawResponse:
         )
         self.retrieve_network_isolation = async_to_raw_response_wrapper(
             resource.retrieve_network_isolation
+        )
+        self.update_network_isolation = async_to_raw_response_wrapper(
+            resource.update_network_isolation
         )
 
     @property
@@ -716,6 +768,52 @@ class Harbors(ApiBaseSync):
         )
         return decode_response(response, HarborNetworkIsolationResponse)
 
+    def update_network_isolation(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        network_isolation: NetworkIsolationView | NetworkIsolationViewLiteral,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> HarborNetworkIsolationResponse:
+        """Switch a harbor between `lenient` and `strict` east-west isolation.
+
+        Writes `spec.networkIsolation` on the Harbor CR; the operator re-renders
+        the network policies of the harbor's workloads on its next reconcile."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetHarborNetworkIsolationRequest(
+                        network_isolation=network_isolation,
+                    ),
+                    SetHarborNetworkIsolationRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, HarborNetworkIsolationResponse)
+
 
 class HarborsWithRawResponse:
     """The methods of :class:`Harbors`, returning an :class:`APIResponse`."""
@@ -732,6 +830,9 @@ class HarborsWithRawResponse:
         self.update_governance = to_raw_response_wrapper(resource.update_governance)
         self.retrieve_network_isolation = to_raw_response_wrapper(
             resource.retrieve_network_isolation
+        )
+        self.update_network_isolation = to_raw_response_wrapper(
+            resource.update_network_isolation
         )
 
     @property

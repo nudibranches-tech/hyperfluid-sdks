@@ -41,10 +41,12 @@ export interface AtlasRetrieveOrganizationDocsManifestOptions {
   locale?: string | undefined;
 }
 
-/** The atlas operations, reached through the client's `atlas`. */
+/**
+ * The atlas operations, reached through the client's `atlas`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Atlas {
   private _entries?: AtlasEntries;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The entries operations. */

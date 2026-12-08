@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg create table operations, reached through the client's `icebergCreateTable`. */
+/**
+ * The iceberg create table operations, reached through the client's `icebergCreateTable`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergCreateTable {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/data-containers/iceberg/{data_container_id}/tables`. */

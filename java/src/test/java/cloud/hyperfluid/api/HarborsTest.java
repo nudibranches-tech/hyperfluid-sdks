@@ -116,4 +116,22 @@ class HarborsTest {
                         "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-isolation"),
                 mock.requests);
     }
+
+    @Test
+    void updateNetworkIsolation() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"network_isolation\":\"strict\"}");
+        mock.client
+                .harbors()
+                .updateNetworkIsolation(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.SetHarborNetworkIsolationRequest.class,
+                                "{\"network_isolation\":\"strict\"}"));
+        assertEquals(
+                List.of(
+                        "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/network-isolation"),
+                mock.requests);
+    }
 }

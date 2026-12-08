@@ -45,10 +45,12 @@ export interface DashboardsListOptions {
   containerAppId?: string | undefined;
 }
 
-/** The dashboards operations, reached through the client's `dashboards`. */
+/**
+ * The dashboards operations, reached through the client's `dashboards`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Dashboards {
   private _versions?: DashboardsVersions;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The versions operations. */

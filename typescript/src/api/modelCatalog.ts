@@ -21,9 +21,11 @@ export interface ModelCatalogRetrieveOptions {
   offset?: number | undefined;
 }
 
-/** The model catalog operations, reached through the client's `modelCatalog`. */
+/**
+ * The model catalog operations, reached through the client's `modelCatalog`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ModelCatalog {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

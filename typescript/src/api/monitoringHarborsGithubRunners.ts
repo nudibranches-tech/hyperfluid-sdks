@@ -109,9 +109,11 @@ export interface MonitoringHarborsGithubRunnersListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring harbors github runners operations, reached through the client's `monitoring.harbors.githubRunners`. */
+/**
+ * The monitoring harbors github runners operations, reached through the client's `monitoring.harbors.githubRunners`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringHarborsGithubRunners {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

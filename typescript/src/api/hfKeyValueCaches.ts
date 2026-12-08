@@ -24,9 +24,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The hf key value caches operations, reached through the client's `hfKeyValueCaches`. */
+/**
+ * The hf key value caches operations, reached through the client's `hfKeyValueCaches`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class HfKeyValueCaches {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches`. */

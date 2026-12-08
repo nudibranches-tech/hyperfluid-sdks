@@ -124,6 +124,9 @@ import java.util.Objects;
             value = AuditLogEvent.NetworkEdgeRestored.class,
             name = "network_edge_restored"),
     @JsonSubTypes.Type(value = AuditLogEvent.VolumeLifecycle.class, name = "volume_lifecycle"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.VirtualMachineChange.class,
+            name = "virtual_machine_change"),
     @JsonSubTypes.Type(value = AuditLogEvent.PortForward.class, name = "port_forward"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.PlatformUplinkEvent.class,
@@ -1075,6 +1078,28 @@ public abstract class AuditLogEvent {
             return (VolumeLifecycle) this;
         }
         throw new IllegalStateException("not the volume_lifecycle variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code virtual_machine_change} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVirtualMachineChange() {
+        return this instanceof VirtualMachineChange;
+    }
+
+    /**
+     * This value as the {@code virtual_machine_change} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VirtualMachineChange asVirtualMachineChange() {
+        if (this instanceof VirtualMachineChange) {
+            return (VirtualMachineChange) this;
+        }
+        throw new IllegalStateException("not the virtual_machine_change variant: " + type());
     }
 
     /**
@@ -2835,6 +2860,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitVolumeLifecycle(AuditLogEventVolumeLifecycleVariant value);
+
+        /**
+         * Visits the {@code virtual_machine_change} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVirtualMachineChange(AuditLogEventVirtualMachineChangeVariant value);
 
         /**
          * Visits the {@code port_forward} variant.
@@ -5827,6 +5860,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitVolumeLifecycle(data);
+        }
+    }
+
+    /** The {@code virtual_machine_change} variant. */
+    @JsonTypeName("virtual_machine_change")
+    public static final class VirtualMachineChange extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVirtualMachineChangeVariant data;
+
+        private VirtualMachineChange() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VirtualMachineChange(AuditLogEventVirtualMachineChangeVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VirtualMachineChange of(AuditLogEventVirtualMachineChangeVariant data) {
+            return new VirtualMachineChange(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "virtual_machine_change";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVirtualMachineChangeVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VirtualMachineChange that = (VirtualMachineChange) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VirtualMachineChange{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVirtualMachineChange(data);
         }
     }
 

@@ -173,9 +173,11 @@ export interface AuthorizationListRolesOptions {
   organizationId: string;
 }
 
-/** The authorization operations, reached through the client's `authorization`. */
+/**
+ * The authorization operations, reached through the client's `authorization`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Authorization {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/access`. */

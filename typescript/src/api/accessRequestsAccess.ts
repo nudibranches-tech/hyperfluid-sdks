@@ -34,10 +34,12 @@ export interface AccessRequestsAccessListInventoryOptions {
   limit?: number | undefined;
 }
 
-/** The access requests access operations, reached through the client's `accessRequests.access`. */
+/**
+ * The access requests access operations, reached through the client's `accessRequests.access`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AccessRequestsAccess {
   private _directChanges?: AccessRequestsAccessDirectChanges;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The direct changes operations. */

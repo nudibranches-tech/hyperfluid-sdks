@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The alerting settings bindings operations, reached through the client's `alertingSettings.bindings`. */
+/**
+ * The alerting settings bindings operations, reached through the client's `alertingSettings.bindings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AlertingSettingsBindings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/alerting/bindings`. */

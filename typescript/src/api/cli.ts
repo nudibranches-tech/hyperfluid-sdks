@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The cli operations, reached through the client's `cli`. */
+/**
+ * The cli operations, reached through the client's `cli`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Cli {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/cli/version`. */

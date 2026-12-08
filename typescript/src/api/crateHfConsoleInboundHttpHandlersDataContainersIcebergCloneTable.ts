@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The crate hf console inbound http handlers data containers iceberg clone table operations, reached through the client's `crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable`. */
+/**
+ * The crate hf console inbound http handlers data containers iceberg clone table operations, reached through the client's `crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/data-containers/iceberg/{data_container_id}/tables/clone`. */

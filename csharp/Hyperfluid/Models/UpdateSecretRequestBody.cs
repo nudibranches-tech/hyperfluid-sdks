@@ -33,7 +33,10 @@ public sealed partial record UpdateSecretRequestBody
     [JsonPropertyName("tags")]
     public IReadOnlyList<string>? Tags { get; init; }
 
-    /// <summary>The <c>value</c> property.</summary>
+    /// <summary>
+    /// A new value, in the shape the secret's type calls for (see the create
+    /// request); a value of another shape is refused with a <c>400</c>.
+    /// </summary>
     [JsonPropertyName("value")]
     public JsonNode? Value { get; init; }
 

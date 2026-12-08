@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The virtual desktops operations, reached through the client's `virtualDesktops`. */
+/**
+ * The virtual desktops operations, reached through the client's `virtualDesktops`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VirtualDesktops {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

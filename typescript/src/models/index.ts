@@ -691,6 +691,8 @@ export { AuditLogEventTrinoQueryCompletedVariantSerializer } from "./auditLogEve
 export { AuditLogEventType, AuditLogEventTypeSerializer } from "./auditLogEventType.js";
 export type { AuditLogEventVirtualDesktopSessionVariant } from "./auditLogEventVirtualDesktopSessionVariant.js";
 export { AuditLogEventVirtualDesktopSessionVariantSerializer } from "./auditLogEventVirtualDesktopSessionVariant.js";
+export type { AuditLogEventVirtualMachineChangeVariant } from "./auditLogEventVirtualMachineChangeVariant.js";
+export { AuditLogEventVirtualMachineChangeVariantSerializer } from "./auditLogEventVirtualMachineChangeVariant.js";
 export type { AuditLogEventVirtualMachineConsoleSessionVariant } from "./auditLogEventVirtualMachineConsoleSessionVariant.js";
 export { AuditLogEventVirtualMachineConsoleSessionVariantSerializer } from "./auditLogEventVirtualMachineConsoleSessionVariant.js";
 export type { AuditLogEventVolumeBackupActionVariant } from "./auditLogEventVolumeBackupActionVariant.js";
@@ -1560,6 +1562,7 @@ export type { DirectChangeText } from "./directChangeText.js";
 export { DirectChangeTextSerializer } from "./directChangeText.js";
 export type { DiscardRequest } from "./discardRequest.js";
 export { DiscardRequestSerializer } from "./discardRequest.js";
+export { DiskApplyMode, DiskApplyModeSerializer } from "./diskApplyMode.js";
 export { DocumentKind, DocumentKindSerializer } from "./documentKind.js";
 export type { DomainVerificationResponse } from "./domainVerificationResponse.js";
 export { DomainVerificationResponseSerializer } from "./domainVerificationResponse.js";
@@ -2961,6 +2964,10 @@ export type { RegistryUsageResponse } from "./registryUsageResponse.js";
 export { RegistryUsageResponseSerializer } from "./registryUsageResponse.js";
 export type { RejectAccessRequestBody } from "./rejectAccessRequestBody.js";
 export { RejectAccessRequestBodySerializer } from "./rejectAccessRequestBody.js";
+export type { ReleaseRootDiskRequestBody } from "./releaseRootDiskRequestBody.js";
+export { ReleaseRootDiskRequestBodySerializer } from "./releaseRootDiskRequestBody.js";
+export type { ReleaseRootDiskResponse } from "./releaseRootDiskResponse.js";
+export { ReleaseRootDiskResponseSerializer } from "./releaseRootDiskResponse.js";
 export type { Remediation } from "./remediation.js";
 export { RemediationSerializer } from "./remediation.js";
 export type { RenameTerminalRequest } from "./renameTerminalRequest.js";
@@ -3029,6 +3036,8 @@ export type { ResourceTierCatalogResponse } from "./resourceTierCatalogResponse.
 export { ResourceTierCatalogResponseSerializer } from "./resourceTierCatalogResponse.js";
 export type { RestartRow } from "./restartRow.js";
 export { RestartRowSerializer } from "./restartRow.js";
+export type { RestartVirtualMachineResponse } from "./restartVirtualMachineResponse.js";
+export { RestartVirtualMachineResponseSerializer } from "./restartVirtualMachineResponse.js";
 export type { RestoreFromBackup } from "./restoreFromBackup.js";
 export { RestoreFromBackupSerializer } from "./restoreFromBackup.js";
 export type { RestrictionEvaluationResult } from "./restrictionEvaluationResult.js";
@@ -3290,6 +3299,8 @@ export type { SetBucketObjectLockRequest } from "./setBucketObjectLockRequest.js
 export { SetBucketObjectLockRequestSerializer } from "./setBucketObjectLockRequest.js";
 export type { SetBucketVersioningRequest } from "./setBucketVersioningRequest.js";
 export { SetBucketVersioningRequestSerializer } from "./setBucketVersioningRequest.js";
+export type { SetHarborNetworkIsolationRequest } from "./setHarborNetworkIsolationRequest.js";
+export { SetHarborNetworkIsolationRequestSerializer } from "./setHarborNetworkIsolationRequest.js";
 export type { SetKeyBudgetBody } from "./setKeyBudgetBody.js";
 export { SetKeyBudgetBodySerializer } from "./setKeyBudgetBody.js";
 export type { SetManagedPostgresqlExtensionsRequestBody } from "./setManagedPostgresqlExtensionsRequestBody.js";
@@ -3745,6 +3756,18 @@ export {
   VirtualDesktopSessionPhase,
   VirtualDesktopSessionPhaseSerializer,
 } from "./virtualDesktopSessionPhase.js";
+export type { VirtualMachineAppliedDiskDto } from "./virtualMachineAppliedDiskDto.js";
+export { VirtualMachineAppliedDiskDtoSerializer } from "./virtualMachineAppliedDiskDto.js";
+export type { VirtualMachineAppliedDto } from "./virtualMachineAppliedDto.js";
+export { VirtualMachineAppliedDtoSerializer } from "./virtualMachineAppliedDto.js";
+export type { VirtualMachineBootDiskPatch } from "./virtualMachineBootDiskPatch.js";
+export { VirtualMachineBootDiskPatchSerializer } from "./virtualMachineBootDiskPatch.js";
+export {
+  VirtualMachineChangeAction,
+  VirtualMachineChangeActionSerializer,
+} from "./virtualMachineChangeAction.js";
+export type { VirtualMachineChangeLog } from "./virtualMachineChangeLog.js";
+export { VirtualMachineChangeLogSerializer } from "./virtualMachineChangeLog.js";
 export type { VirtualMachineConsoleSessionLog } from "./virtualMachineConsoleSessionLog.js";
 export { VirtualMachineConsoleSessionLogSerializer } from "./virtualMachineConsoleSessionLog.js";
 export type { VirtualMachineDesktopResponse } from "./virtualMachineDesktopResponse.js";
@@ -3761,6 +3784,8 @@ export type { VirtualMachineImageCatalogImage } from "./virtualMachineImageCatal
 export { VirtualMachineImageCatalogImageSerializer } from "./virtualMachineImageCatalogImage.js";
 export type { VirtualMachineImageCatalogSource } from "./virtualMachineImageCatalogSource.js";
 export { VirtualMachineImageCatalogSourceSerializer } from "./virtualMachineImageCatalogSource.js";
+export type { VirtualMachineMediaDto } from "./virtualMachineMediaDto.js";
+export { VirtualMachineMediaDtoSerializer } from "./virtualMachineMediaDto.js";
 export type { VirtualMachineNetworkResponse } from "./virtualMachineNetworkResponse.js";
 export { VirtualMachineNetworkResponseSerializer } from "./virtualMachineNetworkResponse.js";
 export type { VirtualMachinePortDto } from "./virtualMachinePortDto.js";
@@ -3769,6 +3794,8 @@ export {
   VirtualMachinePortProtocol,
   VirtualMachinePortProtocolSerializer,
 } from "./virtualMachinePortProtocol.js";
+export type { VirtualMachineResourcesPatch } from "./virtualMachineResourcesPatch.js";
+export { VirtualMachineResourcesPatchSerializer } from "./virtualMachineResourcesPatch.js";
 export type { VirtualMachineResponse } from "./virtualMachineResponse.js";
 export { VirtualMachineResponseSerializer } from "./virtualMachineResponse.js";
 export {

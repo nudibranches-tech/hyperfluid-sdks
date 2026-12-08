@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The bifrost operations, reached through the client's `bifrost`. */
+/**
+ * The bifrost operations, reached through the client's `bifrost`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Bifrost {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Handler to get the current Bifrost feature configuration */

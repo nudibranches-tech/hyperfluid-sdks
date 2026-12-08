@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The iceberg get iceberg data container operations, reached through the client's `icebergGetIcebergDataContainer`. */
+/**
+ * The iceberg get iceberg data container operations, reached through the client's `icebergGetIcebergDataContainer`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class IcebergGetIcebergDataContainer {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/iceberg/{data_container_id}`. */

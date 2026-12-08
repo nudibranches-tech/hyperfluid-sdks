@@ -12,6 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>AttachVirtualMachineDiskRequestBody</c> object.</summary>
 public sealed partial record AttachVirtualMachineDiskRequestBody
 {
+    /// <summary>The <c>apply</c> property.</summary>
+    [JsonPropertyName("apply")]
+    public DiskApplyMode? Apply { get; init; }
+
     /// <summary>
     /// Why the disk of a desktop that is not yours is changed (1 to 500
     /// characters). Required when the virtual machine is a desktop and the
@@ -44,6 +48,7 @@ public sealed partial record AttachVirtualMachineDiskRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(AttachVirtualMachineDiskRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Apply, other.Apply)
         && global::Hyperfluid.Equality.Equal(Reason, other.Reason)
         && global::Hyperfluid.Equality.Equal(Serial, other.Serial)
         && global::Hyperfluid.Equality.Equal(VolumeName, other.VolumeName)
@@ -53,6 +58,7 @@ public sealed partial record AttachVirtualMachineDiskRequestBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Apply));
         hash.Add(global::Hyperfluid.Equality.Hash(Reason));
         hash.Add(global::Hyperfluid.Equality.Hash(Serial));
         hash.Add(global::Hyperfluid.Equality.Hash(VolumeName));

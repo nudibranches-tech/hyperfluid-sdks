@@ -9,6 +9,8 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     AttachVirtualMachineDiskRequestBody,
+    DiskApplyMode,
+    DiskApplyModeLiteral,
     VirtualMachineResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -42,6 +44,7 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
         *,
         serial: str,
         volume_name: str,
+        apply: DiskApplyMode | DiskApplyModeLiteral | None | Unset = UNSET,
         reason: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -68,6 +71,7 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     AttachVirtualMachineDiskRequestBody(
+                        apply=apply,
                         reason=reason,
                         serial=serial,
                         volume_name=volume_name,
@@ -93,6 +97,7 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
         volume_name: str,
         *,
         reason: str | None = None,
+        apply: DiskApplyMode | DiskApplyModeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -101,7 +106,8 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
     ) -> VirtualMachineResponse:
         """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`.
 
-        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise."""
+        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+        :param apply: `restart` (absent) stages the detach until the next restart; `now` detaches it from a running guest at once and applies every other pending data-disk change with it."""
         response = await self._request(
             ApiRequest(
                 method="delete",
@@ -118,6 +124,7 @@ class AsyncVirtualMachinesDisks(ApiBaseAsync):
                 query_params=serialize_query_params(
                     {
                         "reason": reason,
+                        "apply": apply,
                     },
                 ),
                 error_types={
@@ -156,6 +163,7 @@ class VirtualMachinesDisks(ApiBaseSync):
         *,
         serial: str,
         volume_name: str,
+        apply: DiskApplyMode | DiskApplyModeLiteral | None | Unset = UNSET,
         reason: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -182,6 +190,7 @@ class VirtualMachinesDisks(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     AttachVirtualMachineDiskRequestBody(
+                        apply=apply,
                         reason=reason,
                         serial=serial,
                         volume_name=volume_name,
@@ -207,6 +216,7 @@ class VirtualMachinesDisks(ApiBaseSync):
         volume_name: str,
         *,
         reason: str | None = None,
+        apply: DiskApplyMode | DiskApplyModeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -215,7 +225,8 @@ class VirtualMachinesDisks(ApiBaseSync):
     ) -> VirtualMachineResponse:
         """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`.
 
-        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise."""
+        :param reason: Why the disk of a desktop that is not yours is detached (1 to 500 characters). Required when the virtual machine is a desktop and the caller is not its owner, where the change is break-glass (ADR-0078, C-BG-1) and is audited with it; ignored otherwise.
+        :param apply: `restart` (absent) stages the detach until the next restart; `now` detaches it from a running guest at once and applies every other pending data-disk change with it."""
         response = self._request(
             ApiRequest(
                 method="delete",
@@ -232,6 +243,7 @@ class VirtualMachinesDisks(ApiBaseSync):
                 query_params=serialize_query_params(
                     {
                         "reason": reason,
+                        "apply": apply,
                     },
                 ),
                 error_types={

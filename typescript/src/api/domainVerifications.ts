@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The domain verifications operations, reached through the client's `domainVerifications`. */
+/**
+ * The domain verifications operations, reached through the client's `domainVerifications`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DomainVerifications {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/domains`. */

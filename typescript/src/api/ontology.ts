@@ -35,13 +35,15 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ontology operations, reached through the client's `ontology`. */
+/**
+ * The ontology operations, reached through the client's `ontology`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Ontology {
   private _actionTypes?: OntologyActionTypes;
   private _linkTypes?: OntologyLinkTypes;
   private _objectTypes?: OntologyObjectTypes;
   private _properties?: OntologyProperties;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The action types operations. */

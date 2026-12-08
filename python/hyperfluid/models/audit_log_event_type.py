@@ -41,6 +41,7 @@ class AuditLogEventType(StrEnum):
     NETWORK_EDGE_CUT = "network_edge_cut"
     NETWORK_EDGE_RESTORED = "network_edge_restored"
     VOLUME_LIFECYCLE = "volume_lifecycle"
+    VIRTUAL_MACHINE_CHANGE = "virtual_machine_change"
     PORT_FORWARD = "port_forward"
     PLATFORM_UPLINK_EVENT = "platform_uplink_event"
     SERVICE_ACCOUNT_CREDENTIALS_ISSUED = "service_account_credentials_issued"
@@ -143,6 +144,7 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "network_edge_cut",
     "network_edge_restored",
     "volume_lifecycle",
+    "virtual_machine_change",
     "port_forward",
     "platform_uplink_event",
     "service_account_credentials_issued",

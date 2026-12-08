@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The workload security settings operations, reached through the client's `workloadSecurity.settings`. */
+/**
+ * The workload security settings operations, reached through the client's `workloadSecurity.settings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class WorkloadSecuritySettings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/workload-security/settings`. */

@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The get signup page settings operations, reached through the client's `getSignupPageSettings`. */
+/**
+ * The get signup page settings operations, reached through the client's `getSignupPageSettings`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class GetSignupPageSettings {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

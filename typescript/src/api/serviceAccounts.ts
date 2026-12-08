@@ -30,11 +30,13 @@ export interface ServiceAccountsListOptions {
   name?: string | undefined;
 }
 
-/** The service accounts operations, reached through the client's `serviceAccounts`. */
+/**
+ * The service accounts operations, reached through the client's `serviceAccounts`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ServiceAccounts {
   private _attributes?: ServiceAccountsAttributes;
   private _crd?: ServiceAccountsCrd;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The attributes operations. */

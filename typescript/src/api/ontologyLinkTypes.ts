@@ -17,9 +17,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ontology link types operations, reached through the client's `ontology.linkTypes`. */
+/**
+ * The ontology link types operations, reached through the client's `ontology.linkTypes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class OntologyLinkTypes {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/orgs/{organization_id}/ontology/link-types`. */

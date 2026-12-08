@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The super search handlers operations, reached through the client's `superSearchHandlers`. */
+/**
+ * The super search handlers operations, reached through the client's `superSearchHandlers`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class SuperSearchHandlers {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/data-docks/{data_dock_id}/search`. */

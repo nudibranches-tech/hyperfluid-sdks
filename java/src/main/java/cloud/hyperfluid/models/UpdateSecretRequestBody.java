@@ -112,7 +112,8 @@ public final class UpdateSecretRequestBody {
     }
 
     /**
-     * The {@code value} property.
+     * A new value, in the shape the secret's type calls for (see the create request); a value of
+     * another shape is refused with a <code>400</code>.
      *
      * @return the value, empty when unset
      */
@@ -240,7 +241,8 @@ public final class UpdateSecretRequestBody {
         }
 
         /**
-         * The {@code value} property.
+         * A new value, in the shape the secret's type calls for (see the create request); a value
+         * of another shape is refused with a <code>400</code>.
          *
          * @param value the value
          * @return this builder

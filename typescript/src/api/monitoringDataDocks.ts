@@ -94,9 +94,11 @@ export interface MonitoringDataDocksListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring data docks operations, reached through the client's `monitoring.dataDocks`. */
+/**
+ * The monitoring data docks operations, reached through the client's `monitoring.dataDocks`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringDataDocks {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** Get historical logs for a Trino data dock (its whole dedicated namespace). */

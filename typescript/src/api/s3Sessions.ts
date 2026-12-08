@@ -16,9 +16,11 @@ export interface S3SessionsCreateOptions {
   zoneId?: string | undefined;
 }
 
-/** The s3 sessions operations, reached through the client's `s3Sessions`. */
+/**
+ * The s3 sessions operations, reached through the client's `s3Sessions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class S3Sessions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/harbors/{harbor_id}/s3-sessions`. */

@@ -4,6 +4,7 @@ import {
   type AttachVirtualMachineDiskRequestBody,
   AttachVirtualMachineDiskRequestBodySerializer,
 } from "../models/attachVirtualMachineDiskRequestBody.js";
+import type { DiskApplyMode } from "../models/diskApplyMode.js";
 import {
   type VirtualMachineResponse,
   VirtualMachineResponseSerializer,
@@ -24,11 +25,19 @@ export interface VirtualMachinesDisksDetachOptions {
    * C-BG-1) and is audited with it; ignored otherwise.
    */
   reason?: string | undefined;
+  /**
+   * `restart` (absent) stages the detach until the next restart; `now`
+   * detaches it from a running guest at once and applies every other
+   * pending data-disk change with it.
+   */
+  apply?: DiskApplyMode | undefined;
 }
 
-/** The virtual machines disks operations, reached through the client's `virtualMachines.disks`. */
+/**
+ * The virtual machines disks operations, reached through the client's `virtualMachines.disks`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class VirtualMachinesDisks {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks`. */
@@ -74,6 +83,7 @@ export class VirtualMachinesDisks {
     request.setStyledPathParam("instance_id", instanceId, "simple", false);
     request.setPathParam("volume_name", volumeName);
     request.setQueryParam("reason", options?.reason);
+    request.setQueryParam("apply", options?.apply);
     return request.send(
       this.requestCtx,
       VirtualMachineResponseSerializer.parse,

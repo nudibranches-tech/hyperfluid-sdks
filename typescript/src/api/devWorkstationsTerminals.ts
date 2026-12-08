@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations terminals operations, reached through the client's `devWorkstations.terminals`. */
+/**
+ * The dev workstations terminals operations, reached through the client's `devWorkstations.terminals`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsTerminals {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/dev/workstations/{id}/terminals`. */

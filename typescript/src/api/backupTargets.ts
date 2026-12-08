@@ -28,9 +28,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The backup targets operations, reached through the client's `backupTargets`. */
+/**
+ * The backup targets operations, reached through the client's `backupTargets`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class BackupTargets {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}`. */

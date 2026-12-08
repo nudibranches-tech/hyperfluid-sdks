@@ -3,10 +3,12 @@
 import { SupportTickets } from "./supportTickets.js";
 import type { HyperfluidRequestContext } from "../request.js";
 
-/** The support operations, reached through the client's `support`. */
+/**
+ * The support operations, reached through the client's `support`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Support {
   private _tickets?: SupportTickets;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The tickets operations. */

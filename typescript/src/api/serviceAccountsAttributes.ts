@@ -19,9 +19,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The service accounts attributes operations, reached through the client's `serviceAccounts.attributes`. */
+/**
+ * The service accounts attributes operations, reached through the client's `serviceAccounts.attributes`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ServiceAccountsAttributes {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes`. */

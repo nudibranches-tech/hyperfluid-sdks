@@ -15,6 +15,8 @@ pub struct UpdateSecretRequestBody {
 
     pub tags: Option<Option<Vec<String>>>,
 
+    /// A new value, in the shape the secret's type calls for (see the create
+    /// request); a value of another shape is refused with a `400`.
     pub value: Option<serde_json::Value>,
 
     /// Properties this version of the SDK does not know, sent back as received.

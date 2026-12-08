@@ -16,9 +16,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The agent verdicts operations, reached through the client's `agentVerdicts`. */
+/**
+ * The agent verdicts operations, reached through the client's `agentVerdicts`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AgentVerdicts {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/agent-verdicts`. */

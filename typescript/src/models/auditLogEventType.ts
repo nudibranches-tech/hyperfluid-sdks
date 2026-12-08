@@ -36,6 +36,7 @@ export const AuditLogEventType = {
   NetworkEdgeCut: "network_edge_cut",
   NetworkEdgeRestored: "network_edge_restored",
   VolumeLifecycle: "volume_lifecycle",
+  VirtualMachineChange: "virtual_machine_change",
   PortForward: "port_forward",
   PlatformUplinkEvent: "platform_uplink_event",
   ServiceAccountCredentialsIssued: "service_account_credentials_issued",

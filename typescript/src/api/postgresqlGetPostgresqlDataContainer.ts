@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The postgresql get postgresql data container operations, reached through the client's `postgresqlGetPostgresqlDataContainer`. */
+/**
+ * The postgresql get postgresql data container operations, reached through the client's `postgresqlGetPostgresqlDataContainer`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class PostgresqlGetPostgresqlDataContainer {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/data-containers/postgresql/{data_container_id}`. */

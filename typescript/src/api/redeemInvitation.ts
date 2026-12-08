@@ -7,9 +7,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The redeem invitation operations, reached through the client's `redeemInvitation`. */
+/**
+ * The redeem invitation operations, reached through the client's `redeemInvitation`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class RedeemInvitation {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/v1/invitations/{token}/redeem`. */

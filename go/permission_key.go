@@ -18,6 +18,7 @@ const (
 	PermissionKeyHarborCreate                    PermissionKey = "harbor:create"
 	PermissionKeyHarborRead                      PermissionKey = "harbor:read"
 	PermissionKeyHarborDelete                    PermissionKey = "harbor:delete"
+	PermissionKeyHarborNetworkIsolationUpdate    PermissionKey = "harbor:network_isolation_update"
 	PermissionKeyDataDockCreate                  PermissionKey = "data_dock:create"
 	PermissionKeyDataDockRead                    PermissionKey = "data_dock:read"
 	PermissionKeyDataDockUpdate                  PermissionKey = "data_dock:update"
@@ -271,6 +272,7 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyHarborCreate,
 	PermissionKeyHarborRead,
 	PermissionKeyHarborDelete,
+	PermissionKeyHarborNetworkIsolationUpdate,
 	PermissionKeyDataDockCreate,
 	PermissionKeyDataDockRead,
 	PermissionKeyDataDockUpdate,

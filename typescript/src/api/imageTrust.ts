@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The image trust operations, reached through the client's `imageTrust`. */
+/**
+ * The image trust operations, reached through the client's `imageTrust`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ImageTrust {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

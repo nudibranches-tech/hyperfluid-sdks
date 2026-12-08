@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The managed postgre sq ls managed postgresqls crd operations, reached through the client's `managedPostgreSqLs.managedPostgresqls.crd`. */
+/**
+ * The managed postgre sq ls managed postgresqls crd operations, reached through the client's `managedPostgreSqLs.managedPostgresqls.crd`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgreSqLsManagedPostgresqlsCrd {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`. */

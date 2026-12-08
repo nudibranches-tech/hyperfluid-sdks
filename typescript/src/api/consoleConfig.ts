@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The console config operations, reached through the client's `consoleConfig`. */
+/**
+ * The console config operations, reached through the client's `consoleConfig`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ConsoleConfig {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/config`. */

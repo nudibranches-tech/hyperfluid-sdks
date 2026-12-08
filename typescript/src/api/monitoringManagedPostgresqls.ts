@@ -94,9 +94,11 @@ export interface MonitoringManagedPostgresqlsListMetricsOptions {
   to?: Date | undefined;
 }
 
-/** The monitoring managed postgresqls operations, reached through the client's `monitoring.managedPostgresqls`. */
+/**
+ * The monitoring managed postgresqls operations, reached through the client's `monitoring.managedPostgresqls`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class MonitoringManagedPostgresqls {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The ci runners operations, reached through the client's `ciRunners`. */
+/**
+ * The ci runners operations, reached through the client's `ciRunners`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class CiRunners {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/ci/runner-flavors`. */

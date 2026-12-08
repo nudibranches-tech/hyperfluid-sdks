@@ -15,9 +15,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The managed postgre sq ls managed postgresqls extensions operations, reached through the client's `managedPostgreSqLs.managedPostgresqls.extensions`. */
+/**
+ * The managed postgre sq ls managed postgresqls extensions operations, reached through the client's `managedPostgreSqLs.managedPostgresqls.extensions`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ManagedPostgreSqLsManagedPostgresqlsExtensions {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/extensions`. */

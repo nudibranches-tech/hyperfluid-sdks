@@ -12,9 +12,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The app templates operations, reached through the client's `appTemplates`. */
+/**
+ * The app templates operations, reached through the client's `appTemplates`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class AppTemplates {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `GET /api/v1/app-templates`. */

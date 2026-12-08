@@ -20,9 +20,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The forgejo runners operations, reached through the client's `forgejoRunners`. */
+/**
+ * The forgejo runners operations, reached through the client's `forgejoRunners`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class ForgejoRunners {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**

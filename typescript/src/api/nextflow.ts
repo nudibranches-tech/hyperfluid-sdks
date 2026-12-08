@@ -29,10 +29,12 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The nextflow operations, reached through the client's `nextflow`. */
+/**
+ * The nextflow operations, reached through the client's `nextflow`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class Nextflow {
   private _runs?: NextflowRuns;
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The runs operations. */

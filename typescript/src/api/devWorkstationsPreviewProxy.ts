@@ -11,9 +11,11 @@ import {
   type RequestOptions,
 } from "../request.js";
 
-/** The dev workstations preview proxy operations, reached through the client's `devWorkstationsPreviewProxy`. */
+/**
+ * The dev workstations preview proxy operations, reached through the client's `devWorkstationsPreviewProxy`, or on their own
+ * from `createHyperfluidContext(options)`, which bundles no other API.
+ */
 export class DevWorkstationsPreviewProxy {
-  /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** `POST /api/dev/workstations/{id}/preview-authorize/{port}`. */
