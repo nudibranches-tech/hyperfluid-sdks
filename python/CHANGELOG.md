@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.14.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.13.1...python/v0.14.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#59](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/59))
+* **api:** `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`: the `query` request parameter `reason` became not nullable
+* **api:** `GET /api/v1/audit-logs`: added `subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #35` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`: the `query` request parameter `reason` became not nullable ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#35](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/35)` to the `data/items/event` response property `oneOf` list for the response status `200` ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/pending-changes`, `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/media-catalog`, `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/restart`, `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/root-disk/release`, `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+* **api:** update `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/disks/{volume_name}`, `GET /api/v1/audit-logs`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines`, `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}`, `GET /api/v1/orgs/{organization_id}/audit-log` and 6 more ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#59](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/59)) ([fa62777](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/fa62777ff1a9fb4520752ff2c555dbeedc9c1c8e))
+
 ## [0.13.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.13.0...python/v0.13.1) (2026-12-07)
 
 
