@@ -1072,6 +1072,12 @@ impl Hyperfluid {
     pub fn workstation_templates(&self) -> super::WorkstationTemplates {
         super::WorkstationTemplates::new(self.cfg.clone())
     }
+
+    /// The yggdrasil API.
+    #[must_use]
+    pub fn yggdrasil(&self) -> super::Yggdrasil {
+        super::Yggdrasil::new(self.cfg.clone())
+    }
 }
 
 impl fmt::Debug for Hyperfluid {

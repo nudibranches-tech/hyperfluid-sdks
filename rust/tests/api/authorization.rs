@@ -6,14 +6,14 @@ async fn check_access() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"action":"inference_service:invoke","allowed":true,"resource_id":"sample"}]"#,
+        r#"[{"action":"managed_postgresql_import:read","allowed":true,"resource_id":"sample"}]"#,
     );
     client
         .authorization()
         .check_access(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::AccessCheckRequestBody>(
-                r#"{"checks":[{"action":"registry:read"}]}"#,
+                r#"{"checks":[{"action":"service_account:delete"}]}"#,
             ),
         )
         .await

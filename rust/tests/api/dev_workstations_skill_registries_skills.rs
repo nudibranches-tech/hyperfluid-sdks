@@ -6,7 +6,7 @@ async fn create() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"content":"sample","name":"sample"}"#,
+        r#"{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}"#,
     );
     client
         .dev_workstations_skill_registries()
@@ -44,7 +44,7 @@ async fn update() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"content":"sample","name":"sample"}"#,
+        r#"{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}"#,
     );
     client
         .dev_workstations_skill_registries()

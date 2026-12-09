@@ -47,6 +47,7 @@ pub enum OrgFeature {
     VirtualDesktopsEnabled,
     TranscriptionModelsEnabled,
     ArgocdEnabled,
+    YggdrasilEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -89,6 +90,7 @@ impl OrgFeature {
             Self::VirtualDesktopsEnabled => "virtual_desktops_enabled",
             Self::TranscriptionModelsEnabled => "transcription_models_enabled",
             Self::ArgocdEnabled => "argocd_enabled",
+            Self::YggdrasilEnabled => "yggdrasil_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -130,6 +132,7 @@ impl From<&str> for OrgFeature {
             "virtual_desktops_enabled" => Self::VirtualDesktopsEnabled,
             "transcription_models_enabled" => Self::TranscriptionModelsEnabled,
             "argocd_enabled" => Self::ArgocdEnabled,
+            "yggdrasil_enabled" => Self::YggdrasilEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

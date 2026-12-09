@@ -102,6 +102,7 @@ use super::{
     audit_log_event_workstation_file_access_variant::AuditLogEventWorkstationFileAccessVariant,
     audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
     audit_log_event_workstation_terminal_command_variant::AuditLogEventWorkstationTerminalCommandVariant,
+    audit_log_event_yggdrasil_process_variant::AuditLogEventYggdrasilProcessVariant,
 };
 use crate::models::codec;
 
@@ -175,6 +176,7 @@ pub enum AuditLogEvent {
     SftpAccountUpdated(AuditLogEventSftpAccountUpdatedVariant),
     SftpKeyAdded(AuditLogEventSftpKeyAddedVariant),
     SftpKeyRevoked(AuditLogEventSftpKeyRevokedVariant),
+    YggdrasilProcess(AuditLogEventYggdrasilProcessVariant),
     VirtualDesktopSession(AuditLogEventVirtualDesktopSessionVariant),
     AccessRequestCreated(AuditLogEventAccessRequestCreatedVariant),
     AccessRequestApproved(AuditLogEventAccessRequestApprovedVariant),
@@ -288,6 +290,7 @@ impl AuditLogEvent {
             Self::SftpAccountUpdated(_) => Some("sftp_account_updated"),
             Self::SftpKeyAdded(_) => Some("sftp_key_added"),
             Self::SftpKeyRevoked(_) => Some("sftp_key_revoked"),
+            Self::YggdrasilProcess(_) => Some("yggdrasil_process"),
             Self::VirtualDesktopSession(_) => Some("virtual_desktop_session"),
             Self::AccessRequestCreated(_) => Some("access_request_created"),
             Self::AccessRequestApproved(_) => Some("access_request_approved"),
@@ -722,6 +725,12 @@ impl From<AuditLogEventSftpKeyAddedVariant> for AuditLogEvent {
 impl From<AuditLogEventSftpKeyRevokedVariant> for AuditLogEvent {
     fn from(value: AuditLogEventSftpKeyRevokedVariant) -> Self {
         Self::SftpKeyRevoked(value)
+    }
+}
+
+impl From<AuditLogEventYggdrasilProcessVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventYggdrasilProcessVariant) -> Self {
+        Self::YggdrasilProcess(value)
     }
 }
 
@@ -1178,6 +1187,9 @@ impl Serialize for AuditLogEvent {
             Self::SftpKeyRevoked(value) => {
                 codec::internally_tagged(serializer, "type", "sftp_key_revoked", value)
             }
+            Self::YggdrasilProcess(value) => {
+                codec::internally_tagged(serializer, "type", "yggdrasil_process", value)
+            }
             Self::VirtualDesktopSession(value) => {
                 codec::internally_tagged(serializer, "type", "virtual_desktop_session", value)
             }
@@ -1427,6 +1439,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "sftp_account_updated" => Self::SftpAccountUpdated(codec::from_value(value)?),
             "sftp_key_added" => Self::SftpKeyAdded(codec::from_value(value)?),
             "sftp_key_revoked" => Self::SftpKeyRevoked(codec::from_value(value)?),
+            "yggdrasil_process" => Self::YggdrasilProcess(codec::from_value(value)?),
             "virtual_desktop_session" => Self::VirtualDesktopSession(codec::from_value(value)?),
             "access_request_created" => Self::AccessRequestCreated(codec::from_value(value)?),
             "access_request_approved" => Self::AccessRequestApproved(codec::from_value(value)?),

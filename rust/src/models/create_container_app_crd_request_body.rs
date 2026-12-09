@@ -1,7 +1,8 @@
 // this file is @generated
 use super::{
-    autoscaling_spec::AutoscalingSpec, container_app_metrics::ContainerAppMetrics,
-    container_app_port_input::ContainerAppPortInput, custom_domain_input::CustomDomainInput,
+    autoscaling_spec::AutoscalingSpec, bucket_ref_input::BucketRefInput,
+    container_app_metrics::ContainerAppMetrics, container_app_port_input::ContainerAppPortInput,
+    cron_job_input::CronJobInput, custom_domain_input::CustomDomainInput,
     custom_resource_input::CustomResourceInput, env_var_input::EnvVarInput,
     file_mount_input::FileMountInput, image_source::ImageSource,
     init_container_input::InitContainerInput, persistence_input::PersistenceInput,
@@ -21,9 +22,15 @@ pub struct CreateContainerAppCrdRequestBody {
 
     pub autoscaling: Option<Option<AutoscalingSpec>>,
 
+    /// Env vars resolved from a bucket of the organization (endpoint, name,
+    /// credentials…). See [`BucketRefInput`].
+    pub bucket_refs: Option<Vec<BucketRefInput>>,
+
     /// Entrypoint of the main container. Empty (or omitted) keeps the image's
     /// ENTRYPOINT.
     pub command: Option<Vec<String>>,
+
+    pub cron_job: Option<Option<CronJobInput>>,
 
     /// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
     /// `DomainVerification` for the operator to provision a route + cert; otherwise
@@ -56,6 +63,13 @@ pub struct CreateContainerAppCrdRequestBody {
     pub health_check_path: Option<Option<String>>,
 
     pub health_check_port: Option<Option<i32>>,
+
+    /// Content digest (`sha256:<64 lowercase hex>`) that pins the literal
+    /// image: the pod runs `image_repository:image_tag@image_digest`, so what
+    /// runs is exactly what was built even if the tag moves. Refused with
+    /// `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves
+    /// the spec without a digest.
+    pub image_digest: Option<Option<String>>,
 
     /// Names of secrets from the secret store to use as image pull secrets.
     pub image_pull_secrets: Option<Vec<String>>,
@@ -146,7 +160,9 @@ impl CreateContainerAppCrdRequestBody {
             alert_on_sync_failure: None,
             args: None,
             autoscaling: None,
+            bucket_refs: None,
             command: None,
+            cron_job: None,
             custom_domains: None,
             custom_resources: None,
             description: None,
@@ -156,6 +172,7 @@ impl CreateContainerAppCrdRequestBody {
             file_mounts: None,
             health_check_path: None,
             health_check_port: None,
+            image_digest: None,
             image_pull_secrets: None,
             image_repository: None,
             image_source: None,
@@ -214,10 +231,31 @@ impl CreateContainerAppCrdRequestBody {
         self
     }
 
+    /// Sets `bucket_refs`.
+    #[must_use]
+    pub fn bucket_refs(mut self, bucket_refs: impl Into<Vec<BucketRefInput>>) -> Self {
+        self.bucket_refs = Some(bucket_refs.into());
+        self
+    }
+
     /// Sets `command`.
     #[must_use]
     pub fn command(mut self, command: impl Into<Vec<String>>) -> Self {
         self.command = Some(command.into());
+        self
+    }
+
+    /// Sets `cron_job`.
+    #[must_use]
+    pub fn cron_job(mut self, cron_job: impl Into<CronJobInput>) -> Self {
+        self.cron_job = Some(Some(cron_job.into()));
+        self
+    }
+
+    /// Sends `cron_job` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_cron_job(mut self) -> Self {
+        self.cron_job = Some(None);
         self
     }
 
@@ -302,6 +340,20 @@ impl CreateContainerAppCrdRequestBody {
     #[must_use]
     pub fn clear_health_check_port(mut self) -> Self {
         self.health_check_port = Some(None);
+        self
+    }
+
+    /// Sets `image_digest`.
+    #[must_use]
+    pub fn image_digest(mut self, image_digest: impl Into<String>) -> Self {
+        self.image_digest = Some(Some(image_digest.into()));
+        self
+    }
+
+    /// Sends `image_digest` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image_digest(mut self) -> Self {
+        self.image_digest = Some(None);
         self
     }
 
@@ -508,69 +560,75 @@ impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
         let field_0 = fields.nullable("alert_on_sync_failure")?;
         let field_1 = fields.optional("args")?;
         let field_2 = fields.nullable("autoscaling")?;
-        let field_3 = fields.optional("command")?;
-        let field_4 = fields.optional("custom_domains")?;
-        let field_5 = fields.nullable("custom_resources")?;
-        let field_6 = fields.nullable("description")?;
-        let field_7 = fields.required("enabled")?;
-        let field_8 = fields.optional("env")?;
-        let field_9 = fields.optional("expose_to_internet")?;
-        let field_10 = fields.optional("file_mounts")?;
-        let field_11 = fields.nullable("health_check_path")?;
-        let field_12 = fields.nullable("health_check_port")?;
-        let field_13 = fields.optional("image_pull_secrets")?;
-        let field_14 = fields.optional("image_repository")?;
-        let field_15 = fields.nullable("image_source")?;
-        let field_16 = fields.optional("image_tag")?;
-        let field_17 = fields.optional("init_containers")?;
-        let field_18 = fields.nullable("metrics")?;
-        let field_19 = fields.required("name")?;
-        let field_20 = fields.optional("persistence")?;
-        let field_21 = fields.nullable("placement_group")?;
-        let field_22 = fields.nullable("port")?;
-        let field_23 = fields.nullable("port_forward")?;
-        let field_24 = fields.nullable("ports")?;
-        let field_25 = fields.optional("replicas")?;
-        let field_26 = fields.nullable("resource_mode")?;
-        let field_27 = fields.nullable("resource_tier")?;
-        let field_28 = fields.optional("secret_refs")?;
-        let field_29 = fields.nullable("slug")?;
-        let field_30 = fields.optional("tags")?;
-        let field_31 = fields.nullable("volume_backup")?;
+        let field_3 = fields.optional("bucket_refs")?;
+        let field_4 = fields.optional("command")?;
+        let field_5 = fields.nullable("cron_job")?;
+        let field_6 = fields.optional("custom_domains")?;
+        let field_7 = fields.nullable("custom_resources")?;
+        let field_8 = fields.nullable("description")?;
+        let field_9 = fields.required("enabled")?;
+        let field_10 = fields.optional("env")?;
+        let field_11 = fields.optional("expose_to_internet")?;
+        let field_12 = fields.optional("file_mounts")?;
+        let field_13 = fields.nullable("health_check_path")?;
+        let field_14 = fields.nullable("health_check_port")?;
+        let field_15 = fields.nullable("image_digest")?;
+        let field_16 = fields.optional("image_pull_secrets")?;
+        let field_17 = fields.optional("image_repository")?;
+        let field_18 = fields.nullable("image_source")?;
+        let field_19 = fields.optional("image_tag")?;
+        let field_20 = fields.optional("init_containers")?;
+        let field_21 = fields.nullable("metrics")?;
+        let field_22 = fields.required("name")?;
+        let field_23 = fields.optional("persistence")?;
+        let field_24 = fields.nullable("placement_group")?;
+        let field_25 = fields.nullable("port")?;
+        let field_26 = fields.nullable("port_forward")?;
+        let field_27 = fields.nullable("ports")?;
+        let field_28 = fields.optional("replicas")?;
+        let field_29 = fields.nullable("resource_mode")?;
+        let field_30 = fields.nullable("resource_tier")?;
+        let field_31 = fields.optional("secret_refs")?;
+        let field_32 = fields.nullable("slug")?;
+        let field_33 = fields.optional("tags")?;
+        let field_34 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
             args: field_1,
             autoscaling: field_2,
-            command: field_3,
-            custom_domains: field_4,
-            custom_resources: field_5,
-            description: field_6,
-            enabled: field_7,
-            env: field_8,
-            expose_to_internet: field_9,
-            file_mounts: field_10,
-            health_check_path: field_11,
-            health_check_port: field_12,
-            image_pull_secrets: field_13,
-            image_repository: field_14,
-            image_source: field_15,
-            image_tag: field_16,
-            init_containers: field_17,
-            metrics: field_18,
-            name: field_19,
-            persistence: field_20,
-            placement_group: field_21,
-            port: field_22,
-            port_forward: field_23,
-            ports: field_24,
-            replicas: field_25,
-            resource_mode: field_26,
-            resource_tier: field_27,
-            secret_refs: field_28,
-            slug: field_29,
-            tags: field_30,
-            volume_backup: field_31,
+            bucket_refs: field_3,
+            command: field_4,
+            cron_job: field_5,
+            custom_domains: field_6,
+            custom_resources: field_7,
+            description: field_8,
+            enabled: field_9,
+            env: field_10,
+            expose_to_internet: field_11,
+            file_mounts: field_12,
+            health_check_path: field_13,
+            health_check_port: field_14,
+            image_digest: field_15,
+            image_pull_secrets: field_16,
+            image_repository: field_17,
+            image_source: field_18,
+            image_tag: field_19,
+            init_containers: field_20,
+            metrics: field_21,
+            name: field_22,
+            persistence: field_23,
+            placement_group: field_24,
+            port: field_25,
+            port_forward: field_26,
+            ports: field_27,
+            replicas: field_28,
+            resource_mode: field_29,
+            resource_tier: field_30,
+            secret_refs: field_31,
+            slug: field_32,
+            tags: field_33,
+            volume_backup: field_34,
             extra: rest,
         })
     }
@@ -584,7 +642,9 @@ impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "alert_on_sync_failure", &self.alert_on_sync_failure)?;
         crate::models::codec::put_some(out, "args", &self.args)?;
         crate::models::codec::put_some(out, "autoscaling", &self.autoscaling)?;
+        crate::models::codec::put_some(out, "bucket_refs", &self.bucket_refs)?;
         crate::models::codec::put_some(out, "command", &self.command)?;
+        crate::models::codec::put_some(out, "cron_job", &self.cron_job)?;
         crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
         crate::models::codec::put_some(out, "custom_resources", &self.custom_resources)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
@@ -594,6 +654,7 @@ impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
         crate::models::codec::put_some(out, "file_mounts", &self.file_mounts)?;
         crate::models::codec::put_some(out, "health_check_path", &self.health_check_path)?;
         crate::models::codec::put_some(out, "health_check_port", &self.health_check_port)?;
+        crate::models::codec::put_some(out, "image_digest", &self.image_digest)?;
         crate::models::codec::put_some(out, "image_pull_secrets", &self.image_pull_secrets)?;
         crate::models::codec::put_some(out, "image_repository", &self.image_repository)?;
         crate::models::codec::put_some(out, "image_source", &self.image_source)?;

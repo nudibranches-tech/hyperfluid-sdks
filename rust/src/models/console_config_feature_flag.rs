@@ -42,6 +42,7 @@ pub enum ConsoleConfigFeatureFlag {
     TranscriptionModelsEnabled,
     ArgocdEnabled,
     ShowSignupPage,
+    YggdrasilEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -87,6 +88,7 @@ impl ConsoleConfigFeatureFlag {
             Self::TranscriptionModelsEnabled => "transcription_models_enabled",
             Self::ArgocdEnabled => "argocd_enabled",
             Self::ShowSignupPage => "show_signup_page",
+            Self::YggdrasilEnabled => "yggdrasil_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -131,6 +133,7 @@ impl From<&str> for ConsoleConfigFeatureFlag {
             "transcription_models_enabled" => Self::TranscriptionModelsEnabled,
             "argocd_enabled" => Self::ArgocdEnabled,
             "show_signup_page" => Self::ShowSignupPage,
+            "yggdrasil_enabled" => Self::YggdrasilEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }
