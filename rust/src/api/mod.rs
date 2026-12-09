@@ -307,6 +307,26 @@ mod workload_security_cve_policies_rules;
 mod workload_security_settings;
 mod workload_security_workloads;
 mod workstation_templates;
+mod yggdrasil;
+mod yggdrasil_approval_rules;
+mod yggdrasil_assist;
+mod yggdrasil_builds;
+mod yggdrasil_changes;
+mod yggdrasil_changes_build;
+mod yggdrasil_changes_describe;
+mod yggdrasil_changes_instructions;
+mod yggdrasil_changes_plan;
+mod yggdrasil_changes_proposal;
+mod yggdrasil_drafts;
+mod yggdrasil_nodes;
+mod yggdrasil_products;
+mod yggdrasil_products_code;
+mod yggdrasil_products_design;
+mod yggdrasil_products_environments;
+mod yggdrasil_products_releases;
+mod yggdrasil_releases;
+mod yggdrasil_runs;
+mod yggdrasil_settings;
 
 pub use self::{
     accept_invitation::AcceptInvitation,
@@ -765,6 +785,37 @@ pub use self::{
     workload_security_settings::WorkloadSecuritySettings,
     workload_security_workloads::WorkloadSecurityWorkloads,
     workstation_templates::WorkstationTemplates,
+    yggdrasil::Yggdrasil,
+    yggdrasil_approval_rules::YggdrasilApprovalRules,
+    yggdrasil_assist::{YggdrasilAssist, YggdrasilAssistCreateFileBody},
+    yggdrasil_builds::{
+        YggdrasilBuilds, YggdrasilBuildsRetrieveLogOptions, YggdrasilBuildsRetrieveRenderOptions,
+    },
+    yggdrasil_changes::{YggdrasilChanges, YggdrasilChangesRetrieveCompareOptions},
+    yggdrasil_changes_build::YggdrasilChangesBuild,
+    yggdrasil_changes_describe::YggdrasilChangesDescribe,
+    yggdrasil_changes_instructions::YggdrasilChangesInstructions,
+    yggdrasil_changes_plan::YggdrasilChangesPlan,
+    yggdrasil_changes_proposal::YggdrasilChangesProposal,
+    yggdrasil_drafts::YggdrasilDrafts,
+    yggdrasil_nodes::YggdrasilNodes,
+    yggdrasil_products::{
+        YggdrasilProducts, YggdrasilProductsExportOpenspecOptions,
+        YggdrasilProductsRetrieveArchitectureOptions, YggdrasilProductsRetrieveSpecOptions,
+    },
+    yggdrasil_products_code::{
+        YggdrasilProductsCode, YggdrasilProductsCodeRetrieveCompareOptions,
+        YggdrasilProductsCodeRetrieveDiffOptions, YggdrasilProductsCodeRetrieveFileOptions,
+        YggdrasilProductsCodeRetrieveTreeOptions,
+    },
+    yggdrasil_products_design::{YggdrasilProductsDesign, YggdrasilProductsDesignRetrieveOptions},
+    yggdrasil_products_environments::{
+        YggdrasilProductsEnvironments, YggdrasilProductsEnvironmentsListOptions,
+    },
+    yggdrasil_products_releases::YggdrasilProductsReleases,
+    yggdrasil_releases::YggdrasilReleases,
+    yggdrasil_runs::YggdrasilRuns,
+    yggdrasil_settings::YggdrasilSettings,
 };
 
 /// Typed accessors of the paging fields of each paginated operation's response.

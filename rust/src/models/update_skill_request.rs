@@ -1,4 +1,5 @@
 // this file is @generated
+use super::skill_file_dto::SkillFileDto;
 
 /// Patch a skill. `name` is absent by design — it is immutable (it is the
 /// ConfigMap key and half of the `<registry>--<skill>` identity agents resolve
@@ -12,6 +13,10 @@ pub struct UpdateSkillRequest {
     /// Empty string clears it.
     pub description: Option<Option<String>>,
 
+    /// Absent keeps the stored supporting files. Present REPLACES the whole set
+    /// (an empty list removes them all).
+    pub files: Option<Option<Vec<SkillFileDto>>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -23,6 +28,7 @@ impl UpdateSkillRequest {
         Self {
             content: None,
             description: None,
+            files: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -54,6 +60,20 @@ impl UpdateSkillRequest {
         self.description = Some(None);
         self
     }
+
+    /// Sets `files`.
+    #[must_use]
+    pub fn files(mut self, files: impl Into<Vec<SkillFileDto>>) -> Self {
+        self.files = Some(Some(files.into()));
+        self
+    }
+
+    /// Sends `files` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_files(mut self) -> Self {
+        self.files = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for UpdateSkillRequest {
@@ -61,10 +81,12 @@ impl crate::models::codec::Decode for UpdateSkillRequest {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("content")?;
         let field_1 = fields.nullable("description")?;
+        let field_2 = fields.nullable("files")?;
         let rest = fields.rest()?;
         Ok(Self {
             content: field_0,
             description: field_1,
+            files: field_2,
             extra: rest,
         })
     }
@@ -77,6 +99,7 @@ impl crate::models::codec::Encode for UpdateSkillRequest {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "content", &self.content)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "files", &self.files)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

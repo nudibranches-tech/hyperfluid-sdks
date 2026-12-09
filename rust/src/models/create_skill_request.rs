@@ -1,4 +1,5 @@
 // this file is @generated
+use super::skill_file_dto::SkillFileDto;
 
 /// Add a skill to a registry.
 #[derive(Clone, Debug, PartialEq)]
@@ -9,6 +10,9 @@ pub struct CreateSkillRequest {
     /// One-line summary. The operator puts it in the rendered front matter, so
     /// it is what an agent reads when deciding whether to load the skill.
     pub description: Option<Option<String>>,
+
+    /// Supporting files created with the skill. Defaults to none.
+    pub files: Option<Vec<SkillFileDto>>,
 
     /// Slug, same rules as a registry name.
     pub name: String,
@@ -24,6 +28,7 @@ impl CreateSkillRequest {
         Self {
             content: content.into(),
             description: None,
+            files: None,
             name: name.into(),
             extra: serde_json::Map::new(),
         }
@@ -42,6 +47,13 @@ impl CreateSkillRequest {
         self.description = Some(None);
         self
     }
+
+    /// Sets `files`.
+    #[must_use]
+    pub fn files(mut self, files: impl Into<Vec<SkillFileDto>>) -> Self {
+        self.files = Some(files.into());
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateSkillRequest {
@@ -49,12 +61,14 @@ impl crate::models::codec::Decode for CreateSkillRequest {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("content")?;
         let field_1 = fields.nullable("description")?;
-        let field_2 = fields.required("name")?;
+        let field_2 = fields.optional("files")?;
+        let field_3 = fields.required("name")?;
         let rest = fields.rest()?;
         Ok(Self {
             content: field_0,
             description: field_1,
-            name: field_2,
+            files: field_2,
+            name: field_3,
             extra: rest,
         })
     }
@@ -67,6 +81,7 @@ impl crate::models::codec::Encode for CreateSkillRequest {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("content", &self.content)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "files", &self.files)?;
         out.put("name", &self.name)?;
         crate::models::codec::flatten(out, &self.extra)
     }

@@ -10,7 +10,7 @@ pub struct SharedModelResponse {
     /// one shown to users as "active").
     pub active_model: Option<String>,
 
-    /// Flavor-only: the active target's served context window.
+    /// Served context window; a flavor carries its active target's.
     pub context_tokens: Option<i32>,
 
     /// CPU resources
@@ -74,6 +74,11 @@ pub struct SharedModelResponse {
 
     pub protocol: Option<ModelProtocol>,
 
+    /// Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
+    /// flavor carries its active target's. `null` when unknown. `serde(default)`
+    /// for a gateway that predates the field.
+    pub quantization: Option<String>,
+
     /// Reasoning efforts the serving declares (a flavor carries its active
     /// target's); empty = no effort menu. `serde(default)` for a gateway that
     /// predates the field.
@@ -109,7 +114,8 @@ pub struct SharedModelResponse {
     /// Served model name (the OpenAI `model` id)
     pub served_model_name: Option<String>,
 
-    /// Flavor-only: whether the active target advertises tool calling.
+    /// Whether the model advertises tool calling; a flavor carries its active
+    /// target's.
     pub tool_calling: Option<bool>,
 
     /// Price of one second of transcribed audio in micro-credits, as the
@@ -162,6 +168,7 @@ impl SharedModelResponse {
             name: name.into(),
             phase: phase.into(),
             protocol: None,
+            quantization: None,
             reasoning_efforts: None,
             reasoning_kind: None,
             replicas: None,
@@ -196,16 +203,17 @@ impl crate::models::codec::Decode for SharedModelResponse {
         let field_13 = fields.required("name")?;
         let field_14 = fields.required("phase")?;
         let field_15 = fields.optional("protocol")?;
-        let field_16 = fields.optional("reasoning_efforts")?;
-        let field_17 = fields.optional("reasoning_kind")?;
-        let field_18 = fields.optional("replicas")?;
-        let field_19 = fields.required("runtime")?;
-        let field_20 = fields.optional("servable")?;
-        let field_21 = fields.optional("served_model_name")?;
-        let field_22 = fields.optional("tool_calling")?;
-        let field_23 = fields.optional("transcription_price_micro_credits_per_second")?;
-        let field_24 = fields.optional("unservable_detail")?;
-        let field_25 = fields.optional("unservable_reason")?;
+        let field_16 = fields.optional("quantization")?;
+        let field_17 = fields.optional("reasoning_efforts")?;
+        let field_18 = fields.optional("reasoning_kind")?;
+        let field_19 = fields.optional("replicas")?;
+        let field_20 = fields.required("runtime")?;
+        let field_21 = fields.optional("servable")?;
+        let field_22 = fields.optional("served_model_name")?;
+        let field_23 = fields.optional("tool_calling")?;
+        let field_24 = fields.optional("transcription_price_micro_credits_per_second")?;
+        let field_25 = fields.optional("unservable_detail")?;
+        let field_26 = fields.optional("unservable_reason")?;
         let rest = fields.rest()?;
         Ok(Self {
             active_model: field_0,
@@ -224,16 +232,17 @@ impl crate::models::codec::Decode for SharedModelResponse {
             name: field_13,
             phase: field_14,
             protocol: field_15,
-            reasoning_efforts: field_16,
-            reasoning_kind: field_17,
-            replicas: field_18,
-            runtime: field_19,
-            servable: field_20,
-            served_model_name: field_21,
-            tool_calling: field_22,
-            transcription_price_micro_credits_per_second: field_23,
-            unservable_detail: field_24,
-            unservable_reason: field_25,
+            quantization: field_16,
+            reasoning_efforts: field_17,
+            reasoning_kind: field_18,
+            replicas: field_19,
+            runtime: field_20,
+            servable: field_21,
+            served_model_name: field_22,
+            tool_calling: field_23,
+            transcription_price_micro_credits_per_second: field_24,
+            unservable_detail: field_25,
+            unservable_reason: field_26,
             extra: rest,
         })
     }
@@ -268,6 +277,7 @@ impl crate::models::codec::Encode for SharedModelResponse {
         out.put("name", &self.name)?;
         out.put("phase", &self.phase)?;
         crate::models::codec::put_some(out, "protocol", &self.protocol)?;
+        crate::models::codec::put_some(out, "quantization", &self.quantization)?;
         crate::models::codec::put_some(out, "reasoning_efforts", &self.reasoning_efforts)?;
         crate::models::codec::put_some(out, "reasoning_kind", &self.reasoning_kind)?;
         crate::models::codec::put_some(out, "replicas", &self.replicas)?;

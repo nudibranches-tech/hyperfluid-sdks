@@ -262,6 +262,26 @@ mod workload_security_cve_policies_rules;
 mod workload_security_settings;
 mod workload_security_workloads;
 mod workstation_templates;
+mod yggdrasil;
+mod yggdrasil_approval_rules;
+mod yggdrasil_assist;
+mod yggdrasil_builds;
+mod yggdrasil_changes;
+mod yggdrasil_changes_build;
+mod yggdrasil_changes_describe;
+mod yggdrasil_changes_instructions;
+mod yggdrasil_changes_plan;
+mod yggdrasil_changes_proposal;
+mod yggdrasil_drafts;
+mod yggdrasil_nodes;
+mod yggdrasil_products;
+mod yggdrasil_products_code;
+mod yggdrasil_products_design;
+mod yggdrasil_products_environments;
+mod yggdrasil_products_releases;
+mod yggdrasil_releases;
+mod yggdrasil_runs;
+mod yggdrasil_settings;
 
 use std::sync::{Arc, Mutex};
 

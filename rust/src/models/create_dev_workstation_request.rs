@@ -56,6 +56,12 @@ pub struct CreateDevWorkstationRequest {
     /// "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
     pub oci_store_size: Option<Option<String>>,
 
+    /// With `inference_provider: claude` and a key: the workstation's opencode
+    /// (the agent chat) also answers, through opencode's native `anthropic`
+    /// provider, on that key; `inference_model` is then an Anthropic model id.
+    /// Refused with any other provider or without a key. Omitted is off.
+    pub opencode_anthropic: Option<Option<bool>>,
+
     /// Id of a Passe Partout secret of type `plaintext` holding the external
     /// provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude).
     /// Required when `inference_provider` is `openrouter`; optional for
@@ -138,6 +144,7 @@ impl CreateDevWorkstationRequest {
             name: name.into(),
             oci_enabled: None,
             oci_store_size: None,
+            opencode_anthropic: None,
             openrouter_key_secret_id: None,
             repo_provider: None,
             repo_ref: None,
@@ -258,6 +265,20 @@ impl CreateDevWorkstationRequest {
     #[must_use]
     pub fn clear_oci_store_size(mut self) -> Self {
         self.oci_store_size = Some(None);
+        self
+    }
+
+    /// Sets `opencode_anthropic`.
+    #[must_use]
+    pub fn opencode_anthropic(mut self, opencode_anthropic: impl Into<bool>) -> Self {
+        self.opencode_anthropic = Some(Some(opencode_anthropic.into()));
+        self
+    }
+
+    /// Sends `opencode_anthropic` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_opencode_anthropic(mut self) -> Self {
+        self.opencode_anthropic = Some(None);
         self
     }
 
@@ -415,17 +436,18 @@ impl crate::models::codec::Decode for CreateDevWorkstationRequest {
         let field_8 = fields.required("name")?;
         let field_9 = fields.nullable("oci_enabled")?;
         let field_10 = fields.nullable("oci_store_size")?;
-        let field_11 = fields.nullable("openrouter_key_secret_id")?;
-        let field_12 = fields.nullable("repo_provider")?;
-        let field_13 = fields.nullable("repo_ref")?;
-        let field_14 = fields.required("repo_url")?;
-        let field_15 = fields.nullable("restore_workspace_from")?;
-        let field_16 = fields.nullable("scm_secret_id")?;
-        let field_17 = fields.nullable("service_account_id")?;
-        let field_18 = fields.optional("skill_registries")?;
-        let field_19 = fields.nullable("template_ref")?;
-        let field_20 = fields.nullable("template_version")?;
-        let field_21 = fields.nullable("volume_backup")?;
+        let field_11 = fields.nullable("opencode_anthropic")?;
+        let field_12 = fields.nullable("openrouter_key_secret_id")?;
+        let field_13 = fields.nullable("repo_provider")?;
+        let field_14 = fields.nullable("repo_ref")?;
+        let field_15 = fields.required("repo_url")?;
+        let field_16 = fields.nullable("restore_workspace_from")?;
+        let field_17 = fields.nullable("scm_secret_id")?;
+        let field_18 = fields.nullable("service_account_id")?;
+        let field_19 = fields.optional("skill_registries")?;
+        let field_20 = fields.nullable("template_ref")?;
+        let field_21 = fields.nullable("template_version")?;
+        let field_22 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             additional_repositories: field_0,
@@ -439,17 +461,18 @@ impl crate::models::codec::Decode for CreateDevWorkstationRequest {
             name: field_8,
             oci_enabled: field_9,
             oci_store_size: field_10,
-            openrouter_key_secret_id: field_11,
-            repo_provider: field_12,
-            repo_ref: field_13,
-            repo_url: field_14,
-            restore_workspace_from: field_15,
-            scm_secret_id: field_16,
-            service_account_id: field_17,
-            skill_registries: field_18,
-            template_ref: field_19,
-            template_version: field_20,
-            volume_backup: field_21,
+            opencode_anthropic: field_11,
+            openrouter_key_secret_id: field_12,
+            repo_provider: field_13,
+            repo_ref: field_14,
+            repo_url: field_15,
+            restore_workspace_from: field_16,
+            scm_secret_id: field_17,
+            service_account_id: field_18,
+            skill_registries: field_19,
+            template_ref: field_20,
+            template_version: field_21,
+            volume_backup: field_22,
             extra: rest,
         })
     }
@@ -475,6 +498,7 @@ impl crate::models::codec::Encode for CreateDevWorkstationRequest {
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "oci_enabled", &self.oci_enabled)?;
         crate::models::codec::put_some(out, "oci_store_size", &self.oci_store_size)?;
+        crate::models::codec::put_some(out, "opencode_anthropic", &self.opencode_anthropic)?;
         crate::models::codec::put_some(
             out,
             "openrouter_key_secret_id",
