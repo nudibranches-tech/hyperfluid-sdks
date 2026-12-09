@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.15.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.14.0...rust/v0.15.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#62](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/62))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([dc3c63a](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/dc3c63a1a5a90117db3667497cf1e23a63513e30))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([dc3c63a](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/dc3c63a1a5a90117db3667497cf1e23a63513e30))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([dc3c63a](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/dc3c63a1a5a90117db3667497cf1e23a63513e30))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/approval-rules/{rule_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/drafts/{draft_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/nodes/{node_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/product-draft`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}` and 65 more ([dc3c63a](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/dc3c63a1a5a90117db3667497cf1e23a63513e30))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/config`, `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`, `GET /api/v1/organizations/{organization_id}/requests/mine`, `GET /api/v1/organizations/{organization_id}/requests/register` and 73 more ([dc3c63a](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/dc3c63a1a5a90117db3667497cf1e23a63513e30))
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#62](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/62)) ([dc3c63a](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/dc3c63a1a5a90117db3667497cf1e23a63513e30))
+
 ## [0.14.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.13.1...rust/v0.14.0) (2026-12-08)
 
 
