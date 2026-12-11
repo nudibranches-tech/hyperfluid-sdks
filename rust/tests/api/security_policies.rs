@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"policies":[{"policy":"hfctl_device_login","value":{"type":"bool","value":true}}]}"#,
+        r#"{"policies":[{"policy":"allowed_images_org_additions","value":{"type":"bool","value":true}}]}"#,
     );
     client
         .security_policies()

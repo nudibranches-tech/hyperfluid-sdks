@@ -6,7 +6,7 @@ async fn list_org_features() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"features":[{"available":false,"enabled":false,"feature":"source_control_enabled","requestable":true}]}"#,
+        r#"{"features":[{"available":false,"enabled":false,"feature":"kv_cache_enabled","requestable":true}]}"#,
     );
     client
         .organization_features()

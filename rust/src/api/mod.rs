@@ -293,6 +293,12 @@ mod token_usage_timeseries;
 mod trino_connectors;
 mod unified_catalog;
 mod user_attributes;
+mod user_pools;
+mod user_pools_clients;
+mod user_pools_organizations;
+mod user_pools_organizations_invitations;
+mod user_pools_organizations_members;
+mod user_pools_users;
 mod verify_signup_request;
 mod virtual_desktops;
 mod virtual_machine_users;
@@ -762,6 +768,14 @@ pub use self::{
     trino_connectors::TrinoConnectors,
     unified_catalog::{UnifiedCatalog, UnifiedCatalogRetrieveOptions},
     user_attributes::UserAttributes,
+    user_pools::{UserPools, UserPoolsListActivityOptions},
+    user_pools_clients::UserPoolsClients,
+    user_pools_organizations::{UserPoolsOrganizations, UserPoolsOrganizationsListOptions},
+    user_pools_organizations_invitations::UserPoolsOrganizationsInvitations,
+    user_pools_organizations_members::{
+        UserPoolsOrganizationsMembers, UserPoolsOrganizationsMembersListOptions,
+    },
+    user_pools_users::{UserPoolsUsers, UserPoolsUsersListOptions},
     verify_signup_request::VerifySignupRequest,
     virtual_desktops::VirtualDesktops,
     virtual_machine_users::{

@@ -1,6 +1,6 @@
 // this file is @generated
 use super::{
-    autoscaling_spec::AutoscalingSpec, bucket_ref_input::BucketRefInput,
+    auth_spec::AuthSpec, autoscaling_spec::AutoscalingSpec, bucket_ref_input::BucketRefInput,
     container_app_metrics::ContainerAppMetrics, container_app_port_input::ContainerAppPortInput,
     cron_job_input::CronJobInput, custom_domain_input::CustomDomainInput,
     custom_resource_input::CustomResourceInput, env_var_input::EnvVarInput,
@@ -21,12 +21,17 @@ pub struct PatchContainerAppCrdRequestBody {
     /// a non-empty array replaces it.
     pub args: Option<Option<Vec<String>>>,
 
+    pub auth: Option<Option<AuthSpec>>,
+
     pub autoscaling: Option<Option<AutoscalingSpec>>,
 
     /// Env vars resolved from a bucket of the organization. PATCH semantics:
     /// `null` (omit) leaves the bucket-sourced entries alone; an array (empty
     /// included) replaces them all. Admitted like the create's `bucket_refs`.
     pub bucket_refs: Option<Option<Vec<BucketRefInput>>>,
+
+    /// When `true`, turns sign-in off. Mutually exclusive with `auth`.
+    pub clear_auth: Option<Option<bool>>,
 
     /// When `true`, removes the autoscaling: the app runs `replicas` again.
     /// Mutually exclusive with `autoscaling`.
@@ -184,8 +189,10 @@ impl PatchContainerAppCrdRequestBody {
         Self {
             alert_on_sync_failure: None,
             args: None,
+            auth: None,
             autoscaling: None,
             bucket_refs: None,
+            clear_auth: None,
             clear_autoscaling: None,
             clear_cron_job: None,
             clear_health_check: None,
@@ -251,6 +258,13 @@ impl PatchContainerAppCrdRequestBody {
         self
     }
 
+    /// Sets `auth`.
+    #[must_use]
+    pub fn auth(mut self, auth: impl Into<AuthSpec>) -> Self {
+        self.auth = Some(Some(auth.into()));
+        self
+    }
+
     /// Sets `autoscaling`.
     #[must_use]
     pub fn autoscaling(mut self, autoscaling: impl Into<AutoscalingSpec>) -> Self {
@@ -269,6 +283,20 @@ impl PatchContainerAppCrdRequestBody {
     #[must_use]
     pub fn clear_bucket_refs(mut self) -> Self {
         self.bucket_refs = Some(None);
+        self
+    }
+
+    /// Sets `clear_auth`.
+    #[must_use]
+    pub fn clear_auth(mut self, clear_auth: impl Into<bool>) -> Self {
+        self.clear_auth = Some(Some(clear_auth.into()));
+        self
+    }
+
+    /// Sends `clear_auth` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_clear_auth(mut self) -> Self {
+        self.clear_auth = Some(None);
         self
     }
 
@@ -726,80 +754,84 @@ impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("alert_on_sync_failure")?;
         let field_1 = fields.nullable("args")?;
-        let field_2 = fields.nullable("autoscaling")?;
-        let field_3 = fields.nullable("bucket_refs")?;
-        let field_4 = fields.nullable("clear_autoscaling")?;
-        let field_5 = fields.nullable("clear_cron_job")?;
-        let field_6 = fields.nullable("clear_health_check")?;
-        let field_7 = fields.nullable("clear_metrics")?;
-        let field_8 = fields.nullable("command")?;
-        let field_9 = fields.nullable("confirm_volume_deletion")?;
-        let field_10 = fields.nullable("cron_job")?;
-        let field_11 = fields.nullable("custom_domains")?;
-        let field_12 = fields.nullable("custom_resources")?;
-        let field_13 = fields.nullable("enabled")?;
-        let field_14 = fields.nullable("env")?;
-        let field_15 = fields.nullable("expose_to_internet")?;
-        let field_16 = fields.nullable("file_mounts")?;
-        let field_17 = fields.nullable("health_check_path")?;
-        let field_18 = fields.nullable("health_check_port")?;
-        let field_19 = fields.nullable("image_digest")?;
-        let field_20 = fields.nullable("image_pull_secrets")?;
-        let field_21 = fields.nullable("image_repository")?;
-        let field_22 = fields.nullable("image_source")?;
-        let field_23 = fields.nullable("image_tag")?;
-        let field_24 = fields.nullable("init_containers")?;
-        let field_25 = fields.nullable("metrics")?;
-        let field_26 = fields.nullable("persistence")?;
-        let field_27 = fields.nullable("placement")?;
-        let field_28 = fields.nullable("port")?;
-        let field_29 = fields.nullable("port_forward")?;
-        let field_30 = fields.nullable("ports")?;
-        let field_31 = fields.nullable("replicas")?;
-        let field_32 = fields.nullable("resource_mode")?;
-        let field_33 = fields.nullable("resource_tier")?;
-        let field_34 = fields.nullable("resource_version")?;
-        let field_35 = fields.nullable("secret_refs")?;
-        let field_36 = fields.nullable("volume_backup")?;
+        let field_2 = fields.nullable("auth")?;
+        let field_3 = fields.nullable("autoscaling")?;
+        let field_4 = fields.nullable("bucket_refs")?;
+        let field_5 = fields.nullable("clear_auth")?;
+        let field_6 = fields.nullable("clear_autoscaling")?;
+        let field_7 = fields.nullable("clear_cron_job")?;
+        let field_8 = fields.nullable("clear_health_check")?;
+        let field_9 = fields.nullable("clear_metrics")?;
+        let field_10 = fields.nullable("command")?;
+        let field_11 = fields.nullable("confirm_volume_deletion")?;
+        let field_12 = fields.nullable("cron_job")?;
+        let field_13 = fields.nullable("custom_domains")?;
+        let field_14 = fields.nullable("custom_resources")?;
+        let field_15 = fields.nullable("enabled")?;
+        let field_16 = fields.nullable("env")?;
+        let field_17 = fields.nullable("expose_to_internet")?;
+        let field_18 = fields.nullable("file_mounts")?;
+        let field_19 = fields.nullable("health_check_path")?;
+        let field_20 = fields.nullable("health_check_port")?;
+        let field_21 = fields.nullable("image_digest")?;
+        let field_22 = fields.nullable("image_pull_secrets")?;
+        let field_23 = fields.nullable("image_repository")?;
+        let field_24 = fields.nullable("image_source")?;
+        let field_25 = fields.nullable("image_tag")?;
+        let field_26 = fields.nullable("init_containers")?;
+        let field_27 = fields.nullable("metrics")?;
+        let field_28 = fields.nullable("persistence")?;
+        let field_29 = fields.nullable("placement")?;
+        let field_30 = fields.nullable("port")?;
+        let field_31 = fields.nullable("port_forward")?;
+        let field_32 = fields.nullable("ports")?;
+        let field_33 = fields.nullable("replicas")?;
+        let field_34 = fields.nullable("resource_mode")?;
+        let field_35 = fields.nullable("resource_tier")?;
+        let field_36 = fields.nullable("resource_version")?;
+        let field_37 = fields.nullable("secret_refs")?;
+        let field_38 = fields.nullable("volume_backup")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
             args: field_1,
-            autoscaling: field_2,
-            bucket_refs: field_3,
-            clear_autoscaling: field_4,
-            clear_cron_job: field_5,
-            clear_health_check: field_6,
-            clear_metrics: field_7,
-            command: field_8,
-            confirm_volume_deletion: field_9,
-            cron_job: field_10,
-            custom_domains: field_11,
-            custom_resources: field_12,
-            enabled: field_13,
-            env: field_14,
-            expose_to_internet: field_15,
-            file_mounts: field_16,
-            health_check_path: field_17,
-            health_check_port: field_18,
-            image_digest: field_19,
-            image_pull_secrets: field_20,
-            image_repository: field_21,
-            image_source: field_22,
-            image_tag: field_23,
-            init_containers: field_24,
-            metrics: field_25,
-            persistence: field_26,
-            placement: field_27,
-            port: field_28,
-            port_forward: field_29,
-            ports: field_30,
-            replicas: field_31,
-            resource_mode: field_32,
-            resource_tier: field_33,
-            resource_version: field_34,
-            secret_refs: field_35,
-            volume_backup: field_36,
+            auth: field_2,
+            autoscaling: field_3,
+            bucket_refs: field_4,
+            clear_auth: field_5,
+            clear_autoscaling: field_6,
+            clear_cron_job: field_7,
+            clear_health_check: field_8,
+            clear_metrics: field_9,
+            command: field_10,
+            confirm_volume_deletion: field_11,
+            cron_job: field_12,
+            custom_domains: field_13,
+            custom_resources: field_14,
+            enabled: field_15,
+            env: field_16,
+            expose_to_internet: field_17,
+            file_mounts: field_18,
+            health_check_path: field_19,
+            health_check_port: field_20,
+            image_digest: field_21,
+            image_pull_secrets: field_22,
+            image_repository: field_23,
+            image_source: field_24,
+            image_tag: field_25,
+            init_containers: field_26,
+            metrics: field_27,
+            persistence: field_28,
+            placement: field_29,
+            port: field_30,
+            port_forward: field_31,
+            ports: field_32,
+            replicas: field_33,
+            resource_mode: field_34,
+            resource_tier: field_35,
+            resource_version: field_36,
+            secret_refs: field_37,
+            volume_backup: field_38,
             extra: rest,
         })
     }
@@ -812,8 +844,10 @@ impl crate::models::codec::Encode for PatchContainerAppCrdRequestBody {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "alert_on_sync_failure", &self.alert_on_sync_failure)?;
         crate::models::codec::put_some(out, "args", &self.args)?;
+        crate::models::codec::put_some(out, "auth", &self.auth)?;
         crate::models::codec::put_some(out, "autoscaling", &self.autoscaling)?;
         crate::models::codec::put_some(out, "bucket_refs", &self.bucket_refs)?;
+        crate::models::codec::put_some(out, "clear_auth", &self.clear_auth)?;
         crate::models::codec::put_some(out, "clear_autoscaling", &self.clear_autoscaling)?;
         crate::models::codec::put_some(out, "clear_cron_job", &self.clear_cron_job)?;
         crate::models::codec::put_some(out, "clear_health_check", &self.clear_health_check)?;

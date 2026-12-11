@@ -1,7 +1,8 @@
 // this file is @generated
 use super::{
-    autoscaling_spec::AutoscalingSpec, bucket_ref_spec_response::BucketRefSpecResponse,
-    container_app_metrics::ContainerAppMetrics,
+    auth_spec::AuthSpec, autoscaling_spec::AutoscalingSpec,
+    bucket_ref_spec_response::BucketRefSpecResponse,
+    container_app_auth_status::ContainerAppAuthStatus, container_app_metrics::ContainerAppMetrics,
     container_app_port_response::ContainerAppPortResponse, cron_job_response::CronJobResponse,
     custom_domain_response::CustomDomainResponse, env_var_spec_response::EnvVarSpecResponse,
     file_mount_response::FileMountResponse, image_source::ImageSource,
@@ -20,6 +21,10 @@ pub struct ContainerAppCrdSpecResponse {
 
     /// Main container arguments override. Empty = the image's CMD.
     pub args: Option<Vec<String>>,
+
+    pub auth: Option<AuthSpec>,
+
+    pub auth_status: Option<ContainerAppAuthStatus>,
 
     pub autoscaling: Option<AutoscalingSpec>,
 
@@ -213,6 +218,8 @@ impl ContainerAppCrdSpecResponse {
         Self {
             alert_on_sync_failure: None,
             args: None,
+            auth: None,
+            auth_status: None,
             autoscaling: None,
             bonus_cpu_millis: None,
             bucket_refs,
@@ -265,94 +272,98 @@ impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("alert_on_sync_failure")?;
         let field_1 = fields.optional("args")?;
-        let field_2 = fields.optional("autoscaling")?;
-        let field_3 = fields.optional("bonus_cpu_millis")?;
-        let field_4 = fields.required("bucket_refs")?;
-        let field_5 = fields.optional("command")?;
-        let field_6 = fields.optional("cpu_limit")?;
-        let field_7 = fields.optional("cpu_request")?;
-        let field_8 = fields.optional("cron_job")?;
-        let field_9 = fields.required("custom_domains")?;
-        let field_10 = fields.required("enabled")?;
-        let field_11 = fields.optional("entitlement_cpu_millis")?;
-        let field_12 = fields.required("env")?;
-        let field_13 = fields.required("expose_to_internet")?;
-        let field_14 = fields.required("file_mounts")?;
-        let field_15 = fields.optional("health_check_path")?;
-        let field_16 = fields.optional("health_check_port")?;
-        let field_17 = fields.optional("image_digest")?;
-        let field_18 = fields.required("image_pull_secrets")?;
-        let field_19 = fields.required("image_repository")?;
-        let field_20 = fields.optional("image_source")?;
-        let field_21 = fields.optional("image_source_status")?;
-        let field_22 = fields.required("image_tag")?;
-        let field_23 = fields.optional("init_containers")?;
-        let field_24 = fields.optional("memory_limit")?;
-        let field_25 = fields.optional("memory_limit_bytes")?;
-        let field_26 = fields.optional("memory_request")?;
-        let field_27 = fields.optional("memory_request_bytes")?;
-        let field_28 = fields.optional("metrics")?;
-        let field_29 = fields.required("persistence")?;
-        let field_30 = fields.optional("placement_group")?;
-        let field_31 = fields.optional("port")?;
-        let field_32 = fields.optional("port_forward")?;
-        let field_33 = fields.optional("port_forward_allowed")?;
-        let field_34 = fields.required("ports")?;
-        let field_35 = fields.required("replicas")?;
-        let field_36 = fields.required("resource_mode")?;
-        let field_37 = fields.optional("resource_tier")?;
-        let field_38 = fields.required("resource_version")?;
-        let field_39 = fields.optional("rightsizing")?;
-        let field_40 = fields.required("secret_refs")?;
-        let field_41 = fields.required("tag_is_floating")?;
-        let field_42 = fields.optional("volume_backup_enabled")?;
-        let field_43 = fields.optional("volume_backup_target")?;
+        let field_2 = fields.optional("auth")?;
+        let field_3 = fields.optional("auth_status")?;
+        let field_4 = fields.optional("autoscaling")?;
+        let field_5 = fields.optional("bonus_cpu_millis")?;
+        let field_6 = fields.required("bucket_refs")?;
+        let field_7 = fields.optional("command")?;
+        let field_8 = fields.optional("cpu_limit")?;
+        let field_9 = fields.optional("cpu_request")?;
+        let field_10 = fields.optional("cron_job")?;
+        let field_11 = fields.required("custom_domains")?;
+        let field_12 = fields.required("enabled")?;
+        let field_13 = fields.optional("entitlement_cpu_millis")?;
+        let field_14 = fields.required("env")?;
+        let field_15 = fields.required("expose_to_internet")?;
+        let field_16 = fields.required("file_mounts")?;
+        let field_17 = fields.optional("health_check_path")?;
+        let field_18 = fields.optional("health_check_port")?;
+        let field_19 = fields.optional("image_digest")?;
+        let field_20 = fields.required("image_pull_secrets")?;
+        let field_21 = fields.required("image_repository")?;
+        let field_22 = fields.optional("image_source")?;
+        let field_23 = fields.optional("image_source_status")?;
+        let field_24 = fields.required("image_tag")?;
+        let field_25 = fields.optional("init_containers")?;
+        let field_26 = fields.optional("memory_limit")?;
+        let field_27 = fields.optional("memory_limit_bytes")?;
+        let field_28 = fields.optional("memory_request")?;
+        let field_29 = fields.optional("memory_request_bytes")?;
+        let field_30 = fields.optional("metrics")?;
+        let field_31 = fields.required("persistence")?;
+        let field_32 = fields.optional("placement_group")?;
+        let field_33 = fields.optional("port")?;
+        let field_34 = fields.optional("port_forward")?;
+        let field_35 = fields.optional("port_forward_allowed")?;
+        let field_36 = fields.required("ports")?;
+        let field_37 = fields.required("replicas")?;
+        let field_38 = fields.required("resource_mode")?;
+        let field_39 = fields.optional("resource_tier")?;
+        let field_40 = fields.required("resource_version")?;
+        let field_41 = fields.optional("rightsizing")?;
+        let field_42 = fields.required("secret_refs")?;
+        let field_43 = fields.required("tag_is_floating")?;
+        let field_44 = fields.optional("volume_backup_enabled")?;
+        let field_45 = fields.optional("volume_backup_target")?;
         let rest = fields.rest()?;
         Ok(Self {
             alert_on_sync_failure: field_0,
             args: field_1,
-            autoscaling: field_2,
-            bonus_cpu_millis: field_3,
-            bucket_refs: field_4,
-            command: field_5,
-            cpu_limit: field_6,
-            cpu_request: field_7,
-            cron_job: field_8,
-            custom_domains: field_9,
-            enabled: field_10,
-            entitlement_cpu_millis: field_11,
-            env: field_12,
-            expose_to_internet: field_13,
-            file_mounts: field_14,
-            health_check_path: field_15,
-            health_check_port: field_16,
-            image_digest: field_17,
-            image_pull_secrets: field_18,
-            image_repository: field_19,
-            image_source: field_20,
-            image_source_status: field_21,
-            image_tag: field_22,
-            init_containers: field_23,
-            memory_limit: field_24,
-            memory_limit_bytes: field_25,
-            memory_request: field_26,
-            memory_request_bytes: field_27,
-            metrics: field_28,
-            persistence: field_29,
-            placement_group: field_30,
-            port: field_31,
-            port_forward: field_32,
-            port_forward_allowed: field_33,
-            ports: field_34,
-            replicas: field_35,
-            resource_mode: field_36,
-            resource_tier: field_37,
-            resource_version: field_38,
-            rightsizing: field_39,
-            secret_refs: field_40,
-            tag_is_floating: field_41,
-            volume_backup_enabled: field_42,
-            volume_backup_target: field_43,
+            auth: field_2,
+            auth_status: field_3,
+            autoscaling: field_4,
+            bonus_cpu_millis: field_5,
+            bucket_refs: field_6,
+            command: field_7,
+            cpu_limit: field_8,
+            cpu_request: field_9,
+            cron_job: field_10,
+            custom_domains: field_11,
+            enabled: field_12,
+            entitlement_cpu_millis: field_13,
+            env: field_14,
+            expose_to_internet: field_15,
+            file_mounts: field_16,
+            health_check_path: field_17,
+            health_check_port: field_18,
+            image_digest: field_19,
+            image_pull_secrets: field_20,
+            image_repository: field_21,
+            image_source: field_22,
+            image_source_status: field_23,
+            image_tag: field_24,
+            init_containers: field_25,
+            memory_limit: field_26,
+            memory_limit_bytes: field_27,
+            memory_request: field_28,
+            memory_request_bytes: field_29,
+            metrics: field_30,
+            persistence: field_31,
+            placement_group: field_32,
+            port: field_33,
+            port_forward: field_34,
+            port_forward_allowed: field_35,
+            ports: field_36,
+            replicas: field_37,
+            resource_mode: field_38,
+            resource_tier: field_39,
+            resource_version: field_40,
+            rightsizing: field_41,
+            secret_refs: field_42,
+            tag_is_floating: field_43,
+            volume_backup_enabled: field_44,
+            volume_backup_target: field_45,
             extra: rest,
         })
     }
@@ -365,6 +376,8 @@ impl crate::models::codec::Encode for ContainerAppCrdSpecResponse {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "alert_on_sync_failure", &self.alert_on_sync_failure)?;
         crate::models::codec::put_some(out, "args", &self.args)?;
+        crate::models::codec::put_some(out, "auth", &self.auth)?;
+        crate::models::codec::put_some(out, "auth_status", &self.auth_status)?;
         crate::models::codec::put_some(out, "autoscaling", &self.autoscaling)?;
         crate::models::codec::put_some(out, "bonus_cpu_millis", &self.bonus_cpu_millis)?;
         out.put("bucket_refs", &self.bucket_refs)?;

@@ -1019,6 +1019,12 @@ impl Hyperfluid {
         super::UserAttributes::new(self.cfg.clone())
     }
 
+    /// The user pools API.
+    #[must_use]
+    pub fn user_pools(&self) -> super::UserPools {
+        super::UserPools::new(self.cfg.clone())
+    }
+
     /// The verify signup request API.
     #[must_use]
     pub fn verify_signup_request(&self) -> super::VerifySignupRequest {
