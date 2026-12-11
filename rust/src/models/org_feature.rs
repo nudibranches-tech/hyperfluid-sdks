@@ -48,6 +48,7 @@ pub enum OrgFeature {
     TranscriptionModelsEnabled,
     ArgocdEnabled,
     YggdrasilEnabled,
+    UserPoolsEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -91,6 +92,7 @@ impl OrgFeature {
             Self::TranscriptionModelsEnabled => "transcription_models_enabled",
             Self::ArgocdEnabled => "argocd_enabled",
             Self::YggdrasilEnabled => "yggdrasil_enabled",
+            Self::UserPoolsEnabled => "user_pools_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -133,6 +135,7 @@ impl From<&str> for OrgFeature {
             "transcription_models_enabled" => Self::TranscriptionModelsEnabled,
             "argocd_enabled" => Self::ArgocdEnabled,
             "yggdrasil_enabled" => Self::YggdrasilEnabled,
+            "user_pools_enabled" => Self::UserPoolsEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }
