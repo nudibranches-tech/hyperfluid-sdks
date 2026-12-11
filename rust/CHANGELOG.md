@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.15.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.15.0...rust/v0.15.1) (2026-12-11)
+
+
+### Features
+
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/connection`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/invitations/{invitation_id}` and 29 more ([6d090bd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/6d090bd89d6e4836c826bbf28d1e24b8d516a2bb))
+* **api:** update `GET /api/v1/config`, `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`, `GET /api/v1/organizations/{organization_id}/requests/mine`, `GET /api/v1/organizations/{organization_id}/requests/register`, `GET /api/v1/organizations/{organization_id}/requests/to-review` and 17 more ([6d090bd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/6d090bd89d6e4836c826bbf28d1e24b8d516a2bb))
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)) ([6d090bd](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/6d090bd89d6e4836c826bbf28d1e24b8d516a2bb))
+
 ## [0.15.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.14.0...rust/v0.15.0) (2026-12-09)
 
 
