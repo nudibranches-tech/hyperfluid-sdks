@@ -41784,6 +41784,2407 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pool-policy": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "get_user_pool_policy",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What the organization's rules allow a pool to be",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolPolicy"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "list_user_pools",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The environment's user pools",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserPoolView"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or user pools are off for the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "create_user_pool",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserPoolRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created; the operator provisions it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or refused by the organization's security rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A pool with this name exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "get_user_pool",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The pool",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "update_user_pool",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPoolSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The custom domain cannot change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or refused by the organization's security rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "delete_user_pool",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted; users are kept 30 days"
+          },
+          "409": {
+            "description": "The pool still has clients",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/activity": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_list_activity",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent authentication events, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PoolActivityEvent"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "list_user_pool_clients",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The pool's clients",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserPoolClientView"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "create_user_pool_client",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserPoolClientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created; the operator registers it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolClientView"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A client with this name exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}": {
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "delete_user_pool_client",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "409": {
+            "description": "Owned by a container app",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "update_user_pool_client",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserPoolClientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated; the client ID and secret are kept",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolClientView"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A container app owns the client",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}/credentials": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "get_user_pool_client_credentials",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The client's id, secret and issuer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPoolClientCredentials"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not registered yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}/rotate-secret": {
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "rotate_user_pool_client_secret",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "client_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The operator issues a new secret; the old one stops working"
+          },
+          "409": {
+            "description": "A container app owns the client, or it has no secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_list_organizations",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Customer organizations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_CustomerOrganization"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_create_organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOrganization"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_get_organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOrganization"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_delete_organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_update_organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerOrganizationUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOrganization"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/connection": {
+      "put": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_set_connection",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationConnectionSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The organization, with its connection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOrganization"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Refused by the organization's security rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_delete_connection",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization, without a connection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOrganization"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/domains/{domain}/verify": {
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_verify_domain",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOrganization"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The TXT record is not published yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/invitations": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_list_invitations",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pending invitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Invitation"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_create_invitation",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Invitation sent"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/invitations/{invitation_id}": {
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_delete_invitation",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Revoked"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/members": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_list_members",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Member"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_add_member",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberAdd"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Added"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/members/{user_id}": {
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_remove_member",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/members/{user_id}/roles": {
+      "put": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_set_member_roles",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberRoles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Roles set"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/summary": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_get_summary",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Users, monthly active users and recent sign-ins",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolSummary"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users": {
+      "get": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_list_users",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The pool's users",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_PoolUser"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_invite_user",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserInvite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Created; an email asks them to verify their address and set a password",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolUser"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The address already has an account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The pool sent too many invitations in the last hour",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users/{user_id}": {
+      "delete": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_delete_user",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_update_user",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolUser"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/users/{user_id}/password-reset": {
+      "post": {
+        "tags": [
+          "UserPools"
+        ],
+        "operationId": "user_pool_reset_password",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pool_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "A reset email was sent"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops": {
       "get": {
         "tags": [
@@ -93534,6 +95935,55 @@
           "sftp"
         ]
       },
+      "AuthProvider": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "A `UserPool` of the app's harbor, by name.",
+            "required": [
+              "userPool"
+            ],
+            "properties": {
+              "userPool": {
+                "type": "string",
+                "description": "A `UserPool` of the app's harbor, by name."
+              }
+            }
+          }
+        ],
+        "description": "Identity provider of a container app's sign-in."
+      },
+      "AuthSpec": {
+        "type": "object",
+        "description": "OIDC authentication for a container app.\n\nWhen present and `enabled`, the operator provisions an OIDC client in the\nharbor's organization realm and injects its configuration into the pod as\nenvironment variables (`OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_SCOPES`,\nand — for `Confidential` clients — `OIDC_CLIENT_SECRET`). The container is\nresponsible for performing the OIDC flow itself against that config.\n\nThe provisioned client is deleted when the app is removed or when `enabled`\nflips to false.",
+        "properties": {
+          "callbackPaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths the identity provider may redirect back to, on each of the app's\nhostnames (e.g. `/auth/callback`). Empty = any path on the app's own\nhostnames."
+          },
+          "clientKind": {
+            "$ref": "#/components/schemas/OidcClientKind"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the operator provisions an OIDC client for this app."
+          },
+          "extraRedirectUris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Absolute redirect URIs accepted on top of the app's hostnames, e.g. a\nlocal development callback."
+          },
+          "provider": {
+            "$ref": "#/components/schemas/AuthProvider",
+            "nullable": true
+          }
+        }
+      },
       "AuthorizePreviewResponse": {
         "type": "object",
         "description": "What the caller must do next to hold a usable preview capability.",
@@ -94432,6 +96882,16 @@
           "current": {
             "type": "string",
             "description": "The currently checked-out branch."
+          }
+        }
+      },
+      "BrandingSpec": {
+        "type": "object",
+        "properties": {
+          "accentColor": {
+            "type": "string",
+            "description": "`#rrggbb`. Absent = platform default.",
+            "nullable": true
           }
         }
       },
@@ -99557,6 +102017,17 @@
           }
         }
       },
+      "ConnectionPreset": {
+        "type": "string",
+        "enum": [
+          "Google",
+          "Microsoft",
+          "Apple",
+          "GitHub",
+          "HyperfluidOrganization",
+          "Oidc"
+        ]
+      },
       "ConnectorDescriptorResponse": {
         "type": "object",
         "description": "Static description of one opendata connector: slug, human title, a one-line\nsummary, catalog facets (category + region), and the JSON Schema of the\nconnector's params used to drive the dynamic UI form.",
@@ -99689,6 +102160,7 @@
           "source_control_enabled",
           "ai_gateway_enabled",
           "rabbitmq_enabled",
+          "user_pools_enabled",
           "red_team_enabled",
           "helm_conversion_enabled",
           "sftp_enabled",
@@ -99739,6 +102211,29 @@
           "unresolved"
         ]
       },
+      "ContainerAppAuthStatus": {
+        "type": "object",
+        "description": "Records the OIDC client the operator provisioned for a container app.",
+        "required": [
+          "clientId",
+          "realm"
+        ],
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "description": "`client_id` of the Keycloak client this app uses: `ca_<harbor>_<app>`, or a\nrecorded `ca-<app>`, kept while no older app of another harbor records it."
+          },
+          "realm": {
+            "type": "string",
+            "description": "Organization realm the client lives in, or the pool id when the app\nsigns in through a user pool."
+          },
+          "userPool": {
+            "type": "string",
+            "description": "The `UserPool` the app signs in through; absent for the organization\nrealm. Its client is the app's owned `UserPoolClient`, not a Keycloak\nclient of the platform.",
+            "nullable": true
+          }
+        }
+      },
       "ContainerAppCrdSpecResponse": {
         "type": "object",
         "required": [
@@ -99771,6 +102266,14 @@
               "type": "string"
             },
             "description": "Main container arguments override. Empty = the image's CMD."
+          },
+          "auth": {
+            "$ref": "#/components/schemas/AuthSpec",
+            "nullable": true
+          },
+          "auth_status": {
+            "$ref": "#/components/schemas/ContainerAppAuthStatus",
+            "nullable": true
           },
           "autoscaling": {
             "$ref": "#/components/schemas/AutoscalingSpec",
@@ -105138,6 +107641,59 @@
           }
         }
       },
+      "CreateUserPoolClientRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/UserPoolClientKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "native": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "post_logout_redirect_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "redirect_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CreateUserPoolRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "spec"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Kubernetes name of the pool: lowercase letters, digits and dashes, at most 40."
+          },
+          "spec": {
+            "$ref": "#/components/schemas/UserPoolSpec"
+          }
+        }
+      },
       "CreateVirtualMachineCrdRequestBody": {
         "type": "object",
         "required": [
@@ -106095,6 +108651,66 @@
             "type": "integer",
             "format": "int64",
             "description": "Memory, in MiB. Bounded by\n[`CUSTOM_MEMORY_MIB_MIN`]..=[`CUSTOM_MEMORY_MIB_MAX`]. Request and\nlimit are both set to this value — memory never gets a burst ceiling,\nthe same rule every tier follows."
+          }
+        }
+      },
+      "CustomerOrganization": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "domains",
+          "members",
+          "policies"
+        ],
+        "properties": {
+          "connection": {
+            "$ref": "#/components/schemas/OrganizationConnection",
+            "nullable": true
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationDomain"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "members": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "policies": {
+            "$ref": "#/components/schemas/OrganizationPolicies"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomerOrganizationUpdate": {
+        "type": "object",
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "policies": {
+            "$ref": "#/components/schemas/OrganizationPolicies",
+            "nullable": true
           }
         }
       },
@@ -120094,6 +122710,55 @@
           }
         }
       },
+      "Invitation": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "roles",
+          "status"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds since the epoch.",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "InvitationCreate": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "InvitationDelivery": {
         "type": "string",
         "description": "How an invitation's token reaches the invitee.",
@@ -124126,6 +126791,74 @@
           "gold"
         ]
       },
+      "Member": {
+        "type": "object",
+        "required": [
+          "user_id",
+          "roles",
+          "connections"
+        ],
+        "properties": {
+          "connections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "first_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "user_id": {
+            "type": "string"
+          }
+        }
+      },
+      "MemberAdd": {
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "user_id": {
+            "type": "string"
+          }
+        }
+      },
+      "MemberRoles": {
+        "type": "object",
+        "required": [
+          "roles"
+        ],
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "MessageAttachment": {
         "type": "object",
         "description": "One image attached to a user turn. The BFF re-encodes it as the `data:`\nURL `file` part opencode expects — verified on opencode 1.18.18: a\n`{ type: \"file\", mime, filename, url: \"data:<mime>;base64,…\" }` part is\naccepted on `/session/{id}/message`, stored verbatim in the message list,\nand handed to the model as an image.",
@@ -124474,6 +127207,23 @@
           "7d",
           "30d"
         ]
+      },
+      "MfaMode": {
+        "type": "string",
+        "enum": [
+          "Off",
+          "Optional",
+          "Required"
+        ]
+      },
+      "MfaSpec": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/MfaMode",
+            "nullable": true
+          }
+        }
       },
       "MigrationFile": {
         "type": "object",
@@ -127306,6 +130056,14 @@
           }
         }
       },
+      "OidcClientKind": {
+        "type": "string",
+        "description": "OIDC client kind for a container app's auth integration.",
+        "enum": [
+          "Confidential",
+          "Public"
+        ]
+      },
       "OntologyProposal": {
         "type": "object",
         "description": "The full AI-proposed semantic model, returned by `generate` and the\nrequest body `apply` persists (after the user has reviewed/edited it).",
@@ -127800,7 +130558,8 @@
           "virtual_desktops_enabled",
           "transcription_models_enabled",
           "argocd_enabled",
-          "yggdrasil_enabled"
+          "yggdrasil_enabled",
+          "user_pools_enabled"
         ]
       },
       "OrgFeatureState": {
@@ -128143,6 +130902,105 @@
           }
         }
       },
+      "OrganizationConnection": {
+        "type": "object",
+        "required": [
+          "display_name",
+          "preset",
+          "client_id"
+        ],
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "issuer_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "preset": {
+            "$ref": "#/components/schemas/ConnectionPreset"
+          }
+        }
+      },
+      "OrganizationConnectionSpec": {
+        "type": "object",
+        "required": [
+          "display_name",
+          "preset",
+          "client_id",
+          "client_secret"
+        ],
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "client_secret": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "issuer_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "preset": {
+            "$ref": "#/components/schemas/ConnectionPreset"
+          },
+          "scopes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "OrganizationCreate": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
+      "OrganizationDomain": {
+        "type": "object",
+        "required": [
+          "name",
+          "verified",
+          "verification_record_name",
+          "verification_record_value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "verification_record_name": {
+            "type": "string",
+            "description": "DNS TXT record proving the domain: name and value to publish."
+          },
+          "verification_record_value": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
       "OrganizationInvitation": {
         "type": "object",
         "description": "An invitation row as returned to API callers.\n\nThe token itself is deliberately absent: only its SHA-256 hash is persisted\n(`token_hash`), and the raw token only ever leaves the console once, by\nemail or in the response that generated a link. This keeps the\norg-viewer-gated list endpoint from ever exposing a usable token.",
@@ -128295,6 +131153,22 @@
           }
         }
       },
+      "OrganizationPolicies": {
+        "type": "object",
+        "required": [
+          "sso_required",
+          "mfa_required"
+        ],
+        "properties": {
+          "mfa_required": {
+            "type": "boolean"
+          },
+          "sso_required": {
+            "type": "boolean",
+            "description": "Members at the organization's verified domains must use its connection."
+          }
+        }
+      },
       "OrganizationPolicy": {
         "type": "object",
         "description": "An org-global authorization guardrail (the restrictive counterpart to a\nper-principal [`Grant`]). For any request matching `(action, resource)`,\naccess is denied unless every requirement holds — evaluated for *all*\nprincipals, ANDed into the decision after the identity allow/deny pass.",
@@ -128414,6 +131288,24 @@
           }
         }
       },
+      "OrganizationsSpec": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Roles a member can hold in an organization."
+          }
+        }
+      },
       "OriginSource": {
         "type": "string",
         "description": "Where a proposal was read.",
@@ -128483,6 +131375,179 @@
           "width": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "Page_CustomerOrganization": {
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "slug",
+                "domains",
+                "members",
+                "policies"
+              ],
+              "properties": {
+                "connection": {
+                  "$ref": "#/components/schemas/OrganizationConnection",
+                  "nullable": true
+                },
+                "domains": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationDomain"
+                  }
+                },
+                "id": {
+                  "type": "string"
+                },
+                "members": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string"
+                },
+                "policies": {
+                  "$ref": "#/components/schemas/OrganizationPolicies"
+                },
+                "slug": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "Page_Member": {
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "user_id",
+                "roles",
+                "connections"
+              ],
+              "properties": {
+                "connections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "email": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "first_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "last_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "user_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "Page_PoolUser": {
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "enabled",
+                "email_verified",
+                "connections"
+              ],
+              "properties": {
+                "connections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Names of the connections the user signs in with, besides a password."
+                },
+                "created_at": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "Milliseconds since the epoch.",
+                  "nullable": true
+                },
+                "email": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "email_verified": {
+                  "type": "boolean"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "first_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "id": {
+                  "type": "string"
+                },
+                "last_name": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -128618,6 +131683,17 @@
           "walltime_max": {
             "type": "string",
             "description": "Maximum wall-clock time for a job (Slurm `MaxTime`, e.g. `\"04:00:00\"`).",
+            "nullable": true
+          }
+        }
+      },
+      "PasswordPolicySpec": {
+        "type": "object",
+        "properties": {
+          "minLength": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
             "nullable": true
           }
         }
@@ -128848,6 +131924,10 @@
             "description": "Main container arguments. PATCH semantics: `null` (omit) leaves the\ncurrent value alone; an empty array clears it back to the image's CMD;\na non-empty array replaces it.",
             "nullable": true
           },
+          "auth": {
+            "$ref": "#/components/schemas/AuthSpec",
+            "nullable": true
+          },
           "autoscaling": {
             "$ref": "#/components/schemas/AutoscalingSpec",
             "nullable": true
@@ -128858,6 +131938,11 @@
               "$ref": "#/components/schemas/BucketRefInput"
             },
             "description": "Env vars resolved from a bucket of the organization. PATCH semantics:\n`null` (omit) leaves the bucket-sourced entries alone; an array (empty\nincluded) replaces them all. Admitted like the create's `bucket_refs`.",
+            "nullable": true
+          },
+          "clear_auth": {
+            "type": "boolean",
+            "description": "When `true`, turns sign-in off. Mutually exclusive with `auth`.",
             "nullable": true
           },
           "clear_autoscaling": {
@@ -129715,6 +132800,11 @@
           "managed_postgresql_import:create",
           "managed_postgresql_import:read",
           "managed_postgresql_import:delete",
+          "user_pool:create",
+          "user_pool:read",
+          "user_pool:update",
+          "user_pool:delete",
+          "user_pool:manage_users",
           "virtual_machine:create",
           "virtual_machine:read",
           "virtual_machine:update",
@@ -131767,6 +134857,165 @@
           "read_only",
           "custom"
         ]
+      },
+      "PoolActivityEvent": {
+        "type": "object",
+        "required": [
+          "time",
+          "kind"
+        ],
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string"
+          },
+          "time": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Milliseconds since the epoch."
+          },
+          "user_id": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PoolConnectionSpec": {
+        "type": "object",
+        "required": [
+          "name",
+          "preset"
+        ],
+        "properties": {
+          "allowedGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`HyperfluidOrganization` only: groups allowed in. Empty = every member."
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Not used by `HyperfluidOrganization`, whose client the operator manages.",
+            "nullable": true
+          },
+          "clientSecretName": {
+            "type": "string",
+            "description": "Secret Manager secret of the organization holding the client secret,\nresolved by the operator like a container app's env secret reference.",
+            "nullable": true
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Label of the sign-in button. Absent = the preset's name.",
+            "nullable": true
+          },
+          "issuerUrl": {
+            "type": "string",
+            "description": "Required for `Oidc`; ignored by presets with a fixed issuer.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Stable identifier, part of the callback URL registered at the provider."
+          },
+          "preset": {
+            "$ref": "#/components/schemas/ConnectionPreset"
+          },
+          "scopes": {
+            "type": "string",
+            "description": "Space-separated scopes. Absent = the preset's scopes.",
+            "nullable": true
+          }
+        }
+      },
+      "PoolSummary": {
+        "type": "object",
+        "required": [
+          "users",
+          "monthly_active_users",
+          "sign_ins_24h",
+          "passkey_sign_ins_24h",
+          "failed_sign_ins_24h"
+        ],
+        "properties": {
+          "failed_sign_ins_24h": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "monthly_active_users": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "passkey_sign_ins_24h": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "sign_ins_24h": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "users": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "PoolUser": {
+        "type": "object",
+        "required": [
+          "id",
+          "enabled",
+          "email_verified",
+          "connections"
+        ],
+        "properties": {
+          "connections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the connections the user signs in with, besides a password."
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Milliseconds since the epoch.",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "email_verified": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "first_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true
+          }
+        }
       },
       "PortForwardEndReason": {
         "type": "string",
@@ -142247,6 +145496,10 @@
           "log_investigation_agent",
           "allowed_images",
           "allowed_images_org_additions",
+          "user_pools_open_sign_up",
+          "user_pools_without_mfa",
+          "user_pools_social_connections",
+          "user_pools_organization_connections",
           "hfctl_device_login"
         ]
       },
@@ -144833,6 +148086,30 @@
           "no_second_person": {
             "type": "boolean",
             "description": "Given under Solo: no second person was asked for."
+          }
+        }
+      },
+      "SignUpMode": {
+        "type": "string",
+        "enum": [
+          "Open",
+          "InviteOnly",
+          "Disabled"
+        ]
+      },
+      "SignUpSpec": {
+        "type": "object",
+        "properties": {
+          "allowedEmailDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only these email domains may sign up. Empty = any."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/SignUpMode",
+            "nullable": true
           }
         }
       },
@@ -147804,6 +151081,31 @@
           }
         }
       },
+      "TokenLifetimesSpec": {
+        "type": "object",
+        "properties": {
+          "accessTokenSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "sessionIdleSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "A session ends after this much inactivity.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "sessionMaxSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "A session ends after this long, active or not.",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
+      },
       "ToolErrorCode": {
         "type": "string",
         "description": "Why a step failed, as far as the model and the UI may know.\n\nThere is no `not_found`, `out_of_scope` or `forbidden`: they are one code,\n`unavailable`, so the agent cannot tell a missing id from a denied one\n(ADR-0080 H5). The detail stays in the server logs and the audit trail.",
@@ -150301,6 +153603,27 @@
           }
         }
       },
+      "UpdateUserPoolClientRequest": {
+        "type": "object",
+        "description": "The client's redirect addresses: what can change without a new client ID.",
+        "required": [
+          "redirect_uris"
+        ],
+        "properties": {
+          "post_logout_redirect_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "redirect_uris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "UpdateWorkstationSkillRegistriesRequest": {
         "type": "object",
         "description": "Replace a workstation's attached registries.",
@@ -150699,6 +154022,26 @@
           }
         }
       },
+      "UserInvite": {
+        "type": "object",
+        "description": "A user created by invitation: they get an email to verify their address\nand set a password.",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "UserMessageKind": {
         "type": "string",
         "enum": [
@@ -150706,6 +154049,305 @@
           "steer",
           "follow_up"
         ]
+      },
+      "UserPoolClientCredentials": {
+        "type": "object",
+        "required": [
+          "client_id"
+        ],
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "client_secret": {
+            "type": "string",
+            "nullable": true
+          },
+          "issuer": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UserPoolClientKind": {
+        "type": "string",
+        "enum": [
+          "Confidential",
+          "Public",
+          "Machine"
+        ]
+      },
+      "UserPoolClientSpec": {
+        "type": "object",
+        "required": [
+          "poolRef",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/UserPoolClientKind"
+          },
+          "native": {
+            "type": "boolean",
+            "description": "`Public` only: a native app (RFC 8252 private-use schemes and loopback).",
+            "nullable": true
+          },
+          "poolRef": {
+            "type": "string",
+            "description": "Name of a `UserPool` in the same namespace."
+          },
+          "postLogoutRedirectUris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "redirectUris": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exact redirect URIs."
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`Machine` only: `management:read` / `management:write` grant access to\nthe pool's Management API."
+          }
+        }
+      },
+      "UserPoolClientStatus": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "nullable": true
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "observedGeneration": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "phase": {
+            "$ref": "#/components/schemas/UserPoolPhase",
+            "nullable": true
+          },
+          "poolId": {
+            "type": "string",
+            "description": "Facade id of the pool `client_id` is registered in. A client whose\n`poolRef` moved is unregistered from this pool first.",
+            "nullable": true
+          },
+          "secretName": {
+            "type": "string",
+            "description": "Secret in the same namespace holding `client_id`, `client_secret` and\n`issuer` (Confidential and Machine only).",
+            "nullable": true
+          },
+          "secretRotation": {
+            "type": "string",
+            "description": "The `ROTATE_SECRET_ANNOTATION` value the current secret answers.",
+            "nullable": true
+          }
+        }
+      },
+      "UserPoolClientView": {
+        "type": "object",
+        "required": [
+          "name",
+          "spec"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "owner_app": {
+            "type": "string",
+            "description": "The container app this client was created for, if any.",
+            "nullable": true
+          },
+          "spec": {
+            "$ref": "#/components/schemas/UserPoolClientSpec"
+          },
+          "status": {
+            "$ref": "#/components/schemas/UserPoolClientStatus",
+            "nullable": true
+          }
+        }
+      },
+      "UserPoolPhase": {
+        "type": "string",
+        "enum": [
+          "Provisioning",
+          "Ready",
+          "PolicyDenied",
+          "Error"
+        ]
+      },
+      "UserPoolPolicy": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "open_sign_up",
+          "without_mfa",
+          "social_connections",
+          "organization_connections"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "`OrgFeature::UserPoolsEnabled`, deployment kill switch included."
+          },
+          "open_sign_up": {
+            "type": "boolean"
+          },
+          "organization_connections": {
+            "type": "boolean"
+          },
+          "social_connections": {
+            "type": "boolean"
+          },
+          "without_mfa": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UserPoolSpec": {
+        "type": "object",
+        "required": [
+          "displayName"
+        ],
+        "properties": {
+          "branding": {
+            "$ref": "#/components/schemas/BrandingSpec",
+            "nullable": true
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoolConnectionSpec"
+            },
+            "description": "Pool-wide sign-in methods besides email and password."
+          },
+          "customDomain": {
+            "type": "string",
+            "description": "A domain the organization proved with a `DomainVerification`, serving\nthe pool instead of an allocated platform host. Absent = platform host.",
+            "nullable": true
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Name shown on the sign-in pages and in emails."
+          },
+          "mfa": {
+            "$ref": "#/components/schemas/MfaSpec",
+            "nullable": true
+          },
+          "organizations": {
+            "$ref": "#/components/schemas/OrganizationsSpec",
+            "nullable": true
+          },
+          "passkeys": {
+            "type": "boolean",
+            "description": "Passkey sign-in. Absent = platform default.",
+            "nullable": true
+          },
+          "passwordPolicy": {
+            "$ref": "#/components/schemas/PasswordPolicySpec",
+            "nullable": true
+          },
+          "signUp": {
+            "$ref": "#/components/schemas/SignUpSpec",
+            "nullable": true
+          },
+          "tokenLifetimes": {
+            "$ref": "#/components/schemas/TokenLifetimesSpec",
+            "nullable": true
+          }
+        }
+      },
+      "UserPoolStatus": {
+        "type": "object",
+        "properties": {
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "host": {
+            "type": "string",
+            "description": "The host the pool is served on, allocated once and never recomputed.",
+            "nullable": true
+          },
+          "issuer": {
+            "type": "string",
+            "nullable": true
+          },
+          "observedGeneration": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "phase": {
+            "$ref": "#/components/schemas/UserPoolPhase",
+            "nullable": true
+          },
+          "poolId": {
+            "type": "string",
+            "description": "The facade's id for the pool, stable for its whole life.",
+            "nullable": true
+          },
+          "restrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Codes of the security rules the operator applied to the spec\n(`Restriction::code`), for the console to explain."
+          },
+          "staffClient": {
+            "type": "string",
+            "description": "The pool's client in the organization's realm, deleted once the staff\nconnection leaves the spec.",
+            "nullable": true
+          }
+        }
+      },
+      "UserPoolView": {
+        "type": "object",
+        "required": [
+          "name",
+          "spec"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/UserPoolSpec"
+          },
+          "status": {
+            "$ref": "#/components/schemas/UserPoolStatus",
+            "nullable": true
+          }
+        }
+      },
+      "UserUpdate": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
       },
       "UserWithRoles": {
         "allOf": [
@@ -154813,6 +158455,10 @@
     {
       "name": "VirtualDesktops",
       "description": "Linux virtual desktops"
+    },
+    {
+      "name": "UserPools",
+      "description": "User pools: sign-up and sign-in for the users of the apps an organization ships"
     },
     {
       "name": "BackupTargets",
