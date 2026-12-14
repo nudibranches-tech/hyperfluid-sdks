@@ -18,9 +18,14 @@ from ..models import (
     SecretOriginLiteral,
     SecretScope,
     SecretScopeLiteral,
+    SecretSort,
+    SecretSortLiteral,
     SecretType,
     SecretTypeLiteral,
     SecretValueResponse,
+    SortDir,
+    SortDirLiteral,
+    TagOptions,
     UpdateSecretRequestBody,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -66,6 +71,9 @@ class AsyncSecrets(ApiBaseAsync):
         origin: SecretOrigin | SecretOriginLiteral | None = None,
         limit: int | None = None,
         offset: int | None = None,
+        sort: SecretSort | SecretSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -74,8 +82,12 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> AsyncPaginator[SecretMetadataResponse, AsyncSecretsListPage]:
         """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
+        :param tag: One tag to keep, the single-valued form of `tags`: a secret matches when it carries this tag or any of `tags`.
         :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`.
-        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both."""
+        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both.
+        :param sort: Column to order the secrets by. Absent keeps the default, by name. Folders (`common_prefixes`) are not sorted by it.
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
 
         async def fetch(page_param: int | None) -> ListSecretsResponse:
             response = await self._request(
@@ -96,6 +108,9 @@ class AsyncSecrets(ApiBaseAsync):
                             "origin": origin,
                             "limit": limit,
                             "offset": page_param,
+                            "sort": sort,
+                            "dir": dir,
+                            "tags": tags,
                         },
                     ),
                     error_types={
@@ -179,6 +194,7 @@ class AsyncSecrets(ApiBaseAsync):
         prefix: str | None = None,
         secret_type: SecretType | SecretTypeLiteral | None = None,
         origin: SecretOrigin | SecretOriginLiteral | None = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -187,8 +203,10 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> CountSecretsResponse:
         """`GET /api/v1/organizations/{organization_id}/secrets/count`.
 
+        :param tag: One tag to keep, the single-valued form of `tags`: a secret counts when it carries this tag or any of `tags`.
         :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders.
-        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`."""
+        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -205,6 +223,7 @@ class AsyncSecrets(ApiBaseAsync):
                         "prefix": prefix,
                         "secret_type": secret_type,
                         "origin": origin,
+                        "tags": tags,
                     },
                 ),
                 error_types={
@@ -258,6 +277,51 @@ class AsyncSecrets(ApiBaseAsync):
             )
         )
         return decode_response(response, DeleteDirectoryResponse)
+
+    async def list_tags(
+        self,
+        organization_id: UUID,
+        *,
+        prefix: str | None = None,
+        secret_type: SecretType | SecretTypeLiteral | None = None,
+        origin: SecretOrigin | SecretOriginLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TagOptions:
+        """`GET /api/v1/organizations/{organization_id}/secrets/tags`.
+
+        :param prefix: Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, as `list_secrets` lists them. Ignored for a caller without org-wide `secret:read`, whose listing is flat.
+        :param origin: `user`: the tags of the secrets people created; `platform`: of the credentials the operator provisions. Omitted = both."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/tags",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "prefix": prefix,
+                        "secret_type": secret_type,
+                        "origin": origin,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TagOptions)
 
     async def retrieve(
         self,
@@ -428,6 +492,7 @@ class AsyncSecretsWithRawResponse:
         self.create = async_to_raw_response_wrapper(resource.create)
         self.count = async_to_raw_response_wrapper(resource.count)
         self.delete_directory = async_to_raw_response_wrapper(resource.delete_directory)
+        self.list_tags = async_to_raw_response_wrapper(resource.list_tags)
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.update = async_to_raw_response_wrapper(resource.update)
         self.delete = async_to_raw_response_wrapper(resource.delete)
@@ -453,6 +518,9 @@ class Secrets(ApiBaseSync):
         origin: SecretOrigin | SecretOriginLiteral | None = None,
         limit: int | None = None,
         offset: int | None = None,
+        sort: SecretSort | SecretSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -461,8 +529,12 @@ class Secrets(ApiBaseSync):
     ) -> SecretsListPage:
         """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
+        :param tag: One tag to keep, the single-valued form of `tags`: a secret matches when it carries this tag or any of `tags`.
         :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`.
-        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both."""
+        :param origin: `user` keeps the secrets people created; `platform` keeps the credentials the operator provisions for platform services (DBaaS, Ceph, KV cache, mail). Omitted = both.
+        :param sort: Column to order the secrets by. Absent keeps the default, by name. Folders (`common_prefixes`) are not sorted by it.
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
 
         def fetch(page_param: int | None) -> ListSecretsResponse:
             response = self._request(
@@ -483,6 +555,9 @@ class Secrets(ApiBaseSync):
                             "origin": origin,
                             "limit": limit,
                             "offset": page_param,
+                            "sort": sort,
+                            "dir": dir,
+                            "tags": tags,
                         },
                     ),
                     error_types={
@@ -564,6 +639,7 @@ class Secrets(ApiBaseSync):
         prefix: str | None = None,
         secret_type: SecretType | SecretTypeLiteral | None = None,
         origin: SecretOrigin | SecretOriginLiteral | None = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -572,8 +648,10 @@ class Secrets(ApiBaseSync):
     ) -> CountSecretsResponse:
         """`GET /api/v1/organizations/{organization_id}/secrets/count`.
 
+        :param tag: One tag to keep, the single-valued form of `tags`: a secret counts when it carries this tag or any of `tags`.
         :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders.
-        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`."""
+        :param origin: `user` counts the secrets people created; `platform` the credentials the operator provisions. Omitted = both. Same filters, same semantics as `list_secrets`'s `total`.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -590,6 +668,7 @@ class Secrets(ApiBaseSync):
                         "prefix": prefix,
                         "secret_type": secret_type,
                         "origin": origin,
+                        "tags": tags,
                     },
                 ),
                 error_types={
@@ -643,6 +722,51 @@ class Secrets(ApiBaseSync):
             )
         )
         return decode_response(response, DeleteDirectoryResponse)
+
+    def list_tags(
+        self,
+        organization_id: UUID,
+        *,
+        prefix: str | None = None,
+        secret_type: SecretType | SecretTypeLiteral | None = None,
+        origin: SecretOrigin | SecretOriginLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TagOptions:
+        """`GET /api/v1/organizations/{organization_id}/secrets/tags`.
+
+        :param prefix: Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, as `list_secrets` lists them. Ignored for a caller without org-wide `secret:read`, whose listing is flat.
+        :param origin: `user`: the tags of the secrets people created; `platform`: of the credentials the operator provisions. Omitted = both."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/tags",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "prefix": prefix,
+                        "secret_type": secret_type,
+                        "origin": origin,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TagOptions)
 
     def retrieve(
         self,
@@ -813,6 +937,7 @@ class SecretsWithRawResponse:
         self.create = to_raw_response_wrapper(resource.create)
         self.count = to_raw_response_wrapper(resource.count)
         self.delete_directory = to_raw_response_wrapper(resource.delete_directory)
+        self.list_tags = to_raw_response_wrapper(resource.list_tags)
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.update = to_raw_response_wrapper(resource.update)
         self.delete = to_raw_response_wrapper(resource.delete)

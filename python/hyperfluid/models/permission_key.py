@@ -88,6 +88,11 @@ class PermissionKey(StrEnum):
     MANAGED_POSTGRESQL_IMPORT_CREATE = "managed_postgresql_import:create"
     MANAGED_POSTGRESQL_IMPORT_READ = "managed_postgresql_import:read"
     MANAGED_POSTGRESQL_IMPORT_DELETE = "managed_postgresql_import:delete"
+    USER_POOL_CREATE = "user_pool:create"
+    USER_POOL_READ = "user_pool:read"
+    USER_POOL_UPDATE = "user_pool:update"
+    USER_POOL_DELETE = "user_pool:delete"
+    USER_POOL_MANAGE_USERS = "user_pool:manage_users"
     VIRTUAL_MACHINE_CREATE = "virtual_machine:create"
     VIRTUAL_MACHINE_READ = "virtual_machine:read"
     VIRTUAL_MACHINE_UPDATE = "virtual_machine:update"
@@ -213,6 +218,8 @@ class PermissionKey(StrEnum):
     LOG_INVESTIGATION_PURGE = "log_investigation:purge"
     DOCS_READ = "docs:read"
     DOCS_MANAGE = "docs:manage"
+    YGGDRASIL_READ = "yggdrasil:read"
+    YGGDRASIL_WRITE = "yggdrasil:write"
     REGISTRY_PULL = "registry:pull"
     REGISTRY_PUSH = "registry:push"
     REGISTRY_DELETE = "registry:delete"
@@ -341,6 +348,11 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "managed_postgresql_import:create",
     "managed_postgresql_import:read",
     "managed_postgresql_import:delete",
+    "user_pool:create",
+    "user_pool:read",
+    "user_pool:update",
+    "user_pool:delete",
+    "user_pool:manage_users",
     "virtual_machine:create",
     "virtual_machine:read",
     "virtual_machine:update",
@@ -466,6 +478,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "log_investigation:purge",
     "docs:read",
     "docs:manage",
+    "yggdrasil:read",
+    "yggdrasil:write",
     "registry:pull",
     "registry:push",
     "registry:delete",

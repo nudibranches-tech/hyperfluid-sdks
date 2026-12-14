@@ -18,9 +18,13 @@ from ..models import (
     ManagedPostgresqlImportFormat,
     ManagedPostgresqlImportFormatLiteral,
     ManagedPostgresqlImportResponse,
+    ManagedPostgresqlImportSort,
+    ManagedPostgresqlImportSortLiteral,
     ManagedPostgresqlImportsPage,
     PrepareManagedPostgresqlImportUploadRequestBody,
     PrepareManagedPostgresqlImportUploadResponse,
+    SortDir,
+    SortDirLiteral,
     UploadManagedPostgresqlImportResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -174,6 +178,10 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
         *,
         page: int | None = None,
         limit: int | None = None,
+        sort: ManagedPostgresqlImportSort
+        | ManagedPostgresqlImportSortLiteral
+        | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -186,7 +194,9 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
         """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`: the first page, iterate it for every item.
 
         :param page: Zero-based page index.
-        :param limit: Page size (max 50)."""
+        :param limit: Page size (max 50).
+        :param sort: Column to order by. Absent keeps the default, newest import first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: int | None) -> ManagedPostgresqlImportsPage:
             response = await self._request(
@@ -208,6 +218,8 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
                         {
                             "page": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -643,6 +655,10 @@ class ManagedPostgresqlImports(ApiBaseSync):
         *,
         page: int | None = None,
         limit: int | None = None,
+        sort: ManagedPostgresqlImportSort
+        | ManagedPostgresqlImportSortLiteral
+        | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -652,7 +668,9 @@ class ManagedPostgresqlImports(ApiBaseSync):
         """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`: the first page, iterate it for every item.
 
         :param page: Zero-based page index.
-        :param limit: Page size (max 50)."""
+        :param limit: Page size (max 50).
+        :param sort: Column to order by. Absent keeps the default, newest import first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: int | None) -> ManagedPostgresqlImportsPage:
             response = self._request(
@@ -674,6 +692,8 @@ class ManagedPostgresqlImports(ApiBaseSync):
                         {
                             "page": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

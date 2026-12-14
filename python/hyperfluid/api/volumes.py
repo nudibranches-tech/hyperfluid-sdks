@@ -10,8 +10,12 @@ from .. import models as _models
 from ..models import (
     CreateVolumeCrdRequestBody,
     PatchVolumeCrdRequestBody,
+    SortDir,
+    SortDirLiteral,
     VolumeBackupInput,
     VolumeResponse,
+    VolumeSort,
+    VolumeSortLiteral,
     VolumesPage,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -56,6 +60,8 @@ class AsyncVolumes(ApiBaseAsync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
+        sort: VolumeSort | VolumeSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -66,7 +72,9 @@ class AsyncVolumes(ApiBaseAsync):
 
         :param page: Zero-based page index. Absent defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
-        :param search: Case-insensitive substring match on the volume name. Absent matches every name."""
+        :param search: Case-insensitive substring match on the volume name. Absent matches every name.
+        :param sort: Column to order by. Absent keeps the default, newest volume first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: int | None) -> VolumesPage:
             response = await self._request(
@@ -86,6 +94,8 @@ class AsyncVolumes(ApiBaseAsync):
                             "page": page_param,
                             "limit": limit,
                             "search": search,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -317,6 +327,8 @@ class Volumes(ApiBaseSync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
+        sort: VolumeSort | VolumeSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -327,7 +339,9 @@ class Volumes(ApiBaseSync):
 
         :param page: Zero-based page index. Absent defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
-        :param search: Case-insensitive substring match on the volume name. Absent matches every name."""
+        :param search: Case-insensitive substring match on the volume name. Absent matches every name.
+        :param sort: Column to order by. Absent keeps the default, newest volume first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: int | None) -> VolumesPage:
             response = self._request(
@@ -347,6 +361,8 @@ class Volumes(ApiBaseSync):
                             "page": page_param,
                             "limit": limit,
                             "search": search,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

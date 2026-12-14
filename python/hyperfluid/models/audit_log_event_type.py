@@ -73,6 +73,7 @@ class AuditLogEventType(StrEnum):
     SFTP_ACCOUNT_UPDATED = "sftp_account_updated"
     SFTP_KEY_ADDED = "sftp_key_added"
     SFTP_KEY_REVOKED = "sftp_key_revoked"
+    YGGDRASIL_PROCESS = "yggdrasil_process"
     VIRTUAL_DESKTOP_SESSION = "virtual_desktop_session"
     ACCESS_REQUEST_CREATED = "access_request_created"
     ACCESS_REQUEST_APPROVED = "access_request_approved"
@@ -176,6 +177,7 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "sftp_account_updated",
     "sftp_key_added",
     "sftp_key_revoked",
+    "yggdrasil_process",
     "virtual_desktop_session",
     "access_request_created",
     "access_request_approved",

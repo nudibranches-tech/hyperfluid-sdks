@@ -12,7 +12,11 @@ from ..models import (
     CreditBalance,
     CreditLedgerLine,
     CreditLedgerResponse,
+    CreditLedgerSort,
+    CreditLedgerSortLiteral,
     CreditSpendByModelResponse,
+    SortDir,
+    SortDirLiteral,
 )
 from ..serialization import UNSET, Unset
 from ._pages import (
@@ -127,6 +131,8 @@ class AsyncLlmCredits(ApiBaseAsync):
         *,
         limit: int | None = None,
         offset: int | None = None,
+        sort: CreditLedgerSort | CreditLedgerSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -135,7 +141,10 @@ class AsyncLlmCredits(ApiBaseAsync):
     ) -> AsyncPaginator[
         CreditLedgerLine, AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
     ]:
-        """The statement, newest first."""
+        """The statement, newest first unless `sort` asks otherwise.
+
+        :param sort: Column to order by. Absent keeps the default, newest line first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: int | None) -> CreditLedgerResponse:
             response = await self._request(
@@ -151,6 +160,8 @@ class AsyncLlmCredits(ApiBaseAsync):
                         {
                             "limit": limit,
                             "offset": page_param,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -287,13 +298,18 @@ class LlmCredits(ApiBaseSync):
         *,
         limit: int | None = None,
         offset: int | None = None,
+        sort: CreditLedgerSort | CreditLedgerSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage:
-        """The statement, newest first."""
+        """The statement, newest first unless `sort` asks otherwise.
+
+        :param sort: Column to order by. Absent keeps the default, newest line first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: int | None) -> CreditLedgerResponse:
             response = self._request(
@@ -309,6 +325,8 @@ class LlmCredits(ApiBaseSync):
                         {
                             "limit": limit,
                             "offset": page_param,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

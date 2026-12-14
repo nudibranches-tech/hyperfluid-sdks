@@ -5,7 +5,8 @@ from ..serialization import StrEnum
 
 
 class SortDir(StrEnum):
-    """The values of `SortDir`; others are kept as received."""
+    """Direction of a list's `sort` column, sent as the `dir` query parameter.
+    A list ignores it when no `sort` is given."""
 
     ASC = "asc"
     DESC = "desc"

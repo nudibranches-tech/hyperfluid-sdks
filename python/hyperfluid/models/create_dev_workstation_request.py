@@ -74,6 +74,12 @@ class CreateDevWorkstationRequest(BaseModel):
     """Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
     "20Gi" when oci_enabled is true and size is unset. Only used when enabled."""
 
+    opencode_anthropic: bool | None | Unset = UNSET
+    """With `inference_provider: claude` and a key: the workstation's opencode
+    (the agent chat) also answers, through opencode's native `anthropic`
+    provider, on that key; `inference_model` is then an Anthropic model id.
+    Refused with any other provider or without a key. Omitted is off."""
+
     openrouter_key_secret_id: UUID | None | Unset = UNSET
     """Id of a Passe Partout secret of type `plaintext` holding the external
     provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude).
@@ -193,6 +199,12 @@ class CreateDevWorkstationRequestParam(
     oci_store_size: str | None
     """Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
     "20Gi" when oci_enabled is true and size is unset. Only used when enabled."""
+
+    opencode_anthropic: bool | None
+    """With `inference_provider: claude` and a key: the workstation's opencode
+    (the agent chat) also answers, through opencode's native `anthropic`
+    provider, on that key; `inference_model` is then an Anthropic model id.
+    Refused with any other provider or without a key. Omitted is off."""
 
     openrouter_key_secret_id: UUID | None
     """Id of a Passe Partout secret of type `plaintext` holding the external

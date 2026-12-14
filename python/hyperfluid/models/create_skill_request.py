@@ -6,6 +6,9 @@ import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
+if t.TYPE_CHECKING:
+    from .skill_file_dto import SkillFileDto, SkillFileDtoParam
+
 
 @dataclasses.dataclass(kw_only=True)
 class CreateSkillRequest(BaseModel):
@@ -20,6 +23,9 @@ class CreateSkillRequest(BaseModel):
     description: str | None | Unset = UNSET
     """One-line summary. The operator puts it in the rendered front matter, so
     it is what an agent reads when deciding whether to load the skill."""
+
+    files: t.Sequence[SkillFileDto | SkillFileDtoParam] | None = None
+    """Supporting files created with the skill. Defaults to none."""
 
 
 class _CreateSkillRequestParamRequired(t.TypedDict):
@@ -36,3 +42,6 @@ class CreateSkillRequestParam(_CreateSkillRequestParamRequired, total=False):
     description: str | None
     """One-line summary. The operator puts it in the rendered front matter, so
     it is what an agent reads when deciding whether to load the skill."""
+
+    files: t.Sequence[SkillFileDto | SkillFileDtoParam]
+    """Supporting files created with the skill. Defaults to none."""

@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .airflow_ui_permissions_response import AirflowUiPermissionsResponse
+    from .external_egress_path_response import ExternalEgressPathResponse
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -32,6 +33,26 @@ class AirflowCrdStatusResponse(BaseModel):
     case; a name here reaches the task policy as nothing at all."""
 
     dag_bucket: str | None = None
+
+    external_egress: list[ExternalEgressPathResponse] | None = None
+    """The network paths of the environment's custom egress hosts, as the
+    operator last rendered them (`status.externalEgress`). Empty when there
+    is none.
+
+    Not `required` in the schema: a client generated from this spec must
+    still decode the body of a console that predates the field. Absent
+    means empty."""
+
+    external_egress_current: bool | None = None
+    """Whether `external_egress` was planned from the spec as it is now (C31):
+    `false` only for an environment with host entries (in the spec or
+    published) whose `status.externalEgressGeneration` is absent or differs
+    from `metadata.generation`. While `false`, every spec entry reads
+    pending, and a published entry the spec no longer carries may still be
+    open (an operator that does not plan host entries, or has not yet).
+
+    Not `required` in the schema, like `external_egress`; absent means
+    current."""
 
     message: str | None = None
 

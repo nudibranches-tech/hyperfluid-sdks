@@ -17,12 +17,17 @@ from ..models import (
     ReleaseRootDiskRequestBody,
     ReleaseRootDiskResponse,
     RestartVirtualMachineResponse,
+    SortDir,
+    SortDirLiteral,
+    TagOptions,
     VirtualMachineBootDiskPatch,
     VirtualMachineImageCatalog,
     VirtualMachineMediaDto,
     VirtualMachinePortDto,
     VirtualMachineResourcesPatch,
     VirtualMachineResponse,
+    VirtualMachineSort,
+    VirtualMachineSortLiteral,
     VirtualMachinesPage,
     VolumeBackupInput,
 )
@@ -85,6 +90,9 @@ class AsyncVirtualMachines(ApiBaseAsync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
+        sort: VirtualMachineSort | VirtualMachineSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -95,7 +103,10 @@ class AsyncVirtualMachines(ApiBaseAsync):
 
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
-        :param search: Case-insensitive substring match on the virtual machine name. Absent matches every name."""
+        :param search: Case-insensitive substring match on the virtual machine name. Absent matches every name.
+        :param sort: Column to order by. Absent keeps the default, newest machine first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
 
         async def fetch(page_param: int | None) -> VirtualMachinesPage:
             response = await self._request(
@@ -115,6 +126,9 @@ class AsyncVirtualMachines(ApiBaseAsync):
                             "page": page_param,
                             "limit": limit,
                             "search": search,
+                            "sort": sort,
+                            "dir": dir,
+                            "tags": tags,
                         },
                     ),
                     error_types={
@@ -268,6 +282,42 @@ class AsyncVirtualMachines(ApiBaseAsync):
             )
         )
         return decode_response(response, VirtualMachineImageCatalog)
+
+    async def list_tags(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TagOptions:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TagOptions)
 
     async def retrieve(
         self,
@@ -592,6 +642,7 @@ class AsyncVirtualMachinesWithRawResponse:
         self.retrieve_image_catalog = async_to_raw_response_wrapper(
             resource.retrieve_image_catalog
         )
+        self.list_tags = async_to_raw_response_wrapper(resource.list_tags)
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
@@ -633,6 +684,9 @@ class VirtualMachines(ApiBaseSync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
+        sort: VirtualMachineSort | VirtualMachineSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
+        tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -643,7 +697,10 @@ class VirtualMachines(ApiBaseSync):
 
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
-        :param search: Case-insensitive substring match on the virtual machine name. Absent matches every name."""
+        :param search: Case-insensitive substring match on the virtual machine name. Absent matches every name.
+        :param sort: Column to order by. Absent keeps the default, newest machine first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
 
         def fetch(page_param: int | None) -> VirtualMachinesPage:
             response = self._request(
@@ -663,6 +720,9 @@ class VirtualMachines(ApiBaseSync):
                             "page": page_param,
                             "limit": limit,
                             "search": search,
+                            "sort": sort,
+                            "dir": dir,
+                            "tags": tags,
                         },
                     ),
                     error_types={
@@ -814,6 +874,42 @@ class VirtualMachines(ApiBaseSync):
             )
         )
         return decode_response(response, VirtualMachineImageCatalog)
+
+    def list_tags(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TagOptions:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TagOptions)
 
     def retrieve(
         self,
@@ -1138,6 +1234,7 @@ class VirtualMachinesWithRawResponse:
         self.retrieve_image_catalog = to_raw_response_wrapper(
             resource.retrieve_image_catalog
         )
+        self.list_tags = to_raw_response_wrapper(resource.list_tags)
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)

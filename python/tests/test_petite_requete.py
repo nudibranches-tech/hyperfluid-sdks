@@ -116,6 +116,19 @@ class PetiteRequeteTest(unittest.TestCase):
             ],
         )
 
+    def test_list_harbor_tiny_query_queries_tags(self) -> None:
+        client, requests = mock(200, "application/json", '{"tags":["sample"]}')
+        call(
+            client.petite_requete.list_harbor_tiny_query_queries_tags,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/queries/tags"
+            ],
+        )
+
     def test_tiny_query_copilot_generate(self) -> None:
         client, requests = mock(
             200,

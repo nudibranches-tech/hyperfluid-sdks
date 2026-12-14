@@ -24,6 +24,13 @@ class PatchAirflowCrdRequestBody(BaseModel):
 
     egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET
 
+    egress_generation: int | None | Unset = UNSET
+    """The `generation` of the `GET .../crd` the egress form was filled from.
+    With `egress`, the `PATCH` is refused with `409` (`fields:
+    ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since,
+    so a stale form never re-adds what someone else just removed. Ignored
+    without `egress`; omitted = no check."""
+
     node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None | Unset = UNSET
 
     runtime_image: str | None | Unset = UNSET
@@ -55,6 +62,13 @@ class PatchAirflowCrdRequestBodyParam(t.TypedDict, total=False):
     """Optional description (DB-only, not stored in the CRD)."""
 
     egress: AirflowEgressRequest | AirflowEgressRequestParam | None
+
+    egress_generation: int | None
+    """The `generation` of the `GET .../crd` the egress form was filled from.
+    With `egress`, the `PATCH` is refused with `409` (`fields:
+    ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since,
+    so a stale form never re-adds what someone else just removed. Ignored
+    without `egress`; omitted = no check."""
 
     node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None
 

@@ -59,7 +59,12 @@ class SecurityPolicy(StrEnum):
     LOG_INVESTIGATION_AGENT = "log_investigation_agent"
     ALLOWED_IMAGES = "allowed_images"
     ALLOWED_IMAGES_ORG_ADDITIONS = "allowed_images_org_additions"
+    USER_POOLS_OPEN_SIGN_UP = "user_pools_open_sign_up"
+    USER_POOLS_WITHOUT_MFA = "user_pools_without_mfa"
+    USER_POOLS_SOCIAL_CONNECTIONS = "user_pools_social_connections"
+    USER_POOLS_ORGANIZATION_CONNECTIONS = "user_pools_organization_connections"
     HFCTL_DEVICE_LOGIN = "hfctl_device_login"
+    AIRFLOW_CUSTOM_EGRESS = "airflow_custom_egress"
 
 
 SecurityPolicyLiteral: t.TypeAlias = t.Literal[
@@ -103,6 +108,11 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "log_investigation_agent",
     "allowed_images",
     "allowed_images_org_additions",
+    "user_pools_open_sign_up",
+    "user_pools_without_mfa",
+    "user_pools_social_connections",
+    "user_pools_organization_connections",
     "hfctl_device_login",
+    "airflow_custom_egress",
 ]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

@@ -47,6 +47,8 @@ class OrgFeature(StrEnum):
     VIRTUAL_DESKTOPS_ENABLED = "virtual_desktops_enabled"
     TRANSCRIPTION_MODELS_ENABLED = "transcription_models_enabled"
     ARGOCD_ENABLED = "argocd_enabled"
+    YGGDRASIL_ENABLED = "yggdrasil_enabled"
+    USER_POOLS_ENABLED = "user_pools_enabled"
 
 
 OrgFeatureLiteral: t.TypeAlias = t.Literal[
@@ -83,5 +85,7 @@ OrgFeatureLiteral: t.TypeAlias = t.Literal[
     "virtual_desktops_enabled",
     "transcription_models_enabled",
     "argocd_enabled",
+    "yggdrasil_enabled",
+    "user_pools_enabled",
 ]
 """The values of :class:`OrgFeature`, which arguments take as plain strings too."""

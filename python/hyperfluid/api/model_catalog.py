@@ -10,6 +10,10 @@ from .. import models as _models
 from ..models import (
     CatalogModel,
     ModelCatalogResponse,
+    ModelCatalogSort,
+    ModelCatalogSortLiteral,
+    SortDir,
+    SortDirLiteral,
 )
 from ..serialization import UNSET, Unset
 from ._pages import (
@@ -48,13 +52,19 @@ class AsyncModelCatalog(ApiBaseAsync):
         vendor: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
+        sort: ModelCatalogSort | ModelCatalogSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> AsyncPaginator[CatalogModel, AsyncModelCatalogRetrievePage]:
-        """The models this organization may add, cheapest first."""
+        """The models this organization may add, cheapest first unless `sort` asks
+        otherwise.
+
+        :param sort: Column to order by. Absent keeps the default, cheapest prompt price first (`prompt_price` ascending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: int | None) -> ModelCatalogResponse:
             response = await self._request(
@@ -72,6 +82,8 @@ class AsyncModelCatalog(ApiBaseAsync):
                             "vendor": vendor,
                             "limit": limit,
                             "offset": page_param,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -118,13 +130,19 @@ class ModelCatalog(ApiBaseSync):
         vendor: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
+        sort: ModelCatalogSort | ModelCatalogSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ModelCatalogRetrievePage:
-        """The models this organization may add, cheapest first."""
+        """The models this organization may add, cheapest first unless `sort` asks
+        otherwise.
+
+        :param sort: Column to order by. Absent keeps the default, cheapest prompt price first (`prompt_price` ascending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: int | None) -> ModelCatalogResponse:
             response = self._request(
@@ -142,6 +160,8 @@ class ModelCatalog(ApiBaseSync):
                             "vendor": vendor,
                             "limit": limit,
                             "offset": page_param,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

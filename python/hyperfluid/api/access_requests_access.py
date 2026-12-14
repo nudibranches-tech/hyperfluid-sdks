@@ -11,9 +11,13 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     AccessInventoryPage,
+    AccessInventorySort,
+    AccessInventorySortLiteral,
     AccessLine,
     InventoryFilter,
     InventoryFilterLiteral,
+    SortDir,
+    SortDirLiteral,
 )
 from ..serialization import UNSET, Unset
 from ._pages import (
@@ -65,6 +69,8 @@ class AsyncAccessRequestsAccess(ApiBaseAsync):
         principal_id: UUID | None = None,
         cursor: str | None = None,
         limit: int | None = None,
+        sort: AccessInventorySort | AccessInventorySortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -75,8 +81,9 @@ class AsyncAccessRequestsAccess(ApiBaseAsync):
 
         For a holder of `grant:read`: one line per source of access of each member
         and service account (the lines of `me/access`, for everyone), sorted by
-        principal and paged by `cursor`. `filter` keeps the lines that answer one
-        question; `harbor_id` keeps the access that reaches an environment;
+        principal (or by `sort` and `dir`) and paged by `cursor`, an offset: a new
+        order starts again from the first page. `filter` keeps the lines that
+        answer one question; `harbor_id` keeps the access that reaches an environment;
         `principal_type` and `principal_id` keep one principal. `counts` says how
         many lines answer each question over the lines the environment and principal
         keep, so a screen can show its tiles without asking five times. A deny is not
@@ -86,7 +93,9 @@ class AsyncAccessRequestsAccess(ApiBaseAsync):
         :param harbor_id: Only the access that reaches this environment.
         :param principal_type: `user` or `service_account`; with `principal_id`, only that principal's access.
         :param cursor: The `next_cursor` of the previous page.
-        :param limit: Lines per page: 50 by default, 200 at most."""
+        :param limit: Lines per page: 50 by default, 200 at most.
+        :param sort: Column to order the lines by, over every page. Absent keeps the default, by principal.
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: str | None) -> AccessInventoryPage:
             response = await self._request(
@@ -106,6 +115,8 @@ class AsyncAccessRequestsAccess(ApiBaseAsync):
                             "principal_id": principal_id,
                             "cursor": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -210,6 +221,8 @@ class AccessRequestsAccess(ApiBaseSync):
         principal_id: UUID | None = None,
         cursor: str | None = None,
         limit: int | None = None,
+        sort: AccessInventorySort | AccessInventorySortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -220,8 +233,9 @@ class AccessRequestsAccess(ApiBaseSync):
 
         For a holder of `grant:read`: one line per source of access of each member
         and service account (the lines of `me/access`, for everyone), sorted by
-        principal and paged by `cursor`. `filter` keeps the lines that answer one
-        question; `harbor_id` keeps the access that reaches an environment;
+        principal (or by `sort` and `dir`) and paged by `cursor`, an offset: a new
+        order starts again from the first page. `filter` keeps the lines that
+        answer one question; `harbor_id` keeps the access that reaches an environment;
         `principal_type` and `principal_id` keep one principal. `counts` says how
         many lines answer each question over the lines the environment and principal
         keep, so a screen can show its tiles without asking five times. A deny is not
@@ -231,7 +245,9 @@ class AccessRequestsAccess(ApiBaseSync):
         :param harbor_id: Only the access that reaches this environment.
         :param principal_type: `user` or `service_account`; with `principal_id`, only that principal's access.
         :param cursor: The `next_cursor` of the previous page.
-        :param limit: Lines per page: 50 by default, 200 at most."""
+        :param limit: Lines per page: 50 by default, 200 at most.
+        :param sort: Column to order the lines by, over every page. Absent keeps the default, by principal.
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: str | None) -> AccessInventoryPage:
             response = self._request(
@@ -251,6 +267,8 @@ class AccessRequestsAccess(ApiBaseSync):
                             "principal_id": principal_id,
                             "cursor": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

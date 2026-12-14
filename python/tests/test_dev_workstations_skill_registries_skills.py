@@ -11,7 +11,9 @@ from perseid_mock import call, decode, mock
 class DevWorkstationsSkillRegistriesSkillsTest(unittest.TestCase):
     def test_create(self) -> None:
         client, requests = mock(
-            200, "application/json", '{"content":"sample","name":"sample"}'
+            200,
+            "application/json",
+            '{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}',
         )
         call(
             client.dev_workstations_skill_registries.skills.create,
@@ -43,7 +45,9 @@ class DevWorkstationsSkillRegistriesSkillsTest(unittest.TestCase):
 
     def test_update(self) -> None:
         client, requests = mock(
-            200, "application/json", '{"content":"sample","name":"sample"}'
+            200,
+            "application/json",
+            '{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}',
         )
         call(
             client.dev_workstations_skill_registries.skills.update,
