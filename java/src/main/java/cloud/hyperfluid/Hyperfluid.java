@@ -154,6 +154,7 @@ import cloud.hyperfluid.api.TokenUsage;
 import cloud.hyperfluid.api.TrinoConnectors;
 import cloud.hyperfluid.api.UnifiedCatalog;
 import cloud.hyperfluid.api.UserAttributes;
+import cloud.hyperfluid.api.UserPools;
 import cloud.hyperfluid.api.VerifySignupRequest;
 import cloud.hyperfluid.api.VirtualDesktops;
 import cloud.hyperfluid.api.VirtualMachineUsers;
@@ -163,6 +164,7 @@ import cloud.hyperfluid.api.VolumeBackups;
 import cloud.hyperfluid.api.Volumes;
 import cloud.hyperfluid.api.WorkloadSecurity;
 import cloud.hyperfluid.api.WorkstationTemplates;
+import cloud.hyperfluid.api.Yggdrasil;
 import cloud.hyperfluid.internal.HyperfluidAuth;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 
@@ -350,6 +352,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final TrinoConnectors trinoConnectors;
     private final UnifiedCatalog unifiedCatalog;
     private final UserAttributes userAttributes;
+    private final UserPools userPools;
     private final VerifySignupRequest verifySignupRequest;
     private final VirtualDesktops virtualDesktops;
     private final VirtualMachineUsers virtualMachineUsers;
@@ -359,6 +362,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final Volumes volumes;
     private final WorkloadSecurity workloadSecurity;
     private final WorkstationTemplates workstationTemplates;
+    private final Yggdrasil yggdrasil;
 
     /**
      * A client with the default options, its API key and base URL read from the environment.
@@ -573,6 +577,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.trinoConnectors = new TrinoConnectors(httpClient);
         this.unifiedCatalog = new UnifiedCatalog(httpClient);
         this.userAttributes = new UserAttributes(httpClient);
+        this.userPools = new UserPools(httpClient);
         this.verifySignupRequest = new VerifySignupRequest(httpClient);
         this.virtualDesktops = new VirtualDesktops(httpClient);
         this.virtualMachineUsers = new VirtualMachineUsers(httpClient);
@@ -582,6 +587,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.volumes = new Volumes(httpClient);
         this.workloadSecurity = new WorkloadSecurity(httpClient);
         this.workstationTemplates = new WorkstationTemplates(httpClient);
+        this.yggdrasil = new Yggdrasil(httpClient);
         this.withRawResponse = new WithRawResponse();
         this.async = new HyperfluidAsync(this);
     }
@@ -2009,6 +2015,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code user_pools} operations.
+     *
+     * @return the operations
+     */
+    public UserPools userPools() {
+        return userPools;
+    }
+
+    /**
      * The {@code verify_signup_request} operations.
      *
      * @return the operations
@@ -2087,6 +2102,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public WorkstationTemplates workstationTemplates() {
         return workstationTemplates;
+    }
+
+    /**
+     * The {@code yggdrasil} operations.
+     *
+     * @return the operations
+     */
+    public Yggdrasil yggdrasil() {
+        return yggdrasil;
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -3480,6 +3504,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code user_pools} operations.
+         *
+         * @return the operations
+         */
+        public UserPools.WithRawResponse userPools() {
+            return userPools.withRawResponse();
+        }
+
+        /**
          * The {@code verify_signup_request} operations.
          *
          * @return the operations
@@ -3558,6 +3591,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public WorkstationTemplates.WithRawResponse workstationTemplates() {
             return workstationTemplates.withRawResponse();
+        }
+
+        /**
+         * The {@code yggdrasil} operations.
+         *
+         * @return the operations
+         */
+        public Yggdrasil.WithRawResponse yggdrasil() {
+            return yggdrasil.withRawResponse();
         }
     }
 }

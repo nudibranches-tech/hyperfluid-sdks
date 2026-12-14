@@ -108,7 +108,7 @@ public final class LlmCreditsAsync {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page, once received
@@ -122,7 +122,7 @@ public final class LlmCreditsAsync {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -137,7 +137,7 @@ public final class LlmCreditsAsync {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -153,7 +153,7 @@ public final class LlmCreditsAsync {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -268,7 +268,7 @@ public final class LlmCreditsAsync {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page, once received
@@ -283,7 +283,7 @@ public final class LlmCreditsAsync {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -299,7 +299,7 @@ public final class LlmCreditsAsync {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -316,7 +316,7 @@ public final class LlmCreditsAsync {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

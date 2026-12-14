@@ -4,6 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.models.SecretOrigin;
 import cloud.hyperfluid.models.SecretType;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -14,6 +15,7 @@ public final class SecretsCountOptions {
     private final String prefix;
     private final SecretType secretType;
     private final SecretOrigin origin;
+    private final List<String> tags;
 
     private SecretsCountOptions(Builder builder) {
         this.name = builder.name;
@@ -21,6 +23,7 @@ public final class SecretsCountOptions {
         this.prefix = builder.prefix;
         this.secretType = builder.secretType;
         this.origin = builder.origin;
+        this.tags = builder.tags;
     }
 
     /**
@@ -53,6 +56,7 @@ public final class SecretsCountOptions {
         builder.prefix = prefix;
         builder.secretType = secretType;
         builder.origin = origin;
+        builder.tags = tags;
         return builder;
     }
 
@@ -66,7 +70,8 @@ public final class SecretsCountOptions {
     }
 
     /**
-     * The {@code tag} parameter.
+     * One tag to keep, the single-valued form of <code>tags</code>: a secret counts when it carries
+     * this tag or any of <code>tags</code>.
      *
      * @return the value, empty when unset
      */
@@ -104,6 +109,16 @@ public final class SecretsCountOptions {
         return Optional.ofNullable(origin);
     }
 
+    /**
+     * Keep only the rows carrying at least one of these tags. Repeat the parameter for several (
+     * <code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -117,12 +132,13 @@ public final class SecretsCountOptions {
                 && Objects.equals(tag, that.tag)
                 && Objects.equals(prefix, that.prefix)
                 && Objects.equals(secretType, that.secretType)
-                && Objects.equals(origin, that.origin);
+                && Objects.equals(origin, that.origin)
+                && Objects.equals(tags, that.tags);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, tag, prefix, secretType, origin);
+        return Objects.hash(name, tag, prefix, secretType, origin, tags);
     }
 
     @Override
@@ -138,6 +154,8 @@ public final class SecretsCountOptions {
                 + secretType
                 + ", origin="
                 + origin
+                + ", tags="
+                + tags
                 + "}";
     }
 
@@ -148,6 +166,7 @@ public final class SecretsCountOptions {
         private String prefix;
         private SecretType secretType;
         private SecretOrigin origin;
+        private List<String> tags;
 
         private Builder() {}
 
@@ -163,7 +182,8 @@ public final class SecretsCountOptions {
         }
 
         /**
-         * The {@code tag} parameter.
+         * One tag to keep, the single-valued form of <code>tags</code>: a secret counts when it
+         * carries this tag or any of <code>tags</code>.
          *
          * @param tag the value, null to leave it out
          * @return this builder
@@ -206,6 +226,18 @@ public final class SecretsCountOptions {
          */
         public Builder origin(SecretOrigin origin) {
             this.origin = origin;
+            return this;
+        }
+
+        /**
+         * Keep only the rows carrying at least one of these tags. Repeat the parameter for several
+         * (<code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+         *
+         * @param tags the value, null to leave it out
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = tags;
             return this;
         }
 

@@ -40,8 +40,15 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
 
+    @JsonProperty("bucket_refs")
+    private List<BucketRefInput> bucketRefs;
+
     @JsonProperty("command")
     private List<String> command;
+
+    @JsonProperty("cron_job")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<CronJobInput> cronJob = JsonField.missing();
 
     @JsonProperty("custom_domains")
     private List<CustomDomainInput> customDomains;
@@ -73,6 +80,10 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonProperty("health_check_port")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> healthCheckPort = JsonField.missing();
+
+    @JsonProperty("image_digest")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> imageDigest = JsonField.missing();
 
     @JsonProperty("image_pull_secrets")
     private List<String> imagePullSecrets;
@@ -149,7 +160,9 @@ public final class CreateContainerAppCrdRequestBody {
         this.alertOnSyncFailure = builder.alertOnSyncFailure;
         this.args = Utils.copyList(builder.args);
         this.autoscaling = builder.autoscaling;
+        this.bucketRefs = Utils.copyList(builder.bucketRefs);
         this.command = Utils.copyList(builder.command);
+        this.cronJob = builder.cronJob;
         this.customDomains = Utils.copyList(builder.customDomains);
         this.customResources = builder.customResources;
         this.description = builder.description;
@@ -159,6 +172,7 @@ public final class CreateContainerAppCrdRequestBody {
         this.fileMounts = Utils.copyList(builder.fileMounts);
         this.healthCheckPath = builder.healthCheckPath;
         this.healthCheckPort = builder.healthCheckPort;
+        this.imageDigest = builder.imageDigest;
         this.imagePullSecrets = Utils.copyList(builder.imagePullSecrets);
         this.imageRepository = builder.imageRepository;
         this.imageSource = builder.imageSource;
@@ -200,7 +214,9 @@ public final class CreateContainerAppCrdRequestBody {
         builder.alertOnSyncFailure = alertOnSyncFailure;
         builder.args = Utils.mutableList(args);
         builder.autoscaling = autoscaling;
+        builder.bucketRefs = Utils.mutableList(bucketRefs);
         builder.command = Utils.mutableList(command);
+        builder.cronJob = cronJob;
         builder.customDomains = Utils.mutableList(customDomains);
         builder.customResources = customResources;
         builder.description = description;
@@ -210,6 +226,7 @@ public final class CreateContainerAppCrdRequestBody {
         builder.fileMounts = Utils.mutableList(fileMounts);
         builder.healthCheckPath = healthCheckPath;
         builder.healthCheckPort = healthCheckPort;
+        builder.imageDigest = imageDigest;
         builder.imagePullSecrets = Utils.mutableList(imagePullSecrets);
         builder.imageRepository = imageRepository;
         builder.imageSource = imageSource;
@@ -263,12 +280,31 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
+     * Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [
+     * <code>BucketRefInput</code>].
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<BucketRefInput>> bucketRefs() {
+        return Optional.ofNullable(bucketRefs);
+    }
+
+    /**
      * Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
      *
      * @return the value, empty when unset
      */
     public Optional<List<String>> command() {
         return Optional.ofNullable(command);
+    }
+
+    /**
+     * The {@code cron_job} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<CronJobInput> cronJob() {
+        return cronJob.asOptional();
     }
 
     /**
@@ -358,6 +394,18 @@ public final class CreateContainerAppCrdRequestBody {
      */
     public Optional<Integer> healthCheckPort() {
         return healthCheckPort.asOptional();
+    }
+
+    /**
+     * Content digest (<code>sha256:&lt;64 lowercase hex&gt;</code>) that pins the literal image:
+     * the pod runs <code>image_repository:image_tag&#64;image_digest</code>, so what runs is
+     * exactly what was built even if the tag moves. Refused with <code>image_source</code>, whose
+     * digest comes from <code>hyperfluid.toml</code>. Absent leaves the spec without a digest.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> imageDigest() {
+        return imageDigest.asOptional();
     }
 
     /**
@@ -584,7 +632,9 @@ public final class CreateContainerAppCrdRequestBody {
         return Objects.equals(alertOnSyncFailure, that.alertOnSyncFailure)
                 && Objects.equals(args, that.args)
                 && Objects.equals(autoscaling, that.autoscaling)
+                && Objects.equals(bucketRefs, that.bucketRefs)
                 && Objects.equals(command, that.command)
+                && Objects.equals(cronJob, that.cronJob)
                 && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(customResources, that.customResources)
                 && Objects.equals(description, that.description)
@@ -594,6 +644,7 @@ public final class CreateContainerAppCrdRequestBody {
                 && Objects.equals(fileMounts, that.fileMounts)
                 && Objects.equals(healthCheckPath, that.healthCheckPath)
                 && Objects.equals(healthCheckPort, that.healthCheckPort)
+                && Objects.equals(imageDigest, that.imageDigest)
                 && Objects.equals(imagePullSecrets, that.imagePullSecrets)
                 && Objects.equals(imageRepository, that.imageRepository)
                 && Objects.equals(imageSource, that.imageSource)
@@ -622,7 +673,9 @@ public final class CreateContainerAppCrdRequestBody {
                 alertOnSyncFailure,
                 args,
                 autoscaling,
+                bucketRefs,
                 command,
+                cronJob,
                 customDomains,
                 customResources,
                 description,
@@ -632,6 +685,7 @@ public final class CreateContainerAppCrdRequestBody {
                 fileMounts,
                 healthCheckPath,
                 healthCheckPort,
+                imageDigest,
                 imagePullSecrets,
                 imageRepository,
                 imageSource,
@@ -663,8 +717,12 @@ public final class CreateContainerAppCrdRequestBody {
                 + args
                 + ", autoscaling="
                 + autoscaling
+                + ", bucketRefs="
+                + bucketRefs
                 + ", command="
                 + command
+                + ", cronJob="
+                + cronJob
                 + ", customDomains="
                 + customDomains
                 + ", customResources="
@@ -683,6 +741,8 @@ public final class CreateContainerAppCrdRequestBody {
                 + healthCheckPath
                 + ", healthCheckPort="
                 + healthCheckPort
+                + ", imageDigest="
+                + imageDigest
                 + ", imagePullSecrets="
                 + imagePullSecrets
                 + ", imageRepository="
@@ -731,7 +791,9 @@ public final class CreateContainerAppCrdRequestBody {
         private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
         private List<String> args;
         private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+        private List<BucketRefInput> bucketRefs;
         private List<String> command;
+        private JsonField<CronJobInput> cronJob = JsonField.missing();
         private List<CustomDomainInput> customDomains;
         private JsonField<CustomResourceInput> customResources = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
@@ -741,6 +803,7 @@ public final class CreateContainerAppCrdRequestBody {
         private List<FileMountInput> fileMounts;
         private JsonField<String> healthCheckPath = JsonField.missing();
         private JsonField<Integer> healthCheckPort = JsonField.missing();
+        private JsonField<String> imageDigest = JsonField.missing();
         private List<String> imagePullSecrets;
         private String imageRepository;
         private JsonField<ImageSource> imageSource = JsonField.missing();
@@ -814,6 +877,32 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
+         * Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [
+         * <code>BucketRefInput</code>].
+         *
+         * @param bucketRefs the value
+         * @return this builder
+         */
+        public Builder bucketRefs(List<BucketRefInput> bucketRefs) {
+            this.bucketRefs = Utils.mutableList(bucketRefs);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code bucket_refs}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addBucketRefsItem(BucketRefInput item) {
+            if (this.bucketRefs == null) {
+                this.bucketRefs = new ArrayList<>();
+            }
+            this.bucketRefs.add(item);
+            return this;
+        }
+
+        /**
          * Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
          *
          * @param command the value
@@ -835,6 +924,17 @@ public final class CreateContainerAppCrdRequestBody {
                 this.command = new ArrayList<>();
             }
             this.command.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code cron_job} property.
+         *
+         * @param cronJob the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cronJob(CronJobInput cronJob) {
+            this.cronJob = JsonField.ofNullable(cronJob);
             return this;
         }
 
@@ -985,6 +1085,21 @@ public final class CreateContainerAppCrdRequestBody {
          */
         public Builder healthCheckPort(Integer healthCheckPort) {
             this.healthCheckPort = JsonField.ofNullable(healthCheckPort);
+            return this;
+        }
+
+        /**
+         * Content digest (<code>sha256:&lt;64 lowercase hex&gt;</code>) that pins the literal
+         * image: the pod runs <code>image_repository:image_tag&#64;image_digest</code>, so what
+         * runs is exactly what was built even if the tag moves. Refused with <code>image_source
+         * </code>, whose digest comes from <code>hyperfluid.toml</code>. Absent leaves the spec
+         * without a digest.
+         *
+         * @param imageDigest the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageDigest(String imageDigest) {
+            this.imageDigest = JsonField.ofNullable(imageDigest);
             return this;
         }
 

@@ -4,6 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.models.SavedQuerySort;
 import cloud.hyperfluid.models.SortDir;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
@@ -25,6 +26,7 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
     private final SortDir dir;
     private final Long page;
     private final Long limit;
+    private final List<String> tags;
 
     private PetiteRequeteListHarborTinyQueryQueriesOptions(Builder builder) {
         this.dataDockId = builder.dataDockId;
@@ -39,6 +41,7 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
         this.dir = builder.dir;
         this.page = builder.page;
         this.limit = builder.limit;
+        this.tags = builder.tags;
     }
 
     /**
@@ -78,6 +81,7 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
         builder.dir = dir;
         builder.page = page;
         builder.limit = limit;
+        builder.tags = tags;
         return builder;
     }
 
@@ -189,6 +193,16 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
         return Optional.ofNullable(limit);
     }
 
+    /**
+     * Keep only the rows carrying at least one of these tags. Repeat the parameter for several (
+     * <code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -210,7 +224,8 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
                 && Objects.equals(sort, that.sort)
                 && Objects.equals(dir, that.dir)
                 && Objects.equals(page, that.page)
-                && Objects.equals(limit, that.limit);
+                && Objects.equals(limit, that.limit)
+                && Objects.equals(tags, that.tags);
     }
 
     @Override
@@ -227,7 +242,8 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
                 sort,
                 dir,
                 page,
-                limit);
+                limit,
+                tags);
     }
 
     @Override
@@ -257,6 +273,8 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
                 + page
                 + ", limit="
                 + limit
+                + ", tags="
+                + tags
                 + "}";
     }
 
@@ -274,6 +292,7 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
         private SortDir dir;
         private Long page;
         private Long limit;
+        private List<String> tags;
 
         private Builder() {}
 
@@ -406,6 +425,18 @@ public final class PetiteRequeteListHarborTinyQueryQueriesOptions {
          */
         public Builder limit(Long limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Keep only the rows carrying at least one of these tags. Repeat the parameter for several
+         * (<code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+         *
+         * @param tags the value, null to leave it out
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = tags;
             return this;
         }
 

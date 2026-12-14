@@ -10,12 +10,14 @@ import cloud.hyperfluid.models.CreatePipelineRequestV2;
 import cloud.hyperfluid.models.CreateRefRequest;
 import cloud.hyperfluid.models.PipelineDetailResponse;
 import cloud.hyperfluid.models.PipelineResponseData;
+import cloud.hyperfluid.models.PipelineSort;
 import cloud.hyperfluid.models.PipelineStatusFilter;
 import cloud.hyperfluid.models.PipelinesPage;
 import cloud.hyperfluid.models.Ref;
 import cloud.hyperfluid.models.RefStatus;
 import cloud.hyperfluid.models.RefreshCredentialsSummary;
 import cloud.hyperfluid.models.SetPipelineOffPeakRequest;
+import cloud.hyperfluid.models.SortDir;
 import cloud.hyperfluid.models.TestImapConnectionRequest;
 import cloud.hyperfluid.models.TestImapConnectionResponse;
 import cloud.hyperfluid.models.TestS3ConnectionRequest;
@@ -175,6 +177,14 @@ public final class Pipelines {
         UUID value5 = options.harborId().orElse(null);
         if (value5 != null) {
             url.addQueryParameter("harbor_id", Utils.serializeQueryParam(value5));
+        }
+        PipelineSort value6 = options.sort().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value6));
+        }
+        SortDir value7 = options.dir().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value7));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")

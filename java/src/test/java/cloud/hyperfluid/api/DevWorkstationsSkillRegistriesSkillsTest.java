@@ -13,7 +13,9 @@ class DevWorkstationsSkillRegistriesSkillsTest {
     void create() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
-                        200, "application/json", "{\"content\":\"sample\",\"name\":\"sample\"}");
+                        200,
+                        "application/json",
+                        "{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}");
         mock.client
                 .devWorkstationsSkillRegistries()
                 .skills()
@@ -50,7 +52,9 @@ class DevWorkstationsSkillRegistriesSkillsTest {
     void update() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
-                        200, "application/json", "{\"content\":\"sample\",\"name\":\"sample\"}");
+                        200,
+                        "application/json",
+                        "{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}");
         mock.client
                 .devWorkstationsSkillRegistries()
                 .skills()

@@ -69,6 +69,10 @@ public final class CreateDevWorkstationRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> ociStoreSize = JsonField.missing();
 
+    @JsonProperty("opencode_anthropic")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> opencodeAnthropic = JsonField.missing();
+
     @JsonProperty("openrouter_key_secret_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> openrouterKeySecretId = JsonField.missing();
@@ -127,6 +131,7 @@ public final class CreateDevWorkstationRequest {
         this.name = builder.name;
         this.ociEnabled = builder.ociEnabled;
         this.ociStoreSize = builder.ociStoreSize;
+        this.opencodeAnthropic = builder.opencodeAnthropic;
         this.openrouterKeySecretId = builder.openrouterKeySecretId;
         this.repoProvider = builder.repoProvider;
         this.repoRef = builder.repoRef;
@@ -168,6 +173,7 @@ public final class CreateDevWorkstationRequest {
         builder.name = name;
         builder.ociEnabled = ociEnabled;
         builder.ociStoreSize = ociStoreSize;
+        builder.opencodeAnthropic = opencodeAnthropic;
         builder.openrouterKeySecretId = openrouterKeySecretId;
         builder.repoProvider = repoProvider;
         builder.repoRef = repoRef;
@@ -298,6 +304,18 @@ public final class CreateDevWorkstationRequest {
      */
     public Optional<String> ociStoreSize() {
         return ociStoreSize.asOptional();
+    }
+
+    /**
+     * With <code>inference_provider: claude</code> and a key: the workstation's opencode (the agent
+     * chat) also answers, through opencode's native <code>anthropic</code> provider, on that key;
+     * <code>inference_model</code> is then an Anthropic model id. Refused with any other provider
+     * or without a key. Omitted is off.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> opencodeAnthropic() {
+        return opencodeAnthropic.asOptional();
     }
 
     /**
@@ -464,6 +482,7 @@ public final class CreateDevWorkstationRequest {
                 && Objects.equals(name, that.name)
                 && Objects.equals(ociEnabled, that.ociEnabled)
                 && Objects.equals(ociStoreSize, that.ociStoreSize)
+                && Objects.equals(opencodeAnthropic, that.opencodeAnthropic)
                 && Objects.equals(openrouterKeySecretId, that.openrouterKeySecretId)
                 && Objects.equals(repoProvider, that.repoProvider)
                 && Objects.equals(repoRef, that.repoRef)
@@ -492,6 +511,7 @@ public final class CreateDevWorkstationRequest {
                 name,
                 ociEnabled,
                 ociStoreSize,
+                opencodeAnthropic,
                 openrouterKeySecretId,
                 repoProvider,
                 repoRef,
@@ -531,6 +551,8 @@ public final class CreateDevWorkstationRequest {
                 + ociEnabled
                 + ", ociStoreSize="
                 + ociStoreSize
+                + ", opencodeAnthropic="
+                + opencodeAnthropic
                 + ", openrouterKeySecretId="
                 + openrouterKeySecretId
                 + ", repoProvider="
@@ -571,6 +593,7 @@ public final class CreateDevWorkstationRequest {
         private String name;
         private JsonField<Boolean> ociEnabled = JsonField.missing();
         private JsonField<String> ociStoreSize = JsonField.missing();
+        private JsonField<Boolean> opencodeAnthropic = JsonField.missing();
         private JsonField<UUID> openrouterKeySecretId = JsonField.missing();
         private JsonField<String> repoProvider = JsonField.missing();
         private JsonField<String> repoRef = JsonField.missing();
@@ -781,6 +804,20 @@ public final class CreateDevWorkstationRequest {
          */
         public Builder ociStoreSize(String ociStoreSize) {
             this.ociStoreSize = JsonField.ofNullable(ociStoreSize);
+            return this;
+        }
+
+        /**
+         * With <code>inference_provider: claude</code> and a key: the workstation's opencode (the
+         * agent chat) also answers, through opencode's native <code>anthropic</code> provider, on
+         * that key; <code>inference_model</code> is then an Anthropic model id. Refused with any
+         * other provider or without a key. Omitted is off.
+         *
+         * @param opencodeAnthropic the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder opencodeAnthropic(Boolean opencodeAnthropic) {
+            this.opencodeAnthropic = JsonField.ofNullable(opencodeAnthropic);
             return this;
         }
 

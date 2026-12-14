@@ -16,6 +16,7 @@ import cloud.hyperfluid.models.SavedQueriesPage;
 import cloud.hyperfluid.models.SavedQuery;
 import cloud.hyperfluid.models.SqlCopilotRequest;
 import cloud.hyperfluid.models.SqlCopilotResponse;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.TinyQueryLimitsResponse;
 import cloud.hyperfluid.models.TrinoMetadata;
 import cloud.hyperfluid.models.UpdateSavedQueryRequest;
@@ -414,6 +415,62 @@ public final class PetiteRequeteAsync {
                                         harborId,
                                         options.toBuilder().page(next).build(),
                                         requestOptions));
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listHarborTinyQueryQueriesTags(final UUID harborId) {
+        return listHarborTinyQueryQueriesTags(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listHarborTinyQueryQueriesTags(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options) {
+        return listHarborTinyQueryQueriesTags(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listHarborTinyQueryQueriesTags(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryQueriesTags(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listHarborTinyQueryQueriesTags(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListHarborTinyQueryQueriesTags(harborId, options, requestOptions)
+                .sendAsync();
     }
 
     /**
@@ -1218,6 +1275,64 @@ public final class PetiteRequeteAsync {
                                                     harborId,
                                                     options,
                                                     requestOptions)));
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listHarborTinyQueryQueriesTags(
+                final UUID harborId) {
+            return listHarborTinyQueryQueriesTags(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listHarborTinyQueryQueriesTags(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options) {
+            return listHarborTinyQueryQueriesTags(harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listHarborTinyQueryQueriesTags(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return listHarborTinyQueryQueriesTags(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listHarborTinyQueryQueriesTags(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListHarborTinyQueryQueriesTags(harborId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

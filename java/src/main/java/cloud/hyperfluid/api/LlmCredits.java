@@ -8,7 +8,9 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreditBalance;
 import cloud.hyperfluid.models.CreditLedgerLine;
 import cloud.hyperfluid.models.CreditLedgerResponse;
+import cloud.hyperfluid.models.CreditLedgerSort;
 import cloud.hyperfluid.models.CreditSpendByModelResponse;
+import cloud.hyperfluid.models.SortDir;
 
 import okhttp3.HttpUrl;
 
@@ -154,7 +156,7 @@ public final class LlmCredits {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page: the response body, its items and the way to the next pages
@@ -168,7 +170,7 @@ public final class LlmCredits {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -183,7 +185,7 @@ public final class LlmCredits {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -199,7 +201,7 @@ public final class LlmCredits {
     }
 
     /**
-     * The statement, newest first.
+     * The statement, newest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -246,6 +248,14 @@ public final class LlmCredits {
         Long value2 = options.offset().orElse(null);
         if (value2 != null) {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value2));
+        }
+        CreditLedgerSort value3 = options.sort().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value3));
+        }
+        SortDir value4 = options.dir().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
@@ -366,7 +376,7 @@ public final class LlmCredits {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page
@@ -380,7 +390,7 @@ public final class LlmCredits {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -395,7 +405,7 @@ public final class LlmCredits {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -411,7 +421,7 @@ public final class LlmCredits {
         }
 
         /**
-         * The statement, newest first.
+         * The statement, newest first unless <code>sort</code> asks otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

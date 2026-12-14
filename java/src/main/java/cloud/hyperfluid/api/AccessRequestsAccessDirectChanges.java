@@ -8,6 +8,8 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AcknowledgeDirectAccessChangeBody;
 import cloud.hyperfluid.models.DirectAccessChangePage;
 import cloud.hyperfluid.models.DirectAccessChangeResponse;
+import cloud.hyperfluid.models.DirectAccessChangeSort;
+import cloud.hyperfluid.models.SortDir;
 
 import okhttp3.HttpUrl;
 
@@ -49,7 +51,9 @@ public final class AccessRequestsAccessDirectChanges {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page: the response body, its items and the way to the next pages
@@ -68,7 +72,9 @@ public final class AccessRequestsAccessDirectChanges {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -86,7 +92,9 @@ public final class AccessRequestsAccessDirectChanges {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -107,7 +115,9 @@ public final class AccessRequestsAccessDirectChanges {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -154,6 +164,14 @@ public final class AccessRequestsAccessDirectChanges {
         Integer value3 = options.limit().orElse(null);
         if (value3 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value3));
+        }
+        DirectAccessChangeSort value4 = options.sort().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value4));
+        }
+        SortDir value5 = options.dir().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value5));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
@@ -289,6 +307,8 @@ public final class AccessRequestsAccessDirectChanges {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page
@@ -309,6 +329,8 @@ public final class AccessRequestsAccessDirectChanges {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -328,6 +350,8 @@ public final class AccessRequestsAccessDirectChanges {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -349,6 +373,8 @@ public final class AccessRequestsAccessDirectChanges {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

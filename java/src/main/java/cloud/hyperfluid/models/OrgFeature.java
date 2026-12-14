@@ -155,6 +155,14 @@ public final class OrgFeature implements ToQueryParam {
     public static final OrgFeature ARGOCD_ENABLED =
             new OrgFeature("argocd_enabled", Value.ARGOCD_ENABLED);
 
+    /** The value {@code "yggdrasil_enabled"}. */
+    public static final OrgFeature YGGDRASIL_ENABLED =
+            new OrgFeature("yggdrasil_enabled", Value.YGGDRASIL_ENABLED);
+
+    /** The value {@code "user_pools_enabled"}. */
+    public static final OrgFeature USER_POOLS_ENABLED =
+            new OrgFeature("user_pools_enabled", Value.USER_POOLS_ENABLED);
+
     private static final Map<String, OrgFeature> constants =
             Map.ofEntries(
                     Map.entry("airflow_enabled", AIRFLOW_ENABLED),
@@ -189,7 +197,9 @@ public final class OrgFeature implements ToQueryParam {
                     Map.entry("sftp_enabled", SFTP_ENABLED),
                     Map.entry("virtual_desktops_enabled", VIRTUAL_DESKTOPS_ENABLED),
                     Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
-                    Map.entry("argocd_enabled", ARGOCD_ENABLED));
+                    Map.entry("argocd_enabled", ARGOCD_ENABLED),
+                    Map.entry("yggdrasil_enabled", YGGDRASIL_ENABLED),
+                    Map.entry("user_pools_enabled", USER_POOLS_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -341,7 +351,11 @@ public final class OrgFeature implements ToQueryParam {
         /** The {@code TRANSCRIPTION_MODELS_ENABLED} constant. */
         TRANSCRIPTION_MODELS_ENABLED,
         /** The {@code ARGOCD_ENABLED} constant. */
-        ARGOCD_ENABLED
+        ARGOCD_ENABLED,
+        /** The {@code YGGDRASIL_ENABLED} constant. */
+        YGGDRASIL_ENABLED,
+        /** The {@code USER_POOLS_ENABLED} constant. */
+        USER_POOLS_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -412,6 +426,10 @@ public final class OrgFeature implements ToQueryParam {
         TRANSCRIPTION_MODELS_ENABLED,
         /** The {@code ARGOCD_ENABLED} constant. */
         ARGOCD_ENABLED,
+        /** The {@code YGGDRASIL_ENABLED} constant. */
+        YGGDRASIL_ENABLED,
+        /** The {@code USER_POOLS_ENABLED} constant. */
+        USER_POOLS_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

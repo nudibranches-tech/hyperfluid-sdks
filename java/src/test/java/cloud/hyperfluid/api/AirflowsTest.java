@@ -33,7 +33,7 @@ class AirflowsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"sleep_mode\":true,\"status\":{\"phase\":\"sample\",\"spec_observed\":false,\"unresolved_allowlists\":[\"sample\"]},\"triggerer_enabled\":false}");
+                        "{\"sleep_mode\":false,\"status\":{\"phase\":\"sample\",\"spec_observed\":true,\"unresolved_allowlists\":[\"sample\"]},\"triggerer_enabled\":false}");
         mock.client
                 .airflows()
                 .retrieveCrd(

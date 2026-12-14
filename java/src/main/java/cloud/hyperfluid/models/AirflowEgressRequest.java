@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -39,6 +40,10 @@ public final class AirflowEgressRequest {
     @JsonProperty("fqdns")
     private List<String> fqdns;
 
+    @JsonProperty("hosts")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<AirflowEgressHostRequest>> hosts = JsonField.missing();
+
     @JsonProperty("in_cluster")
     private List<AirflowInClusterLinkRequest> inCluster;
 
@@ -49,6 +54,7 @@ public final class AirflowEgressRequest {
     private AirflowEgressRequest(Builder builder) {
         this.allowlists = Utils.copyList(builder.allowlists);
         this.fqdns = Utils.copyList(builder.fqdns);
+        this.hosts = builder.hosts.map(Utils::copyList);
         this.inCluster = Utils.copyList(builder.inCluster);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -71,6 +77,7 @@ public final class AirflowEgressRequest {
         Builder builder = new Builder();
         builder.allowlists = Utils.mutableList(allowlists);
         builder.fqdns = Utils.mutableList(fqdns);
+        builder.hosts = hosts.map(Utils::mutableList);
         builder.inCluster = Utils.mutableList(inCluster);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -95,6 +102,21 @@ public final class AirflowEgressRequest {
      */
     public Optional<List<String>> fqdns() {
         return Optional.ofNullable(fqdns);
+    }
+
+    /**
+     * Public hosts task pods may reach on explicit TCP ports (1 to 5 per host, at most
+     * `MAX_EGRESS_HOSTS` hosts). Each entry is refused with `400 egress host refused: `` when its
+     * host is not public, names a cluster service or a wildcard-IP DNS service, or a port is one of
+     * the abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and why).
+     *
+     * <p>On a `PATCH`, **absent keeps** the environment's current entries (a client that predates
+     * the field never clears them) and `[]` clears them. On a create, absent means none.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<AirflowEgressHostRequest>> hosts() {
+        return hosts.asOptional();
     }
 
     /**
@@ -136,13 +158,14 @@ public final class AirflowEgressRequest {
         AirflowEgressRequest that = (AirflowEgressRequest) o;
         return Objects.equals(allowlists, that.allowlists)
                 && Objects.equals(fqdns, that.fqdns)
+                && Objects.equals(hosts, that.hosts)
                 && Objects.equals(inCluster, that.inCluster)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(allowlists, fqdns, inCluster, additionalProperties);
+        return Objects.hash(allowlists, fqdns, hosts, inCluster, additionalProperties);
     }
 
     @Override
@@ -152,6 +175,8 @@ public final class AirflowEgressRequest {
                 + allowlists
                 + ", fqdns="
                 + fqdns
+                + ", hosts="
+                + hosts
                 + ", inCluster="
                 + inCluster
                 + ", additionalProperties="
@@ -163,6 +188,7 @@ public final class AirflowEgressRequest {
     public static final class Builder {
         private List<String> allowlists;
         private List<String> fqdns;
+        private JsonField<List<AirflowEgressHostRequest>> hosts = JsonField.missing();
         private List<AirflowInClusterLinkRequest> inCluster;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -219,6 +245,41 @@ public final class AirflowEgressRequest {
                 this.fqdns = new ArrayList<>();
             }
             this.fqdns.add(item);
+            return this;
+        }
+
+        /**
+         * Public hosts task pods may reach on explicit TCP ports (1 to 5 per host, at most
+         * `MAX_EGRESS_HOSTS` hosts). Each entry is refused with `400 egress host refused: `` when
+         * its host is not public, names a cluster service or a wildcard-IP DNS service, or a port
+         * is one of the abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
+         * why).
+         *
+         * <p>On a `PATCH`, **absent keeps** the environment's current entries (a client that
+         * predates the field never clears them) and `[]` clears them. On a create, absent means
+         * none.
+         *
+         * @param hosts the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder hosts(List<AirflowEgressHostRequest> hosts) {
+            this.hosts = JsonField.ofNullable(Utils.mutableList(hosts));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code hosts}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addHostsItem(AirflowEgressHostRequest item) {
+            List<AirflowEgressHostRequest> items = this.hosts.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.hosts = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 

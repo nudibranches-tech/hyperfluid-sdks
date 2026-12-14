@@ -11,6 +11,7 @@ import cloud.hyperfluid.models.CreateSavedQueryRequest;
 import cloud.hyperfluid.models.ExecuteRequest;
 import cloud.hyperfluid.models.QueryHistoryEntry;
 import cloud.hyperfluid.models.QueryHistoryPage;
+import cloud.hyperfluid.models.QueryHistorySort;
 import cloud.hyperfluid.models.QueryResult;
 import cloud.hyperfluid.models.QueryRun;
 import cloud.hyperfluid.models.ResultsPage;
@@ -20,6 +21,7 @@ import cloud.hyperfluid.models.SavedQuerySort;
 import cloud.hyperfluid.models.SortDir;
 import cloud.hyperfluid.models.SqlCopilotRequest;
 import cloud.hyperfluid.models.SqlCopilotResponse;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.TinyQueryLimitsResponse;
 import cloud.hyperfluid.models.TrinoMetadata;
 import cloud.hyperfluid.models.UpdateSavedQueryRequest;
@@ -443,13 +445,21 @@ public final class PetiteRequete {
         if (value5 != null) {
             url.addQueryParameter("scheduled_query_id", Utils.serializeQueryParam(value5));
         }
-        Long value6 = options.page().orElse(null);
+        QueryHistorySort value6 = options.sort().orElse(null);
         if (value6 != null) {
-            url.addQueryParameter("page", Utils.serializeQueryParam(value6));
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value6));
         }
-        Long value7 = options.perPage().orElse(null);
+        SortDir value7 = options.dir().orElse(null);
         if (value7 != null) {
-            url.addQueryParameter("per_page", Utils.serializeQueryParam(value7));
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value7));
+        }
+        Long value8 = options.page().orElse(null);
+        if (value8 != null) {
+            url.addQueryParameter("page", Utils.serializeQueryParam(value8));
+        }
+        Long value9 = options.perPage().orElse(null);
+        if (value9 != null) {
+            url.addQueryParameter("per_page", Utils.serializeQueryParam(value9));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
@@ -651,6 +661,10 @@ public final class PetiteRequete {
         if (value12 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value12));
         }
+        List<String> value13 = options.tags().orElse(null);
+        if (value13 != null) {
+            Utils.addExplodedQueryParameter(url, "tags", value13);
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
@@ -687,6 +701,86 @@ public final class PetiteRequete {
             return null;
         }
         return current + 1;
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public TagOptions listHarborTinyQueryQueriesTags(final UUID harborId) {
+        return listHarborTinyQueryQueriesTags(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public TagOptions listHarborTinyQueryQueriesTags(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options) {
+        return listHarborTinyQueryQueriesTags(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TagOptions listHarborTinyQueryQueriesTags(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryQueriesTags(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TagOptions listHarborTinyQueryQueriesTags(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListHarborTinyQueryQueriesTags(harborId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<TagOptions> exchangeListHarborTinyQueryQueriesTags(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("tiny-query/queries/tags");
+        Boolean value1 = options.scheduled().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("scheduled", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(TagOptions.class);
     }
 
     /**
@@ -1696,6 +1790,64 @@ public final class PetiteRequete {
                     response.headers(),
                     pageOfListHarborTinyQueryQueries(
                             response.body(), harborId, options, requestOptions));
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listHarborTinyQueryQueriesTags(final UUID harborId) {
+            return listHarborTinyQueryQueriesTags(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listHarborTinyQueryQueriesTags(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options) {
+            return listHarborTinyQueryQueriesTags(harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listHarborTinyQueryQueriesTags(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return listHarborTinyQueryQueriesTags(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryQueriesTagsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listHarborTinyQueryQueriesTags(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryQueriesTagsOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeListHarborTinyQueryQueriesTags(harborId, options, requestOptions)
+                    .sendRaw();
         }
 
         /**

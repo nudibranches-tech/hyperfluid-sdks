@@ -1,6 +1,10 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.SortDir;
+import cloud.hyperfluid.models.VirtualMachineSort;
+
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -9,11 +13,17 @@ public final class VirtualMachinesListOptions {
     private final Long page;
     private final Long limit;
     private final String search;
+    private final VirtualMachineSort sort;
+    private final SortDir dir;
+    private final List<String> tags;
 
     private VirtualMachinesListOptions(Builder builder) {
         this.page = builder.page;
         this.limit = builder.limit;
         this.search = builder.search;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
+        this.tags = builder.tags;
     }
 
     /**
@@ -44,6 +54,9 @@ public final class VirtualMachinesListOptions {
         builder.page = page;
         builder.limit = limit;
         builder.search = search;
+        builder.sort = sort;
+        builder.dir = dir;
+        builder.tags = tags;
         return builder;
     }
 
@@ -74,6 +87,35 @@ public final class VirtualMachinesListOptions {
         return Optional.ofNullable(search);
     }
 
+    /**
+     * Column to order by. Absent keeps the default, newest machine first (<code>created_at</code>
+     * descending).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<VirtualMachineSort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
+    /**
+     * Keep only the rows carrying at least one of these tags. Repeat the parameter for several (
+     * <code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -85,12 +127,15 @@ public final class VirtualMachinesListOptions {
         VirtualMachinesListOptions that = (VirtualMachinesListOptions) o;
         return Objects.equals(page, that.page)
                 && Objects.equals(limit, that.limit)
-                && Objects.equals(search, that.search);
+                && Objects.equals(search, that.search)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir)
+                && Objects.equals(tags, that.tags);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(page, limit, search);
+        return Objects.hash(page, limit, search, sort, dir, tags);
     }
 
     @Override
@@ -102,6 +147,12 @@ public final class VirtualMachinesListOptions {
                 + limit
                 + ", search="
                 + search
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
+                + ", tags="
+                + tags
                 + "}";
     }
 
@@ -110,6 +161,9 @@ public final class VirtualMachinesListOptions {
         private Long page;
         private Long limit;
         private String search;
+        private VirtualMachineSort sort;
+        private SortDir dir;
+        private List<String> tags;
 
         private Builder() {}
 
@@ -143,6 +197,41 @@ public final class VirtualMachinesListOptions {
          */
         public Builder search(String search) {
             this.search = search;
+            return this;
+        }
+
+        /**
+         * Column to order by. Absent keeps the default, newest machine first (<code>created_at
+         * </code> descending).
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(VirtualMachineSort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
+            return this;
+        }
+
+        /**
+         * Keep only the rows carrying at least one of these tags. Repeat the parameter for several
+         * (<code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+         *
+         * @param tags the value, null to leave it out
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = tags;
             return this;
         }
 

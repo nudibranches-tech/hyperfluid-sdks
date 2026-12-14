@@ -36,6 +36,14 @@ public final class ContainerAppCrdSpecResponse {
     @JsonProperty("args")
     private List<String> args;
 
+    @JsonProperty("auth")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AuthSpec> auth = JsonField.missing();
+
+    @JsonProperty("auth_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ContainerAppAuthStatus> authStatus = JsonField.missing();
+
     @JsonProperty("autoscaling")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
@@ -57,6 +65,10 @@ public final class ContainerAppCrdSpecResponse {
     @JsonProperty("cpu_request")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> cpuRequest = JsonField.missing();
+
+    @JsonProperty("cron_job")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<CronJobResponse> cronJob = JsonField.missing();
 
     @JsonProperty("custom_domains")
     private List<CustomDomainResponse> customDomains;
@@ -186,12 +198,15 @@ public final class ContainerAppCrdSpecResponse {
     private ContainerAppCrdSpecResponse(Builder builder) {
         this.alertOnSyncFailure = builder.alertOnSyncFailure;
         this.args = Utils.copyList(builder.args);
+        this.auth = builder.auth;
+        this.authStatus = builder.authStatus;
         this.autoscaling = builder.autoscaling;
         this.bonusCpuMillis = builder.bonusCpuMillis;
         this.bucketRefs = Utils.copyList(builder.bucketRefs);
         this.command = Utils.copyList(builder.command);
         this.cpuLimit = builder.cpuLimit;
         this.cpuRequest = builder.cpuRequest;
+        this.cronJob = builder.cronJob;
         this.customDomains = Utils.copyList(builder.customDomains);
         this.enabled = builder.enabled;
         this.entitlementCpuMillis = builder.entitlementCpuMillis;
@@ -248,12 +263,15 @@ public final class ContainerAppCrdSpecResponse {
         Builder builder = new Builder();
         builder.alertOnSyncFailure = alertOnSyncFailure;
         builder.args = Utils.mutableList(args);
+        builder.auth = auth;
+        builder.authStatus = authStatus;
         builder.autoscaling = autoscaling;
         builder.bonusCpuMillis = bonusCpuMillis;
         builder.bucketRefs = Utils.mutableList(bucketRefs);
         builder.command = Utils.mutableList(command);
         builder.cpuLimit = cpuLimit;
         builder.cpuRequest = cpuRequest;
+        builder.cronJob = cronJob;
         builder.customDomains = Utils.mutableList(customDomains);
         builder.enabled = enabled;
         builder.entitlementCpuMillis = entitlementCpuMillis;
@@ -312,6 +330,24 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
+     * The {@code auth} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AuthSpec> auth() {
+        return auth.asOptional();
+    }
+
+    /**
+     * The {@code auth_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ContainerAppAuthStatus> authStatus() {
+        return authStatus.asOptional();
+    }
+
+    /**
      * The {@code autoscaling} property.
      *
      * @return the value, empty when unset or null
@@ -367,6 +403,15 @@ public final class ContainerAppCrdSpecResponse {
      */
     public Optional<String> cpuRequest() {
         return cpuRequest.asOptional();
+    }
+
+    /**
+     * The {@code cron_job} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<CronJobResponse> cronJob() {
+        return cronJob.asOptional();
     }
 
     /**
@@ -635,7 +680,7 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
-     * The {@code replicas} property.
+     * Replicas of a Deployment app; 0 for a CronJob app, which keeps none running between its runs.
      *
      * @return the value, never null
      */
@@ -762,12 +807,15 @@ public final class ContainerAppCrdSpecResponse {
         ContainerAppCrdSpecResponse that = (ContainerAppCrdSpecResponse) o;
         return Objects.equals(alertOnSyncFailure, that.alertOnSyncFailure)
                 && Objects.equals(args, that.args)
+                && Objects.equals(auth, that.auth)
+                && Objects.equals(authStatus, that.authStatus)
                 && Objects.equals(autoscaling, that.autoscaling)
                 && Objects.equals(bonusCpuMillis, that.bonusCpuMillis)
                 && Objects.equals(bucketRefs, that.bucketRefs)
                 && Objects.equals(command, that.command)
                 && Objects.equals(cpuLimit, that.cpuLimit)
                 && Objects.equals(cpuRequest, that.cpuRequest)
+                && Objects.equals(cronJob, that.cronJob)
                 && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(entitlementCpuMillis, that.entitlementCpuMillis)
@@ -811,12 +859,15 @@ public final class ContainerAppCrdSpecResponse {
         return Objects.hash(
                 alertOnSyncFailure,
                 args,
+                auth,
+                authStatus,
                 autoscaling,
                 bonusCpuMillis,
                 bucketRefs,
                 command,
                 cpuLimit,
                 cpuRequest,
+                cronJob,
                 customDomains,
                 enabled,
                 entitlementCpuMillis,
@@ -862,6 +913,10 @@ public final class ContainerAppCrdSpecResponse {
                 + alertOnSyncFailure
                 + ", args="
                 + args
+                + ", auth="
+                + auth
+                + ", authStatus="
+                + authStatus
                 + ", autoscaling="
                 + autoscaling
                 + ", bonusCpuMillis="
@@ -874,6 +929,8 @@ public final class ContainerAppCrdSpecResponse {
                 + cpuLimit
                 + ", cpuRequest="
                 + cpuRequest
+                + ", cronJob="
+                + cronJob
                 + ", customDomains="
                 + customDomains
                 + ", enabled="
@@ -953,12 +1010,15 @@ public final class ContainerAppCrdSpecResponse {
     public static final class Builder {
         private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
         private List<String> args;
+        private JsonField<AuthSpec> auth = JsonField.missing();
+        private JsonField<ContainerAppAuthStatus> authStatus = JsonField.missing();
         private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
         private JsonField<Long> bonusCpuMillis = JsonField.missing();
         private List<BucketRefSpecResponse> bucketRefs;
         private List<String> command;
         private JsonField<String> cpuLimit = JsonField.missing();
         private JsonField<String> cpuRequest = JsonField.missing();
+        private JsonField<CronJobResponse> cronJob = JsonField.missing();
         private List<CustomDomainResponse> customDomains;
         private Boolean enabled;
         private JsonField<Long> entitlementCpuMillis = JsonField.missing();
@@ -1032,6 +1092,28 @@ public final class ContainerAppCrdSpecResponse {
                 this.args = new ArrayList<>();
             }
             this.args.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code auth} property.
+         *
+         * @param auth the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder auth(AuthSpec auth) {
+            this.auth = JsonField.ofNullable(auth);
+            return this;
+        }
+
+        /**
+         * The {@code auth_status} property.
+         *
+         * @param authStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder authStatus(ContainerAppAuthStatus authStatus) {
+            this.authStatus = JsonField.ofNullable(authStatus);
             return this;
         }
 
@@ -1131,6 +1213,17 @@ public final class ContainerAppCrdSpecResponse {
          */
         public Builder cpuRequest(String cpuRequest) {
             this.cpuRequest = JsonField.ofNullable(cpuRequest);
+            return this;
+        }
+
+        /**
+         * The {@code cron_job} property.
+         *
+         * @param cronJob the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cronJob(CronJobResponse cronJob) {
+            this.cronJob = JsonField.ofNullable(cronJob);
             return this;
         }
 
@@ -1550,7 +1643,8 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
-         * The {@code replicas} property.
+         * Replicas of a Deployment app; 0 for a CronJob app, which keeps none running between its
+         * runs.
          *
          * @param replicas the value
          * @return this builder

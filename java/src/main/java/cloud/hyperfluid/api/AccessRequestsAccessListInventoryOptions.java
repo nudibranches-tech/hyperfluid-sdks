@@ -1,7 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.AccessInventorySort;
 import cloud.hyperfluid.models.InventoryFilter;
+import cloud.hyperfluid.models.SortDir;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -15,6 +17,8 @@ public final class AccessRequestsAccessListInventoryOptions {
     private final UUID principalId;
     private final String cursor;
     private final Integer limit;
+    private final AccessInventorySort sort;
+    private final SortDir dir;
 
     private AccessRequestsAccessListInventoryOptions(Builder builder) {
         this.filter = builder.filter;
@@ -23,6 +27,8 @@ public final class AccessRequestsAccessListInventoryOptions {
         this.principalId = builder.principalId;
         this.cursor = builder.cursor;
         this.limit = builder.limit;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
     }
 
     /**
@@ -56,6 +62,8 @@ public final class AccessRequestsAccessListInventoryOptions {
         builder.principalId = principalId;
         builder.cursor = cursor;
         builder.limit = limit;
+        builder.sort = sort;
+        builder.dir = dir;
         return builder;
     }
 
@@ -114,6 +122,24 @@ public final class AccessRequestsAccessListInventoryOptions {
         return Optional.ofNullable(limit);
     }
 
+    /**
+     * Column to order the lines by, over every page. Absent keeps the default, by principal.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<AccessInventorySort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -129,12 +155,14 @@ public final class AccessRequestsAccessListInventoryOptions {
                 && Objects.equals(principalType, that.principalType)
                 && Objects.equals(principalId, that.principalId)
                 && Objects.equals(cursor, that.cursor)
-                && Objects.equals(limit, that.limit);
+                && Objects.equals(limit, that.limit)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(filter, harborId, principalType, principalId, cursor, limit);
+        return Objects.hash(filter, harborId, principalType, principalId, cursor, limit, sort, dir);
     }
 
     @Override
@@ -152,6 +180,10 @@ public final class AccessRequestsAccessListInventoryOptions {
                 + cursor
                 + ", limit="
                 + limit
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
                 + "}";
     }
 
@@ -163,6 +195,8 @@ public final class AccessRequestsAccessListInventoryOptions {
         private UUID principalId;
         private String cursor;
         private Integer limit;
+        private AccessInventorySort sort;
+        private SortDir dir;
 
         private Builder() {}
 
@@ -230,6 +264,28 @@ public final class AccessRequestsAccessListInventoryOptions {
          */
         public Builder limit(Integer limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Column to order the lines by, over every page. Absent keeps the default, by principal.
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(AccessInventorySort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
             return this;
         }
 

@@ -8,6 +8,7 @@ import cloud.hyperfluid.models.PatchVirtualMachineCrdRequestBody;
 import cloud.hyperfluid.models.ReleaseRootDiskRequestBody;
 import cloud.hyperfluid.models.ReleaseRootDiskResponse;
 import cloud.hyperfluid.models.RestartVirtualMachineResponse;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.VirtualMachineImageCatalog;
 import cloud.hyperfluid.models.VirtualMachineResponse;
 import cloud.hyperfluid.models.VirtualMachinesPage;
@@ -213,6 +214,32 @@ public final class VirtualMachinesAsync {
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
         return sync.exchangeRetrieveImageCatalog(organizationId, harborId, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listTags(final UUID organizationId, final UUID harborId) {
+        return listTags(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listTags(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return sync.exchangeListTags(organizationId, harborId, requestOptions).sendAsync();
     }
 
     /**
@@ -583,6 +610,35 @@ public final class VirtualMachinesAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeRetrieveImageCatalog(organizationId, harborId, requestOptions)
                     .sendRawAsync();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listTags(
+                final UUID organizationId, final UUID harborId) {
+            return listTags(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listTags(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListTags(organizationId, harborId, requestOptions).sendRawAsync();
         }
 
         /**

@@ -38,7 +38,7 @@ public final class ModelCatalogAsync {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page, once received
@@ -48,7 +48,7 @@ public final class ModelCatalogAsync {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -60,7 +60,7 @@ public final class ModelCatalogAsync {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -72,7 +72,7 @@ public final class ModelCatalogAsync {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -114,7 +114,8 @@ public final class ModelCatalogAsync {
         private WithRawResponse() {}
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page, once received
@@ -126,7 +127,8 @@ public final class ModelCatalogAsync {
         }
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -138,7 +140,8 @@ public final class ModelCatalogAsync {
         }
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -150,7 +153,8 @@ public final class ModelCatalogAsync {
         }
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

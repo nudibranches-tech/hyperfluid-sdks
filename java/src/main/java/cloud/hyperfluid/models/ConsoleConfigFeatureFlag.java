@@ -135,6 +135,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag RABBITMQ_ENABLED =
             new ConsoleConfigFeatureFlag("rabbitmq_enabled", Value.RABBITMQ_ENABLED);
 
+    /** The value {@code "user_pools_enabled"}. */
+    public static final ConsoleConfigFeatureFlag USER_POOLS_ENABLED =
+            new ConsoleConfigFeatureFlag("user_pools_enabled", Value.USER_POOLS_ENABLED);
+
     /** The value {@code "red_team_enabled"}. */
     public static final ConsoleConfigFeatureFlag RED_TEAM_ENABLED =
             new ConsoleConfigFeatureFlag("red_team_enabled", Value.RED_TEAM_ENABLED);
@@ -164,6 +168,10 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     /** The value {@code "show_signup_page"}. */
     public static final ConsoleConfigFeatureFlag SHOW_SIGNUP_PAGE =
             new ConsoleConfigFeatureFlag("show_signup_page", Value.SHOW_SIGNUP_PAGE);
+
+    /** The value {@code "yggdrasil_enabled"}. */
+    public static final ConsoleConfigFeatureFlag YGGDRASIL_ENABLED =
+            new ConsoleConfigFeatureFlag("yggdrasil_enabled", Value.YGGDRASIL_ENABLED);
 
     private static final Map<String, ConsoleConfigFeatureFlag> constants =
             Map.ofEntries(
@@ -196,13 +204,15 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("source_control_enabled", SOURCE_CONTROL_ENABLED),
                     Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
                     Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED),
+                    Map.entry("user_pools_enabled", USER_POOLS_ENABLED),
                     Map.entry("red_team_enabled", RED_TEAM_ENABLED),
                     Map.entry("helm_conversion_enabled", HELM_CONVERSION_ENABLED),
                     Map.entry("sftp_enabled", SFTP_ENABLED),
                     Map.entry("virtual_desktops_enabled", VIRTUAL_DESKTOPS_ENABLED),
                     Map.entry("transcription_models_enabled", TRANSCRIPTION_MODELS_ENABLED),
                     Map.entry("argocd_enabled", ARGOCD_ENABLED),
-                    Map.entry("show_signup_page", SHOW_SIGNUP_PAGE));
+                    Map.entry("show_signup_page", SHOW_SIGNUP_PAGE),
+                    Map.entry("yggdrasil_enabled", YGGDRASIL_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -348,6 +358,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         AI_GATEWAY_ENABLED,
         /** The {@code RABBITMQ_ENABLED} constant. */
         RABBITMQ_ENABLED,
+        /** The {@code USER_POOLS_ENABLED} constant. */
+        USER_POOLS_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
         /** The {@code HELM_CONVERSION_ENABLED} constant. */
@@ -361,7 +373,9 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         /** The {@code ARGOCD_ENABLED} constant. */
         ARGOCD_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
-        SHOW_SIGNUP_PAGE
+        SHOW_SIGNUP_PAGE,
+        /** The {@code YGGDRASIL_ENABLED} constant. */
+        YGGDRASIL_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -424,6 +438,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         AI_GATEWAY_ENABLED,
         /** The {@code RABBITMQ_ENABLED} constant. */
         RABBITMQ_ENABLED,
+        /** The {@code USER_POOLS_ENABLED} constant. */
+        USER_POOLS_ENABLED,
         /** The {@code RED_TEAM_ENABLED} constant. */
         RED_TEAM_ENABLED,
         /** The {@code HELM_CONVERSION_ENABLED} constant. */
@@ -438,6 +454,8 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         ARGOCD_ENABLED,
         /** The {@code SHOW_SIGNUP_PAGE} constant. */
         SHOW_SIGNUP_PAGE,
+        /** The {@code YGGDRASIL_ENABLED} constant. */
+        YGGDRASIL_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

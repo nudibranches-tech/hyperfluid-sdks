@@ -53,6 +53,10 @@ public final class AirflowCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AirflowEgressRequest> egress = JsonField.missing();
 
+    @JsonProperty("generation")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> generation = JsonField.missing();
+
     @JsonProperty("memory_limit")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> memoryLimit = JsonField.missing();
@@ -92,6 +96,7 @@ public final class AirflowCrdSpecResponse {
         this.cpuRequest = builder.cpuRequest;
         this.dagBucketRef = builder.dagBucketRef;
         this.egress = builder.egress;
+        this.generation = builder.generation;
         this.memoryLimit = builder.memoryLimit;
         this.memoryRequest = builder.memoryRequest;
         this.postgresRef = builder.postgresRef;
@@ -124,6 +129,7 @@ public final class AirflowCrdSpecResponse {
         builder.cpuRequest = cpuRequest;
         builder.dagBucketRef = dagBucketRef;
         builder.egress = egress;
+        builder.generation = generation;
         builder.memoryLimit = memoryLimit;
         builder.memoryRequest = memoryRequest;
         builder.postgresRef = postgresRef;
@@ -182,6 +188,17 @@ public final class AirflowCrdSpecResponse {
      */
     public Optional<AirflowEgressRequest> egress() {
         return egress.asOptional();
+    }
+
+    /**
+     * The CR's <code>metadata.generation</code> this spec was read at. Send it back as <code>
+     * egress_generation</code> on an egress <code>PATCH</code> to have it refused with a <code>409
+     * </code> if the spec changed in between (C30).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> generation() {
+        return generation.asOptional();
     }
 
     /**
@@ -289,6 +306,7 @@ public final class AirflowCrdSpecResponse {
                 && Objects.equals(cpuRequest, that.cpuRequest)
                 && Objects.equals(dagBucketRef, that.dagBucketRef)
                 && Objects.equals(egress, that.egress)
+                && Objects.equals(generation, that.generation)
                 && Objects.equals(memoryLimit, that.memoryLimit)
                 && Objects.equals(memoryRequest, that.memoryRequest)
                 && Objects.equals(postgresRef, that.postgresRef)
@@ -308,6 +326,7 @@ public final class AirflowCrdSpecResponse {
                 cpuRequest,
                 dagBucketRef,
                 egress,
+                generation,
                 memoryLimit,
                 memoryRequest,
                 postgresRef,
@@ -332,6 +351,8 @@ public final class AirflowCrdSpecResponse {
                 + dagBucketRef
                 + ", egress="
                 + egress
+                + ", generation="
+                + generation
                 + ", memoryLimit="
                 + memoryLimit
                 + ", memoryRequest="
@@ -360,6 +381,7 @@ public final class AirflowCrdSpecResponse {
         private JsonField<String> cpuRequest = JsonField.missing();
         private JsonField<String> dagBucketRef = JsonField.missing();
         private JsonField<AirflowEgressRequest> egress = JsonField.missing();
+        private JsonField<Long> generation = JsonField.missing();
         private JsonField<String> memoryLimit = JsonField.missing();
         private JsonField<String> memoryRequest = JsonField.missing();
         private JsonField<String> postgresRef = JsonField.missing();
@@ -444,6 +466,19 @@ public final class AirflowCrdSpecResponse {
          */
         public Builder egress(AirflowEgressRequest egress) {
             this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The CR's <code>metadata.generation</code> this spec was read at. Send it back as <code>
+         * egress_generation</code> on an egress <code>PATCH</code> to have it refused with a <code>
+         * 409</code> if the spec changed in between (C30).
+         *
+         * @param generation the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder generation(Long generation) {
+            this.generation = JsonField.ofNullable(generation);
             return this;
         }
 

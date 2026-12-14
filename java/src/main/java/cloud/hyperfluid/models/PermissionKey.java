@@ -354,6 +354,26 @@ public final class PermissionKey implements ToQueryParam {
             new PermissionKey(
                     "managed_postgresql_import:delete", Value.MANAGED_POSTGRESQL_IMPORT_DELETE);
 
+    /** The value {@code "user_pool:create"}. */
+    public static final PermissionKey USER_POOL_CREATE =
+            new PermissionKey("user_pool:create", Value.USER_POOL_CREATE);
+
+    /** The value {@code "user_pool:read"}. */
+    public static final PermissionKey USER_POOL_READ =
+            new PermissionKey("user_pool:read", Value.USER_POOL_READ);
+
+    /** The value {@code "user_pool:update"}. */
+    public static final PermissionKey USER_POOL_UPDATE =
+            new PermissionKey("user_pool:update", Value.USER_POOL_UPDATE);
+
+    /** The value {@code "user_pool:delete"}. */
+    public static final PermissionKey USER_POOL_DELETE =
+            new PermissionKey("user_pool:delete", Value.USER_POOL_DELETE);
+
+    /** The value {@code "user_pool:manage_users"}. */
+    public static final PermissionKey USER_POOL_MANAGE_USERS =
+            new PermissionKey("user_pool:manage_users", Value.USER_POOL_MANAGE_USERS);
+
     /** The value {@code "virtual_machine:create"}. */
     public static final PermissionKey VIRTUAL_MACHINE_CREATE =
             new PermissionKey("virtual_machine:create", Value.VIRTUAL_MACHINE_CREATE);
@@ -854,6 +874,14 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey DOCS_MANAGE =
             new PermissionKey("docs:manage", Value.DOCS_MANAGE);
 
+    /** The value {@code "yggdrasil:read"}. */
+    public static final PermissionKey YGGDRASIL_READ =
+            new PermissionKey("yggdrasil:read", Value.YGGDRASIL_READ);
+
+    /** The value {@code "yggdrasil:write"}. */
+    public static final PermissionKey YGGDRASIL_WRITE =
+            new PermissionKey("yggdrasil:write", Value.YGGDRASIL_WRITE);
+
     /** The value {@code "registry:pull"}. */
     public static final PermissionKey REGISTRY_PULL =
             new PermissionKey("registry:pull", Value.REGISTRY_PULL);
@@ -1114,6 +1142,11 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("managed_postgresql_import:create", MANAGED_POSTGRESQL_IMPORT_CREATE),
                     Map.entry("managed_postgresql_import:read", MANAGED_POSTGRESQL_IMPORT_READ),
                     Map.entry("managed_postgresql_import:delete", MANAGED_POSTGRESQL_IMPORT_DELETE),
+                    Map.entry("user_pool:create", USER_POOL_CREATE),
+                    Map.entry("user_pool:read", USER_POOL_READ),
+                    Map.entry("user_pool:update", USER_POOL_UPDATE),
+                    Map.entry("user_pool:delete", USER_POOL_DELETE),
+                    Map.entry("user_pool:manage_users", USER_POOL_MANAGE_USERS),
                     Map.entry("virtual_machine:create", VIRTUAL_MACHINE_CREATE),
                     Map.entry("virtual_machine:read", VIRTUAL_MACHINE_READ),
                     Map.entry("virtual_machine:update", VIRTUAL_MACHINE_UPDATE),
@@ -1243,6 +1276,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("log_investigation:purge", LOG_INVESTIGATION_PURGE),
                     Map.entry("docs:read", DOCS_READ),
                     Map.entry("docs:manage", DOCS_MANAGE),
+                    Map.entry("yggdrasil:read", YGGDRASIL_READ),
+                    Map.entry("yggdrasil:write", YGGDRASIL_WRITE),
                     Map.entry("registry:pull", REGISTRY_PULL),
                     Map.entry("registry:push", REGISTRY_PUSH),
                     Map.entry("registry:delete", REGISTRY_DELETE),
@@ -1535,6 +1570,16 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_IMPORT_READ,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_DELETE} constant. */
         MANAGED_POSTGRESQL_IMPORT_DELETE,
+        /** The {@code USER_POOL_CREATE} constant. */
+        USER_POOL_CREATE,
+        /** The {@code USER_POOL_READ} constant. */
+        USER_POOL_READ,
+        /** The {@code USER_POOL_UPDATE} constant. */
+        USER_POOL_UPDATE,
+        /** The {@code USER_POOL_DELETE} constant. */
+        USER_POOL_DELETE,
+        /** The {@code USER_POOL_MANAGE_USERS} constant. */
+        USER_POOL_MANAGE_USERS,
         /** The {@code VIRTUAL_MACHINE_CREATE} constant. */
         VIRTUAL_MACHINE_CREATE,
         /** The {@code VIRTUAL_MACHINE_READ} constant. */
@@ -1785,6 +1830,10 @@ public final class PermissionKey implements ToQueryParam {
         DOCS_READ,
         /** The {@code DOCS_MANAGE} constant. */
         DOCS_MANAGE,
+        /** The {@code YGGDRASIL_READ} constant. */
+        YGGDRASIL_READ,
+        /** The {@code YGGDRASIL_WRITE} constant. */
+        YGGDRASIL_WRITE,
         /** The {@code REGISTRY_PULL} constant. */
         REGISTRY_PULL,
         /** The {@code REGISTRY_PUSH} constant. */
@@ -2039,6 +2088,16 @@ public final class PermissionKey implements ToQueryParam {
         MANAGED_POSTGRESQL_IMPORT_READ,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_DELETE} constant. */
         MANAGED_POSTGRESQL_IMPORT_DELETE,
+        /** The {@code USER_POOL_CREATE} constant. */
+        USER_POOL_CREATE,
+        /** The {@code USER_POOL_READ} constant. */
+        USER_POOL_READ,
+        /** The {@code USER_POOL_UPDATE} constant. */
+        USER_POOL_UPDATE,
+        /** The {@code USER_POOL_DELETE} constant. */
+        USER_POOL_DELETE,
+        /** The {@code USER_POOL_MANAGE_USERS} constant. */
+        USER_POOL_MANAGE_USERS,
         /** The {@code VIRTUAL_MACHINE_CREATE} constant. */
         VIRTUAL_MACHINE_CREATE,
         /** The {@code VIRTUAL_MACHINE_READ} constant. */
@@ -2289,6 +2348,10 @@ public final class PermissionKey implements ToQueryParam {
         DOCS_READ,
         /** The {@code DOCS_MANAGE} constant. */
         DOCS_MANAGE,
+        /** The {@code YGGDRASIL_READ} constant. */
+        YGGDRASIL_READ,
+        /** The {@code YGGDRASIL_WRITE} constant. */
+        YGGDRASIL_WRITE,
         /** The {@code REGISTRY_PULL} constant. */
         REGISTRY_PULL,
         /** The {@code REGISTRY_PUSH} constant. */
