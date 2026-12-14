@@ -15,6 +15,15 @@ pub struct VirtualMachinesListOptions {
     /// Case-insensitive substring match on the virtual machine name. Absent
     /// matches every name.
     pub search: Option<String>,
+    /// Column to order by. Absent keeps the default, newest machine first
+    /// (`created_at` descending).
+    pub sort: Option<VirtualMachineSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+    /// values: no tag filter.
+    pub tags: Option<Vec<String>>,
 }
 
 impl VirtualMachinesListOptions {
@@ -25,6 +34,9 @@ impl VirtualMachinesListOptions {
             page: None,
             limit: None,
             search: None,
+            sort: None,
+            dir: None,
+            tags: None,
         }
     }
 
@@ -67,6 +79,48 @@ impl VirtualMachinesListOptions {
     #[must_use]
     pub fn maybe_search(mut self, search: Option<String>) -> Self {
         self.search = search;
+        self
+    }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<VirtualMachineSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<VirtualMachineSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
+        self
+    }
+
+    /// Sets the `tags` query parameter.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets the `tags` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tags(mut self, tags: Option<Vec<String>>) -> Self {
+        self.tags = tags;
         self
     }
 }
@@ -119,6 +173,9 @@ impl VirtualMachines {
             page,
             limit,
             search,
+            sort,
+            dir,
+            tags,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -130,6 +187,9 @@ impl VirtualMachines {
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("search", search)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
+        .with_optional_exploded_query_param("tags", tags)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -206,6 +266,26 @@ impl VirtualMachines {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn list_tags(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::TagOptions> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_options(&self.options)
         .json(&self.cfg)
     }
 

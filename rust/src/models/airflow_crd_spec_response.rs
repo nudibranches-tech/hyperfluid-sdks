@@ -24,6 +24,11 @@ pub struct AirflowCrdSpecResponse {
 
     pub egress: Option<AirflowEgressRequest>,
 
+    /// The CR's `metadata.generation` this spec was read at. Send it back as
+    /// `egress_generation` on an egress `PATCH` to have it refused with a
+    /// `409` if the spec changed in between (C30).
+    pub generation: Option<i64>,
+
     pub memory_limit: Option<String>,
 
     pub memory_request: Option<String>,
@@ -59,6 +64,7 @@ impl AirflowCrdSpecResponse {
             cpu_request: None,
             dag_bucket_ref: None,
             egress: None,
+            generation: None,
             memory_limit: None,
             memory_request: None,
             postgres_ref: None,
@@ -80,14 +86,15 @@ impl crate::models::codec::Decode for AirflowCrdSpecResponse {
         let field_2 = fields.optional("cpu_request")?;
         let field_3 = fields.optional("dag_bucket_ref")?;
         let field_4 = fields.optional("egress")?;
-        let field_5 = fields.optional("memory_limit")?;
-        let field_6 = fields.optional("memory_request")?;
-        let field_7 = fields.optional("postgres_ref")?;
-        let field_8 = fields.optional("runtime_image")?;
-        let field_9 = fields.required("sleep_mode")?;
-        let field_10 = fields.required("status")?;
-        let field_11 = fields.optional("task_quota_max_pods")?;
-        let field_12 = fields.required("triggerer_enabled")?;
+        let field_5 = fields.optional("generation")?;
+        let field_6 = fields.optional("memory_limit")?;
+        let field_7 = fields.optional("memory_request")?;
+        let field_8 = fields.optional("postgres_ref")?;
+        let field_9 = fields.optional("runtime_image")?;
+        let field_10 = fields.required("sleep_mode")?;
+        let field_11 = fields.required("status")?;
+        let field_12 = fields.optional("task_quota_max_pods")?;
+        let field_13 = fields.required("triggerer_enabled")?;
         let rest = fields.rest()?;
         Ok(Self {
             config: field_0,
@@ -95,14 +102,15 @@ impl crate::models::codec::Decode for AirflowCrdSpecResponse {
             cpu_request: field_2,
             dag_bucket_ref: field_3,
             egress: field_4,
-            memory_limit: field_5,
-            memory_request: field_6,
-            postgres_ref: field_7,
-            runtime_image: field_8,
-            sleep_mode: field_9,
-            status: field_10,
-            task_quota_max_pods: field_11,
-            triggerer_enabled: field_12,
+            generation: field_5,
+            memory_limit: field_6,
+            memory_request: field_7,
+            postgres_ref: field_8,
+            runtime_image: field_9,
+            sleep_mode: field_10,
+            status: field_11,
+            task_quota_max_pods: field_12,
+            triggerer_enabled: field_13,
             extra: rest,
         })
     }
@@ -118,6 +126,7 @@ impl crate::models::codec::Encode for AirflowCrdSpecResponse {
         crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
         crate::models::codec::put_some(out, "dag_bucket_ref", &self.dag_bucket_ref)?;
         crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "generation", &self.generation)?;
         crate::models::codec::put_some(out, "memory_limit", &self.memory_limit)?;
         crate::models::codec::put_some(out, "memory_request", &self.memory_request)?;
         crate::models::codec::put_some(out, "postgres_ref", &self.postgres_ref)?;

@@ -301,6 +301,10 @@ pub struct PetiteRequeteListHarborTinyQueryHistoryOptions {
     pub search: Option<String>,
     /// Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs)
     pub scheduled_query_id: Option<uuid::Uuid>,
+    /// Column to order by. Absent: newest run first (`created_at` descending).
+    pub sort: Option<QueryHistorySort>,
+    /// Sort direction; ignored without `sort`. Defaults to asc.
+    pub dir: Option<SortDir>,
     /// Page number (default 0)
     pub page: Option<i64>,
     /// Items per page (default 50, max 200)
@@ -317,6 +321,8 @@ impl PetiteRequeteListHarborTinyQueryHistoryOptions {
             statement_type: None,
             search: None,
             scheduled_query_id: None,
+            sort: None,
+            dir: None,
             page: None,
             per_page: None,
         }
@@ -392,6 +398,34 @@ impl PetiteRequeteListHarborTinyQueryHistoryOptions {
         self
     }
 
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<QueryHistorySort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<QueryHistorySort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
+        self
+    }
+
     /// Sets the `page` query parameter.
     #[must_use]
     pub fn page(mut self, page: impl Into<i64>) -> Self {
@@ -449,6 +483,10 @@ pub struct PetiteRequeteListHarborTinyQueryQueriesOptions {
     pub page: Option<i64>,
     /// Page size, clamped to [1, 200]. Absent defaults to 50.
     pub limit: Option<i64>,
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+    /// values: no tag filter.
+    pub tags: Option<Vec<String>>,
 }
 
 impl PetiteRequeteListHarborTinyQueryQueriesOptions {
@@ -468,6 +506,7 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
             dir: None,
             page: None,
             limit: None,
+            tags: None,
         }
     }
 
@@ -636,6 +675,50 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
     #[must_use]
     pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
         self.limit = limit;
+        self
+    }
+
+    /// Sets the `tags` query parameter.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets the `tags` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tags(mut self, tags: Option<Vec<String>>) -> Self {
+        self.tags = tags;
+        self
+    }
+}
+
+/// Query and header parameters of [`PetiteRequete::list_harbor_tiny_query_queries_tags`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct PetiteRequeteListHarborTinyQueryQueriesTagsOptions {
+    /// The list's view: true for the scheduled queries' tags, false for the unscheduled ones'. Absent: both.
+    pub scheduled: Option<bool>,
+}
+
+impl PetiteRequeteListHarborTinyQueryQueriesTagsOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { scheduled: None }
+    }
+
+    /// Sets the `scheduled` query parameter.
+    #[must_use]
+    pub fn scheduled(mut self, scheduled: impl Into<bool>) -> Self {
+        self.scheduled = Some(scheduled.into());
+        self
+    }
+
+    /// Sets the `scheduled` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scheduled(mut self, scheduled: Option<bool>) -> Self {
+        self.scheduled = scheduled;
         self
     }
 }
@@ -890,6 +973,8 @@ impl PetiteRequete {
             statement_type,
             search,
             scheduled_query_id,
+            sort,
+            dir,
             page,
             per_page,
         } = options.into().unwrap_or_default();
@@ -904,6 +989,8 @@ impl PetiteRequete {
         .with_optional_query_param("statement_type", statement_type)
         .with_optional_query_param("search", search)
         .with_optional_query_param("scheduled_query_id", scheduled_query_id)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_optional_query_param("page", page)
         .with_optional_query_param("per_page", per_page)
         .with_options(&self.options)
@@ -978,6 +1065,7 @@ impl PetiteRequete {
             dir,
             page,
             limit,
+            tags,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -997,6 +1085,7 @@ impl PetiteRequete {
         .with_optional_query_param("dir", dir)
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
+        .with_optional_exploded_query_param("tags", tags)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -1030,6 +1119,29 @@ impl PetiteRequete {
             crate::api::pages::PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_QUERIES,
             call,
         )
+    }
+
+    /// `GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn list_harbor_tiny_query_queries_tags(
+        &self,
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<PetiteRequeteListHarborTinyQueryQueriesTagsOptions>>,
+    ) -> crate::api::Call<crate::models::TagOptions> {
+        let PetiteRequeteListHarborTinyQueryQueriesTagsOptions { scheduled } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/tiny-query/queries/tags",
+        )
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_optional_query_param("scheduled", scheduled)
+        .with_options(&self.options)
+        .json(&self.cfg)
     }
 
     /// NL → SQL. The schema grounding is fetched with the *caller's* JWT (same

@@ -24,7 +24,7 @@ async fn retrieve_crd() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"sleep_mode":true,"status":{"phase":"sample","spec_observed":false,"unresolved_allowlists":["sample"]},"triggerer_enabled":false}"#,
+        r#"{"sleep_mode":false,"status":{"phase":"sample","spec_observed":true,"unresolved_allowlists":["sample"]},"triggerer_enabled":false}"#,
     );
     client
         .airflows()

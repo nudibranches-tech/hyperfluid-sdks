@@ -14,6 +14,11 @@ pub struct AccessRequestsAccessDirectChangesListOptions {
     pub cursor: Option<String>,
     /// Changes per page: 50 by default, 200 at most.
     pub limit: Option<i32>,
+    /// Column to order the changes by. Absent keeps the default, newest
+    /// first.
+    pub sort: Option<DirectAccessChangeSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl AccessRequestsAccessDirectChangesListOptions {
@@ -24,6 +29,8 @@ impl AccessRequestsAccessDirectChangesListOptions {
             acknowledged: None,
             cursor: None,
             limit: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -66,6 +73,34 @@ impl AccessRequestsAccessDirectChangesListOptions {
     #[must_use]
     pub fn maybe_limit(mut self, limit: Option<i32>) -> Self {
         self.limit = limit;
+        self
+    }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<DirectAccessChangeSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<DirectAccessChangeSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
         self
     }
 }
@@ -111,6 +146,8 @@ impl AccessRequestsAccessDirectChanges {
             acknowledged,
             cursor,
             limit,
+            sort,
+            dir,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -121,6 +158,8 @@ impl AccessRequestsAccessDirectChanges {
         .with_optional_query_param("acknowledged", acknowledged)
         .with_optional_query_param("cursor", cursor)
         .with_optional_query_param("limit", limit)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -132,7 +171,9 @@ impl AccessRequestsAccessDirectChanges {
     /// member or service account made without a request, with the approval rule it
     /// stepped around when it handed out access a rule asks two approvers for. What
     /// the member wrote (`reason`, the acknowledgement note) is under
-    /// `untrusted_text`. Addresses are never returned.
+    /// `untrusted_text`. Addresses are never returned. `sort` and `dir` order
+    /// the changes otherwise; `cursor` is an offset, so a new order starts again
+    /// from the first page.
     ///
     /// `GET /api/v1/organizations/{organization_id}/access/direct-changes`, a page at a time: awaiting the call gives the first
     /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every

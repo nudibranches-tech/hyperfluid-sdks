@@ -1,5 +1,8 @@
 // this file is @generated
-use super::airflow_in_cluster_link_request::AirflowInClusterLinkRequest;
+use super::{
+    airflow_egress_host_request::AirflowEgressHostRequest,
+    airflow_in_cluster_link_request::AirflowInClusterLinkRequest,
+};
 
 /// Egress an environment's task pods are granted **on top of** the fixed
 /// platform baseline (Execution API, object store, Bifrost, DNS). The baseline
@@ -16,6 +19,18 @@ pub struct AirflowEgressRequest {
     /// `MAX_ALLOWLIST_FQDNS` entries.
     pub fqdns: Option<Vec<String>>,
 
+    /// Public hosts task pods may reach on explicit TCP ports (1 to 5 per
+    /// host, at most `MAX_EGRESS_HOSTS` hosts). Each entry is refused with
+    /// `400 egress host refused: `` when its host is not public, names a
+    /// cluster service or a wildcard-IP DNS service, or a port is one of the
+    /// abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
+    /// why).
+    ///
+    /// On a `PATCH`, **absent keeps** the environment's current entries (a
+    /// client that predates the field never clears them) and `[]` clears them.
+    /// On a create, absent means none.
+    pub hosts: Option<Vec<AirflowEgressHostRequest>>,
+
     /// Same-Harbor services task pods may reach (by kind + name).
     pub in_cluster: Option<Vec<AirflowInClusterLinkRequest>>,
 
@@ -30,6 +45,7 @@ impl AirflowEgressRequest {
         Self {
             allowlists: None,
             fqdns: None,
+            hosts: None,
             in_cluster: None,
             extra: serde_json::Map::new(),
         }
@@ -49,6 +65,13 @@ impl AirflowEgressRequest {
         self
     }
 
+    /// Sets `hosts`.
+    #[must_use]
+    pub fn hosts(mut self, hosts: impl Into<Vec<AirflowEgressHostRequest>>) -> Self {
+        self.hosts = Some(hosts.into());
+        self
+    }
+
     /// Sets `in_cluster`.
     #[must_use]
     pub fn in_cluster(mut self, in_cluster: impl Into<Vec<AirflowInClusterLinkRequest>>) -> Self {
@@ -62,12 +85,14 @@ impl crate::models::codec::Decode for AirflowEgressRequest {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("allowlists")?;
         let field_1 = fields.optional("fqdns")?;
-        let field_2 = fields.optional("in_cluster")?;
+        let field_2 = fields.optional("hosts")?;
+        let field_3 = fields.optional("in_cluster")?;
         let rest = fields.rest()?;
         Ok(Self {
             allowlists: field_0,
             fqdns: field_1,
-            in_cluster: field_2,
+            hosts: field_2,
+            in_cluster: field_3,
             extra: rest,
         })
     }
@@ -80,6 +105,7 @@ impl crate::models::codec::Encode for AirflowEgressRequest {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "allowlists", &self.allowlists)?;
         crate::models::codec::put_some(out, "fqdns", &self.fqdns)?;
+        crate::models::codec::put_some(out, "hosts", &self.hosts)?;
         crate::models::codec::put_some(out, "in_cluster", &self.in_cluster)?;
         crate::models::codec::flatten(out, &self.extra)
     }

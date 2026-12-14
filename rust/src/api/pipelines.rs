@@ -23,6 +23,11 @@ pub struct PipelinesListOptions {
     /// is not, so a grant scoped to one harbor admits only a request that names
     /// that harbor.
     pub harbor_id: Option<uuid::Uuid>,
+    /// Column to order by. Absent keeps the default, newest pipeline first
+    /// (`created_at` descending).
+    pub sort: Option<PipelineSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl PipelinesListOptions {
@@ -35,6 +40,8 @@ impl PipelinesListOptions {
             search: None,
             status: None,
             harbor_id: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -105,6 +112,34 @@ impl PipelinesListOptions {
     #[must_use]
     pub fn maybe_harbor_id(mut self, harbor_id: Option<uuid::Uuid>) -> Self {
         self.harbor_id = harbor_id;
+        self
+    }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<PipelineSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<PipelineSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
         self
     }
 }
@@ -505,6 +540,8 @@ impl Pipelines {
             search,
             status,
             harbor_id,
+            sort,
+            dir,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -517,6 +554,8 @@ impl Pipelines {
         .with_optional_query_param("search", search)
         .with_optional_query_param("status", status)
         .with_optional_query_param("harbor_id", harbor_id)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_options(&self.options)
         .json(&self.cfg)
     }

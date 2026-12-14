@@ -12,6 +12,11 @@ pub struct LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
     pub limit: Option<i64>,
     /// The `offset` query parameter.
     pub offset: Option<i64>,
+    /// Column to order by. Absent keeps the default, newest line first
+    /// (`created_at` descending).
+    pub sort: Option<CreditLedgerSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
@@ -21,6 +26,8 @@ impl LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
         Self {
             limit: None,
             offset: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -49,6 +56,34 @@ impl LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
     #[must_use]
     pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
         self.offset = offset;
+        self
+    }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<CreditLedgerSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<CreditLedgerSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
         self
     }
 }
@@ -139,8 +174,12 @@ impl LlmCredits {
         organization_id: uuid::Uuid,
         options: impl Into<Option<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions>>,
     ) -> crate::api::Call<crate::models::CreditLedgerResponse> {
-        let LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions { limit, offset } =
-            options.into().unwrap_or_default();
+        let LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
+            limit,
+            offset,
+            sort,
+            dir,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
@@ -149,11 +188,13 @@ impl LlmCredits {
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_options(&self.options)
         .json(&self.cfg)
     }
 
-    /// The statement, newest first.
+    /// The statement, newest first unless `sort` asks otherwise.
     ///
     /// `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger`, a page at a time: awaiting the call gives the first
     /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
