@@ -75,6 +75,7 @@ public interface IAirflowsApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task UpdateCrdAsync(
         Guid organizationId,
@@ -553,6 +554,7 @@ public sealed class AirflowsApiWithRawResponse : IAirflowsApiWithRawResponse
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(patchAirflowCrdRequestBody, HyperfluidJsonContext.Default.PatchAirflowCrdRequestBody);

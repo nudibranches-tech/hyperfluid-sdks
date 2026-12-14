@@ -25,6 +25,14 @@ public sealed partial record ContainerAppCrdSpecResponse
     [JsonPropertyName("args")]
     public IReadOnlyList<string>? Args { get; init; }
 
+    /// <summary>The <c>auth</c> property.</summary>
+    [JsonPropertyName("auth")]
+    public AuthSpec? Auth { get; init; }
+
+    /// <summary>The <c>auth_status</c> property.</summary>
+    [JsonPropertyName("auth_status")]
+    public ContainerAppAuthStatus? AuthStatus { get; init; }
+
     /// <summary>The <c>autoscaling</c> property.</summary>
     [JsonPropertyName("autoscaling")]
     public AutoscalingSpec? Autoscaling { get; init; }
@@ -57,6 +65,10 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// <summary>The <c>cpu_request</c> property.</summary>
     [JsonPropertyName("cpu_request")]
     public string? CpuRequest { get; init; }
+
+    /// <summary>The <c>cron_job</c> property.</summary>
+    [JsonPropertyName("cron_job")]
+    public CronJobResponse? CronJob { get; init; }
 
     /// <summary>The <c>custom_domains</c> property.</summary>
     [JsonPropertyName("custom_domains")]
@@ -220,7 +232,10 @@ public sealed partial record ContainerAppCrdSpecResponse
     [JsonPropertyName("ports")]
     public required IReadOnlyList<ContainerAppPortResponse> Ports { get; init; }
 
-    /// <summary>The <c>replicas</c> property.</summary>
+    /// <summary>
+    /// Replicas of a Deployment app; 0 for a CronJob app, which keeps none
+    /// running between its runs.
+    /// </summary>
     [JsonPropertyName("replicas")]
     public required int Replicas { get; init; }
 
@@ -296,12 +311,15 @@ public sealed partial record ContainerAppCrdSpecResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(AlertOnSyncFailure, other.AlertOnSyncFailure)
         && global::Hyperfluid.Equality.Equal(Args, other.Args)
+        && global::Hyperfluid.Equality.Equal(Auth, other.Auth)
+        && global::Hyperfluid.Equality.Equal(AuthStatus, other.AuthStatus)
         && global::Hyperfluid.Equality.Equal(Autoscaling, other.Autoscaling)
         && global::Hyperfluid.Equality.Equal(BonusCpuMillis, other.BonusCpuMillis)
         && global::Hyperfluid.Equality.Equal(BucketRefs, other.BucketRefs)
         && global::Hyperfluid.Equality.Equal(Command, other.Command)
         && global::Hyperfluid.Equality.Equal(CpuLimit, other.CpuLimit)
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
+        && global::Hyperfluid.Equality.Equal(CronJob, other.CronJob)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(EntitlementCpuMillis, other.EntitlementCpuMillis)
@@ -345,12 +363,15 @@ public sealed partial record ContainerAppCrdSpecResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(AlertOnSyncFailure));
         hash.Add(global::Hyperfluid.Equality.Hash(Args));
+        hash.Add(global::Hyperfluid.Equality.Hash(Auth));
+        hash.Add(global::Hyperfluid.Equality.Hash(AuthStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(Autoscaling));
         hash.Add(global::Hyperfluid.Equality.Hash(BonusCpuMillis));
         hash.Add(global::Hyperfluid.Equality.Hash(BucketRefs));
         hash.Add(global::Hyperfluid.Equality.Hash(Command));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
+        hash.Add(global::Hyperfluid.Equality.Hash(CronJob));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(EntitlementCpuMillis));

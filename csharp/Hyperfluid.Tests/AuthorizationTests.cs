@@ -14,12 +14,12 @@ public class AuthorizationTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"action\":\"inference_service:invoke\",\"allowed\":true,\"resource_id\":\"sample\"}]"
+            "[{\"action\":\"user_pool:manage_users\",\"allowed\":true,\"resource_id\":\"sample\"}]"
         );
         await mock.Client.Authorization.CheckAccessAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.AccessCheckRequestBody>(
-                "{\"checks\":[{\"action\":\"registry:read\"}]}"
+                "{\"checks\":[{\"action\":\"sql_engine_table:drop\"}]}"
             )
         );
         Assert.Equal(

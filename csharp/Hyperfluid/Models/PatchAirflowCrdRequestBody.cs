@@ -35,6 +35,18 @@ public sealed partial record PatchAirflowCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<AirflowEgressRequest?>))]
     public MaybeUnset<AirflowEgressRequest?> Egress { get; init; }
 
+    /// <summary>
+    /// The <c>generation</c> of the <c>GET .../crd</c> the egress form was filled from.
+    /// With <c>egress</c>, the <c>PATCH</c> is refused with <c>409</c> (<c>fields:
+    /// ["AIRFLOW_EGRESS_CHANGED"]</c>) when the environment's spec changed since,
+    /// so a stale form never re-adds what someone else just removed. Ignored
+    /// without <c>egress</c>; omitted = no check.
+    /// </summary>
+    [JsonPropertyName("egress_generation")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<long?>))]
+    public MaybeUnset<long?> EgressGeneration { get; init; }
+
     /// <summary>The <c>node_tier</c> property.</summary>
     [JsonPropertyName("node_tier")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -95,6 +107,7 @@ public sealed partial record PatchAirflowCrdRequestBody
         && global::Hyperfluid.Equality.Equal(Config, other.Config)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(EgressGeneration, other.EgressGeneration)
         && global::Hyperfluid.Equality.Equal(NodeTier, other.NodeTier)
         && global::Hyperfluid.Equality.Equal(RuntimeImage, other.RuntimeImage)
         && global::Hyperfluid.Equality.Equal(SleepMode, other.SleepMode)
@@ -110,6 +123,7 @@ public sealed partial record PatchAirflowCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(Config));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(EgressGeneration));
         hash.Add(global::Hyperfluid.Equality.Hash(NodeTier));
         hash.Add(global::Hyperfluid.Equality.Hash(RuntimeImage));
         hash.Add(global::Hyperfluid.Equality.Hash(SleepMode));

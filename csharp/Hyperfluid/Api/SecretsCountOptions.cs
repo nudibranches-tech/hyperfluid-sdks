@@ -14,7 +14,10 @@ public sealed record SecretsCountOptions
     /// <summary>The <c>name</c> query parameter.</summary>
     public string? Name { get; init; }
 
-    /// <summary>The <c>tag</c> query parameter.</summary>
+    /// <summary>
+    /// One tag to keep, the single-valued form of <c>tags</c>: a secret counts
+    /// when it carries this tag or any of <c>tags</c>.
+    /// </summary>
     public string? Tag { get; init; }
 
     /// <summary>
@@ -32,4 +35,11 @@ public sealed record SecretsCountOptions
     /// as <c>list_secrets</c>'s <c>total</c>.
     /// </summary>
     public SecretOrigin? Origin { get; init; }
+
+    /// <summary>
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (<c>?tags=a&amp;tags=b</c>). Absent, or only empty
+    /// values: no tag filter.
+    /// </summary>
+    public List<string>? Tags { get; init; }
 }

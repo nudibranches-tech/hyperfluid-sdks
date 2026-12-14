@@ -26,4 +26,15 @@ public sealed record VolumesListOptions
     /// every name.
     /// </summary>
     public string? Search { get; init; }
+
+    /// <summary>
+    /// Column to order by. Absent keeps the default, newest volume first
+    /// (<c>created_at</c> descending).
+    /// </summary>
+    public VolumeSort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
 }

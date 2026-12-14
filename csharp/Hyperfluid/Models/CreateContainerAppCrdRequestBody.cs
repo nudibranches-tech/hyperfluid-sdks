@@ -31,11 +31,22 @@ public sealed partial record CreateContainerAppCrdRequestBody
     public AutoscalingSpec? Autoscaling { get; init; }
 
     /// <summary>
+    /// Env vars resolved from a bucket of the organization (endpoint, name,
+    /// credentials…). See [<c>BucketRefInput</c>].
+    /// </summary>
+    [JsonPropertyName("bucket_refs")]
+    public IReadOnlyList<BucketRefInput>? BucketRefs { get; init; }
+
+    /// <summary>
     /// Entrypoint of the main container. Empty (or omitted) keeps the image's
     /// ENTRYPOINT.
     /// </summary>
     [JsonPropertyName("command")]
     public IReadOnlyList<string>? Command { get; init; }
+
+    /// <summary>The <c>cron_job</c> property.</summary>
+    [JsonPropertyName("cron_job")]
+    public CronJobInput? CronJob { get; init; }
 
     /// <summary>
     /// Bring-your-own custom domains. Each FQDN's apex must have a <c>Verified</c>
@@ -90,6 +101,16 @@ public sealed partial record CreateContainerAppCrdRequestBody
     /// <summary>The <c>health_check_port</c> property.</summary>
     [JsonPropertyName("health_check_port")]
     public int? HealthCheckPort { get; init; }
+
+    /// <summary>
+    /// Content digest (<c>sha256:&lt;64 lowercase hex&gt;</c>) that pins the literal
+    /// image: the pod runs <c>image_repository:image_tag@image_digest</c>, so what
+    /// runs is exactly what was built even if the tag moves. Refused with
+    /// <c>image_source</c>, whose digest comes from <c>hyperfluid.toml</c>. Absent leaves
+    /// the spec without a digest.
+    /// </summary>
+    [JsonPropertyName("image_digest")]
+    public string? ImageDigest { get; init; }
 
     /// <summary>
     /// Names of secrets from the secret store to use as image pull secrets.
@@ -230,7 +251,9 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(AlertOnSyncFailure, other.AlertOnSyncFailure)
         && global::Hyperfluid.Equality.Equal(Args, other.Args)
         && global::Hyperfluid.Equality.Equal(Autoscaling, other.Autoscaling)
+        && global::Hyperfluid.Equality.Equal(BucketRefs, other.BucketRefs)
         && global::Hyperfluid.Equality.Equal(Command, other.Command)
+        && global::Hyperfluid.Equality.Equal(CronJob, other.CronJob)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(CustomResources, other.CustomResources)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
@@ -240,6 +263,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(FileMounts, other.FileMounts)
         && global::Hyperfluid.Equality.Equal(HealthCheckPath, other.HealthCheckPath)
         && global::Hyperfluid.Equality.Equal(HealthCheckPort, other.HealthCheckPort)
+        && global::Hyperfluid.Equality.Equal(ImageDigest, other.ImageDigest)
         && global::Hyperfluid.Equality.Equal(ImagePullSecrets, other.ImagePullSecrets)
         && global::Hyperfluid.Equality.Equal(ImageRepository, other.ImageRepository)
         && global::Hyperfluid.Equality.Equal(ImageSource, other.ImageSource)
@@ -268,7 +292,9 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(AlertOnSyncFailure));
         hash.Add(global::Hyperfluid.Equality.Hash(Args));
         hash.Add(global::Hyperfluid.Equality.Hash(Autoscaling));
+        hash.Add(global::Hyperfluid.Equality.Hash(BucketRefs));
         hash.Add(global::Hyperfluid.Equality.Hash(Command));
+        hash.Add(global::Hyperfluid.Equality.Hash(CronJob));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomResources));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
@@ -278,6 +304,7 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(FileMounts));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPath));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPort));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageDigest));
         hash.Add(global::Hyperfluid.Equality.Hash(ImagePullSecrets));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageRepository));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageSource));

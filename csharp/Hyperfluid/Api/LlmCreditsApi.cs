@@ -52,7 +52,7 @@ public interface ILlmCreditsApi
     );
 
     /// <summary>
-    /// The statement, newest first.
+    /// The statement, newest first unless <c>sort</c> asks otherwise.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -298,6 +298,8 @@ public sealed class LlmCreditsApiWithRawResponse : ILlmCreditsApiWithRawResponse
         };
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("offset", options?.Offset);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.CreditLedgerResponse,

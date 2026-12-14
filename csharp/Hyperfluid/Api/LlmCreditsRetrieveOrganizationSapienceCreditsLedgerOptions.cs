@@ -16,4 +16,15 @@ public sealed record LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions
 
     /// <summary>The <c>offset</c> query parameter.</summary>
     public long? Offset { get; init; }
+
+    /// <summary>
+    /// Column to order by. Absent keeps the default, newest line first
+    /// (<c>created_at</c> descending).
+    /// </summary>
+    public CreditLedgerSort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
 }

@@ -52,6 +52,17 @@ public class SecretsTests
     }
 
     [Fact]
+    public async Task ListTags()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"tags\":[\"sample\"]}");
+        await mock.Client.Secrets.ListTagsAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        Assert.Equal(
+            new[] { "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/secrets/tags" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task Retrieve()
     {
         using var mock = new PerseidMock(

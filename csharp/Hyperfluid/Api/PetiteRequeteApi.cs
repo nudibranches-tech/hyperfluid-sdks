@@ -101,6 +101,19 @@ public interface IPetiteRequeteApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<TagOptions> ListHarborTinyQueryQueriesTagsAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryQueriesTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>
     /// NL → SQL. The schema grounding is fetched with the *caller's* JWT (same
     /// trust boundary as the SQL editor and <c>execute_query_handler</c>). Unlike the
@@ -393,6 +406,18 @@ public interface IPetiteRequeteApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IPetiteRequeteApi.ListHarborTinyQueryQueriesTagsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<TagOptions>> ListHarborTinyQueryQueriesTagsAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryQueriesTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IPetiteRequeteApi.TinyQueryCopilotGenerateAsync"/>, with the status and headers of the response.</summary>
     /// <param name="sqlCopilotRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -658,6 +683,20 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
             null,
             cancellationToken
         );
+    }
+
+    /// <inheritdoc/>
+    public async Task<TagOptions> ListHarborTinyQueryQueriesTagsAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryQueriesTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListHarborTinyQueryQueriesTagsAsync(harborId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
     }
 
     /// <inheritdoc/>
@@ -974,6 +1013,8 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         request.AddQuery("statement_type", options?.StatementType);
         request.AddQuery("search", options?.Search);
         request.AddQuery("scheduled_query_id", options?.ScheduledQueryId);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         request.AddQuery("page", options?.Page);
         request.AddQuery("per_page", options?.PerPage);
         return _transport.SendJsonAsync(
@@ -1051,9 +1092,43 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         request.AddQuery("dir", options?.Dir);
         request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
+        request.AddQuery("tags", options?.Tags);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.SavedQueriesPage,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<TagOptions>> ListHarborTinyQueryQueriesTagsAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryQueriesTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/harbors/{harborIdSegment}/tiny-query/queries/tags",
+            "petite_requete.list_harbor_tiny_query_queries_tags"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("scheduled", options?.Scheduled);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.TagOptions,
             requestOptions,
             cancellationToken
         );

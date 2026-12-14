@@ -909,6 +909,8 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.AddQuery("search", options?.Search);
         request.AddQuery("status", options?.Status);
         request.AddQuery("harbor_id", options?.HarborId);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.PipelinesPage,

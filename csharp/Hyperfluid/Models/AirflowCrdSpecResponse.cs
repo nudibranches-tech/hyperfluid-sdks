@@ -42,6 +42,14 @@ public sealed partial record AirflowCrdSpecResponse
     [JsonPropertyName("egress")]
     public AirflowEgressRequest? Egress { get; init; }
 
+    /// <summary>
+    /// The CR's <c>metadata.generation</c> this spec was read at. Send it back as
+    /// <c>egress_generation</c> on an egress <c>PATCH</c> to have it refused with a
+    /// <c>409</c> if the spec changed in between (C30).
+    /// </summary>
+    [JsonPropertyName("generation")]
+    public long? Generation { get; init; }
+
     /// <summary>The <c>memory_limit</c> property.</summary>
     [JsonPropertyName("memory_limit")]
     public string? MemoryLimit { get; init; }
@@ -90,6 +98,7 @@ public sealed partial record AirflowCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
         && global::Hyperfluid.Equality.Equal(DagBucketRef, other.DagBucketRef)
         && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
+        && global::Hyperfluid.Equality.Equal(Generation, other.Generation)
         && global::Hyperfluid.Equality.Equal(MemoryLimit, other.MemoryLimit)
         && global::Hyperfluid.Equality.Equal(MemoryRequest, other.MemoryRequest)
         && global::Hyperfluid.Equality.Equal(PostgresRef, other.PostgresRef)
@@ -109,6 +118,7 @@ public sealed partial record AirflowCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
         hash.Add(global::Hyperfluid.Equality.Hash(DagBucketRef));
         hash.Add(global::Hyperfluid.Equality.Hash(Egress));
+        hash.Add(global::Hyperfluid.Equality.Hash(Generation));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryRequest));
         hash.Add(global::Hyperfluid.Equality.Hash(PostgresRef));

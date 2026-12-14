@@ -25,4 +25,15 @@ public sealed record AccessRequestsAccessDirectChangesListOptions
     /// Changes per page: 50 by default, 200 at most.
     /// </summary>
     public int? Limit { get; init; }
+
+    /// <summary>
+    /// Column to order the changes by. Absent keeps the default, newest
+    /// first.
+    /// </summary>
+    public DirectAccessChangeSort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
 }

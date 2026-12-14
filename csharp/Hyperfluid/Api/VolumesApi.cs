@@ -323,6 +323,8 @@ public sealed class VolumesApiWithRawResponse : IVolumesApiWithRawResponse
         request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("search", options?.Search);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VolumesPage,

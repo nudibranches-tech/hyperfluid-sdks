@@ -20,4 +20,15 @@ public sealed record ManagedPostgresqlImportsListOrganizationManagedPostgresqlIm
     /// Page size (max 50).
     /// </summary>
     public long? Limit { get; init; }
+
+    /// <summary>
+    /// Column to order by. Absent keeps the default, newest import first
+    /// (<c>created_at</c> descending).
+    /// </summary>
+    public ManagedPostgresqlImportSort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
 }

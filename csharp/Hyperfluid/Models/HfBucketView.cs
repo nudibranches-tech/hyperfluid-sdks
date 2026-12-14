@@ -86,6 +86,10 @@ public sealed partial record HfBucketView
     [JsonPropertyName("status_message")]
     public string? StatusMessage { get; init; }
 
+    /// <summary>The <c>tags</c> property.</summary>
+    [JsonPropertyName("tags")]
+    public BucketTagsView? Tags { get; init; }
+
     /// <summary>
     /// Storage zone the bucket lives in (<c>"default"</c> for the primary).
     /// </summary>
@@ -128,6 +132,7 @@ public sealed partial record HfBucketView
         && global::Hyperfluid.Equality.Equal(ReadyReason, other.ReadyReason)
         && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(StatusMessage, other.StatusMessage)
+        && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(ZoneId, other.ZoneId)
         && global::Hyperfluid.Equality.Equal(ZoneName, other.ZoneName)
         && global::Hyperfluid.Equality.Equal(ZoneTier, other.ZoneTier)
@@ -149,6 +154,7 @@ public sealed partial record HfBucketView
         hash.Add(global::Hyperfluid.Equality.Hash(ReadyReason));
         hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(StatusMessage));
+        hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneId));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneName));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneTier));

@@ -33,6 +33,15 @@ public sealed partial record UpdateSkillRequest
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> Description { get; init; }
 
+    /// <summary>
+    /// Absent keeps the stored supporting files. Present REPLACES the whole set
+    /// (an empty list removes them all).
+    /// </summary>
+    [JsonPropertyName("files")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<SkillFileDto>?>))]
+    public MaybeUnset<IReadOnlyList<SkillFileDto>?> Files { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -44,6 +53,7 @@ public sealed partial record UpdateSkillRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(Content, other.Content)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Files, other.Files)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -52,6 +62,7 @@ public sealed partial record UpdateSkillRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Content));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Files));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

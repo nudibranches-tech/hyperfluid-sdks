@@ -146,8 +146,23 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>allowed_images_org_additions</c></summary>
     public static SecurityPolicy AllowedImagesOrgAdditions { get; } = new("allowed_images_org_additions");
 
+    /// <summary><c>user_pools_open_sign_up</c></summary>
+    public static SecurityPolicy UserPoolsOpenSignUp { get; } = new("user_pools_open_sign_up");
+
+    /// <summary><c>user_pools_without_mfa</c></summary>
+    public static SecurityPolicy UserPoolsWithoutMfa { get; } = new("user_pools_without_mfa");
+
+    /// <summary><c>user_pools_social_connections</c></summary>
+    public static SecurityPolicy UserPoolsSocialConnections { get; } = new("user_pools_social_connections");
+
+    /// <summary><c>user_pools_organization_connections</c></summary>
+    public static SecurityPolicy UserPoolsOrganizationConnections { get; } = new("user_pools_organization_connections");
+
     /// <summary><c>hfctl_device_login</c></summary>
     public static SecurityPolicy HfctlDeviceLogin { get; } = new("hfctl_device_login");
+
+    /// <summary><c>airflow_custom_egress</c></summary>
+    public static SecurityPolicy AirflowCustomEgress { get; } = new("airflow_custom_egress");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -192,7 +207,12 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "log_investigation_agent"
                 or "allowed_images"
                 or "allowed_images_org_additions"
-                or "hfctl_device_login";
+                or "user_pools_open_sign_up"
+                or "user_pools_without_mfa"
+                or "user_pools_social_connections"
+                or "user_pools_organization_connections"
+                or "hfctl_device_login"
+                or "airflow_custom_egress";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -317,8 +337,23 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
         /// <summary><c>allowed_images_org_additions</c></summary>
         public const string AllowedImagesOrgAdditions = "allowed_images_org_additions";
 
+        /// <summary><c>user_pools_open_sign_up</c></summary>
+        public const string UserPoolsOpenSignUp = "user_pools_open_sign_up";
+
+        /// <summary><c>user_pools_without_mfa</c></summary>
+        public const string UserPoolsWithoutMfa = "user_pools_without_mfa";
+
+        /// <summary><c>user_pools_social_connections</c></summary>
+        public const string UserPoolsSocialConnections = "user_pools_social_connections";
+
+        /// <summary><c>user_pools_organization_connections</c></summary>
+        public const string UserPoolsOrganizationConnections = "user_pools_organization_connections";
+
         /// <summary><c>hfctl_device_login</c></summary>
         public const string HfctlDeviceLogin = "hfctl_device_login";
+
+        /// <summary><c>airflow_custom_egress</c></summary>
+        public const string AirflowCustomEgress = "airflow_custom_egress";
     }
 
     static SecurityPolicy IStringEnum<SecurityPolicy>.FromValue(string value) => new(value);

@@ -27,8 +27,9 @@ public interface IAccessRequestsAccessApi
     /// <remarks>
     /// For a holder of <c>grant:read</c>: one line per source of access of each member
     /// and service account (the lines of <c>me/access</c>, for everyone), sorted by
-    /// principal and paged by <c>cursor</c>. <c>filter</c> keeps the lines that answer one
-    /// question; <c>harbor_id</c> keeps the access that reaches an environment;
+    /// principal (or by <c>sort</c> and <c>dir</c>) and paged by <c>cursor</c>, an offset: a new
+    /// order starts again from the first page. <c>filter</c> keeps the lines that
+    /// answer one question; <c>harbor_id</c> keeps the access that reaches an environment;
     /// <c>principal_type</c> and <c>principal_id</c> keep one principal. <c>counts</c> says how
     /// many lines answer each question over the lines the environment and principal
     /// keep, so a screen can show its tiles without asking five times. A deny is not
@@ -212,6 +213,8 @@ public sealed class AccessRequestsAccessApiWithRawResponse : IAccessRequestsAcce
         request.AddQuery("principal_id", options?.PrincipalId);
         request.AddQuery("cursor", options?.Cursor);
         request.AddQuery("limit", options?.Limit);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.AccessInventoryPage,

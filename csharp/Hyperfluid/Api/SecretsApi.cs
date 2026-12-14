@@ -79,6 +79,20 @@ public interface ISecretsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/secrets/tags</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<TagOptions> ListTagsAsync(
+        Guid organizationId,
+        SecretsListTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/secrets/{secret_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="secretId">The <c>secret_id</c> path parameter.</param>
@@ -191,6 +205,18 @@ public interface ISecretsApiWithRawResponse
     Task<ApiResponse<DeleteDirectoryResponse>> DeleteDirectoryAsync(
         Guid organizationId,
         SecretsDeleteDirectoryOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ISecretsApi.ListTagsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<TagOptions>> ListTagsAsync(
+        Guid organizationId,
+        SecretsListTagsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -332,6 +358,20 @@ public sealed partial class SecretsApi : ISecretsApi
     }
 
     /// <inheritdoc/>
+    public async Task<TagOptions> ListTagsAsync(
+        Guid organizationId,
+        SecretsListTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListTagsAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<SecretMetadataResponse> RetrieveAsync(
         Guid organizationId,
         Guid secretId,
@@ -425,6 +465,9 @@ public sealed class SecretsApiWithRawResponse : ISecretsApiWithRawResponse
         request.AddQuery("origin", options?.Origin);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("offset", options?.Offset);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
+        request.AddQuery("tags", options?.Tags);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ListSecretsResponse,
@@ -501,6 +544,7 @@ public sealed class SecretsApiWithRawResponse : ISecretsApiWithRawResponse
         request.AddQuery("prefix", options?.Prefix);
         request.AddQuery("secret_type", options?.SecretType);
         request.AddQuery("origin", options?.Origin);
+        request.AddQuery("tags", options?.Tags);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.CountSecretsResponse,
@@ -541,6 +585,42 @@ public sealed class SecretsApiWithRawResponse : ISecretsApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.DeleteDirectoryResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<TagOptions>> ListTagsAsync(
+        Guid organizationId,
+        SecretsListTagsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/secrets/tags",
+            "secrets.list_tags"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("prefix", options?.Prefix);
+        request.AddQuery("secret_type", options?.SecretType);
+        request.AddQuery("origin", options?.Origin);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.TagOptions,
             requestOptions,
             cancellationToken
         );

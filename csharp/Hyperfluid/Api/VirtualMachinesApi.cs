@@ -75,6 +75,21 @@ public interface IVirtualMachinesApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<TagOptions> ListTagsAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -233,6 +248,18 @@ public interface IVirtualMachinesApiWithRawResponse
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<VirtualMachineImageCatalog>> RetrieveImageCatalogAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IVirtualMachinesApi.ListTagsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<TagOptions>> ListTagsAsync(
         Guid organizationId,
         Guid harborId,
         RequestOptions? requestOptions = null,
@@ -415,6 +442,20 @@ public sealed partial class VirtualMachinesApi : IVirtualMachinesApi
     }
 
     /// <inheritdoc/>
+    public async Task<TagOptions> ListTagsAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListTagsAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<VirtualMachineResponse> RetrieveAsync(
         Guid organizationId,
         Guid instanceId,
@@ -563,6 +604,9 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
         request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("search", options?.Search);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
+        request.AddQuery("tags", options?.Tags);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VirtualMachinesPage,
@@ -658,6 +702,47 @@ public sealed class VirtualMachinesApiWithRawResponse : IVirtualMachinesApiWithR
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VirtualMachineImageCatalog,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<TagOptions>> ListTagsAsync(
+        Guid organizationId,
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/virtual-machines/tags",
+            "virtual_machines.list_tags"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.TagOptions,
             requestOptions,
             cancellationToken
         );

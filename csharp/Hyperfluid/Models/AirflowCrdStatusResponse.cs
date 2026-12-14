@@ -20,6 +20,34 @@ public sealed partial record AirflowCrdStatusResponse
     [JsonPropertyName("dag_bucket")]
     public string? DagBucket { get; init; }
 
+    /// <summary>
+    /// The network paths of the environment's custom egress hosts, as the
+    /// operator last rendered them (<c>status.externalEgress</c>). Empty when there
+    /// is none.
+    /// </summary>
+    /// <remarks>
+    /// Not <c>required</c> in the schema: a client generated from this spec must
+    /// still decode the body of a console that predates the field. Absent
+    /// means empty.
+    /// </remarks>
+    [JsonPropertyName("external_egress")]
+    public IReadOnlyList<ExternalEgressPathResponse>? ExternalEgress { get; init; }
+
+    /// <summary>
+    /// Whether <c>external_egress</c> was planned from the spec as it is now (C31):
+    /// <c>false</c> only for an environment with host entries (in the spec or
+    /// published) whose <c>status.externalEgressGeneration</c> is absent or differs
+    /// from <c>metadata.generation</c>. While <c>false</c>, every spec entry reads
+    /// pending, and a published entry the spec no longer carries may still be
+    /// open (an operator that does not plan host entries, or has not yet).
+    /// </summary>
+    /// <remarks>
+    /// Not <c>required</c> in the schema, like <c>external_egress</c>; absent means
+    /// current.
+    /// </remarks>
+    [JsonPropertyName("external_egress_current")]
+    public bool? ExternalEgressCurrent { get; init; }
+
     /// <summary>The <c>message</c> property.</summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
@@ -91,6 +119,8 @@ public sealed partial record AirflowCrdStatusResponse
     public bool Equals(AirflowCrdStatusResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(DagBucket, other.DagBucket)
+        && global::Hyperfluid.Equality.Equal(ExternalEgress, other.ExternalEgress)
+        && global::Hyperfluid.Equality.Equal(ExternalEgressCurrent, other.ExternalEgressCurrent)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(NetworkMode, other.NetworkMode)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
@@ -108,6 +138,8 @@ public sealed partial record AirflowCrdStatusResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(DagBucket));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExternalEgress));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExternalEgressCurrent));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(NetworkMode));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
