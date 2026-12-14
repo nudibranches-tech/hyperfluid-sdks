@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.15.2](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.15.1...rust/v0.15.2) (2026-12-14)
+
+
+### Features
+
+* **api:** add `GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags`, `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/foreign-connections`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags`, `GET /api/v1/organizations/{organization_id}/secrets/tags`, `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags` ([86a8735](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/86a87354913486d5fc69745fd1790fb75c91578c))
+* **api:** update `GET /api/v1/harbors/{harbor_id}/buckets`, `GET /api/v1/harbors/{harbor_id}/tiny-query/history`, `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`, `GET /api/v1/organizations/{organization_id}/access/direct-changes`, `GET /api/v1/organizations/{organization_id}/access/inventory` and 16 more ([86a8735](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/86a87354913486d5fc69745fd1790fb75c91578c))
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#71](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/71)) ([86a8735](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/86a87354913486d5fc69745fd1790fb75c91578c))
+
 ## [0.15.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.15.0...rust/v0.15.1) (2026-12-11)
 
 
