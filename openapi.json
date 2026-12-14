@@ -15676,6 +15676,24 @@
             }
           },
           {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent: newest run first (`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/QueryHistorySort"
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored without `sort`. Defaults to asc.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir"
+            }
+          },
+          {
             "name": "page",
             "in": "query",
             "description": "Page number (default 0)",
@@ -15889,6 +15907,18 @@
               "type": "integer",
               "format": "int64"
             }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Keep only the rows carrying at least one of these tags. Repeat the\nparameter for several (`?tags=a&tags=b`). Absent, or only empty\nvalues: no tag filter.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -15898,6 +15928,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SavedQueriesPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/tiny-query/queries/tags": {
+      "get": {
+        "tags": [
+          "Petite Requête"
+        ],
+        "operationId": "list_saved_query_tags_handler",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Harbor ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "scheduled",
+            "in": "query",
+            "description": "The list's view: true for the scheduled queries' tags, false for the unscheduled ones'. Absent: both.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The distinct tags of the saved queries the caller can list in the harbor, sorted: the options of the list's `tags` filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagOptions"
                 }
               }
             }
@@ -17798,7 +17879,7 @@
           "Access requests"
         ],
         "summary": "The changes of access made outside a request, newest first.",
-        "description": "Every grant, removal, role binding, group member, role edit, invitation role,\nlifted deny, attribute write and guardrail removal an organization\nmember or service account made without a request, with the approval rule it\nstepped around when it handed out access a rule asks two approvers for. What\nthe member wrote (`reason`, the acknowledgement note) is under\n`untrusted_text`. Addresses are never returned.",
+        "description": "Every grant, removal, role binding, group member, role edit, invitation role,\nlifted deny, attribute write and guardrail removal an organization\nmember or service account made without a request, with the approval rule it\nstepped around when it handed out access a rule asks two approvers for. What\nthe member wrote (`reason`, the acknowledgement note) is under\n`untrusted_text`. Addresses are never returned. `sort` and `dir` order\nthe changes otherwise; `cursor` is an offset, so a new order starts again\nfrom the first page.",
         "operationId": "list_direct_access_changes",
         "parameters": [
           {
@@ -17837,6 +17918,24 @@
               "type": "integer",
               "format": "int32",
               "minimum": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order the changes by. Absent keeps the default, newest\nfirst.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DirectAccessChangeSort"
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir"
             }
           }
         ],
@@ -17972,7 +18071,7 @@
           "Access requests"
         ],
         "summary": "The access of the whole organization, by person, with who wrote it.",
-        "description": "For a holder of `grant:read`: one line per source of access of each member\nand service account (the lines of `me/access`, for everyone), sorted by\nprincipal and paged by `cursor`. `filter` keeps the lines that answer one\nquestion; `harbor_id` keeps the access that reaches an environment;\n`principal_type` and `principal_id` keep one principal. `counts` says how\nmany lines answer each question over the lines the environment and principal\nkeep, so a screen can show its tiles without asking five times. A deny is not\naccess and is not listed. Addresses are never returned.",
+        "description": "For a holder of `grant:read`: one line per source of access of each member\nand service account (the lines of `me/access`, for everyone), sorted by\nprincipal (or by `sort` and `dir`) and paged by `cursor`, an offset: a new\norder starts again from the first page. `filter` keeps the lines that\nanswer one question; `harbor_id` keeps the access that reaches an environment;\n`principal_type` and `principal_id` keep one principal. `counts` says how\nmany lines answer each question over the lines the environment and principal\nkeep, so a screen can show its tiles without asking five times. A deny is not\naccess and is not listed. Addresses are never returned.",
         "operationId": "list_access_inventory",
         "parameters": [
           {
@@ -18039,6 +18138,24 @@
               "type": "integer",
               "format": "int32",
               "minimum": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order the lines by, over every page. Absent keeps the\ndefault, by principal.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/AccessInventorySort"
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir"
             }
           }
         ],
@@ -20929,7 +21046,17 @@
             "description": "Airflow CRD patched successfully"
           },
           "400": {
-            "description": "Invalid request (bad egress fqdn, refused config key)",
+            "description": "Invalid request (bad egress fqdn, refused config key); a refused egress host reads `egress host refused: <code>` (an abuse port names the port and why)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "airflow:update missing, an egress change by the environment's own identity, or a new egress fqdn, host or port with the airflow_custom_egress security rule off (code AIRFLOW_CUSTOM_EGRESS_FORBIDDEN)",
             "content": {
               "application/json": {
                 "schema": {
@@ -20948,6 +21075,16 @@
               }
             }
           },
+          "409": {
+            "description": "egress_generation no longer matches the environment's spec: reload and retry (fields: [\"AIRFLOW_EGRESS_CHANGED\"]); or, for a request without egress_generation, the environment kept changing during the update: send it again (fields: [\"AIRFLOW_ENVIRONMENT_BUSY\"])",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -20957,9 +21094,59 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/airflows/{instance_id}/foreign-connections": {
+      "get": {
+        "tags": [
+          "AirflowConnections"
+        ],
+        "operationId": "list_foreign_airflow_connections",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Airflow rows the platform does not own, without secrets, each with its reachability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForeignAirflowConnectionsResponse"
+                }
+              }
+            }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The caller does not hold airflow:connections_manage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Airflow not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -28102,7 +28289,17 @@
             }
           },
           "400": {
-            "description": "Invalid request (bad egress fqdn, refused config key, task namespace too long)",
+            "description": "Invalid request (bad egress fqdn, refused config key, task namespace too long); a refused egress host reads `egress host refused: <code>` (an abuse port names the port and why)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Egress fqdns or hosts requested while the airflow_custom_egress security rule is off (code AIRFLOW_CUSTOM_EGRESS_FORBIDDEN)",
             "content": {
               "application/json": {
                 "schema": {
@@ -28143,16 +28340,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -44312,11 +44499,43 @@
               "type": "string",
               "nullable": true
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest machine first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VirtualMachineSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Keep only the rows carrying at least one of these tags. Repeat the\nparameter for several (`?tags=a&tags=b`). Absent, or only empty\nvalues: no tag filter.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated, filtered list of the harbor's virtual machines. Absent query params default to page 0, limit 50, no name filter.",
+            "description": "Paginated, filtered list of the harbor's virtual machines. Absent query params default to page 0, limit 50, no name or tag filter, newest machine first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -44501,6 +44720,76 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VirtualMachineImageCatalog"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have access to virtual machines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Harbor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags": {
+      "get": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "list_virtual_machine_tags",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The distinct tags of the harbor's virtual machines, sorted: the options of the list's `tags` filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagOptions"
                 }
               }
             }
@@ -45311,11 +45600,31 @@
               "type": "string",
               "nullable": true
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest volume first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VolumeSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated, filtered list of the environment's volumes. Absent query params default to page 0, limit 50, no name filter.",
+            "description": "Paginated, filtered list of the environment's volumes. Absent query params default to page 0, limit 50, no name filter, newest volume first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -58822,11 +59131,31 @@
               "format": "int64",
               "nullable": true
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest backup first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ManagedPostgresqlBackupSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated list of backups",
+            "description": "Paginated list of backups. Absent query params default to page 0, limit 50, newest backup first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -59004,11 +59333,31 @@
               "format": "int64",
               "nullable": true
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest import first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ManagedPostgresqlImportSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated list of imports, newest first",
+            "description": "Paginated list of imports. Absent query params default to page 0, limit 50, newest import first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -66714,11 +67063,31 @@
               "format": "uuid",
               "nullable": true
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest pipeline first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/PipelineSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated, filtered list of pipelines for the organization. Absent query params default to page 0, limit 50, no name filter, every suspend state, every harbor.",
+            "description": "Paginated, filtered list of pipelines for the organization. Absent query params default to page 0, limit 50, no name filter, every suspend state, every harbor, newest pipeline first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -71223,7 +71592,7 @@
         "tags": [
           "LLM Credits"
         ],
-        "summary": "The statement, newest first.",
+        "summary": "The statement, newest first unless `sort` asks otherwise.",
         "operationId": "get_credit_ledger",
         "parameters": [
           {
@@ -71252,6 +71621,26 @@
             "schema": {
               "type": "integer",
               "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest line first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CreditLedgerSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
               "nullable": true
             }
           }
@@ -71346,7 +71735,7 @@
         "tags": [
           "Model Catalog"
         ],
-        "summary": "The models this organization may add, cheapest first.",
+        "summary": "The models this organization may add, cheapest first unless `sort` asks\notherwise.",
         "operationId": "get_model_catalog",
         "parameters": [
           {
@@ -71393,6 +71782,26 @@
             "schema": {
               "type": "integer",
               "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, cheapest prompt price\nfirst (`prompt_price` ascending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ModelCatalogSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
               "nullable": true
             }
           }
@@ -72037,6 +72446,7 @@
           {
             "name": "tag",
             "in": "query",
+            "description": "One tag to keep, the single-valued form of `tags`: a secret matches\nwhen it carries this tag or any of `tags`.",
             "required": false,
             "schema": {
               "type": "string",
@@ -72090,11 +72500,43 @@
               "type": "integer",
               "format": "int64"
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order the secrets by. Absent keeps the default, by name.\nFolders (`common_prefixes`) are not sorted by it.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SecretSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Keep only the rows carrying at least one of these tags. Repeat the\nparameter for several (`?tags=a&tags=b`). Absent, or only empty\nvalues: no tag filter.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "List of secrets",
+            "description": "List of secrets. Absent query params default to offset 0, limit 50, ordered by name. The tag filter narrows the secrets, not the folders (`common_prefixes`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -72233,6 +72675,7 @@
           {
             "name": "tag",
             "in": "query",
+            "description": "One tag to keep, the single-valued form of `tags`: a secret counts\nwhen it carries this tag or any of `tags`.",
             "required": false,
             "schema": {
               "type": "string",
@@ -72266,6 +72709,18 @@
             "schema": {
               "$ref": "#/components/schemas/SecretOrigin",
               "nullable": true
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Keep only the rows carrying at least one of these tags. Repeat the\nparameter for several (`?tags=a&tags=b`). Absent, or only empty\nvalues: no tag filter.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -72346,6 +72801,86 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/secrets/tags": {
+      "get": {
+        "tags": [
+          "Secrets"
+        ],
+        "operationId": "list_secret_tags",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "description": "Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/`\noptional): only the secrets directly in it, as `list_secrets` lists\nthem. Ignored for a caller without org-wide `secret:read`, whose\nlisting is flat.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "secret_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SecretType",
+              "nullable": true
+            }
+          },
+          {
+            "name": "origin",
+            "in": "query",
+            "description": "`user`: the tags of the secrets people created; `platform`: of the\ncredentials the operator provisions. Omitted = both.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SecretOrigin",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The distinct tags of the secrets the caller can list, sorted: the options of the list's `tags` filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagOptions"
                 }
               }
             }
@@ -77228,11 +77763,43 @@
               "type": "string",
               "nullable": true
             }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, newest user first\n(`created_at` descending).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VirtualMachineUserSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "description": "Keep only the rows carrying at least one of these tags. Repeat the\nparameter for several (`?tags=a&tags=b`). Absent, or only empty\nvalues: no tag filter.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Paginated, filtered list of the VM's guest users. Absent query params default to page 0, limit 50, no username filter.",
+            "description": "Paginated, filtered list of the VM's guest users. Absent query params default to page 0, limit 50, no username or tag filter, newest user first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -77373,6 +77940,76 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags": {
+      "get": {
+        "tags": [
+          "VirtualMachineUsers"
+        ],
+        "operationId": "list_virtual_machine_user_tags",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "vm_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The distinct tags of the VM's guest users, sorted: the options of the list's `tags` filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagOptions"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden, or the organization does not have access to virtual machines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "VM not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -85598,6 +86235,19 @@
           }
         }
       },
+      "AccessInventorySort": {
+        "type": "string",
+        "description": "Sortable columns of the access inventory. No `sort` keeps the default\norder: by principal, then each principal's lines as they are read. That\ndefault compares names case-sensitively, while `principal` compares them\ncase-insensitively, so the two can differ where only the case of a name's\nfirst letters tells principals apart.\n\nThe server does not know the screen's translated labels, so the columns\nwhose cell is a sentence sort on what the sentence is built from: `what` on\nthe role's name or the permission key, `through` and `origin` on their\nkind. Empty values (an organization-wide line under `where`, access without\nan end under `until`, an unrecorded date or origin) come last in both\ndirections.",
+        "enum": [
+          "principal",
+          "what",
+          "where",
+          "through",
+          "origin",
+          "until",
+          "created"
+        ]
+      },
       "AccessLine": {
         "type": "object",
         "description": "One source of a principal's access.",
@@ -89332,6 +89982,12 @@
             "$ref": "#/components/schemas/AirflowEgressRequest",
             "nullable": true
           },
+          "generation": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The CR's `metadata.generation` this spec was read at. Send it back as\n`egress_generation` on an egress `PATCH` to have it refused with a\n`409` if the spec changed in between (C30).",
+            "nullable": true
+          },
           "memory_limit": {
             "type": "string",
             "nullable": true
@@ -89377,6 +90033,17 @@
           "dag_bucket": {
             "type": "string",
             "nullable": true
+          },
+          "external_egress": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalEgressPathResponse"
+            },
+            "description": "The network paths of the environment's custom egress hosts, as the\noperator last rendered them (`status.externalEgress`). Empty when there\nis none.\n\nNot `required` in the schema: a client generated from this spec must\nstill decode the body of a console that predates the field. Absent\nmeans empty."
+          },
+          "external_egress_current": {
+            "type": "boolean",
+            "description": "Whether `external_egress` was planned from the spec as it is now (C31):\n`false` only for an environment with host entries (in the spec or\npublished) whose `status.externalEgressGeneration` is absent or differs\nfrom `metadata.generation`. While `false`, every spec entry reads\npending, and a published entry the spec no longer carries may still be\nopen (an operator that does not plan host entries, or has not yet).\n\nNot `required` in the schema, like `external_egress`; absent means\ncurrent."
           },
           "message": {
             "type": "string",
@@ -89427,6 +90094,28 @@
           }
         }
       },
+      "AirflowEgressHostRequest": {
+        "type": "object",
+        "description": "One custom egress host: a public host name or IP literal, and the TCP\nports task pods may open to it.",
+        "required": [
+          "host",
+          "ports"
+        ],
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "A public host name or a public IP literal, without scheme, user, port\nor path. Wildcards are refused."
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "1 to 5 distinct TCP ports (1-65535), no ranges."
+          }
+        }
+      },
       "AirflowEgressRequest": {
         "type": "object",
         "description": "Egress an environment's task pods are granted **on top of** the fixed\nplatform baseline (Execution API, object store, Bifrost, DNS). The baseline\nis not editable and never appears here.",
@@ -89444,6 +90133,14 @@
               "type": "string"
             },
             "description": "Public FQDNs task pods may reach on 443 (`example.com`,\n`*.example.org`). No IP literals, no bare wildcards; at most\n`MAX_ALLOWLIST_FQDNS` entries."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AirflowEgressHostRequest"
+            },
+            "description": "Public hosts task pods may reach on explicit TCP ports (1 to 5 per\nhost, at most `MAX_EGRESS_HOSTS` hosts). Each entry is refused with\n`400 egress host refused: <code>` when its host is not public, names a\ncluster service or a wildcard-IP DNS service, or a port is one of the\nabuse ports 25, 23, 135-139, 445, 3389 (the message names the port and\nwhy).\n\nOn a `PATCH`, **absent keeps** the environment's current entries (a\nclient that predates the field never clears them) and `[]` clears them.\nOn a create, absent means none.",
+            "nullable": true
           },
           "in_cluster": {
             "type": "array",
@@ -108123,6 +108820,14 @@
           }
         }
       },
+      "CreditLedgerSort": {
+        "type": "string",
+        "description": "Sortable columns of the credit statement (`sort` on `GET .../credits/ledger`).\nA closed vocabulary: the repository maps each variant to a fixed `ORDER BY`\nfragment, so caller input never reaches the SQL.\n\nOnly the two orders a statement reads sensibly in. Each line carries the\nbalance it left behind (`balance_after_micro_credits`, stored when the line\nwas written), so the value stays right in any order, but a running balance\nonly reads as one in time order.",
+        "enum": [
+          "created_at",
+          "amount"
+        ]
+      },
       "CreditSpendByModel": {
         "type": "object",
         "description": "Consumption grouped by model, for the credits panel.",
@@ -112148,6 +112853,15 @@
           }
         }
       },
+      "DirectAccessChangeSort": {
+        "type": "string",
+        "description": "Sortable columns of the changes of access made outside a request. No `sort`\nkeeps the default order, newest first.",
+        "enum": [
+          "created_at",
+          "scope_path",
+          "acknowledged"
+        ]
+      },
       "DirectAccessChangedLog": {
         "type": "object",
         "description": "Access was changed outside an access request (ADR-0077 cycle 2, D-C2-5):\none record per change, whether or not it stepped around a two-approver rule\n([`DirectAccessChangeBypassedRuleLog`] says that). Grants, revocations, role\nbindings, group members, role edits, invitation roles, attribute writes and\nguardrail removals all land here, so a change made without a request leaves\nthe same kind of evidence as one made with it.",
@@ -115019,6 +115733,35 @@
           }
         }
       },
+      "ExternalEgressPathResponse": {
+        "type": "object",
+        "description": "One custom egress host's path, as the operator rendered it: open or\nclosed, and why (`EgressOpen`, `DisabledBySecurityRule`,\n`SecurityRuleUnknown`, `ClusterAddress`, `NodeAddress`,\n`ClusterAddressesUnknown`, `TaskNamespacePending`, `HostRefused`,\n`PortsRefused`, `DuplicateHost`).",
+        "required": [
+          "host",
+          "ports",
+          "open",
+          "reason"
+        ],
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "ports": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
       "ExternalS3Bucket": {
         "type": "object",
         "description": "A bucket on an S3-compatible server outside this environment.\n\nShared by every bucket enum's `ExternalS3` variant and flattened into it, so\nthe wire shape is one flat object whose prefix field keeps the name its enum\nalready uses. The access key is never carried here: `credentials_secret`\nnames a `json` secret of the pipeline's own organization holding\n`{\"access_key_id\": \"...\", \"secret_access_key\": \"...\"}`, which the operator\nresolves at reconcile time.",
@@ -116172,6 +116915,69 @@
           "not_approver",
           "no_approver",
           "needs_workstation_create"
+        ]
+      },
+      "ForeignAirflowConnectionResponse": {
+        "type": "object",
+        "description": "One foreign row: exactly what the operator publishes (D8), plus the verdict.",
+        "required": [
+          "conn_id",
+          "conn_type",
+          "reachability"
+        ],
+        "properties": {
+          "conn_id": {
+            "type": "string"
+          },
+          "conn_type": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string",
+            "nullable": true
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "reachability": {
+            "$ref": "#/components/schemas/ForeignConnectionReachability"
+          }
+        }
+      },
+      "ForeignAirflowConnectionsResponse": {
+        "type": "object",
+        "required": [
+          "truncated",
+          "connections"
+        ],
+        "properties": {
+          "changed_at": {
+            "type": "string",
+            "description": "When the operator last saw the inventory change (RFC 3339); absent\nuntil it has published one.",
+            "nullable": true
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForeignAirflowConnectionResponse"
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "The operator capped the inventory or stopped its listing early."
+          }
+        }
+      },
+      "ForeignConnectionReachability": {
+        "type": "string",
+        "description": "Whether the environment's task pods have a network path to a foreign row's\nhost and port, read from what the operator renders (C26). Advisory only\n(D11): never a control.",
+        "enum": [
+          "open",
+          "no_path",
+          "disabled_by_rule",
+          "unknown"
         ]
       },
       "ForgeAccess": {
@@ -117969,6 +118775,9 @@
           "status_message": {
             "type": "string",
             "nullable": true
+          },
+          "tags": {
+            "$ref": "#/components/schemas/BucketTagsView"
           },
           "zone_id": {
             "type": "string",
@@ -125439,6 +126248,17 @@
           }
         }
       },
+      "ManagedPostgresqlBackupSort": {
+        "type": "string",
+        "description": "Sortable columns of an instance's backup list. A closed vocabulary: the\nrepository maps each variant to a fixed `ORDER BY` fragment, so caller\ninput never reaches the SQL. No `sort` keeps the default, newest backup\nfirst (`created_at` descending).",
+        "enum": [
+          "name",
+          "phase",
+          "started_at",
+          "duration",
+          "size_bytes"
+        ]
+      },
       "ManagedPostgresqlBackupsPage": {
         "type": "object",
         "required": [
@@ -125885,6 +126705,18 @@
             "format": "date-time"
           }
         }
+      },
+      "ManagedPostgresqlImportSort": {
+        "type": "string",
+        "description": "Sortable columns of an instance's import history. A closed vocabulary:\nthe repository maps each variant to a fixed `ORDER BY` fragment, so caller\ninput never reaches the SQL. No `sort` keeps the default, newest import\nfirst (`created_at` descending).",
+        "enum": [
+          "file_name",
+          "format",
+          "db_username",
+          "phase",
+          "started_at",
+          "duration"
+        ]
       },
       "ManagedPostgresqlImportUpload": {
         "oneOf": [
@@ -127368,6 +128200,16 @@
             }
           }
         }
+      },
+      "ModelCatalogSort": {
+        "type": "string",
+        "description": "Sortable columns of the organization's model catalog (`sort` on\n`GET .../sapience/model-catalog`). The cockpit's listing also sorts by the\nplatform's decision; a tenant only ever sees models that are sold, so that\ncolumn is not offered here.",
+        "enum": [
+          "model",
+          "context_length",
+          "prompt_price",
+          "completion_price"
+        ]
       },
       "ModelCheck": {
         "type": "object",
@@ -131750,6 +132592,12 @@
             "$ref": "#/components/schemas/AirflowEgressRequest",
             "nullable": true
           },
+          "egress_generation": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The `generation` of the `GET .../crd` the egress form was filled from.\nWith `egress`, the `PATCH` is refused with `409` (`fields:\n[\"AIRFLOW_EGRESS_CHANGED\"]`) when the environment's spec changed since,\nso a stale form never re-adds what someone else just removed. Ignored\nwithout `egress`; omitted = no check.",
+            "nullable": true
+          },
           "node_tier": {
             "$ref": "#/components/schemas/AirflowNodeTier",
             "nullable": true
@@ -133802,6 +134650,15 @@
           "running",
           "completed",
           "failed"
+        ]
+      },
+      "PipelineSort": {
+        "type": "string",
+        "description": "Sortable columns of the pipeline list (`sort` on `GET .../pipelines`). A\nclosed vocabulary: the repository maps each variant to a fixed `ORDER BY`\nfragment, so caller input never reaches the SQL.",
+        "enum": [
+          "name",
+          "suspended",
+          "created_at"
         ]
       },
       "PipelineStats": {
@@ -137196,6 +138053,16 @@
             "format": "int64"
           }
         }
+      },
+      "QueryHistorySort": {
+        "type": "string",
+        "description": "Sortable columns of the query history list (a scheduled query's runs, or a\nuser's own history). A closed vocabulary: the repository maps each variant\nto a fixed `ORDER BY` fragment, so caller input never reaches the SQL.",
+        "enum": [
+          "created_at",
+          "status",
+          "execution_time_ms",
+          "rows_returned"
+        ]
       },
       "QueryResult": {
         "type": "object",
@@ -145224,6 +146091,16 @@
           "user"
         ]
       },
+      "SecretSort": {
+        "type": "string",
+        "description": "Sortable columns of the secrets list. A closed vocabulary: the repository\nmaps each variant to a fixed `ORDER BY` fragment, so caller input never\nreaches the SQL. No `sort` keeps the default order, by name.",
+        "enum": [
+          "name",
+          "secret_type",
+          "created_by",
+          "created_at"
+        ]
+      },
       "SecretType": {
         "type": "string",
         "description": "The type of value stored in the secret.",
@@ -145500,7 +146377,8 @@
           "user_pools_without_mfa",
           "user_pools_social_connections",
           "user_pools_organization_connections",
-          "hfctl_device_login"
+          "hfctl_device_login",
+          "airflow_custom_egress"
         ]
       },
       "SecurityPolicyValue": {
@@ -148525,6 +149403,7 @@
       },
       "SortDir": {
         "type": "string",
+        "description": "Direction of a list's `sort` column, sent as the `dir` query parameter.\nA list ignores it when no `sort` is given.",
         "enum": [
           "asc",
           "desc"
@@ -150099,6 +150978,22 @@
           "warning",
           "critical"
         ]
+      },
+      "TagOptions": {
+        "type": "object",
+        "description": "The distinct tags of the rows a list can show, for its tag facet.",
+        "required": [
+          "tags"
+        ],
+        "properties": {
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sorted, each once."
+          }
+        }
       },
       "TagReport": {
         "type": "object",
@@ -155484,6 +156379,19 @@
           "ApplyFailed"
         ]
       },
+      "VirtualMachineSort": {
+        "type": "string",
+        "description": "Sortable columns of an environment's virtual machine list. A closed\nvocabulary: the repository maps each variant to a fixed `ORDER BY`\nfragment, so caller input never reaches the SQL.",
+        "enum": [
+          "name",
+          "phase",
+          "cpu",
+          "memory",
+          "image_key",
+          "ip_address",
+          "created_at"
+        ]
+      },
       "VirtualMachineUsageDto": {
         "type": "object",
         "required": [
@@ -155573,6 +156481,16 @@
             "format": "uuid"
           }
         }
+      },
+      "VirtualMachineUserSort": {
+        "type": "string",
+        "description": "Sortable columns of a virtual machine's guest user list. A closed\nvocabulary: the repository maps each variant to a fixed `ORDER BY`\nfragment, so caller input never reaches the SQL.",
+        "enum": [
+          "username",
+          "phase",
+          "has_password",
+          "created_at"
+        ]
       },
       "VirtualMachineUsersPage": {
         "type": "object",
@@ -156440,6 +157358,16 @@
             "description": "A workstation's restore: only the user who asked sees it."
           }
         }
+      },
+      "VolumeSort": {
+        "type": "string",
+        "description": "Sortable columns of an environment's volume list. A closed vocabulary: the\nrepository maps each variant to a fixed `ORDER BY` fragment, so caller\ninput never reaches the SQL.",
+        "enum": [
+          "name",
+          "size_gib",
+          "phase",
+          "created_at"
+        ]
       },
       "VolumesPage": {
         "type": "object",
