@@ -24,6 +24,7 @@ import {
   type QueryHistoryPage,
   QueryHistoryPageSerializer,
 } from "../models/queryHistoryPage.js";
+import type { QueryHistorySort } from "../models/queryHistorySort.js";
 import { type QueryResult, QueryResultSerializer } from "../models/queryResult.js";
 import { type QueryRun, QueryRunSerializer } from "../models/queryRun.js";
 import { type ResultsPage, ResultsPageSerializer } from "../models/resultsPage.js";
@@ -42,6 +43,7 @@ import {
   type SqlCopilotResponse,
   SqlCopilotResponseSerializer,
 } from "../models/sqlCopilotResponse.js";
+import { type TagOptions, TagOptionsSerializer } from "../models/tagOptions.js";
 import {
   type TinyQueryLimitsResponse,
   TinyQueryLimitsResponseSerializer,
@@ -112,6 +114,10 @@ export interface PetiteRequeteListHarborTinyQueryHistoryOptions {
   search?: string | undefined;
   /** Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs) */
   scheduledQueryId?: string | undefined;
+  /** Column to order by. Absent: newest run first (`created_at` descending). */
+  sort?: QueryHistorySort | undefined;
+  /** Sort direction; ignored without `sort`. Defaults to asc. */
+  dir?: SortDir | undefined;
   /** Page number (default 0) */
   page?: number | undefined;
   /** Items per page (default 50, max 200) */
@@ -144,6 +150,18 @@ export interface PetiteRequeteListHarborTinyQueryQueriesOptions {
   page?: number | undefined;
   /** Page size, clamped to [1, 200]. Absent defaults to 50. */
   limit?: number | undefined;
+  /**
+   * Keep only the rows carrying at least one of these tags. Repeat the
+   * parameter for several (`?tags=a&tags=b`). Absent, or only empty
+   * values: no tag filter.
+   */
+  tags?: string[] | undefined;
+}
+
+/** The query and header parameters of `listHarborTinyQueryQueriesTags`. */
+export interface PetiteRequeteListHarborTinyQueryQueriesTagsOptions {
+  /** The list's view: true for the scheduled queries' tags, false for the unscheduled ones'. Absent: both. */
+  scheduled?: boolean | undefined;
 }
 
 /** The query and header parameters of `retrieveTinyQueryResult`. */
@@ -295,6 +313,8 @@ export class PetiteRequete {
     request.setQueryParam("statement_type", options?.statementType);
     request.setQueryParam("search", options?.search);
     request.setQueryParam("scheduled_query_id", options?.scheduledQueryId);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     request.setQueryParam("page", options?.page);
     request.setQueryParam("per_page", options?.perPage);
     return request.send(
@@ -373,11 +393,28 @@ export class PetiteRequete {
     request.setQueryParam("dir", options?.dir);
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
+    request.setExplodedQueryParam("tags", options?.tags);
     return request.send(
       this.requestCtx,
       SavedQueriesPageSerializer.parse,
       requestOptions
     );
+  }
+
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags`. */
+  public listHarborTinyQueryQueriesTags(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryQueriesTagsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<TagOptions> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/queries/tags"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("scheduled", options?.scheduled);
+    return request.send(this.requestCtx, TagOptionsSerializer.parse, requestOptions);
   }
 
   /**

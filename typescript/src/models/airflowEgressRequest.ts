@@ -2,6 +2,10 @@
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
+  type AirflowEgressHostRequest,
+  AirflowEgressHostRequestSerializer,
+} from "./airflowEgressHostRequest.js";
+import {
   type AirflowInClusterLinkRequest,
   AirflowInClusterLinkRequestSerializer,
 } from "./airflowInClusterLinkRequest.js";
@@ -23,6 +27,19 @@ export interface AirflowEgressRequest {
    * `MAX_ALLOWLIST_FQDNS` entries.
    */
   fqdns?: string[] | undefined;
+  /**
+   * Public hosts task pods may reach on explicit TCP ports (1 to 5 per
+   * host, at most `MAX_EGRESS_HOSTS` hosts). Each entry is refused with
+   * `400 egress host refused: `` when its host is not public, names a
+   * cluster service or a wildcard-IP DNS service, or a port is one of the
+   * abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
+   * why).
+   *
+   * On a `PATCH`, **absent keeps** the environment's current entries (a
+   * client that predates the field never clears them) and `[]` clears them.
+   * On a create, absent means none.
+   */
+  hosts?: AirflowEgressHostRequest[] | null | undefined;
   /** Same-Harbor services task pods may reach (by kind + name). */
   inCluster?: AirflowInClusterLinkRequest[] | undefined;
 }
@@ -32,7 +49,7 @@ export const AirflowEgressRequestSerializer = {
   parse(json: any, path = "$"): AirflowEgressRequest {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["allowlists", "fqdns", "in_cluster"]),
+      ...extraProperties(json, ["allowlists", "fqdns", "hosts", "in_cluster"]),
       allowlists:
         json["allowlists"] != null
           ? decodeList(
@@ -48,6 +65,12 @@ export const AirflowEgressRequestSerializer = {
               decodeString(item, p, i)
             )
           : undefined,
+      hosts:
+        json["hosts"] != null
+          ? decodeList(json["hosts"], path, "hosts", (item: any, p: string, i: number) =>
+              AirflowEgressHostRequestSerializer.parse(item, decodePath(p, i))
+            )
+          : json["hosts"],
       inCluster:
         json["in_cluster"] != null
           ? decodeList(
@@ -63,9 +86,15 @@ export const AirflowEgressRequestSerializer = {
 
   serialize(value: AirflowEgressRequest): any {
     return {
-      ...extraProperties(value, ["allowlists", "fqdns", "inCluster"]),
+      ...extraProperties(value, ["allowlists", "fqdns", "hosts", "inCluster"]),
       allowlists: value.allowlists,
       fqdns: value.fqdns,
+      hosts:
+        value.hosts != null
+          ? value.hosts.map((item: any) =>
+              AirflowEgressHostRequestSerializer.serialize(item)
+            )
+          : value.hosts,
       in_cluster:
         value.inCluster != null
           ? value.inCluster.map((item: any) =>

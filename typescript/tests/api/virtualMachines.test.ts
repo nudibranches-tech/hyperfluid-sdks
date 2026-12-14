@@ -59,6 +59,21 @@ test("virtual_machines.retrieve_image_catalog", async () => {
   ]);
 });
 
+test("virtual_machines.list_tags", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"tags":["sample"]}',
+  });
+  await client.virtualMachines.listTags(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/tags",
+  ]);
+});
+
 test("virtual_machines.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,

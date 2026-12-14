@@ -44,6 +44,8 @@ export const OrgFeature = {
   VirtualDesktopsEnabled: "virtual_desktops_enabled",
   TranscriptionModelsEnabled: "transcription_models_enabled",
   ArgocdEnabled: "argocd_enabled",
+  YggdrasilEnabled: "yggdrasil_enabled",
+  UserPoolsEnabled: "user_pools_enabled",
 } as const;
 export type OrgFeature = (typeof OrgFeature)[keyof typeof OrgFeature];
 

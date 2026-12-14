@@ -4,10 +4,13 @@ import {
   type CreateVirtualMachineUserCrdRequestBody,
   CreateVirtualMachineUserCrdRequestBodySerializer,
 } from "../models/createVirtualMachineUserCrdRequestBody.js";
+import type { SortDir } from "../models/sortDir.js";
+import { type TagOptions, TagOptionsSerializer } from "../models/tagOptions.js";
 import {
   type VirtualMachineUserResponse,
   VirtualMachineUserResponseSerializer,
 } from "../models/virtualMachineUserResponse.js";
+import type { VirtualMachineUserSort } from "../models/virtualMachineUserSort.js";
 import {
   type VirtualMachineUsersPage,
   VirtualMachineUsersPageSerializer,
@@ -31,6 +34,19 @@ export interface VirtualMachineUsersListOrganizationVirtualMachineUsersOptions {
    * username.
    */
   search?: string | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest user first
+   * (`created_at` descending).
+   */
+  sort?: VirtualMachineUserSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
+  /**
+   * Keep only the rows carrying at least one of these tags. Repeat the
+   * parameter for several (`?tags=a&tags=b`). Absent, or only empty
+   * values: no tag filter.
+   */
+  tags?: string[] | undefined;
 }
 
 /**
@@ -86,6 +102,9 @@ export class VirtualMachineUsers {
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("search", options?.search);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
+    request.setExplodedQueryParam("tags", options?.tags);
     return request.send(
       this.requestCtx,
       VirtualMachineUsersPageSerializer.parse,
@@ -117,6 +136,22 @@ export class VirtualMachineUsers {
       VirtualMachineUserResponseSerializer.parse,
       requestOptions
     );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags`. */
+  public listOrganizationVirtualMachineUsersTags(
+    organizationId: string,
+    vmId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<TagOptions> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("vm_id", vmId, "simple", false);
+    return request.send(this.requestCtx, TagOptionsSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}`. */

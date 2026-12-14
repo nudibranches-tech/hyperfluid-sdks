@@ -6,10 +6,12 @@ import {
   type CreditLedgerResponse,
   CreditLedgerResponseSerializer,
 } from "../models/creditLedgerResponse.js";
+import type { CreditLedgerSort } from "../models/creditLedgerSort.js";
 import {
   type CreditSpendByModelResponse,
   CreditSpendByModelResponseSerializer,
 } from "../models/creditSpendByModelResponse.js";
+import type { SortDir } from "../models/sortDir.js";
 import { LlmCreditsBudgets } from "./llmCreditsBudgets.js";
 import type { APIPromise } from "../apiPromise.js";
 import { PagePromise } from "../pagination.js";
@@ -23,6 +25,13 @@ import {
 export interface LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions {
   limit?: number | undefined;
   offset?: number | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest line first
+   * (`created_at` descending).
+   */
+  sort?: CreditLedgerSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /**
@@ -77,7 +86,7 @@ export class LlmCredits {
   }
 
   /**
-   * The statement, newest first.
+   * The statement, newest first unless `sort` asks otherwise.
    *
    * Await it for the first page: the response body, its properties read on the page, with
    * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
@@ -117,6 +126,8 @@ export class LlmCredits {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(
       this.requestCtx,
       CreditLedgerResponseSerializer.parse,

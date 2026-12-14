@@ -75,6 +75,13 @@ export interface CreateDevWorkstationRequest {
    */
   ociStoreSize?: string | null | undefined;
   /**
+   * With `inference_provider: claude` and a key: the workstation's opencode
+   * (the agent chat) also answers, through opencode's native `anthropic`
+   * provider, on that key; `inference_model` is then an Anthropic model id.
+   * Refused with any other provider or without a key. Omitted is off.
+   */
+  opencodeAnthropic?: boolean | null | undefined;
+  /**
    * Id of a Passe Partout secret of type `plaintext` holding the external
    * provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude).
    * Required when `inference_provider` is `openrouter`; optional for
@@ -156,6 +163,7 @@ export const CreateDevWorkstationRequestSerializer = {
         "name",
         "oci_enabled",
         "oci_store_size",
+        "opencode_anthropic",
         "openrouter_key_secret_id",
         "repo_provider",
         "repo_ref",
@@ -227,6 +235,10 @@ export const CreateDevWorkstationRequestSerializer = {
         json["oci_store_size"] != null
           ? decodeString(json["oci_store_size"], path, "oci_store_size")
           : json["oci_store_size"],
+      opencodeAnthropic:
+        json["opencode_anthropic"] != null
+          ? decodeBoolean(json["opencode_anthropic"], path, "opencode_anthropic")
+          : json["opencode_anthropic"],
       openrouterKeySecretId:
         json["openrouter_key_secret_id"] != null
           ? decodeString(
@@ -298,6 +310,7 @@ export const CreateDevWorkstationRequestSerializer = {
         "name",
         "ociEnabled",
         "ociStoreSize",
+        "opencodeAnthropic",
         "openrouterKeySecretId",
         "repoProvider",
         "repoRef",
@@ -326,6 +339,7 @@ export const CreateDevWorkstationRequestSerializer = {
       name: value.name,
       oci_enabled: value.ociEnabled,
       oci_store_size: value.ociStoreSize,
+      opencode_anthropic: value.opencodeAnthropic,
       openrouter_key_secret_id: value.openrouterKeySecretId,
       repo_provider: value.repoProvider,
       repo_ref: value.repoRef,

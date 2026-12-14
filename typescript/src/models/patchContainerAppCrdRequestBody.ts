@@ -8,7 +8,9 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type AuthSpec, AuthSpecSerializer } from "./authSpec.js";
 import { type AutoscalingSpec, AutoscalingSpecSerializer } from "./autoscalingSpec.js";
+import { type BucketRefInput, BucketRefInputSerializer } from "./bucketRefInput.js";
 import {
   type ContainerAppMetrics,
   ContainerAppMetricsSerializer,
@@ -17,6 +19,7 @@ import {
   type ContainerAppPortInput,
   ContainerAppPortInputSerializer,
 } from "./containerAppPortInput.js";
+import { type CronJobInput, CronJobInputSerializer } from "./cronJobInput.js";
 import {
   type CustomDomainInput,
   CustomDomainInputSerializer,
@@ -54,12 +57,28 @@ export interface PatchContainerAppCrdRequestBody {
    * a non-empty array replaces it.
    */
   args?: string[] | null | undefined;
+  auth?: AuthSpec | null | undefined;
   autoscaling?: AutoscalingSpec | null | undefined;
+  /**
+   * Env vars resolved from a bucket of the organization. PATCH semantics:
+   * `null` (omit) leaves the bucket-sourced entries alone; an array (empty
+   * included) replaces them all. Admitted like the create's `bucket_refs`.
+   */
+  bucketRefs?: BucketRefInput[] | null | undefined;
+  /** When `true`, turns sign-in off. Mutually exclusive with `auth`. */
+  clearAuth?: boolean | null | undefined;
   /**
    * When `true`, removes the autoscaling: the app runs `replicas` again.
    * Mutually exclusive with `autoscaling`.
    */
   clearAutoscaling?: boolean | null | undefined;
+  /**
+   * When `true`, turns a CronJob app back into a Deployment of one replica
+   * (the same body may set `replicas` and `autoscaling`), on the resources
+   * it had. Mutually exclusive with `cron_job`; 400 for an app that is not a
+   * CronJob.
+   */
+  clearCronJob?: boolean | null | undefined;
   /**
    * When `true`, removes any existing health check from the spec. Mutually
    * exclusive with `health_check_path` / `health_check_port`: sending both
@@ -86,6 +105,7 @@ export interface PatchContainerAppCrdRequestBody {
    * (`enabled: false`) keeps every volume and needs no confirmation.
    */
   confirmVolumeDeletion?: boolean | null | undefined;
+  cronJob?: CronJobInput | null | undefined;
   /**
    * Custom domains to expose the app on. PATCH semantics: `null` (omit)
    * leaves existing entries alone; an empty array clears them; a non-empty
@@ -117,6 +137,14 @@ export interface PatchContainerAppCrdRequestBody {
   fileMounts?: FileMountInput[] | null | undefined;
   healthCheckPath?: string | null | undefined;
   healthCheckPort?: number | null | undefined;
+  /**
+   * Pins the literal image to this content digest (`sha256:<64 lowercase
+   * hex>`): the pod runs `repository:tag@digest`. Sent with a new
+   * `image_repository` or `image_tag`, it pins the new image; a new image
+   * sent without it drops the old pin. Omit to leave the digest as the rest
+   * of the patch leaves it. Refused with 409 while a Git source is attached.
+   */
+  imageDigest?: string | null | undefined;
   /** Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set. */
   imagePullSecrets?: string[] | null | undefined;
   /** Refused with 409 while a Git source is attached: Git owns the image. */
@@ -195,12 +223,17 @@ export const PatchContainerAppCrdRequestBodySerializer = {
       ...extraProperties(json, [
         "alert_on_sync_failure",
         "args",
+        "auth",
         "autoscaling",
+        "bucket_refs",
+        "clear_auth",
         "clear_autoscaling",
+        "clear_cron_job",
         "clear_health_check",
         "clear_metrics",
         "command",
         "confirm_volume_deletion",
+        "cron_job",
         "custom_domains",
         "custom_resources",
         "enabled",
@@ -209,6 +242,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "file_mounts",
         "health_check_path",
         "health_check_port",
+        "image_digest",
         "image_pull_secrets",
         "image_repository",
         "image_source",
@@ -237,6 +271,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
               decodeString(item, p, i)
             )
           : json["args"],
+      auth:
+        json["auth"] != null
+          ? AuthSpecSerializer.parse(json["auth"], decodePath(path, "auth"))
+          : json["auth"],
       autoscaling:
         json["autoscaling"] != null
           ? AutoscalingSpecSerializer.parse(
@@ -244,10 +282,28 @@ export const PatchContainerAppCrdRequestBodySerializer = {
               decodePath(path, "autoscaling")
             )
           : json["autoscaling"],
+      bucketRefs:
+        json["bucket_refs"] != null
+          ? decodeList(
+              json["bucket_refs"],
+              path,
+              "bucket_refs",
+              (item: any, p: string, i: number) =>
+                BucketRefInputSerializer.parse(item, decodePath(p, i))
+            )
+          : json["bucket_refs"],
+      clearAuth:
+        json["clear_auth"] != null
+          ? decodeBoolean(json["clear_auth"], path, "clear_auth")
+          : json["clear_auth"],
       clearAutoscaling:
         json["clear_autoscaling"] != null
           ? decodeBoolean(json["clear_autoscaling"], path, "clear_autoscaling")
           : json["clear_autoscaling"],
+      clearCronJob:
+        json["clear_cron_job"] != null
+          ? decodeBoolean(json["clear_cron_job"], path, "clear_cron_job")
+          : json["clear_cron_job"],
       clearHealthCheck:
         json["clear_health_check"] != null
           ? decodeBoolean(json["clear_health_check"], path, "clear_health_check")
@@ -273,6 +329,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
               "confirm_volume_deletion"
             )
           : json["confirm_volume_deletion"],
+      cronJob:
+        json["cron_job"] != null
+          ? CronJobInputSerializer.parse(json["cron_job"], decodePath(path, "cron_job"))
+          : json["cron_job"],
       customDomains:
         json["custom_domains"] != null
           ? decodeList(
@@ -322,6 +382,10 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         json["health_check_port"] != null
           ? decodeInteger(json["health_check_port"], path, "health_check_port")
           : json["health_check_port"],
+      imageDigest:
+        json["image_digest"] != null
+          ? decodeString(json["image_digest"], path, "image_digest")
+          : json["image_digest"],
       imagePullSecrets:
         json["image_pull_secrets"] != null
           ? decodeList(
@@ -439,12 +503,17 @@ export const PatchContainerAppCrdRequestBodySerializer = {
       ...extraProperties(value, [
         "alertOnSyncFailure",
         "args",
+        "auth",
         "autoscaling",
+        "bucketRefs",
+        "clearAuth",
         "clearAutoscaling",
+        "clearCronJob",
         "clearHealthCheck",
         "clearMetrics",
         "command",
         "confirmVolumeDeletion",
+        "cronJob",
         "customDomains",
         "customResources",
         "enabled",
@@ -453,6 +522,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "fileMounts",
         "healthCheckPath",
         "healthCheckPort",
+        "imageDigest",
         "imagePullSecrets",
         "imageRepository",
         "imageSource",
@@ -473,15 +543,26 @@ export const PatchContainerAppCrdRequestBodySerializer = {
       ]),
       alert_on_sync_failure: value.alertOnSyncFailure,
       args: value.args,
+      auth: value.auth != null ? AuthSpecSerializer.serialize(value.auth) : value.auth,
       autoscaling:
         value.autoscaling != null
           ? AutoscalingSpecSerializer.serialize(value.autoscaling)
           : value.autoscaling,
+      bucket_refs:
+        value.bucketRefs != null
+          ? value.bucketRefs.map((item: any) => BucketRefInputSerializer.serialize(item))
+          : value.bucketRefs,
+      clear_auth: value.clearAuth,
       clear_autoscaling: value.clearAutoscaling,
+      clear_cron_job: value.clearCronJob,
       clear_health_check: value.clearHealthCheck,
       clear_metrics: value.clearMetrics,
       command: value.command,
       confirm_volume_deletion: value.confirmVolumeDeletion,
+      cron_job:
+        value.cronJob != null
+          ? CronJobInputSerializer.serialize(value.cronJob)
+          : value.cronJob,
       custom_domains:
         value.customDomains != null
           ? value.customDomains.map((item: any) =>
@@ -504,6 +585,7 @@ export const PatchContainerAppCrdRequestBodySerializer = {
           : value.fileMounts,
       health_check_path: value.healthCheckPath,
       health_check_port: value.healthCheckPort,
+      image_digest: value.imageDigest,
       image_pull_secrets: value.imagePullSecrets,
       image_repository: value.imageRepository,
       image_source:

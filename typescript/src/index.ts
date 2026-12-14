@@ -152,6 +152,7 @@ import { TokenUsage } from "./api/tokenUsage.js";
 import { TrinoConnectors } from "./api/trinoConnectors.js";
 import { UnifiedCatalog } from "./api/unifiedCatalog.js";
 import { UserAttributes } from "./api/userAttributes.js";
+import { UserPools } from "./api/userPools.js";
 import { VerifySignupRequest } from "./api/verifySignupRequest.js";
 import { VirtualDesktops } from "./api/virtualDesktops.js";
 import { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
@@ -161,6 +162,7 @@ import { VolumeBackups } from "./api/volumeBackups.js";
 import { Volumes } from "./api/volumes.js";
 import { WorkloadSecurity } from "./api/workloadSecurity.js";
 import { WorkstationTemplates } from "./api/workstationTemplates.js";
+import { Yggdrasil } from "./api/yggdrasil.js";
 import type { Security, SecurityScheme } from "./auth.js";
 import type { Middleware } from "./middleware.js";
 import { readEnv, type HyperfluidRequestContext } from "./request.js";
@@ -236,6 +238,7 @@ export { AiAgentsChannelsSlack } from "./api/aiAgentsChannelsSlack.js";
 export { AiAgentsSessions } from "./api/aiAgentsSessions.js";
 export { AiAgentsWidget } from "./api/aiAgentsWidget.js";
 export { AirflowConnections } from "./api/airflowConnections.js";
+export { AirflowConnectionsConnections } from "./api/airflowConnectionsConnections.js";
 export { Airflows } from "./api/airflows.js";
 export type { AirflowsListLogsOptions } from "./api/airflows.js";
 export { AirflowsPods } from "./api/airflowsPods.js";
@@ -563,6 +566,7 @@ export type { PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions } from
 export type { PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteListHarborTinyQueryHistoryOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteListHarborTinyQueryQueriesOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteListHarborTinyQueryQueriesTagsOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteRetrieveTinyQueryResultOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteRetrieveTinyQueryRunOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteRetrieveTinyQuerySchemaOptions } from "./api/petiteRequete.js";
@@ -616,6 +620,7 @@ export { Secrets } from "./api/secrets.js";
 export type { SecretsListOptions } from "./api/secrets.js";
 export type { SecretsCountOptions } from "./api/secrets.js";
 export type { SecretsDeleteDirectoryOptions } from "./api/secrets.js";
+export type { SecretsListTagsOptions } from "./api/secrets.js";
 export { SecurityApi } from "./api/securityApi.js";
 export type { SecurityApiListOrgContextualRestrictionsOptions } from "./api/securityApi.js";
 export type { SecurityApiCreateOrgContextualRestrictionOptions } from "./api/securityApi.js";
@@ -656,6 +661,16 @@ export { TrinoConnectors } from "./api/trinoConnectors.js";
 export { UnifiedCatalog } from "./api/unifiedCatalog.js";
 export type { UnifiedCatalogRetrieveOptions } from "./api/unifiedCatalog.js";
 export { UserAttributes } from "./api/userAttributes.js";
+export { UserPools } from "./api/userPools.js";
+export type { UserPoolsListActivityOptions } from "./api/userPools.js";
+export { UserPoolsClients } from "./api/userPoolsClients.js";
+export { UserPoolsOrganizations } from "./api/userPoolsOrganizations.js";
+export type { UserPoolsOrganizationsListOptions } from "./api/userPoolsOrganizations.js";
+export { UserPoolsOrganizationsInvitations } from "./api/userPoolsOrganizationsInvitations.js";
+export { UserPoolsOrganizationsMembers } from "./api/userPoolsOrganizationsMembers.js";
+export type { UserPoolsOrganizationsMembersListOptions } from "./api/userPoolsOrganizationsMembers.js";
+export { UserPoolsUsers } from "./api/userPoolsUsers.js";
+export type { UserPoolsUsersListOptions } from "./api/userPoolsUsers.js";
 export { VerifySignupRequest } from "./api/verifySignupRequest.js";
 export { VirtualDesktops } from "./api/virtualDesktops.js";
 export { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
@@ -681,6 +696,39 @@ export { WorkloadSecurityCvePoliciesRules } from "./api/workloadSecurityCvePolic
 export { WorkloadSecuritySettings } from "./api/workloadSecuritySettings.js";
 export { WorkloadSecurityWorkloads } from "./api/workloadSecurityWorkloads.js";
 export { WorkstationTemplates } from "./api/workstationTemplates.js";
+export { Yggdrasil } from "./api/yggdrasil.js";
+export { YggdrasilApprovalRules } from "./api/yggdrasilApprovalRules.js";
+export { YggdrasilAssist } from "./api/yggdrasilAssist.js";
+export type { YggdrasilAssistCreateFileBody } from "./api/yggdrasilAssist.js";
+export { YggdrasilBuilds } from "./api/yggdrasilBuilds.js";
+export type { YggdrasilBuildsRetrieveLogOptions } from "./api/yggdrasilBuilds.js";
+export type { YggdrasilBuildsRetrieveRenderOptions } from "./api/yggdrasilBuilds.js";
+export { YggdrasilChanges } from "./api/yggdrasilChanges.js";
+export type { YggdrasilChangesRetrieveCompareOptions } from "./api/yggdrasilChanges.js";
+export { YggdrasilChangesBuild } from "./api/yggdrasilChangesBuild.js";
+export { YggdrasilChangesDescribe } from "./api/yggdrasilChangesDescribe.js";
+export { YggdrasilChangesInstructions } from "./api/yggdrasilChangesInstructions.js";
+export { YggdrasilChangesPlan } from "./api/yggdrasilChangesPlan.js";
+export { YggdrasilChangesProposal } from "./api/yggdrasilChangesProposal.js";
+export { YggdrasilDrafts } from "./api/yggdrasilDrafts.js";
+export { YggdrasilNodes } from "./api/yggdrasilNodes.js";
+export { YggdrasilProducts } from "./api/yggdrasilProducts.js";
+export type { YggdrasilProductsRetrieveArchitectureOptions } from "./api/yggdrasilProducts.js";
+export type { YggdrasilProductsExportOpenspecOptions } from "./api/yggdrasilProducts.js";
+export type { YggdrasilProductsRetrieveSpecOptions } from "./api/yggdrasilProducts.js";
+export { YggdrasilProductsCode } from "./api/yggdrasilProductsCode.js";
+export type { YggdrasilProductsCodeRetrieveCompareOptions } from "./api/yggdrasilProductsCode.js";
+export type { YggdrasilProductsCodeRetrieveDiffOptions } from "./api/yggdrasilProductsCode.js";
+export type { YggdrasilProductsCodeRetrieveFileOptions } from "./api/yggdrasilProductsCode.js";
+export type { YggdrasilProductsCodeRetrieveTreeOptions } from "./api/yggdrasilProductsCode.js";
+export { YggdrasilProductsDesign } from "./api/yggdrasilProductsDesign.js";
+export type { YggdrasilProductsDesignRetrieveOptions } from "./api/yggdrasilProductsDesign.js";
+export { YggdrasilProductsEnvironments } from "./api/yggdrasilProductsEnvironments.js";
+export type { YggdrasilProductsEnvironmentsListOptions } from "./api/yggdrasilProductsEnvironments.js";
+export { YggdrasilProductsReleases } from "./api/yggdrasilProductsReleases.js";
+export { YggdrasilReleases } from "./api/yggdrasilReleases.js";
+export { YggdrasilRuns } from "./api/yggdrasilRuns.js";
+export { YggdrasilSettings } from "./api/yggdrasilSettings.js";
 
 export type HyperfluidOptions = {
   /**
@@ -945,6 +993,7 @@ export class Hyperfluid {
   private _trinoConnectors?: TrinoConnectors;
   private _unifiedCatalog?: UnifiedCatalog;
   private _userAttributes?: UserAttributes;
+  private _userPools?: UserPools;
   private _verifySignupRequest?: VerifySignupRequest;
   private _virtualDesktops?: VirtualDesktops;
   private _virtualMachineUsers?: VirtualMachineUsers;
@@ -954,6 +1003,7 @@ export class Hyperfluid {
   private _volumes?: Volumes;
   private _workloadSecurity?: WorkloadSecurity;
   private _workstationTemplates?: WorkstationTemplates;
+  private _yggdrasil?: Yggdrasil;
 
   /**
    * Reads the API key from `HYPERFLUID_API_KEY` and the base URL from `HYPERFLUID_BASE_URL`
@@ -1919,6 +1969,12 @@ export class Hyperfluid {
     return this._userAttributes;
   }
 
+  /** The user pools API. */
+  public get userPools(): UserPools {
+    this._userPools ??= new UserPools(this.requestCtx);
+    return this._userPools;
+  }
+
   /** The verify signup request API. */
   public get verifySignupRequest(): VerifySignupRequest {
     this._verifySignupRequest ??= new VerifySignupRequest(this.requestCtx);
@@ -1971,6 +2027,12 @@ export class Hyperfluid {
   public get workstationTemplates(): WorkstationTemplates {
     this._workstationTemplates ??= new WorkstationTemplates(this.requestCtx);
     return this._workstationTemplates;
+  }
+
+  /** The yggdrasil API. */
+  public get yggdrasil(): Yggdrasil {
+    this._yggdrasil ??= new Yggdrasil(this.requestCtx);
+    return this._yggdrasil;
   }
 }
 

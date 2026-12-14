@@ -24,6 +24,14 @@ export interface PatchAirflowCrdRequestBody {
   /** Optional description (DB-only, not stored in the CRD). */
   description?: string | null | undefined;
   egress?: AirflowEgressRequest | null | undefined;
+  /**
+   * The `generation` of the `GET .../crd` the egress form was filled from.
+   * With `egress`, the `PATCH` is refused with `409` (`fields:
+   * ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since,
+   * so a stale form never re-adds what someone else just removed. Ignored
+   * without `egress`; omitted = no check.
+   */
+  egressGeneration?: number | null | undefined;
   nodeTier?: AirflowNodeTier | null | undefined;
   /**
    * Override the platform Airflow runtime image. Omitted = unchanged;
@@ -52,6 +60,7 @@ export const PatchAirflowCrdRequestBodySerializer = {
         "config",
         "description",
         "egress",
+        "egress_generation",
         "node_tier",
         "runtime_image",
         "sleep_mode",
@@ -79,6 +88,10 @@ export const PatchAirflowCrdRequestBodySerializer = {
               decodePath(path, "egress")
             )
           : json["egress"],
+      egressGeneration:
+        json["egress_generation"] != null
+          ? decodeInteger(json["egress_generation"], path, "egress_generation")
+          : json["egress_generation"],
       nodeTier:
         json["node_tier"] != null
           ? AirflowNodeTierSerializer.parse(
@@ -117,6 +130,7 @@ export const PatchAirflowCrdRequestBodySerializer = {
         "config",
         "description",
         "egress",
+        "egressGeneration",
         "nodeTier",
         "runtimeImage",
         "sleepMode",
@@ -130,6 +144,7 @@ export const PatchAirflowCrdRequestBodySerializer = {
         value.egress != null
           ? AirflowEgressRequestSerializer.serialize(value.egress)
           : value.egress,
+      egress_generation: value.egressGeneration,
       node_tier:
         value.nodeTier != null
           ? AirflowNodeTierSerializer.serialize(value.nodeTier)

@@ -33,6 +33,12 @@ export interface AirflowCrdSpecResponse {
    */
   dagBucketRef?: string | null | undefined;
   egress?: AirflowEgressRequest | null | undefined;
+  /**
+   * The CR's `metadata.generation` this spec was read at. Send it back as
+   * `egress_generation` on an egress `PATCH` to have it refused with a
+   * `409` if the spec changed in between (C30).
+   */
+  generation?: number | null | undefined;
   memoryLimit?: string | null | undefined;
   memoryRequest?: string | null | undefined;
   postgresRef?: string | null | undefined;
@@ -55,6 +61,7 @@ export const AirflowCrdSpecResponseSerializer = {
         "cpu_request",
         "dag_bucket_ref",
         "egress",
+        "generation",
         "memory_limit",
         "memory_request",
         "postgres_ref",
@@ -92,6 +99,10 @@ export const AirflowCrdSpecResponseSerializer = {
               decodePath(path, "egress")
             )
           : json["egress"],
+      generation:
+        json["generation"] != null
+          ? decodeInteger(json["generation"], path, "generation")
+          : json["generation"],
       memoryLimit:
         json["memory_limit"] != null
           ? decodeString(json["memory_limit"], path, "memory_limit")
@@ -133,6 +144,7 @@ export const AirflowCrdSpecResponseSerializer = {
         "cpuRequest",
         "dagBucketRef",
         "egress",
+        "generation",
         "memoryLimit",
         "memoryRequest",
         "postgresRef",
@@ -150,6 +162,7 @@ export const AirflowCrdSpecResponseSerializer = {
         value.egress != null
           ? AirflowEgressRequestSerializer.serialize(value.egress)
           : value.egress,
+      generation: value.generation,
       memory_limit: value.memoryLimit,
       memory_request: value.memoryRequest,
       postgres_ref: value.postgresRef,

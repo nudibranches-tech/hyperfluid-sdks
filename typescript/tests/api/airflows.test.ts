@@ -27,7 +27,7 @@ test("airflows.retrieve_crd", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"sleep_mode":true,"status":{"phase":"sample","spec_observed":false,"unresolved_allowlists":["sample"]},"triggerer_enabled":false}',
+    body: '{"sleep_mode":false,"status":{"phase":"sample","spec_observed":true,"unresolved_allowlists":["sample"]},"triggerer_enabled":false}',
   });
   await client.airflows.retrieveCrd(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

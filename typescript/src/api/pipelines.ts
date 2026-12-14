@@ -20,6 +20,7 @@ import {
   type PipelineResponseData,
   PipelineResponseDataSerializer,
 } from "../models/pipelineResponseData.js";
+import type { PipelineSort } from "../models/pipelineSort.js";
 import type { PipelineStatusFilter } from "../models/pipelineStatusFilter.js";
 import { type PipelinesPage, PipelinesPageSerializer } from "../models/pipelinesPage.js";
 import { type Ref, RefSerializer } from "../models/ref.js";
@@ -32,6 +33,7 @@ import {
   type SetPipelineOffPeakRequest,
   SetPipelineOffPeakRequestSerializer,
 } from "../models/setPipelineOffPeakRequest.js";
+import type { SortDir } from "../models/sortDir.js";
 import {
   type TestImapConnectionRequest,
   TestImapConnectionRequestSerializer,
@@ -93,6 +95,13 @@ export interface PipelinesListOptions {
    * that harbor.
    */
   harborId?: string | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest pipeline first
+   * (`created_at` descending).
+   */
+  sort?: PipelineSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /** The query and header parameters of `countPipelineRefs`. */
@@ -190,6 +199,8 @@ export class Pipelines {
     request.setQueryParam("search", options?.search);
     request.setQueryParam("status", options?.status);
     request.setQueryParam("harbor_id", options?.harborId);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(this.requestCtx, PipelinesPageSerializer.parse, requestOptions);
   }
 

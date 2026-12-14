@@ -94,6 +94,20 @@ test("petite_requete.list_harbor_tiny_query_queries", async () => {
   ]);
 });
 
+test("petite_requete.list_harbor_tiny_query_queries_tags", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"tags":["sample"]}',
+  });
+  await client.petiteRequete.listHarborTinyQueryQueriesTags(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/queries/tags",
+  ]);
+});
+
 test("petite_requete.tiny_query_copilot_generate", async () => {
   const { client, requests } = mock({
     status: 200,

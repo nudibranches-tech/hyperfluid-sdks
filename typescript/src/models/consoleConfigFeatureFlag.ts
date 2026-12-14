@@ -31,6 +31,7 @@ export const ConsoleConfigFeatureFlag = {
   SourceControlEnabled: "source_control_enabled",
   AiGatewayEnabled: "ai_gateway_enabled",
   RabbitmqEnabled: "rabbitmq_enabled",
+  UserPoolsEnabled: "user_pools_enabled",
   RedTeamEnabled: "red_team_enabled",
   HelmConversionEnabled: "helm_conversion_enabled",
   SftpEnabled: "sftp_enabled",
@@ -38,6 +39,7 @@ export const ConsoleConfigFeatureFlag = {
   TranscriptionModelsEnabled: "transcription_models_enabled",
   ArgocdEnabled: "argocd_enabled",
   ShowSignupPage: "show_signup_page",
+  YggdrasilEnabled: "yggdrasil_enabled",
 } as const;
 export type ConsoleConfigFeatureFlag =
   (typeof ConsoleConfigFeatureFlag)[keyof typeof ConsoleConfigFeatureFlag];
