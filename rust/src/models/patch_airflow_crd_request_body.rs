@@ -12,6 +12,13 @@ pub struct PatchAirflowCrdRequestBody {
 
     pub egress: Option<Option<AirflowEgressRequest>>,
 
+    /// The `generation` of the `GET .../crd` the egress form was filled from.
+    /// With `egress`, the `PATCH` is refused with `409` (`fields:
+    /// ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since,
+    /// so a stale form never re-adds what someone else just removed. Ignored
+    /// without `egress`; omitted = no check.
+    pub egress_generation: Option<Option<i64>>,
+
     pub node_tier: Option<Option<AirflowNodeTier>>,
 
     /// Override the platform Airflow runtime image. Omitted = unchanged;
@@ -43,6 +50,7 @@ impl PatchAirflowCrdRequestBody {
             config: None,
             description: None,
             egress: None,
+            egress_generation: None,
             node_tier: None,
             runtime_image: None,
             sleep_mode: None,
@@ -92,6 +100,20 @@ impl PatchAirflowCrdRequestBody {
     #[must_use]
     pub fn clear_egress(mut self) -> Self {
         self.egress = Some(None);
+        self
+    }
+
+    /// Sets `egress_generation`.
+    #[must_use]
+    pub fn egress_generation(mut self, egress_generation: impl Into<i64>) -> Self {
+        self.egress_generation = Some(Some(egress_generation.into()));
+        self
+    }
+
+    /// Sends `egress_generation` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress_generation(mut self) -> Self {
+        self.egress_generation = Some(None);
         self
     }
 
@@ -186,23 +208,25 @@ impl crate::models::codec::Decode for PatchAirflowCrdRequestBody {
         let field_0 = fields.nullable("config")?;
         let field_1 = fields.nullable("description")?;
         let field_2 = fields.nullable("egress")?;
-        let field_3 = fields.nullable("node_tier")?;
-        let field_4 = fields.nullable("runtime_image")?;
-        let field_5 = fields.nullable("sleep_mode")?;
-        let field_6 = fields.nullable("tags")?;
-        let field_7 = fields.nullable("task_quota_max_pods")?;
-        let field_8 = fields.nullable("triggerer_enabled")?;
+        let field_3 = fields.nullable("egress_generation")?;
+        let field_4 = fields.nullable("node_tier")?;
+        let field_5 = fields.nullable("runtime_image")?;
+        let field_6 = fields.nullable("sleep_mode")?;
+        let field_7 = fields.nullable("tags")?;
+        let field_8 = fields.nullable("task_quota_max_pods")?;
+        let field_9 = fields.nullable("triggerer_enabled")?;
         let rest = fields.rest()?;
         Ok(Self {
             config: field_0,
             description: field_1,
             egress: field_2,
-            node_tier: field_3,
-            runtime_image: field_4,
-            sleep_mode: field_5,
-            tags: field_6,
-            task_quota_max_pods: field_7,
-            triggerer_enabled: field_8,
+            egress_generation: field_3,
+            node_tier: field_4,
+            runtime_image: field_5,
+            sleep_mode: field_6,
+            tags: field_7,
+            task_quota_max_pods: field_8,
+            triggerer_enabled: field_9,
             extra: rest,
         })
     }
@@ -216,6 +240,7 @@ impl crate::models::codec::Encode for PatchAirflowCrdRequestBody {
         crate::models::codec::put_some(out, "config", &self.config)?;
         crate::models::codec::put_some(out, "description", &self.description)?;
         crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "egress_generation", &self.egress_generation)?;
         crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
         crate::models::codec::put_some(out, "runtime_image", &self.runtime_image)?;
         crate::models::codec::put_some(out, "sleep_mode", &self.sleep_mode)?;

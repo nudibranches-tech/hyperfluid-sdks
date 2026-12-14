@@ -122,6 +122,23 @@ async fn list_harbor_tiny_query_queries() {
 }
 
 #[tokio::test]
+async fn list_harbor_tiny_query_queries_tags() {
+    let (client, requests) = mock(200, Some("application/json"), r#"{"tags":["sample"]}"#);
+    client
+        .petite_requete()
+        .list_harbor_tiny_query_queries_tags(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/queries/tags"]
+    );
+}
+
+#[tokio::test]
 async fn tiny_query_copilot_generate() {
     let (client, requests) = mock(
         200,

@@ -42,6 +42,20 @@ async fn create_crd() {
 }
 
 #[tokio::test]
+async fn list_organization_virtual_machine_users_tags() {
+    let (client, requests) = mock(200, Some("application/json"), r#"{"tags":["sample"]}"#);
+    client
+        .virtual_machine_users()
+        .list_organization_virtual_machine_users_tags(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/tags"]);
+}
+
+#[tokio::test]
 async fn retrieve_organization_virtual_machine_user() {
     let (client, requests) = mock(
         200,

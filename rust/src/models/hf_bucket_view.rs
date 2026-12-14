@@ -1,5 +1,5 @@
 // this file is @generated
-use super::resource_origin::ResourceOrigin;
+use super::{bucket_tags_view::BucketTagsView, resource_origin::ResourceOrigin};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -47,6 +47,8 @@ pub struct HfBucketView {
 
     pub status_message: Option<String>,
 
+    pub tags: Option<BucketTagsView>,
+
     /// Storage zone the bucket lives in (`"default"` for the primary).
     pub zone_id: String,
 
@@ -86,6 +88,7 @@ impl HfBucketView {
             ready_reason: None,
             source: None,
             status_message: None,
+            tags: None,
             zone_id: zone_id.into(),
             zone_name: None,
             zone_tier: None,
@@ -109,9 +112,10 @@ impl crate::models::codec::Decode for HfBucketView {
         let field_9 = fields.optional("ready_reason")?;
         let field_10 = fields.optional("source")?;
         let field_11 = fields.optional("status_message")?;
-        let field_12 = fields.required("zone_id")?;
-        let field_13 = fields.optional("zone_name")?;
-        let field_14 = fields.optional("zone_tier")?;
+        let field_12 = fields.optional("tags")?;
+        let field_13 = fields.required("zone_id")?;
+        let field_14 = fields.optional("zone_name")?;
+        let field_15 = fields.optional("zone_tier")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -126,9 +130,10 @@ impl crate::models::codec::Decode for HfBucketView {
             ready_reason: field_9,
             source: field_10,
             status_message: field_11,
-            zone_id: field_12,
-            zone_name: field_13,
-            zone_tier: field_14,
+            tags: field_12,
+            zone_id: field_13,
+            zone_name: field_14,
+            zone_tier: field_15,
             extra: rest,
         })
     }
@@ -151,6 +156,7 @@ impl crate::models::codec::Encode for HfBucketView {
         crate::models::codec::put_some(out, "ready_reason", &self.ready_reason)?;
         crate::models::codec::put_some(out, "source", &self.source)?;
         crate::models::codec::put_some(out, "status_message", &self.status_message)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
         out.put("zone_id", &self.zone_id)?;
         crate::models::codec::put_some(out, "zone_name", &self.zone_name)?;
         crate::models::codec::put_some(out, "zone_tier", &self.zone_tier)?;

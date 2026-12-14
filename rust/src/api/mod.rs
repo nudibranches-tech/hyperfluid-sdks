@@ -49,6 +49,7 @@ mod ai_agents_channels_slack;
 mod ai_agents_sessions;
 mod ai_agents_widget;
 mod airflow_connections;
+mod airflow_connections_connections;
 mod airflows;
 mod airflows_pods;
 mod alert_rules;
@@ -356,6 +357,7 @@ pub use self::{
     ai_agents_sessions::AiAgentsSessions,
     ai_agents_widget::AiAgentsWidget,
     airflow_connections::AirflowConnections,
+    airflow_connections_connections::AirflowConnectionsConnections,
     airflows::{Airflows, AirflowsListLogsOptions},
     airflows_pods::{AirflowsPods, AirflowsPodsListLogsOptions},
     alert_rules::AlertRules,
@@ -682,6 +684,7 @@ pub use self::{
         PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions,
         PetiteRequeteListHarborTinyQueryHistoryOptions,
         PetiteRequeteListHarborTinyQueryQueriesOptions,
+        PetiteRequeteListHarborTinyQueryQueriesTagsOptions,
         PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions,
         PetiteRequeteRetrieveTinyQueryResultOptions, PetiteRequeteRetrieveTinyQueryRunOptions,
         PetiteRequeteRetrieveTinyQuerySchemaOptions,
@@ -726,7 +729,10 @@ pub use self::{
     },
     s3_sessions::{S3Sessions, S3SessionsCreateOptions},
     sapience_resources::SapienceResources,
-    secrets::{Secrets, SecretsCountOptions, SecretsDeleteDirectoryOptions, SecretsListOptions},
+    secrets::{
+        Secrets, SecretsCountOptions, SecretsDeleteDirectoryOptions, SecretsListOptions,
+        SecretsListTagsOptions,
+    },
     security_api::{
         SecurityApi, SecurityApiCreateOrgContextualRestrictionOptions,
         SecurityApiListOrgContextualRestrictionsOptions,

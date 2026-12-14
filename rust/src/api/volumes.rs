@@ -15,6 +15,11 @@ pub struct VolumesListOptions {
     /// Case-insensitive substring match on the volume name. Absent matches
     /// every name.
     pub search: Option<String>,
+    /// Column to order by. Absent keeps the default, newest volume first
+    /// (`created_at` descending).
+    pub sort: Option<VolumeSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl VolumesListOptions {
@@ -25,6 +30,8 @@ impl VolumesListOptions {
             page: None,
             limit: None,
             search: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -67,6 +74,34 @@ impl VolumesListOptions {
     #[must_use]
     pub fn maybe_search(mut self, search: Option<String>) -> Self {
         self.search = search;
+        self
+    }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<VolumeSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<VolumeSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
         self
     }
 }
@@ -113,6 +148,8 @@ impl Volumes {
             page,
             limit,
             search,
+            sort,
+            dir,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -124,6 +161,8 @@ impl Volumes {
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("search", search)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_options(&self.options)
         .json(&self.cfg)
     }

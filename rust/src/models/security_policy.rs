@@ -64,6 +64,7 @@ pub enum SecurityPolicy {
     UserPoolsSocialConnections,
     UserPoolsOrganizationConnections,
     HfctlDeviceLogin,
+    AirflowCustomEgress,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -118,6 +119,7 @@ impl SecurityPolicy {
             Self::UserPoolsSocialConnections => "user_pools_social_connections",
             Self::UserPoolsOrganizationConnections => "user_pools_organization_connections",
             Self::HfctlDeviceLogin => "hfctl_device_login",
+            Self::AirflowCustomEgress => "airflow_custom_egress",
             Self::Unknown(value) => value,
         }
     }
@@ -171,6 +173,7 @@ impl From<&str> for SecurityPolicy {
             "user_pools_social_connections" => Self::UserPoolsSocialConnections,
             "user_pools_organization_connections" => Self::UserPoolsOrganizationConnections,
             "hfctl_device_login" => Self::HfctlDeviceLogin,
+            "airflow_custom_egress" => Self::AirflowCustomEgress,
             other => Self::Unknown(other.to_owned()),
         }
     }

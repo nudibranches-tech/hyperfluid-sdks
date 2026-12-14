@@ -12,6 +12,11 @@ pub struct ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptio
     pub page: Option<i64>,
     /// Page size (max 50).
     pub limit: Option<i64>,
+    /// Column to order by. Absent keeps the default, newest import first
+    /// (`created_at` descending).
+    pub sort: Option<ManagedPostgresqlImportSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions {
@@ -21,6 +26,8 @@ impl ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions {
         Self {
             page: None,
             limit: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -49,6 +56,34 @@ impl ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions {
     #[must_use]
     pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
         self.limit = limit;
+        self
+    }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<ManagedPostgresqlImportSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<ManagedPostgresqlImportSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
         self
     }
 }
@@ -184,8 +219,12 @@ impl ManagedPostgresqlImports {
             Option<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions>,
         >,
     ) -> crate::api::Call<crate::models::ManagedPostgresqlImportsPage> {
-        let ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions { page, limit } =
-            options.into().unwrap_or_default();
+        let ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions {
+            page,
+            limit,
+            sort,
+            dir,
+        } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports")
 
@@ -193,6 +232,8 @@ impl ManagedPostgresqlImports {
             .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_optional_query_param("page", page)
             .with_optional_query_param("limit", limit)
+            .with_optional_query_param("sort", sort)
+            .with_optional_query_param("dir", dir)
             .with_options(&self.options)
         .json(&self.cfg)
     }

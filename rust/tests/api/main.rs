@@ -17,6 +17,7 @@ mod ai_agents_channels_slack;
 mod ai_agents_sessions;
 mod ai_agents_widget;
 mod airflow_connections;
+mod airflow_connections_connections;
 mod airflows;
 mod airflows_pods;
 mod alert_rules;

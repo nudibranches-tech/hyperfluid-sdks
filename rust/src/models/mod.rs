@@ -24,6 +24,7 @@ pub mod access_entry;
 pub mod access_explanation;
 pub mod access_facts;
 pub mod access_inventory_page;
+pub mod access_inventory_sort;
 pub mod access_line;
 pub mod access_origin;
 pub mod access_origin_direct_variant;
@@ -133,6 +134,7 @@ pub mod airflow_connection_response;
 pub mod airflow_connection_s3_session;
 pub mod airflow_crd_spec_response;
 pub mod airflow_crd_status_response;
+pub mod airflow_egress_host_request;
 pub mod airflow_egress_request;
 pub mod airflow_in_cluster_link_request;
 pub mod airflow_link_kind;
@@ -779,6 +781,7 @@ pub mod credit_balance;
 pub mod credit_budgets_response;
 pub mod credit_ledger_line;
 pub mod credit_ledger_response;
+pub mod credit_ledger_sort;
 pub mod credit_spend_by_model;
 pub mod credit_spend_by_model_response;
 pub mod cron_concurrency_policy;
@@ -918,6 +921,7 @@ pub mod direct_access_change_acknowledged_log;
 pub mod direct_access_change_bypassed_rule_log;
 pub mod direct_access_change_page;
 pub mod direct_access_change_response;
+pub mod direct_access_change_sort;
 pub mod direct_access_changed_log;
 pub mod direct_change_text;
 pub mod discard_request;
@@ -1033,6 +1037,7 @@ pub mod extension_ensure;
 pub mod extension_phase;
 pub mod extension_request_item;
 pub mod extension_status;
+pub mod external_egress_path_response;
 pub mod external_s3_bucket;
 pub mod fact_held;
 pub mod fact_origin;
@@ -1076,6 +1081,9 @@ pub mod fixable_counts;
 pub mod flow_direction;
 pub mod flow_verdict;
 pub mod follow_up_log_investigation_request;
+pub mod foreign_airflow_connection_response;
+pub mod foreign_airflow_connections_response;
+pub mod foreign_connection_reachability;
 pub mod forge_access;
 pub mod forge_access_request;
 pub mod forge_alignment_response;
@@ -1373,6 +1381,7 @@ pub mod logs_parts_dto;
 pub mod managed_mail_config_response;
 pub mod managed_postgresql_backup_crd_response;
 pub mod managed_postgresql_backup_response;
+pub mod managed_postgresql_backup_sort;
 pub mod managed_postgresql_backups_page;
 pub mod managed_postgresql_crd_spec_response;
 pub mod managed_postgresql_extensions_response;
@@ -1383,6 +1392,7 @@ pub mod managed_postgresql_import_created_log;
 pub mod managed_postgresql_import_format;
 pub mod managed_postgresql_import_phase;
 pub mod managed_postgresql_import_response;
+pub mod managed_postgresql_import_sort;
 pub mod managed_postgresql_import_upload;
 pub mod managed_postgresql_import_upload_multipart_variant;
 pub mod managed_postgresql_import_upload_simple_variant;
@@ -1438,6 +1448,7 @@ pub mod mirror_image_body;
 pub mod mirror_run_response;
 pub mod mirror_state_response;
 pub mod model_catalog_response;
+pub mod model_catalog_sort;
 pub mod model_check;
 pub mod model_check_status;
 pub mod model_config;
@@ -1635,6 +1646,7 @@ pub mod pipeline_metadata;
 pub mod pipeline_response_data;
 pub mod pipeline_run;
 pub mod pipeline_run_status;
+pub mod pipeline_sort;
 pub mod pipeline_stats;
 pub mod pipeline_status_filter;
 pub mod pipeline_type;
@@ -1748,6 +1760,7 @@ pub mod purpose;
 pub mod put_argocd_connection_request;
 pub mod query_history_entry;
 pub mod query_history_page;
+pub mod query_history_sort;
 pub mod query_result;
 pub mod query_result_column;
 pub mod query_run;
@@ -2029,6 +2042,7 @@ pub mod secret_ref;
 pub mod secret_ref_input;
 pub mod secret_ref_spec_response;
 pub mod secret_scope;
+pub mod secret_sort;
 pub mod secret_type;
 pub mod secret_value;
 pub mod secret_value_json_variant;
@@ -2203,6 +2217,7 @@ pub mod table_data_product_response;
 pub mod table_health_finding;
 pub mod table_health_finding_kind;
 pub mod table_health_severity;
+pub mod tag_options;
 pub mod tag_report;
 pub mod tag_response;
 pub mod tags_response;
@@ -2401,8 +2416,10 @@ pub mod virtual_machine_port_protocol;
 pub mod virtual_machine_resources_patch;
 pub mod virtual_machine_response;
 pub mod virtual_machine_service_state;
+pub mod virtual_machine_sort;
 pub mod virtual_machine_usage_dto;
 pub mod virtual_machine_user_response;
+pub mod virtual_machine_user_sort;
 pub mod virtual_machine_users_page;
 pub mod virtual_machines_page;
 pub mod virtual_machines_usage_response;
@@ -2434,6 +2451,7 @@ pub mod volume_response;
 pub mod volume_restore_mode;
 pub mod volume_restore_phase;
 pub mod volume_restore_response;
+pub mod volume_sort;
 pub mod volumes_page;
 pub mod volumes_usage_response;
 pub mod vulnerability_counts;
@@ -2497,8 +2515,9 @@ pub use self::{
     access_check_item::AccessCheckItem, access_check_request_body::AccessCheckRequestBody,
     access_check_result::AccessCheckResult, access_entry::AccessEntry,
     access_explanation::AccessExplanation, access_facts::AccessFacts,
-    access_inventory_page::AccessInventoryPage, access_line::AccessLine,
-    access_origin::AccessOrigin, access_origin_direct_variant::AccessOriginDirectVariant,
+    access_inventory_page::AccessInventoryPage, access_inventory_sort::AccessInventorySort,
+    access_line::AccessLine, access_origin::AccessOrigin,
+    access_origin_direct_variant::AccessOriginDirectVariant,
     access_origin_invitation_variant::AccessOriginInvitationVariant,
     access_origin_request_variant::AccessOriginRequestVariant,
     access_origin_system_variant::AccessOriginSystemVariant,
@@ -2580,6 +2599,7 @@ pub use self::{
     airflow_connection_s3_session::AirflowConnectionS3Session,
     airflow_crd_spec_response::AirflowCrdSpecResponse,
     airflow_crd_status_response::AirflowCrdStatusResponse,
+    airflow_egress_host_request::AirflowEgressHostRequest,
     airflow_egress_request::AirflowEgressRequest,
     airflow_in_cluster_link_request::AirflowInClusterLinkRequest,
     airflow_link_kind::AirflowLinkKind, airflow_node_tier::AirflowNodeTier,
@@ -3043,7 +3063,8 @@ pub use self::{
     create_workstation_template_request::CreateWorkstationTemplateRequest,
     credential_location::CredentialLocation, credit_balance::CreditBalance,
     credit_budgets_response::CreditBudgetsResponse, credit_ledger_line::CreditLedgerLine,
-    credit_ledger_response::CreditLedgerResponse, credit_spend_by_model::CreditSpendByModel,
+    credit_ledger_response::CreditLedgerResponse, credit_ledger_sort::CreditLedgerSort,
+    credit_spend_by_model::CreditSpendByModel,
     credit_spend_by_model_response::CreditSpendByModelResponse,
     cron_concurrency_policy::CronConcurrencyPolicy, cron_job_input::CronJobInput,
     cron_job_response::CronJobResponse,
@@ -3125,6 +3146,7 @@ pub use self::{
     direct_access_change_bypassed_rule_log::DirectAccessChangeBypassedRuleLog,
     direct_access_change_page::DirectAccessChangePage,
     direct_access_change_response::DirectAccessChangeResponse,
+    direct_access_change_sort::DirectAccessChangeSort,
     direct_access_changed_log::DirectAccessChangedLog, direct_change_text::DirectChangeText,
     discard_request::DiscardRequest, disk_apply_mode::DiskApplyMode, document_kind::DocumentKind,
     domain_verification_response::DomainVerificationResponse,
@@ -3189,6 +3211,7 @@ pub use self::{
     extension_catalog_item::ExtensionCatalogItem, extension_chain::ExtensionChain,
     extension_ensure::ExtensionEnsure, extension_phase::ExtensionPhase,
     extension_request_item::ExtensionRequestItem, extension_status::ExtensionStatus,
+    external_egress_path_response::ExternalEgressPathResponse,
     external_s3_bucket::ExternalS3Bucket, fact_held::FactHeld, fact_origin::FactOrigin,
     fact_source::FactSource, faker_field_type::FakerFieldType,
     faker_schema_overview::FakerSchemaOverview, faker_table_field_options::FakerTableFieldOptions,
@@ -3213,9 +3236,11 @@ pub use self::{
     finding_box::FindingBox, finding_filter::FindingFilter, fix_target::FixTarget,
     fixable_counts::FixableCounts, flow_direction::FlowDirection, flow_verdict::FlowVerdict,
     follow_up_log_investigation_request::FollowUpLogInvestigationRequest,
-    forge_access::ForgeAccess, forge_access_request::ForgeAccessRequest,
-    forge_alignment_response::ForgeAlignmentResponse, forgejo_repo_entry::ForgejoRepoEntry,
-    forgejo_runner_response::ForgejoRunnerResponse,
+    foreign_airflow_connection_response::ForeignAirflowConnectionResponse,
+    foreign_airflow_connections_response::ForeignAirflowConnectionsResponse,
+    foreign_connection_reachability::ForeignConnectionReachability, forge_access::ForgeAccess,
+    forge_access_request::ForgeAccessRequest, forge_alignment_response::ForgeAlignmentResponse,
+    forgejo_repo_entry::ForgejoRepoEntry, forgejo_runner_response::ForgejoRunnerResponse,
     forgejo_runner_status_response::ForgejoRunnerStatusResponse,
     fork_code_session_request::ForkCodeSessionRequest, functional_spec::FunctionalSpec,
     g_drive_extraction_config::GDriveExtractionConfig,
@@ -3403,6 +3428,7 @@ pub use self::{
     managed_mail_config_response::ManagedMailConfigResponse,
     managed_postgresql_backup_crd_response::ManagedPostgresqlBackupCrdResponse,
     managed_postgresql_backup_response::ManagedPostgresqlBackupResponse,
+    managed_postgresql_backup_sort::ManagedPostgresqlBackupSort,
     managed_postgresql_backups_page::ManagedPostgresqlBackupsPage,
     managed_postgresql_crd_spec_response::ManagedPostgresqlCrdSpecResponse,
     managed_postgresql_extensions_response::ManagedPostgresqlExtensionsResponse,
@@ -3413,6 +3439,7 @@ pub use self::{
     managed_postgresql_import_format::ManagedPostgresqlImportFormat,
     managed_postgresql_import_phase::ManagedPostgresqlImportPhase,
     managed_postgresql_import_response::ManagedPostgresqlImportResponse,
+    managed_postgresql_import_sort::ManagedPostgresqlImportSort,
     managed_postgresql_import_upload::ManagedPostgresqlImportUpload,
     managed_postgresql_import_upload_multipart_variant::ManagedPostgresqlImportUploadMultipartVariant,
     managed_postgresql_import_upload_simple_variant::ManagedPostgresqlImportUploadSimpleVariant,
@@ -3445,9 +3472,10 @@ pub use self::{
     mfa_spec::MfaSpec, migration_file::MigrationFile, mirror_body::MirrorBody,
     mirror_image_body::MirrorImageBody, mirror_run_response::MirrorRunResponse,
     mirror_state_response::MirrorStateResponse, model_catalog_response::ModelCatalogResponse,
-    model_check::ModelCheck, model_check_status::ModelCheckStatus, model_config::ModelConfig,
-    model_fact::ModelFact, model_option::ModelOption, model_owner::ModelOwner,
-    model_protocol::ModelProtocol, model_resources::ModelResources, model_runtime::ModelRuntime,
+    model_catalog_sort::ModelCatalogSort, model_check::ModelCheck,
+    model_check_status::ModelCheckStatus, model_config::ModelConfig, model_fact::ModelFact,
+    model_option::ModelOption, model_owner::ModelOwner, model_protocol::ModelProtocol,
+    model_resources::ModelResources, model_runtime::ModelRuntime,
     model_service_class::ModelServiceClass, model_serving_phase::ModelServingPhase,
     model_serving_response::ModelServingResponse, model_type::ModelType, model_usage::ModelUsage,
     model_usage_time_point::ModelUsageTimePoint,
@@ -3564,7 +3592,7 @@ pub use self::{
     pipeline_field_reference_shared_model_variant::PipelineFieldReferenceSharedModelVariant,
     pipeline_field_reference_table_variant::PipelineFieldReferenceTableVariant,
     pipeline_metadata::PipelineMetadata, pipeline_response_data::PipelineResponseData,
-    pipeline_run::PipelineRun, pipeline_run_status::PipelineRunStatus,
+    pipeline_run::PipelineRun, pipeline_run_status::PipelineRunStatus, pipeline_sort::PipelineSort,
     pipeline_stats::PipelineStats, pipeline_status_filter::PipelineStatusFilter,
     pipeline_type::PipelineType, pipeline_type_count::PipelineTypeCount,
     pipelines_page::PipelinesPage, pipelines_stats::PipelinesStats, pitr_request::PitrRequest,
@@ -3624,11 +3652,12 @@ pub use self::{
     purge_log_investigations_response::PurgeLogInvestigationsResponse, purpose::Purpose,
     put_argocd_connection_request::PutArgocdConnectionRequest,
     query_history_entry::QueryHistoryEntry, query_history_page::QueryHistoryPage,
-    query_result::QueryResult, query_result_column::QueryResultColumn, query_run::QueryRun,
-    query_run_error::QueryRunError, query_run_status::QueryRunStatus, question_info::QuestionInfo,
-    question_option::QuestionOption, question_reply_request::QuestionReplyRequest,
-    quota_capacity_dimension::QuotaCapacityDimension, quota_profile_response::QuotaProfileResponse,
-    quota_request::QuotaRequest, quota_resource_type::QuotaResourceType, quota_status::QuotaStatus,
+    query_history_sort::QueryHistorySort, query_result::QueryResult,
+    query_result_column::QueryResultColumn, query_run::QueryRun, query_run_error::QueryRunError,
+    query_run_status::QueryRunStatus, question_info::QuestionInfo, question_option::QuestionOption,
+    question_reply_request::QuestionReplyRequest, quota_capacity_dimension::QuotaCapacityDimension,
+    quota_profile_response::QuotaProfileResponse, quota_request::QuotaRequest,
+    quota_resource_type::QuotaResourceType, quota_status::QuotaStatus,
     quota_temporary_raise_reverted_log::QuotaTemporaryRaiseRevertedLog,
     quota_usage_item_response::QuotaUsageItemResponse, r#ref::Ref,
     rabbit_mq_plugin::RabbitMqPlugin, rate_axis::RateAxis, readiness::Readiness,
@@ -3787,7 +3816,7 @@ pub use self::{
     secret_metadata_response::SecretMetadataResponse, secret_origin::SecretOrigin,
     secret_ref::SecretRef, secret_ref_input::SecretRefInput,
     secret_ref_spec_response::SecretRefSpecResponse, secret_scope::SecretScope,
-    secret_type::SecretType, secret_value::SecretValue,
+    secret_sort::SecretSort, secret_type::SecretType, secret_value::SecretValue,
     secret_value_json_variant::SecretValueJsonVariant,
     secret_value_oci_registry_config_variant::SecretValueOciRegistryConfigVariant,
     secret_value_plaintext_variant::SecretValuePlaintextVariant,
@@ -3895,15 +3924,15 @@ pub use self::{
     table_column_response::TableColumnResponse,
     table_data_product_response::TableDataProductResponse,
     table_health_finding::TableHealthFinding, table_health_finding_kind::TableHealthFindingKind,
-    table_health_severity::TableHealthSeverity, tag_report::TagReport, tag_response::TagResponse,
-    tags_response::TagsResponse, target_line::TargetLine, target_summary::TargetSummary,
-    task_executor::TaskExecutor, task_kind::TaskKind, team::Team, technical_spec::TechnicalSpec,
-    template::Template, template_bucket::TemplateBucket, template_database::TemplateDatabase,
-    template_fact::TemplateFact, template_faker_field::TemplateFakerField,
-    template_part::TemplatePart, template_resource::TemplateResource,
-    template_resource_kind::TemplateResourceKind, template_volume::TemplateVolume,
-    temporary_grant_expired_log::TemporaryGrantExpiredLog, term::Term,
-    test_argocd_connection_request::TestArgocdConnectionRequest,
+    table_health_severity::TableHealthSeverity, tag_options::TagOptions, tag_report::TagReport,
+    tag_response::TagResponse, tags_response::TagsResponse, target_line::TargetLine,
+    target_summary::TargetSummary, task_executor::TaskExecutor, task_kind::TaskKind, team::Team,
+    technical_spec::TechnicalSpec, template::Template, template_bucket::TemplateBucket,
+    template_database::TemplateDatabase, template_fact::TemplateFact,
+    template_faker_field::TemplateFakerField, template_part::TemplatePart,
+    template_resource::TemplateResource, template_resource_kind::TemplateResourceKind,
+    template_volume::TemplateVolume, temporary_grant_expired_log::TemporaryGrantExpiredLog,
+    term::Term, test_argocd_connection_request::TestArgocdConnectionRequest,
     test_git_credential_request::TestGitCredentialRequest,
     test_git_credential_response::TestGitCredentialResponse,
     test_image_pull_failure::TestImagePullFailure,
@@ -4032,8 +4061,9 @@ pub use self::{
     virtual_machine_resources_patch::VirtualMachineResourcesPatch,
     virtual_machine_response::VirtualMachineResponse,
     virtual_machine_service_state::VirtualMachineServiceState,
-    virtual_machine_usage_dto::VirtualMachineUsageDto,
+    virtual_machine_sort::VirtualMachineSort, virtual_machine_usage_dto::VirtualMachineUsageDto,
     virtual_machine_user_response::VirtualMachineUserResponse,
+    virtual_machine_user_sort::VirtualMachineUserSort,
     virtual_machine_users_page::VirtualMachineUsersPage,
     virtual_machines_page::VirtualMachinesPage,
     virtual_machines_usage_response::VirtualMachinesUsageResponse, visibility::Visibility,
@@ -4054,11 +4084,11 @@ pub use self::{
     volume_lifecycle_action::VolumeLifecycleAction, volume_lifecycle_log::VolumeLifecycleLog,
     volume_mode::VolumeMode, volume_product::VolumeProduct, volume_response::VolumeResponse,
     volume_restore_mode::VolumeRestoreMode, volume_restore_phase::VolumeRestorePhase,
-    volume_restore_response::VolumeRestoreResponse, volumes_page::VolumesPage,
-    volumes_usage_response::VolumesUsageResponse, vulnerability_counts::VulnerabilityCounts,
-    waiting_kind::WaitingKind, wake_wait::WakeWait, warning_severity::WarningSeverity,
-    widen_window_request::WidenWindowRequest, widget_chart::WidgetChart,
-    widget_health::WidgetHealth, widget_layout::WidgetLayout,
+    volume_restore_response::VolumeRestoreResponse, volume_sort::VolumeSort,
+    volumes_page::VolumesPage, volumes_usage_response::VolumesUsageResponse,
+    vulnerability_counts::VulnerabilityCounts, waiting_kind::WaitingKind, wake_wait::WakeWait,
+    warning_severity::WarningSeverity, widen_window_request::WidenWindowRequest,
+    widget_chart::WidgetChart, widget_health::WidgetHealth, widget_layout::WidgetLayout,
     worker_auto_scaling::WorkerAutoScaling,
     worker_auto_scaling_response::WorkerAutoScalingResponse, workload_detail::WorkloadDetail,
     workload_kind::WorkloadKind, workload_placement_group_ref::WorkloadPlacementGroupRef,

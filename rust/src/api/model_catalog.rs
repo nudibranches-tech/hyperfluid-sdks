@@ -16,6 +16,11 @@ pub struct ModelCatalogRetrieveOptions {
     pub limit: Option<i64>,
     /// The `offset` query parameter.
     pub offset: Option<i64>,
+    /// Column to order by. Absent keeps the default, cheapest prompt price
+    /// first (`prompt_price` ascending).
+    pub sort: Option<ModelCatalogSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl ModelCatalogRetrieveOptions {
@@ -27,6 +32,8 @@ impl ModelCatalogRetrieveOptions {
             vendor: None,
             limit: None,
             offset: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -85,6 +92,34 @@ impl ModelCatalogRetrieveOptions {
         self.offset = offset;
         self
     }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<ModelCatalogSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<ModelCatalogSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
+        self
+    }
 }
 
 /// The model catalog API, from the client's
@@ -129,6 +164,8 @@ impl ModelCatalog {
             vendor,
             limit,
             offset,
+            sort,
+            dir,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -140,11 +177,14 @@ impl ModelCatalog {
         .with_optional_query_param("vendor", vendor)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_options(&self.options)
         .json(&self.cfg)
     }
 
-    /// The models this organization may add, cheapest first.
+    /// The models this organization may add, cheapest first unless `sort` asks
+    /// otherwise.
     ///
     /// `GET /api/v1/organizations/{organization_id}/sapience/model-catalog`, a page at a time: awaiting the call gives the first
     /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every

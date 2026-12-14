@@ -21,6 +21,11 @@ pub struct AccessRequestsAccessListInventoryOptions {
     pub cursor: Option<String>,
     /// Lines per page: 50 by default, 200 at most.
     pub limit: Option<i32>,
+    /// Column to order the lines by, over every page. Absent keeps the
+    /// default, by principal.
+    pub sort: Option<AccessInventorySort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
 }
 
 impl AccessRequestsAccessListInventoryOptions {
@@ -34,6 +39,8 @@ impl AccessRequestsAccessListInventoryOptions {
             principal_id: None,
             cursor: None,
             limit: None,
+            sort: None,
+            dir: None,
         }
     }
 
@@ -120,6 +127,34 @@ impl AccessRequestsAccessListInventoryOptions {
         self.limit = limit;
         self
     }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<AccessInventorySort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<AccessInventorySort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
+        self
+    }
 }
 
 /// The access requests access API, from
@@ -173,6 +208,8 @@ impl AccessRequestsAccess {
             principal_id,
             cursor,
             limit,
+            sort,
+            dir,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -186,6 +223,8 @@ impl AccessRequestsAccess {
         .with_optional_query_param("principal_id", principal_id)
         .with_optional_query_param("cursor", cursor)
         .with_optional_query_param("limit", limit)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -194,8 +233,9 @@ impl AccessRequestsAccess {
     ///
     /// For a holder of `grant:read`: one line per source of access of each member
     /// and service account (the lines of `me/access`, for everyone), sorted by
-    /// principal and paged by `cursor`. `filter` keeps the lines that answer one
-    /// question; `harbor_id` keeps the access that reaches an environment;
+    /// principal (or by `sort` and `dir`) and paged by `cursor`, an offset: a new
+    /// order starts again from the first page. `filter` keeps the lines that
+    /// answer one question; `harbor_id` keeps the access that reaches an environment;
     /// `principal_type` and `principal_id` keep one principal. `counts` says how
     /// many lines answer each question over the lines the environment and principal
     /// keep, so a screen can show its tiles without asking five times. A deny is not

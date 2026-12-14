@@ -1,5 +1,8 @@
 // this file is @generated
-use super::airflow_ui_permissions_response::AirflowUiPermissionsResponse;
+use super::{
+    airflow_ui_permissions_response::AirflowUiPermissionsResponse,
+    external_egress_path_response::ExternalEgressPathResponse,
+};
 
 /// Operator-owned runtime state read straight off the `Airflow` CR status —
 /// the fields the console DB does not cache (task namespace, network mode,
@@ -8,6 +11,26 @@ use super::airflow_ui_permissions_response::AirflowUiPermissionsResponse;
 #[non_exhaustive]
 pub struct AirflowCrdStatusResponse {
     pub dag_bucket: Option<String>,
+
+    /// The network paths of the environment's custom egress hosts, as the
+    /// operator last rendered them (`status.externalEgress`). Empty when there
+    /// is none.
+    ///
+    /// Not `required` in the schema: a client generated from this spec must
+    /// still decode the body of a console that predates the field. Absent
+    /// means empty.
+    pub external_egress: Option<Vec<ExternalEgressPathResponse>>,
+
+    /// Whether `external_egress` was planned from the spec as it is now (C31):
+    /// `false` only for an environment with host entries (in the spec or
+    /// published) whose `status.externalEgressGeneration` is absent or differs
+    /// from `metadata.generation`. While `false`, every spec entry reads
+    /// pending, and a published entry the spec no longer carries may still be
+    /// open (an operator that does not plan host entries, or has not yet).
+    ///
+    /// Not `required` in the schema, like `external_egress`; absent means
+    /// current.
+    pub external_egress_current: Option<bool>,
 
     pub message: Option<String>,
 
@@ -57,6 +80,8 @@ impl AirflowCrdStatusResponse {
     ) -> Self {
         Self {
             dag_bucket: None,
+            external_egress: None,
+            external_egress_current: None,
             message: None,
             network_mode: None,
             phase: phase.into(),
@@ -76,29 +101,33 @@ impl crate::models::codec::Decode for AirflowCrdStatusResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("dag_bucket")?;
-        let field_1 = fields.optional("message")?;
-        let field_2 = fields.optional("network_mode")?;
-        let field_3 = fields.required("phase")?;
-        let field_4 = fields.optional("public_host")?;
-        let field_5 = fields.optional("service_account")?;
-        let field_6 = fields.required("spec_observed")?;
-        let field_7 = fields.optional("task_namespace")?;
-        let field_8 = fields.optional("ui_permissions")?;
-        let field_9 = fields.required("unresolved_allowlists")?;
-        let field_10 = fields.optional("web_url")?;
+        let field_1 = fields.optional("external_egress")?;
+        let field_2 = fields.optional("external_egress_current")?;
+        let field_3 = fields.optional("message")?;
+        let field_4 = fields.optional("network_mode")?;
+        let field_5 = fields.required("phase")?;
+        let field_6 = fields.optional("public_host")?;
+        let field_7 = fields.optional("service_account")?;
+        let field_8 = fields.required("spec_observed")?;
+        let field_9 = fields.optional("task_namespace")?;
+        let field_10 = fields.optional("ui_permissions")?;
+        let field_11 = fields.required("unresolved_allowlists")?;
+        let field_12 = fields.optional("web_url")?;
         let rest = fields.rest()?;
         Ok(Self {
             dag_bucket: field_0,
-            message: field_1,
-            network_mode: field_2,
-            phase: field_3,
-            public_host: field_4,
-            service_account: field_5,
-            spec_observed: field_6,
-            task_namespace: field_7,
-            ui_permissions: field_8,
-            unresolved_allowlists: field_9,
-            web_url: field_10,
+            external_egress: field_1,
+            external_egress_current: field_2,
+            message: field_3,
+            network_mode: field_4,
+            phase: field_5,
+            public_host: field_6,
+            service_account: field_7,
+            spec_observed: field_8,
+            task_namespace: field_9,
+            ui_permissions: field_10,
+            unresolved_allowlists: field_11,
+            web_url: field_12,
             extra: rest,
         })
     }
@@ -110,6 +139,12 @@ impl crate::models::codec::Encode for AirflowCrdStatusResponse {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "dag_bucket", &self.dag_bucket)?;
+        crate::models::codec::put_some(out, "external_egress", &self.external_egress)?;
+        crate::models::codec::put_some(
+            out,
+            "external_egress_current",
+            &self.external_egress_current,
+        )?;
         crate::models::codec::put_some(out, "message", &self.message)?;
         crate::models::codec::put_some(out, "network_mode", &self.network_mode)?;
         out.put("phase", &self.phase)?;

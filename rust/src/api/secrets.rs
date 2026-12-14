@@ -10,7 +10,8 @@ use crate::{error::Result, models::*, Configuration};
 pub struct SecretsListOptions {
     /// The `name` query parameter.
     pub name: Option<String>,
-    /// The `tag` query parameter.
+    /// One tag to keep, the single-valued form of `tags`: a secret matches
+    /// when it carries this tag or any of `tags`.
     pub tag: Option<String>,
     /// Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the
     /// secrets directly in it; its sub-folders come back as `common_prefixes`.
@@ -25,6 +26,15 @@ pub struct SecretsListOptions {
     pub limit: Option<i64>,
     /// The `offset` query parameter.
     pub offset: Option<i64>,
+    /// Column to order the secrets by. Absent keeps the default, by name.
+    /// Folders (`common_prefixes`) are not sorted by it.
+    pub sort: Option<SecretSort>,
+    /// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+    pub dir: Option<SortDir>,
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+    /// values: no tag filter.
+    pub tags: Option<Vec<String>>,
 }
 
 impl SecretsListOptions {
@@ -39,6 +49,9 @@ impl SecretsListOptions {
             origin: None,
             limit: None,
             offset: None,
+            sort: None,
+            dir: None,
+            tags: None,
         }
     }
 
@@ -139,6 +152,48 @@ impl SecretsListOptions {
         self.offset = offset;
         self
     }
+
+    /// Sets the `sort` query parameter.
+    #[must_use]
+    pub fn sort(mut self, sort: impl Into<SecretSort>) -> Self {
+        self.sort = Some(sort.into());
+        self
+    }
+
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<SecretSort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
+    /// Sets the `dir` query parameter.
+    #[must_use]
+    pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
+        self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
+        self
+    }
+
+    /// Sets the `tags` query parameter.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets the `tags` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tags(mut self, tags: Option<Vec<String>>) -> Self {
+        self.tags = tags;
+        self
+    }
 }
 
 /// Query and header parameters of [`Secrets::count`].
@@ -147,7 +202,8 @@ impl SecretsListOptions {
 pub struct SecretsCountOptions {
     /// The `name` query parameter.
     pub name: Option<String>,
-    /// The `tag` query parameter.
+    /// One tag to keep, the single-valued form of `tags`: a secret counts
+    /// when it carries this tag or any of `tags`.
     pub tag: Option<String>,
     /// Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
     /// secrets directly in it, not those of its sub-folders.
@@ -158,6 +214,10 @@ pub struct SecretsCountOptions {
     /// the operator provisions. Omitted = both. Same filters, same semantics
     /// as `list_secrets`'s `total`.
     pub origin: Option<SecretOrigin>,
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+    /// values: no tag filter.
+    pub tags: Option<Vec<String>>,
 }
 
 impl SecretsCountOptions {
@@ -170,6 +230,7 @@ impl SecretsCountOptions {
             prefix: None,
             secret_type: None,
             origin: None,
+            tags: None,
         }
     }
 
@@ -242,6 +303,20 @@ impl SecretsCountOptions {
         self.origin = origin;
         self
     }
+
+    /// Sets the `tags` query parameter.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets the `tags` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tags(mut self, tags: Option<Vec<String>>) -> Self {
+        self.tags = tags;
+        self
+    }
 }
 
 /// Query and header parameters of [`Secrets::delete_directory`], built
@@ -262,6 +337,76 @@ impl SecretsDeleteDirectoryOptions {
         Self {
             prefix: prefix.into(),
         }
+    }
+}
+
+/// Query and header parameters of [`Secrets::list_tags`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct SecretsListTagsOptions {
+    /// Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/`
+    /// optional): only the secrets directly in it, as `list_secrets` lists
+    /// them. Ignored for a caller without org-wide `secret:read`, whose
+    /// listing is flat.
+    pub prefix: Option<String>,
+    /// The `secret_type` query parameter.
+    pub secret_type: Option<SecretType>,
+    /// `user`: the tags of the secrets people created; `platform`: of the
+    /// credentials the operator provisions. Omitted = both.
+    pub origin: Option<SecretOrigin>,
+}
+
+impl SecretsListTagsOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            prefix: None,
+            secret_type: None,
+            origin: None,
+        }
+    }
+
+    /// Sets the `prefix` query parameter.
+    #[must_use]
+    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.prefix = Some(prefix.into());
+        self
+    }
+
+    /// Sets the `prefix` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_prefix(mut self, prefix: Option<String>) -> Self {
+        self.prefix = prefix;
+        self
+    }
+
+    /// Sets the `secret_type` query parameter.
+    #[must_use]
+    pub fn secret_type(mut self, secret_type: impl Into<SecretType>) -> Self {
+        self.secret_type = Some(secret_type.into());
+        self
+    }
+
+    /// Sets the `secret_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_secret_type(mut self, secret_type: Option<SecretType>) -> Self {
+        self.secret_type = secret_type;
+        self
+    }
+
+    /// Sets the `origin` query parameter.
+    #[must_use]
+    pub fn origin(mut self, origin: impl Into<SecretOrigin>) -> Self {
+        self.origin = Some(origin.into());
+        self
+    }
+
+    /// Sets the `origin` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_origin(mut self, origin: Option<SecretOrigin>) -> Self {
+        self.origin = origin;
+        self
     }
 }
 
@@ -310,6 +455,9 @@ impl Secrets {
             origin,
             limit,
             offset,
+            sort,
+            dir,
+            tags,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -324,6 +472,9 @@ impl Secrets {
         .with_optional_query_param("origin", origin)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
+        .with_optional_query_param("sort", sort)
+        .with_optional_query_param("dir", dir)
+        .with_optional_exploded_query_param("tags", tags)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -396,6 +547,7 @@ impl Secrets {
             prefix,
             secret_type,
             origin,
+            tags,
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
@@ -408,6 +560,7 @@ impl Secrets {
         .with_optional_query_param("prefix", prefix)
         .with_optional_query_param("secret_type", secret_type)
         .with_optional_query_param("origin", origin)
+        .with_optional_exploded_query_param("tags", tags)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -430,6 +583,34 @@ impl Secrets {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_query_param("prefix", &prefix)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/secrets/tags`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    pub fn list_tags(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<SecretsListTagsOptions>>,
+    ) -> crate::api::Call<crate::models::TagOptions> {
+        let SecretsListTagsOptions {
+            prefix,
+            secret_type,
+            origin,
+        } = options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/secrets/tags",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_optional_query_param("prefix", prefix)
+        .with_optional_query_param("secret_type", secret_type)
+        .with_optional_query_param("origin", origin)
         .with_options(&self.options)
         .json(&self.cfg)
     }
