@@ -18,6 +18,13 @@ type ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions str
 
 	// Page size (max 50).
 	Limit *int64
+
+	// Column to order by. Absent keeps the default, newest backup first
+	// (`created_at` descending).
+	Sort *ManagedPostgresqlBackupSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // ManagedPostgresqlBackups groups the managed postgresql backups operations of the Hyperfluid API.
@@ -86,6 +93,12 @@ func (a *ManagedPostgresqlBackups) fetchListOrganizationManagedPostgresqlBackups
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
 	}
 	var out ManagedPostgresqlBackupsPage
 	if err := a.client.execute(ctx, req, &out); err != nil {

@@ -83,6 +83,12 @@ type PetiteRequeteListHarborTinyQueryHistoryOptions struct {
 	// Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs)
 	ScheduledQueryID *uuid.UUID
 
+	// Column to order by. Absent: newest run first (`created_at` descending).
+	Sort *QueryHistorySort
+
+	// Sort direction; ignored without `sort`. Defaults to asc.
+	Dir *SortDir
+
 	// Page number (default 0)
 	Page *int64
 
@@ -128,6 +134,18 @@ type PetiteRequeteListHarborTinyQueryQueriesOptions struct {
 
 	// Page size, clamped to [1, 200]. Absent defaults to 50.
 	Limit *int64
+
+	// Keep only the rows carrying at least one of these tags. Repeat the
+	// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+	// values: no tag filter.
+	Tags []string
+}
+
+// PetiteRequeteListHarborTinyQueryQueriesTagsOptions carries the optional query and header parameters of
+// [PetiteRequete.ListHarborTinyQueryQueriesTags]. Leave a field nil to omit it.
+type PetiteRequeteListHarborTinyQueryQueriesTagsOptions struct {
+	// The list's view: true for the scheduled queries' tags, false for the unscheduled ones'. Absent: both.
+	Scheduled *bool
 }
 
 // PetiteRequeteRetrieveTinyQueryResultOptions carries the optional query and header parameters of
@@ -272,6 +290,12 @@ func (a *PetiteRequete) fetchListHarborTinyQueryHistory(ctx context.Context, har
 	if options != nil && options.ScheduledQueryID != nil {
 		req.SetQueryParam("scheduled_query_id", (*options.ScheduledQueryID).String())
 	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
+	}
 	if options != nil && options.Page != nil {
 		req.SetQueryParam("page", formatInt(*options.Page))
 	}
@@ -411,6 +435,11 @@ func (a *PetiteRequete) fetchListHarborTinyQueryQueries(ctx context.Context, har
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
 	}
+	if options != nil && len(options.Tags) > 0 {
+		for _, item := range options.Tags {
+			req.AddQueryParam("tags", item)
+		}
+	}
 	var out SavedQueriesPage
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
@@ -485,6 +514,23 @@ func (a *PetiteRequete) ListHarborTinyQueryQueriesAutoPaging(ctx context.Context
 	return newAutoPager[SavedQuery](ctx, func(ctx context.Context) (*PetiteRequeteListHarborTinyQueryQueriesPage, error) {
 		return a.ListHarborTinyQueryQueries(ctx, harborID, options, opts...)
 	})
+}
+
+// ListHarborTinyQueryQueriesTags sends GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags.
+func (a *PetiteRequete) ListHarborTinyQueryQueriesTags(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryQueriesTagsOptions, opts ...RequestOption) (*TagOptions, error) {
+	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/tiny-query/queries/tags", opts)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Scheduled != nil {
+		req.SetQueryParam("scheduled", formatBool(*options.Scheduled))
+	}
+	var out TagOptions
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // TinyQueryCopilotGenerate sends POST /api/v1/tiny-query/copilot/generate.

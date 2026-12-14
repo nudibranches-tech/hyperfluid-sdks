@@ -22,6 +22,13 @@ type VolumesListOptions struct {
 	// Case-insensitive substring match on the volume name. Absent matches
 	// every name.
 	Search *string
+
+	// Column to order by. Absent keeps the default, newest volume first
+	// (`created_at` descending).
+	Sort *VolumeSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // Volumes groups the volumes operations of the Hyperfluid API.
@@ -47,6 +54,12 @@ func (a *Volumes) fetchList(ctx context.Context, organizationID uuid.UUID, harbo
 	}
 	if options != nil && options.Search != nil {
 		req.SetQueryParam("search", *options.Search)
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
 	}
 	var out VolumesPage
 	if err := a.client.execute(ctx, req, &out); err != nil {

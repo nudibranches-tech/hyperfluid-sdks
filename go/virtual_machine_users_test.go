@@ -21,6 +21,12 @@ func TestVirtualMachineUsers_CreateCrd(t *testing.T) {
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/crd")
 }
 
+func TestVirtualMachineUsers_ListOrganizationVirtualMachineUsersTags(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"tags":["sample"]}`)
+	call(t, client.VirtualMachineUsers().ListOrganizationVirtualMachineUsersTags, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/tags")
+}
+
 func TestVirtualMachineUsers_RetrieveOrganizationVirtualMachineUser(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","has_password":false,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"00000000-0000-0000-0000-000000000000","slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","username":"sample","virtual_machine_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}`)
 	call(t, client.VirtualMachineUsers().RetrieveOrganizationVirtualMachineUser, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

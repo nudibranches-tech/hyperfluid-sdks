@@ -816,6 +816,11 @@ func (c *Client) UserAttributes() *UserAttributes {
 	return &UserAttributes{client: c}
 }
 
+// UserPools returns the user pools API.
+func (c *Client) UserPools() *UserPools {
+	return &UserPools{client: c}
+}
+
 // VerifySignupRequest returns the verify signup request API.
 func (c *Client) VerifySignupRequest() *VerifySignupRequest {
 	return &VerifySignupRequest{client: c}
@@ -859,4 +864,9 @@ func (c *Client) WorkloadSecurity() *WorkloadSecurity {
 // WorkstationTemplates returns the workstation templates API.
 func (c *Client) WorkstationTemplates() *WorkstationTemplates {
 	return &WorkstationTemplates{client: c}
+}
+
+// Yggdrasil returns the yggdrasil API.
+func (c *Client) Yggdrasil() *Yggdrasil {
+	return &Yggdrasil{client: c}
 }

@@ -15,6 +15,9 @@ type CreateSkillRequest struct {
 	// it is what an agent reads when deciding whether to load the skill.
 	Description *string `json:"description,omitempty"`
 
+	// Supporting files created with the skill. Defaults to none.
+	Files []SkillFileDto `json:"files,omitzero"`
+
 	// Slug, same rules as a registry name.
 	Name string `json:"name"`
 
@@ -33,7 +36,7 @@ func (v *CreateSkillRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "content", "description", "name")
+	v.ExtraFields = extraFields(fields, "content", "description", "files", "name")
 	return nil
 }
 

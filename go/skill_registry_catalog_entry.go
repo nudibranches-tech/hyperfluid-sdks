@@ -19,6 +19,10 @@ type SkillRegistryCatalogEntry struct {
 
 	DisplayName *string `json:"display_name,omitempty"`
 
+	// Total number of supporting files across the registry's skills (a count,
+	// never content).
+	FileCount int64 `json:"file_count"`
+
 	// Whether the registry ships a `REGISTRY.md`.
 	HasRootDoc bool `json:"has_root_doc"`
 
@@ -50,11 +54,11 @@ func (v *SkillRegistryCatalogEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "SkillRegistryCatalogEntry", "auto_attach", "has_root_doc", "name", "read_only", "revision", "scope", "skill_count")
+	fields, err := objectFields(data, "SkillRegistryCatalogEntry", "auto_attach", "file_count", "has_root_doc", "name", "read_only", "revision", "scope", "skill_count")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "auto_attach", "description", "display_name", "has_root_doc", "id", "name", "read_only", "revision", "scope", "skill_count", "updated_at")
+	v.ExtraFields = extraFields(fields, "auto_attach", "description", "display_name", "file_count", "has_root_doc", "id", "name", "read_only", "revision", "scope", "skill_count", "updated_at")
 	return nil
 }
 

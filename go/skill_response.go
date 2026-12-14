@@ -25,6 +25,9 @@ type SkillResponse struct {
 
 	Description *string `json:"description,omitempty"`
 
+	// Supporting files, ordered by path. Empty when the skill is a body only.
+	Files RequiredSlice[SkillFileDto] `json:"files"`
+
 	// `null` for a skill of a platform registry — it has no row.
 	ID *uuid.UUID `json:"id,omitempty"`
 
@@ -44,11 +47,11 @@ func (v *SkillResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "SkillResponse", "content", "name")
+	fields, err := objectFields(data, "SkillResponse", "content", "files", "name")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "content", "created_at", "description", "id", "name", "updated_at")
+	v.ExtraFields = extraFields(fields, "content", "created_at", "description", "files", "id", "name", "updated_at")
 	return nil
 }
 

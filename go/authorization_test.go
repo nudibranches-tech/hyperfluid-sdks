@@ -10,8 +10,8 @@ import (
 import "github.com/google/uuid"
 
 func TestAuthorization_CheckAccess(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"action":"inference_service:invoke","allowed":true,"resource_id":"sample"}]`)
-	call(t, client.Authorization().CheckAccess, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AccessCheckRequestBody](t, `{"checks":[{"action":"registry:read"}]}`))
+	client, requests := mock(200, "application/json", `[{"action":"user_pool:manage_users","allowed":true,"resource_id":"sample"}]`)
+	call(t, client.Authorization().CheckAccess, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AccessCheckRequestBody](t, `{"checks":[{"action":"sql_engine_table:drop"}]}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check")
 }
 

@@ -16,6 +16,13 @@ type LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions struct {
 	Limit *int64
 
 	Offset *int64
+
+	// Column to order by. Absent keeps the default, newest line first
+	// (`created_at` descending).
+	Sort *CreditLedgerSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // LlmCredits groups the llm credits operations of the Hyperfluid API.
@@ -76,6 +83,12 @@ func (a *LlmCredits) fetchRetrieveOrganizationSapienceCreditsLedger(ctx context.
 	if options != nil && options.Offset != nil {
 		req.SetQueryParam("offset", formatInt(*options.Offset))
 	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
+	}
 	var out CreditLedgerResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
@@ -120,7 +133,7 @@ func (p *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage) pageItems() []
 
 // RetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger and returns the first page of results.
 //
-// The statement, newest first.
+// The statement, newest first unless `sort` asks otherwise.
 //
 // [LlmCredits.RetrieveOrganizationSapienceCreditsLedgerAutoPaging] iterates over every item instead.
 func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {

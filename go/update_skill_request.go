@@ -17,6 +17,10 @@ type UpdateSkillRequest struct {
 	// Empty string clears it.
 	Description *Nullable[string] `json:"description,omitempty"`
 
+	// Absent keeps the stored supporting files. Present REPLACES the whole set
+	// (an empty list removes them all).
+	Files *Nullable[[]SkillFileDto] `json:"files,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -32,7 +36,7 @@ func (v *UpdateSkillRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "content", "description")
+	v.ExtraFields = extraFields(fields, "content", "description", "files")
 	return nil
 }
 

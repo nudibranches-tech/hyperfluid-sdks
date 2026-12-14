@@ -52,6 +52,8 @@ const (
 	OrgFeatureVirtualDesktopsEnabled     OrgFeature = "virtual_desktops_enabled"
 	OrgFeatureTranscriptionModelsEnabled OrgFeature = "transcription_models_enabled"
 	OrgFeatureArgocdEnabled              OrgFeature = "argocd_enabled"
+	OrgFeatureYggdrasilEnabled           OrgFeature = "yggdrasil_enabled"
+	OrgFeatureUserPoolsEnabled           OrgFeature = "user_pools_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
@@ -89,6 +91,8 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureVirtualDesktopsEnabled,
 	OrgFeatureTranscriptionModelsEnabled,
 	OrgFeatureArgocdEnabled,
+	OrgFeatureYggdrasilEnabled,
+	OrgFeatureUserPoolsEnabled,
 }
 
 // String returns the wire representation of the value.

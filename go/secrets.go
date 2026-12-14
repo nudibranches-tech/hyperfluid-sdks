@@ -15,6 +15,8 @@ import (
 type SecretsListOptions struct {
 	Name *string
 
+	// One tag to keep, the single-valued form of `tags`: a secret matches
+	// when it carries this tag or any of `tags`.
 	Tag *string
 
 	// Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the
@@ -31,6 +33,18 @@ type SecretsListOptions struct {
 	Limit *int64
 
 	Offset *int64
+
+	// Column to order the secrets by. Absent keeps the default, by name.
+	// Folders (`common_prefixes`) are not sorted by it.
+	Sort *SecretSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
+
+	// Keep only the rows carrying at least one of these tags. Repeat the
+	// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+	// values: no tag filter.
+	Tags []string
 }
 
 // SecretsCountOptions carries the optional query and header parameters of
@@ -38,6 +52,8 @@ type SecretsListOptions struct {
 type SecretsCountOptions struct {
 	Name *string
 
+	// One tag to keep, the single-valued form of `tags`: a secret counts
+	// when it carries this tag or any of `tags`.
 	Tag *string
 
 	// Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
@@ -49,6 +65,27 @@ type SecretsCountOptions struct {
 	// `user` counts the secrets people created; `platform` the credentials
 	// the operator provisions. Omitted = both. Same filters, same semantics
 	// as `list_secrets`'s `total`.
+	Origin *SecretOrigin
+
+	// Keep only the rows carrying at least one of these tags. Repeat the
+	// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+	// values: no tag filter.
+	Tags []string
+}
+
+// SecretsListTagsOptions carries the optional query and header parameters of
+// [Secrets.ListTags]. Leave a field nil to omit it.
+type SecretsListTagsOptions struct {
+	// Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/`
+	// optional): only the secrets directly in it, as `list_secrets` lists
+	// them. Ignored for a caller without org-wide `secret:read`, whose
+	// listing is flat.
+	Prefix *string
+
+	SecretType *SecretType
+
+	// `user`: the tags of the secrets people created; `platform`: of the
+	// credentials the operator provisions. Omitted = both.
 	Origin *SecretOrigin
 }
 
@@ -85,6 +122,17 @@ func (a *Secrets) fetchList(ctx context.Context, organizationID uuid.UUID, optio
 	}
 	if options != nil && options.Offset != nil {
 		req.SetQueryParam("offset", formatInt(*options.Offset))
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
+	}
+	if options != nil && len(options.Tags) > 0 {
+		for _, item := range options.Tags {
+			req.AddQueryParam("tags", item)
+		}
 	}
 	var out ListSecretsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -206,6 +254,11 @@ func (a *Secrets) Count(ctx context.Context, organizationID uuid.UUID, options *
 	if options != nil && options.Origin != nil {
 		req.SetQueryParam("origin", formatValue(*options.Origin))
 	}
+	if options != nil && len(options.Tags) > 0 {
+		for _, item := range options.Tags {
+			req.AddQueryParam("tags", item)
+		}
+	}
 	var out CountSecretsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
@@ -224,6 +277,30 @@ func (a *Secrets) DeleteDirectory(ctx context.Context, organizationID uuid.UUID,
 	}
 	req.SetQueryParam("prefix", prefix)
 	var out DeleteDirectoryResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTags sends GET /api/v1/organizations/{organization_id}/secrets/tags.
+func (a *Secrets) ListTags(ctx context.Context, organizationID uuid.UUID, options *SecretsListTagsOptions, opts ...RequestOption) (*TagOptions, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/secrets/tags", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Prefix != nil {
+		req.SetQueryParam("prefix", *options.Prefix)
+	}
+	if options != nil && options.SecretType != nil {
+		req.SetQueryParam("secret_type", formatValue(*options.SecretType))
+	}
+	if options != nil && options.Origin != nil {
+		req.SetQueryParam("origin", formatValue(*options.Origin))
+	}
+	var out TagOptions
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

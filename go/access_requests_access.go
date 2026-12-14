@@ -30,6 +30,13 @@ type AccessRequestsAccessListInventoryOptions struct {
 
 	// Lines per page: 50 by default, 200 at most.
 	Limit *int32
+
+	// Column to order the lines by, over every page. Absent keeps the
+	// default, by principal.
+	Sort *AccessInventorySort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // AccessRequestsAccess groups the access requests access operations of the Hyperfluid API.
@@ -68,6 +75,12 @@ func (a *AccessRequestsAccess) fetchListInventory(ctx context.Context, organizat
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
 	}
 	var out AccessInventoryPage
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -115,8 +128,9 @@ func (p *AccessRequestsAccessListInventoryPage) pageItems() []AccessLine { retur
 //
 // For a holder of `grant:read`: one line per source of access of each member
 // and service account (the lines of `me/access`, for everyone), sorted by
-// principal and paged by `cursor`. `filter` keeps the lines that answer one
-// question; `harbor_id` keeps the access that reaches an environment;
+// principal (or by `sort` and `dir`) and paged by `cursor`, an offset: a new
+// order starts again from the first page. `filter` keeps the lines that
+// answer one question; `harbor_id` keeps the access that reaches an environment;
 // `principal_type` and `principal_id` keep one principal. `counts` says how
 // many lines answer each question over the lines the environment and principal
 // keep, so a screen can show its tiles without asking five times. A deny is not

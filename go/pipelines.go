@@ -33,6 +33,13 @@ type PipelinesListOptions struct {
 	// is not, so a grant scoped to one harbor admits only a request that names
 	// that harbor.
 	HarborID *uuid.UUID
+
+	// Column to order by. Absent keeps the default, newest pipeline first
+	// (`created_at` descending).
+	Sort *PipelineSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // PipelinesCountPipelineRefsOptions carries the optional query and header parameters of
@@ -121,6 +128,12 @@ func (a *Pipelines) fetchList(ctx context.Context, organizationID uuid.UUID, opt
 	}
 	if options != nil && options.HarborID != nil {
 		req.SetQueryParam("harbor_id", (*options.HarborID).String())
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
 	}
 	var out PipelinesPage
 	if err := a.client.execute(ctx, req, &out); err != nil {

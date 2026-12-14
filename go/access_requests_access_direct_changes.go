@@ -21,6 +21,13 @@ type AccessRequestsAccessDirectChangesListOptions struct {
 
 	// Changes per page: 50 by default, 200 at most.
 	Limit *int32
+
+	// Column to order the changes by. Absent keeps the default, newest
+	// first.
+	Sort *DirectAccessChangeSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // AccessRequestsAccessDirectChanges groups the access requests access direct changes operations of the Hyperfluid API.
@@ -44,6 +51,12 @@ func (a *AccessRequestsAccessDirectChanges) fetchList(ctx context.Context, organ
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
 	}
 	var out DirectAccessChangePage
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -96,7 +109,9 @@ func (p *AccessRequestsAccessDirectChangesListPage) pageItems() []DirectAccessCh
 // member or service account made without a request, with the approval rule it
 // stepped around when it handed out access a rule asks two approvers for. What
 // the member wrote (`reason`, the acknowledgement note) is under
-// `untrusted_text`. Addresses are never returned.
+// `untrusted_text`. Addresses are never returned. `sort` and `dir` order
+// the changes otherwise; `cursor` is an offset, so a new order starts again
+// from the first page.
 //
 // [AccessRequestsAccessDirectChanges.ListAutoPaging] iterates over every item instead.
 func (a *AccessRequestsAccessDirectChanges) List(ctx context.Context, organizationID uuid.UUID, options *AccessRequestsAccessDirectChangesListOptions, opts ...RequestOption) (*AccessRequestsAccessDirectChangesListPage, error) {

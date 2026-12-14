@@ -22,6 +22,18 @@ type VirtualMachineUsersListOrganizationVirtualMachineUsersOptions struct {
 	// Case-insensitive substring match on the username. Absent matches every
 	// username.
 	Search *string
+
+	// Column to order by. Absent keeps the default, newest user first
+	// (`created_at` descending).
+	Sort *VirtualMachineUserSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
+
+	// Keep only the rows carrying at least one of these tags. Repeat the
+	// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+	// values: no tag filter.
+	Tags []string
 }
 
 // VirtualMachineUsers groups the virtual machine users operations of the Hyperfluid API.
@@ -47,6 +59,17 @@ func (a *VirtualMachineUsers) fetchListOrganizationVirtualMachineUsers(ctx conte
 	}
 	if options != nil && options.Search != nil {
 		req.SetQueryParam("search", *options.Search)
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
+	}
+	if options != nil && len(options.Tags) > 0 {
+		for _, item := range options.Tags {
+			req.AddQueryParam("tags", item)
+		}
 	}
 	var out VirtualMachineUsersPage
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -141,6 +164,23 @@ func (a *VirtualMachineUsers) CreateCrd(ctx context.Context, organizationID uuid
 	}
 	req.SetJSONBody(createVirtualMachineUserCrdRequestBody)
 	var out VirtualMachineUserResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListOrganizationVirtualMachineUsersTags sends GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags.
+func (a *VirtualMachineUsers) ListOrganizationVirtualMachineUsersTags(ctx context.Context, organizationID uuid.UUID, vmID uuid.UUID, opts ...RequestOption) (*TagOptions, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("vm_id", vmID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out TagOptions
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
