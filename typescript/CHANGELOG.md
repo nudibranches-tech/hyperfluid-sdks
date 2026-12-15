@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.19.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/typescript/v0.18.0...typescript/v0.19.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the typescript SDK to Hyperfluid Console API 0.1.0 ([#63](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/63))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3501b62](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3501b627fcd582d587c44dc92acc0486006288aa))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3501b62](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3501b627fcd582d587c44dc92acc0486006288aa))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([3501b62](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3501b627fcd582d587c44dc92acc0486006288aa))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/connection`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/invitations/{invitation_id}` and 67 more ([3501b62](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3501b627fcd582d587c44dc92acc0486006288aa))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/config`, `GET /api/v1/harbors/{harbor_id}/buckets`, `GET /api/v1/harbors/{harbor_id}/tiny-query/history`, `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` and 210 more ([3501b62](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3501b627fcd582d587c44dc92acc0486006288aa))
+* **api:** update the typescript SDK to Hyperfluid Console API 0.1.0 ([#63](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/63)) ([3501b62](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/3501b627fcd582d587c44dc92acc0486006288aa))
+
 ## [0.18.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/typescript/v0.17.1...typescript/v0.18.0) (2026-12-08)
 
 
