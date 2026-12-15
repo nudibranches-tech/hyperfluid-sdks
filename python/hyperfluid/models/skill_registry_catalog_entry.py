@@ -18,6 +18,10 @@ class SkillRegistryCatalogEntry(BaseModel):
 
     auto_attach: bool
 
+    file_count: int
+    """Total number of supporting files across the registry's skills (a count,
+    never content)."""
+
     has_root_doc: bool
     """Whether the registry ships a `REGISTRY.md`."""
 

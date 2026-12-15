@@ -13,7 +13,11 @@ from ..models import (
     CreateManagedPostgresqlBackupCrdRequestBody,
     ManagedPostgresqlBackupCrdResponse,
     ManagedPostgresqlBackupResponse,
+    ManagedPostgresqlBackupSort,
+    ManagedPostgresqlBackupSortLiteral,
     ManagedPostgresqlBackupsPage,
+    SortDir,
+    SortDirLiteral,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._pages import (
@@ -161,6 +165,10 @@ class AsyncManagedPostgresqlBackups(ApiBaseAsync):
         *,
         page: int | None = None,
         limit: int | None = None,
+        sort: ManagedPostgresqlBackupSort
+        | ManagedPostgresqlBackupSortLiteral
+        | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -173,7 +181,9 @@ class AsyncManagedPostgresqlBackups(ApiBaseAsync):
         """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups`: the first page, iterate it for every item.
 
         :param page: Zero-based page index.
-        :param limit: Page size (max 50)."""
+        :param limit: Page size (max 50).
+        :param sort: Column to order by. Absent keeps the default, newest backup first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: int | None) -> ManagedPostgresqlBackupsPage:
             response = await self._request(
@@ -195,6 +205,8 @@ class AsyncManagedPostgresqlBackups(ApiBaseAsync):
                         {
                             "page": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -402,6 +414,10 @@ class ManagedPostgresqlBackups(ApiBaseSync):
         *,
         page: int | None = None,
         limit: int | None = None,
+        sort: ManagedPostgresqlBackupSort
+        | ManagedPostgresqlBackupSortLiteral
+        | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -411,7 +427,9 @@ class ManagedPostgresqlBackups(ApiBaseSync):
         """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups`: the first page, iterate it for every item.
 
         :param page: Zero-based page index.
-        :param limit: Page size (max 50)."""
+        :param limit: Page size (max 50).
+        :param sort: Column to order by. Absent keeps the default, newest backup first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: int | None) -> ManagedPostgresqlBackupsPage:
             response = self._request(
@@ -433,6 +451,8 @@ class ManagedPostgresqlBackups(ApiBaseSync):
                         {
                             "page": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

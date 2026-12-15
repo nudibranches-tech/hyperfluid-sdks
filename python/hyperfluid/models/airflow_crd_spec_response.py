@@ -37,6 +37,11 @@ class AirflowCrdSpecResponse(BaseModel):
 
     egress: AirflowEgressRequest | None = None
 
+    generation: int | None = None
+    """The CR's `metadata.generation` this spec was read at. Send it back as
+    `egress_generation` on an egress `PATCH` to have it refused with a
+    `409` if the spec changed in between (C30)."""
+
     memory_limit: str | None = None
 
     memory_request: str | None = None

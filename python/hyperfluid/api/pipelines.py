@@ -18,6 +18,8 @@ from ..models import (
     OffPeakModeLiteral,
     PipelineDetailResponse,
     PipelineResponseData,
+    PipelineSort,
+    PipelineSortLiteral,
     PipelinesPage,
     PipelineStatusFilter,
     PipelineStatusFilterLiteral,
@@ -27,6 +29,8 @@ from ..models import (
     RefStatusLiteral,
     SecretRef,
     SetPipelineOffPeakRequest,
+    SortDir,
+    SortDirLiteral,
     TestImapConnectionRequest,
     TestImapConnectionResponse,
     TestS3ConnectionRequest,
@@ -106,6 +110,8 @@ class AsyncPipelines(ApiBaseAsync):
         search: str | None = None,
         status: PipelineStatusFilter | PipelineStatusFilterLiteral | None = None,
         harbor_id: UUID | None = None,
+        sort: PipelineSort | PipelineSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -118,7 +124,9 @@ class AsyncPipelines(ApiBaseAsync):
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
-        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor."""
+        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor.
+        :param sort: Column to order by. Absent keeps the default, newest pipeline first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: int | None) -> PipelinesPage:
             response = await self._request(
@@ -137,6 +145,8 @@ class AsyncPipelines(ApiBaseAsync):
                             "search": search,
                             "status": status,
                             "harbor_id": harbor_id,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -950,6 +960,8 @@ class Pipelines(ApiBaseSync):
         search: str | None = None,
         status: PipelineStatusFilter | PipelineStatusFilterLiteral | None = None,
         harbor_id: UUID | None = None,
+        sort: PipelineSort | PipelineSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -962,7 +974,9 @@ class Pipelines(ApiBaseSync):
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
-        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor."""
+        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor.
+        :param sort: Column to order by. Absent keeps the default, newest pipeline first (`created_at` descending).
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: int | None) -> PipelinesPage:
             response = self._request(
@@ -981,6 +995,8 @@ class Pipelines(ApiBaseSync):
                             "search": search,
                             "status": status,
                             "harbor_id": harbor_id,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

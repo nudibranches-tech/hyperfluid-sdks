@@ -7,10 +7,13 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .auth_spec import AuthSpec
     from .autoscaling_spec import AutoscalingSpec
     from .bucket_ref_spec_response import BucketRefSpecResponse
+    from .container_app_auth_status import ContainerAppAuthStatus
     from .container_app_metrics import ContainerAppMetrics
     from .container_app_port_response import ContainerAppPortResponse
+    from .cron_job_response import CronJobResponse
     from .custom_domain_response import CustomDomainResponse
     from .env_var_spec_response import EnvVarSpecResponse
     from .file_mount_response import FileMountResponse
@@ -56,6 +59,8 @@ class ContainerAppCrdSpecResponse(BaseModel):
     landed still reports one entry here."""
 
     replicas: int
+    """Replicas of a Deployment app; 0 for a CronJob app, which keeps none
+    running between its runs."""
 
     resource_mode: ResourceMode
 
@@ -92,6 +97,10 @@ class ContainerAppCrdSpecResponse(BaseModel):
     args: list[str] | None = None
     """Main container arguments override. Empty = the image's CMD."""
 
+    auth: AuthSpec | None = None
+
+    auth_status: ContainerAppAuthStatus | None = None
+
     autoscaling: AutoscalingSpec | None = None
 
     bonus_cpu_millis: int | None = None
@@ -108,6 +117,8 @@ class ContainerAppCrdSpecResponse(BaseModel):
     cpu_limit: str | None = None
 
     cpu_request: str | None = None
+
+    cron_job: CronJobResponse | None = None
 
     entitlement_cpu_millis: int | None = None
     """What this app's live CRD spec sells, in millicores — `resources.entitlement.cpu`

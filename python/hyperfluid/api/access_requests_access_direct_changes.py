@@ -11,6 +11,10 @@ from ..models import (
     AcknowledgeDirectAccessChangeBody,
     DirectAccessChangePage,
     DirectAccessChangeResponse,
+    DirectAccessChangeSort,
+    DirectAccessChangeSortLiteral,
+    SortDir,
+    SortDirLiteral,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._pages import (
@@ -53,6 +57,8 @@ class AsyncAccessRequestsAccessDirectChanges(ApiBaseAsync):
         acknowledged: bool | None = None,
         cursor: str | None = None,
         limit: int | None = None,
+        sort: DirectAccessChangeSort | DirectAccessChangeSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -68,11 +74,15 @@ class AsyncAccessRequestsAccessDirectChanges(ApiBaseAsync):
         member or service account made without a request, with the approval rule it
         stepped around when it handed out access a rule asks two approvers for. What
         the member wrote (`reason`, the acknowledgement note) is under
-        `untrusted_text`. Addresses are never returned.
+        `untrusted_text`. Addresses are never returned. `sort` and `dir` order
+        the changes otherwise; `cursor` is an offset, so a new order starts again
+        from the first page.
 
         :param acknowledged: Only the acknowledged (`true`) or only the unacknowledged (`false`).
         :param cursor: The `next_cursor` of the previous page.
-        :param limit: Changes per page: 50 by default, 200 at most."""
+        :param limit: Changes per page: 50 by default, 200 at most.
+        :param sort: Column to order the changes by. Absent keeps the default, newest first.
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         async def fetch(page_param: str | None) -> DirectAccessChangePage:
             response = await self._request(
@@ -89,6 +99,8 @@ class AsyncAccessRequestsAccessDirectChanges(ApiBaseAsync):
                             "acknowledged": acknowledged,
                             "cursor": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={
@@ -188,6 +200,8 @@ class AccessRequestsAccessDirectChanges(ApiBaseSync):
         acknowledged: bool | None = None,
         cursor: str | None = None,
         limit: int | None = None,
+        sort: DirectAccessChangeSort | DirectAccessChangeSortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -201,11 +215,15 @@ class AccessRequestsAccessDirectChanges(ApiBaseSync):
         member or service account made without a request, with the approval rule it
         stepped around when it handed out access a rule asks two approvers for. What
         the member wrote (`reason`, the acknowledgement note) is under
-        `untrusted_text`. Addresses are never returned.
+        `untrusted_text`. Addresses are never returned. `sort` and `dir` order
+        the changes otherwise; `cursor` is an offset, so a new order starts again
+        from the first page.
 
         :param acknowledged: Only the acknowledged (`true`) or only the unacknowledged (`false`).
         :param cursor: The `next_cursor` of the previous page.
-        :param limit: Changes per page: 50 by default, 200 at most."""
+        :param limit: Changes per page: 50 by default, 200 at most.
+        :param sort: Column to order the changes by. Absent keeps the default, newest first.
+        :param dir: Sort direction; ignored when `sort` is absent. Defaults to `asc`."""
 
         def fetch(page_param: str | None) -> DirectAccessChangePage:
             response = self._request(
@@ -222,6 +240,8 @@ class AccessRequestsAccessDirectChanges(ApiBaseSync):
                             "acknowledged": acknowledged,
                             "cursor": page_param,
                             "limit": limit,
+                            "sort": sort,
+                            "dir": dir,
                         },
                     ),
                     error_types={

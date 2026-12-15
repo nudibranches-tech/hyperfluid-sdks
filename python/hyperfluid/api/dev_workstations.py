@@ -103,6 +103,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
         llm_providers: list[str] | None | Unset = UNSET,
         oci_enabled: bool | None | Unset = UNSET,
         oci_store_size: str | None | Unset = UNSET,
+        opencode_anthropic: bool | None | Unset = UNSET,
         openrouter_key_secret_id: UUID | None | Unset = UNSET,
         repo_provider: str | None | Unset = UNSET,
         repo_ref: str | None | Unset = UNSET,
@@ -134,6 +135,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
         :param llm_providers: Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini). Defaults to [openrouter] when omitted.
         :param oci_enabled: OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended; requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd sidecar whose privilege is confined to the workstation microVM.  Omitted takes the platform default, which is ON wherever workstations run under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation out. A template that declares it needs the runtime turns containers on regardless, since its image and setup script assume an engine.
         :param oci_store_size: Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
+        :param opencode_anthropic: With `inference_provider: claude` and a key: the workstation's opencode (the agent chat) also answers, through opencode's native `anthropic` provider, on that key; `inference_model` is then an Anthropic model id. Refused with any other provider or without a key. Omitted is off.
         :param openrouter_key_secret_id: Id of a Passe Partout secret of type `plaintext` holding the external provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude). Required when `inference_provider` is `openrouter`; optional for `claude` (without it the user signs in interactively in the TUI).
         :param repo_provider: SCM provider: `github` (external, default), `gitlab` (external) or `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a self-managed instance alike; which one is decided by the instance URL on the `scm_secret_id` credential, not here.
         :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
@@ -159,6 +161,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
                         name=name,
                         oci_enabled=oci_enabled,
                         oci_store_size=oci_store_size,
+                        opencode_anthropic=opencode_anthropic,
                         openrouter_key_secret_id=openrouter_key_secret_id,
                         repo_provider=repo_provider,
                         repo_ref=repo_ref,
@@ -554,6 +557,7 @@ class DevWorkstations(ApiBaseSync):
         llm_providers: list[str] | None | Unset = UNSET,
         oci_enabled: bool | None | Unset = UNSET,
         oci_store_size: str | None | Unset = UNSET,
+        opencode_anthropic: bool | None | Unset = UNSET,
         openrouter_key_secret_id: UUID | None | Unset = UNSET,
         repo_provider: str | None | Unset = UNSET,
         repo_ref: str | None | Unset = UNSET,
@@ -585,6 +589,7 @@ class DevWorkstations(ApiBaseSync):
         :param llm_providers: Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini). Defaults to [openrouter] when omitted.
         :param oci_enabled: OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended; requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd sidecar whose privilege is confined to the workstation microVM.  Omitted takes the platform default, which is ON wherever workstations run under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation out. A template that declares it needs the runtime turns containers on regardless, since its image and setup script assume an engine.
         :param oci_store_size: Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
+        :param opencode_anthropic: With `inference_provider: claude` and a key: the workstation's opencode (the agent chat) also answers, through opencode's native `anthropic` provider, on that key; `inference_model` is then an Anthropic model id. Refused with any other provider or without a key. Omitted is off.
         :param openrouter_key_secret_id: Id of a Passe Partout secret of type `plaintext` holding the external provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude). Required when `inference_provider` is `openrouter`; optional for `claude` (without it the user signs in interactively in the TUI).
         :param repo_provider: SCM provider: `github` (external, default), `gitlab` (external) or `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a self-managed instance alike; which one is decided by the instance URL on the `scm_secret_id` credential, not here.
         :param restore_workspace_from: A restore point (`GET /volume-backups`) of a workspace to start the new workstation's `/workspace` volume from (ADR-0063 D9). The restore is started before the workstation and holds the volume until it is done. The caller must own the point, or hold `volume_backup:manage_workspaces` (audited), and hold `volume_backup:restore`. `409` when the point is not complete.
@@ -610,6 +615,7 @@ class DevWorkstations(ApiBaseSync):
                         name=name,
                         oci_enabled=oci_enabled,
                         oci_store_size=oci_store_size,
+                        opencode_anthropic=opencode_anthropic,
                         openrouter_key_secret_id=openrouter_key_secret_id,
                         repo_provider=repo_provider,
                         repo_ref=repo_ref,

@@ -935,6 +935,12 @@ if t.TYPE_CHECKING:
         UserAttributes,
         UserAttributesWithRawResponse,
     )
+    from .user_pools import (
+        AsyncUserPools,
+        AsyncUserPoolsWithRawResponse,
+        UserPools,
+        UserPoolsWithRawResponse,
+    )
     from .verify_signup_request import (
         AsyncVerifySignupRequest,
         AsyncVerifySignupRequestWithRawResponse,
@@ -988,6 +994,12 @@ if t.TYPE_CHECKING:
         AsyncWorkstationTemplatesWithRawResponse,
         WorkstationTemplates,
         WorkstationTemplatesWithRawResponse,
+    )
+    from .yggdrasil import (
+        AsyncYggdrasil,
+        AsyncYggdrasilWithRawResponse,
+        Yggdrasil,
+        YggdrasilWithRawResponse,
     )
 
 __all__ = [
@@ -2234,6 +2246,13 @@ class Hyperfluid:
         return UserAttributes(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def user_pools(self) -> UserPools:
+        """The user pools API."""
+        from .user_pools import UserPools
+
+        return UserPools(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def verify_signup_request(self) -> VerifySignupRequest:
         """The verify signup request API."""
         from .verify_signup_request import VerifySignupRequest
@@ -2295,6 +2314,13 @@ class Hyperfluid:
         from .workstation_templates import WorkstationTemplates
 
         return WorkstationTemplates(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def yggdrasil(self) -> Yggdrasil:
+        """The yggdrasil API."""
+        from .yggdrasil import Yggdrasil
+
+        return Yggdrasil(self._cfg, self._httpx_client)
 
 
 class HyperfluidWithRawResponse:
@@ -3517,6 +3543,13 @@ class HyperfluidWithRawResponse:
         return UserAttributesWithRawResponse(self._client.user_attributes)
 
     @property
+    def user_pools(self) -> UserPoolsWithRawResponse:
+        """The user pools API."""
+        from .user_pools import UserPoolsWithRawResponse
+
+        return UserPoolsWithRawResponse(self._client.user_pools)
+
+    @property
     def verify_signup_request(self) -> VerifySignupRequestWithRawResponse:
         """The verify signup request API."""
         from .verify_signup_request import VerifySignupRequestWithRawResponse
@@ -3578,6 +3611,13 @@ class HyperfluidWithRawResponse:
         from .workstation_templates import WorkstationTemplatesWithRawResponse
 
         return WorkstationTemplatesWithRawResponse(self._client.workstation_templates)
+
+    @property
+    def yggdrasil(self) -> YggdrasilWithRawResponse:
+        """The yggdrasil API."""
+        from .yggdrasil import YggdrasilWithRawResponse
+
+        return YggdrasilWithRawResponse(self._client.yggdrasil)
 
 
 class AsyncHyperfluid:
@@ -4792,6 +4832,13 @@ class AsyncHyperfluid:
         return AsyncUserAttributes(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def user_pools(self) -> AsyncUserPools:
+        """The user pools API."""
+        from .user_pools import AsyncUserPools
+
+        return AsyncUserPools(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def verify_signup_request(self) -> AsyncVerifySignupRequest:
         """The verify signup request API."""
         from .verify_signup_request import AsyncVerifySignupRequest
@@ -4853,6 +4900,13 @@ class AsyncHyperfluid:
         from .workstation_templates import AsyncWorkstationTemplates
 
         return AsyncWorkstationTemplates(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def yggdrasil(self) -> AsyncYggdrasil:
+        """The yggdrasil API."""
+        from .yggdrasil import AsyncYggdrasil
+
+        return AsyncYggdrasil(self._cfg, self._httpx_client)
 
 
 class AsyncHyperfluidWithRawResponse:
@@ -6125,6 +6179,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncUserAttributesWithRawResponse(self._client.user_attributes)
 
     @property
+    def user_pools(self) -> AsyncUserPoolsWithRawResponse:
+        """The user pools API."""
+        from .user_pools import AsyncUserPoolsWithRawResponse
+
+        return AsyncUserPoolsWithRawResponse(self._client.user_pools)
+
+    @property
     def verify_signup_request(self) -> AsyncVerifySignupRequestWithRawResponse:
         """The verify signup request API."""
         from .verify_signup_request import AsyncVerifySignupRequestWithRawResponse
@@ -6192,3 +6253,10 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncWorkstationTemplatesWithRawResponse(
             self._client.workstation_templates
         )
+
+    @property
+    def yggdrasil(self) -> AsyncYggdrasilWithRawResponse:
+        """The yggdrasil API."""
+        from .yggdrasil import AsyncYggdrasilWithRawResponse
+
+        return AsyncYggdrasilWithRawResponse(self._client.yggdrasil)

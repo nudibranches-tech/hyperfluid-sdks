@@ -8,11 +8,14 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    AuthSpec,
     AutoscalingSpec,
+    BucketRefInput,
     ContainerAppCrdSpecResponse,
     ContainerAppMetrics,
     ContainerAppPortInput,
     CreateContainerAppCrdRequestBody,
+    CronJobInput,
     CustomDomainInput,
     CustomResourceInput,
     EnvVarInput,
@@ -43,9 +46,12 @@ from .common import (
 
 if t.TYPE_CHECKING:
     from ..models import (
+        AuthSpecParam,
         AutoscalingSpecParam,
+        BucketRefInputParam,
         ContainerAppMetricsParam,
         ContainerAppPortInputParam,
+        CronJobInputParam,
         CustomDomainInputParam,
         CustomResourceInputParam,
         EnvVarInputParam,
@@ -149,12 +155,19 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         *,
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None | Unset = UNSET,
+        auth: AuthSpec | AuthSpecParam | None | Unset = UNSET,
         autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
+        bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam]
+        | None
+        | Unset = UNSET,
+        clear_auth: bool | None | Unset = UNSET,
         clear_autoscaling: bool | None | Unset = UNSET,
+        clear_cron_job: bool | None | Unset = UNSET,
         clear_health_check: bool | None | Unset = UNSET,
         clear_metrics: bool | None | Unset = UNSET,
         command: list[str] | None | Unset = UNSET,
         confirm_volume_deletion: bool | None | Unset = UNSET,
+        cron_job: CronJobInput | CronJobInputParam | None | Unset = UNSET,
         custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
         | None
         | Unset = UNSET,
@@ -170,6 +183,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         | Unset = UNSET,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
+        image_digest: str | None | Unset = UNSET,
         image_pull_secrets: list[str] | None | Unset = UNSET,
         image_repository: str | None | Unset = UNSET,
         image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
@@ -208,7 +222,10 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
 
         :param alert_on_sync_failure: Enable or disable the default "Git sync failed" alert rule of an app with a Git source. Omit to leave it unchanged.
         :param args: Main container arguments. PATCH semantics: `null` (omit) leaves the current value alone; an empty array clears it back to the image's CMD; a non-empty array replaces it.
+        :param bucket_refs: Env vars resolved from a bucket of the organization. PATCH semantics: `null` (omit) leaves the bucket-sourced entries alone; an array (empty included) replaces them all. Admitted like the create's `bucket_refs`.
+        :param clear_auth: When `true`, turns sign-in off. Mutually exclusive with `auth`.
         :param clear_autoscaling: When `true`, removes the autoscaling: the app runs `replicas` again. Mutually exclusive with `autoscaling`.
+        :param clear_cron_job: When `true`, turns a CronJob app back into a Deployment of one replica (the same body may set `replicas` and `autoscaling`), on the resources it had. Mutually exclusive with `cron_job`; 400 for an app that is not a CronJob.
         :param clear_health_check: When `true`, removes any existing health check from the spec. Mutually exclusive with `health_check_path` / `health_check_port`: sending both returns a 400 Bad Request.
         :param clear_metrics: When `true`, removes the metrics declaration. Mutually exclusive with `metrics`.
         :param command: Main container entrypoint. PATCH semantics: `null` (omit) leaves the current value alone; an empty array clears it back to the image's ENTRYPOINT; a non-empty array replaces it.
@@ -217,6 +234,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         :param enabled: Stop (`false`) or start (`true`) the application. `false` scales the workload to zero while keeping `replicas` in the spec; `true` runs that count again. Starting an app whose `replicas` is 0 (scaled down by hand) restores one replica unless `replicas` is set in the same call. Omit to leave the current value unchanged.
         :param expose_to_internet: When set, flips internet exposure on or off. `false` removes the platform host route and all custom-domain routes while keeping the ClusterIP Service. `true` restores them. Omit to leave the current value unchanged.
         :param file_mounts: Files to mount into the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array clears them; a non-empty array replaces the full list. Subject to the same per-file and total inline size caps as `POST`.
+        :param image_digest: Pins the literal image to this content digest (`sha256:<64 lowercase hex>`): the pod runs `repository:tag@digest`. Sent with a new `image_repository` or `image_tag`, it pins the new image; a new image sent without it drops the old pin. Omit to leave the digest as the rest of the patch leaves it. Refused with 409 while a Git source is attached.
         :param image_pull_secrets: Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set.
         :param image_repository: Refused with 409 while a Git source is attached: Git owns the image.
         :param image_tag: Refused with 409 while a Git source is attached: Git owns the image.
@@ -240,12 +258,17 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                     PatchContainerAppCrdRequestBody(
                         alert_on_sync_failure=alert_on_sync_failure,
                         args=args,
+                        auth=auth,
                         autoscaling=autoscaling,
+                        bucket_refs=bucket_refs,
+                        clear_auth=clear_auth,
                         clear_autoscaling=clear_autoscaling,
+                        clear_cron_job=clear_cron_job,
                         clear_health_check=clear_health_check,
                         clear_metrics=clear_metrics,
                         command=command,
                         confirm_volume_deletion=confirm_volume_deletion,
+                        cron_job=cron_job,
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
                         enabled=enabled,
@@ -254,6 +277,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         file_mounts=file_mounts,
                         health_check_path=health_check_path,
                         health_check_port=health_check_port,
+                        image_digest=image_digest,
                         image_pull_secrets=image_pull_secrets,
                         image_repository=image_repository,
                         image_source=image_source,
@@ -328,7 +352,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None = None,
         autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
+        bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam] | None = None,
         command: list[str] | None = None,
+        cron_job: CronJobInput | CronJobInputParam | None | Unset = UNSET,
         custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
         | None = None,
         custom_resources: CustomResourceInput
@@ -341,6 +367,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
+        image_digest: str | None | Unset = UNSET,
         image_pull_secrets: list[str] | None = None,
         image_repository: str | None = None,
         image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
@@ -375,11 +402,13 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
 
         :param alert_on_sync_failure: With `image_source`: whether to create the default "Git sync failed" alert rule. Absent means yes.
         :param args: Arguments passed to the main container's entrypoint. Empty (or omitted) keeps the image's CMD.
+        :param bucket_refs: Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [`BucketRefInput`].
         :param command: Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
         :param custom_domains: Bring-your-own custom domains. Each FQDN's apex must have a `Verified` `DomainVerification` for the operator to provision a route + cert; otherwise the per-domain status sits in `PendingVerification` until the user completes ownership verification.
         :param description: Free-text description, at most 1000 characters. A blank value is the same as leaving it out.
         :param expose_to_internet: Whether to create internet-facing routes (platform host route and custom-domain routes) for this app. Defaults to `false` — new apps are private by default. When `false`, the operator keeps the ClusterIP Service so the app is still reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
         :param file_mounts: Files to mount into the container at startup. Each entry is either an inline literal or a reference to a platform secret. Inline content is hard-capped at 8 KiB per file and 32 KiB total across all entries — file mounts are for small configs, not data.
+        :param image_digest: Content digest (`sha256:<64 lowercase hex>`) that pins the literal image: the pod runs `image_repository:image_tag@image_digest`, so what runs is exactly what was built even if the tag moves. Refused with `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves the spec without a digest.
         :param image_pull_secrets: Names of secrets from the secret store to use as image pull secrets.
         :param image_repository: Required unless `image_source` is set, and refused with it.
         :param image_tag: Required unless `image_source` is set, and refused with it.
@@ -409,7 +438,9 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         alert_on_sync_failure=alert_on_sync_failure,
                         args=args,
                         autoscaling=autoscaling,
+                        bucket_refs=bucket_refs,
                         command=command,
+                        cron_job=cron_job,
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
                         description=description,
@@ -419,6 +450,7 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         file_mounts=file_mounts,
                         health_check_path=health_check_path,
                         health_check_port=health_check_port,
+                        image_digest=image_digest,
                         image_pull_secrets=image_pull_secrets,
                         image_repository=image_repository,
                         image_source=image_source,
@@ -554,12 +586,19 @@ class ContainerAppsCrd(ApiBaseSync):
         *,
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None | Unset = UNSET,
+        auth: AuthSpec | AuthSpecParam | None | Unset = UNSET,
         autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
+        bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam]
+        | None
+        | Unset = UNSET,
+        clear_auth: bool | None | Unset = UNSET,
         clear_autoscaling: bool | None | Unset = UNSET,
+        clear_cron_job: bool | None | Unset = UNSET,
         clear_health_check: bool | None | Unset = UNSET,
         clear_metrics: bool | None | Unset = UNSET,
         command: list[str] | None | Unset = UNSET,
         confirm_volume_deletion: bool | None | Unset = UNSET,
+        cron_job: CronJobInput | CronJobInputParam | None | Unset = UNSET,
         custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
         | None
         | Unset = UNSET,
@@ -575,6 +614,7 @@ class ContainerAppsCrd(ApiBaseSync):
         | Unset = UNSET,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
+        image_digest: str | None | Unset = UNSET,
         image_pull_secrets: list[str] | None | Unset = UNSET,
         image_repository: str | None | Unset = UNSET,
         image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
@@ -613,7 +653,10 @@ class ContainerAppsCrd(ApiBaseSync):
 
         :param alert_on_sync_failure: Enable or disable the default "Git sync failed" alert rule of an app with a Git source. Omit to leave it unchanged.
         :param args: Main container arguments. PATCH semantics: `null` (omit) leaves the current value alone; an empty array clears it back to the image's CMD; a non-empty array replaces it.
+        :param bucket_refs: Env vars resolved from a bucket of the organization. PATCH semantics: `null` (omit) leaves the bucket-sourced entries alone; an array (empty included) replaces them all. Admitted like the create's `bucket_refs`.
+        :param clear_auth: When `true`, turns sign-in off. Mutually exclusive with `auth`.
         :param clear_autoscaling: When `true`, removes the autoscaling: the app runs `replicas` again. Mutually exclusive with `autoscaling`.
+        :param clear_cron_job: When `true`, turns a CronJob app back into a Deployment of one replica (the same body may set `replicas` and `autoscaling`), on the resources it had. Mutually exclusive with `cron_job`; 400 for an app that is not a CronJob.
         :param clear_health_check: When `true`, removes any existing health check from the spec. Mutually exclusive with `health_check_path` / `health_check_port`: sending both returns a 400 Bad Request.
         :param clear_metrics: When `true`, removes the metrics declaration. Mutually exclusive with `metrics`.
         :param command: Main container entrypoint. PATCH semantics: `null` (omit) leaves the current value alone; an empty array clears it back to the image's ENTRYPOINT; a non-empty array replaces it.
@@ -622,6 +665,7 @@ class ContainerAppsCrd(ApiBaseSync):
         :param enabled: Stop (`false`) or start (`true`) the application. `false` scales the workload to zero while keeping `replicas` in the spec; `true` runs that count again. Starting an app whose `replicas` is 0 (scaled down by hand) restores one replica unless `replicas` is set in the same call. Omit to leave the current value unchanged.
         :param expose_to_internet: When set, flips internet exposure on or off. `false` removes the platform host route and all custom-domain routes while keeping the ClusterIP Service. `true` restores them. Omit to leave the current value unchanged.
         :param file_mounts: Files to mount into the container. PATCH semantics: `null` (omit) leaves existing entries alone; an empty array clears them; a non-empty array replaces the full list. Subject to the same per-file and total inline size caps as `POST`.
+        :param image_digest: Pins the literal image to this content digest (`sha256:<64 lowercase hex>`): the pod runs `repository:tag@digest`. Sent with a new `image_repository` or `image_tag`, it pins the new image; a new image sent without it drops the old pin. Omit to leave the digest as the rest of the patch leaves it. Refused with 409 while a Git source is attached.
         :param image_pull_secrets: Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set.
         :param image_repository: Refused with 409 while a Git source is attached: Git owns the image.
         :param image_tag: Refused with 409 while a Git source is attached: Git owns the image.
@@ -645,12 +689,17 @@ class ContainerAppsCrd(ApiBaseSync):
                     PatchContainerAppCrdRequestBody(
                         alert_on_sync_failure=alert_on_sync_failure,
                         args=args,
+                        auth=auth,
                         autoscaling=autoscaling,
+                        bucket_refs=bucket_refs,
+                        clear_auth=clear_auth,
                         clear_autoscaling=clear_autoscaling,
+                        clear_cron_job=clear_cron_job,
                         clear_health_check=clear_health_check,
                         clear_metrics=clear_metrics,
                         command=command,
                         confirm_volume_deletion=confirm_volume_deletion,
+                        cron_job=cron_job,
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
                         enabled=enabled,
@@ -659,6 +708,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         file_mounts=file_mounts,
                         health_check_path=health_check_path,
                         health_check_port=health_check_port,
+                        image_digest=image_digest,
                         image_pull_secrets=image_pull_secrets,
                         image_repository=image_repository,
                         image_source=image_source,
@@ -733,7 +783,9 @@ class ContainerAppsCrd(ApiBaseSync):
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None = None,
         autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
+        bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam] | None = None,
         command: list[str] | None = None,
+        cron_job: CronJobInput | CronJobInputParam | None | Unset = UNSET,
         custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
         | None = None,
         custom_resources: CustomResourceInput
@@ -746,6 +798,7 @@ class ContainerAppsCrd(ApiBaseSync):
         file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
+        image_digest: str | None | Unset = UNSET,
         image_pull_secrets: list[str] | None = None,
         image_repository: str | None = None,
         image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
@@ -780,11 +833,13 @@ class ContainerAppsCrd(ApiBaseSync):
 
         :param alert_on_sync_failure: With `image_source`: whether to create the default "Git sync failed" alert rule. Absent means yes.
         :param args: Arguments passed to the main container's entrypoint. Empty (or omitted) keeps the image's CMD.
+        :param bucket_refs: Env vars resolved from a bucket of the organization (endpoint, name, credentials…). See [`BucketRefInput`].
         :param command: Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
         :param custom_domains: Bring-your-own custom domains. Each FQDN's apex must have a `Verified` `DomainVerification` for the operator to provision a route + cert; otherwise the per-domain status sits in `PendingVerification` until the user completes ownership verification.
         :param description: Free-text description, at most 1000 characters. A blank value is the same as leaving it out.
         :param expose_to_internet: Whether to create internet-facing routes (platform host route and custom-domain routes) for this app. Defaults to `false` — new apps are private by default. When `false`, the operator keeps the ClusterIP Service so the app is still reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
         :param file_mounts: Files to mount into the container at startup. Each entry is either an inline literal or a reference to a platform secret. Inline content is hard-capped at 8 KiB per file and 32 KiB total across all entries — file mounts are for small configs, not data.
+        :param image_digest: Content digest (`sha256:<64 lowercase hex>`) that pins the literal image: the pod runs `image_repository:image_tag@image_digest`, so what runs is exactly what was built even if the tag moves. Refused with `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves the spec without a digest.
         :param image_pull_secrets: Names of secrets from the secret store to use as image pull secrets.
         :param image_repository: Required unless `image_source` is set, and refused with it.
         :param image_tag: Required unless `image_source` is set, and refused with it.
@@ -814,7 +869,9 @@ class ContainerAppsCrd(ApiBaseSync):
                         alert_on_sync_failure=alert_on_sync_failure,
                         args=args,
                         autoscaling=autoscaling,
+                        bucket_refs=bucket_refs,
                         command=command,
+                        cron_job=cron_job,
                         custom_domains=custom_domains,
                         custom_resources=custom_resources,
                         description=description,
@@ -824,6 +881,7 @@ class ContainerAppsCrd(ApiBaseSync):
                         file_mounts=file_mounts,
                         health_check_path=health_check_path,
                         health_check_port=health_check_port,
+                        image_digest=image_digest,
                         image_pull_secrets=image_pull_secrets,
                         image_repository=image_repository,
                         image_source=image_source,

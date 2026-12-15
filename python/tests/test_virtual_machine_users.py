@@ -48,6 +48,20 @@ class VirtualMachineUsersTest(unittest.TestCase):
             ],
         )
 
+    def test_list_organization_virtual_machine_users_tags(self) -> None:
+        client, requests = mock(200, "application/json", '{"tags":["sample"]}')
+        call(
+            client.virtual_machine_users.list_organization_virtual_machine_users_tags,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/tags"
+            ],
+        )
+
     def test_retrieve_organization_virtual_machine_user(self) -> None:
         client, requests = mock(
             200,

@@ -123,6 +123,10 @@ if _t.TYPE_CHECKING:
     from .ai_agents_sessions import AiAgentsSessions, AsyncAiAgentsSessions
     from .ai_agents_widget import AiAgentsWidget, AsyncAiAgentsWidget
     from .airflow_connections import AirflowConnections, AsyncAirflowConnections
+    from .airflow_connections_connections import (
+        AirflowConnectionsConnections,
+        AsyncAirflowConnectionsConnections,
+    )
     from .airflows import Airflows, AsyncAirflows
     from .airflows_pods import AirflowsPods, AsyncAirflowsPods
     from .alert_rules import AlertRules, AsyncAlertRules
@@ -613,6 +617,21 @@ if _t.TYPE_CHECKING:
     from .trino_connectors import AsyncTrinoConnectors, TrinoConnectors
     from .unified_catalog import AsyncUnifiedCatalog, UnifiedCatalog
     from .user_attributes import AsyncUserAttributes, UserAttributes
+    from .user_pools import AsyncUserPools, UserPools
+    from .user_pools_clients import AsyncUserPoolsClients, UserPoolsClients
+    from .user_pools_organizations import (
+        AsyncUserPoolsOrganizations,
+        UserPoolsOrganizations,
+    )
+    from .user_pools_organizations_invitations import (
+        AsyncUserPoolsOrganizationsInvitations,
+        UserPoolsOrganizationsInvitations,
+    )
+    from .user_pools_organizations_members import (
+        AsyncUserPoolsOrganizationsMembers,
+        UserPoolsOrganizationsMembers,
+    )
+    from .user_pools_users import AsyncUserPoolsUsers, UserPoolsUsers
     from .verify_signup_request import AsyncVerifySignupRequest, VerifySignupRequest
     from .virtual_desktops import AsyncVirtualDesktops, VirtualDesktops
     from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
@@ -639,6 +658,53 @@ if _t.TYPE_CHECKING:
         WorkloadSecurityWorkloads,
     )
     from .workstation_templates import AsyncWorkstationTemplates, WorkstationTemplates
+    from .yggdrasil import AsyncYggdrasil, Yggdrasil
+    from .yggdrasil_approval_rules import (
+        AsyncYggdrasilApprovalRules,
+        YggdrasilApprovalRules,
+    )
+    from .yggdrasil_assist import AsyncYggdrasilAssist, YggdrasilAssist
+    from .yggdrasil_builds import AsyncYggdrasilBuilds, YggdrasilBuilds
+    from .yggdrasil_changes import AsyncYggdrasilChanges, YggdrasilChanges
+    from .yggdrasil_changes_build import (
+        AsyncYggdrasilChangesBuild,
+        YggdrasilChangesBuild,
+    )
+    from .yggdrasil_changes_describe import (
+        AsyncYggdrasilChangesDescribe,
+        YggdrasilChangesDescribe,
+    )
+    from .yggdrasil_changes_instructions import (
+        AsyncYggdrasilChangesInstructions,
+        YggdrasilChangesInstructions,
+    )
+    from .yggdrasil_changes_plan import AsyncYggdrasilChangesPlan, YggdrasilChangesPlan
+    from .yggdrasil_changes_proposal import (
+        AsyncYggdrasilChangesProposal,
+        YggdrasilChangesProposal,
+    )
+    from .yggdrasil_drafts import AsyncYggdrasilDrafts, YggdrasilDrafts
+    from .yggdrasil_nodes import AsyncYggdrasilNodes, YggdrasilNodes
+    from .yggdrasil_products import AsyncYggdrasilProducts, YggdrasilProducts
+    from .yggdrasil_products_code import (
+        AsyncYggdrasilProductsCode,
+        YggdrasilProductsCode,
+    )
+    from .yggdrasil_products_design import (
+        AsyncYggdrasilProductsDesign,
+        YggdrasilProductsDesign,
+    )
+    from .yggdrasil_products_environments import (
+        AsyncYggdrasilProductsEnvironments,
+        YggdrasilProductsEnvironments,
+    )
+    from .yggdrasil_products_releases import (
+        AsyncYggdrasilProductsReleases,
+        YggdrasilProductsReleases,
+    )
+    from .yggdrasil_releases import AsyncYggdrasilReleases, YggdrasilReleases
+    from .yggdrasil_runs import AsyncYggdrasilRuns, YggdrasilRuns
+    from .yggdrasil_settings import AsyncYggdrasilSettings, YggdrasilSettings
 
 # Each resource's module is imported the first time it is used.
 _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
@@ -674,6 +740,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AiAgentsWidget": "ai_agents_widget",
     "AsyncAirflowConnections": "airflow_connections",
     "AirflowConnections": "airflow_connections",
+    "AsyncAirflowConnectionsConnections": "airflow_connections_connections",
+    "AirflowConnectionsConnections": "airflow_connections_connections",
     "AsyncAirflows": "airflows",
     "Airflows": "airflows",
     "AsyncAirflowsPods": "airflows_pods",
@@ -1162,6 +1230,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UnifiedCatalog": "unified_catalog",
     "AsyncUserAttributes": "user_attributes",
     "UserAttributes": "user_attributes",
+    "AsyncUserPools": "user_pools",
+    "UserPools": "user_pools",
+    "AsyncUserPoolsClients": "user_pools_clients",
+    "UserPoolsClients": "user_pools_clients",
+    "AsyncUserPoolsOrganizations": "user_pools_organizations",
+    "UserPoolsOrganizations": "user_pools_organizations",
+    "AsyncUserPoolsOrganizationsInvitations": "user_pools_organizations_invitations",
+    "UserPoolsOrganizationsInvitations": "user_pools_organizations_invitations",
+    "AsyncUserPoolsOrganizationsMembers": "user_pools_organizations_members",
+    "UserPoolsOrganizationsMembers": "user_pools_organizations_members",
+    "AsyncUserPoolsUsers": "user_pools_users",
+    "UserPoolsUsers": "user_pools_users",
     "AsyncVerifySignupRequest": "verify_signup_request",
     "VerifySignupRequest": "verify_signup_request",
     "AsyncVirtualDesktops": "virtual_desktops",
@@ -1190,6 +1270,46 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WorkloadSecurityWorkloads": "workload_security_workloads",
     "AsyncWorkstationTemplates": "workstation_templates",
     "WorkstationTemplates": "workstation_templates",
+    "AsyncYggdrasil": "yggdrasil",
+    "Yggdrasil": "yggdrasil",
+    "AsyncYggdrasilApprovalRules": "yggdrasil_approval_rules",
+    "YggdrasilApprovalRules": "yggdrasil_approval_rules",
+    "AsyncYggdrasilAssist": "yggdrasil_assist",
+    "YggdrasilAssist": "yggdrasil_assist",
+    "AsyncYggdrasilBuilds": "yggdrasil_builds",
+    "YggdrasilBuilds": "yggdrasil_builds",
+    "AsyncYggdrasilChanges": "yggdrasil_changes",
+    "YggdrasilChanges": "yggdrasil_changes",
+    "AsyncYggdrasilChangesBuild": "yggdrasil_changes_build",
+    "YggdrasilChangesBuild": "yggdrasil_changes_build",
+    "AsyncYggdrasilChangesDescribe": "yggdrasil_changes_describe",
+    "YggdrasilChangesDescribe": "yggdrasil_changes_describe",
+    "AsyncYggdrasilChangesInstructions": "yggdrasil_changes_instructions",
+    "YggdrasilChangesInstructions": "yggdrasil_changes_instructions",
+    "AsyncYggdrasilChangesPlan": "yggdrasil_changes_plan",
+    "YggdrasilChangesPlan": "yggdrasil_changes_plan",
+    "AsyncYggdrasilChangesProposal": "yggdrasil_changes_proposal",
+    "YggdrasilChangesProposal": "yggdrasil_changes_proposal",
+    "AsyncYggdrasilDrafts": "yggdrasil_drafts",
+    "YggdrasilDrafts": "yggdrasil_drafts",
+    "AsyncYggdrasilNodes": "yggdrasil_nodes",
+    "YggdrasilNodes": "yggdrasil_nodes",
+    "AsyncYggdrasilProducts": "yggdrasil_products",
+    "YggdrasilProducts": "yggdrasil_products",
+    "AsyncYggdrasilProductsCode": "yggdrasil_products_code",
+    "YggdrasilProductsCode": "yggdrasil_products_code",
+    "AsyncYggdrasilProductsDesign": "yggdrasil_products_design",
+    "YggdrasilProductsDesign": "yggdrasil_products_design",
+    "AsyncYggdrasilProductsEnvironments": "yggdrasil_products_environments",
+    "YggdrasilProductsEnvironments": "yggdrasil_products_environments",
+    "AsyncYggdrasilProductsReleases": "yggdrasil_products_releases",
+    "YggdrasilProductsReleases": "yggdrasil_products_releases",
+    "AsyncYggdrasilReleases": "yggdrasil_releases",
+    "YggdrasilReleases": "yggdrasil_releases",
+    "AsyncYggdrasilRuns": "yggdrasil_runs",
+    "YggdrasilRuns": "yggdrasil_runs",
+    "AsyncYggdrasilSettings": "yggdrasil_settings",
+    "YggdrasilSettings": "yggdrasil_settings",
     "AsyncAccessRequestsAccessListInventoryPage": "_pages",
     "AccessRequestsAccessListInventoryPage": "_pages",
     "AsyncAccessRequestsAccessDirectChangesListPage": "_pages",
@@ -1312,6 +1432,8 @@ __all__ = [
     "AiAgentsWidget",
     "AsyncAirflowConnections",
     "AirflowConnections",
+    "AsyncAirflowConnectionsConnections",
+    "AirflowConnectionsConnections",
     "AsyncAirflows",
     "Airflows",
     "AsyncAirflowsPods",
@@ -1800,6 +1922,18 @@ __all__ = [
     "UnifiedCatalog",
     "AsyncUserAttributes",
     "UserAttributes",
+    "AsyncUserPools",
+    "UserPools",
+    "AsyncUserPoolsClients",
+    "UserPoolsClients",
+    "AsyncUserPoolsOrganizations",
+    "UserPoolsOrganizations",
+    "AsyncUserPoolsOrganizationsInvitations",
+    "UserPoolsOrganizationsInvitations",
+    "AsyncUserPoolsOrganizationsMembers",
+    "UserPoolsOrganizationsMembers",
+    "AsyncUserPoolsUsers",
+    "UserPoolsUsers",
     "AsyncVerifySignupRequest",
     "VerifySignupRequest",
     "AsyncVirtualDesktops",
@@ -1828,6 +1962,46 @@ __all__ = [
     "WorkloadSecurityWorkloads",
     "AsyncWorkstationTemplates",
     "WorkstationTemplates",
+    "AsyncYggdrasil",
+    "Yggdrasil",
+    "AsyncYggdrasilApprovalRules",
+    "YggdrasilApprovalRules",
+    "AsyncYggdrasilAssist",
+    "YggdrasilAssist",
+    "AsyncYggdrasilBuilds",
+    "YggdrasilBuilds",
+    "AsyncYggdrasilChanges",
+    "YggdrasilChanges",
+    "AsyncYggdrasilChangesBuild",
+    "YggdrasilChangesBuild",
+    "AsyncYggdrasilChangesDescribe",
+    "YggdrasilChangesDescribe",
+    "AsyncYggdrasilChangesInstructions",
+    "YggdrasilChangesInstructions",
+    "AsyncYggdrasilChangesPlan",
+    "YggdrasilChangesPlan",
+    "AsyncYggdrasilChangesProposal",
+    "YggdrasilChangesProposal",
+    "AsyncYggdrasilDrafts",
+    "YggdrasilDrafts",
+    "AsyncYggdrasilNodes",
+    "YggdrasilNodes",
+    "AsyncYggdrasilProducts",
+    "YggdrasilProducts",
+    "AsyncYggdrasilProductsCode",
+    "YggdrasilProductsCode",
+    "AsyncYggdrasilProductsDesign",
+    "YggdrasilProductsDesign",
+    "AsyncYggdrasilProductsEnvironments",
+    "YggdrasilProductsEnvironments",
+    "AsyncYggdrasilProductsReleases",
+    "YggdrasilProductsReleases",
+    "AsyncYggdrasilReleases",
+    "YggdrasilReleases",
+    "AsyncYggdrasilRuns",
+    "YggdrasilRuns",
+    "AsyncYggdrasilSettings",
+    "YggdrasilSettings",
     "AsyncAccessRequestsAccessListInventoryPage",
     "AccessRequestsAccessListInventoryPage",
     "AsyncAccessRequestsAccessDirectChangesListPage",

@@ -8,11 +8,13 @@ from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
     from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
+    from .bucket_ref_input import BucketRefInput, BucketRefInputParam
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
     from .container_app_port_input import (
         ContainerAppPortInput,
         ContainerAppPortInputParam,
     )
+    from .cron_job_input import CronJobInput, CronJobInputParam
     from .custom_domain_input import CustomDomainInput, CustomDomainInputParam
     from .custom_resource_input import CustomResourceInput, CustomResourceInputParam
     from .env_var_input import EnvVarInput, EnvVarInputParam
@@ -46,9 +48,15 @@ class CreateContainerAppCrdRequestBody(BaseModel):
 
     autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET
 
+    bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam] | None = None
+    """Env vars resolved from a bucket of the organization (endpoint, name,
+    credentials…). See [`BucketRefInput`]."""
+
     command: list[str] | None = None
     """Entrypoint of the main container. Empty (or omitted) keeps the image's
     ENTRYPOINT."""
+
+    cron_job: CronJobInput | CronJobInputParam | None | Unset = UNSET
 
     custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam] | None = None
     """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
@@ -81,6 +89,13 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     health_check_path: str | None | Unset = UNSET
 
     health_check_port: int | None | Unset = UNSET
+
+    image_digest: str | None | Unset = UNSET
+    """Content digest (`sha256:<64 lowercase hex>`) that pins the literal
+    image: the pod runs `image_repository:image_tag@image_digest`, so what
+    runs is exactly what was built even if the tag moves. Refused with
+    `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves
+    the spec without a digest."""
 
     image_pull_secrets: list[str] | None = None
     """Names of secrets from the secret store to use as image pull secrets."""
@@ -183,9 +198,15 @@ class CreateContainerAppCrdRequestBodyParam(
 
     autoscaling: AutoscalingSpec | AutoscalingSpecParam | None
 
+    bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam]
+    """Env vars resolved from a bucket of the organization (endpoint, name,
+    credentials…). See [`BucketRefInput`]."""
+
     command: list[str]
     """Entrypoint of the main container. Empty (or omitted) keeps the image's
     ENTRYPOINT."""
+
+    cron_job: CronJobInput | CronJobInputParam | None
 
     custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
     """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
@@ -216,6 +237,13 @@ class CreateContainerAppCrdRequestBodyParam(
     health_check_path: str | None
 
     health_check_port: int | None
+
+    image_digest: str | None
+    """Content digest (`sha256:<64 lowercase hex>`) that pins the literal
+    image: the pod runs `image_repository:image_tag@image_digest`, so what
+    runs is exactly what was built even if the tag moves. Refused with
+    `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves
+    the spec without a digest."""
 
     image_pull_secrets: list[str]
     """Names of secrets from the secret store to use as image pull secrets."""

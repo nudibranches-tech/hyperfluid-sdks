@@ -7,6 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .bucket_tags_view import BucketTagsView
     from .resource_origin import ResourceOrigin
 
 
@@ -59,6 +60,8 @@ class HfBucketView(BaseModel):
     source: ResourceOrigin | None = None
 
     status_message: str | None = None
+
+    tags: BucketTagsView | None = None
 
     zone_name: str | None = None
     """The zone's display name, from the backend catalogue — present even

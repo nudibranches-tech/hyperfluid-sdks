@@ -35,8 +35,11 @@ if _t.TYPE_CHECKING:
         AccessCheckRequestBodyParam,
     )
     from .access_check_result import AccessCheckResult
+    from .access_entry import AccessEntry, AccessEntryParam
     from .access_explanation import AccessExplanation
+    from .access_facts import AccessFacts
     from .access_inventory_page import AccessInventoryPage
+    from .access_inventory_sort import AccessInventorySort, AccessInventorySortLiteral
     from .access_line import AccessLine
     from .access_origin import AccessOrigin
     from .access_origin_direct_variant import AccessOriginDirectVariant
@@ -85,6 +88,8 @@ if _t.TYPE_CHECKING:
     from .action_parameter import ActionParameter, ActionParameterParam
     from .action_result import ActionResult
     from .action_type import ActionType
+    from .activity_change import ActivityChange
+    from .activity_event import ActivityEvent
     from .add_group_member_request_body import (
         AddGroupMemberRequestBody,
         AddGroupMemberRequestBodyParam,
@@ -173,8 +178,10 @@ if _t.TYPE_CHECKING:
         AiClassifyRequestBodyParam,
     )
     from .ai_classify_response_body import AiClassifyResponseBody
+    from .ai_drafted import AiDrafted, AiDraftedLiteral
     from .ai_edit_request import AiEditRequest, AiEditRequestParam
     from .ai_edit_response import AiEditResponse
+    from .ai_model import AiModel, AiModelParam
     from .ai_usage_breakdown_response import AiUsageBreakdownResponse
     from .ai_usage_breakdown_row import AiUsageBreakdownRow
     from .ai_usage_model_kind import AiUsageModelKind, AiUsageModelKindLiteral
@@ -194,6 +201,10 @@ if _t.TYPE_CHECKING:
     from .airflow_connection_s3_session import AirflowConnectionS3Session
     from .airflow_crd_spec_response import AirflowCrdSpecResponse
     from .airflow_crd_status_response import AirflowCrdStatusResponse
+    from .airflow_egress_host_request import (
+        AirflowEgressHostRequest,
+        AirflowEgressHostRequestParam,
+    )
     from .airflow_egress_request import AirflowEgressRequest, AirflowEgressRequestParam
     from .airflow_in_cluster_link_request import (
         AirflowInClusterLinkRequest,
@@ -215,6 +226,8 @@ if _t.TYPE_CHECKING:
     from .antivirus_config import AntivirusConfig, AntivirusConfigParam
     from .api_error_body import ApiErrorBody
     from .api_key_response import ApiKeyResponse
+    from .app_health import AppHealth
+    from .app_health_state import AppHealthState, AppHealthStateLiteral
     from .app_instance_custom_domain import (
         AppInstanceCustomDomain,
         AppInstanceCustomDomainParam,
@@ -223,9 +236,11 @@ if _t.TYPE_CHECKING:
     from .app_protocol import AppProtocol, AppProtocolLiteral
     from .app_template_response import AppTemplateResponse
     from .app_usage_ref import AppUsageRef
+    from .app_wake import AppWake
     from .applied_effect import AppliedEffect, AppliedEffectLiteral
     from .applied_proposal import AppliedProposal
     from .apply_approval_preset_response import ApplyApprovalPresetResponse
+    from .apply_bounce import ApplyBounce
     from .apply_manifests_request import (
         ApplyManifestsRequest,
         ApplyManifestsRequestParam,
@@ -235,6 +250,9 @@ if _t.TYPE_CHECKING:
         ApplyOntologyProposalRequest,
         ApplyOntologyProposalRequestParam,
     )
+    from .apply_state import ApplyState, ApplyStateLiteral
+    from .apply_view import ApplyView
+    from .approvable import Approvable
     from .approval_comment_view import ApprovalCommentView
     from .approval_kind import ApprovalKind, ApprovalKindLiteral
     from .approval_rule import ApprovalRule
@@ -247,7 +265,26 @@ if _t.TYPE_CHECKING:
     from .approval_rule_key import ApprovalRuleKey, ApprovalRuleKeyLiteral
     from .approval_rules_response import ApprovalRulesResponse
     from .approval_view import ApprovalView
+    from .approve_change_request import ApproveChangeRequest, ApproveChangeRequestParam
+    from .approver import Approver, ApproverParam
+    from .approver_app_owner_variant import (
+        ApproverAppOwnerVariant,
+        ApproverAppOwnerVariantParam,
+    )
+    from .approver_catalog_admins_variant import (
+        ApproverCatalogAdminsVariant,
+        ApproverCatalogAdminsVariantParam,
+    )
     from .approver_group import ApproverGroup, ApproverGroupLiteral
+    from .approver_group_variant import ApproverGroupVariant, ApproverGroupVariantParam
+    from .arch_database import ArchDatabase
+    from .arch_deployment import ArchDeployment
+    from .arch_link import ArchLink
+    from .arch_part import ArchPart
+    from .arch_resource import ArchResource
+    from .arch_volume import ArchVolume
+    from .architecture import Architecture
+    from .architecture_facts import ArchitectureFacts
     from .archive_download_response import ArchiveDownloadResponse
     from .archive_export_request import ArchiveExportRequest, ArchiveExportRequestParam
     from .archive_file_type import ArchiveFileType, ArchiveFileTypeLiteral
@@ -354,8 +391,12 @@ if _t.TYPE_CHECKING:
     )
     from .ask_ai_agent_request import AskAiAgentRequest, AskAiAgentRequestParam
     from .ask_ai_agent_response import AskAiAgentResponse
+    from .assignee import Assignee
+    from .assignee_kind import AssigneeKind, AssigneeKindLiteral
     from .assistant_answer import AssistantAnswer
     from .assistant_request import AssistantRequest, AssistantRequestParam
+    from .assistant_state import AssistantState
+    from .assistant_state_kind import AssistantStateKind, AssistantStateKindLiteral
     from .atlas_article import AtlasArticle
     from .atlas_article_summary import AtlasArticleSummary
     from .atlas_assistant_request import (
@@ -684,6 +725,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_workstation_terminal_command_variant import (
         AuditLogEventWorkstationTerminalCommandVariant,
     )
+    from .audit_log_event_yggdrasil_process_variant import (
+        AuditLogEventYggdrasilProcessVariant,
+    )
     from .audit_log_freshness import AuditLogFreshness
     from .audit_log_page_audit_entry import AuditLogPageAuditEntry
     from .audit_log_page_audit_entry_data_item import AuditLogPageAuditEntryDataItem
@@ -692,6 +736,8 @@ if _t.TYPE_CHECKING:
         AuditLogPageListAuditLogItemDataItem,
     )
     from .audit_log_protocol import AuditLogProtocol, AuditLogProtocolLiteral
+    from .auth_provider import AuthProvider, AuthProviderParam
+    from .auth_spec import AuthSpec, AuthSpecParam
     from .authorize_preview_response import AuthorizePreviewResponse
     from .authz_break_glass_used_log import AuthzBreakGlassUsedLog
     from .authz_organization_policy_revoked_log import AuthzOrganizationPolicyRevokedLog
@@ -704,6 +750,7 @@ if _t.TYPE_CHECKING:
     from .backup_origin import BackupOrigin, BackupOriginLiteral
     from .backup_placement import BackupPlacement, BackupPlacementLiteral
     from .backup_policy import BackupPolicy, BackupPolicyLiteral
+    from .backup_state import BackupState, BackupStateLiteral
     from .backup_target_crd_spec_response import BackupTargetCrdSpecResponse
     from .backup_target_instance import (
         BackupTargetInstance,
@@ -734,7 +781,10 @@ if _t.TYPE_CHECKING:
     from .bifrost_timeseries_response import BifrostTimeseriesResponse
     from .bifrost_top_response import BifrostTopResponse
     from .bifrost_top_row_dto import BifrostTopRowDto
+    from .blocker import Blocker
+    from .bounce_code import BounceCode, BounceCodeLiteral
     from .branch_list import BranchList
+    from .branding_spec import BrandingSpec, BrandingSpecParam
     from .bucket_archive_operation import BucketArchiveOperation
     from .bucket_created_log import BucketCreatedLog
     from .bucket_credentials import BucketCredentials
@@ -755,6 +805,7 @@ if _t.TYPE_CHECKING:
         BucketOptionUnavailable,
         BucketOptionUnavailableLiteral,
     )
+    from .bucket_ref_input import BucketRefInput, BucketRefInputParam
     from .bucket_ref_spec_response import BucketRefSpecResponse
     from .bucket_tag_input import BucketTagInput, BucketTagInputParam
     from .bucket_tags_view import BucketTagsView
@@ -774,8 +825,23 @@ if _t.TYPE_CHECKING:
     from .budget_author import BudgetAuthor, BudgetAuthorLiteral
     from .budget_window import BudgetWindow, BudgetWindowLiteral
     from .budgets_overview import BudgetsOverview
+    from .build_detail import BuildDetail
+    from .build_log_view import BuildLogView
+    from .build_request import BuildRequest, BuildRequestParam
+    from .build_started import BuildStarted
+    from .build_status import BuildStatus, BuildStatusLiteral
+    from .build_step import BuildStep, BuildStepLiteral
+    from .build_test import BuildTest
+    from .build_test_state import BuildTestState, BuildTestStateLiteral
+    from .build_view import BuildView
+    from .build_waiting import BuildWaiting
     from .canonical_refs import CanonicalRefs
+    from .capability_view import CapabilityView
     from .capacity_usage_item_response import CapacityUsageItemResponse
+    from .capture_mode import CaptureMode, CaptureModeLiteral
+    from .capture_status import CaptureStatus, CaptureStatusLiteral
+    from .capture_summary import CaptureSummary
+    from .carried_change import CarriedChange
     from .catalog_exposure_response import CatalogExposureResponse
     from .catalog_exposure_table_entry import CatalogExposureTableEntry
     from .catalog_failure_kind import CatalogFailureKind, CatalogFailureKindLiteral
@@ -784,8 +850,18 @@ if _t.TYPE_CHECKING:
     from .catalog_model import CatalogModel
     from .catalog_repository_response import CatalogRepositoryResponse
     from .catalog_response import CatalogResponse
+    from .catalog_settings import CatalogSettings, CatalogSettingsParam
     from .catalogue_mode import CatalogueMode, CatalogueModeLiteral
     from .ceph_zone_response import CephZoneResponse
+    from .change import Change
+    from .change_design_view import ChangeDesignView
+    from .change_event_view import ChangeEventView
+    from .change_kind import ChangeKind, ChangeKindLiteral
+    from .change_line import ChangeLine
+    from .change_ref import ChangeRef
+    from .change_status import ChangeStatus, ChangeStatusLiteral
+    from .change_summary import ChangeSummary
+    from .change_view import ChangeView
     from .changelog_entry_response import ChangelogEntryResponse
     from .channel_body import ChannelBody, ChannelBodyParam
     from .channel_kind import ChannelKind, ChannelKindLiteral
@@ -799,7 +875,15 @@ if _t.TYPE_CHECKING:
     from .check_organization_name_availability_response_data import (
         CheckOrganizationNameAvailabilityResponseData,
     )
+    from .check_plan import CheckPlan
+    from .check_plan_state import CheckPlanState, CheckPlanStateLiteral
+    from .check_result import CheckResult
+    from .check_run import CheckRun
+    from .check_state import CheckState, CheckStateLiteral
+    from .check_step import CheckStep
     from .checkout_request import CheckoutRequest, CheckoutRequestParam
+    from .choice_need import ChoiceNeed
+    from .choose_request import ChooseRequest, ChooseRequestParam
     from .class_source import ClassSource, ClassSourceLiteral
     from .classification_config import ClassificationConfig, ClassificationConfigParam
     from .classification_stats_response import ClassificationStatsResponse
@@ -818,13 +902,18 @@ if _t.TYPE_CHECKING:
     from .code_changed_file import CodeChangedFile
     from .code_changes import CodeChanges
     from .code_command_kind import CodeCommandKind, CodeCommandKindLiteral
+    from .code_commit import CodeCommit
+    from .code_compare import CodeCompare
     from .code_context_usage import CodeContextUsage
     from .code_edit_queued_message_request import (
         CodeEditQueuedMessageRequest,
         CodeEditQueuedMessageRequestParam,
     )
+    from .code_file import CodeFile
+    from .code_file_change import CodeFileChange
     from .code_file_content import CodeFileContent
     from .code_file_entry import CodeFileEntry
+    from .code_file_status import CodeFileStatus, CodeFileStatusLiteral
     from .code_handoff_input import CodeHandoffInput, CodeHandoffInputParam
     from .code_message import CodeMessage
     from .code_message_author import CodeMessageAuthor
@@ -894,6 +983,9 @@ if _t.TYPE_CHECKING:
     from .code_setup_state_dto import CodeSetupStateDto, CodeSetupStateDtoLiteral
     from .code_slash_command import CodeSlashCommand
     from .code_title_source_dto import CodeTitleSourceDto, CodeTitleSourceDtoLiteral
+    from .code_tree import CodeTree
+    from .code_tree_file import CodeTreeFile
+    from .code_unreadable import CodeUnreadable, CodeUnreadableLiteral
     from .code_unregistered_dto import CodeUnregisteredDto
     from .code_unregistered_state import (
         CodeUnregisteredState,
@@ -903,6 +995,8 @@ if _t.TYPE_CHECKING:
     from .code_visibility_dto import CodeVisibilityDto, CodeVisibilityDtoLiteral
     from .collector_state import CollectorState, CollectorStateLiteral
     from .collector_status import CollectorStatus
+    from .comment_request import CommentRequest, CommentRequestParam
+    from .commit_range import CommitRange
     from .commit_request import CommitRequest, CommitRequestParam
     from .commit_response import CommitResponse
     from .comparator import Comparator, ComparatorLiteral
@@ -915,6 +1009,7 @@ if _t.TYPE_CHECKING:
         CompleteMultipartUploadRequestParam,
     )
     from .completed_part_info import CompletedPartInfo, CompletedPartInfoParam
+    from .component_origin import ComponentOrigin, ComponentOriginLiteral
     from .compute_dock_crd_partition import ComputeDockCrdPartition
     from .compute_dock_crd_spec_response import ComputeDockCrdSpecResponse
     from .compute_dock_partition_status import ComputeDockPartitionStatus
@@ -935,7 +1030,10 @@ if _t.TYPE_CHECKING:
     from .confidence_assessment import ConfidenceAssessment
     from .config_applied_state import ConfigAppliedState, ConfigAppliedStateLiteral
     from .config_applied_view import ConfigAppliedView
+    from .config_key_view import ConfigKeyView
     from .configuration_model import ConfigurationModel, ConfigurationModelLiteral
+    from .confirm_request import ConfirmRequest, ConfirmRequestParam
+    from .connection_preset import ConnectionPreset, ConnectionPresetLiteral
     from .connector_descriptor_response import ConnectorDescriptorResponse
     from .console_authz_decision_log import ConsoleAuthzDecisionLog
     from .console_config_feature_flag import (
@@ -948,6 +1046,7 @@ if _t.TYPE_CHECKING:
         ContainerAppArgocdState,
         ContainerAppArgocdStateLiteral,
     )
+    from .container_app_auth_status import ContainerAppAuthStatus
     from .container_app_crd_spec_response import ContainerAppCrdSpecResponse
     from .container_app_image_synced_log import ContainerAppImageSyncedLog
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
@@ -1006,9 +1105,12 @@ if _t.TYPE_CHECKING:
     from .copy_source_config import CopySourceConfig, CopySourceConfigParam
     from .count_ref_request import CountRefRequest, CountRefRequestParam
     from .count_secrets_response import CountSecretsResponse
+    from .coverage import Coverage
     from .coverage_attempt import CoverageAttempt
     from .coverage_status import CoverageStatus, CoverageStatusLiteral
     from .coverage_unit import CoverageUnit
+    from .crawl_state import CrawlState
+    from .crawl_state_kind import CrawlStateKind, CrawlStateKindLiteral
     from .crd_owner import CrdOwner
     from .crd_owner_gitops_variant import CrdOwnerGitopsVariant
     from .crd_owner_pipeline_variant import CrdOwnerPipelineVariant
@@ -1042,6 +1144,7 @@ if _t.TYPE_CHECKING:
         CreateBackupTargetCrdRequestBody,
         CreateBackupTargetCrdRequestBodyParam,
     )
+    from .create_change_request import CreateChangeRequest, CreateChangeRequestParam
     from .create_code_session_request import (
         CreateCodeSessionRequest,
         CreateCodeSessionRequestParam,
@@ -1205,6 +1308,7 @@ if _t.TYPE_CHECKING:
         CreateNextflowCrdRequestBody,
         CreateNextflowCrdRequestBodyParam,
     )
+    from .create_node_request import CreateNodeRequest, CreateNodeRequestParam
     from .create_object_type_request import (
         CreateObjectTypeRequest,
         CreateObjectTypeRequestParam,
@@ -1296,6 +1400,7 @@ if _t.TYPE_CHECKING:
         CreateRegistryProxyRequestBody,
         CreateRegistryProxyRequestBodyParam,
     )
+    from .create_release_request import CreateReleaseRequest, CreateReleaseRequestParam
     from .create_role_request_body import (
         CreateRoleRequestBody,
         CreateRoleRequestBodyParam,
@@ -1334,6 +1439,7 @@ if _t.TYPE_CHECKING:
         CreateSkillRegistryRequestParam,
     )
     from .create_skill_request import CreateSkillRequest, CreateSkillRequestParam
+    from .create_stream_request import CreateStreamRequest, CreateStreamRequestParam
     from .create_support_message_request import (
         CreateSupportMessageRequest,
         CreateSupportMessageRequestParam,
@@ -1348,6 +1454,14 @@ if _t.TYPE_CHECKING:
     )
     from .create_trino_pipeline_request import CreateTrinoPipelineRequest
     from .create_user import CreateUser, CreateUserParam
+    from .create_user_pool_client_request import (
+        CreateUserPoolClientRequest,
+        CreateUserPoolClientRequestParam,
+    )
+    from .create_user_pool_request import (
+        CreateUserPoolRequest,
+        CreateUserPoolRequestParam,
+    )
     from .create_virtual_machine_crd_request_body import (
         CreateVirtualMachineCrdRequestBody,
         CreateVirtualMachineCrdRequestBodyParam,
@@ -1381,8 +1495,15 @@ if _t.TYPE_CHECKING:
     from .credit_budgets_response import CreditBudgetsResponse
     from .credit_ledger_line import CreditLedgerLine
     from .credit_ledger_response import CreditLedgerResponse
+    from .credit_ledger_sort import CreditLedgerSort, CreditLedgerSortLiteral
     from .credit_spend_by_model import CreditSpendByModel
     from .credit_spend_by_model_response import CreditSpendByModelResponse
+    from .cron_concurrency_policy import (
+        CronConcurrencyPolicy,
+        CronConcurrencyPolicyLiteral,
+    )
+    from .cron_job_input import CronJobInput, CronJobInputParam
+    from .cron_job_response import CronJobResponse
     from .custom_domain_availability_response import CustomDomainAvailabilityResponse
     from .custom_domain_dns_record import CustomDomainDnsRecord
     from .custom_domain_holder import CustomDomainHolder
@@ -1403,6 +1524,11 @@ if _t.TYPE_CHECKING:
     )
     from .custom_metrics_query_response import CustomMetricsQueryResponse
     from .custom_resource_input import CustomResourceInput, CustomResourceInputParam
+    from .customer_organization import CustomerOrganization
+    from .customer_organization_update import (
+        CustomerOrganizationUpdate,
+        CustomerOrganizationUpdateParam,
+    )
     from .cut_owner import CutOwner, CutOwnerLiteral
     from .cve_action import CveAction, CveActionLiteral
     from .cve_enforcement import CveEnforcement
@@ -1417,7 +1543,9 @@ if _t.TYPE_CHECKING:
     from .dashboard_version_summary import DashboardVersionSummary
     from .dashboard_widget import DashboardWidget, DashboardWidgetParam
     from .data_access_baseline import DataAccessBaseline, DataAccessBaselineLiteral
+    from .data_change import DataChange, DataChangeParam
     from .data_container_overview import DataContainerOverview
+    from .data_deletion_gate import DataDeletionGate
     from .data_dock import DataDock
     from .data_dock_catalog_info import DataDockCatalogInfo
     from .data_dock_catalog_kind import DataDockCatalogKind, DataDockCatalogKindLiteral
@@ -1444,25 +1572,34 @@ if _t.TYPE_CHECKING:
     from .data_dock_security_settings_response import DataDockSecuritySettingsResponse
     from .data_dock_status import DataDockStatus, DataDockStatusLiteral
     from .data_dock_type import DataDockType, DataDockTypeLiteral
+    from .data_note import DataNote
+    from .data_note_code import DataNoteCode, DataNoteCodeLiteral
+    from .data_op import DataOp, DataOpLiteral
     from .data_verb import DataVerb, DataVerbLiteral
     from .data_verb_decision import DataVerbDecision
+    from .database_engine import DatabaseEngine, DatabaseEngineLiteral
+    from .db_column import DbColumn
+    from .db_table import DbTable
     from .decide_access_request_body import (
         DecideAccessRequestBody,
         DecideAccessRequestBodyParam,
     )
     from .decide_sensitivity import DecideSensitivity, DecideSensitivityParam
     from .decide_step_config import DecideStepConfig, DecideStepConfigParam
+    from .decision import Decision
     from .decision_runner import DecisionRunner, DecisionRunnerLiteral
     from .decision_serving_config import (
         DecisionServingConfig,
         DecisionServingConfigParam,
     )
+    from .decision_status import DecisionStatus, DecisionStatusLiteral
     from .decision_surface import DecisionSurface, DecisionSurfaceLiteral
     from .declared_by import DeclaredBy
     from .declared_extension import DeclaredExtension
     from .declared_kind import DeclaredKind, DeclaredKindLiteral
     from .declared_link import DeclaredLink
     from .declared_network import DeclaredNetwork
+    from .decommission_view import DecommissionView
     from .deduping_strategy import DedupingStrategy, DedupingStrategyParam
     from .default_retention_input import (
         DefaultRetentionInput,
@@ -1473,6 +1610,38 @@ if _t.TYPE_CHECKING:
     from .delete_preview_downstream import DeletePreviewDownstream
     from .delete_preview_response import DeletePreviewResponse
     from .delete_warning import DeleteWarning
+    from .delta_op import DeltaOp, DeltaOpLiteral
+    from .deployment_event import DeploymentEvent
+    from .deployment_place import DeploymentPlace, DeploymentPlaceLiteral
+    from .describe_area import DescribeArea, DescribeAreaLiteral
+    from .describe_counts import DescribeCounts
+    from .describe_origin import DescribeOrigin
+    from .describe_proposal import DescribeProposal
+    from .describe_proposal_interface_variant import DescribeProposalInterfaceVariant
+    from .describe_proposal_item_variant import DescribeProposalItemVariant
+    from .describe_proposal_part_variant import DescribeProposalPartVariant
+    from .describe_request import DescribeRequest, DescribeRequestParam
+    from .describe_row import DescribeRow
+    from .describe_started import DescribeStarted
+    from .describe_view import DescribeView
+    from .design_build import DesignBuild
+    from .design_check import DesignCheck
+    from .design_component import DesignComponent
+    from .design_diff_row import DesignDiffRow
+    from .design_feature import DesignFeature
+    from .design_finding import DesignFinding
+    from .design_render import DesignRender
+    from .design_role import DesignRole
+    from .design_screen import DesignScreen
+    from .design_screen_ref import DesignScreenRef
+    from .design_side import DesignSide
+    from .design_source import DesignSource
+    from .design_source_option import DesignSourceOption
+    from .design_state import DesignState
+    from .design_system_fact import DesignSystemFact
+    from .design_upgrade import DesignUpgrade
+    from .design_upgrade_request import DesignUpgradeRequest, DesignUpgradeRequestParam
+    from .design_view import DesignView
     from .destination_config import DestinationConfig, DestinationConfigParam
     from .detach_image_source_request import (
         DetachImageSourceRequest,
@@ -1487,6 +1656,10 @@ if _t.TYPE_CHECKING:
     from .dev_workstation_setup_report_response import DevWorkstationSetupReportResponse
     from .dev_workstation_status_response import DevWorkstationStatusResponse
     from .dev_workstation_transcript_entry import DevWorkstationTranscriptEntry
+    from .diff_hunk import DiffHunk
+    from .diff_line import DiffLine
+    from .diff_line_kind import DiffLineKind, DiffLineKindLiteral
+    from .diff_status import DiffStatus, DiffStatusLiteral
     from .digest_signature import DigestSignature
     from .digest_signatures_request import (
         DigestSignaturesRequest,
@@ -1499,6 +1672,10 @@ if _t.TYPE_CHECKING:
     )
     from .direct_access_change_page import DirectAccessChangePage
     from .direct_access_change_response import DirectAccessChangeResponse
+    from .direct_access_change_sort import (
+        DirectAccessChangeSort,
+        DirectAccessChangeSortLiteral,
+    )
     from .direct_access_changed_log import DirectAccessChangedLog
     from .direct_change_text import DirectChangeText
     from .discard_request import DiscardRequest, DiscardRequestParam
@@ -1511,6 +1688,34 @@ if _t.TYPE_CHECKING:
     )
     from .downgrade_offer import DowngradeOffer
     from .download_service_account_response import DownloadServiceAccountResponse
+    from .draft_answer import DraftAnswer, DraftAnswerParam
+    from .draft_capability import DraftCapability, DraftCapabilityParam
+    from .draft_event import DraftEvent
+    from .draft_event_capability_variant import DraftEventCapabilityVariant
+    from .draft_event_done_variant import DraftEventDoneVariant
+    from .draft_event_entity_variant import DraftEventEntityVariant
+    from .draft_event_error_variant import DraftEventErrorVariant
+    from .draft_event_field_variant import DraftEventFieldVariant
+    from .draft_event_hook_variant import DraftEventHookVariant
+    from .draft_event_item_variant import DraftEventItemVariant
+    from .draft_event_journey_variant import DraftEventJourneyVariant
+    from .draft_event_question_variant import DraftEventQuestionVariant
+    from .draft_event_role_variant import DraftEventRoleVariant
+    from .draft_event_screen_variant import DraftEventScreenVariant
+    from .draft_event_state_machine_variant import DraftEventStateMachineVariant
+    from .draft_event_task_variant import DraftEventTaskVariant
+    from .draft_event_term_variant import DraftEventTermVariant
+    from .draft_event_version_variant import DraftEventVersionVariant
+    from .draft_focus import DraftFocus, DraftFocusParam
+    from .draft_preview import DraftPreview
+    from .draft_preview_view import DraftPreviewView
+    from .draft_question_request import DraftQuestionRequest, DraftQuestionRequestParam
+    from .draft_reply import DraftReply
+    from .draft_request import DraftRequest, DraftRequestParam
+    from .draft_spec import DraftSpec, DraftSpecParam
+    from .draft_version import DraftVersion, DraftVersionParam
+    from .drop_describe_request import DropDescribeRequest, DropDescribeRequestParam
+    from .drop_proposal_request import DropProposalRequest, DropProposalRequestParam
     from .drop_reason_count import DropReasonCount
     from .duplicate_dashboard_request import (
         DuplicateDashboardRequest,
@@ -1522,12 +1727,19 @@ if _t.TYPE_CHECKING:
         DynamicLabelPlaceholderParam,
     )
     from .earlier_recovery_window import EarlierRecoveryWindow
+    from .edge import Edge
     from .edge_action_body import EdgeActionBody, EdgeActionBodyParam
     from .edge_action_response import EdgeActionResponse
     from .edge_class import EdgeClass, EdgeClassLiteral
     from .edge_cut import EdgeCut
     from .edge_link import EdgeLink
+    from .edge_spec import EdgeSpec
     from .edge_traffic_response import EdgeTrafficResponse
+    from .edge_type import EdgeType, EdgeTypeLiteral
+    from .edit_kind import EditKind, EditKindLiteral
+    from .edit_op import EditOp, EditOpLiteral
+    from .edit_plan_request import EditPlanRequest, EditPlanRequestParam
+    from .edited_proposal import EditedProposal, EditedProposalParam
     from .effect import Effect, EffectLiteral
     from .effective_data_access_response import EffectiveDataAccessResponse
     from .effective_security_settings_response import EffectiveSecuritySettingsResponse
@@ -1552,6 +1764,7 @@ if _t.TYPE_CHECKING:
     from .ending_access_ref import EndingAccessRef
     from .enforcement_status import EnforcementStatus, EnforcementStatusLiteral
     from .engine import Engine, EngineLiteral
+    from .entity import Entity, EntityParam
     from .env_var_input import EnvVarInput, EnvVarInputParam
     from .env_var_spec_response import EnvVarSpecResponse
     from .environment_classification import (
@@ -1564,18 +1777,37 @@ if _t.TYPE_CHECKING:
         EnvironmentGovernance,
         EnvironmentGovernanceParam,
     )
+    from .environment_harbor import EnvironmentHarbor
+    from .environment_kind import EnvironmentKind, EnvironmentKindLiteral
     from .environment_label import EnvironmentLabel, EnvironmentLabelLiteral
     from .environment_map_node import EnvironmentMapNode
     from .environment_map_response import EnvironmentMapResponse
     from .environment_ref import EnvironmentRef
+    from .environment_view import EnvironmentView
+    from .evaluate_rules_request import EvaluateRulesRequest, EvaluateRulesRequestParam
+    from .evaluate_rules_request_change_variant import (
+        EvaluateRulesRequestChangeVariant,
+        EvaluateRulesRequestChangeVariantParam,
+    )
+    from .evaluate_rules_request_draft_variant import (
+        EvaluateRulesRequestDraftVariant,
+        EvaluateRulesRequestDraftVariantParam,
+    )
+    from .event_agent import EventAgent, EventAgentLiteral
     from .evidence import Evidence
     from .evidence_item import EvidenceItem
     from .evidence_link import EvidenceLink
     from .evidence_link_kind import EvidenceLinkKind, EvidenceLinkKindLiteral
+    from .example import Example, ExampleParam
+    from .example_check import ExampleCheck
+    from .example_evidence import ExampleEvidence, ExampleEvidenceLiteral
+    from .example_state import ExampleState
+    from .example_test import ExampleTest
     from .excluded_block import ExcludedBlock
     from .execute_action_request import ExecuteActionRequest, ExecuteActionRequestParam
     from .execute_request import ExecuteRequest, ExecuteRequestParam
     from .execution import Execution
+    from .executor_kind import ExecutorKind, ExecutorKindLiteral
     from .explain_access_body import ExplainAccessBody, ExplainAccessBodyParam
     from .explain_reason import ExplainReason, ExplainReasonLiteral
     from .exposed_table_ref import ExposedTableRef, ExposedTableRefParam
@@ -1586,7 +1818,11 @@ if _t.TYPE_CHECKING:
     from .extension_phase import ExtensionPhase, ExtensionPhaseLiteral
     from .extension_request_item import ExtensionRequestItem, ExtensionRequestItemParam
     from .extension_status import ExtensionStatus
+    from .external_egress_path_response import ExternalEgressPathResponse
     from .external_s3_bucket import ExternalS3Bucket, ExternalS3BucketParam
+    from .fact_held import FactHeld
+    from .fact_origin import FactOrigin
+    from .fact_source import FactSource, FactSourceLiteral
     from .faker_field_type import FakerFieldType
     from .faker_schema_overview import FakerSchemaOverview
     from .faker_table_field_options import (
@@ -1596,8 +1832,13 @@ if _t.TYPE_CHECKING:
     from .faker_table_fields import FakerTableFields, FakerTableFieldsParam
     from .faker_table_overview import FakerTableOverview
     from .faker_table_template import FakerTableTemplate
+    from .feature_ref import FeatureRef
     from .feature_request import FeatureRequest, FeatureRequestParam
+    from .field import Field, FieldParam
+    from .field_kind import FieldKind, FieldKindLiteral
+    from .file_column import FileColumn, FileColumnParam
     from .file_content import FileContent
+    from .file_diff import FileDiff
     from .file_import_result import FileImportResult
     from .file_mount_input import FileMountInput, FileMountInputParam
     from .file_mount_response import FileMountResponse
@@ -1642,7 +1883,10 @@ if _t.TYPE_CHECKING:
         FileSorterSourceConfigHarborBucketVariant,
         FileSorterSourceConfigHarborBucketVariantParam,
     )
+    from .file_summary import FileSummary, FileSummaryParam
+    from .final_backup_view import FinalBackupView
     from .finding import Finding
+    from .finding_box import FindingBox
     from .finding_filter import FindingFilter, FindingFilterParam
     from .fix_target import FixTarget, FixTargetLiteral
     from .fixable_counts import FixableCounts
@@ -1652,6 +1896,14 @@ if _t.TYPE_CHECKING:
         FollowUpLogInvestigationRequest,
         FollowUpLogInvestigationRequestParam,
     )
+    from .foreign_airflow_connection_response import ForeignAirflowConnectionResponse
+    from .foreign_airflow_connections_response import ForeignAirflowConnectionsResponse
+    from .foreign_connection_reachability import (
+        ForeignConnectionReachability,
+        ForeignConnectionReachabilityLiteral,
+    )
+    from .forge_access import ForgeAccess
+    from .forge_access_request import ForgeAccessRequest, ForgeAccessRequestParam
     from .forge_alignment_response import ForgeAlignmentResponse
     from .forgejo_repo_entry import ForgejoRepoEntry
     from .forgejo_runner_response import ForgejoRunnerResponse
@@ -1660,6 +1912,7 @@ if _t.TYPE_CHECKING:
         ForkCodeSessionRequest,
         ForkCodeSessionRequestParam,
     )
+    from .functional_spec import FunctionalSpec
     from .g_drive_extraction_config import (
         GDriveExtractionConfig,
         GDriveExtractionConfigParam,
@@ -1669,11 +1922,15 @@ if _t.TYPE_CHECKING:
         GDriveExtractionTypeLiteral,
     )
     from .g_drive_source_config import GDriveSourceConfig, GDriveSourceConfigParam
+    from .gate_approver import GateApprover
+    from .gate_item import GateItem
     from .gc_status_response import GcStatusResponse
     from .generate_ontology_request import (
         GenerateOntologyRequest,
         GenerateOntologyRequestParam,
     )
+    from .generate_plan_request import GeneratePlanRequest, GeneratePlanRequestParam
+    from .generated_file import GeneratedFile
     from .get_console_config_response import GetConsoleConfigResponse
     from .get_faker_field_types_response import GetFakerFieldTypesResponse
     from .get_faker_schema_response import GetFakerSchemaResponse
@@ -1818,6 +2075,8 @@ if _t.TYPE_CHECKING:
     from .hf_volume_phase import HfVolumePhase, HfVolumePhaseLiteral
     from .histogram_bucket_dto import HistogramBucketDto
     from .holders_summary import HoldersSummary
+    from .home import Home
+    from .hook import Hook, HookParam
     from .iceberg_column_definition import (
         IcebergColumnDefinition,
         IcebergColumnDefinitionParam,
@@ -1859,6 +2118,7 @@ if _t.TYPE_CHECKING:
         ImportSamlMetadataRequestParam,
     )
     from .imported_column import ImportedColumn
+    from .in_use_version import InUseVersion
     from .inbound_email_destination_config import (
         InboundEmailDestinationConfig,
         InboundEmailDestinationConfigParam,
@@ -1891,17 +2151,50 @@ if _t.TYPE_CHECKING:
         InboundEmailSourceConfigImapVariant,
         InboundEmailSourceConfigImapVariantParam,
     )
+    from .inbox import Inbox
+    from .inbox_approval import InboxApproval
+    from .inbox_change import InboxChange
+    from .inbox_item import InboxItem
+    from .inbox_kind import InboxKind, InboxKindLiteral
+    from .inbox_unread import InboxUnread
+    from .inference_provider import InferenceProvider, InferenceProviderLiteral
+    from .infra_spec import InfraSpec
     from .init_container_input import InitContainerInput, InitContainerInputParam
     from .init_container_response import InitContainerResponse
     from .install_media import InstallMedia, InstallMediaLiteral
     from .instance_page import InstancePage
     from .instance_usage_dto import InstanceUsageDto
+    from .instruct_request import InstructRequest, InstructRequestParam
+    from .instruct_scope import InstructScope, InstructScopeLiteral
+    from .instruct_target import InstructTarget, InstructTargetParam
+    from .instruction_build import InstructionBuild
+    from .instruction_choice import InstructionChoice
+    from .instruction_entry import InstructionEntry
+    from .instruction_file import InstructionFile
+    from .instruction_file_status import (
+        InstructionFileStatus,
+        InstructionFileStatusLiteral,
+    )
+    from .instruction_kind import InstructionKind, InstructionKindLiteral
+    from .instruction_outcome import InstructionOutcome, InstructionOutcomeLiteral
+    from .instruction_refusal import InstructionRefusal
+    from .instruction_result import InstructionResult
+    from .instruction_row_state import InstructionRowState, InstructionRowStateLiteral
+    from .instruction_run import InstructionRun
+    from .instruction_state import InstructionState, InstructionStateLiteral
+    from .instruction_view import InstructionView
+    from .intake_format import IntakeFormat, IntakeFormatLiteral
+    from .interface import Interface
     from .internet_exposure_state import (
         InternetExposureState,
         InternetExposureStateLiteral,
     )
     from .invalidated_approval_view import InvalidatedApprovalView
     from .invalidation_reason import InvalidationReason, InvalidationReasonLiteral
+    from .invariant_finding import InvariantFinding
+    from .invariant_id import InvariantId, InvariantIdLiteral
+    from .invariant_result import InvariantResult
+    from .invariant_status import InvariantStatus, InvariantStatusLiteral
     from .inventory_counts import InventoryCounts
     from .inventory_filter import InventoryFilter, InventoryFilterLiteral
     from .investigation_confidence import (
@@ -1926,6 +2219,8 @@ if _t.TYPE_CHECKING:
         InvestigationSubjectOrganizationVariantParam,
     )
     from .investigation_subject_view import InvestigationSubjectView
+    from .invitation import Invitation
+    from .invitation_create import InvitationCreate, InvitationCreateParam
     from .invitation_delivery import InvitationDelivery, InvitationDeliveryLiteral
     from .invitation_email_status import (
         InvitationEmailStatus,
@@ -1943,11 +2238,25 @@ if _t.TYPE_CHECKING:
     from .issued_invitation import IssuedInvitation
     from .issued_s3_key import IssuedS3Key
     from .issued_scoped_s3_key import IssuedScopedS3Key
+    from .item_counts import ItemCounts
+    from .item_delta import ItemDelta
+    from .item_edit import ItemEdit, ItemEditParam
+    from .item_kind import ItemKind, ItemKindLiteral
+    from .item_origin import ItemOrigin
+    from .item_record import ItemRecord
+    from .item_step import ItemStep
+    from .item_test_state import ItemTestState
+    from .journey import Journey, JourneyParam
+    from .journey_step import JourneyStep, JourneyStepParam
+    from .journey_step_ref import JourneyStepRef
     from .kafka_consumer_group import KafkaConsumerGroup
     from .kafka_hf_service_response import KafkaHfServiceResponse
     from .kafka_hf_topic_response import KafkaHfTopicResponse
     from .kafka_metadata import KafkaMetadata
     from .kafka_topic_info import KafkaTopicInfo
+    from .keep_describe_request import KeepDescribeRequest, KeepDescribeRequestParam
+    from .keep_proposal_request import KeepProposalRequest, KeepProposalRequestParam
+    from .kept_edit import KeptEdit, KeptEditParam
     from .kpi_threshold import KpiThreshold, KpiThresholdParam
     from .label import Label
     from .label_type_dynamic_variant import (
@@ -1962,6 +2271,7 @@ if _t.TYPE_CHECKING:
         LaunchNextflowRunRequestBody,
         LaunchNextflowRunRequestBodyParam,
     )
+    from .layer import Layer, LayerLiteral
     from .lifecycle_expiration_input import (
         LifecycleExpirationInput,
         LifecycleExpirationInputParam,
@@ -1979,11 +2289,13 @@ if _t.TYPE_CHECKING:
     )
     from .lift_agent_verdict_body import LiftAgentVerdictBody, LiftAgentVerdictBodyParam
     from .limit_source import LimitSource, LimitSourceLiteral
+    from .line import Line
     from .link_forgejo_credential_request import (
         LinkForgejoCredentialRequest,
         LinkForgejoCredentialRequestParam,
     )
     from .link_forgejo_credential_response import LinkForgejoCredentialResponse
+    from .link_kind import LinkKind, LinkKindLiteral
     from .link_port import LinkPort
     from .link_type import LinkType
     from .list_audit_log_item import ListAuditLogItem
@@ -2057,6 +2369,7 @@ if _t.TYPE_CHECKING:
     )
     from .log_investigation_summary import LogInvestigationSummary
     from .log_level import LogLevel, LogLevelLiteral
+    from .log_section import LogSection
     from .log_source_dto import LogSourceDto
     from .log_stream import LogStream, LogStreamLiteral
     from .log_view import LogView, LogViewParam
@@ -2067,6 +2380,10 @@ if _t.TYPE_CHECKING:
         ManagedPostgresqlBackupCrdResponse,
     )
     from .managed_postgresql_backup_response import ManagedPostgresqlBackupResponse
+    from .managed_postgresql_backup_sort import (
+        ManagedPostgresqlBackupSort,
+        ManagedPostgresqlBackupSortLiteral,
+    )
     from .managed_postgresql_backups_page import ManagedPostgresqlBackupsPage
     from .managed_postgresql_crd_spec_response import ManagedPostgresqlCrdSpecResponse
     from .managed_postgresql_extensions_response import (
@@ -2090,6 +2407,10 @@ if _t.TYPE_CHECKING:
         ManagedPostgresqlImportPhaseLiteral,
     )
     from .managed_postgresql_import_response import ManagedPostgresqlImportResponse
+    from .managed_postgresql_import_sort import (
+        ManagedPostgresqlImportSort,
+        ManagedPostgresqlImportSortLiteral,
+    )
     from .managed_postgresql_import_upload import ManagedPostgresqlImportUpload
     from .managed_postgresql_import_upload_multipart_variant import (
         ManagedPostgresqlImportUploadMultipartVariant,
@@ -2129,6 +2450,8 @@ if _t.TYPE_CHECKING:
     from .mcp_tool_call_log import McpToolCallLog
     from .mcp_tool_call_outcome import McpToolCallOutcome, McpToolCallOutcomeLiteral
     from .medallion_tier import MedallionTier, MedallionTierLiteral
+    from .member_add import MemberAdd, MemberAddParam
+    from .member_roles import MemberRoles, MemberRolesParam
     from .message_attachment import MessageAttachment, MessageAttachmentParam
     from .message_author_kind import MessageAuthorKind, MessageAuthorKindLiteral
     from .message_part import MessagePart
@@ -2147,12 +2470,19 @@ if _t.TYPE_CHECKING:
     from .metric_point_dto import MetricPointDto
     from .metric_series_dto import MetricSeriesDto
     from .metrics_range import MetricsRange, MetricsRangeLiteral
+    from .mfa_mode import MfaMode, MfaModeLiteral
+    from .mfa_spec import MfaSpec, MfaSpecParam
+    from .migration_file import MigrationFile
     from .mirror_body import MirrorBody, MirrorBodyParam
     from .mirror_image_body import MirrorImageBody, MirrorImageBodyParam
     from .mirror_run_response import MirrorRunResponse
     from .mirror_state_response import MirrorStateResponse
     from .model_catalog_response import ModelCatalogResponse
+    from .model_catalog_sort import ModelCatalogSort, ModelCatalogSortLiteral
+    from .model_check import ModelCheck
+    from .model_check_status import ModelCheckStatus, ModelCheckStatusLiteral
     from .model_config import ModelConfig
+    from .model_fact import ModelFact
     from .model_option import ModelOption
     from .model_owner import ModelOwner, ModelOwnerLiteral
     from .model_protocol import ModelProtocol, ModelProtocolLiteral
@@ -2173,6 +2503,9 @@ if _t.TYPE_CHECKING:
         NarrowAccessRequestBody,
         NarrowAccessRequestBodyParam,
     )
+    from .need import Need, NeedParam
+    from .needed_approval import NeededApproval
+    from .needs_choice import NeedsChoice
     from .network_condition import NetworkCondition, NetworkConditionLiteral
     from .network_direction import NetworkDirection, NetworkDirectionLiteral
     from .network_edge import NetworkEdge
@@ -2186,9 +2519,12 @@ if _t.TYPE_CHECKING:
     from .network_node_kind import NetworkNodeKind, NetworkNodeKindLiteral
     from .network_protocol import NetworkProtocol, NetworkProtocolLiteral
     from .network_verdict import NetworkVerdict, NetworkVerdictLiteral
+    from .new_owner_team import NewOwnerTeam, NewOwnerTeamParam
     from .next_action import NextAction
     from .next_action_keep_digging_variant import NextActionKeepDiggingVariant
     from .next_action_widen_window_variant import NextActionWidenWindowVariant
+    from .next_step import NextStep, NextStepLiteral
+    from .next_version import NextVersion, NextVersionParam
     from .nextflow_crd_response import NextflowCrdResponse
     from .nextflow_crd_status_response import NextflowCrdStatusResponse
     from .nextflow_defaults_response import NextflowDefaultsResponse
@@ -2213,6 +2549,9 @@ if _t.TYPE_CHECKING:
         NextflowTaskQuotaRequest,
         NextflowTaskQuotaRequestParam,
     )
+    from .node import Node
+    from .node_kind import NodeKind, NodeKindLiteral
+    from .node_seed import NodeSeed, NodeSeedParam
     from .node_tier import NodeTier, NodeTierLiteral
     from .noncurrent_version_expiration_input import (
         NoncurrentVersionExpirationInput,
@@ -2223,6 +2562,7 @@ if _t.TYPE_CHECKING:
         NoncurrentVersionTransitionInputParam,
     )
     from .normalized_message import NormalizedMessage
+    from .note_source import NoteSource, NoteSourceLiteral
     from .notification_channel_dto import NotificationChannelDto
     from .noul_criteria import NoulCriteria, NoulCriteriaParam
     from .object_delete_failure import ObjectDeleteFailure
@@ -2234,6 +2574,8 @@ if _t.TYPE_CHECKING:
     from .object_storage_usage_collected_log import ObjectStorageUsageCollectedLog
     from .object_type import ObjectType
     from .object_type_with_properties import ObjectTypeWithProperties
+    from .observation import Observation
+    from .observation_state import ObservationState, ObservationStateLiteral
     from .observed_flow import ObservedFlow
     from .observed_flows import ObservedFlows
     from .oci_registry_auth import OciRegistryAuth
@@ -2250,6 +2592,8 @@ if _t.TYPE_CHECKING:
     from .off_peak_mode import OffPeakMode, OffPeakModeLiteral
     from .off_peak_state import OffPeakState
     from .off_peak_window import OffPeakWindow
+    from .offered_model_view import OfferedModelView
+    from .oidc_client_kind import OidcClientKind, OidcClientKindLiteral
     from .ontology_proposal import OntologyProposal, OntologyProposalParam
     from .opa_decision_log import OpaDecisionLog
     from .open_data_catalog_response import OpenDataCatalogResponse
@@ -2274,15 +2618,37 @@ if _t.TYPE_CHECKING:
     from .org_storage_view import OrgStorageView
     from .org_user_attributes_response import OrgUserAttributesResponse
     from .org_workload_scan_settings_response import OrgWorkloadScanSettingsResponse
+    from .organization_connection import OrganizationConnection
+    from .organization_connection_spec import (
+        OrganizationConnectionSpec,
+        OrganizationConnectionSpecParam,
+    )
+    from .organization_create import OrganizationCreate, OrganizationCreateParam
+    from .organization_domain import OrganizationDomain
     from .organization_invitation import OrganizationInvitation
     from .organization_overview_response import OrganizationOverviewResponse
+    from .organization_policies import OrganizationPolicies, OrganizationPoliciesParam
     from .organization_policy import OrganizationPolicy
     from .organization_quota_response import OrganizationQuotaResponse
     from .organization_workload_view import OrganizationWorkloadView
+    from .organizations_spec import OrganizationsSpec, OrganizationsSpecParam
+    from .origin_source import OriginSource, OriginSourceLiteral
+    from .outcome import Outcome, OutcomeLiteral
     from .own_usage_cell import OwnUsageCell
+    from .page_customer_organization import PageCustomerOrganization
+    from .page_customer_organization_items_item import PageCustomerOrganizationItemsItem
+    from .page_member import PageMember
+    from .page_member_items_item import PageMemberItemsItem
+    from .page_pool_user import PagePoolUser
+    from .page_pool_user_items_item import PagePoolUserItemsItem
+    from .page_render import PageRender
     from .panel_kind import PanelKind, PanelKindLiteral
+    from .part_decl import PartDecl
+    from .part_kind import PartKind, PartKindLiteral
     from .part_status import PartStatus, PartStatusLiteral
+    from .part_view import PartView
     from .partition_input import PartitionInput, PartitionInputParam
+    from .password_policy_spec import PasswordPolicySpec, PasswordPolicySpecParam
     from .patch_airflow_connection_request import (
         PatchAirflowConnectionRequest,
         PatchAirflowConnectionRequestParam,
@@ -2384,12 +2750,19 @@ if _t.TYPE_CHECKING:
         PermissionTargetRoleVariant,
         PermissionTargetRoleVariantParam,
     )
+    from .persistence import Persistence
     from .persistence_access import PersistenceAccess, PersistenceAccessLiteral
     from .persistence_input import PersistenceInput, PersistenceInputParam
     from .persistence_response import PersistenceResponse
     from .person_name import PersonName
     from .person_ref import PersonRef
+    from .person_role import PersonRole, PersonRoleLiteral
     from .person_view import PersonView
+    from .pin_action import PinAction, PinActionLiteral
+    from .pin_ledger_row import PinLedgerRow
+    from .pin_plan import PinPlan
+    from .pin_request import PinRequest, PinRequestParam
+    from .pinned_release import PinnedRelease
     from .pipeline_detail_field import PipelineDetailField
     from .pipeline_detail_group import PipelineDetailGroup
     from .pipeline_detail_response import PipelineDetailResponse
@@ -2410,6 +2783,7 @@ if _t.TYPE_CHECKING:
     from .pipeline_response_data import PipelineResponseData
     from .pipeline_run import PipelineRun
     from .pipeline_run_status import PipelineRunStatus, PipelineRunStatusLiteral
+    from .pipeline_sort import PipelineSort, PipelineSortLiteral
     from .pipeline_stats import PipelineStats
     from .pipeline_status_filter import (
         PipelineStatusFilter,
@@ -2420,6 +2794,9 @@ if _t.TYPE_CHECKING:
     from .pipelines_page import PipelinesPage
     from .pipelines_stats import PipelinesStats
     from .pitr_request import PitrRequest, PitrRequestParam
+    from .place_app_view import PlaceAppView
+    from .place_model_view import PlaceModelView
+    from .place_resource_view import PlaceResourceView
     from .placement_default_item import PlacementDefaultItem
     from .placement_defaults import PlacementDefaults
     from .placement_edit_dto import PlacementEditDto, PlacementEditDtoParam
@@ -2428,7 +2805,16 @@ if _t.TYPE_CHECKING:
     from .placement_group_option import PlacementGroupOption
     from .placement_product import PlacementProduct, PlacementProductLiteral
     from .placement_source import PlacementSource, PlacementSourceLiteral
+    from .plan_doc import PlanDoc, PlanDocParam
+    from .plan_edge import PlanEdge, PlanEdgeParam
+    from .plan_scope import PlanScope, PlanScopeLiteral
+    from .plan_source import PlanSource, PlanSourceLiteral
+    from .plan_task import PlanTask
+    from .plan_task_doc import PlanTaskDoc, PlanTaskDocParam
+    from .plan_task_status import PlanTaskStatus, PlanTaskStatusLiteral
+    from .plan_view import PlanView
     from .planned_effect import PlannedEffect, PlannedEffectLiteral
+    from .planned_step import PlannedStep
     from .planned_write import PlannedWrite
     from .platform import Platform
     from .platform_admin_action_log import PlatformAdminActionLog
@@ -2444,6 +2830,10 @@ if _t.TYPE_CHECKING:
     from .platform_uplink_event_log import PlatformUplinkEventLog
     from .policy_mode import PolicyMode, PolicyModeLiteral
     from .policy_preset import PolicyPreset, PolicyPresetLiteral
+    from .pool_activity_event import PoolActivityEvent
+    from .pool_connection_spec import PoolConnectionSpec, PoolConnectionSpecParam
+    from .pool_summary import PoolSummary
+    from .pool_user import PoolUser
     from .port_forward_end_reason import (
         PortForwardEndReason,
         PortForwardEndReasonLiteral,
@@ -2455,6 +2845,10 @@ if _t.TYPE_CHECKING:
         PortForwardPrincipalKindLiteral,
     )
     from .port_protocol import PortProtocol, PortProtocolLiteral
+    from .portfolio import Portfolio
+    from .portfolio_app import PortfolioApp
+    from .portfolio_counts import PortfolioCounts
+    from .portfolio_waiting import PortfolioWaiting
     from .post_message_request import PostMessageRequest, PostMessageRequestParam
     from .postgresql_connector_detail import PostgresqlConnectorDetail
     from .pr_checks import PrChecks, PrChecksLiteral
@@ -2479,6 +2873,9 @@ if _t.TYPE_CHECKING:
     from .prepare_managed_postgresql_import_upload_response import (
         PrepareManagedPostgresqlImportUploadResponse,
     )
+    from .preset import Preset, PresetLiteral
+    from .preview_entry import PreviewEntry
+    from .preview_frame_view import PreviewFrameView
     from .preview_image_source_request import (
         PreviewImageSourceRequest,
         PreviewImageSourceRequestParam,
@@ -2488,11 +2885,37 @@ if _t.TYPE_CHECKING:
     from .preview_port import PreviewPort
     from .preview_ports_response import PreviewPortsResponse
     from .preview_posture import PreviewPosture, PreviewPostureLiteral
+    from .preview_power import PreviewPower, PreviewPowerLiteral
+    from .preview_power_view import PreviewPowerView
+    from .preview_state import PreviewState, PreviewStateLiteral
+    from .preview_view import PreviewView
+    from .previews_choice import PreviewsChoice, PreviewsChoiceLiteral
     from .principal_ref import PrincipalRef
     from .principal_usage import PrincipalUsage
     from .principal_usage_time_point import PrincipalUsageTimePoint
     from .prior_status import PriorStatus, PriorStatusLiteral
+    from .product_activity import ProductActivity
+    from .product_draft_slot import ProductDraftSlot
+    from .product_draft_summary import ProductDraftSummary
+    from .product_people import ProductPeople
+    from .product_person import ProductPerson
+    from .product_role import ProductRole, ProductRoleLiteral
+    from .product_spec import ProductSpec
+    from .product_summary import ProductSummary
+    from .product_view import ProductView
+    from .progress_event import ProgressEvent
+    from .progress_event_created_variant import ProgressEventCreatedVariant
+    from .progress_event_done_variant import ProgressEventDoneVariant
+    from .progress_event_failed_variant import ProgressEventFailedVariant
+    from .progress_event_started_variant import ProgressEventStartedVariant
+    from .progress_event_step_variant import ProgressEventStepVariant
+    from .progress_event_steps_variant import ProgressEventStepsVariant
+    from .progress_step import ProgressStep, ProgressStepLiteral
     from .property_definition import PropertyDefinition
+    from .proposal_kind import ProposalKind, ProposalKindLiteral
+    from .proposal_view import ProposalView
+    from .proposed_edit_view import ProposedEditView
+    from .proposed_item_ref import ProposedItemRef
     from .proposed_link_type import ProposedLinkType, ProposedLinkTypeParam
     from .proposed_object_type import ProposedObjectType, ProposedObjectTypeParam
     from .proposed_property import ProposedProperty, ProposedPropertyParam
@@ -2500,12 +2923,14 @@ if _t.TYPE_CHECKING:
     from .public_signup_page_settings import PublicSignupPageSettings
     from .public_signup_size_option import PublicSignupSizeOption
     from .purge_log_investigations_response import PurgeLogInvestigationsResponse
+    from .purpose import Purpose
     from .put_argocd_connection_request import (
         PutArgocdConnectionRequest,
         PutArgocdConnectionRequestParam,
     )
     from .query_history_entry import QueryHistoryEntry
     from .query_history_page import QueryHistoryPage
+    from .query_history_sort import QueryHistorySort, QueryHistorySortLiteral
     from .query_result import QueryResult
     from .query_result_column import QueryResultColumn
     from .query_run import QueryRun
@@ -2526,6 +2951,9 @@ if _t.TYPE_CHECKING:
     from .quota_usage_item_response import QuotaUsageItemResponse
     from .rabbit_mq_plugin import RabbitMqPlugin, RabbitMqPluginLiteral
     from .rate_axis import RateAxis, RateAxisLiteral
+    from .readiness import Readiness
+    from .readiness_fix import ReadinessFix, ReadinessFixLiteral
+    from .readiness_item import ReadinessItem
     from .reasoning_kind import ReasoningKind, ReasoningKindLiteral
     from .red_team_activity_event_response import RedTeamActivityEventResponse
     from .red_team_code_handoff_response import RedTeamCodeHandoffResponse
@@ -2638,16 +3066,27 @@ if _t.TYPE_CHECKING:
         RejectAccessRequestBody,
         RejectAccessRequestBodyParam,
     )
+    from .release_mode import ReleaseMode, ReleaseModeLiteral
+    from .release_notes import ReleaseNotes
+    from .release_ref import ReleaseRef
     from .release_root_disk_request_body import (
         ReleaseRootDiskRequestBody,
         ReleaseRootDiskRequestBodyParam,
     )
     from .release_root_disk_response import ReleaseRootDiskResponse
+    from .release_rules import ReleaseRules
+    from .release_stage import ReleaseStage, ReleaseStageLiteral
+    from .release_status import ReleaseStatus, ReleaseStatusLiteral
+    from .release_summary import ReleaseSummary
+    from .release_view import ReleaseView
     from .remediation import Remediation
+    from .removal import Removal, RemovalLiteral
     from .rename_terminal_request import (
         RenameTerminalRequest,
         RenameTerminalRequestParam,
     )
+    from .render_finding import RenderFinding
+    from .render_status import RenderStatus, RenderStatusLiteral
     from .renew_access_request_body import (
         RenewAccessRequestBody,
         RenewAccessRequestBodyParam,
@@ -2655,6 +3094,10 @@ if _t.TYPE_CHECKING:
     from .replace_workstation_scm_credential_request import (
         ReplaceWorkstationScmCredentialRequest,
         ReplaceWorkstationScmCredentialRequestParam,
+    )
+    from .request_changes_request import (
+        RequestChangesRequest,
+        RequestChangesRequestParam,
     )
     from .request_channel import RequestChannel, RequestChannelLiteral
     from .request_closure import RequestClosure, RequestClosureLiteral
@@ -2689,6 +3132,7 @@ if _t.TYPE_CHECKING:
         RequestPayloadServiceAccountAccessVariantParam,
     )
     from .request_state import RequestState, RequestStateLiteral
+    from .requirements_tally import RequirementsTally
     from .rescan_response import RescanResponse
     from .rescan_scope import RescanScope, RescanScopeLiteral
     from .resolution_source import ResolutionSource, ResolutionSourceLiteral
@@ -2696,11 +3140,22 @@ if _t.TYPE_CHECKING:
         ResolveFailureReason,
         ResolveFailureReasonLiteral,
     )
+    from .resolved_approver import ResolvedApprover
+    from .resolved_approver_catalog_admins_variant import (
+        ResolvedApproverCatalogAdminsVariant,
+    )
+    from .resolved_approver_nobody_variant import ResolvedApproverNobodyVariant
+    from .resolved_approver_team_variant import ResolvedApproverTeamVariant
     from .resolved_grant import ResolvedGrant
     from .resolved_image import ResolvedImage
+    from .resource import Resource, ResourceParam
+    from .resource_change import ResourceChange
     from .resource_denial_count import ResourceDenialCount
+    from .resource_fact import ResourceFact
     from .resource_family import ResourceFamily
     from .resource_kind import ResourceKind, ResourceKindLiteral
+    from .resource_kind_view import ResourceKindView
+    from .resource_kinds_view import ResourceKindsView
     from .resource_logs_response import ResourceLogsResponse
     from .resource_metrics_response import ResourceMetricsResponse
     from .resource_mode import ResourceMode, ResourceModeLiteral
@@ -2722,6 +3177,8 @@ if _t.TYPE_CHECKING:
     from .restriction_evaluation_result import RestrictionEvaluationResult
     from .results_page import ResultsPage
     from .retention_audit import RetentionAudit
+    from .retry_request import RetryRequest, RetryRequestParam
+    from .review_note import ReviewNote
     from .revoke_sessions_response import RevokeSessionsResponse
     from .revoked_s3_key import RevokedS3Key
     from .rightsizing_direction import RightsizingDirection, RightsizingDirectionLiteral
@@ -2733,14 +3190,36 @@ if _t.TYPE_CHECKING:
     from .role_change_request import RoleChangeRequest, RoleChangeRequestParam
     from .role_holders import RoleHolders
     from .role_ref import RoleRef
+    from .row_status import RowStatus, RowStatusLiteral
+    from .rule_action import RuleAction, RuleActionLiteral
     from .rule_conditions import RuleConditions, RuleConditionsParam
+    from .rule_draft import RuleDraft, RuleDraftParam
+    from .rule_gate import RuleGate
+    from .rule_history_entry import RuleHistoryEntry
     from .rule_id import RuleId, RuleIdLiteral
     from .rule_match import RuleMatch
     from .rule_origin import RuleOrigin, RuleOriginLiteral
+    from .rule_ref import RuleRef
+    from .rule_snapshot import RuleSnapshot
     from .rule_summary import RuleSummary
     from .ruled_out import RuledOut
+    from .rules_evaluation import RulesEvaluation
+    from .run_commits import RunCommits
+    from .run_error import RunError
+    from .run_error_code import RunErrorCode, RunErrorCodeLiteral
+    from .run_limits import RunLimits, RunLimitsParam
+    from .run_limits_view import RunLimitsView
     from .run_outcome import RunOutcome, RunOutcomeLiteral
+    from .run_stage import RunStage, RunStageLiteral
+    from .run_stage_entry import RunStageEntry
     from .run_status import RunStatus, RunStatusLiteral
+    from .run_step import RunStep
+    from .run_step_state import RunStepState, RunStepStateLiteral
+    from .run_timeline_build import RunTimelineBuild
+    from .run_timeline_view import RunTimelineView
+    from .run_transcript_view import RunTranscriptView
+    from .run_usage import RunUsage
+    from .run_view import RunView
     from .runner_flavor_catalog_entry import RunnerFlavorCatalogEntry
     from .runner_flavor_catalog_response import RunnerFlavorCatalogResponse
     from .runner_flavor_dto import RunnerFlavorDto, RunnerFlavorDtoParam
@@ -2782,6 +3261,9 @@ if _t.TYPE_CHECKING:
     )
     from .runner_flavor_name import RunnerFlavorName, RunnerFlavorNameLiteral
     from .runner_resources_dto import RunnerResourcesDto
+    from .running_app import RunningApp
+    from .running_volume import RunningVolume
+    from .runtime import Runtime
     from .runtime_alert_priority import (
         RuntimeAlertPriority,
         RuntimeAlertPriorityLiteral,
@@ -2798,6 +3280,11 @@ if _t.TYPE_CHECKING:
     from .saml_metadata import SamlMetadata
     from .saml_name_id_format import SamlNameIdFormat, SamlNameIdFormatLiteral
     from .saml_settings import SamlSettings, SamlSettingsParam
+    from .save_product_draft_request import (
+        SaveProductDraftRequest,
+        SaveProductDraftRequestParam,
+    )
+    from .saved_product_draft import SavedProductDraft
     from .saved_queries_page import SavedQueriesPage
     from .saved_query import SavedQuery
     from .saved_query_sort import SavedQuerySort, SavedQuerySortLiteral
@@ -2829,7 +3316,12 @@ if _t.TYPE_CHECKING:
     from .scope_budget import ScopeBudget
     from .scoped_bucket_request import ScopedBucketRequest, ScopedBucketRequestParam
     from .scored_reason import ScoredReason
+    from .screen import Screen, ScreenParam
+    from .screen_change import ScreenChange
+    from .screen_state import ScreenState, ScreenStateParam
+    from .screen_test import ScreenTest
     from .search_mode import SearchMode, SearchModeLiteral
+    from .secret_environment import SecretEnvironment, SecretEnvironmentLiteral
     from .secret_manager_ref import SecretManagerRef, SecretManagerRefParam
     from .secret_manager_type import SecretManagerType, SecretManagerTypeLiteral
     from .secret_metadata_response import SecretMetadataResponse
@@ -2838,6 +3330,7 @@ if _t.TYPE_CHECKING:
     from .secret_ref_input import SecretRefInput, SecretRefInputParam
     from .secret_ref_spec_response import SecretRefSpecResponse
     from .secret_scope import SecretScope, SecretScopeLiteral
+    from .secret_sort import SecretSort, SecretSortLiteral
     from .secret_type import SecretType, SecretTypeLiteral
     from .secret_value import SecretValue
     from .secret_value_json_variant import SecretValueJsonVariant
@@ -2862,6 +3355,7 @@ if _t.TYPE_CHECKING:
         SecurityResourceTypeLiteral,
     )
     from .security_summary_response import SecuritySummaryResponse
+    from .seed_from import SeedFrom, SeedFromLiteral
     from .selected_log_line import SelectedLogLine, SelectedLogLineParam
     from .self_limit import SelfLimit
     from .self_limit_input import SelfLimitInput, SelfLimitInputParam
@@ -2916,6 +3410,7 @@ if _t.TYPE_CHECKING:
         SetBucketVersioningRequest,
         SetBucketVersioningRequestParam,
     )
+    from .set_draft_request import SetDraftRequest, SetDraftRequestParam
     from .set_harbor_network_isolation_request import (
         SetHarborNetworkIsolationRequest,
         SetHarborNetworkIsolationRequestParam,
@@ -2942,6 +3437,10 @@ if _t.TYPE_CHECKING:
         SetRolePermissionsRequestBody,
         SetRolePermissionsRequestBodyParam,
     )
+    from .set_secret_value_request import (
+        SetSecretValueRequest,
+        SetSecretValueRequestParam,
+    )
     from .set_self_limits_request import SetSelfLimitsRequest, SetSelfLimitsRequestParam
     from .set_service_account_attributes_request import (
         SetServiceAccountAttributesRequest,
@@ -2956,7 +3455,10 @@ if _t.TYPE_CHECKING:
         SetUserAttributesRequest,
         SetUserAttributesRequestParam,
     )
+    from .settings_change import SettingsChange
+    from .settings_history_entry import SettingsHistoryEntry
     from .setup_outcome import SetupOutcome, SetupOutcomeLiteral
+    from .setup_readiness import SetupReadiness
     from .severity import Severity, SeverityLiteral
     from .severity_assessment import SeverityAssessment
     from .sftp_access import SftpAccess, SftpAccessLiteral
@@ -2996,16 +3498,22 @@ if _t.TYPE_CHECKING:
     )
     from .shared_model_response import SharedModelResponse
     from .sheet_preview import SheetPreview
+    from .ship_result import ShipResult
     from .sign_compute_dock_ssh_key_request import (
         SignComputeDockSshKeyRequest,
         SignComputeDockSshKeyRequestParam,
     )
     from .sign_compute_dock_ssh_key_response import SignComputeDockSshKeyResponse
+    from .sign_off_request import SignOffRequest, SignOffRequestParam
+    from .sign_off_view import SignOffView
+    from .sign_up_mode import SignUpMode, SignUpModeLiteral
+    from .sign_up_spec import SignUpSpec, SignUpSpecParam
     from .signal_bindings_dto import SignalBindingsDto
     from .signal_thresholds_dto import SignalThresholdsDto
     from .signup_field_mode import SignupFieldMode, SignupFieldModeLiteral
     from .signup_intended_use_option import SignupIntendedUseOption
     from .signup_requester_kind_option import SignupRequesterKindOption
+    from .skill_file_dto import SkillFileDto, SkillFileDtoParam
     from .skill_registry_catalog_entry import SkillRegistryCatalogEntry
     from .skill_registry_ref_dto import SkillRegistryRefDto, SkillRegistryRefDtoParam
     from .skill_registry_response import SkillRegistryResponse
@@ -3014,12 +3522,19 @@ if _t.TYPE_CHECKING:
         SkillRegistryScopeDtoLiteral,
     )
     from .skill_response import SkillResponse
+    from .skip_reason import SkipReason, SkipReasonLiteral
     from .skipped_preview_port import SkippedPreviewPort
     from .slot_history import SlotHistory
     from .slot_usage import SlotUsage
     from .sort_dir import SortDir, SortDirLiteral
     from .source_sync_event import SourceSyncEvent
     from .source_sync_kind import SourceSyncKind, SourceSyncKindLiteral
+    from .spec import Spec
+    from .spec_edit_request import SpecEditRequest, SpecEditRequestParam
+    from .spec_edit_result import SpecEditResult
+    from .spec_file import SpecFile
+    from .spec_role import SpecRole, SpecRoleParam
+    from .spec_view import SpecView
     from .spend_budget import SpendBudget
     from .spend_window import SpendWindow, SpendWindowLiteral
     from .sponsored_access_removed_log import SponsoredAccessRemovedLog
@@ -3030,6 +3545,7 @@ if _t.TYPE_CHECKING:
     )
     from .sql_copilot_request import SqlCopilotRequest, SqlCopilotRequestParam
     from .sql_copilot_response import SqlCopilotResponse
+    from .start_from import StartFrom, StartFromLiteral
     from .start_health_scan_response import StartHealthScanResponse
     from .start_helm_conversion_run_request import (
         StartHelmConversionRunRequest,
@@ -3039,10 +3555,12 @@ if _t.TYPE_CHECKING:
         StartRedTeamRunRequest,
         StartRedTeamRunRequestParam,
     )
+    from .state_machine import StateMachine, StateMachineParam
     from .steer_log_investigation_request import (
         SteerLogInvestigationRequest,
         SteerLogInvestigationRequestParam,
     )
+    from .stop_cause import StopCause, StopCauseLiteral
     from .storage_limit_cell import StorageLimitCell
     from .storage_limit_matrix import StorageLimitMatrix
     from .storage_limit_scope import StorageLimitScope, StorageLimitScopeLiteral
@@ -3089,13 +3607,30 @@ if _t.TYPE_CHECKING:
         TableHealthFindingKindLiteral,
     )
     from .table_health_severity import TableHealthSeverity, TableHealthSeverityLiteral
+    from .tag_options import TagOptions
     from .tag_report import TagReport
     from .tag_response import TagResponse
     from .tags_response import TagsResponse
     from .target_line import TargetLine
     from .target_summary import TargetSummary
+    from .task_executor import TaskExecutor, TaskExecutorParam
+    from .task_kind import TaskKind, TaskKindLiteral
+    from .team import Team
+    from .technical_spec import TechnicalSpec
+    from .template import Template
+    from .template_bucket import TemplateBucket
+    from .template_database import TemplateDatabase
+    from .template_fact import TemplateFact
     from .template_faker_field import TemplateFakerField
+    from .template_part import TemplatePart
+    from .template_resource import TemplateResource
+    from .template_resource_kind import (
+        TemplateResourceKind,
+        TemplateResourceKindLiteral,
+    )
+    from .template_volume import TemplateVolume
     from .temporary_grant_expired_log import TemporaryGrantExpiredLog
+    from .term import Term, TermParam
     from .test_argocd_connection_request import (
         TestArgocdConnectionRequest,
         TestArgocdConnectionRequestParam,
@@ -3136,23 +3671,36 @@ if _t.TYPE_CHECKING:
         TestS3ConnectionRequestParam,
     )
     from .test_s3_connection_response import TestS3ConnectionResponse
+    from .tested_item import TestedItem
     from .ticket_category import TicketCategory, TicketCategoryLiteral
     from .ticket_priority import TicketPriority, TicketPriorityLiteral
     from .ticket_status import TicketStatus, TicketStatusLiteral
     from .timeseries_metric import TimeseriesMetric, TimeseriesMetricLiteral
     from .tiny_query_limits_response import TinyQueryLimitsResponse
+    from .token_lifetimes_spec import TokenLifetimesSpec, TokenLifetimesSpecParam
     from .tool_error_code import ToolErrorCode, ToolErrorCodeLiteral
     from .tool_name import ToolName, ToolNameLiteral
     from .tool_permission import ToolPermission, ToolPermissionParam
     from .top_dimension import TopDimension, TopDimensionLiteral
+    from .touched import Touched, TouchedParam
+    from .touched_item import TouchedItem, TouchedItemParam
     from .trace_kind import TraceKind, TraceKindLiteral
     from .trace_step import TraceStep
     from .traffic_point import TrafficPoint
     from .traffic_scope import TrafficScope, TrafficScopeLiteral
+    from .transcript_meta import TranscriptMeta
+    from .transcript_part import TranscriptPart
+    from .transcript_part_command_variant import TranscriptPartCommandVariant
+    from .transcript_part_edit_variant import TranscriptPartEditVariant
+    from .transcript_part_message_variant import TranscriptPartMessageVariant
+    from .transcript_part_omitted_variant import TranscriptPartOmittedVariant
+    from .transcript_role import TranscriptRole, TranscriptRoleLiteral
     from .transfer_dashboard_request import (
         TransferDashboardRequest,
         TransferDashboardRequestParam,
     )
+    from .transition import Transition, TransitionParam
+    from .translation_missing import TranslationMissing
     from .trigger_at import TriggerAt, TriggerAtLiteral
     from .trino_catalog import TrinoCatalog
     from .trino_connector_descriptor_response import TrinoConnectorDescriptorResponse
@@ -3170,6 +3718,7 @@ if _t.TYPE_CHECKING:
     from .unified_catalog_response import UnifiedCatalogResponse
     from .unit import Unit, UnitLiteral
     from .untrusted_text import UntrustedText
+    from .unwritten_reason import UnwrittenReason, UnwrittenReasonLiteral
     from .update_account_profile import UpdateAccountProfile, UpdateAccountProfileParam
     from .update_action_type_request import (
         UpdateActionTypeRequest,
@@ -3273,6 +3822,7 @@ if _t.TYPE_CHECKING:
         UpdateLinkTypeRequest,
         UpdateLinkTypeRequestParam,
     )
+    from .update_node_request import UpdateNodeRequest, UpdateNodeRequestParam
     from .update_object_type_request import (
         UpdateObjectTypeRequest,
         UpdateObjectTypeRequestParam,
@@ -3301,6 +3851,7 @@ if _t.TYPE_CHECKING:
         UpdatePipelineRequest,
         UpdatePipelineRequestParam,
     )
+    from .update_product_request import UpdateProductRequest, UpdateProductRequestParam
     from .update_property_definition_request import (
         UpdatePropertyDefinitionRequest,
         UpdatePropertyDefinitionRequestParam,
@@ -3318,6 +3869,7 @@ if _t.TYPE_CHECKING:
         UpdateRoleRequestBody,
         UpdateRoleRequestBodyParam,
     )
+    from .update_rule_request import UpdateRuleRequest, UpdateRuleRequestParam
     from .update_saved_query_request import (
         UpdateSavedQueryRequest,
         UpdateSavedQueryRequestParam,
@@ -3344,9 +3896,14 @@ if _t.TYPE_CHECKING:
         UpdateTableClassificationBody,
         UpdateTableClassificationBodyParam,
     )
+    from .update_task_request import UpdateTaskRequest, UpdateTaskRequestParam
     from .update_ticket_status_request import (
         UpdateTicketStatusRequest,
         UpdateTicketStatusRequestParam,
+    )
+    from .update_user_pool_client_request import (
+        UpdateUserPoolClientRequest,
+        UpdateUserPoolClientRequestParam,
     )
     from .update_workstation_skill_registries_request import (
         UpdateWorkstationSkillRegistriesRequest,
@@ -3356,6 +3913,8 @@ if _t.TYPE_CHECKING:
         UpdateWorkstationTemplateRequest,
         UpdateWorkstationTemplateRequestParam,
     )
+    from .upgrade_edit import UpgradeEdit
+    from .upgrade_target import UpgradeTarget, UpgradeTargetLiteral
     from .upload_managed_postgresql_import_response import (
         UploadManagedPostgresqlImportResponse,
     )
@@ -3373,7 +3932,19 @@ if _t.TYPE_CHECKING:
     from .user_attributes_entry import UserAttributesEntry
     from .user_context_response import UserContextResponse
     from .user_denial_count import UserDenialCount
+    from .user_invite import UserInvite, UserInviteParam
     from .user_message_kind import UserMessageKind, UserMessageKindLiteral
+    from .user_pool_client_credentials import UserPoolClientCredentials
+    from .user_pool_client_kind import UserPoolClientKind, UserPoolClientKindLiteral
+    from .user_pool_client_spec import UserPoolClientSpec
+    from .user_pool_client_status import UserPoolClientStatus
+    from .user_pool_client_view import UserPoolClientView
+    from .user_pool_phase import UserPoolPhase, UserPoolPhaseLiteral
+    from .user_pool_policy import UserPoolPolicy
+    from .user_pool_spec import UserPoolSpec, UserPoolSpecParam
+    from .user_pool_status import UserPoolStatus
+    from .user_pool_view import UserPoolView
+    from .user_update import UserUpdate, UserUpdateParam
     from .user_with_roles import UserWithRoles
     from .validation_plan import ValidationPlan
     from .value import Value
@@ -3395,7 +3966,10 @@ if _t.TYPE_CHECKING:
         VerifySignupRequestBody,
         VerifySignupRequestBodyParam,
     )
+    from .version_changes import VersionChanges
     from .version_entry import VersionEntry
+    from .version_facts import VersionFacts
+    from .version_need import VersionNeed, VersionNeedParam
     from .versions_response import VersionsResponse
     from .vetted_base_response import VettedBaseResponse
     from .virtual_desktop_end_reason import (
@@ -3451,11 +4025,17 @@ if _t.TYPE_CHECKING:
         VirtualMachineServiceState,
         VirtualMachineServiceStateLiteral,
     )
+    from .virtual_machine_sort import VirtualMachineSort, VirtualMachineSortLiteral
     from .virtual_machine_usage_dto import VirtualMachineUsageDto
     from .virtual_machine_user_response import VirtualMachineUserResponse
+    from .virtual_machine_user_sort import (
+        VirtualMachineUserSort,
+        VirtualMachineUserSortLiteral,
+    )
     from .virtual_machine_users_page import VirtualMachineUsersPage
     from .virtual_machines_page import VirtualMachinesPage
     from .virtual_machines_usage_response import VirtualMachinesUsageResponse
+    from .visibility import Visibility, VisibilityLiteral
     from .vm_image_kind import VmImageKind, VmImageKindLiteral
     from .volume_access_mode import VolumeAccessMode, VolumeAccessModeLiteral
     from .volume_attachment_dto import VolumeAttachmentDto
@@ -3504,9 +4084,12 @@ if _t.TYPE_CHECKING:
     from .volume_restore_mode import VolumeRestoreMode, VolumeRestoreModeLiteral
     from .volume_restore_phase import VolumeRestorePhase, VolumeRestorePhaseLiteral
     from .volume_restore_response import VolumeRestoreResponse
+    from .volume_sort import VolumeSort, VolumeSortLiteral
     from .volumes_page import VolumesPage
     from .volumes_usage_response import VolumesUsageResponse
     from .vulnerability_counts import VulnerabilityCounts
+    from .waiting_kind import WaitingKind, WaitingKindLiteral
+    from .wake_wait import WakeWait, WakeWaitLiteral
     from .warning_severity import WarningSeverity, WarningSeverityLiteral
     from .widen_window_request import WidenWindowRequest, WidenWindowRequestParam
     from .widget_chart import WidgetChart, WidgetChartParam
@@ -3552,6 +4135,35 @@ if _t.TYPE_CHECKING:
     from .workstation_tool_dto import WorkstationToolDto, WorkstationToolDtoParam
     from .write_file_request import WriteFileRequest, WriteFileRequestParam
     from .write_file_response import WriteFileResponse
+    from .ygg_approval_rule import YggApprovalRule
+    from .ygg_approval_view import YggApprovalView
+    from .ygg_next_action import YggNextAction
+    from .ygg_node_view import YggNodeView
+    from .ygg_resource_kind import YggResourceKind, YggResourceKindLiteral
+    from .ygg_rule import YggRule, YggRuleParam
+    from .ygg_rule_condition import YggRuleCondition, YggRuleConditionParam
+    from .ygg_rule_condition_adds_resource_variant import (
+        YggRuleConditionAddsResourceVariant,
+        YggRuleConditionAddsResourceVariantParam,
+    )
+    from .ygg_rule_condition_always_variant import (
+        YggRuleConditionAlwaysVariant,
+        YggRuleConditionAlwaysVariantParam,
+    )
+    from .ygg_rule_condition_external_variant import (
+        YggRuleConditionExternalVariant,
+        YggRuleConditionExternalVariantParam,
+    )
+    from .ygg_rule_condition_over_budget_variant import (
+        YggRuleConditionOverBudgetVariant,
+        YggRuleConditionOverBudgetVariantParam,
+    )
+    from .ygg_rule_condition_uses_model_variant import (
+        YggRuleConditionUsesModelVariant,
+        YggRuleConditionUsesModelVariantParam,
+    )
+    from .ygg_run_status import YggRunStatus, YggRunStatusLiteral
+    from .yggdrasil_process_log import YggdrasilProcessLog
     from .zone_bucket_options import ZoneBucketOptions
 
 _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
@@ -3569,8 +4181,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AccessCheckRequestBody": "access_check_request_body",
     "AccessCheckRequestBodyParam": "access_check_request_body",
     "AccessCheckResult": "access_check_result",
+    "AccessEntry": "access_entry",
+    "AccessEntryParam": "access_entry",
     "AccessExplanation": "access_explanation",
+    "AccessFacts": "access_facts",
     "AccessInventoryPage": "access_inventory_page",
+    "AccessInventorySort": "access_inventory_sort",
+    "AccessInventorySortLiteral": "access_inventory_sort",
     "AccessLine": "access_line",
     "AccessOrigin": "access_origin",
     "AccessOriginDirectVariant": "access_origin_direct_variant",
@@ -3615,6 +4232,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ActionParameterParam": "action_parameter",
     "ActionResult": "action_result",
     "ActionType": "action_type",
+    "ActivityChange": "activity_change",
+    "ActivityEvent": "activity_event",
     "AddGroupMemberRequestBody": "add_group_member_request_body",
     "AddGroupMemberRequestBodyParam": "add_group_member_request_body",
     "AddServiceAccountAttributeRequest": "add_service_account_attribute_request",
@@ -3686,9 +4305,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AiClassifyRequestBody": "ai_classify_request_body",
     "AiClassifyRequestBodyParam": "ai_classify_request_body",
     "AiClassifyResponseBody": "ai_classify_response_body",
+    "AiDrafted": "ai_drafted",
+    "AiDraftedLiteral": "ai_drafted",
     "AiEditRequest": "ai_edit_request",
     "AiEditRequestParam": "ai_edit_request",
     "AiEditResponse": "ai_edit_response",
+    "AiModel": "ai_model",
+    "AiModelParam": "ai_model",
     "AiUsageBreakdownResponse": "ai_usage_breakdown_response",
     "AiUsageBreakdownRow": "ai_usage_breakdown_row",
     "AiUsageModelKind": "ai_usage_model_kind",
@@ -3705,6 +4328,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AirflowConnectionS3Session": "airflow_connection_s3_session",
     "AirflowCrdSpecResponse": "airflow_crd_spec_response",
     "AirflowCrdStatusResponse": "airflow_crd_status_response",
+    "AirflowEgressHostRequest": "airflow_egress_host_request",
+    "AirflowEgressHostRequestParam": "airflow_egress_host_request",
     "AirflowEgressRequest": "airflow_egress_request",
     "AirflowEgressRequestParam": "airflow_egress_request",
     "AirflowInClusterLinkRequest": "airflow_in_cluster_link_request",
@@ -3730,6 +4355,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AntivirusConfigParam": "antivirus_config",
     "ApiErrorBody": "api_error_body",
     "ApiKeyResponse": "api_key_response",
+    "AppHealth": "app_health",
+    "AppHealthState": "app_health_state",
+    "AppHealthStateLiteral": "app_health_state",
     "AppInstanceCustomDomain": "app_instance_custom_domain",
     "AppInstanceCustomDomainParam": "app_instance_custom_domain",
     "AppInstanceResponse": "app_instance_response",
@@ -3737,15 +4365,21 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AppProtocolLiteral": "app_protocol",
     "AppTemplateResponse": "app_template_response",
     "AppUsageRef": "app_usage_ref",
+    "AppWake": "app_wake",
     "AppliedEffect": "applied_effect",
     "AppliedEffectLiteral": "applied_effect",
     "AppliedProposal": "applied_proposal",
     "ApplyApprovalPresetResponse": "apply_approval_preset_response",
+    "ApplyBounce": "apply_bounce",
     "ApplyManifestsRequest": "apply_manifests_request",
     "ApplyManifestsRequestParam": "apply_manifests_request",
     "ApplyManifestsResponse": "apply_manifests_response",
     "ApplyOntologyProposalRequest": "apply_ontology_proposal_request",
     "ApplyOntologyProposalRequestParam": "apply_ontology_proposal_request",
+    "ApplyState": "apply_state",
+    "ApplyStateLiteral": "apply_state",
+    "ApplyView": "apply_view",
+    "Approvable": "approvable",
     "ApprovalCommentView": "approval_comment_view",
     "ApprovalKind": "approval_kind",
     "ApprovalKindLiteral": "approval_kind",
@@ -3758,8 +4392,26 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ApprovalRuleKeyLiteral": "approval_rule_key",
     "ApprovalRulesResponse": "approval_rules_response",
     "ApprovalView": "approval_view",
+    "ApproveChangeRequest": "approve_change_request",
+    "ApproveChangeRequestParam": "approve_change_request",
+    "Approver": "approver",
+    "ApproverParam": "approver",
+    "ApproverAppOwnerVariant": "approver_app_owner_variant",
+    "ApproverAppOwnerVariantParam": "approver_app_owner_variant",
+    "ApproverCatalogAdminsVariant": "approver_catalog_admins_variant",
+    "ApproverCatalogAdminsVariantParam": "approver_catalog_admins_variant",
     "ApproverGroup": "approver_group",
     "ApproverGroupLiteral": "approver_group",
+    "ApproverGroupVariant": "approver_group_variant",
+    "ApproverGroupVariantParam": "approver_group_variant",
+    "ArchDatabase": "arch_database",
+    "ArchDeployment": "arch_deployment",
+    "ArchLink": "arch_link",
+    "ArchPart": "arch_part",
+    "ArchResource": "arch_resource",
+    "ArchVolume": "arch_volume",
+    "Architecture": "architecture",
+    "ArchitectureFacts": "architecture_facts",
     "ArchiveDownloadResponse": "archive_download_response",
     "ArchiveExportRequest": "archive_export_request",
     "ArchiveExportRequestParam": "archive_export_request",
@@ -3848,9 +4500,15 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AskAiAgentRequest": "ask_ai_agent_request",
     "AskAiAgentRequestParam": "ask_ai_agent_request",
     "AskAiAgentResponse": "ask_ai_agent_response",
+    "Assignee": "assignee",
+    "AssigneeKind": "assignee_kind",
+    "AssigneeKindLiteral": "assignee_kind",
     "AssistantAnswer": "assistant_answer",
     "AssistantRequest": "assistant_request",
     "AssistantRequestParam": "assistant_request",
+    "AssistantState": "assistant_state",
+    "AssistantStateKind": "assistant_state_kind",
+    "AssistantStateKindLiteral": "assistant_state_kind",
     "AtlasArticle": "atlas_article",
     "AtlasArticleSummary": "atlas_article_summary",
     "AtlasAssistantRequest": "atlas_assistant_request",
@@ -3990,6 +4648,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventWorkstationFileAccessVariant": "audit_log_event_workstation_file_access_variant",
     "AuditLogEventWorkstationPreviewSessionVariant": "audit_log_event_workstation_preview_session_variant",
     "AuditLogEventWorkstationTerminalCommandVariant": "audit_log_event_workstation_terminal_command_variant",
+    "AuditLogEventYggdrasilProcessVariant": "audit_log_event_yggdrasil_process_variant",
     "AuditLogFreshness": "audit_log_freshness",
     "AuditLogPageAuditEntryDataItem": "audit_log_page_audit_entry_data_item",
     "AuditLogPageListAuditLogItemDataItem": "audit_log_page_list_audit_log_item_data_item",
@@ -3997,6 +4656,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogPageListAuditLogItem": "audit_log_page_list_audit_log_item",
     "AuditLogProtocol": "audit_log_protocol",
     "AuditLogProtocolLiteral": "audit_log_protocol",
+    "AuthProvider": "auth_provider",
+    "AuthProviderParam": "auth_provider",
+    "AuthSpec": "auth_spec",
+    "AuthSpecParam": "auth_spec",
     "AuthorizePreviewResponse": "authorize_preview_response",
     "AuthzBreakGlassUsedLog": "authz_break_glass_used_log",
     "AuthzOrganizationPolicyRevokedLog": "authz_organization_policy_revoked_log",
@@ -4016,6 +4679,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BackupPlacementLiteral": "backup_placement",
     "BackupPolicy": "backup_policy",
     "BackupPolicyLiteral": "backup_policy",
+    "BackupState": "backup_state",
+    "BackupStateLiteral": "backup_state",
     "BackupTargetCrdSpecResponse": "backup_target_crd_spec_response",
     "BackupTargetInstance": "backup_target_instance",
     "BackupTargetInstanceLiteral": "backup_target_instance",
@@ -4040,7 +4705,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BifrostTimeseriesResponse": "bifrost_timeseries_response",
     "BifrostTopResponse": "bifrost_top_response",
     "BifrostTopRowDto": "bifrost_top_row_dto",
+    "Blocker": "blocker",
+    "BounceCode": "bounce_code",
+    "BounceCodeLiteral": "bounce_code",
     "BranchList": "branch_list",
+    "BrandingSpec": "branding_spec",
+    "BrandingSpecParam": "branding_spec",
     "BucketArchiveOperation": "bucket_archive_operation",
     "BucketCreatedLog": "bucket_created_log",
     "BucketCredentials": "bucket_credentials",
@@ -4058,6 +4728,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BucketObjectVersionListing": "bucket_object_version_listing",
     "BucketOptionUnavailable": "bucket_option_unavailable",
     "BucketOptionUnavailableLiteral": "bucket_option_unavailable",
+    "BucketRefInput": "bucket_ref_input",
+    "BucketRefInputParam": "bucket_ref_input",
     "BucketRefSpecResponse": "bucket_ref_spec_response",
     "BucketTagInput": "bucket_tag_input",
     "BucketTagInputParam": "bucket_tag_input",
@@ -4074,8 +4746,29 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BudgetWindow": "budget_window",
     "BudgetWindowLiteral": "budget_window",
     "BudgetsOverview": "budgets_overview",
+    "BuildDetail": "build_detail",
+    "BuildLogView": "build_log_view",
+    "BuildRequest": "build_request",
+    "BuildRequestParam": "build_request",
+    "BuildStarted": "build_started",
+    "BuildStatus": "build_status",
+    "BuildStatusLiteral": "build_status",
+    "BuildStep": "build_step",
+    "BuildStepLiteral": "build_step",
+    "BuildTest": "build_test",
+    "BuildTestState": "build_test_state",
+    "BuildTestStateLiteral": "build_test_state",
+    "BuildView": "build_view",
+    "BuildWaiting": "build_waiting",
     "CanonicalRefs": "canonical_refs",
+    "CapabilityView": "capability_view",
     "CapacityUsageItemResponse": "capacity_usage_item_response",
+    "CaptureMode": "capture_mode",
+    "CaptureModeLiteral": "capture_mode",
+    "CaptureStatus": "capture_status",
+    "CaptureStatusLiteral": "capture_status",
+    "CaptureSummary": "capture_summary",
+    "CarriedChange": "carried_change",
     "CatalogExposureResponse": "catalog_exposure_response",
     "CatalogExposureTableEntry": "catalog_exposure_table_entry",
     "CatalogFailureKind": "catalog_failure_kind",
@@ -4085,9 +4778,22 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CatalogModel": "catalog_model",
     "CatalogRepositoryResponse": "catalog_repository_response",
     "CatalogResponse": "catalog_response",
+    "CatalogSettings": "catalog_settings",
+    "CatalogSettingsParam": "catalog_settings",
     "CatalogueMode": "catalogue_mode",
     "CatalogueModeLiteral": "catalogue_mode",
     "CephZoneResponse": "ceph_zone_response",
+    "Change": "change",
+    "ChangeDesignView": "change_design_view",
+    "ChangeEventView": "change_event_view",
+    "ChangeKind": "change_kind",
+    "ChangeKindLiteral": "change_kind",
+    "ChangeLine": "change_line",
+    "ChangeRef": "change_ref",
+    "ChangeStatus": "change_status",
+    "ChangeStatusLiteral": "change_status",
+    "ChangeSummary": "change_summary",
+    "ChangeView": "change_view",
     "ChangelogEntryResponse": "changelog_entry_response",
     "ChannelBody": "channel_body",
     "ChannelBodyParam": "channel_body",
@@ -4105,8 +4811,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CheckMethodLiteral": "check_method",
     "CheckNameAvailabilityResponseData": "check_name_availability_response_data",
     "CheckOrganizationNameAvailabilityResponseData": "check_organization_name_availability_response_data",
+    "CheckPlan": "check_plan",
+    "CheckPlanState": "check_plan_state",
+    "CheckPlanStateLiteral": "check_plan_state",
+    "CheckResult": "check_result",
+    "CheckRun": "check_run",
+    "CheckState": "check_state",
+    "CheckStateLiteral": "check_state",
+    "CheckStep": "check_step",
     "CheckoutRequest": "checkout_request",
     "CheckoutRequestParam": "checkout_request",
+    "ChoiceNeed": "choice_need",
+    "ChooseRequest": "choose_request",
+    "ChooseRequestParam": "choose_request",
     "ClassSource": "class_source",
     "ClassSourceLiteral": "class_source",
     "ClassificationConfig": "classification_config",
@@ -4124,11 +4841,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeChanges": "code_changes",
     "CodeCommandKind": "code_command_kind",
     "CodeCommandKindLiteral": "code_command_kind",
+    "CodeCommit": "code_commit",
+    "CodeCompare": "code_compare",
     "CodeContextUsage": "code_context_usage",
     "CodeEditQueuedMessageRequest": "code_edit_queued_message_request",
     "CodeEditQueuedMessageRequestParam": "code_edit_queued_message_request",
+    "CodeFile": "code_file",
+    "CodeFileChange": "code_file_change",
     "CodeFileContent": "code_file_content",
     "CodeFileEntry": "code_file_entry",
+    "CodeFileStatus": "code_file_status",
+    "CodeFileStatusLiteral": "code_file_status",
     "CodeHandoffInput": "code_handoff_input",
     "CodeHandoffInputParam": "code_handoff_input",
     "CodeMessage": "code_message",
@@ -4189,6 +4912,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeSlashCommand": "code_slash_command",
     "CodeTitleSourceDto": "code_title_source_dto",
     "CodeTitleSourceDtoLiteral": "code_title_source_dto",
+    "CodeTree": "code_tree",
+    "CodeTreeFile": "code_tree_file",
+    "CodeUnreadable": "code_unreadable",
+    "CodeUnreadableLiteral": "code_unreadable",
     "CodeUnregisteredDto": "code_unregistered_dto",
     "CodeUnregisteredState": "code_unregistered_state",
     "CodeUnregisteredStateLiteral": "code_unregistered_state",
@@ -4199,6 +4926,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CollectorState": "collector_state",
     "CollectorStateLiteral": "collector_state",
     "CollectorStatus": "collector_status",
+    "CommentRequest": "comment_request",
+    "CommentRequestParam": "comment_request",
+    "CommitRange": "commit_range",
     "CommitRequest": "commit_request",
     "CommitRequestParam": "commit_request",
     "CommitResponse": "commit_response",
@@ -4210,6 +4940,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CompleteMultipartUploadRequestParam": "complete_multipart_upload_request",
     "CompletedPartInfo": "completed_part_info",
     "CompletedPartInfoParam": "completed_part_info",
+    "ComponentOrigin": "component_origin",
+    "ComponentOriginLiteral": "component_origin",
     "ComputeDockCrdPartition": "compute_dock_crd_partition",
     "ComputeDockCrdSpecResponse": "compute_dock_crd_spec_response",
     "ComputeDockPartitionStatus": "compute_dock_partition_status",
@@ -4231,8 +4963,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ConfigAppliedState": "config_applied_state",
     "ConfigAppliedStateLiteral": "config_applied_state",
     "ConfigAppliedView": "config_applied_view",
+    "ConfigKeyView": "config_key_view",
     "ConfigurationModel": "configuration_model",
     "ConfigurationModelLiteral": "configuration_model",
+    "ConfirmRequest": "confirm_request",
+    "ConfirmRequestParam": "confirm_request",
+    "ConnectionPreset": "connection_preset",
+    "ConnectionPresetLiteral": "connection_preset",
     "ConnectorDescriptorResponse": "connector_descriptor_response",
     "ConsoleAuthzDecisionLog": "console_authz_decision_log",
     "ConsoleConfigFeatureFlag": "console_config_feature_flag",
@@ -4242,6 +4979,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ContainerAppArgocdResponse": "container_app_argocd_response",
     "ContainerAppArgocdState": "container_app_argocd_state",
     "ContainerAppArgocdStateLiteral": "container_app_argocd_state",
+    "ContainerAppAuthStatus": "container_app_auth_status",
     "ContainerAppCrdSpecResponse": "container_app_crd_spec_response",
     "ContainerAppImageSyncedLog": "container_app_image_synced_log",
     "ContainerAppMetrics": "container_app_metrics",
@@ -4288,10 +5026,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CountRefRequest": "count_ref_request",
     "CountRefRequestParam": "count_ref_request",
     "CountSecretsResponse": "count_secrets_response",
+    "Coverage": "coverage",
     "CoverageAttempt": "coverage_attempt",
     "CoverageStatus": "coverage_status",
     "CoverageStatusLiteral": "coverage_status",
     "CoverageUnit": "coverage_unit",
+    "CrawlState": "crawl_state",
+    "CrawlStateKind": "crawl_state_kind",
+    "CrawlStateKindLiteral": "crawl_state_kind",
     "CrdOwner": "crd_owner",
     "CrdOwnerGitopsVariant": "crd_owner_gitops_variant",
     "CrdOwnerPipelineVariant": "crd_owner_pipeline_variant",
@@ -4315,6 +5057,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateAppInstanceCrdRequestBodyParam": "create_app_instance_crd_request_body",
     "CreateBackupTargetCrdRequestBody": "create_backup_target_crd_request_body",
     "CreateBackupTargetCrdRequestBodyParam": "create_backup_target_crd_request_body",
+    "CreateChangeRequest": "create_change_request",
+    "CreateChangeRequestParam": "create_change_request",
     "CreateCodeSessionRequest": "create_code_session_request",
     "CreateCodeSessionRequestParam": "create_code_session_request",
     "CreateComputeDockCrdRequestBody": "create_compute_dock_crd_request_body",
@@ -4401,6 +5145,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateModelServingRequestParam": "create_model_serving_request",
     "CreateNextflowCrdRequestBody": "create_nextflow_crd_request_body",
     "CreateNextflowCrdRequestBodyParam": "create_nextflow_crd_request_body",
+    "CreateNodeRequest": "create_node_request",
+    "CreateNodeRequestParam": "create_node_request",
     "CreateObjectTypeRequest": "create_object_type_request",
     "CreateObjectTypeRequestParam": "create_object_type_request",
     "CreateOpenDataPipelineRequest": "create_open_data_pipeline_request",
@@ -4449,6 +5195,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateRegistryProjectRequestBodyParam": "create_registry_project_request_body",
     "CreateRegistryProxyRequestBody": "create_registry_proxy_request_body",
     "CreateRegistryProxyRequestBodyParam": "create_registry_proxy_request_body",
+    "CreateReleaseRequest": "create_release_request",
+    "CreateReleaseRequestParam": "create_release_request",
     "CreateRoleRequestBody": "create_role_request_body",
     "CreateRoleRequestBodyParam": "create_role_request_body",
     "CreateS3CopyPipelineRequest": "create_s3_copy_pipeline_request",
@@ -4473,6 +5221,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateSkillRegistryRequestParam": "create_skill_registry_request",
     "CreateSkillRequest": "create_skill_request",
     "CreateSkillRequestParam": "create_skill_request",
+    "CreateStreamRequest": "create_stream_request",
+    "CreateStreamRequestParam": "create_stream_request",
     "CreateSupportMessageRequest": "create_support_message_request",
     "CreateSupportMessageRequestParam": "create_support_message_request",
     "CreateSupportTicketRequest": "create_support_ticket_request",
@@ -4482,6 +5232,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreateTrinoPipelineRequest": "create_trino_pipeline_request",
     "CreateUser": "create_user",
     "CreateUserParam": "create_user",
+    "CreateUserPoolClientRequest": "create_user_pool_client_request",
+    "CreateUserPoolClientRequestParam": "create_user_pool_client_request",
+    "CreateUserPoolRequest": "create_user_pool_request",
+    "CreateUserPoolRequestParam": "create_user_pool_request",
     "CreateVirtualMachineCrdRequestBody": "create_virtual_machine_crd_request_body",
     "CreateVirtualMachineCrdRequestBodyParam": "create_virtual_machine_crd_request_body",
     "CreateVirtualMachineDesktopBody": "create_virtual_machine_desktop_body",
@@ -4502,8 +5256,15 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CreditBudgetsResponse": "credit_budgets_response",
     "CreditLedgerLine": "credit_ledger_line",
     "CreditLedgerResponse": "credit_ledger_response",
+    "CreditLedgerSort": "credit_ledger_sort",
+    "CreditLedgerSortLiteral": "credit_ledger_sort",
     "CreditSpendByModel": "credit_spend_by_model",
     "CreditSpendByModelResponse": "credit_spend_by_model_response",
+    "CronConcurrencyPolicy": "cron_concurrency_policy",
+    "CronConcurrencyPolicyLiteral": "cron_concurrency_policy",
+    "CronJobInput": "cron_job_input",
+    "CronJobInputParam": "cron_job_input",
+    "CronJobResponse": "cron_job_response",
     "CustomDomainAvailabilityResponse": "custom_domain_availability_response",
     "CustomDomainDnsRecord": "custom_domain_dns_record",
     "CustomDomainHolder": "custom_domain_holder",
@@ -4523,6 +5284,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CustomMetricsQueryResponse": "custom_metrics_query_response",
     "CustomResourceInput": "custom_resource_input",
     "CustomResourceInputParam": "custom_resource_input",
+    "CustomerOrganization": "customer_organization",
+    "CustomerOrganizationUpdate": "customer_organization_update",
+    "CustomerOrganizationUpdateParam": "customer_organization_update",
     "CutOwner": "cut_owner",
     "CutOwnerLiteral": "cut_owner",
     "CveAction": "cve_action",
@@ -4545,7 +5309,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DashboardWidgetParam": "dashboard_widget",
     "DataAccessBaseline": "data_access_baseline",
     "DataAccessBaselineLiteral": "data_access_baseline",
+    "DataChange": "data_change",
+    "DataChangeParam": "data_change",
     "DataContainerOverview": "data_container_overview",
+    "DataDeletionGate": "data_deletion_gate",
     "DataDock": "data_dock",
     "DataDockCatalogInfo": "data_dock_catalog_info",
     "DataDockCatalogKind": "data_dock_catalog_kind",
@@ -4570,19 +5337,31 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DataDockStatusLiteral": "data_dock_status",
     "DataDockType": "data_dock_type",
     "DataDockTypeLiteral": "data_dock_type",
+    "DataNote": "data_note",
+    "DataNoteCode": "data_note_code",
+    "DataNoteCodeLiteral": "data_note_code",
+    "DataOp": "data_op",
+    "DataOpLiteral": "data_op",
     "DataVerb": "data_verb",
     "DataVerbLiteral": "data_verb",
     "DataVerbDecision": "data_verb_decision",
+    "DatabaseEngine": "database_engine",
+    "DatabaseEngineLiteral": "database_engine",
+    "DbColumn": "db_column",
+    "DbTable": "db_table",
     "DecideAccessRequestBody": "decide_access_request_body",
     "DecideAccessRequestBodyParam": "decide_access_request_body",
     "DecideSensitivity": "decide_sensitivity",
     "DecideSensitivityParam": "decide_sensitivity",
     "DecideStepConfig": "decide_step_config",
     "DecideStepConfigParam": "decide_step_config",
+    "Decision": "decision",
     "DecisionRunner": "decision_runner",
     "DecisionRunnerLiteral": "decision_runner",
     "DecisionServingConfig": "decision_serving_config",
     "DecisionServingConfigParam": "decision_serving_config",
+    "DecisionStatus": "decision_status",
+    "DecisionStatusLiteral": "decision_status",
     "DecisionSurface": "decision_surface",
     "DecisionSurfaceLiteral": "decision_surface",
     "DeclaredBy": "declared_by",
@@ -4591,6 +5370,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DeclaredKindLiteral": "declared_kind",
     "DeclaredLink": "declared_link",
     "DeclaredNetwork": "declared_network",
+    "DecommissionView": "decommission_view",
     "DedupingStrategy": "deduping_strategy",
     "DedupingStrategyParam": "deduping_strategy",
     "DefaultRetentionInput": "default_retention_input",
@@ -4600,6 +5380,43 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DeletePreviewDownstream": "delete_preview_downstream",
     "DeletePreviewResponse": "delete_preview_response",
     "DeleteWarning": "delete_warning",
+    "DeltaOp": "delta_op",
+    "DeltaOpLiteral": "delta_op",
+    "DeploymentEvent": "deployment_event",
+    "DeploymentPlace": "deployment_place",
+    "DeploymentPlaceLiteral": "deployment_place",
+    "DescribeArea": "describe_area",
+    "DescribeAreaLiteral": "describe_area",
+    "DescribeCounts": "describe_counts",
+    "DescribeOrigin": "describe_origin",
+    "DescribeProposal": "describe_proposal",
+    "DescribeProposalInterfaceVariant": "describe_proposal_interface_variant",
+    "DescribeProposalItemVariant": "describe_proposal_item_variant",
+    "DescribeProposalPartVariant": "describe_proposal_part_variant",
+    "DescribeRequest": "describe_request",
+    "DescribeRequestParam": "describe_request",
+    "DescribeRow": "describe_row",
+    "DescribeStarted": "describe_started",
+    "DescribeView": "describe_view",
+    "DesignBuild": "design_build",
+    "DesignCheck": "design_check",
+    "DesignComponent": "design_component",
+    "DesignDiffRow": "design_diff_row",
+    "DesignFeature": "design_feature",
+    "DesignFinding": "design_finding",
+    "DesignRender": "design_render",
+    "DesignRole": "design_role",
+    "DesignScreen": "design_screen",
+    "DesignScreenRef": "design_screen_ref",
+    "DesignSide": "design_side",
+    "DesignSource": "design_source",
+    "DesignSourceOption": "design_source_option",
+    "DesignState": "design_state",
+    "DesignSystemFact": "design_system_fact",
+    "DesignUpgrade": "design_upgrade",
+    "DesignUpgradeRequest": "design_upgrade_request",
+    "DesignUpgradeRequestParam": "design_upgrade_request",
+    "DesignView": "design_view",
     "DestinationConfig": "destination_config",
     "DestinationConfigParam": "destination_config",
     "DetachImageSourceRequest": "detach_image_source_request",
@@ -4613,6 +5430,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DevWorkstationSetupReportResponse": "dev_workstation_setup_report_response",
     "DevWorkstationStatusResponse": "dev_workstation_status_response",
     "DevWorkstationTranscriptEntry": "dev_workstation_transcript_entry",
+    "DiffHunk": "diff_hunk",
+    "DiffLine": "diff_line",
+    "DiffLineKind": "diff_line_kind",
+    "DiffLineKindLiteral": "diff_line_kind",
+    "DiffStatus": "diff_status",
+    "DiffStatusLiteral": "diff_status",
     "DigestSignature": "digest_signature",
     "DigestSignaturesRequest": "digest_signatures_request",
     "DigestSignaturesRequestParam": "digest_signatures_request",
@@ -4621,6 +5444,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DirectAccessChangeBypassedRuleLog": "direct_access_change_bypassed_rule_log",
     "DirectAccessChangePage": "direct_access_change_page",
     "DirectAccessChangeResponse": "direct_access_change_response",
+    "DirectAccessChangeSort": "direct_access_change_sort",
+    "DirectAccessChangeSortLiteral": "direct_access_change_sort",
     "DirectAccessChangedLog": "direct_access_changed_log",
     "DirectChangeText": "direct_change_text",
     "DiscardRequest": "discard_request",
@@ -4634,6 +5459,43 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DomainVerificationStateDtoLiteral": "domain_verification_state_dto",
     "DowngradeOffer": "downgrade_offer",
     "DownloadServiceAccountResponse": "download_service_account_response",
+    "DraftAnswer": "draft_answer",
+    "DraftAnswerParam": "draft_answer",
+    "DraftCapability": "draft_capability",
+    "DraftCapabilityParam": "draft_capability",
+    "DraftEvent": "draft_event",
+    "DraftEventCapabilityVariant": "draft_event_capability_variant",
+    "DraftEventDoneVariant": "draft_event_done_variant",
+    "DraftEventEntityVariant": "draft_event_entity_variant",
+    "DraftEventErrorVariant": "draft_event_error_variant",
+    "DraftEventFieldVariant": "draft_event_field_variant",
+    "DraftEventHookVariant": "draft_event_hook_variant",
+    "DraftEventItemVariant": "draft_event_item_variant",
+    "DraftEventJourneyVariant": "draft_event_journey_variant",
+    "DraftEventQuestionVariant": "draft_event_question_variant",
+    "DraftEventRoleVariant": "draft_event_role_variant",
+    "DraftEventScreenVariant": "draft_event_screen_variant",
+    "DraftEventStateMachineVariant": "draft_event_state_machine_variant",
+    "DraftEventTaskVariant": "draft_event_task_variant",
+    "DraftEventTermVariant": "draft_event_term_variant",
+    "DraftEventVersionVariant": "draft_event_version_variant",
+    "DraftFocus": "draft_focus",
+    "DraftFocusParam": "draft_focus",
+    "DraftPreview": "draft_preview",
+    "DraftPreviewView": "draft_preview_view",
+    "DraftQuestionRequest": "draft_question_request",
+    "DraftQuestionRequestParam": "draft_question_request",
+    "DraftReply": "draft_reply",
+    "DraftRequest": "draft_request",
+    "DraftRequestParam": "draft_request",
+    "DraftSpec": "draft_spec",
+    "DraftSpecParam": "draft_spec",
+    "DraftVersion": "draft_version",
+    "DraftVersionParam": "draft_version",
+    "DropDescribeRequest": "drop_describe_request",
+    "DropDescribeRequestParam": "drop_describe_request",
+    "DropProposalRequest": "drop_proposal_request",
+    "DropProposalRequestParam": "drop_proposal_request",
     "DropReasonCount": "drop_reason_count",
     "DuplicateDashboardRequest": "duplicate_dashboard_request",
     "DuplicateDashboardRequestParam": "duplicate_dashboard_request",
@@ -4641,6 +5503,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DynamicLabelPlaceholder": "dynamic_label_placeholder",
     "DynamicLabelPlaceholderParam": "dynamic_label_placeholder",
     "EarlierRecoveryWindow": "earlier_recovery_window",
+    "Edge": "edge",
     "EdgeActionBody": "edge_action_body",
     "EdgeActionBodyParam": "edge_action_body",
     "EdgeActionResponse": "edge_action_response",
@@ -4648,7 +5511,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EdgeClassLiteral": "edge_class",
     "EdgeCut": "edge_cut",
     "EdgeLink": "edge_link",
+    "EdgeSpec": "edge_spec",
     "EdgeTrafficResponse": "edge_traffic_response",
+    "EdgeType": "edge_type",
+    "EdgeTypeLiteral": "edge_type",
+    "EditKind": "edit_kind",
+    "EditKindLiteral": "edit_kind",
+    "EditOp": "edit_op",
+    "EditOpLiteral": "edit_op",
+    "EditPlanRequest": "edit_plan_request",
+    "EditPlanRequestParam": "edit_plan_request",
+    "EditedProposal": "edited_proposal",
+    "EditedProposalParam": "edited_proposal",
     "Effect": "effect",
     "EffectLiteral": "effect",
     "EffectiveDataAccessResponse": "effective_data_access_response",
@@ -4676,6 +5550,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnforcementStatusLiteral": "enforcement_status",
     "Engine": "engine",
     "EngineLiteral": "engine",
+    "Entity": "entity",
+    "EntityParam": "entity",
     "EnvVarInput": "env_var_input",
     "EnvVarInputParam": "env_var_input",
     "EnvVarSpecResponse": "env_var_spec_response",
@@ -4685,22 +5561,43 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnvironmentDirectoryEntry": "environment_directory_entry",
     "EnvironmentGovernance": "environment_governance",
     "EnvironmentGovernanceParam": "environment_governance",
+    "EnvironmentHarbor": "environment_harbor",
+    "EnvironmentKind": "environment_kind",
+    "EnvironmentKindLiteral": "environment_kind",
     "EnvironmentLabel": "environment_label",
     "EnvironmentLabelLiteral": "environment_label",
     "EnvironmentMapNode": "environment_map_node",
     "EnvironmentMapResponse": "environment_map_response",
     "EnvironmentRef": "environment_ref",
+    "EnvironmentView": "environment_view",
+    "EvaluateRulesRequest": "evaluate_rules_request",
+    "EvaluateRulesRequestParam": "evaluate_rules_request",
+    "EvaluateRulesRequestChangeVariant": "evaluate_rules_request_change_variant",
+    "EvaluateRulesRequestChangeVariantParam": "evaluate_rules_request_change_variant",
+    "EvaluateRulesRequestDraftVariant": "evaluate_rules_request_draft_variant",
+    "EvaluateRulesRequestDraftVariantParam": "evaluate_rules_request_draft_variant",
+    "EventAgent": "event_agent",
+    "EventAgentLiteral": "event_agent",
     "Evidence": "evidence",
     "EvidenceItem": "evidence_item",
     "EvidenceLink": "evidence_link",
     "EvidenceLinkKind": "evidence_link_kind",
     "EvidenceLinkKindLiteral": "evidence_link_kind",
+    "Example": "example",
+    "ExampleParam": "example",
+    "ExampleCheck": "example_check",
+    "ExampleEvidence": "example_evidence",
+    "ExampleEvidenceLiteral": "example_evidence",
+    "ExampleState": "example_state",
+    "ExampleTest": "example_test",
     "ExcludedBlock": "excluded_block",
     "ExecuteActionRequest": "execute_action_request",
     "ExecuteActionRequestParam": "execute_action_request",
     "ExecuteRequest": "execute_request",
     "ExecuteRequestParam": "execute_request",
     "Execution": "execution",
+    "ExecutorKind": "executor_kind",
+    "ExecutorKindLiteral": "executor_kind",
     "ExplainAccessBody": "explain_access_body",
     "ExplainAccessBodyParam": "explain_access_body",
     "ExplainReason": "explain_reason",
@@ -4718,8 +5615,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ExtensionRequestItem": "extension_request_item",
     "ExtensionRequestItemParam": "extension_request_item",
     "ExtensionStatus": "extension_status",
+    "ExternalEgressPathResponse": "external_egress_path_response",
     "ExternalS3Bucket": "external_s3_bucket",
     "ExternalS3BucketParam": "external_s3_bucket",
+    "FactHeld": "fact_held",
+    "FactOrigin": "fact_origin",
+    "FactSource": "fact_source",
+    "FactSourceLiteral": "fact_source",
     "FakerFieldType": "faker_field_type",
     "FakerSchemaOverview": "faker_schema_overview",
     "FakerTableFieldOptions": "faker_table_field_options",
@@ -4728,9 +5630,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FakerTableFieldsParam": "faker_table_fields",
     "FakerTableOverview": "faker_table_overview",
     "FakerTableTemplate": "faker_table_template",
+    "FeatureRef": "feature_ref",
     "FeatureRequest": "feature_request",
     "FeatureRequestParam": "feature_request",
+    "Field": "field",
+    "FieldParam": "field",
+    "FieldKind": "field_kind",
+    "FieldKindLiteral": "field_kind",
+    "FileColumn": "file_column",
+    "FileColumnParam": "file_column",
     "FileContent": "file_content",
+    "FileDiff": "file_diff",
     "FileImportResult": "file_import_result",
     "FileMountInput": "file_mount_input",
     "FileMountInputParam": "file_mount_input",
@@ -4757,7 +5667,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FileSorterSourceConfigExternalS3VariantParam": "file_sorter_source_config_external_s3_variant",
     "FileSorterSourceConfigHarborBucketVariant": "file_sorter_source_config_harbor_bucket_variant",
     "FileSorterSourceConfigHarborBucketVariantParam": "file_sorter_source_config_harbor_bucket_variant",
+    "FileSummary": "file_summary",
+    "FileSummaryParam": "file_summary",
+    "FinalBackupView": "final_backup_view",
     "Finding": "finding",
+    "FindingBox": "finding_box",
     "FindingFilter": "finding_filter",
     "FindingFilterParam": "finding_filter",
     "FixTarget": "fix_target",
@@ -4769,21 +5683,34 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FlowVerdictLiteral": "flow_verdict",
     "FollowUpLogInvestigationRequest": "follow_up_log_investigation_request",
     "FollowUpLogInvestigationRequestParam": "follow_up_log_investigation_request",
+    "ForeignAirflowConnectionResponse": "foreign_airflow_connection_response",
+    "ForeignAirflowConnectionsResponse": "foreign_airflow_connections_response",
+    "ForeignConnectionReachability": "foreign_connection_reachability",
+    "ForeignConnectionReachabilityLiteral": "foreign_connection_reachability",
+    "ForgeAccess": "forge_access",
+    "ForgeAccessRequest": "forge_access_request",
+    "ForgeAccessRequestParam": "forge_access_request",
     "ForgeAlignmentResponse": "forge_alignment_response",
     "ForgejoRepoEntry": "forgejo_repo_entry",
     "ForgejoRunnerResponse": "forgejo_runner_response",
     "ForgejoRunnerStatusResponse": "forgejo_runner_status_response",
     "ForkCodeSessionRequest": "fork_code_session_request",
     "ForkCodeSessionRequestParam": "fork_code_session_request",
+    "FunctionalSpec": "functional_spec",
     "GDriveExtractionConfig": "g_drive_extraction_config",
     "GDriveExtractionConfigParam": "g_drive_extraction_config",
     "GDriveExtractionType": "g_drive_extraction_type",
     "GDriveExtractionTypeLiteral": "g_drive_extraction_type",
     "GDriveSourceConfig": "g_drive_source_config",
     "GDriveSourceConfigParam": "g_drive_source_config",
+    "GateApprover": "gate_approver",
+    "GateItem": "gate_item",
     "GcStatusResponse": "gc_status_response",
     "GenerateOntologyRequest": "generate_ontology_request",
     "GenerateOntologyRequestParam": "generate_ontology_request",
+    "GeneratePlanRequest": "generate_plan_request",
+    "GeneratePlanRequestParam": "generate_plan_request",
+    "GeneratedFile": "generated_file",
     "GetConsoleConfigResponse": "get_console_config_response",
     "GetFakerFieldTypesResponse": "get_faker_field_types_response",
     "GetFakerSchemaResponse": "get_faker_schema_response",
@@ -4897,6 +5824,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "HfVolumePhaseLiteral": "hf_volume_phase",
     "HistogramBucketDto": "histogram_bucket_dto",
     "HoldersSummary": "holders_summary",
+    "Home": "home",
+    "Hook": "hook",
+    "HookParam": "hook",
     "IcebergColumnDefinition": "iceberg_column_definition",
     "IcebergColumnDefinitionParam": "iceberg_column_definition",
     "IcebergConnectorDataContainer": "iceberg_connector_data_container",
@@ -4936,6 +5866,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ImportSamlMetadataRequest": "import_saml_metadata_request",
     "ImportSamlMetadataRequestParam": "import_saml_metadata_request",
     "ImportedColumn": "imported_column",
+    "InUseVersion": "in_use_version",
     "InboundEmailDestinationConfig": "inbound_email_destination_config",
     "InboundEmailDestinationConfigParam": "inbound_email_destination_config",
     "InboundEmailDestinationConfigDataContainerVariant": "inbound_email_destination_config_data_container_variant",
@@ -4952,6 +5883,16 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InboundEmailSourceConfigParam": "inbound_email_source_config",
     "InboundEmailSourceConfigImapVariant": "inbound_email_source_config_imap_variant",
     "InboundEmailSourceConfigImapVariantParam": "inbound_email_source_config_imap_variant",
+    "Inbox": "inbox",
+    "InboxApproval": "inbox_approval",
+    "InboxChange": "inbox_change",
+    "InboxItem": "inbox_item",
+    "InboxKind": "inbox_kind",
+    "InboxKindLiteral": "inbox_kind",
+    "InboxUnread": "inbox_unread",
+    "InferenceProvider": "inference_provider",
+    "InferenceProviderLiteral": "inference_provider",
+    "InfraSpec": "infra_spec",
     "InitContainerInput": "init_container_input",
     "InitContainerInputParam": "init_container_input",
     "InitContainerResponse": "init_container_response",
@@ -4959,11 +5900,44 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InstallMediaLiteral": "install_media",
     "InstancePage": "instance_page",
     "InstanceUsageDto": "instance_usage_dto",
+    "InstructRequest": "instruct_request",
+    "InstructRequestParam": "instruct_request",
+    "InstructScope": "instruct_scope",
+    "InstructScopeLiteral": "instruct_scope",
+    "InstructTarget": "instruct_target",
+    "InstructTargetParam": "instruct_target",
+    "InstructionBuild": "instruction_build",
+    "InstructionChoice": "instruction_choice",
+    "InstructionEntry": "instruction_entry",
+    "InstructionFile": "instruction_file",
+    "InstructionFileStatus": "instruction_file_status",
+    "InstructionFileStatusLiteral": "instruction_file_status",
+    "InstructionKind": "instruction_kind",
+    "InstructionKindLiteral": "instruction_kind",
+    "InstructionOutcome": "instruction_outcome",
+    "InstructionOutcomeLiteral": "instruction_outcome",
+    "InstructionRefusal": "instruction_refusal",
+    "InstructionResult": "instruction_result",
+    "InstructionRowState": "instruction_row_state",
+    "InstructionRowStateLiteral": "instruction_row_state",
+    "InstructionRun": "instruction_run",
+    "InstructionState": "instruction_state",
+    "InstructionStateLiteral": "instruction_state",
+    "InstructionView": "instruction_view",
+    "IntakeFormat": "intake_format",
+    "IntakeFormatLiteral": "intake_format",
+    "Interface": "interface",
     "InternetExposureState": "internet_exposure_state",
     "InternetExposureStateLiteral": "internet_exposure_state",
     "InvalidatedApprovalView": "invalidated_approval_view",
     "InvalidationReason": "invalidation_reason",
     "InvalidationReasonLiteral": "invalidation_reason",
+    "InvariantFinding": "invariant_finding",
+    "InvariantId": "invariant_id",
+    "InvariantIdLiteral": "invariant_id",
+    "InvariantResult": "invariant_result",
+    "InvariantStatus": "invariant_status",
+    "InvariantStatusLiteral": "invariant_status",
     "InventoryCounts": "inventory_counts",
     "InventoryFilter": "inventory_filter",
     "InventoryFilterLiteral": "inventory_filter",
@@ -4980,6 +5954,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InvestigationSubjectOrganizationVariant": "investigation_subject_organization_variant",
     "InvestigationSubjectOrganizationVariantParam": "investigation_subject_organization_variant",
     "InvestigationSubjectView": "investigation_subject_view",
+    "Invitation": "invitation",
+    "InvitationCreate": "invitation_create",
+    "InvitationCreateParam": "invitation_create",
     "InvitationDelivery": "invitation_delivery",
     "InvitationDeliveryLiteral": "invitation_delivery",
     "InvitationEmailStatus": "invitation_email_status",
@@ -4996,11 +5973,32 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "IssuedInvitation": "issued_invitation",
     "IssuedS3Key": "issued_s3_key",
     "IssuedScopedS3Key": "issued_scoped_s3_key",
+    "ItemCounts": "item_counts",
+    "ItemDelta": "item_delta",
+    "ItemEdit": "item_edit",
+    "ItemEditParam": "item_edit",
+    "ItemKind": "item_kind",
+    "ItemKindLiteral": "item_kind",
+    "ItemOrigin": "item_origin",
+    "ItemRecord": "item_record",
+    "ItemStep": "item_step",
+    "ItemTestState": "item_test_state",
+    "Journey": "journey",
+    "JourneyParam": "journey",
+    "JourneyStep": "journey_step",
+    "JourneyStepParam": "journey_step",
+    "JourneyStepRef": "journey_step_ref",
     "KafkaConsumerGroup": "kafka_consumer_group",
     "KafkaHfServiceResponse": "kafka_hf_service_response",
     "KafkaHfTopicResponse": "kafka_hf_topic_response",
     "KafkaMetadata": "kafka_metadata",
     "KafkaTopicInfo": "kafka_topic_info",
+    "KeepDescribeRequest": "keep_describe_request",
+    "KeepDescribeRequestParam": "keep_describe_request",
+    "KeepProposalRequest": "keep_proposal_request",
+    "KeepProposalRequestParam": "keep_proposal_request",
+    "KeptEdit": "kept_edit",
+    "KeptEditParam": "kept_edit",
     "KpiThreshold": "kpi_threshold",
     "KpiThresholdParam": "kpi_threshold",
     "Label": "label",
@@ -5010,6 +6008,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LabelTypeStaticVariantParam": "label_type_static_variant",
     "LaunchNextflowRunRequestBody": "launch_nextflow_run_request_body",
     "LaunchNextflowRunRequestBodyParam": "launch_nextflow_run_request_body",
+    "Layer": "layer",
+    "LayerLiteral": "layer",
     "LifecycleExpirationInput": "lifecycle_expiration_input",
     "LifecycleExpirationInputParam": "lifecycle_expiration_input",
     "LifecycleFilterInput": "lifecycle_filter_input",
@@ -5025,9 +6025,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LiftAgentVerdictBodyParam": "lift_agent_verdict_body",
     "LimitSource": "limit_source",
     "LimitSourceLiteral": "limit_source",
+    "Line": "line",
     "LinkForgejoCredentialRequest": "link_forgejo_credential_request",
     "LinkForgejoCredentialRequestParam": "link_forgejo_credential_request",
     "LinkForgejoCredentialResponse": "link_forgejo_credential_response",
+    "LinkKind": "link_kind",
+    "LinkKindLiteral": "link_kind",
     "LinkPort": "link_port",
     "LinkType": "link_type",
     "ListAuditLogItem": "list_audit_log_item",
@@ -5076,6 +6079,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LogInvestigationSummary": "log_investigation_summary",
     "LogLevel": "log_level",
     "LogLevelLiteral": "log_level",
+    "LogSection": "log_section",
     "LogSourceDto": "log_source_dto",
     "LogStream": "log_stream",
     "LogStreamLiteral": "log_stream",
@@ -5087,6 +6091,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedMailConfigResponse": "managed_mail_config_response",
     "ManagedPostgresqlBackupCrdResponse": "managed_postgresql_backup_crd_response",
     "ManagedPostgresqlBackupResponse": "managed_postgresql_backup_response",
+    "ManagedPostgresqlBackupSort": "managed_postgresql_backup_sort",
+    "ManagedPostgresqlBackupSortLiteral": "managed_postgresql_backup_sort",
     "ManagedPostgresqlBackupsPage": "managed_postgresql_backups_page",
     "ManagedPostgresqlCrdSpecResponse": "managed_postgresql_crd_spec_response",
     "ManagedPostgresqlExtensionsResponse": "managed_postgresql_extensions_response",
@@ -5100,6 +6106,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgresqlImportPhase": "managed_postgresql_import_phase",
     "ManagedPostgresqlImportPhaseLiteral": "managed_postgresql_import_phase",
     "ManagedPostgresqlImportResponse": "managed_postgresql_import_response",
+    "ManagedPostgresqlImportSort": "managed_postgresql_import_sort",
+    "ManagedPostgresqlImportSortLiteral": "managed_postgresql_import_sort",
     "ManagedPostgresqlImportUpload": "managed_postgresql_import_upload",
     "ManagedPostgresqlImportUploadMultipartVariant": "managed_postgresql_import_upload_multipart_variant",
     "ManagedPostgresqlImportUploadSimpleVariant": "managed_postgresql_import_upload_simple_variant",
@@ -5141,6 +6149,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "McpToolCallOutcomeLiteral": "mcp_tool_call_outcome",
     "MedallionTier": "medallion_tier",
     "MedallionTierLiteral": "medallion_tier",
+    "MemberAdd": "member_add",
+    "MemberAddParam": "member_add",
+    "MemberRoles": "member_roles",
+    "MemberRolesParam": "member_roles",
     "MessageAttachment": "message_attachment",
     "MessageAttachmentParam": "message_attachment",
     "MessageAuthorKind": "message_author_kind",
@@ -5161,6 +6173,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MetricSeriesDto": "metric_series_dto",
     "MetricsRange": "metrics_range",
     "MetricsRangeLiteral": "metrics_range",
+    "MfaMode": "mfa_mode",
+    "MfaModeLiteral": "mfa_mode",
+    "MfaSpec": "mfa_spec",
+    "MfaSpecParam": "mfa_spec",
+    "MigrationFile": "migration_file",
     "MirrorBody": "mirror_body",
     "MirrorBodyParam": "mirror_body",
     "MirrorImageBody": "mirror_image_body",
@@ -5168,7 +6185,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MirrorRunResponse": "mirror_run_response",
     "MirrorStateResponse": "mirror_state_response",
     "ModelCatalogResponse": "model_catalog_response",
+    "ModelCatalogSort": "model_catalog_sort",
+    "ModelCatalogSortLiteral": "model_catalog_sort",
+    "ModelCheck": "model_check",
+    "ModelCheckStatus": "model_check_status",
+    "ModelCheckStatusLiteral": "model_check_status",
     "ModelConfig": "model_config",
+    "ModelFact": "model_fact",
     "ModelOption": "model_option",
     "ModelOwner": "model_owner",
     "ModelOwnerLiteral": "model_owner",
@@ -5190,6 +6213,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "MultipartPartUrl": "multipart_part_url",
     "NarrowAccessRequestBody": "narrow_access_request_body",
     "NarrowAccessRequestBodyParam": "narrow_access_request_body",
+    "Need": "need",
+    "NeedParam": "need",
+    "NeededApproval": "needed_approval",
+    "NeedsChoice": "needs_choice",
     "NetworkCondition": "network_condition",
     "NetworkConditionLiteral": "network_condition",
     "NetworkDirection": "network_direction",
@@ -5206,9 +6233,15 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "NetworkProtocolLiteral": "network_protocol",
     "NetworkVerdict": "network_verdict",
     "NetworkVerdictLiteral": "network_verdict",
+    "NewOwnerTeam": "new_owner_team",
+    "NewOwnerTeamParam": "new_owner_team",
     "NextAction": "next_action",
     "NextActionKeepDiggingVariant": "next_action_keep_digging_variant",
     "NextActionWidenWindowVariant": "next_action_widen_window_variant",
+    "NextStep": "next_step",
+    "NextStepLiteral": "next_step",
+    "NextVersion": "next_version",
+    "NextVersionParam": "next_version",
     "NextflowCrdResponse": "nextflow_crd_response",
     "NextflowCrdStatusResponse": "nextflow_crd_status_response",
     "NextflowDefaultsResponse": "nextflow_defaults_response",
@@ -5231,6 +6264,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "NextflowStorageRequestParam": "nextflow_storage_request",
     "NextflowTaskQuotaRequest": "nextflow_task_quota_request",
     "NextflowTaskQuotaRequestParam": "nextflow_task_quota_request",
+    "Node": "node",
+    "NodeKind": "node_kind",
+    "NodeKindLiteral": "node_kind",
+    "NodeSeed": "node_seed",
+    "NodeSeedParam": "node_seed",
     "NodeTier": "node_tier",
     "NodeTierLiteral": "node_tier",
     "NoncurrentVersionExpirationInput": "noncurrent_version_expiration_input",
@@ -5238,6 +6276,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "NoncurrentVersionTransitionInput": "noncurrent_version_transition_input",
     "NoncurrentVersionTransitionInputParam": "noncurrent_version_transition_input",
     "NormalizedMessage": "normalized_message",
+    "NoteSource": "note_source",
+    "NoteSourceLiteral": "note_source",
     "NotificationChannelDto": "notification_channel_dto",
     "NoulCriteria": "noul_criteria",
     "NoulCriteriaParam": "noul_criteria",
@@ -5253,6 +6293,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ObjectStorageUsageCollectedLog": "object_storage_usage_collected_log",
     "ObjectType": "object_type",
     "ObjectTypeWithProperties": "object_type_with_properties",
+    "Observation": "observation",
+    "ObservationState": "observation_state",
+    "ObservationStateLiteral": "observation_state",
     "ObservedFlow": "observed_flow",
     "ObservedFlows": "observed_flows",
     "OciRegistryAuth": "oci_registry_auth",
@@ -5267,6 +6310,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OffPeakModeLiteral": "off_peak_mode",
     "OffPeakState": "off_peak_state",
     "OffPeakWindow": "off_peak_window",
+    "OfferedModelView": "offered_model_view",
+    "OidcClientKind": "oidc_client_kind",
+    "OidcClientKindLiteral": "oidc_client_kind",
     "OntologyProposal": "ontology_proposal",
     "OntologyProposalParam": "ontology_proposal",
     "OpenDataCatalogResponse": "open_data_catalog_response",
@@ -5295,18 +6341,45 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OrgStorageView": "org_storage_view",
     "OrgUserAttributesResponse": "org_user_attributes_response",
     "OrgWorkloadScanSettingsResponse": "org_workload_scan_settings_response",
+    "OrganizationConnection": "organization_connection",
+    "OrganizationConnectionSpec": "organization_connection_spec",
+    "OrganizationConnectionSpecParam": "organization_connection_spec",
+    "OrganizationCreate": "organization_create",
+    "OrganizationCreateParam": "organization_create",
+    "OrganizationDomain": "organization_domain",
     "OrganizationInvitation": "organization_invitation",
     "OrganizationOverviewResponse": "organization_overview_response",
+    "OrganizationPolicies": "organization_policies",
+    "OrganizationPoliciesParam": "organization_policies",
     "OrganizationPolicy": "organization_policy",
     "OrganizationQuotaResponse": "organization_quota_response",
     "OrganizationWorkloadView": "organization_workload_view",
+    "OrganizationsSpec": "organizations_spec",
+    "OrganizationsSpecParam": "organizations_spec",
+    "OriginSource": "origin_source",
+    "OriginSourceLiteral": "origin_source",
+    "Outcome": "outcome",
+    "OutcomeLiteral": "outcome",
     "OwnUsageCell": "own_usage_cell",
+    "PageCustomerOrganizationItemsItem": "page_customer_organization_items_item",
+    "PageMemberItemsItem": "page_member_items_item",
+    "PagePoolUserItemsItem": "page_pool_user_items_item",
+    "PageRender": "page_render",
+    "PageCustomerOrganization": "page_customer_organization",
+    "PageMember": "page_member",
+    "PagePoolUser": "page_pool_user",
     "PanelKind": "panel_kind",
     "PanelKindLiteral": "panel_kind",
+    "PartDecl": "part_decl",
+    "PartKind": "part_kind",
+    "PartKindLiteral": "part_kind",
     "PartStatus": "part_status",
     "PartStatusLiteral": "part_status",
+    "PartView": "part_view",
     "PartitionInput": "partition_input",
     "PartitionInputParam": "partition_input",
+    "PasswordPolicySpec": "password_policy_spec",
+    "PasswordPolicySpecParam": "password_policy_spec",
     "PatchAirflowConnectionRequest": "patch_airflow_connection_request",
     "PatchAirflowConnectionRequestParam": "patch_airflow_connection_request",
     "PatchAirflowCrdRequestBody": "patch_airflow_crd_request_body",
@@ -5372,6 +6445,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PermissionTargetPermissionVariantParam": "permission_target_permission_variant",
     "PermissionTargetRoleVariant": "permission_target_role_variant",
     "PermissionTargetRoleVariantParam": "permission_target_role_variant",
+    "Persistence": "persistence",
     "PersistenceAccess": "persistence_access",
     "PersistenceAccessLiteral": "persistence_access",
     "PersistenceInput": "persistence_input",
@@ -5379,7 +6453,16 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PersistenceResponse": "persistence_response",
     "PersonName": "person_name",
     "PersonRef": "person_ref",
+    "PersonRole": "person_role",
+    "PersonRoleLiteral": "person_role",
     "PersonView": "person_view",
+    "PinAction": "pin_action",
+    "PinActionLiteral": "pin_action",
+    "PinLedgerRow": "pin_ledger_row",
+    "PinPlan": "pin_plan",
+    "PinRequest": "pin_request",
+    "PinRequestParam": "pin_request",
+    "PinnedRelease": "pinned_release",
     "PipelineDetailField": "pipeline_detail_field",
     "PipelineDetailGroup": "pipeline_detail_group",
     "PipelineDetailResponse": "pipeline_detail_response",
@@ -5394,6 +6477,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PipelineRun": "pipeline_run",
     "PipelineRunStatus": "pipeline_run_status",
     "PipelineRunStatusLiteral": "pipeline_run_status",
+    "PipelineSort": "pipeline_sort",
+    "PipelineSortLiteral": "pipeline_sort",
     "PipelineStats": "pipeline_stats",
     "PipelineStatusFilter": "pipeline_status_filter",
     "PipelineStatusFilterLiteral": "pipeline_status_filter",
@@ -5404,6 +6489,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PipelinesStats": "pipelines_stats",
     "PitrRequest": "pitr_request",
     "PitrRequestParam": "pitr_request",
+    "PlaceAppView": "place_app_view",
+    "PlaceModelView": "place_model_view",
+    "PlaceResourceView": "place_resource_view",
     "PlacementDefaultItem": "placement_default_item",
     "PlacementDefaults": "placement_defaults",
     "PlacementEditDto": "placement_edit_dto",
@@ -5415,8 +6503,23 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PlacementProductLiteral": "placement_product",
     "PlacementSource": "placement_source",
     "PlacementSourceLiteral": "placement_source",
+    "PlanDoc": "plan_doc",
+    "PlanDocParam": "plan_doc",
+    "PlanEdge": "plan_edge",
+    "PlanEdgeParam": "plan_edge",
+    "PlanScope": "plan_scope",
+    "PlanScopeLiteral": "plan_scope",
+    "PlanSource": "plan_source",
+    "PlanSourceLiteral": "plan_source",
+    "PlanTask": "plan_task",
+    "PlanTaskDoc": "plan_task_doc",
+    "PlanTaskDocParam": "plan_task_doc",
+    "PlanTaskStatus": "plan_task_status",
+    "PlanTaskStatusLiteral": "plan_task_status",
+    "PlanView": "plan_view",
     "PlannedEffect": "planned_effect",
     "PlannedEffectLiteral": "planned_effect",
+    "PlannedStep": "planned_step",
     "PlannedWrite": "planned_write",
     "Platform": "platform",
     "PlatformAdminActionLog": "platform_admin_action_log",
@@ -5431,6 +6534,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PolicyModeLiteral": "policy_mode",
     "PolicyPreset": "policy_preset",
     "PolicyPresetLiteral": "policy_preset",
+    "PoolActivityEvent": "pool_activity_event",
+    "PoolConnectionSpec": "pool_connection_spec",
+    "PoolConnectionSpecParam": "pool_connection_spec",
+    "PoolSummary": "pool_summary",
+    "PoolUser": "pool_user",
     "PortForwardEndReason": "port_forward_end_reason",
     "PortForwardEndReasonLiteral": "port_forward_end_reason",
     "PortForwardLog": "port_forward_log",
@@ -5440,6 +6548,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PortForwardPrincipalKindLiteral": "port_forward_principal_kind",
     "PortProtocol": "port_protocol",
     "PortProtocolLiteral": "port_protocol",
+    "Portfolio": "portfolio",
+    "PortfolioApp": "portfolio_app",
+    "PortfolioCounts": "portfolio_counts",
+    "PortfolioWaiting": "portfolio_waiting",
     "PostMessageRequest": "post_message_request",
     "PostMessageRequestParam": "post_message_request",
     "PostgresqlConnectorDetail": "postgresql_connector_detail",
@@ -5457,6 +6569,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PrepareManagedPostgresqlImportUploadRequestBody": "prepare_managed_postgresql_import_upload_request_body",
     "PrepareManagedPostgresqlImportUploadRequestBodyParam": "prepare_managed_postgresql_import_upload_request_body",
     "PrepareManagedPostgresqlImportUploadResponse": "prepare_managed_postgresql_import_upload_response",
+    "Preset": "preset",
+    "PresetLiteral": "preset",
+    "PreviewEntry": "preview_entry",
+    "PreviewFrameView": "preview_frame_view",
     "PreviewImageSourceRequest": "preview_image_source_request",
     "PreviewImageSourceRequestParam": "preview_image_source_request",
     "PreviewImageSourceResponse": "preview_image_source_response",
@@ -5466,12 +6582,44 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PreviewPortsResponse": "preview_ports_response",
     "PreviewPosture": "preview_posture",
     "PreviewPostureLiteral": "preview_posture",
+    "PreviewPower": "preview_power",
+    "PreviewPowerLiteral": "preview_power",
+    "PreviewPowerView": "preview_power_view",
+    "PreviewState": "preview_state",
+    "PreviewStateLiteral": "preview_state",
+    "PreviewView": "preview_view",
+    "PreviewsChoice": "previews_choice",
+    "PreviewsChoiceLiteral": "previews_choice",
     "PrincipalRef": "principal_ref",
     "PrincipalUsage": "principal_usage",
     "PrincipalUsageTimePoint": "principal_usage_time_point",
     "PriorStatus": "prior_status",
     "PriorStatusLiteral": "prior_status",
+    "ProductActivity": "product_activity",
+    "ProductDraftSlot": "product_draft_slot",
+    "ProductDraftSummary": "product_draft_summary",
+    "ProductPeople": "product_people",
+    "ProductPerson": "product_person",
+    "ProductRole": "product_role",
+    "ProductRoleLiteral": "product_role",
+    "ProductSpec": "product_spec",
+    "ProductSummary": "product_summary",
+    "ProductView": "product_view",
+    "ProgressEvent": "progress_event",
+    "ProgressEventCreatedVariant": "progress_event_created_variant",
+    "ProgressEventDoneVariant": "progress_event_done_variant",
+    "ProgressEventFailedVariant": "progress_event_failed_variant",
+    "ProgressEventStartedVariant": "progress_event_started_variant",
+    "ProgressEventStepVariant": "progress_event_step_variant",
+    "ProgressEventStepsVariant": "progress_event_steps_variant",
+    "ProgressStep": "progress_step",
+    "ProgressStepLiteral": "progress_step",
     "PropertyDefinition": "property_definition",
+    "ProposalKind": "proposal_kind",
+    "ProposalKindLiteral": "proposal_kind",
+    "ProposalView": "proposal_view",
+    "ProposedEditView": "proposed_edit_view",
+    "ProposedItemRef": "proposed_item_ref",
     "ProposedLinkType": "proposed_link_type",
     "ProposedLinkTypeParam": "proposed_link_type",
     "ProposedObjectType": "proposed_object_type",
@@ -5482,10 +6630,13 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PublicSignupPageSettings": "public_signup_page_settings",
     "PublicSignupSizeOption": "public_signup_size_option",
     "PurgeLogInvestigationsResponse": "purge_log_investigations_response",
+    "Purpose": "purpose",
     "PutArgocdConnectionRequest": "put_argocd_connection_request",
     "PutArgocdConnectionRequestParam": "put_argocd_connection_request",
     "QueryHistoryEntry": "query_history_entry",
     "QueryHistoryPage": "query_history_page",
+    "QueryHistorySort": "query_history_sort",
+    "QueryHistorySortLiteral": "query_history_sort",
     "QueryResult": "query_result",
     "QueryResultColumn": "query_result_column",
     "QueryRun": "query_run",
@@ -5511,6 +6662,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RabbitMqPluginLiteral": "rabbit_mq_plugin",
     "RateAxis": "rate_axis",
     "RateAxisLiteral": "rate_axis",
+    "Readiness": "readiness",
+    "ReadinessFix": "readiness_fix",
+    "ReadinessFixLiteral": "readiness_fix",
+    "ReadinessItem": "readiness_item",
     "ReasoningKind": "reasoning_kind",
     "ReasoningKindLiteral": "reasoning_kind",
     "RedTeamActivityEventResponse": "red_team_activity_event_response",
@@ -5613,16 +6768,34 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RegistryUsageResponse": "registry_usage_response",
     "RejectAccessRequestBody": "reject_access_request_body",
     "RejectAccessRequestBodyParam": "reject_access_request_body",
+    "ReleaseMode": "release_mode",
+    "ReleaseModeLiteral": "release_mode",
+    "ReleaseNotes": "release_notes",
+    "ReleaseRef": "release_ref",
     "ReleaseRootDiskRequestBody": "release_root_disk_request_body",
     "ReleaseRootDiskRequestBodyParam": "release_root_disk_request_body",
     "ReleaseRootDiskResponse": "release_root_disk_response",
+    "ReleaseRules": "release_rules",
+    "ReleaseStage": "release_stage",
+    "ReleaseStageLiteral": "release_stage",
+    "ReleaseStatus": "release_status",
+    "ReleaseStatusLiteral": "release_status",
+    "ReleaseSummary": "release_summary",
+    "ReleaseView": "release_view",
     "Remediation": "remediation",
+    "Removal": "removal",
+    "RemovalLiteral": "removal",
     "RenameTerminalRequest": "rename_terminal_request",
     "RenameTerminalRequestParam": "rename_terminal_request",
+    "RenderFinding": "render_finding",
+    "RenderStatus": "render_status",
+    "RenderStatusLiteral": "render_status",
     "RenewAccessRequestBody": "renew_access_request_body",
     "RenewAccessRequestBodyParam": "renew_access_request_body",
     "ReplaceWorkstationScmCredentialRequest": "replace_workstation_scm_credential_request",
     "ReplaceWorkstationScmCredentialRequestParam": "replace_workstation_scm_credential_request",
+    "RequestChangesRequest": "request_changes_request",
+    "RequestChangesRequestParam": "request_changes_request",
     "RequestChannel": "request_channel",
     "RequestChannelLiteral": "request_channel",
     "RequestClosure": "request_closure",
@@ -5647,6 +6820,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RequestPayloadServiceAccountAccessVariantParam": "request_payload_service_account_access_variant",
     "RequestState": "request_state",
     "RequestStateLiteral": "request_state",
+    "RequirementsTally": "requirements_tally",
     "RescanResponse": "rescan_response",
     "RescanScope": "rescan_scope",
     "RescanScopeLiteral": "rescan_scope",
@@ -5654,12 +6828,22 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ResolutionSourceLiteral": "resolution_source",
     "ResolveFailureReason": "resolve_failure_reason",
     "ResolveFailureReasonLiteral": "resolve_failure_reason",
+    "ResolvedApprover": "resolved_approver",
+    "ResolvedApproverCatalogAdminsVariant": "resolved_approver_catalog_admins_variant",
+    "ResolvedApproverNobodyVariant": "resolved_approver_nobody_variant",
+    "ResolvedApproverTeamVariant": "resolved_approver_team_variant",
     "ResolvedGrant": "resolved_grant",
     "ResolvedImage": "resolved_image",
+    "Resource": "resource",
+    "ResourceParam": "resource",
+    "ResourceChange": "resource_change",
     "ResourceDenialCount": "resource_denial_count",
+    "ResourceFact": "resource_fact",
     "ResourceFamily": "resource_family",
     "ResourceKind": "resource_kind",
     "ResourceKindLiteral": "resource_kind",
+    "ResourceKindView": "resource_kind_view",
+    "ResourceKindsView": "resource_kinds_view",
     "ResourceLogsResponse": "resource_logs_response",
     "ResourceMetricsResponse": "resource_metrics_response",
     "ResourceMode": "resource_mode",
@@ -5684,6 +6868,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RestrictionEvaluationResult": "restriction_evaluation_result",
     "ResultsPage": "results_page",
     "RetentionAudit": "retention_audit",
+    "RetryRequest": "retry_request",
+    "RetryRequestParam": "retry_request",
+    "ReviewNote": "review_note",
     "RevokeSessionsResponse": "revoke_sessions_response",
     "RevokedS3Key": "revoked_s3_key",
     "RightsizingDirection": "rightsizing_direction",
@@ -5699,19 +6886,48 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RoleChangeRequestParam": "role_change_request",
     "RoleHolders": "role_holders",
     "RoleRef": "role_ref",
+    "RowStatus": "row_status",
+    "RowStatusLiteral": "row_status",
+    "RuleAction": "rule_action",
+    "RuleActionLiteral": "rule_action",
     "RuleConditions": "rule_conditions",
     "RuleConditionsParam": "rule_conditions",
+    "RuleDraft": "rule_draft",
+    "RuleDraftParam": "rule_draft",
+    "RuleGate": "rule_gate",
+    "RuleHistoryEntry": "rule_history_entry",
     "RuleId": "rule_id",
     "RuleIdLiteral": "rule_id",
     "RuleMatch": "rule_match",
     "RuleOrigin": "rule_origin",
     "RuleOriginLiteral": "rule_origin",
+    "RuleRef": "rule_ref",
+    "RuleSnapshot": "rule_snapshot",
     "RuleSummary": "rule_summary",
     "RuledOut": "ruled_out",
+    "RulesEvaluation": "rules_evaluation",
+    "RunCommits": "run_commits",
+    "RunError": "run_error",
+    "RunErrorCode": "run_error_code",
+    "RunErrorCodeLiteral": "run_error_code",
+    "RunLimits": "run_limits",
+    "RunLimitsParam": "run_limits",
+    "RunLimitsView": "run_limits_view",
     "RunOutcome": "run_outcome",
     "RunOutcomeLiteral": "run_outcome",
+    "RunStage": "run_stage",
+    "RunStageLiteral": "run_stage",
+    "RunStageEntry": "run_stage_entry",
     "RunStatus": "run_status",
     "RunStatusLiteral": "run_status",
+    "RunStep": "run_step",
+    "RunStepState": "run_step_state",
+    "RunStepStateLiteral": "run_step_state",
+    "RunTimelineBuild": "run_timeline_build",
+    "RunTimelineView": "run_timeline_view",
+    "RunTranscriptView": "run_transcript_view",
+    "RunUsage": "run_usage",
+    "RunView": "run_view",
     "RunnerFlavorCatalogEntry": "runner_flavor_catalog_entry",
     "RunnerFlavorCatalogResponse": "runner_flavor_catalog_response",
     "RunnerFlavorDto": "runner_flavor_dto",
@@ -5737,6 +6953,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RunnerFlavorName": "runner_flavor_name",
     "RunnerFlavorNameLiteral": "runner_flavor_name",
     "RunnerResourcesDto": "runner_resources_dto",
+    "RunningApp": "running_app",
+    "RunningVolume": "running_volume",
+    "Runtime": "runtime",
     "RuntimeAlertPriority": "runtime_alert_priority",
     "RuntimeAlertPriorityLiteral": "runtime_alert_priority",
     "RuntimeSecurityAlertLog": "runtime_security_alert_log",
@@ -5753,6 +6972,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SamlNameIdFormatLiteral": "saml_name_id_format",
     "SamlSettings": "saml_settings",
     "SamlSettingsParam": "saml_settings",
+    "SaveProductDraftRequest": "save_product_draft_request",
+    "SaveProductDraftRequestParam": "save_product_draft_request",
+    "SavedProductDraft": "saved_product_draft",
     "SavedQueriesPage": "saved_queries_page",
     "SavedQuery": "saved_query",
     "SavedQuerySort": "saved_query_sort",
@@ -5794,8 +7016,16 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ScopedBucketRequest": "scoped_bucket_request",
     "ScopedBucketRequestParam": "scoped_bucket_request",
     "ScoredReason": "scored_reason",
+    "Screen": "screen",
+    "ScreenParam": "screen",
+    "ScreenChange": "screen_change",
+    "ScreenState": "screen_state",
+    "ScreenStateParam": "screen_state",
+    "ScreenTest": "screen_test",
     "SearchMode": "search_mode",
     "SearchModeLiteral": "search_mode",
+    "SecretEnvironment": "secret_environment",
+    "SecretEnvironmentLiteral": "secret_environment",
     "SecretManagerRef": "secret_manager_ref",
     "SecretManagerRefParam": "secret_manager_ref",
     "SecretManagerType": "secret_manager_type",
@@ -5810,6 +7040,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecretRefSpecResponse": "secret_ref_spec_response",
     "SecretScope": "secret_scope",
     "SecretScopeLiteral": "secret_scope",
+    "SecretSort": "secret_sort",
+    "SecretSortLiteral": "secret_sort",
     "SecretType": "secret_type",
     "SecretTypeLiteral": "secret_type",
     "SecretValue": "secret_value",
@@ -5831,6 +7063,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SecurityResourceType": "security_resource_type",
     "SecurityResourceTypeLiteral": "security_resource_type",
     "SecuritySummaryResponse": "security_summary_response",
+    "SeedFrom": "seed_from",
+    "SeedFromLiteral": "seed_from",
     "SelectedLogLine": "selected_log_line",
     "SelectedLogLineParam": "selected_log_line",
     "SelfLimit": "self_limit",
@@ -5877,6 +7111,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetBucketObjectLockRequestParam": "set_bucket_object_lock_request",
     "SetBucketVersioningRequest": "set_bucket_versioning_request",
     "SetBucketVersioningRequestParam": "set_bucket_versioning_request",
+    "SetDraftRequest": "set_draft_request",
+    "SetDraftRequestParam": "set_draft_request",
     "SetHarborNetworkIsolationRequest": "set_harbor_network_isolation_request",
     "SetHarborNetworkIsolationRequestParam": "set_harbor_network_isolation_request",
     "SetKeyBudgetBody": "set_key_budget_body",
@@ -5893,6 +7129,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetPlacementDefaultRequestParam": "set_placement_default_request",
     "SetRolePermissionsRequestBody": "set_role_permissions_request_body",
     "SetRolePermissionsRequestBodyParam": "set_role_permissions_request_body",
+    "SetSecretValueRequest": "set_secret_value_request",
+    "SetSecretValueRequestParam": "set_secret_value_request",
     "SetSelfLimitsRequest": "set_self_limits_request",
     "SetSelfLimitsRequestParam": "set_self_limits_request",
     "SetServiceAccountAttributesRequest": "set_service_account_attributes_request",
@@ -5903,8 +7141,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetThresholdsBodyParam": "set_thresholds_body",
     "SetUserAttributesRequest": "set_user_attributes_request",
     "SetUserAttributesRequestParam": "set_user_attributes_request",
+    "SettingsChange": "settings_change",
+    "SettingsHistoryEntry": "settings_history_entry",
     "SetupOutcome": "setup_outcome",
     "SetupOutcomeLiteral": "setup_outcome",
+    "SetupReadiness": "setup_readiness",
     "Severity": "severity",
     "SeverityLiteral": "severity",
     "SeverityAssessment": "severity_assessment",
@@ -5945,15 +7186,25 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SharePointSourceConfigParam": "share_point_source_config",
     "SharedModelResponse": "shared_model_response",
     "SheetPreview": "sheet_preview",
+    "ShipResult": "ship_result",
     "SignComputeDockSshKeyRequest": "sign_compute_dock_ssh_key_request",
     "SignComputeDockSshKeyRequestParam": "sign_compute_dock_ssh_key_request",
     "SignComputeDockSshKeyResponse": "sign_compute_dock_ssh_key_response",
+    "SignOffRequest": "sign_off_request",
+    "SignOffRequestParam": "sign_off_request",
+    "SignOffView": "sign_off_view",
+    "SignUpMode": "sign_up_mode",
+    "SignUpModeLiteral": "sign_up_mode",
+    "SignUpSpec": "sign_up_spec",
+    "SignUpSpecParam": "sign_up_spec",
     "SignalBindingsDto": "signal_bindings_dto",
     "SignalThresholdsDto": "signal_thresholds_dto",
     "SignupFieldMode": "signup_field_mode",
     "SignupFieldModeLiteral": "signup_field_mode",
     "SignupIntendedUseOption": "signup_intended_use_option",
     "SignupRequesterKindOption": "signup_requester_kind_option",
+    "SkillFileDto": "skill_file_dto",
+    "SkillFileDtoParam": "skill_file_dto",
     "SkillRegistryCatalogEntry": "skill_registry_catalog_entry",
     "SkillRegistryRefDto": "skill_registry_ref_dto",
     "SkillRegistryRefDtoParam": "skill_registry_ref_dto",
@@ -5961,6 +7212,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SkillRegistryScopeDto": "skill_registry_scope_dto",
     "SkillRegistryScopeDtoLiteral": "skill_registry_scope_dto",
     "SkillResponse": "skill_response",
+    "SkipReason": "skip_reason",
+    "SkipReasonLiteral": "skip_reason",
     "SkippedPreviewPort": "skipped_preview_port",
     "SlotHistory": "slot_history",
     "SlotUsage": "slot_usage",
@@ -5969,6 +7222,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SourceSyncEvent": "source_sync_event",
     "SourceSyncKind": "source_sync_kind",
     "SourceSyncKindLiteral": "source_sync_kind",
+    "Spec": "spec",
+    "SpecEditRequest": "spec_edit_request",
+    "SpecEditRequestParam": "spec_edit_request",
+    "SpecEditResult": "spec_edit_result",
+    "SpecFile": "spec_file",
+    "SpecRole": "spec_role",
+    "SpecRoleParam": "spec_role",
+    "SpecView": "spec_view",
     "SpendBudget": "spend_budget",
     "SpendWindow": "spend_window",
     "SpendWindowLiteral": "spend_window",
@@ -5980,13 +7241,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SqlCopilotRequest": "sql_copilot_request",
     "SqlCopilotRequestParam": "sql_copilot_request",
     "SqlCopilotResponse": "sql_copilot_response",
+    "StartFrom": "start_from",
+    "StartFromLiteral": "start_from",
     "StartHealthScanResponse": "start_health_scan_response",
     "StartHelmConversionRunRequest": "start_helm_conversion_run_request",
     "StartHelmConversionRunRequestParam": "start_helm_conversion_run_request",
     "StartRedTeamRunRequest": "start_red_team_run_request",
     "StartRedTeamRunRequestParam": "start_red_team_run_request",
+    "StateMachine": "state_machine",
+    "StateMachineParam": "state_machine",
     "SteerLogInvestigationRequest": "steer_log_investigation_request",
     "SteerLogInvestigationRequestParam": "steer_log_investigation_request",
+    "StopCause": "stop_cause",
+    "StopCauseLiteral": "stop_cause",
     "StorageLimitCell": "storage_limit_cell",
     "StorageLimitMatrix": "storage_limit_matrix",
     "StorageLimitScope": "storage_limit_scope",
@@ -6029,13 +7296,31 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TableHealthFindingKindLiteral": "table_health_finding_kind",
     "TableHealthSeverity": "table_health_severity",
     "TableHealthSeverityLiteral": "table_health_severity",
+    "TagOptions": "tag_options",
     "TagReport": "tag_report",
     "TagResponse": "tag_response",
     "TagsResponse": "tags_response",
     "TargetLine": "target_line",
     "TargetSummary": "target_summary",
+    "TaskExecutor": "task_executor",
+    "TaskExecutorParam": "task_executor",
+    "TaskKind": "task_kind",
+    "TaskKindLiteral": "task_kind",
+    "Team": "team",
+    "TechnicalSpec": "technical_spec",
+    "Template": "template",
+    "TemplateBucket": "template_bucket",
+    "TemplateDatabase": "template_database",
+    "TemplateFact": "template_fact",
     "TemplateFakerField": "template_faker_field",
+    "TemplatePart": "template_part",
+    "TemplateResource": "template_resource",
+    "TemplateResourceKind": "template_resource_kind",
+    "TemplateResourceKindLiteral": "template_resource_kind",
+    "TemplateVolume": "template_volume",
     "TemporaryGrantExpiredLog": "temporary_grant_expired_log",
+    "Term": "term",
+    "TermParam": "term",
     "TestArgocdConnectionRequest": "test_argocd_connection_request",
     "TestArgocdConnectionRequestParam": "test_argocd_connection_request",
     "TestGitCredentialRequest": "test_git_credential_request",
@@ -6061,6 +7346,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TestS3ConnectionRequest": "test_s3_connection_request",
     "TestS3ConnectionRequestParam": "test_s3_connection_request",
     "TestS3ConnectionResponse": "test_s3_connection_response",
+    "TestedItem": "tested_item",
     "TicketCategory": "ticket_category",
     "TicketCategoryLiteral": "ticket_category",
     "TicketPriority": "ticket_priority",
@@ -6070,6 +7356,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TimeseriesMetric": "timeseries_metric",
     "TimeseriesMetricLiteral": "timeseries_metric",
     "TinyQueryLimitsResponse": "tiny_query_limits_response",
+    "TokenLifetimesSpec": "token_lifetimes_spec",
+    "TokenLifetimesSpecParam": "token_lifetimes_spec",
     "ToolErrorCode": "tool_error_code",
     "ToolErrorCodeLiteral": "tool_error_code",
     "ToolName": "tool_name",
@@ -6078,14 +7366,29 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ToolPermissionParam": "tool_permission",
     "TopDimension": "top_dimension",
     "TopDimensionLiteral": "top_dimension",
+    "Touched": "touched",
+    "TouchedParam": "touched",
+    "TouchedItem": "touched_item",
+    "TouchedItemParam": "touched_item",
     "TraceKind": "trace_kind",
     "TraceKindLiteral": "trace_kind",
     "TraceStep": "trace_step",
     "TrafficPoint": "traffic_point",
     "TrafficScope": "traffic_scope",
     "TrafficScopeLiteral": "traffic_scope",
+    "TranscriptMeta": "transcript_meta",
+    "TranscriptPart": "transcript_part",
+    "TranscriptPartCommandVariant": "transcript_part_command_variant",
+    "TranscriptPartEditVariant": "transcript_part_edit_variant",
+    "TranscriptPartMessageVariant": "transcript_part_message_variant",
+    "TranscriptPartOmittedVariant": "transcript_part_omitted_variant",
+    "TranscriptRole": "transcript_role",
+    "TranscriptRoleLiteral": "transcript_role",
     "TransferDashboardRequest": "transfer_dashboard_request",
     "TransferDashboardRequestParam": "transfer_dashboard_request",
+    "Transition": "transition",
+    "TransitionParam": "transition",
+    "TranslationMissing": "translation_missing",
     "TriggerAt": "trigger_at",
     "TriggerAtLiteral": "trigger_at",
     "TrinoCatalog": "trino_catalog",
@@ -6106,6 +7409,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Unit": "unit",
     "UnitLiteral": "unit",
     "UntrustedText": "untrusted_text",
+    "UnwrittenReason": "unwritten_reason",
+    "UnwrittenReasonLiteral": "unwritten_reason",
     "UpdateAccountProfile": "update_account_profile",
     "UpdateAccountProfileParam": "update_account_profile",
     "UpdateActionTypeRequest": "update_action_type_request",
@@ -6161,6 +7466,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateKafkaHfTopicRequestParam": "update_kafka_hf_topic_request",
     "UpdateLinkTypeRequest": "update_link_type_request",
     "UpdateLinkTypeRequestParam": "update_link_type_request",
+    "UpdateNodeRequest": "update_node_request",
+    "UpdateNodeRequestParam": "update_node_request",
     "UpdateObjectTypeRequest": "update_object_type_request",
     "UpdateObjectTypeRequestParam": "update_object_type_request",
     "UpdateOrgSecuritySettingsBody": "update_org_security_settings_body",
@@ -6175,6 +7482,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdatePipelineConfigRequestSharePointVariantParam": "update_pipeline_config_request_share_point_variant",
     "UpdatePipelineRequest": "update_pipeline_request",
     "UpdatePipelineRequestParam": "update_pipeline_request",
+    "UpdateProductRequest": "update_product_request",
+    "UpdateProductRequestParam": "update_product_request",
     "UpdatePropertyDefinitionRequest": "update_property_definition_request",
     "UpdatePropertyDefinitionRequestParam": "update_property_definition_request",
     "UpdateRedTeamScheduleRequest": "update_red_team_schedule_request",
@@ -6185,6 +7494,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateRefRequestParam": "update_ref_request",
     "UpdateRoleRequestBody": "update_role_request_body",
     "UpdateRoleRequestBodyParam": "update_role_request_body",
+    "UpdateRuleRequest": "update_rule_request",
+    "UpdateRuleRequestParam": "update_rule_request",
     "UpdateSavedQueryRequest": "update_saved_query_request",
     "UpdateSavedQueryRequestParam": "update_saved_query_request",
     "UpdateSecretRequestBody": "update_secret_request_body",
@@ -6200,12 +7511,19 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateSkillRequestParam": "update_skill_request",
     "UpdateTableClassificationBody": "update_table_classification_body",
     "UpdateTableClassificationBodyParam": "update_table_classification_body",
+    "UpdateTaskRequest": "update_task_request",
+    "UpdateTaskRequestParam": "update_task_request",
     "UpdateTicketStatusRequest": "update_ticket_status_request",
     "UpdateTicketStatusRequestParam": "update_ticket_status_request",
+    "UpdateUserPoolClientRequest": "update_user_pool_client_request",
+    "UpdateUserPoolClientRequestParam": "update_user_pool_client_request",
     "UpdateWorkstationSkillRegistriesRequest": "update_workstation_skill_registries_request",
     "UpdateWorkstationSkillRegistriesRequestParam": "update_workstation_skill_registries_request",
     "UpdateWorkstationTemplateRequest": "update_workstation_template_request",
     "UpdateWorkstationTemplateRequestParam": "update_workstation_template_request",
+    "UpgradeEdit": "upgrade_edit",
+    "UpgradeTarget": "upgrade_target",
+    "UpgradeTargetLiteral": "upgrade_target",
     "UploadManagedPostgresqlImportResponse": "upload_managed_postgresql_import_response",
     "UpsertCodeProfileRequest": "upsert_code_profile_request",
     "UpsertCodeProfileRequestParam": "upsert_code_profile_request",
@@ -6218,8 +7536,25 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UserAttributesEntry": "user_attributes_entry",
     "UserContextResponse": "user_context_response",
     "UserDenialCount": "user_denial_count",
+    "UserInvite": "user_invite",
+    "UserInviteParam": "user_invite",
     "UserMessageKind": "user_message_kind",
     "UserMessageKindLiteral": "user_message_kind",
+    "UserPoolClientCredentials": "user_pool_client_credentials",
+    "UserPoolClientKind": "user_pool_client_kind",
+    "UserPoolClientKindLiteral": "user_pool_client_kind",
+    "UserPoolClientSpec": "user_pool_client_spec",
+    "UserPoolClientStatus": "user_pool_client_status",
+    "UserPoolClientView": "user_pool_client_view",
+    "UserPoolPhase": "user_pool_phase",
+    "UserPoolPhaseLiteral": "user_pool_phase",
+    "UserPoolPolicy": "user_pool_policy",
+    "UserPoolSpec": "user_pool_spec",
+    "UserPoolSpecParam": "user_pool_spec",
+    "UserPoolStatus": "user_pool_status",
+    "UserPoolView": "user_pool_view",
+    "UserUpdate": "user_update",
+    "UserUpdateParam": "user_update",
     "UserWithRoles": "user_with_roles",
     "ValidationPlan": "validation_plan",
     "Value": "value",
@@ -6236,7 +7571,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VerifyScmTokenRequestParam": "verify_scm_token_request",
     "VerifySignupRequestBody": "verify_signup_request_body",
     "VerifySignupRequestBodyParam": "verify_signup_request_body",
+    "VersionChanges": "version_changes",
     "VersionEntry": "version_entry",
+    "VersionFacts": "version_facts",
+    "VersionNeed": "version_need",
+    "VersionNeedParam": "version_need",
     "VersionsResponse": "versions_response",
     "VettedBaseResponse": "vetted_base_response",
     "VirtualDesktopEndReason": "virtual_desktop_end_reason",
@@ -6272,11 +7611,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachineResponse": "virtual_machine_response",
     "VirtualMachineServiceState": "virtual_machine_service_state",
     "VirtualMachineServiceStateLiteral": "virtual_machine_service_state",
+    "VirtualMachineSort": "virtual_machine_sort",
+    "VirtualMachineSortLiteral": "virtual_machine_sort",
     "VirtualMachineUsageDto": "virtual_machine_usage_dto",
     "VirtualMachineUserResponse": "virtual_machine_user_response",
+    "VirtualMachineUserSort": "virtual_machine_user_sort",
+    "VirtualMachineUserSortLiteral": "virtual_machine_user_sort",
     "VirtualMachineUsersPage": "virtual_machine_users_page",
     "VirtualMachinesPage": "virtual_machines_page",
     "VirtualMachinesUsageResponse": "virtual_machines_usage_response",
+    "Visibility": "visibility",
+    "VisibilityLiteral": "visibility",
     "VmImageKind": "vm_image_kind",
     "VmImageKindLiteral": "vm_image_kind",
     "VolumeAccessMode": "volume_access_mode",
@@ -6319,9 +7664,15 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VolumeRestorePhase": "volume_restore_phase",
     "VolumeRestorePhaseLiteral": "volume_restore_phase",
     "VolumeRestoreResponse": "volume_restore_response",
+    "VolumeSort": "volume_sort",
+    "VolumeSortLiteral": "volume_sort",
     "VolumesPage": "volumes_page",
     "VolumesUsageResponse": "volumes_usage_response",
     "VulnerabilityCounts": "vulnerability_counts",
+    "WaitingKind": "waiting_kind",
+    "WaitingKindLiteral": "waiting_kind",
+    "WakeWait": "wake_wait",
+    "WakeWaitLiteral": "wake_wait",
     "WarningSeverity": "warning_severity",
     "WarningSeverityLiteral": "warning_severity",
     "WidenWindowRequest": "widen_window_request",
@@ -6370,6 +7721,29 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "WriteFileRequest": "write_file_request",
     "WriteFileRequestParam": "write_file_request",
     "WriteFileResponse": "write_file_response",
+    "YggApprovalRule": "ygg_approval_rule",
+    "YggApprovalView": "ygg_approval_view",
+    "YggNextAction": "ygg_next_action",
+    "YggNodeView": "ygg_node_view",
+    "YggResourceKind": "ygg_resource_kind",
+    "YggResourceKindLiteral": "ygg_resource_kind",
+    "YggRule": "ygg_rule",
+    "YggRuleParam": "ygg_rule",
+    "YggRuleCondition": "ygg_rule_condition",
+    "YggRuleConditionParam": "ygg_rule_condition",
+    "YggRuleConditionAddsResourceVariant": "ygg_rule_condition_adds_resource_variant",
+    "YggRuleConditionAddsResourceVariantParam": "ygg_rule_condition_adds_resource_variant",
+    "YggRuleConditionAlwaysVariant": "ygg_rule_condition_always_variant",
+    "YggRuleConditionAlwaysVariantParam": "ygg_rule_condition_always_variant",
+    "YggRuleConditionExternalVariant": "ygg_rule_condition_external_variant",
+    "YggRuleConditionExternalVariantParam": "ygg_rule_condition_external_variant",
+    "YggRuleConditionOverBudgetVariant": "ygg_rule_condition_over_budget_variant",
+    "YggRuleConditionOverBudgetVariantParam": "ygg_rule_condition_over_budget_variant",
+    "YggRuleConditionUsesModelVariant": "ygg_rule_condition_uses_model_variant",
+    "YggRuleConditionUsesModelVariantParam": "ygg_rule_condition_uses_model_variant",
+    "YggRunStatus": "ygg_run_status",
+    "YggRunStatusLiteral": "ygg_run_status",
+    "YggdrasilProcessLog": "yggdrasil_process_log",
     "ZoneBucketOptions": "zone_bucket_options",
 }
 
@@ -6405,8 +7779,13 @@ __all__ = [
     "AccessCheckRequestBody",
     "AccessCheckRequestBodyParam",
     "AccessCheckResult",
+    "AccessEntry",
+    "AccessEntryParam",
     "AccessExplanation",
+    "AccessFacts",
     "AccessInventoryPage",
+    "AccessInventorySort",
+    "AccessInventorySortLiteral",
     "AccessLine",
     "AccessOrigin",
     "AccessOriginDirectVariant",
@@ -6451,6 +7830,8 @@ __all__ = [
     "ActionParameterParam",
     "ActionResult",
     "ActionType",
+    "ActivityChange",
+    "ActivityEvent",
     "AddGroupMemberRequestBody",
     "AddGroupMemberRequestBodyParam",
     "AddServiceAccountAttributeRequest",
@@ -6522,9 +7903,13 @@ __all__ = [
     "AiClassifyRequestBody",
     "AiClassifyRequestBodyParam",
     "AiClassifyResponseBody",
+    "AiDrafted",
+    "AiDraftedLiteral",
     "AiEditRequest",
     "AiEditRequestParam",
     "AiEditResponse",
+    "AiModel",
+    "AiModelParam",
     "AiUsageBreakdownResponse",
     "AiUsageBreakdownRow",
     "AiUsageModelKind",
@@ -6541,6 +7926,8 @@ __all__ = [
     "AirflowConnectionS3Session",
     "AirflowCrdSpecResponse",
     "AirflowCrdStatusResponse",
+    "AirflowEgressHostRequest",
+    "AirflowEgressHostRequestParam",
     "AirflowEgressRequest",
     "AirflowEgressRequestParam",
     "AirflowInClusterLinkRequest",
@@ -6566,6 +7953,9 @@ __all__ = [
     "AntivirusConfigParam",
     "ApiErrorBody",
     "ApiKeyResponse",
+    "AppHealth",
+    "AppHealthState",
+    "AppHealthStateLiteral",
     "AppInstanceCustomDomain",
     "AppInstanceCustomDomainParam",
     "AppInstanceResponse",
@@ -6573,15 +7963,21 @@ __all__ = [
     "AppProtocolLiteral",
     "AppTemplateResponse",
     "AppUsageRef",
+    "AppWake",
     "AppliedEffect",
     "AppliedEffectLiteral",
     "AppliedProposal",
     "ApplyApprovalPresetResponse",
+    "ApplyBounce",
     "ApplyManifestsRequest",
     "ApplyManifestsRequestParam",
     "ApplyManifestsResponse",
     "ApplyOntologyProposalRequest",
     "ApplyOntologyProposalRequestParam",
+    "ApplyState",
+    "ApplyStateLiteral",
+    "ApplyView",
+    "Approvable",
     "ApprovalCommentView",
     "ApprovalKind",
     "ApprovalKindLiteral",
@@ -6594,8 +7990,26 @@ __all__ = [
     "ApprovalRuleKeyLiteral",
     "ApprovalRulesResponse",
     "ApprovalView",
+    "ApproveChangeRequest",
+    "ApproveChangeRequestParam",
+    "Approver",
+    "ApproverParam",
+    "ApproverAppOwnerVariant",
+    "ApproverAppOwnerVariantParam",
+    "ApproverCatalogAdminsVariant",
+    "ApproverCatalogAdminsVariantParam",
     "ApproverGroup",
     "ApproverGroupLiteral",
+    "ApproverGroupVariant",
+    "ApproverGroupVariantParam",
+    "ArchDatabase",
+    "ArchDeployment",
+    "ArchLink",
+    "ArchPart",
+    "ArchResource",
+    "ArchVolume",
+    "Architecture",
+    "ArchitectureFacts",
     "ArchiveDownloadResponse",
     "ArchiveExportRequest",
     "ArchiveExportRequestParam",
@@ -6684,9 +8098,15 @@ __all__ = [
     "AskAiAgentRequest",
     "AskAiAgentRequestParam",
     "AskAiAgentResponse",
+    "Assignee",
+    "AssigneeKind",
+    "AssigneeKindLiteral",
     "AssistantAnswer",
     "AssistantRequest",
     "AssistantRequestParam",
+    "AssistantState",
+    "AssistantStateKind",
+    "AssistantStateKindLiteral",
     "AtlasArticle",
     "AtlasArticleSummary",
     "AtlasAssistantRequest",
@@ -6826,6 +8246,7 @@ __all__ = [
     "AuditLogEventWorkstationFileAccessVariant",
     "AuditLogEventWorkstationPreviewSessionVariant",
     "AuditLogEventWorkstationTerminalCommandVariant",
+    "AuditLogEventYggdrasilProcessVariant",
     "AuditLogFreshness",
     "AuditLogPageAuditEntryDataItem",
     "AuditLogPageListAuditLogItemDataItem",
@@ -6833,6 +8254,10 @@ __all__ = [
     "AuditLogPageListAuditLogItem",
     "AuditLogProtocol",
     "AuditLogProtocolLiteral",
+    "AuthProvider",
+    "AuthProviderParam",
+    "AuthSpec",
+    "AuthSpecParam",
     "AuthorizePreviewResponse",
     "AuthzBreakGlassUsedLog",
     "AuthzOrganizationPolicyRevokedLog",
@@ -6852,6 +8277,8 @@ __all__ = [
     "BackupPlacementLiteral",
     "BackupPolicy",
     "BackupPolicyLiteral",
+    "BackupState",
+    "BackupStateLiteral",
     "BackupTargetCrdSpecResponse",
     "BackupTargetInstance",
     "BackupTargetInstanceLiteral",
@@ -6876,7 +8303,12 @@ __all__ = [
     "BifrostTimeseriesResponse",
     "BifrostTopResponse",
     "BifrostTopRowDto",
+    "Blocker",
+    "BounceCode",
+    "BounceCodeLiteral",
     "BranchList",
+    "BrandingSpec",
+    "BrandingSpecParam",
     "BucketArchiveOperation",
     "BucketCreatedLog",
     "BucketCredentials",
@@ -6894,6 +8326,8 @@ __all__ = [
     "BucketObjectVersionListing",
     "BucketOptionUnavailable",
     "BucketOptionUnavailableLiteral",
+    "BucketRefInput",
+    "BucketRefInputParam",
     "BucketRefSpecResponse",
     "BucketTagInput",
     "BucketTagInputParam",
@@ -6910,8 +8344,29 @@ __all__ = [
     "BudgetWindow",
     "BudgetWindowLiteral",
     "BudgetsOverview",
+    "BuildDetail",
+    "BuildLogView",
+    "BuildRequest",
+    "BuildRequestParam",
+    "BuildStarted",
+    "BuildStatus",
+    "BuildStatusLiteral",
+    "BuildStep",
+    "BuildStepLiteral",
+    "BuildTest",
+    "BuildTestState",
+    "BuildTestStateLiteral",
+    "BuildView",
+    "BuildWaiting",
     "CanonicalRefs",
+    "CapabilityView",
     "CapacityUsageItemResponse",
+    "CaptureMode",
+    "CaptureModeLiteral",
+    "CaptureStatus",
+    "CaptureStatusLiteral",
+    "CaptureSummary",
+    "CarriedChange",
     "CatalogExposureResponse",
     "CatalogExposureTableEntry",
     "CatalogFailureKind",
@@ -6921,9 +8376,22 @@ __all__ = [
     "CatalogModel",
     "CatalogRepositoryResponse",
     "CatalogResponse",
+    "CatalogSettings",
+    "CatalogSettingsParam",
     "CatalogueMode",
     "CatalogueModeLiteral",
     "CephZoneResponse",
+    "Change",
+    "ChangeDesignView",
+    "ChangeEventView",
+    "ChangeKind",
+    "ChangeKindLiteral",
+    "ChangeLine",
+    "ChangeRef",
+    "ChangeStatus",
+    "ChangeStatusLiteral",
+    "ChangeSummary",
+    "ChangeView",
     "ChangelogEntryResponse",
     "ChannelBody",
     "ChannelBodyParam",
@@ -6941,8 +8409,19 @@ __all__ = [
     "CheckMethodLiteral",
     "CheckNameAvailabilityResponseData",
     "CheckOrganizationNameAvailabilityResponseData",
+    "CheckPlan",
+    "CheckPlanState",
+    "CheckPlanStateLiteral",
+    "CheckResult",
+    "CheckRun",
+    "CheckState",
+    "CheckStateLiteral",
+    "CheckStep",
     "CheckoutRequest",
     "CheckoutRequestParam",
+    "ChoiceNeed",
+    "ChooseRequest",
+    "ChooseRequestParam",
     "ClassSource",
     "ClassSourceLiteral",
     "ClassificationConfig",
@@ -6960,11 +8439,17 @@ __all__ = [
     "CodeChanges",
     "CodeCommandKind",
     "CodeCommandKindLiteral",
+    "CodeCommit",
+    "CodeCompare",
     "CodeContextUsage",
     "CodeEditQueuedMessageRequest",
     "CodeEditQueuedMessageRequestParam",
+    "CodeFile",
+    "CodeFileChange",
     "CodeFileContent",
     "CodeFileEntry",
+    "CodeFileStatus",
+    "CodeFileStatusLiteral",
     "CodeHandoffInput",
     "CodeHandoffInputParam",
     "CodeMessage",
@@ -7025,6 +8510,10 @@ __all__ = [
     "CodeSlashCommand",
     "CodeTitleSourceDto",
     "CodeTitleSourceDtoLiteral",
+    "CodeTree",
+    "CodeTreeFile",
+    "CodeUnreadable",
+    "CodeUnreadableLiteral",
     "CodeUnregisteredDto",
     "CodeUnregisteredState",
     "CodeUnregisteredStateLiteral",
@@ -7035,6 +8524,9 @@ __all__ = [
     "CollectorState",
     "CollectorStateLiteral",
     "CollectorStatus",
+    "CommentRequest",
+    "CommentRequestParam",
+    "CommitRange",
     "CommitRequest",
     "CommitRequestParam",
     "CommitResponse",
@@ -7046,6 +8538,8 @@ __all__ = [
     "CompleteMultipartUploadRequestParam",
     "CompletedPartInfo",
     "CompletedPartInfoParam",
+    "ComponentOrigin",
+    "ComponentOriginLiteral",
     "ComputeDockCrdPartition",
     "ComputeDockCrdSpecResponse",
     "ComputeDockPartitionStatus",
@@ -7067,8 +8561,13 @@ __all__ = [
     "ConfigAppliedState",
     "ConfigAppliedStateLiteral",
     "ConfigAppliedView",
+    "ConfigKeyView",
     "ConfigurationModel",
     "ConfigurationModelLiteral",
+    "ConfirmRequest",
+    "ConfirmRequestParam",
+    "ConnectionPreset",
+    "ConnectionPresetLiteral",
     "ConnectorDescriptorResponse",
     "ConsoleAuthzDecisionLog",
     "ConsoleConfigFeatureFlag",
@@ -7078,6 +8577,7 @@ __all__ = [
     "ContainerAppArgocdResponse",
     "ContainerAppArgocdState",
     "ContainerAppArgocdStateLiteral",
+    "ContainerAppAuthStatus",
     "ContainerAppCrdSpecResponse",
     "ContainerAppImageSyncedLog",
     "ContainerAppMetrics",
@@ -7124,10 +8624,14 @@ __all__ = [
     "CountRefRequest",
     "CountRefRequestParam",
     "CountSecretsResponse",
+    "Coverage",
     "CoverageAttempt",
     "CoverageStatus",
     "CoverageStatusLiteral",
     "CoverageUnit",
+    "CrawlState",
+    "CrawlStateKind",
+    "CrawlStateKindLiteral",
     "CrdOwner",
     "CrdOwnerGitopsVariant",
     "CrdOwnerPipelineVariant",
@@ -7151,6 +8655,8 @@ __all__ = [
     "CreateAppInstanceCrdRequestBodyParam",
     "CreateBackupTargetCrdRequestBody",
     "CreateBackupTargetCrdRequestBodyParam",
+    "CreateChangeRequest",
+    "CreateChangeRequestParam",
     "CreateCodeSessionRequest",
     "CreateCodeSessionRequestParam",
     "CreateComputeDockCrdRequestBody",
@@ -7237,6 +8743,8 @@ __all__ = [
     "CreateModelServingRequestParam",
     "CreateNextflowCrdRequestBody",
     "CreateNextflowCrdRequestBodyParam",
+    "CreateNodeRequest",
+    "CreateNodeRequestParam",
     "CreateObjectTypeRequest",
     "CreateObjectTypeRequestParam",
     "CreateOpenDataPipelineRequest",
@@ -7285,6 +8793,8 @@ __all__ = [
     "CreateRegistryProjectRequestBodyParam",
     "CreateRegistryProxyRequestBody",
     "CreateRegistryProxyRequestBodyParam",
+    "CreateReleaseRequest",
+    "CreateReleaseRequestParam",
     "CreateRoleRequestBody",
     "CreateRoleRequestBodyParam",
     "CreateS3CopyPipelineRequest",
@@ -7309,6 +8819,8 @@ __all__ = [
     "CreateSkillRegistryRequestParam",
     "CreateSkillRequest",
     "CreateSkillRequestParam",
+    "CreateStreamRequest",
+    "CreateStreamRequestParam",
     "CreateSupportMessageRequest",
     "CreateSupportMessageRequestParam",
     "CreateSupportTicketRequest",
@@ -7318,6 +8830,10 @@ __all__ = [
     "CreateTrinoPipelineRequest",
     "CreateUser",
     "CreateUserParam",
+    "CreateUserPoolClientRequest",
+    "CreateUserPoolClientRequestParam",
+    "CreateUserPoolRequest",
+    "CreateUserPoolRequestParam",
     "CreateVirtualMachineCrdRequestBody",
     "CreateVirtualMachineCrdRequestBodyParam",
     "CreateVirtualMachineDesktopBody",
@@ -7338,8 +8854,15 @@ __all__ = [
     "CreditBudgetsResponse",
     "CreditLedgerLine",
     "CreditLedgerResponse",
+    "CreditLedgerSort",
+    "CreditLedgerSortLiteral",
     "CreditSpendByModel",
     "CreditSpendByModelResponse",
+    "CronConcurrencyPolicy",
+    "CronConcurrencyPolicyLiteral",
+    "CronJobInput",
+    "CronJobInputParam",
+    "CronJobResponse",
     "CustomDomainAvailabilityResponse",
     "CustomDomainDnsRecord",
     "CustomDomainHolder",
@@ -7359,6 +8882,9 @@ __all__ = [
     "CustomMetricsQueryResponse",
     "CustomResourceInput",
     "CustomResourceInputParam",
+    "CustomerOrganization",
+    "CustomerOrganizationUpdate",
+    "CustomerOrganizationUpdateParam",
     "CutOwner",
     "CutOwnerLiteral",
     "CveAction",
@@ -7381,7 +8907,10 @@ __all__ = [
     "DashboardWidgetParam",
     "DataAccessBaseline",
     "DataAccessBaselineLiteral",
+    "DataChange",
+    "DataChangeParam",
     "DataContainerOverview",
+    "DataDeletionGate",
     "DataDock",
     "DataDockCatalogInfo",
     "DataDockCatalogKind",
@@ -7406,19 +8935,31 @@ __all__ = [
     "DataDockStatusLiteral",
     "DataDockType",
     "DataDockTypeLiteral",
+    "DataNote",
+    "DataNoteCode",
+    "DataNoteCodeLiteral",
+    "DataOp",
+    "DataOpLiteral",
     "DataVerb",
     "DataVerbLiteral",
     "DataVerbDecision",
+    "DatabaseEngine",
+    "DatabaseEngineLiteral",
+    "DbColumn",
+    "DbTable",
     "DecideAccessRequestBody",
     "DecideAccessRequestBodyParam",
     "DecideSensitivity",
     "DecideSensitivityParam",
     "DecideStepConfig",
     "DecideStepConfigParam",
+    "Decision",
     "DecisionRunner",
     "DecisionRunnerLiteral",
     "DecisionServingConfig",
     "DecisionServingConfigParam",
+    "DecisionStatus",
+    "DecisionStatusLiteral",
     "DecisionSurface",
     "DecisionSurfaceLiteral",
     "DeclaredBy",
@@ -7427,6 +8968,7 @@ __all__ = [
     "DeclaredKindLiteral",
     "DeclaredLink",
     "DeclaredNetwork",
+    "DecommissionView",
     "DedupingStrategy",
     "DedupingStrategyParam",
     "DefaultRetentionInput",
@@ -7436,6 +8978,43 @@ __all__ = [
     "DeletePreviewDownstream",
     "DeletePreviewResponse",
     "DeleteWarning",
+    "DeltaOp",
+    "DeltaOpLiteral",
+    "DeploymentEvent",
+    "DeploymentPlace",
+    "DeploymentPlaceLiteral",
+    "DescribeArea",
+    "DescribeAreaLiteral",
+    "DescribeCounts",
+    "DescribeOrigin",
+    "DescribeProposal",
+    "DescribeProposalInterfaceVariant",
+    "DescribeProposalItemVariant",
+    "DescribeProposalPartVariant",
+    "DescribeRequest",
+    "DescribeRequestParam",
+    "DescribeRow",
+    "DescribeStarted",
+    "DescribeView",
+    "DesignBuild",
+    "DesignCheck",
+    "DesignComponent",
+    "DesignDiffRow",
+    "DesignFeature",
+    "DesignFinding",
+    "DesignRender",
+    "DesignRole",
+    "DesignScreen",
+    "DesignScreenRef",
+    "DesignSide",
+    "DesignSource",
+    "DesignSourceOption",
+    "DesignState",
+    "DesignSystemFact",
+    "DesignUpgrade",
+    "DesignUpgradeRequest",
+    "DesignUpgradeRequestParam",
+    "DesignView",
     "DestinationConfig",
     "DestinationConfigParam",
     "DetachImageSourceRequest",
@@ -7449,6 +9028,12 @@ __all__ = [
     "DevWorkstationSetupReportResponse",
     "DevWorkstationStatusResponse",
     "DevWorkstationTranscriptEntry",
+    "DiffHunk",
+    "DiffLine",
+    "DiffLineKind",
+    "DiffLineKindLiteral",
+    "DiffStatus",
+    "DiffStatusLiteral",
     "DigestSignature",
     "DigestSignaturesRequest",
     "DigestSignaturesRequestParam",
@@ -7457,6 +9042,8 @@ __all__ = [
     "DirectAccessChangeBypassedRuleLog",
     "DirectAccessChangePage",
     "DirectAccessChangeResponse",
+    "DirectAccessChangeSort",
+    "DirectAccessChangeSortLiteral",
     "DirectAccessChangedLog",
     "DirectChangeText",
     "DiscardRequest",
@@ -7470,6 +9057,43 @@ __all__ = [
     "DomainVerificationStateDtoLiteral",
     "DowngradeOffer",
     "DownloadServiceAccountResponse",
+    "DraftAnswer",
+    "DraftAnswerParam",
+    "DraftCapability",
+    "DraftCapabilityParam",
+    "DraftEvent",
+    "DraftEventCapabilityVariant",
+    "DraftEventDoneVariant",
+    "DraftEventEntityVariant",
+    "DraftEventErrorVariant",
+    "DraftEventFieldVariant",
+    "DraftEventHookVariant",
+    "DraftEventItemVariant",
+    "DraftEventJourneyVariant",
+    "DraftEventQuestionVariant",
+    "DraftEventRoleVariant",
+    "DraftEventScreenVariant",
+    "DraftEventStateMachineVariant",
+    "DraftEventTaskVariant",
+    "DraftEventTermVariant",
+    "DraftEventVersionVariant",
+    "DraftFocus",
+    "DraftFocusParam",
+    "DraftPreview",
+    "DraftPreviewView",
+    "DraftQuestionRequest",
+    "DraftQuestionRequestParam",
+    "DraftReply",
+    "DraftRequest",
+    "DraftRequestParam",
+    "DraftSpec",
+    "DraftSpecParam",
+    "DraftVersion",
+    "DraftVersionParam",
+    "DropDescribeRequest",
+    "DropDescribeRequestParam",
+    "DropProposalRequest",
+    "DropProposalRequestParam",
     "DropReasonCount",
     "DuplicateDashboardRequest",
     "DuplicateDashboardRequestParam",
@@ -7477,6 +9101,7 @@ __all__ = [
     "DynamicLabelPlaceholder",
     "DynamicLabelPlaceholderParam",
     "EarlierRecoveryWindow",
+    "Edge",
     "EdgeActionBody",
     "EdgeActionBodyParam",
     "EdgeActionResponse",
@@ -7484,7 +9109,18 @@ __all__ = [
     "EdgeClassLiteral",
     "EdgeCut",
     "EdgeLink",
+    "EdgeSpec",
     "EdgeTrafficResponse",
+    "EdgeType",
+    "EdgeTypeLiteral",
+    "EditKind",
+    "EditKindLiteral",
+    "EditOp",
+    "EditOpLiteral",
+    "EditPlanRequest",
+    "EditPlanRequestParam",
+    "EditedProposal",
+    "EditedProposalParam",
     "Effect",
     "EffectLiteral",
     "EffectiveDataAccessResponse",
@@ -7512,6 +9148,8 @@ __all__ = [
     "EnforcementStatusLiteral",
     "Engine",
     "EngineLiteral",
+    "Entity",
+    "EntityParam",
     "EnvVarInput",
     "EnvVarInputParam",
     "EnvVarSpecResponse",
@@ -7521,22 +9159,43 @@ __all__ = [
     "EnvironmentDirectoryEntry",
     "EnvironmentGovernance",
     "EnvironmentGovernanceParam",
+    "EnvironmentHarbor",
+    "EnvironmentKind",
+    "EnvironmentKindLiteral",
     "EnvironmentLabel",
     "EnvironmentLabelLiteral",
     "EnvironmentMapNode",
     "EnvironmentMapResponse",
     "EnvironmentRef",
+    "EnvironmentView",
+    "EvaluateRulesRequest",
+    "EvaluateRulesRequestParam",
+    "EvaluateRulesRequestChangeVariant",
+    "EvaluateRulesRequestChangeVariantParam",
+    "EvaluateRulesRequestDraftVariant",
+    "EvaluateRulesRequestDraftVariantParam",
+    "EventAgent",
+    "EventAgentLiteral",
     "Evidence",
     "EvidenceItem",
     "EvidenceLink",
     "EvidenceLinkKind",
     "EvidenceLinkKindLiteral",
+    "Example",
+    "ExampleParam",
+    "ExampleCheck",
+    "ExampleEvidence",
+    "ExampleEvidenceLiteral",
+    "ExampleState",
+    "ExampleTest",
     "ExcludedBlock",
     "ExecuteActionRequest",
     "ExecuteActionRequestParam",
     "ExecuteRequest",
     "ExecuteRequestParam",
     "Execution",
+    "ExecutorKind",
+    "ExecutorKindLiteral",
     "ExplainAccessBody",
     "ExplainAccessBodyParam",
     "ExplainReason",
@@ -7554,8 +9213,13 @@ __all__ = [
     "ExtensionRequestItem",
     "ExtensionRequestItemParam",
     "ExtensionStatus",
+    "ExternalEgressPathResponse",
     "ExternalS3Bucket",
     "ExternalS3BucketParam",
+    "FactHeld",
+    "FactOrigin",
+    "FactSource",
+    "FactSourceLiteral",
     "FakerFieldType",
     "FakerSchemaOverview",
     "FakerTableFieldOptions",
@@ -7564,9 +9228,17 @@ __all__ = [
     "FakerTableFieldsParam",
     "FakerTableOverview",
     "FakerTableTemplate",
+    "FeatureRef",
     "FeatureRequest",
     "FeatureRequestParam",
+    "Field",
+    "FieldParam",
+    "FieldKind",
+    "FieldKindLiteral",
+    "FileColumn",
+    "FileColumnParam",
     "FileContent",
+    "FileDiff",
     "FileImportResult",
     "FileMountInput",
     "FileMountInputParam",
@@ -7593,7 +9265,11 @@ __all__ = [
     "FileSorterSourceConfigExternalS3VariantParam",
     "FileSorterSourceConfigHarborBucketVariant",
     "FileSorterSourceConfigHarborBucketVariantParam",
+    "FileSummary",
+    "FileSummaryParam",
+    "FinalBackupView",
     "Finding",
+    "FindingBox",
     "FindingFilter",
     "FindingFilterParam",
     "FixTarget",
@@ -7605,21 +9281,34 @@ __all__ = [
     "FlowVerdictLiteral",
     "FollowUpLogInvestigationRequest",
     "FollowUpLogInvestigationRequestParam",
+    "ForeignAirflowConnectionResponse",
+    "ForeignAirflowConnectionsResponse",
+    "ForeignConnectionReachability",
+    "ForeignConnectionReachabilityLiteral",
+    "ForgeAccess",
+    "ForgeAccessRequest",
+    "ForgeAccessRequestParam",
     "ForgeAlignmentResponse",
     "ForgejoRepoEntry",
     "ForgejoRunnerResponse",
     "ForgejoRunnerStatusResponse",
     "ForkCodeSessionRequest",
     "ForkCodeSessionRequestParam",
+    "FunctionalSpec",
     "GDriveExtractionConfig",
     "GDriveExtractionConfigParam",
     "GDriveExtractionType",
     "GDriveExtractionTypeLiteral",
     "GDriveSourceConfig",
     "GDriveSourceConfigParam",
+    "GateApprover",
+    "GateItem",
     "GcStatusResponse",
     "GenerateOntologyRequest",
     "GenerateOntologyRequestParam",
+    "GeneratePlanRequest",
+    "GeneratePlanRequestParam",
+    "GeneratedFile",
     "GetConsoleConfigResponse",
     "GetFakerFieldTypesResponse",
     "GetFakerSchemaResponse",
@@ -7733,6 +9422,9 @@ __all__ = [
     "HfVolumePhaseLiteral",
     "HistogramBucketDto",
     "HoldersSummary",
+    "Home",
+    "Hook",
+    "HookParam",
     "IcebergColumnDefinition",
     "IcebergColumnDefinitionParam",
     "IcebergConnectorDataContainer",
@@ -7772,6 +9464,7 @@ __all__ = [
     "ImportSamlMetadataRequest",
     "ImportSamlMetadataRequestParam",
     "ImportedColumn",
+    "InUseVersion",
     "InboundEmailDestinationConfig",
     "InboundEmailDestinationConfigParam",
     "InboundEmailDestinationConfigDataContainerVariant",
@@ -7788,6 +9481,16 @@ __all__ = [
     "InboundEmailSourceConfigParam",
     "InboundEmailSourceConfigImapVariant",
     "InboundEmailSourceConfigImapVariantParam",
+    "Inbox",
+    "InboxApproval",
+    "InboxChange",
+    "InboxItem",
+    "InboxKind",
+    "InboxKindLiteral",
+    "InboxUnread",
+    "InferenceProvider",
+    "InferenceProviderLiteral",
+    "InfraSpec",
     "InitContainerInput",
     "InitContainerInputParam",
     "InitContainerResponse",
@@ -7795,11 +9498,44 @@ __all__ = [
     "InstallMediaLiteral",
     "InstancePage",
     "InstanceUsageDto",
+    "InstructRequest",
+    "InstructRequestParam",
+    "InstructScope",
+    "InstructScopeLiteral",
+    "InstructTarget",
+    "InstructTargetParam",
+    "InstructionBuild",
+    "InstructionChoice",
+    "InstructionEntry",
+    "InstructionFile",
+    "InstructionFileStatus",
+    "InstructionFileStatusLiteral",
+    "InstructionKind",
+    "InstructionKindLiteral",
+    "InstructionOutcome",
+    "InstructionOutcomeLiteral",
+    "InstructionRefusal",
+    "InstructionResult",
+    "InstructionRowState",
+    "InstructionRowStateLiteral",
+    "InstructionRun",
+    "InstructionState",
+    "InstructionStateLiteral",
+    "InstructionView",
+    "IntakeFormat",
+    "IntakeFormatLiteral",
+    "Interface",
     "InternetExposureState",
     "InternetExposureStateLiteral",
     "InvalidatedApprovalView",
     "InvalidationReason",
     "InvalidationReasonLiteral",
+    "InvariantFinding",
+    "InvariantId",
+    "InvariantIdLiteral",
+    "InvariantResult",
+    "InvariantStatus",
+    "InvariantStatusLiteral",
     "InventoryCounts",
     "InventoryFilter",
     "InventoryFilterLiteral",
@@ -7816,6 +9552,9 @@ __all__ = [
     "InvestigationSubjectOrganizationVariant",
     "InvestigationSubjectOrganizationVariantParam",
     "InvestigationSubjectView",
+    "Invitation",
+    "InvitationCreate",
+    "InvitationCreateParam",
     "InvitationDelivery",
     "InvitationDeliveryLiteral",
     "InvitationEmailStatus",
@@ -7832,11 +9571,32 @@ __all__ = [
     "IssuedInvitation",
     "IssuedS3Key",
     "IssuedScopedS3Key",
+    "ItemCounts",
+    "ItemDelta",
+    "ItemEdit",
+    "ItemEditParam",
+    "ItemKind",
+    "ItemKindLiteral",
+    "ItemOrigin",
+    "ItemRecord",
+    "ItemStep",
+    "ItemTestState",
+    "Journey",
+    "JourneyParam",
+    "JourneyStep",
+    "JourneyStepParam",
+    "JourneyStepRef",
     "KafkaConsumerGroup",
     "KafkaHfServiceResponse",
     "KafkaHfTopicResponse",
     "KafkaMetadata",
     "KafkaTopicInfo",
+    "KeepDescribeRequest",
+    "KeepDescribeRequestParam",
+    "KeepProposalRequest",
+    "KeepProposalRequestParam",
+    "KeptEdit",
+    "KeptEditParam",
     "KpiThreshold",
     "KpiThresholdParam",
     "Label",
@@ -7846,6 +9606,8 @@ __all__ = [
     "LabelTypeStaticVariantParam",
     "LaunchNextflowRunRequestBody",
     "LaunchNextflowRunRequestBodyParam",
+    "Layer",
+    "LayerLiteral",
     "LifecycleExpirationInput",
     "LifecycleExpirationInputParam",
     "LifecycleFilterInput",
@@ -7861,9 +9623,12 @@ __all__ = [
     "LiftAgentVerdictBodyParam",
     "LimitSource",
     "LimitSourceLiteral",
+    "Line",
     "LinkForgejoCredentialRequest",
     "LinkForgejoCredentialRequestParam",
     "LinkForgejoCredentialResponse",
+    "LinkKind",
+    "LinkKindLiteral",
     "LinkPort",
     "LinkType",
     "ListAuditLogItem",
@@ -7912,6 +9677,7 @@ __all__ = [
     "LogInvestigationSummary",
     "LogLevel",
     "LogLevelLiteral",
+    "LogSection",
     "LogSourceDto",
     "LogStream",
     "LogStreamLiteral",
@@ -7923,6 +9689,8 @@ __all__ = [
     "ManagedMailConfigResponse",
     "ManagedPostgresqlBackupCrdResponse",
     "ManagedPostgresqlBackupResponse",
+    "ManagedPostgresqlBackupSort",
+    "ManagedPostgresqlBackupSortLiteral",
     "ManagedPostgresqlBackupsPage",
     "ManagedPostgresqlCrdSpecResponse",
     "ManagedPostgresqlExtensionsResponse",
@@ -7936,6 +9704,8 @@ __all__ = [
     "ManagedPostgresqlImportPhase",
     "ManagedPostgresqlImportPhaseLiteral",
     "ManagedPostgresqlImportResponse",
+    "ManagedPostgresqlImportSort",
+    "ManagedPostgresqlImportSortLiteral",
     "ManagedPostgresqlImportUpload",
     "ManagedPostgresqlImportUploadMultipartVariant",
     "ManagedPostgresqlImportUploadSimpleVariant",
@@ -7977,6 +9747,10 @@ __all__ = [
     "McpToolCallOutcomeLiteral",
     "MedallionTier",
     "MedallionTierLiteral",
+    "MemberAdd",
+    "MemberAddParam",
+    "MemberRoles",
+    "MemberRolesParam",
     "MessageAttachment",
     "MessageAttachmentParam",
     "MessageAuthorKind",
@@ -7997,6 +9771,11 @@ __all__ = [
     "MetricSeriesDto",
     "MetricsRange",
     "MetricsRangeLiteral",
+    "MfaMode",
+    "MfaModeLiteral",
+    "MfaSpec",
+    "MfaSpecParam",
+    "MigrationFile",
     "MirrorBody",
     "MirrorBodyParam",
     "MirrorImageBody",
@@ -8004,7 +9783,13 @@ __all__ = [
     "MirrorRunResponse",
     "MirrorStateResponse",
     "ModelCatalogResponse",
+    "ModelCatalogSort",
+    "ModelCatalogSortLiteral",
+    "ModelCheck",
+    "ModelCheckStatus",
+    "ModelCheckStatusLiteral",
     "ModelConfig",
+    "ModelFact",
     "ModelOption",
     "ModelOwner",
     "ModelOwnerLiteral",
@@ -8026,6 +9811,10 @@ __all__ = [
     "MultipartPartUrl",
     "NarrowAccessRequestBody",
     "NarrowAccessRequestBodyParam",
+    "Need",
+    "NeedParam",
+    "NeededApproval",
+    "NeedsChoice",
     "NetworkCondition",
     "NetworkConditionLiteral",
     "NetworkDirection",
@@ -8042,9 +9831,15 @@ __all__ = [
     "NetworkProtocolLiteral",
     "NetworkVerdict",
     "NetworkVerdictLiteral",
+    "NewOwnerTeam",
+    "NewOwnerTeamParam",
     "NextAction",
     "NextActionKeepDiggingVariant",
     "NextActionWidenWindowVariant",
+    "NextStep",
+    "NextStepLiteral",
+    "NextVersion",
+    "NextVersionParam",
     "NextflowCrdResponse",
     "NextflowCrdStatusResponse",
     "NextflowDefaultsResponse",
@@ -8067,6 +9862,11 @@ __all__ = [
     "NextflowStorageRequestParam",
     "NextflowTaskQuotaRequest",
     "NextflowTaskQuotaRequestParam",
+    "Node",
+    "NodeKind",
+    "NodeKindLiteral",
+    "NodeSeed",
+    "NodeSeedParam",
     "NodeTier",
     "NodeTierLiteral",
     "NoncurrentVersionExpirationInput",
@@ -8074,6 +9874,8 @@ __all__ = [
     "NoncurrentVersionTransitionInput",
     "NoncurrentVersionTransitionInputParam",
     "NormalizedMessage",
+    "NoteSource",
+    "NoteSourceLiteral",
     "NotificationChannelDto",
     "NoulCriteria",
     "NoulCriteriaParam",
@@ -8089,6 +9891,9 @@ __all__ = [
     "ObjectStorageUsageCollectedLog",
     "ObjectType",
     "ObjectTypeWithProperties",
+    "Observation",
+    "ObservationState",
+    "ObservationStateLiteral",
     "ObservedFlow",
     "ObservedFlows",
     "OciRegistryAuth",
@@ -8103,6 +9908,9 @@ __all__ = [
     "OffPeakModeLiteral",
     "OffPeakState",
     "OffPeakWindow",
+    "OfferedModelView",
+    "OidcClientKind",
+    "OidcClientKindLiteral",
     "OntologyProposal",
     "OntologyProposalParam",
     "OpenDataCatalogResponse",
@@ -8131,18 +9939,45 @@ __all__ = [
     "OrgStorageView",
     "OrgUserAttributesResponse",
     "OrgWorkloadScanSettingsResponse",
+    "OrganizationConnection",
+    "OrganizationConnectionSpec",
+    "OrganizationConnectionSpecParam",
+    "OrganizationCreate",
+    "OrganizationCreateParam",
+    "OrganizationDomain",
     "OrganizationInvitation",
     "OrganizationOverviewResponse",
+    "OrganizationPolicies",
+    "OrganizationPoliciesParam",
     "OrganizationPolicy",
     "OrganizationQuotaResponse",
     "OrganizationWorkloadView",
+    "OrganizationsSpec",
+    "OrganizationsSpecParam",
+    "OriginSource",
+    "OriginSourceLiteral",
+    "Outcome",
+    "OutcomeLiteral",
     "OwnUsageCell",
+    "PageCustomerOrganizationItemsItem",
+    "PageMemberItemsItem",
+    "PagePoolUserItemsItem",
+    "PageRender",
+    "PageCustomerOrganization",
+    "PageMember",
+    "PagePoolUser",
     "PanelKind",
     "PanelKindLiteral",
+    "PartDecl",
+    "PartKind",
+    "PartKindLiteral",
     "PartStatus",
     "PartStatusLiteral",
+    "PartView",
     "PartitionInput",
     "PartitionInputParam",
+    "PasswordPolicySpec",
+    "PasswordPolicySpecParam",
     "PatchAirflowConnectionRequest",
     "PatchAirflowConnectionRequestParam",
     "PatchAirflowCrdRequestBody",
@@ -8208,6 +10043,7 @@ __all__ = [
     "PermissionTargetPermissionVariantParam",
     "PermissionTargetRoleVariant",
     "PermissionTargetRoleVariantParam",
+    "Persistence",
     "PersistenceAccess",
     "PersistenceAccessLiteral",
     "PersistenceInput",
@@ -8215,7 +10051,16 @@ __all__ = [
     "PersistenceResponse",
     "PersonName",
     "PersonRef",
+    "PersonRole",
+    "PersonRoleLiteral",
     "PersonView",
+    "PinAction",
+    "PinActionLiteral",
+    "PinLedgerRow",
+    "PinPlan",
+    "PinRequest",
+    "PinRequestParam",
+    "PinnedRelease",
     "PipelineDetailField",
     "PipelineDetailGroup",
     "PipelineDetailResponse",
@@ -8230,6 +10075,8 @@ __all__ = [
     "PipelineRun",
     "PipelineRunStatus",
     "PipelineRunStatusLiteral",
+    "PipelineSort",
+    "PipelineSortLiteral",
     "PipelineStats",
     "PipelineStatusFilter",
     "PipelineStatusFilterLiteral",
@@ -8240,6 +10087,9 @@ __all__ = [
     "PipelinesStats",
     "PitrRequest",
     "PitrRequestParam",
+    "PlaceAppView",
+    "PlaceModelView",
+    "PlaceResourceView",
     "PlacementDefaultItem",
     "PlacementDefaults",
     "PlacementEditDto",
@@ -8251,8 +10101,23 @@ __all__ = [
     "PlacementProductLiteral",
     "PlacementSource",
     "PlacementSourceLiteral",
+    "PlanDoc",
+    "PlanDocParam",
+    "PlanEdge",
+    "PlanEdgeParam",
+    "PlanScope",
+    "PlanScopeLiteral",
+    "PlanSource",
+    "PlanSourceLiteral",
+    "PlanTask",
+    "PlanTaskDoc",
+    "PlanTaskDocParam",
+    "PlanTaskStatus",
+    "PlanTaskStatusLiteral",
+    "PlanView",
     "PlannedEffect",
     "PlannedEffectLiteral",
+    "PlannedStep",
     "PlannedWrite",
     "Platform",
     "PlatformAdminActionLog",
@@ -8267,6 +10132,11 @@ __all__ = [
     "PolicyModeLiteral",
     "PolicyPreset",
     "PolicyPresetLiteral",
+    "PoolActivityEvent",
+    "PoolConnectionSpec",
+    "PoolConnectionSpecParam",
+    "PoolSummary",
+    "PoolUser",
     "PortForwardEndReason",
     "PortForwardEndReasonLiteral",
     "PortForwardLog",
@@ -8276,6 +10146,10 @@ __all__ = [
     "PortForwardPrincipalKindLiteral",
     "PortProtocol",
     "PortProtocolLiteral",
+    "Portfolio",
+    "PortfolioApp",
+    "PortfolioCounts",
+    "PortfolioWaiting",
     "PostMessageRequest",
     "PostMessageRequestParam",
     "PostgresqlConnectorDetail",
@@ -8293,6 +10167,10 @@ __all__ = [
     "PrepareManagedPostgresqlImportUploadRequestBody",
     "PrepareManagedPostgresqlImportUploadRequestBodyParam",
     "PrepareManagedPostgresqlImportUploadResponse",
+    "Preset",
+    "PresetLiteral",
+    "PreviewEntry",
+    "PreviewFrameView",
     "PreviewImageSourceRequest",
     "PreviewImageSourceRequestParam",
     "PreviewImageSourceResponse",
@@ -8302,12 +10180,44 @@ __all__ = [
     "PreviewPortsResponse",
     "PreviewPosture",
     "PreviewPostureLiteral",
+    "PreviewPower",
+    "PreviewPowerLiteral",
+    "PreviewPowerView",
+    "PreviewState",
+    "PreviewStateLiteral",
+    "PreviewView",
+    "PreviewsChoice",
+    "PreviewsChoiceLiteral",
     "PrincipalRef",
     "PrincipalUsage",
     "PrincipalUsageTimePoint",
     "PriorStatus",
     "PriorStatusLiteral",
+    "ProductActivity",
+    "ProductDraftSlot",
+    "ProductDraftSummary",
+    "ProductPeople",
+    "ProductPerson",
+    "ProductRole",
+    "ProductRoleLiteral",
+    "ProductSpec",
+    "ProductSummary",
+    "ProductView",
+    "ProgressEvent",
+    "ProgressEventCreatedVariant",
+    "ProgressEventDoneVariant",
+    "ProgressEventFailedVariant",
+    "ProgressEventStartedVariant",
+    "ProgressEventStepVariant",
+    "ProgressEventStepsVariant",
+    "ProgressStep",
+    "ProgressStepLiteral",
     "PropertyDefinition",
+    "ProposalKind",
+    "ProposalKindLiteral",
+    "ProposalView",
+    "ProposedEditView",
+    "ProposedItemRef",
     "ProposedLinkType",
     "ProposedLinkTypeParam",
     "ProposedObjectType",
@@ -8318,10 +10228,13 @@ __all__ = [
     "PublicSignupPageSettings",
     "PublicSignupSizeOption",
     "PurgeLogInvestigationsResponse",
+    "Purpose",
     "PutArgocdConnectionRequest",
     "PutArgocdConnectionRequestParam",
     "QueryHistoryEntry",
     "QueryHistoryPage",
+    "QueryHistorySort",
+    "QueryHistorySortLiteral",
     "QueryResult",
     "QueryResultColumn",
     "QueryRun",
@@ -8347,6 +10260,10 @@ __all__ = [
     "RabbitMqPluginLiteral",
     "RateAxis",
     "RateAxisLiteral",
+    "Readiness",
+    "ReadinessFix",
+    "ReadinessFixLiteral",
+    "ReadinessItem",
     "ReasoningKind",
     "ReasoningKindLiteral",
     "RedTeamActivityEventResponse",
@@ -8449,16 +10366,34 @@ __all__ = [
     "RegistryUsageResponse",
     "RejectAccessRequestBody",
     "RejectAccessRequestBodyParam",
+    "ReleaseMode",
+    "ReleaseModeLiteral",
+    "ReleaseNotes",
+    "ReleaseRef",
     "ReleaseRootDiskRequestBody",
     "ReleaseRootDiskRequestBodyParam",
     "ReleaseRootDiskResponse",
+    "ReleaseRules",
+    "ReleaseStage",
+    "ReleaseStageLiteral",
+    "ReleaseStatus",
+    "ReleaseStatusLiteral",
+    "ReleaseSummary",
+    "ReleaseView",
     "Remediation",
+    "Removal",
+    "RemovalLiteral",
     "RenameTerminalRequest",
     "RenameTerminalRequestParam",
+    "RenderFinding",
+    "RenderStatus",
+    "RenderStatusLiteral",
     "RenewAccessRequestBody",
     "RenewAccessRequestBodyParam",
     "ReplaceWorkstationScmCredentialRequest",
     "ReplaceWorkstationScmCredentialRequestParam",
+    "RequestChangesRequest",
+    "RequestChangesRequestParam",
     "RequestChannel",
     "RequestChannelLiteral",
     "RequestClosure",
@@ -8483,6 +10418,7 @@ __all__ = [
     "RequestPayloadServiceAccountAccessVariantParam",
     "RequestState",
     "RequestStateLiteral",
+    "RequirementsTally",
     "RescanResponse",
     "RescanScope",
     "RescanScopeLiteral",
@@ -8490,12 +10426,22 @@ __all__ = [
     "ResolutionSourceLiteral",
     "ResolveFailureReason",
     "ResolveFailureReasonLiteral",
+    "ResolvedApprover",
+    "ResolvedApproverCatalogAdminsVariant",
+    "ResolvedApproverNobodyVariant",
+    "ResolvedApproverTeamVariant",
     "ResolvedGrant",
     "ResolvedImage",
+    "Resource",
+    "ResourceParam",
+    "ResourceChange",
     "ResourceDenialCount",
+    "ResourceFact",
     "ResourceFamily",
     "ResourceKind",
     "ResourceKindLiteral",
+    "ResourceKindView",
+    "ResourceKindsView",
     "ResourceLogsResponse",
     "ResourceMetricsResponse",
     "ResourceMode",
@@ -8520,6 +10466,9 @@ __all__ = [
     "RestrictionEvaluationResult",
     "ResultsPage",
     "RetentionAudit",
+    "RetryRequest",
+    "RetryRequestParam",
+    "ReviewNote",
     "RevokeSessionsResponse",
     "RevokedS3Key",
     "RightsizingDirection",
@@ -8535,19 +10484,48 @@ __all__ = [
     "RoleChangeRequestParam",
     "RoleHolders",
     "RoleRef",
+    "RowStatus",
+    "RowStatusLiteral",
+    "RuleAction",
+    "RuleActionLiteral",
     "RuleConditions",
     "RuleConditionsParam",
+    "RuleDraft",
+    "RuleDraftParam",
+    "RuleGate",
+    "RuleHistoryEntry",
     "RuleId",
     "RuleIdLiteral",
     "RuleMatch",
     "RuleOrigin",
     "RuleOriginLiteral",
+    "RuleRef",
+    "RuleSnapshot",
     "RuleSummary",
     "RuledOut",
+    "RulesEvaluation",
+    "RunCommits",
+    "RunError",
+    "RunErrorCode",
+    "RunErrorCodeLiteral",
+    "RunLimits",
+    "RunLimitsParam",
+    "RunLimitsView",
     "RunOutcome",
     "RunOutcomeLiteral",
+    "RunStage",
+    "RunStageLiteral",
+    "RunStageEntry",
     "RunStatus",
     "RunStatusLiteral",
+    "RunStep",
+    "RunStepState",
+    "RunStepStateLiteral",
+    "RunTimelineBuild",
+    "RunTimelineView",
+    "RunTranscriptView",
+    "RunUsage",
+    "RunView",
     "RunnerFlavorCatalogEntry",
     "RunnerFlavorCatalogResponse",
     "RunnerFlavorDto",
@@ -8573,6 +10551,9 @@ __all__ = [
     "RunnerFlavorName",
     "RunnerFlavorNameLiteral",
     "RunnerResourcesDto",
+    "RunningApp",
+    "RunningVolume",
+    "Runtime",
     "RuntimeAlertPriority",
     "RuntimeAlertPriorityLiteral",
     "RuntimeSecurityAlertLog",
@@ -8589,6 +10570,9 @@ __all__ = [
     "SamlNameIdFormatLiteral",
     "SamlSettings",
     "SamlSettingsParam",
+    "SaveProductDraftRequest",
+    "SaveProductDraftRequestParam",
+    "SavedProductDraft",
     "SavedQueriesPage",
     "SavedQuery",
     "SavedQuerySort",
@@ -8630,8 +10614,16 @@ __all__ = [
     "ScopedBucketRequest",
     "ScopedBucketRequestParam",
     "ScoredReason",
+    "Screen",
+    "ScreenParam",
+    "ScreenChange",
+    "ScreenState",
+    "ScreenStateParam",
+    "ScreenTest",
     "SearchMode",
     "SearchModeLiteral",
+    "SecretEnvironment",
+    "SecretEnvironmentLiteral",
     "SecretManagerRef",
     "SecretManagerRefParam",
     "SecretManagerType",
@@ -8646,6 +10638,8 @@ __all__ = [
     "SecretRefSpecResponse",
     "SecretScope",
     "SecretScopeLiteral",
+    "SecretSort",
+    "SecretSortLiteral",
     "SecretType",
     "SecretTypeLiteral",
     "SecretValue",
@@ -8667,6 +10661,8 @@ __all__ = [
     "SecurityResourceType",
     "SecurityResourceTypeLiteral",
     "SecuritySummaryResponse",
+    "SeedFrom",
+    "SeedFromLiteral",
     "SelectedLogLine",
     "SelectedLogLineParam",
     "SelfLimit",
@@ -8713,6 +10709,8 @@ __all__ = [
     "SetBucketObjectLockRequestParam",
     "SetBucketVersioningRequest",
     "SetBucketVersioningRequestParam",
+    "SetDraftRequest",
+    "SetDraftRequestParam",
     "SetHarborNetworkIsolationRequest",
     "SetHarborNetworkIsolationRequestParam",
     "SetKeyBudgetBody",
@@ -8729,6 +10727,8 @@ __all__ = [
     "SetPlacementDefaultRequestParam",
     "SetRolePermissionsRequestBody",
     "SetRolePermissionsRequestBodyParam",
+    "SetSecretValueRequest",
+    "SetSecretValueRequestParam",
     "SetSelfLimitsRequest",
     "SetSelfLimitsRequestParam",
     "SetServiceAccountAttributesRequest",
@@ -8739,8 +10739,11 @@ __all__ = [
     "SetThresholdsBodyParam",
     "SetUserAttributesRequest",
     "SetUserAttributesRequestParam",
+    "SettingsChange",
+    "SettingsHistoryEntry",
     "SetupOutcome",
     "SetupOutcomeLiteral",
+    "SetupReadiness",
     "Severity",
     "SeverityLiteral",
     "SeverityAssessment",
@@ -8781,15 +10784,25 @@ __all__ = [
     "SharePointSourceConfigParam",
     "SharedModelResponse",
     "SheetPreview",
+    "ShipResult",
     "SignComputeDockSshKeyRequest",
     "SignComputeDockSshKeyRequestParam",
     "SignComputeDockSshKeyResponse",
+    "SignOffRequest",
+    "SignOffRequestParam",
+    "SignOffView",
+    "SignUpMode",
+    "SignUpModeLiteral",
+    "SignUpSpec",
+    "SignUpSpecParam",
     "SignalBindingsDto",
     "SignalThresholdsDto",
     "SignupFieldMode",
     "SignupFieldModeLiteral",
     "SignupIntendedUseOption",
     "SignupRequesterKindOption",
+    "SkillFileDto",
+    "SkillFileDtoParam",
     "SkillRegistryCatalogEntry",
     "SkillRegistryRefDto",
     "SkillRegistryRefDtoParam",
@@ -8797,6 +10810,8 @@ __all__ = [
     "SkillRegistryScopeDto",
     "SkillRegistryScopeDtoLiteral",
     "SkillResponse",
+    "SkipReason",
+    "SkipReasonLiteral",
     "SkippedPreviewPort",
     "SlotHistory",
     "SlotUsage",
@@ -8805,6 +10820,14 @@ __all__ = [
     "SourceSyncEvent",
     "SourceSyncKind",
     "SourceSyncKindLiteral",
+    "Spec",
+    "SpecEditRequest",
+    "SpecEditRequestParam",
+    "SpecEditResult",
+    "SpecFile",
+    "SpecRole",
+    "SpecRoleParam",
+    "SpecView",
     "SpendBudget",
     "SpendWindow",
     "SpendWindowLiteral",
@@ -8816,13 +10839,19 @@ __all__ = [
     "SqlCopilotRequest",
     "SqlCopilotRequestParam",
     "SqlCopilotResponse",
+    "StartFrom",
+    "StartFromLiteral",
     "StartHealthScanResponse",
     "StartHelmConversionRunRequest",
     "StartHelmConversionRunRequestParam",
     "StartRedTeamRunRequest",
     "StartRedTeamRunRequestParam",
+    "StateMachine",
+    "StateMachineParam",
     "SteerLogInvestigationRequest",
     "SteerLogInvestigationRequestParam",
+    "StopCause",
+    "StopCauseLiteral",
     "StorageLimitCell",
     "StorageLimitMatrix",
     "StorageLimitScope",
@@ -8865,13 +10894,31 @@ __all__ = [
     "TableHealthFindingKindLiteral",
     "TableHealthSeverity",
     "TableHealthSeverityLiteral",
+    "TagOptions",
     "TagReport",
     "TagResponse",
     "TagsResponse",
     "TargetLine",
     "TargetSummary",
+    "TaskExecutor",
+    "TaskExecutorParam",
+    "TaskKind",
+    "TaskKindLiteral",
+    "Team",
+    "TechnicalSpec",
+    "Template",
+    "TemplateBucket",
+    "TemplateDatabase",
+    "TemplateFact",
     "TemplateFakerField",
+    "TemplatePart",
+    "TemplateResource",
+    "TemplateResourceKind",
+    "TemplateResourceKindLiteral",
+    "TemplateVolume",
     "TemporaryGrantExpiredLog",
+    "Term",
+    "TermParam",
     "TestArgocdConnectionRequest",
     "TestArgocdConnectionRequestParam",
     "TestGitCredentialRequest",
@@ -8897,6 +10944,7 @@ __all__ = [
     "TestS3ConnectionRequest",
     "TestS3ConnectionRequestParam",
     "TestS3ConnectionResponse",
+    "TestedItem",
     "TicketCategory",
     "TicketCategoryLiteral",
     "TicketPriority",
@@ -8906,6 +10954,8 @@ __all__ = [
     "TimeseriesMetric",
     "TimeseriesMetricLiteral",
     "TinyQueryLimitsResponse",
+    "TokenLifetimesSpec",
+    "TokenLifetimesSpecParam",
     "ToolErrorCode",
     "ToolErrorCodeLiteral",
     "ToolName",
@@ -8914,14 +10964,29 @@ __all__ = [
     "ToolPermissionParam",
     "TopDimension",
     "TopDimensionLiteral",
+    "Touched",
+    "TouchedParam",
+    "TouchedItem",
+    "TouchedItemParam",
     "TraceKind",
     "TraceKindLiteral",
     "TraceStep",
     "TrafficPoint",
     "TrafficScope",
     "TrafficScopeLiteral",
+    "TranscriptMeta",
+    "TranscriptPart",
+    "TranscriptPartCommandVariant",
+    "TranscriptPartEditVariant",
+    "TranscriptPartMessageVariant",
+    "TranscriptPartOmittedVariant",
+    "TranscriptRole",
+    "TranscriptRoleLiteral",
     "TransferDashboardRequest",
     "TransferDashboardRequestParam",
+    "Transition",
+    "TransitionParam",
+    "TranslationMissing",
     "TriggerAt",
     "TriggerAtLiteral",
     "TrinoCatalog",
@@ -8942,6 +11007,8 @@ __all__ = [
     "Unit",
     "UnitLiteral",
     "UntrustedText",
+    "UnwrittenReason",
+    "UnwrittenReasonLiteral",
     "UpdateAccountProfile",
     "UpdateAccountProfileParam",
     "UpdateActionTypeRequest",
@@ -8997,6 +11064,8 @@ __all__ = [
     "UpdateKafkaHfTopicRequestParam",
     "UpdateLinkTypeRequest",
     "UpdateLinkTypeRequestParam",
+    "UpdateNodeRequest",
+    "UpdateNodeRequestParam",
     "UpdateObjectTypeRequest",
     "UpdateObjectTypeRequestParam",
     "UpdateOrgSecuritySettingsBody",
@@ -9011,6 +11080,8 @@ __all__ = [
     "UpdatePipelineConfigRequestSharePointVariantParam",
     "UpdatePipelineRequest",
     "UpdatePipelineRequestParam",
+    "UpdateProductRequest",
+    "UpdateProductRequestParam",
     "UpdatePropertyDefinitionRequest",
     "UpdatePropertyDefinitionRequestParam",
     "UpdateRedTeamScheduleRequest",
@@ -9021,6 +11092,8 @@ __all__ = [
     "UpdateRefRequestParam",
     "UpdateRoleRequestBody",
     "UpdateRoleRequestBodyParam",
+    "UpdateRuleRequest",
+    "UpdateRuleRequestParam",
     "UpdateSavedQueryRequest",
     "UpdateSavedQueryRequestParam",
     "UpdateSecretRequestBody",
@@ -9036,12 +11109,19 @@ __all__ = [
     "UpdateSkillRequestParam",
     "UpdateTableClassificationBody",
     "UpdateTableClassificationBodyParam",
+    "UpdateTaskRequest",
+    "UpdateTaskRequestParam",
     "UpdateTicketStatusRequest",
     "UpdateTicketStatusRequestParam",
+    "UpdateUserPoolClientRequest",
+    "UpdateUserPoolClientRequestParam",
     "UpdateWorkstationSkillRegistriesRequest",
     "UpdateWorkstationSkillRegistriesRequestParam",
     "UpdateWorkstationTemplateRequest",
     "UpdateWorkstationTemplateRequestParam",
+    "UpgradeEdit",
+    "UpgradeTarget",
+    "UpgradeTargetLiteral",
     "UploadManagedPostgresqlImportResponse",
     "UpsertCodeProfileRequest",
     "UpsertCodeProfileRequestParam",
@@ -9054,8 +11134,25 @@ __all__ = [
     "UserAttributesEntry",
     "UserContextResponse",
     "UserDenialCount",
+    "UserInvite",
+    "UserInviteParam",
     "UserMessageKind",
     "UserMessageKindLiteral",
+    "UserPoolClientCredentials",
+    "UserPoolClientKind",
+    "UserPoolClientKindLiteral",
+    "UserPoolClientSpec",
+    "UserPoolClientStatus",
+    "UserPoolClientView",
+    "UserPoolPhase",
+    "UserPoolPhaseLiteral",
+    "UserPoolPolicy",
+    "UserPoolSpec",
+    "UserPoolSpecParam",
+    "UserPoolStatus",
+    "UserPoolView",
+    "UserUpdate",
+    "UserUpdateParam",
     "UserWithRoles",
     "ValidationPlan",
     "Value",
@@ -9072,7 +11169,11 @@ __all__ = [
     "VerifyScmTokenRequestParam",
     "VerifySignupRequestBody",
     "VerifySignupRequestBodyParam",
+    "VersionChanges",
     "VersionEntry",
+    "VersionFacts",
+    "VersionNeed",
+    "VersionNeedParam",
     "VersionsResponse",
     "VettedBaseResponse",
     "VirtualDesktopEndReason",
@@ -9108,11 +11209,17 @@ __all__ = [
     "VirtualMachineResponse",
     "VirtualMachineServiceState",
     "VirtualMachineServiceStateLiteral",
+    "VirtualMachineSort",
+    "VirtualMachineSortLiteral",
     "VirtualMachineUsageDto",
     "VirtualMachineUserResponse",
+    "VirtualMachineUserSort",
+    "VirtualMachineUserSortLiteral",
     "VirtualMachineUsersPage",
     "VirtualMachinesPage",
     "VirtualMachinesUsageResponse",
+    "Visibility",
+    "VisibilityLiteral",
     "VmImageKind",
     "VmImageKindLiteral",
     "VolumeAccessMode",
@@ -9155,9 +11262,15 @@ __all__ = [
     "VolumeRestorePhase",
     "VolumeRestorePhaseLiteral",
     "VolumeRestoreResponse",
+    "VolumeSort",
+    "VolumeSortLiteral",
     "VolumesPage",
     "VolumesUsageResponse",
     "VulnerabilityCounts",
+    "WaitingKind",
+    "WaitingKindLiteral",
+    "WakeWait",
+    "WakeWaitLiteral",
     "WarningSeverity",
     "WarningSeverityLiteral",
     "WidenWindowRequest",
@@ -9206,5 +11319,28 @@ __all__ = [
     "WriteFileRequest",
     "WriteFileRequestParam",
     "WriteFileResponse",
+    "YggApprovalRule",
+    "YggApprovalView",
+    "YggNextAction",
+    "YggNodeView",
+    "YggResourceKind",
+    "YggResourceKindLiteral",
+    "YggRule",
+    "YggRuleParam",
+    "YggRuleCondition",
+    "YggRuleConditionParam",
+    "YggRuleConditionAddsResourceVariant",
+    "YggRuleConditionAddsResourceVariantParam",
+    "YggRuleConditionAlwaysVariant",
+    "YggRuleConditionAlwaysVariantParam",
+    "YggRuleConditionExternalVariant",
+    "YggRuleConditionExternalVariantParam",
+    "YggRuleConditionOverBudgetVariant",
+    "YggRuleConditionOverBudgetVariantParam",
+    "YggRuleConditionUsesModelVariant",
+    "YggRuleConditionUsesModelVariantParam",
+    "YggRunStatus",
+    "YggRunStatusLiteral",
+    "YggdrasilProcessLog",
     "ZoneBucketOptions",
 ]

@@ -290,6 +290,9 @@ from .audit_log_event_workstation_preview_session_variant import (
 from .audit_log_event_workstation_terminal_command_variant import (
     AuditLogEventWorkstationTerminalCommandVariant,
 )
+from .audit_log_event_yggdrasil_process_variant import (
+    AuditLogEventYggdrasilProcessVariant,
+)
 
 AuditLogEvent: t.TypeAlias = t.Annotated[
     AuditLogEventDataDockOpaEvaluationVariant
@@ -358,6 +361,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventSftpAccountUpdatedVariant
     | AuditLogEventSftpKeyAddedVariant
     | AuditLogEventSftpKeyRevokedVariant
+    | AuditLogEventYggdrasilProcessVariant
     | AuditLogEventVirtualDesktopSessionVariant
     | AuditLogEventAccessRequestCreatedVariant
     | AuditLogEventAccessRequestApprovedVariant
@@ -462,6 +466,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "sftp_account_updated": AuditLogEventSftpAccountUpdatedVariant,
             "sftp_key_added": AuditLogEventSftpKeyAddedVariant,
             "sftp_key_revoked": AuditLogEventSftpKeyRevokedVariant,
+            "yggdrasil_process": AuditLogEventYggdrasilProcessVariant,
             "virtual_desktop_session": AuditLogEventVirtualDesktopSessionVariant,
             "access_request_created": AuditLogEventAccessRequestCreatedVariant,
             "access_request_approved": AuditLogEventAccessRequestApprovedVariant,

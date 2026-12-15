@@ -174,6 +174,7 @@ class AsyncAirflows(ApiBaseAsync):
         config: dict[str, str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET,
+        egress_generation: int | None | Unset = UNSET,
         node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
         sleep_mode: bool | None | Unset = UNSET,
@@ -190,6 +191,7 @@ class AsyncAirflows(ApiBaseAsync):
 
         :param config: Replace the `airflow.cfg` overrides. Omitted = unchanged; an empty map clears them. Platform-owned keys are refused with a 400 listing them.
         :param description: Optional description (DB-only, not stored in the CRD).
+        :param egress_generation: The `generation` of the `GET .../crd` the egress form was filled from. With `egress`, the `PATCH` is refused with `409` (`fields: ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since, so a stale form never re-adds what someone else just removed. Ignored without `egress`; omitted = no check.
         :param runtime_image: Override the platform Airflow runtime image. Omitted = unchanged; `null` (or an empty string) clears the pin back to the platform default.
         :param sleep_mode: Sleep mode: scale all components to 0.
         :param tags: User-defined tags (DB-only, not stored in the CRD).
@@ -212,6 +214,7 @@ class AsyncAirflows(ApiBaseAsync):
                         config=config,
                         description=description,
                         egress=egress,
+                        egress_generation=egress_generation,
                         node_tier=node_tier,
                         runtime_image=runtime_image,
                         sleep_mode=sleep_mode,
@@ -573,6 +576,7 @@ class Airflows(ApiBaseSync):
         config: dict[str, str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET,
+        egress_generation: int | None | Unset = UNSET,
         node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
         sleep_mode: bool | None | Unset = UNSET,
@@ -589,6 +593,7 @@ class Airflows(ApiBaseSync):
 
         :param config: Replace the `airflow.cfg` overrides. Omitted = unchanged; an empty map clears them. Platform-owned keys are refused with a 400 listing them.
         :param description: Optional description (DB-only, not stored in the CRD).
+        :param egress_generation: The `generation` of the `GET .../crd` the egress form was filled from. With `egress`, the `PATCH` is refused with `409` (`fields: ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since, so a stale form never re-adds what someone else just removed. Ignored without `egress`; omitted = no check.
         :param runtime_image: Override the platform Airflow runtime image. Omitted = unchanged; `null` (or an empty string) clears the pin back to the platform default.
         :param sleep_mode: Sleep mode: scale all components to 0.
         :param tags: User-defined tags (DB-only, not stored in the CRD).
@@ -611,6 +616,7 @@ class Airflows(ApiBaseSync):
                         config=config,
                         description=description,
                         egress=egress,
+                        egress_generation=egress_generation,
                         node_tier=node_tier,
                         runtime_image=runtime_image,
                         sleep_mode=sleep_mode,

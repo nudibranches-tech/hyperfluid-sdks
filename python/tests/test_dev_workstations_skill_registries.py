@@ -13,7 +13,7 @@ class DevWorkstationsSkillRegistriesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"auto_attach":false,"has_root_doc":true,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"harbor","skill_count":9007199254740993}]',
+            '[{"auto_attach":false,"file_count":9007199254740993,"has_root_doc":false,"name":"sample","read_only":true,"revision":-9007199254740993,"scope":"platform","skill_count":-9007199254740993}]',
         )
         call(
             client.dev_workstations_skill_registries.list_dev_harbor_skill_registries,
@@ -30,7 +30,7 @@ class DevWorkstationsSkillRegistriesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
         )
         call(
             client.dev_workstations_skill_registries.create_dev_harbor_skill_registry,
@@ -48,7 +48,7 @@ class DevWorkstationsSkillRegistriesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
         )
         call(
             client.dev_workstations_skill_registries.retrieve_dev_harbor_skill_registry_platform,
@@ -66,7 +66,7 @@ class DevWorkstationsSkillRegistriesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
         )
         call(
             client.dev_workstations_skill_registries.retrieve_dev_harbor_skill_registry,
@@ -98,7 +98,7 @@ class DevWorkstationsSkillRegistriesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","name":"sample"}]}',
+            '{"auto_attach":false,"name":"sample","read_only":false,"revision":9007199254740993,"scope":"platform","skills":[{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}]}',
         )
         call(
             client.dev_workstations_skill_registries.update_dev_harbor_skill_registry,

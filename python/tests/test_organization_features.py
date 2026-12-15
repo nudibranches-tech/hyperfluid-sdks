@@ -11,7 +11,7 @@ class OrganizationFeaturesTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"features":[{"available":false,"enabled":false,"feature":"sftp_enabled","requestable":true}]}',
+            '{"features":[{"available":false,"enabled":false,"feature":"kv_cache_enabled","requestable":true}]}',
         )
         call(
             client.organization_features.list_org_features,

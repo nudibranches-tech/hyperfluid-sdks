@@ -15,6 +15,8 @@ from ..models import (
     ExecuteRequest,
     QueryHistoryEntry,
     QueryHistoryPage,
+    QueryHistorySort,
+    QueryHistorySortLiteral,
     QueryResult,
     QueryRun,
     ResultsPage,
@@ -27,6 +29,7 @@ from ..models import (
     SqlCopilotRepairContext,
     SqlCopilotRequest,
     SqlCopilotResponse,
+    TagOptions,
     TinyQueryLimitsResponse,
     TrinoMetadata,
     UpdateSavedQueryRequest,
@@ -229,6 +232,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         statement_type: str | None = None,
         search: str | None = None,
         scheduled_query_id: UUID | None = None,
+        sort: QueryHistorySort | QueryHistorySortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         page: int | None = None,
         per_page: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -246,6 +251,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         :param statement_type: Filter: SELECT, INSERT, CTAS, DDL
         :param search: Search in SQL text
         :param scheduled_query_id: Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs)
+        :param sort: Column to order by. Absent: newest run first (`created_at` descending).
+        :param dir: Sort direction; ignored without `sort`. Defaults to asc.
         :param page: Page number (default 0)
         :param per_page: Items per page (default 50, max 200)"""
 
@@ -266,6 +273,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
                             "statement_type": statement_type,
                             "search": search,
                             "scheduled_query_id": scheduled_query_id,
+                            "sort": sort,
+                            "dir": dir,
                             "page": page_param,
                             "per_page": per_page,
                         },
@@ -340,6 +349,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         dir: SortDir | SortDirLiteral | None = None,
         page: int | None = None,
         limit: int | None = None,
+        tags: list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -359,7 +369,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         :param sort: Column to order by. Absent defaults to updated_at descending.
         :param dir: Sort direction; ignored without `sort`. Defaults to asc.
         :param page: Zero-based page index. Absent defaults to the first page.
-        :param limit: Page size, clamped to [1, 200]. Absent defaults to 50."""
+        :param limit: Page size, clamped to [1, 200]. Absent defaults to 50.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
 
         async def fetch(page_param: int | None) -> SavedQueriesPage:
             response = await self._request(
@@ -385,6 +396,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
                             "dir": dir,
                             "page": page_param,
                             "limit": limit,
+                            "tags": tags,
                         },
                     ),
                     error_types={
@@ -408,6 +420,46 @@ class AsyncPetiteRequete(ApiBaseAsync):
                 fetch, page, paging
             )
         )
+
+    async def list_harbor_tiny_query_queries_tags(
+        self,
+        harbor_id: UUID,
+        *,
+        scheduled: bool | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TagOptions:
+        """`GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags`.
+
+        :param scheduled: The list's view: true for the scheduled queries' tags, false for the unscheduled ones'. Absent: both."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/tiny-query/queries/tags",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scheduled": scheduled,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TagOptions)
 
     async def tiny_query_copilot_generate(
         self,
@@ -994,6 +1046,9 @@ class AsyncPetiteRequeteWithRawResponse:
         self.list_harbor_tiny_query_queries = async_to_raw_response_wrapper(
             resource.list_harbor_tiny_query_queries
         )
+        self.list_harbor_tiny_query_queries_tags = async_to_raw_response_wrapper(
+            resource.list_harbor_tiny_query_queries_tags
+        )
         self.tiny_query_copilot_generate = async_to_raw_response_wrapper(
             resource.tiny_query_copilot_generate
         )
@@ -1205,6 +1260,8 @@ class PetiteRequete(ApiBaseSync):
         statement_type: str | None = None,
         search: str | None = None,
         scheduled_query_id: UUID | None = None,
+        sort: QueryHistorySort | QueryHistorySortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         page: int | None = None,
         per_page: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -1220,6 +1277,8 @@ class PetiteRequete(ApiBaseSync):
         :param statement_type: Filter: SELECT, INSERT, CTAS, DDL
         :param search: Search in SQL text
         :param scheduled_query_id: Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs)
+        :param sort: Column to order by. Absent: newest run first (`created_at` descending).
+        :param dir: Sort direction; ignored without `sort`. Defaults to asc.
         :param page: Page number (default 0)
         :param per_page: Items per page (default 50, max 200)"""
 
@@ -1240,6 +1299,8 @@ class PetiteRequete(ApiBaseSync):
                             "statement_type": statement_type,
                             "search": search,
                             "scheduled_query_id": scheduled_query_id,
+                            "sort": sort,
+                            "dir": dir,
                             "page": page_param,
                             "per_page": per_page,
                         },
@@ -1310,6 +1371,7 @@ class PetiteRequete(ApiBaseSync):
         dir: SortDir | SortDirLiteral | None = None,
         page: int | None = None,
         limit: int | None = None,
+        tags: list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1329,7 +1391,8 @@ class PetiteRequete(ApiBaseSync):
         :param sort: Column to order by. Absent defaults to updated_at descending.
         :param dir: Sort direction; ignored without `sort`. Defaults to asc.
         :param page: Zero-based page index. Absent defaults to the first page.
-        :param limit: Page size, clamped to [1, 200]. Absent defaults to 50."""
+        :param limit: Page size, clamped to [1, 200]. Absent defaults to 50.
+        :param tags: Keep only the rows carrying at least one of these tags. Repeat the parameter for several (`?tags=a&tags=b`). Absent, or only empty values: no tag filter."""
 
         def fetch(page_param: int | None) -> SavedQueriesPage:
             response = self._request(
@@ -1355,6 +1418,7 @@ class PetiteRequete(ApiBaseSync):
                             "dir": dir,
                             "page": page_param,
                             "limit": limit,
+                            "tags": tags,
                         },
                     ),
                     error_types={
@@ -1374,6 +1438,46 @@ class PetiteRequete(ApiBaseSync):
             first_page=0,
         )
         return PetiteRequeteListHarborTinyQueryQueriesPage._first(fetch, page, paging)
+
+    def list_harbor_tiny_query_queries_tags(
+        self,
+        harbor_id: UUID,
+        *,
+        scheduled: bool | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> TagOptions:
+        """`GET /api/v1/harbors/{harbor_id}/tiny-query/queries/tags`.
+
+        :param scheduled: The list's view: true for the scheduled queries' tags, false for the unscheduled ones'. Absent: both."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/harbors/{harbor_id}/tiny-query/queries/tags",
+                path_params={
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scheduled": scheduled,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, TagOptions)
 
     def tiny_query_copilot_generate(
         self,
@@ -1955,6 +2059,9 @@ class PetiteRequeteWithRawResponse:
         )
         self.list_harbor_tiny_query_queries = to_raw_response_wrapper(
             resource.list_harbor_tiny_query_queries
+        )
+        self.list_harbor_tiny_query_queries_tags = to_raw_response_wrapper(
+            resource.list_harbor_tiny_query_queries_tags
         )
         self.tiny_query_copilot_generate = to_raw_response_wrapper(
             resource.tiny_query_copilot_generate

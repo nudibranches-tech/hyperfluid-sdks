@@ -7,12 +7,15 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
+    from .auth_spec import AuthSpec, AuthSpecParam
     from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
+    from .bucket_ref_input import BucketRefInput, BucketRefInputParam
     from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
     from .container_app_port_input import (
         ContainerAppPortInput,
         ContainerAppPortInputParam,
     )
+    from .cron_job_input import CronJobInput, CronJobInputParam
     from .custom_domain_input import CustomDomainInput, CustomDomainInputParam
     from .custom_resource_input import CustomResourceInput, CustomResourceInputParam
     from .env_var_input import EnvVarInput, EnvVarInputParam
@@ -40,11 +43,27 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     current value alone; an empty array clears it back to the image's CMD;
     a non-empty array replaces it."""
 
+    auth: AuthSpec | AuthSpecParam | None | Unset = UNSET
+
     autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET
+
+    bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam] | None | Unset = UNSET
+    """Env vars resolved from a bucket of the organization. PATCH semantics:
+    `null` (omit) leaves the bucket-sourced entries alone; an array (empty
+    included) replaces them all. Admitted like the create's `bucket_refs`."""
+
+    clear_auth: bool | None | Unset = UNSET
+    """When `true`, turns sign-in off. Mutually exclusive with `auth`."""
 
     clear_autoscaling: bool | None | Unset = UNSET
     """When `true`, removes the autoscaling: the app runs `replicas` again.
     Mutually exclusive with `autoscaling`."""
+
+    clear_cron_job: bool | None | Unset = UNSET
+    """When `true`, turns a CronJob app back into a Deployment of one replica
+    (the same body may set `replicas` and `autoscaling`), on the resources
+    it had. Mutually exclusive with `cron_job`; 400 for an app that is not a
+    CronJob."""
 
     clear_health_check: bool | None | Unset = UNSET
     """When `true`, removes any existing health check from the spec. Mutually
@@ -67,6 +86,8 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     reservation are deleted once those replicas are gone, with their data.
     Without it such a patch is refused with 400. Stopping the app
     (`enabled: false`) keeps every volume and needs no confirmation."""
+
+    cron_job: CronJobInput | CronJobInputParam | None | Unset = UNSET
 
     custom_domains: (
         t.Sequence[CustomDomainInput | CustomDomainInputParam] | None | Unset
@@ -102,6 +123,13 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     health_check_path: str | None | Unset = UNSET
 
     health_check_port: int | None | Unset = UNSET
+
+    image_digest: str | None | Unset = UNSET
+    """Pins the literal image to this content digest (`sha256:<64 lowercase
+    hex>`): the pod runs `repository:tag@digest`. Sent with a new
+    `image_repository` or `image_tag`, it pins the new image; a new image
+    sent without it drops the old pin. Omit to leave the digest as the rest
+    of the patch leaves it. Refused with 409 while a Git source is attached."""
 
     image_pull_secrets: list[str] | None | Unset = UNSET
     """Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set."""
@@ -195,11 +223,27 @@ class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     current value alone; an empty array clears it back to the image's CMD;
     a non-empty array replaces it."""
 
+    auth: AuthSpec | AuthSpecParam | None
+
     autoscaling: AutoscalingSpec | AutoscalingSpecParam | None
+
+    bucket_refs: t.Sequence[BucketRefInput | BucketRefInputParam] | None
+    """Env vars resolved from a bucket of the organization. PATCH semantics:
+    `null` (omit) leaves the bucket-sourced entries alone; an array (empty
+    included) replaces them all. Admitted like the create's `bucket_refs`."""
+
+    clear_auth: bool | None
+    """When `true`, turns sign-in off. Mutually exclusive with `auth`."""
 
     clear_autoscaling: bool | None
     """When `true`, removes the autoscaling: the app runs `replicas` again.
     Mutually exclusive with `autoscaling`."""
+
+    clear_cron_job: bool | None
+    """When `true`, turns a CronJob app back into a Deployment of one replica
+    (the same body may set `replicas` and `autoscaling`), on the resources
+    it had. Mutually exclusive with `cron_job`; 400 for an app that is not a
+    CronJob."""
 
     clear_health_check: bool | None
     """When `true`, removes any existing health check from the spec. Mutually
@@ -222,6 +266,8 @@ class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     reservation are deleted once those replicas are gone, with their data.
     Without it such a patch is refused with 400. Stopping the app
     (`enabled: false`) keeps every volume and needs no confirmation."""
+
+    cron_job: CronJobInput | CronJobInputParam | None
 
     custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam] | None
     """Custom domains to expose the app on. PATCH semantics: `null` (omit)
@@ -253,6 +299,13 @@ class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
     health_check_path: str | None
 
     health_check_port: int | None
+
+    image_digest: str | None
+    """Pins the literal image to this content digest (`sha256:<64 lowercase
+    hex>`): the pod runs `repository:tag@digest`. Sent with a new
+    `image_repository` or `image_tag`, it pins the new image; a new image
+    sent without it drops the old pin. Omit to leave the digest as the rest
+    of the patch leaves it. Refused with 409 while a Git source is attached."""
 
     image_pull_secrets: list[str] | None
     """Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set."""
