@@ -9,7 +9,7 @@ use super::{
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CodeProfileResponse {
-    /// The caller may edit and delete it.
+    /// The caller may edit and delete it. Never for a managed profile.
     pub can_edit: bool,
 
     pub description: Option<String>,
@@ -19,6 +19,11 @@ pub struct CodeProfileResponse {
     pub docker: Option<bool>,
 
     pub idle_timeout_minutes: Option<i32>,
+
+    /// The platform feature that keeps this profile in sync itself. It is
+    /// listed only on request (`include_managed`), and the update and delete
+    /// routes refuse it (409 `PROFILE_MANAGED`). Absent on every other profile.
+    pub managed_by: Option<String>,
 
     pub name: String,
 
@@ -67,6 +72,7 @@ impl CodeProfileResponse {
             display_name: display_name.into(),
             docker: None,
             idle_timeout_minutes: None,
+            managed_by: None,
             name: name.into(),
             network,
             openrouter_key: None,
@@ -91,17 +97,18 @@ impl crate::models::codec::Decode for CodeProfileResponse {
         let field_2 = fields.required("display_name")?;
         let field_3 = fields.optional("docker")?;
         let field_4 = fields.optional("idle_timeout_minutes")?;
-        let field_5 = fields.required("name")?;
-        let field_6 = fields.required("network")?;
-        let field_7 = fields.optional("openrouter_key")?;
-        let field_8 = fields.optional("owner")?;
-        let field_9 = fields.required("secrets")?;
-        let field_10 = fields.optional("service_account")?;
-        let field_11 = fields.optional("setup_script")?;
-        let field_12 = fields.required("sharing")?;
-        let field_13 = fields.optional("size")?;
-        let field_14 = fields.optional("skill_registries")?;
-        let field_15 = fields.required("variables")?;
+        let field_5 = fields.optional("managed_by")?;
+        let field_6 = fields.required("name")?;
+        let field_7 = fields.required("network")?;
+        let field_8 = fields.optional("openrouter_key")?;
+        let field_9 = fields.optional("owner")?;
+        let field_10 = fields.required("secrets")?;
+        let field_11 = fields.optional("service_account")?;
+        let field_12 = fields.optional("setup_script")?;
+        let field_13 = fields.required("sharing")?;
+        let field_14 = fields.optional("size")?;
+        let field_15 = fields.optional("skill_registries")?;
+        let field_16 = fields.required("variables")?;
         let rest = fields.rest()?;
         Ok(Self {
             can_edit: field_0,
@@ -109,17 +116,18 @@ impl crate::models::codec::Decode for CodeProfileResponse {
             display_name: field_2,
             docker: field_3,
             idle_timeout_minutes: field_4,
-            name: field_5,
-            network: field_6,
-            openrouter_key: field_7,
-            owner: field_8,
-            secrets: field_9,
-            service_account: field_10,
-            setup_script: field_11,
-            sharing: field_12,
-            size: field_13,
-            skill_registries: field_14,
-            variables: field_15,
+            managed_by: field_5,
+            name: field_6,
+            network: field_7,
+            openrouter_key: field_8,
+            owner: field_9,
+            secrets: field_10,
+            service_account: field_11,
+            setup_script: field_12,
+            sharing: field_13,
+            size: field_14,
+            skill_registries: field_15,
+            variables: field_16,
             extra: rest,
         })
     }
@@ -135,6 +143,7 @@ impl crate::models::codec::Encode for CodeProfileResponse {
         out.put("display_name", &self.display_name)?;
         crate::models::codec::put_some(out, "docker", &self.docker)?;
         crate::models::codec::put_some(out, "idle_timeout_minutes", &self.idle_timeout_minutes)?;
+        crate::models::codec::put_some(out, "managed_by", &self.managed_by)?;
         out.put("name", &self.name)?;
         out.put("network", &self.network)?;
         crate::models::codec::put_some(out, "openrouter_key", &self.openrouter_key)?;

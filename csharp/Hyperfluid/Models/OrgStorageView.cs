@@ -12,17 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>OrgStorageView</c> object.</summary>
 public sealed partial record OrgStorageView
 {
-    /// <summary>The <c>bucket_index_max_shards</c> property.</summary>
-    [JsonPropertyName("bucket_index_max_shards")]
-    public required int BucketIndexMaxShards { get; init; }
-
     /// <summary>
-    /// Full set of <c>.status.conditions</c> from the OrgStorage CRD, surfaced
-    /// to the UI so operators can see per-subsystem state
-    /// (CephObjectStore, OPA, organization, STS role).
+    /// The parts of the storage and whether each works; <c>ready</c> with a failing
+    /// check is degraded storage.
     /// </summary>
-    [JsonPropertyName("conditions")]
-    public IReadOnlyList<ConditionView>? Conditions { get; init; }
+    [JsonPropertyName("checks")]
+    public IReadOnlyList<StorageCheck>? Checks { get; init; }
 
     /// <summary>The <c>default_per_bucket_quota_gb</c> property.</summary>
     [JsonPropertyName("default_per_bucket_quota_gb")]
@@ -40,10 +35,6 @@ public sealed partial record OrgStorageView
     [JsonPropertyName("namespace")]
     public required string Namespace { get; init; }
 
-    /// <summary>The <c>opa_endpoint</c> property.</summary>
-    [JsonPropertyName("opa_endpoint")]
-    public string? OpaEndpoint { get; init; }
-
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
     public Guid? OrganizationId { get; init; }
@@ -51,10 +42,6 @@ public sealed partial record OrgStorageView
     /// <summary>The <c>ready</c> property.</summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }
-
-    /// <summary>The <c>replication_size</c> property.</summary>
-    [JsonPropertyName("replication_size")]
-    public required int ReplicationSize { get; init; }
 
     /// <summary>The <c>rgw_instances</c> property.</summary>
     [JsonPropertyName("rgw_instances")]
@@ -70,10 +57,6 @@ public sealed partial record OrgStorageView
     [JsonPropertyName("s3_gateway_endpoint")]
     public string? S3GatewayEndpoint { get; init; }
 
-    /// <summary>The <c>storage_namespace</c> property.</summary>
-    [JsonPropertyName("storage_namespace")]
-    public string? StorageNamespace { get; init; }
-
     /// <summary>The <c>storage_quota_gb</c> property.</summary>
     [JsonPropertyName("storage_quota_gb")]
     public required int StorageQuotaGb { get; init; }
@@ -87,19 +70,15 @@ public sealed partial record OrgStorageView
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(OrgStorageView? other) =>
         other is not null
-        && global::Hyperfluid.Equality.Equal(BucketIndexMaxShards, other.BucketIndexMaxShards)
-        && global::Hyperfluid.Equality.Equal(Conditions, other.Conditions)
+        && global::Hyperfluid.Equality.Equal(Checks, other.Checks)
         && global::Hyperfluid.Equality.Equal(DefaultPerBucketQuotaGb, other.DefaultPerBucketQuotaGb)
         && global::Hyperfluid.Equality.Equal(FreezeWrites, other.FreezeWrites)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Namespace, other.Namespace)
-        && global::Hyperfluid.Equality.Equal(OpaEndpoint, other.OpaEndpoint)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
-        && global::Hyperfluid.Equality.Equal(ReplicationSize, other.ReplicationSize)
         && global::Hyperfluid.Equality.Equal(RgwInstances, other.RgwInstances)
         && global::Hyperfluid.Equality.Equal(S3GatewayEndpoint, other.S3GatewayEndpoint)
-        && global::Hyperfluid.Equality.Equal(StorageNamespace, other.StorageNamespace)
         && global::Hyperfluid.Equality.Equal(StorageQuotaGb, other.StorageQuotaGb)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -107,19 +86,15 @@ public sealed partial record OrgStorageView
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(global::Hyperfluid.Equality.Hash(BucketIndexMaxShards));
-        hash.Add(global::Hyperfluid.Equality.Hash(Conditions));
+        hash.Add(global::Hyperfluid.Equality.Hash(Checks));
         hash.Add(global::Hyperfluid.Equality.Hash(DefaultPerBucketQuotaGb));
         hash.Add(global::Hyperfluid.Equality.Hash(FreezeWrites));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Namespace));
-        hash.Add(global::Hyperfluid.Equality.Hash(OpaEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
-        hash.Add(global::Hyperfluid.Equality.Hash(ReplicationSize));
         hash.Add(global::Hyperfluid.Equality.Hash(RgwInstances));
         hash.Add(global::Hyperfluid.Equality.Hash(S3GatewayEndpoint));
-        hash.Add(global::Hyperfluid.Equality.Hash(StorageNamespace));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageQuotaGb));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

@@ -17,6 +17,9 @@ const (
 	VirtualDesktopEndReasonNeverStarted    VirtualDesktopEndReason = "never_started"
 	VirtualDesktopEndReasonConcurrentStart VirtualDesktopEndReason = "concurrent_start"
 	VirtualDesktopEndReasonRevoked         VirtualDesktopEndReason = "revoked"
+	VirtualDesktopEndReasonHostEnded       VirtualDesktopEndReason = "host_ended"
+	VirtualDesktopEndReasonHostLost        VirtualDesktopEndReason = "host_lost"
+	VirtualDesktopEndReasonTakenOver       VirtualDesktopEndReason = "taken_over"
 )
 
 // AllVirtualDesktopEndReasonValues lists every VirtualDesktopEndReason value known to this SDK version.
@@ -26,6 +29,9 @@ var AllVirtualDesktopEndReasonValues = []VirtualDesktopEndReason{
 	VirtualDesktopEndReasonNeverStarted,
 	VirtualDesktopEndReasonConcurrentStart,
 	VirtualDesktopEndReasonRevoked,
+	VirtualDesktopEndReasonHostEnded,
+	VirtualDesktopEndReasonHostLost,
+	VirtualDesktopEndReasonTakenOver,
 }
 
 // String returns the wire representation of the value.

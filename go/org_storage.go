@@ -19,11 +19,6 @@ func (a *OrgStorage) Harbors() *OrgStorageHarbors {
 	return &OrgStorageHarbors{client: a.client}
 }
 
-// Zones returns the zones API.
-func (a *OrgStorage) Zones() *OrgStorageZones {
-	return &OrgStorageZones{client: a.client}
-}
-
 // RetrieveOrganizationStorage sends GET /api/v1/organizations/{organization_id}/storage.
 func (a *OrgStorage) RetrieveOrganizationStorage(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*OrgStorageView, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/storage", opts)
@@ -53,4 +48,18 @@ func (a *OrgStorage) UpdateOrganizationStorage(ctx context.Context, organization
 		return nil, err
 	}
 	return &out, nil
+}
+
+// ListOrganizationStorageZones sends GET /api/v1/organizations/{organization_id}/storage/zones.
+func (a *OrgStorage) ListOrganizationStorageZones(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]StorageZoneView, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/storage/zones", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+	}
+	var out []StorageZoneView
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
 }

@@ -30,12 +30,18 @@ import {
 } from "./skillRegistryRefDto.js";
 
 export interface CodeProfileResponse {
-  /** The caller may edit and delete it. */
+  /** The caller may edit and delete it. Never for a managed profile. */
   canEdit: boolean;
   description?: string | null | undefined;
   displayName: string;
   docker?: boolean | null | undefined;
   idleTimeoutMinutes?: number | null | undefined;
+  /**
+   * The platform feature that keeps this profile in sync itself. It is
+   * listed only on request (`include_managed`), and the update and delete
+   * routes refuse it (409 `PROFILE_MANAGED`). Absent on every other profile.
+   */
+  managedBy?: string | null | undefined;
   name: string;
   network: CodeNetworkDto;
   openrouterKey?: CodeSecretRefDto | null | undefined;
@@ -65,6 +71,7 @@ export const CodeProfileResponseSerializer = {
         "display_name",
         "docker",
         "idle_timeout_minutes",
+        "managed_by",
         "name",
         "network",
         "openrouter_key",
@@ -91,6 +98,10 @@ export const CodeProfileResponseSerializer = {
         json["idle_timeout_minutes"] != null
           ? decodeInteger(json["idle_timeout_minutes"], path, "idle_timeout_minutes")
           : json["idle_timeout_minutes"],
+      managedBy:
+        json["managed_by"] != null
+          ? decodeString(json["managed_by"], path, "managed_by")
+          : json["managed_by"],
       name: decodeString(json["name"], path, "name"),
       network: CodeNetworkDtoSerializer.parse(
         json["network"],
@@ -158,6 +169,7 @@ export const CodeProfileResponseSerializer = {
         "displayName",
         "docker",
         "idleTimeoutMinutes",
+        "managedBy",
         "name",
         "network",
         "openrouterKey",
@@ -175,6 +187,7 @@ export const CodeProfileResponseSerializer = {
       display_name: value.displayName,
       docker: value.docker,
       idle_timeout_minutes: value.idleTimeoutMinutes,
+      managed_by: value.managedBy,
       name: value.name,
       network: CodeNetworkDtoSerializer.serialize(value.network),
       openrouter_key:

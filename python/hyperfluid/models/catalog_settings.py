@@ -14,7 +14,8 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class CatalogSettings(BaseModel):
-    """The preset of a catalog, its AI model, its run limits and the forge organization that holds its
+    """The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
+    parallel agents, and the forge organization that holds its
     repositories.
     The catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the
     route's, never a setting."""
@@ -25,6 +26,11 @@ class CatalogSettings(BaseModel):
     """The organization on the forge that holds its repositories."""
 
     model: AiModel | None = None
+
+    parallel_workers: bool | None = None
+    """Whether the Builder may split its work across parallel worker sub-agents. Absent until the
+    catalog sets it, which is off: a model served one request at a time only queues them. Stored
+    as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts."""
 
     run_limits: RunLimits | None = None
 
@@ -40,5 +46,10 @@ class CatalogSettingsParam(_CatalogSettingsParamRequired, total=False):
     """The organization on the forge that holds its repositories."""
 
     model: AiModel | AiModelParam | None
+
+    parallel_workers: bool | None
+    """Whether the Builder may split its work across parallel worker sub-agents. Absent until the
+    catalog sets it, which is off: a model served one request at a time only queues them. Stored
+    as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts."""
 
     run_limits: RunLimits | RunLimitsParam | None

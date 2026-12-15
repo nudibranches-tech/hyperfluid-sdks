@@ -151,6 +151,74 @@ func (a *YggdrasilProducts) RetrieveArchitecture(ctx context.Context, organizati
 	return &out, nil
 }
 
+// RetrieveBuilderEgress sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress.
+//
+// The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+// model and the hosts its template declares), whether the caller may allow one, and the team that
+// decides: the steward team, else the owner team.
+func (a *YggdrasilProducts) RetrieveBuilderEgress(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, productID uuid.UUID, opts ...RequestOption) (*BuilderEgressView, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("product_id", productID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	var out BuilderEgressView
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateBuilderEgress sends PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress.
+//
+// Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+// profile when the next run starts, one added reaches it at once. Only the steward team, else the
+// owner team, may.
+func (a *YggdrasilProducts) UpdateBuilderEgress(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, productID uuid.UUID, setBuilderEgressRequest SetBuilderEgressRequest, opts ...RequestOption) (*BuilderEgressView, error) {
+	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("product_id", productID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(setBuilderEgressRequest)
+	var out BuilderEgressView
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BuilderEgress sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress.
+//
+// Allow a host a Builder ran into for every Builder session of the product: kept with the
+// product (every teammate's run gets it too) and added at once to the product's Builder profile,
+// so a run blocked on it goes on without a restart. Only the steward team, else the owner team,
+// may.
+func (a *YggdrasilProducts) BuilderEgress(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, productID uuid.UUID, allowBuilderEgressRequest AllowBuilderEgressRequest, opts ...RequestOption) (*BuilderEgressView, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.SetStyledPathParam("product_id", productID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(allowBuilderEgressRequest)
+	var out BuilderEgressView
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // CreateChange sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/changes.
 //
 // Open a Change on a product: a branch of its repository, a proposal, and, for the Assistant, the

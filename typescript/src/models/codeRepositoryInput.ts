@@ -10,6 +10,13 @@ import { type CodeSecretRefDto, CodeSecretRefDtoSerializer } from "./codeSecretR
 export interface CodeRepositoryInput {
   /** Branch to start from; absent = the remote default. */
   baseRef?: string | null | undefined;
+  /**
+   * The working branch, created from `base_ref` when it does not exist
+   * yet; absent = a branch the operator generates. A git ref: letters,
+   * digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
+   * with `-`, not holding `..`, not ending in `.lock` or `/`.
+   */
+  branch?: string | null | undefined;
   credential?: CodeSecretRefDto | null | undefined;
   /**
    * The clone directory, a DNS label unique in the session; absent =
@@ -25,11 +32,22 @@ export const CodeRepositoryInputSerializer = {
   parse(json: any, path = "$"): CodeRepositoryInput {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["base_ref", "credential", "name", "provider", "url"]),
+      ...extraProperties(json, [
+        "base_ref",
+        "branch",
+        "credential",
+        "name",
+        "provider",
+        "url",
+      ]),
       baseRef:
         json["base_ref"] != null
           ? decodeString(json["base_ref"], path, "base_ref")
           : json["base_ref"],
+      branch:
+        json["branch"] != null
+          ? decodeString(json["branch"], path, "branch")
+          : json["branch"],
       credential:
         json["credential"] != null
           ? CodeSecretRefDtoSerializer.parse(
@@ -49,8 +67,16 @@ export const CodeRepositoryInputSerializer = {
 
   serialize(value: CodeRepositoryInput): any {
     return {
-      ...extraProperties(value, ["baseRef", "credential", "name", "provider", "url"]),
+      ...extraProperties(value, [
+        "baseRef",
+        "branch",
+        "credential",
+        "name",
+        "provider",
+        "url",
+      ]),
       base_ref: value.baseRef,
+      branch: value.branch,
       credential:
         value.credential != null
           ? CodeSecretRefDtoSerializer.serialize(value.credential)

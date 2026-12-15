@@ -7,7 +7,7 @@ use super::assignee::Assignee;
 pub struct Blocker {
     pub ask: Option<Vec<Assignee>>,
 
-    /// `feature_missing`, `workstation_permission_missing`, `runner_permission_missing`, `model_not_configured`,
+    /// `feature_missing`, `code_permission_missing`, `runner_permission_missing`, `model_not_configured`,
     /// `branch_unprotected`, `item_conflict`…
     pub code: String,
 

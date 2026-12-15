@@ -15,6 +15,10 @@ if t.TYPE_CHECKING:
 class StorageZoneView(BaseModel):
     """A `cephZones` catalog entry joined with whether the org has enabled it."""
 
+    always_enabled: bool
+    """The platform's `default` zone: enabled for every organization and
+    every environment, so it can be neither enabled nor narrowed."""
+
     driver: BackendDriver
 
     enabled: bool
@@ -22,9 +26,8 @@ class StorageZoneView(BaseModel):
 
     grant_primary: bool
     """The organization's `ObjectStorageGrant` on this zone marks it
-    `spec.primary` (ADR-0048, plan item 3.4a): the bucket-creation picker
-    defaults to it. Distinct from [`StorageZoneView::primary`], which
-    marks the platform's `default` zone, not an organization's choice."""
+    `spec.primary`, set from the cockpit: its default zone for new
+    buckets, which the bucket-creation picker preselects."""
 
     granted: bool
     """Always `true`: this listing already excludes every zone the
@@ -32,9 +35,6 @@ class StorageZoneView(BaseModel):
     client never has to infer "granted" from list membership alone."""
 
     name: str
-
-    primary: bool
-    """The primary zone every org has; always enabled and never removable."""
 
     ready: bool
     """Whether the zone's OrgStorage is Ready (only meaningful when enabled)."""

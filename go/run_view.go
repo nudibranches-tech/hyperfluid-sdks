@@ -17,6 +17,12 @@ type RunView struct {
 
 	ChangeID uuid.UUID `json:"change_id"`
 
+	// The Hyperfluid Code session the Builder works in (its id is the run's own): every member of
+	// the environment who may read Code sessions watches it live, and the run's owner, who owns
+	// it, may steer it. Absent before the session starts and once it was deleted; the transcript
+	// of a finished run is its stored snapshot (`GET …/runs/{id}/transcript`).
+	CodeSessionID *uuid.UUID `json:"code_session_id,omitempty"`
+
 	Commits *RunCommits `json:"commits,omitempty"`
 
 	// What the run cost, in millionths of a US dollar, when the provider says.
@@ -49,6 +55,9 @@ type RunView struct {
 	// The person's Spec edits the agent rebased over before it pushed.
 	RebasedOver int32 `json:"rebased_over"`
 
+	// The agent's conversation in that session (opencode's id), while the run is active.
+	SessionID *string `json:"session_id,omitempty"`
+
 	Stage *RunStage `json:"stage,omitempty"`
 
 	// When the current stage began: the elapsed time of the stage.
@@ -75,8 +84,8 @@ type RunView struct {
 
 	Transcript *TranscriptMeta `json:"transcript,omitempty"`
 
-	// The run's workstation waits for room in this environment: what the scheduler says, in a
-	// few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
+	// The run waits for room in this environment: what the scheduler or the owner's cap says, in
+	// a few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
 	Waiting *string `json:"waiting,omitempty"`
 
 	// Since when it waits for room.
@@ -98,7 +107,7 @@ func (v *RunView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "attempt", "change_id", "commits", "cost_micros", "created_at", "error", "eta_seconds", "finished_at", "id", "model", "note", "nothing_to_change", "owner_id", "rebased_over", "stage", "stage_since", "started_at", "status", "steps", "summary", "task_keys", "tokens_in", "tokens_out", "transcript", "waiting", "waiting_since")
+	v.ExtraFields = extraFields(fields, "attempt", "change_id", "code_session_id", "commits", "cost_micros", "created_at", "error", "eta_seconds", "finished_at", "id", "model", "note", "nothing_to_change", "owner_id", "rebased_over", "session_id", "stage", "stage_since", "started_at", "status", "steps", "summary", "task_keys", "tokens_in", "tokens_out", "transcript", "waiting", "waiting_since")
 	return nil
 }
 

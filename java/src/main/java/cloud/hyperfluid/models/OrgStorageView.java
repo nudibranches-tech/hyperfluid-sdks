@@ -30,11 +30,8 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class OrgStorageView {
-    @JsonProperty("bucket_index_max_shards")
-    private Integer bucketIndexMaxShards;
-
-    @JsonProperty("conditions")
-    private List<ConditionView> conditions;
+    @JsonProperty("checks")
+    private List<StorageCheck> checks;
 
     @JsonProperty("default_per_bucket_quota_gb")
     private Integer defaultPerBucketQuotaGb;
@@ -48,10 +45,6 @@ public final class OrgStorageView {
     @JsonProperty("namespace")
     private String namespace;
 
-    @JsonProperty("opa_endpoint")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> opaEndpoint = JsonField.missing();
-
     @JsonProperty("organization_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> organizationId = JsonField.missing();
@@ -59,19 +52,12 @@ public final class OrgStorageView {
     @JsonProperty("ready")
     private Boolean ready;
 
-    @JsonProperty("replication_size")
-    private Integer replicationSize;
-
     @JsonProperty("rgw_instances")
     private Integer rgwInstances;
 
     @JsonProperty("s3_gateway_endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> s3GatewayEndpoint = JsonField.missing();
-
-    @JsonProperty("storage_namespace")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> storageNamespace = JsonField.missing();
 
     @JsonProperty("storage_quota_gb")
     private Integer storageQuotaGb;
@@ -81,19 +67,15 @@ public final class OrgStorageView {
     private OrgStorageView() {}
 
     private OrgStorageView(Builder builder) {
-        this.bucketIndexMaxShards = builder.bucketIndexMaxShards;
-        this.conditions = Utils.copyList(builder.conditions);
+        this.checks = Utils.copyList(builder.checks);
         this.defaultPerBucketQuotaGb = builder.defaultPerBucketQuotaGb;
         this.freezeWrites = builder.freezeWrites;
         this.name = builder.name;
         this.namespace = builder.namespace;
-        this.opaEndpoint = builder.opaEndpoint;
         this.organizationId = builder.organizationId;
         this.ready = builder.ready;
-        this.replicationSize = builder.replicationSize;
         this.rgwInstances = builder.rgwInstances;
         this.s3GatewayEndpoint = builder.s3GatewayEndpoint;
-        this.storageNamespace = builder.storageNamespace;
         this.storageQuotaGb = builder.storageQuotaGb;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -114,41 +96,28 @@ public final class OrgStorageView {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.bucketIndexMaxShards = bucketIndexMaxShards;
-        builder.conditions = Utils.mutableList(conditions);
+        builder.checks = Utils.mutableList(checks);
         builder.defaultPerBucketQuotaGb = defaultPerBucketQuotaGb;
         builder.freezeWrites = freezeWrites;
         builder.name = name;
         builder.namespace = namespace;
-        builder.opaEndpoint = opaEndpoint;
         builder.organizationId = organizationId;
         builder.ready = ready;
-        builder.replicationSize = replicationSize;
         builder.rgwInstances = rgwInstances;
         builder.s3GatewayEndpoint = s3GatewayEndpoint;
-        builder.storageNamespace = storageNamespace;
         builder.storageQuotaGb = storageQuotaGb;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The {@code bucket_index_max_shards} property.
-     *
-     * @return the value, never null
-     */
-    public Integer bucketIndexMaxShards() {
-        return Utils.required(bucketIndexMaxShards, "bucket_index_max_shards");
-    }
-
-    /**
-     * Full set of <code>.status.conditions</code> from the OrgStorage CRD, surfaced to the UI so
-     * operators can see per-subsystem state (CephObjectStore, OPA, organization, STS role).
+     * The parts of the storage and whether each works; <code>ready</code> with a failing check is
+     * degraded storage.
      *
      * @return the value, empty when unset
      */
-    public Optional<List<ConditionView>> conditions() {
-        return Optional.ofNullable(conditions);
+    public Optional<List<StorageCheck>> checks() {
+        return Optional.ofNullable(checks);
     }
 
     /**
@@ -188,15 +157,6 @@ public final class OrgStorageView {
     }
 
     /**
-     * The {@code opa_endpoint} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> opaEndpoint() {
-        return opaEndpoint.asOptional();
-    }
-
-    /**
      * The {@code organization_id} property.
      *
      * @return the value, empty when unset or null
@@ -212,15 +172,6 @@ public final class OrgStorageView {
      */
     public Boolean ready() {
         return Utils.required(ready, "ready");
-    }
-
-    /**
-     * The {@code replication_size} property.
-     *
-     * @return the value, never null
-     */
-    public Integer replicationSize() {
-        return Utils.required(replicationSize, "replication_size");
     }
 
     /**
@@ -242,15 +193,6 @@ public final class OrgStorageView {
      */
     public Optional<String> s3GatewayEndpoint() {
         return s3GatewayEndpoint.asOptional();
-    }
-
-    /**
-     * The {@code storage_namespace} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> storageNamespace() {
-        return storageNamespace.asOptional();
     }
 
     /**
@@ -290,19 +232,15 @@ public final class OrgStorageView {
             return false;
         }
         OrgStorageView that = (OrgStorageView) o;
-        return Objects.equals(bucketIndexMaxShards, that.bucketIndexMaxShards)
-                && Objects.equals(conditions, that.conditions)
+        return Objects.equals(checks, that.checks)
                 && Objects.equals(defaultPerBucketQuotaGb, that.defaultPerBucketQuotaGb)
                 && Objects.equals(freezeWrites, that.freezeWrites)
                 && Objects.equals(name, that.name)
                 && Objects.equals(namespace, that.namespace)
-                && Objects.equals(opaEndpoint, that.opaEndpoint)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(ready, that.ready)
-                && Objects.equals(replicationSize, that.replicationSize)
                 && Objects.equals(rgwInstances, that.rgwInstances)
                 && Objects.equals(s3GatewayEndpoint, that.s3GatewayEndpoint)
-                && Objects.equals(storageNamespace, that.storageNamespace)
                 && Objects.equals(storageQuotaGb, that.storageQuotaGb)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -310,19 +248,15 @@ public final class OrgStorageView {
     @Override
     public int hashCode() {
         return Objects.hash(
-                bucketIndexMaxShards,
-                conditions,
+                checks,
                 defaultPerBucketQuotaGb,
                 freezeWrites,
                 name,
                 namespace,
-                opaEndpoint,
                 organizationId,
                 ready,
-                replicationSize,
                 rgwInstances,
                 s3GatewayEndpoint,
-                storageNamespace,
                 storageQuotaGb,
                 additionalProperties);
     }
@@ -330,10 +264,8 @@ public final class OrgStorageView {
     @Override
     public String toString() {
         return "OrgStorageView{"
-                + "bucketIndexMaxShards="
-                + bucketIndexMaxShards
-                + ", conditions="
-                + conditions
+                + "checks="
+                + checks
                 + ", defaultPerBucketQuotaGb="
                 + defaultPerBucketQuotaGb
                 + ", freezeWrites="
@@ -342,20 +274,14 @@ public final class OrgStorageView {
                 + name
                 + ", namespace="
                 + namespace
-                + ", opaEndpoint="
-                + opaEndpoint
                 + ", organizationId="
                 + organizationId
                 + ", ready="
                 + ready
-                + ", replicationSize="
-                + replicationSize
                 + ", rgwInstances="
                 + rgwInstances
                 + ", s3GatewayEndpoint="
                 + s3GatewayEndpoint
-                + ", storageNamespace="
-                + storageNamespace
                 + ", storageQuotaGb="
                 + storageQuotaGb
                 + ", additionalProperties="
@@ -365,58 +291,43 @@ public final class OrgStorageView {
 
     /** Builds {@link OrgStorageView}. */
     public static final class Builder {
-        private Integer bucketIndexMaxShards;
-        private List<ConditionView> conditions;
+        private List<StorageCheck> checks;
         private Integer defaultPerBucketQuotaGb;
         private Boolean freezeWrites;
         private String name;
         private String namespace;
-        private JsonField<String> opaEndpoint = JsonField.missing();
         private JsonField<UUID> organizationId = JsonField.missing();
         private Boolean ready;
-        private Integer replicationSize;
         private Integer rgwInstances;
         private JsonField<String> s3GatewayEndpoint = JsonField.missing();
-        private JsonField<String> storageNamespace = JsonField.missing();
         private Integer storageQuotaGb;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The {@code bucket_index_max_shards} property.
+         * The parts of the storage and whether each works; <code>ready</code> with a failing check
+         * is degraded storage.
          *
-         * @param bucketIndexMaxShards the value
+         * @param checks the value
          * @return this builder
          */
-        public Builder bucketIndexMaxShards(Integer bucketIndexMaxShards) {
-            this.bucketIndexMaxShards = bucketIndexMaxShards;
+        public Builder checks(List<StorageCheck> checks) {
+            this.checks = Utils.mutableList(checks);
             return this;
         }
 
         /**
-         * Full set of <code>.status.conditions</code> from the OrgStorage CRD, surfaced to the UI
-         * so operators can see per-subsystem state (CephObjectStore, OPA, organization, STS role).
-         *
-         * @param conditions the value
-         * @return this builder
-         */
-        public Builder conditions(List<ConditionView> conditions) {
-            this.conditions = Utils.mutableList(conditions);
-            return this;
-        }
-
-        /**
-         * Adds an item to {@code conditions}.
+         * Adds an item to {@code checks}.
          *
          * @param item the item
          * @return this builder
          */
-        public Builder addConditionsItem(ConditionView item) {
-            if (this.conditions == null) {
-                this.conditions = new ArrayList<>();
+        public Builder addChecksItem(StorageCheck item) {
+            if (this.checks == null) {
+                this.checks = new ArrayList<>();
             }
-            this.conditions.add(item);
+            this.checks.add(item);
             return this;
         }
 
@@ -465,17 +376,6 @@ public final class OrgStorageView {
         }
 
         /**
-         * The {@code opa_endpoint} property.
-         *
-         * @param opaEndpoint the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder opaEndpoint(String opaEndpoint) {
-            this.opaEndpoint = JsonField.ofNullable(opaEndpoint);
-            return this;
-        }
-
-        /**
          * The {@code organization_id} property.
          *
          * @param organizationId the value, null to send an explicit {@code null}
@@ -494,17 +394,6 @@ public final class OrgStorageView {
          */
         public Builder ready(Boolean ready) {
             this.ready = ready;
-            return this;
-        }
-
-        /**
-         * The {@code replication_size} property.
-         *
-         * @param replicationSize the value
-         * @return this builder
-         */
-        public Builder replicationSize(Integer replicationSize) {
-            this.replicationSize = replicationSize;
             return this;
         }
 
@@ -530,17 +419,6 @@ public final class OrgStorageView {
          */
         public Builder s3GatewayEndpoint(String s3GatewayEndpoint) {
             this.s3GatewayEndpoint = JsonField.ofNullable(s3GatewayEndpoint);
-            return this;
-        }
-
-        /**
-         * The {@code storage_namespace} property.
-         *
-         * @param storageNamespace the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder storageNamespace(String storageNamespace) {
-            this.storageNamespace = JsonField.ofNullable(storageNamespace);
             return this;
         }
 
@@ -596,13 +474,11 @@ public final class OrgStorageView {
          * @throws IllegalStateException when a required property is not set
          */
         public OrgStorageView build() {
-            Utils.checkRequired(bucketIndexMaxShards, "bucket_index_max_shards");
             Utils.checkRequired(defaultPerBucketQuotaGb, "default_per_bucket_quota_gb");
             Utils.checkRequired(freezeWrites, "freeze_writes");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(namespace, "namespace");
             Utils.checkRequired(ready, "ready");
-            Utils.checkRequired(replicationSize, "replication_size");
             Utils.checkRequired(rgwInstances, "rgw_instances");
             Utils.checkRequired(storageQuotaGb, "storage_quota_gb");
             return new OrgStorageView(this);

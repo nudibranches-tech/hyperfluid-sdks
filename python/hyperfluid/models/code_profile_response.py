@@ -22,7 +22,7 @@ class CodeProfileResponse(BaseModel):
     """The `CodeProfileResponse` object."""
 
     can_edit: bool
-    """The caller may edit and delete it."""
+    """The caller may edit and delete it. Never for a managed profile."""
 
     display_name: str
 
@@ -41,6 +41,11 @@ class CodeProfileResponse(BaseModel):
     docker: bool | None = None
 
     idle_timeout_minutes: int | None = None
+
+    managed_by: str | None = None
+    """The platform feature that keeps this profile in sync itself. It is
+    listed only on request (`include_managed`), and the update and delete
+    routes refuse it (409 `PROFILE_MANAGED`). Absent on every other profile."""
 
     openrouter_key: CodeSecretRefDto | None = None
 

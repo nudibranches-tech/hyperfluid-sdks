@@ -263,6 +263,9 @@ from .audit_log_event_trino_query_completed_variant import (
 from .audit_log_event_virtual_desktop_session_variant import (
     AuditLogEventVirtualDesktopSessionVariant,
 )
+from .audit_log_event_virtual_desktop_transport_variant import (
+    AuditLogEventVirtualDesktopTransportVariant,
+)
 from .audit_log_event_virtual_machine_change_variant import (
     AuditLogEventVirtualMachineChangeVariant,
 )
@@ -363,6 +366,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventSftpKeyRevokedVariant
     | AuditLogEventYggdrasilProcessVariant
     | AuditLogEventVirtualDesktopSessionVariant
+    | AuditLogEventVirtualDesktopTransportVariant
     | AuditLogEventAccessRequestCreatedVariant
     | AuditLogEventAccessRequestApprovedVariant
     | AuditLogEventAccessRequestApprovalInvalidatedVariant
@@ -468,6 +472,7 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "sftp_key_revoked": AuditLogEventSftpKeyRevokedVariant,
             "yggdrasil_process": AuditLogEventYggdrasilProcessVariant,
             "virtual_desktop_session": AuditLogEventVirtualDesktopSessionVariant,
+            "virtual_desktop_transport": AuditLogEventVirtualDesktopTransportVariant,
             "access_request_created": AuditLogEventAccessRequestCreatedVariant,
             "access_request_approved": AuditLogEventAccessRequestApprovedVariant,
             "access_request_approval_invalidated": AuditLogEventAccessRequestApprovalInvalidatedVariant,

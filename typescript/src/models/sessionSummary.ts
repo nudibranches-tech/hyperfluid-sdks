@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodePath, decodeString } from "../decode.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SessionWorkspace, SessionWorkspaceSerializer } from "./sessionWorkspace.js";
 /**
  * A session row for the chat session rail. `title` is whatever opencode
@@ -9,6 +9,12 @@ import { type SessionWorkspace, SessionWorkspaceSerializer } from "./sessionWork
  * instead of opaque ids.
  */
 export interface SessionSummary {
+  /**
+   * opencode works on the session now (`GET /session/status`): the rail keeps the list fresh
+   * while one does, so a session started meanwhile outside this chat appears. Absent
+   * when idle, or when opencode's status could not be read.
+   */
+  busy?: boolean | undefined;
   /** ISO-8601 created timestamp from opencode's `time.created` (epoch ms). */
   createdAt: string;
   directory?: string | null | undefined;
@@ -31,6 +37,7 @@ export const SessionSummarySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "busy",
         "created_at",
         "directory",
         "id",
@@ -38,6 +45,7 @@ export const SessionSummarySerializer = {
         "title",
         "workspace",
       ]),
+      busy: json["busy"] != null ? decodeBoolean(json["busy"], path, "busy") : undefined,
       createdAt: decodeString(json["created_at"], path, "created_at"),
       directory:
         json["directory"] != null
@@ -62,6 +70,7 @@ export const SessionSummarySerializer = {
   serialize(value: SessionSummary): any {
     return {
       ...extraProperties(value, [
+        "busy",
         "createdAt",
         "directory",
         "id",
@@ -69,6 +78,7 @@ export const SessionSummarySerializer = {
         "title",
         "workspace",
       ]),
+      busy: value.busy,
       created_at: value.createdAt,
       directory: value.directory,
       id: value.id,

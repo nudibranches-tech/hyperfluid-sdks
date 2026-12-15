@@ -61,6 +61,9 @@ public final class VirtualDesktopResponse {
     @JsonProperty("ready")
     private Boolean ready;
 
+    @JsonProperty("transport")
+    private VirtualDesktopTransportResponse transport;
+
     @JsonProperty("virtual_machine_id")
     private UUID virtualMachineId;
 
@@ -78,6 +81,7 @@ public final class VirtualDesktopResponse {
         this.openSessions = builder.openSessions;
         this.phase = builder.phase;
         this.ready = builder.ready;
+        this.transport = builder.transport;
         this.virtualMachineId = builder.virtualMachineId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -107,6 +111,7 @@ public final class VirtualDesktopResponse {
         builder.openSessions = openSessions;
         builder.phase = phase;
         builder.ready = ready;
+        builder.transport = transport;
         builder.virtualMachineId = virtualMachineId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -194,6 +199,15 @@ public final class VirtualDesktopResponse {
     }
 
     /**
+     * The {@code transport} property.
+     *
+     * @return the value, never null
+     */
+    public VirtualDesktopTransportResponse transport() {
+        return Utils.required(transport, "transport");
+    }
+
+    /**
      * The {@code virtual_machine_id} property.
      *
      * @return the value, never null
@@ -239,6 +253,7 @@ public final class VirtualDesktopResponse {
                 && Objects.equals(openSessions, that.openSessions)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(ready, that.ready)
+                && Objects.equals(transport, that.transport)
                 && Objects.equals(virtualMachineId, that.virtualMachineId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -255,6 +270,7 @@ public final class VirtualDesktopResponse {
                 openSessions,
                 phase,
                 ready,
+                transport,
                 virtualMachineId,
                 additionalProperties);
     }
@@ -280,6 +296,8 @@ public final class VirtualDesktopResponse {
                 + phase
                 + ", ready="
                 + ready
+                + ", transport="
+                + transport
                 + ", virtualMachineId="
                 + virtualMachineId
                 + ", additionalProperties="
@@ -298,6 +316,7 @@ public final class VirtualDesktopResponse {
         private Integer openSessions;
         private JsonField<String> phase = JsonField.missing();
         private Boolean ready;
+        private VirtualDesktopTransportResponse transport;
         private UUID virtualMachineId;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -403,6 +422,17 @@ public final class VirtualDesktopResponse {
         }
 
         /**
+         * The {@code transport} property.
+         *
+         * @param transport the value
+         * @return this builder
+         */
+        public Builder transport(VirtualDesktopTransportResponse transport) {
+            this.transport = transport;
+            return this;
+        }
+
+        /**
          * The {@code virtual_machine_id} property.
          *
          * @param virtualMachineId the value
@@ -461,6 +491,7 @@ public final class VirtualDesktopResponse {
             Utils.checkRequired(name, "name");
             Utils.checkRequired(openSessions, "open_sessions");
             Utils.checkRequired(ready, "ready");
+            Utils.checkRequired(transport, "transport");
             Utils.checkRequired(virtualMachineId, "virtual_machine_id");
             return new VirtualDesktopResponse(this);
         }

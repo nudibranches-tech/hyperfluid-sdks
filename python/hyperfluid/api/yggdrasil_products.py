@@ -9,7 +9,9 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    AllowBuilderEgressRequest,
     Architecture,
+    BuilderEgressView,
     ChangeKind,
     ChangeKindLiteral,
     ChangeView,
@@ -28,6 +30,7 @@ from ..models import (
     ProductPeople,
     ProductView,
     ResourceKindsView,
+    SetBuilderEgressRequest,
     SetDraftRequest,
     SpecEditRequest,
     SpecEditResult,
@@ -305,6 +308,149 @@ class AsyncYggdrasilProducts(ApiBaseAsync):
             )
         )
         return decode_response(response, Architecture)
+
+    async def retrieve_builder_egress(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        product_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BuilderEgressView:
+        """The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+        model and the hosts its template declares), whether the caller may allow one, and the team that
+        decides: the steward team, else the owner team."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "product_id": encode_path_param(
+                        "product_id", product_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BuilderEgressView)
+
+    async def update_builder_egress(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        product_id: UUID,
+        *,
+        fqdns: list[str],
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BuilderEgressView:
+        """Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+        profile when the next run starts, one added reaches it at once. Only the steward team, else the
+        owner team, may."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "product_id": encode_path_param(
+                        "product_id", product_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetBuilderEgressRequest(
+                        fqdns=fqdns,
+                    ),
+                    SetBuilderEgressRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BuilderEgressView)
+
+    async def builder_egress(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        product_id: UUID,
+        *,
+        fqdn: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BuilderEgressView:
+        """Allow a host a Builder ran into for every Builder session of the product: kept with the
+        product (every teammate's run gets it too) and added at once to the product's Builder profile,
+        so a run blocked on it goes on without a restart. Only the steward team, else the owner team,
+        may.
+
+        :param fqdn: A host name (`registry.npmjs.org`) or a wildcard of at least two labels (`*.example.com`)."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "product_id": encode_path_param(
+                        "product_id", product_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    AllowBuilderEgressRequest(
+                        fqdn=fqdn,
+                    ),
+                    AllowBuilderEgressRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BuilderEgressView)
 
     async def create_change(
         self,
@@ -938,6 +1084,13 @@ class AsyncYggdrasilProductsWithRawResponse:
         self.retrieve_architecture = async_to_raw_response_wrapper(
             resource.retrieve_architecture
         )
+        self.retrieve_builder_egress = async_to_raw_response_wrapper(
+            resource.retrieve_builder_egress
+        )
+        self.update_builder_egress = async_to_raw_response_wrapper(
+            resource.update_builder_egress
+        )
+        self.builder_egress = async_to_raw_response_wrapper(resource.builder_egress)
         self.create_change = async_to_raw_response_wrapper(resource.create_change)
         self.create_check = async_to_raw_response_wrapper(resource.create_check)
         self.describe = async_to_raw_response_wrapper(resource.describe)
@@ -1202,6 +1355,149 @@ class YggdrasilProducts(ApiBaseSync):
             )
         )
         return decode_response(response, Architecture)
+
+    def retrieve_builder_egress(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        product_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BuilderEgressView:
+        """The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+        model and the hosts its template declares), whether the caller may allow one, and the team that
+        decides: the steward team, else the owner team."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "product_id": encode_path_param(
+                        "product_id", product_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BuilderEgressView)
+
+    def update_builder_egress(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        product_id: UUID,
+        *,
+        fqdns: list[str],
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BuilderEgressView:
+        """Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+        profile when the next run starts, one added reaches it at once. Only the steward team, else the
+        owner team, may."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "product_id": encode_path_param(
+                        "product_id", product_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    SetBuilderEgressRequest(
+                        fqdns=fqdns,
+                    ),
+                    SetBuilderEgressRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BuilderEgressView)
+
+    def builder_egress(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        product_id: UUID,
+        *,
+        fqdn: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> BuilderEgressView:
+        """Allow a host a Builder ran into for every Builder session of the product: kept with the
+        product (every teammate's run gets it too) and added at once to the product's Builder profile,
+        so a run blocked on it goes on without a restart. Only the steward team, else the owner team,
+        may.
+
+        :param fqdn: A host name (`registry.npmjs.org`) or a wildcard of at least two labels (`*.example.com`)."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                    "product_id": encode_path_param(
+                        "product_id", product_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    AllowBuilderEgressRequest(
+                        fqdn=fqdn,
+                    ),
+                    AllowBuilderEgressRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, BuilderEgressView)
 
     def create_change(
         self,
@@ -1835,6 +2131,13 @@ class YggdrasilProductsWithRawResponse:
         self.retrieve_architecture = to_raw_response_wrapper(
             resource.retrieve_architecture
         )
+        self.retrieve_builder_egress = to_raw_response_wrapper(
+            resource.retrieve_builder_egress
+        )
+        self.update_builder_egress = to_raw_response_wrapper(
+            resource.update_builder_egress
+        )
+        self.builder_egress = to_raw_response_wrapper(resource.builder_egress)
         self.create_change = to_raw_response_wrapper(resource.create_change)
         self.create_check = to_raw_response_wrapper(resource.create_check)
         self.describe = to_raw_response_wrapper(resource.describe)

@@ -7,9 +7,13 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.OrgStorageView;
 import cloud.hyperfluid.models.PatchOrgStorageRequest;
+import cloud.hyperfluid.models.StorageZoneView;
+
+import com.fasterxml.jackson.core.type.TypeReference;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -23,8 +27,6 @@ public final class OrgStorage {
 
     private final OrgStorageHarbors harbors;
 
-    private final OrgStorageZones zones;
-
     /**
      * The operations, sending through {@code client}.
      *
@@ -35,8 +37,6 @@ public final class OrgStorage {
         this.withRawResponse = new WithRawResponse();
 
         this.harbors = new OrgStorageHarbors(client);
-
-        this.zones = new OrgStorageZones(client);
     }
 
     /**
@@ -55,15 +55,6 @@ public final class OrgStorage {
      */
     public OrgStorageHarbors harbors() {
         return harbors;
-    }
-
-    /**
-     * The {@code zones} operations.
-     *
-     * @return the operations
-     */
-    public OrgStorageZones zones() {
-        return zones;
     }
 
     /**
@@ -166,6 +157,50 @@ public final class OrgStorage {
                 .returning(OrgStorageView.class);
     }
 
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public List<StorageZoneView> listOrganizationStorageZones(final UUID organizationId) {
+        return listOrganizationStorageZones(organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<StorageZoneView> listOrganizationStorageZones(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return exchangeListOrganizationStorageZones(organizationId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<StorageZoneView>> exchangeListOrganizationStorageZones(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("storage/zones")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(new TypeReference<List<StorageZoneView>>() {});
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -177,15 +212,6 @@ public final class OrgStorage {
          */
         public OrgStorageHarbors.WithRawResponse harbors() {
             return OrgStorage.this.harbors.withRawResponse();
-        }
-
-        /**
-         * The {@code zones} operations.
-         *
-         * @return the operations
-         */
-        public OrgStorageZones.WithRawResponse zones() {
-            return OrgStorage.this.zones.withRawResponse();
         }
 
         /**
@@ -240,6 +266,31 @@ public final class OrgStorage {
             return OrgStorage.this
                     .exchangeUpdateOrganizationStorage(
                             organizationId, patchOrgStorageRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<StorageZoneView>> listOrganizationStorageZones(
+                final UUID organizationId) {
+            return listOrganizationStorageZones(organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<StorageZoneView>> listOrganizationStorageZones(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return OrgStorage.this
+                    .exchangeListOrganizationStorageZones(organizationId, requestOptions)
                     .sendRaw();
         }
     }

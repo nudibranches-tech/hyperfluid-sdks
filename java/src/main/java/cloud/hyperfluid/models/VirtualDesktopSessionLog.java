@@ -39,6 +39,10 @@ public final class VirtualDesktopSessionLog {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> breakGlassReason = JsonField.missing();
 
+    @JsonProperty("client")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> client = JsonField.missing();
+
     @JsonProperty("clipboard")
     private Boolean clipboard;
 
@@ -55,6 +59,10 @@ public final class VirtualDesktopSessionLog {
 
     @JsonProperty("guest_username")
     private String guestUsername;
+
+    @JsonProperty("host_reason")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> hostReason = JsonField.missing();
 
     @JsonProperty("phase")
     private VirtualDesktopSessionPhase phase;
@@ -73,6 +81,10 @@ public final class VirtualDesktopSessionLog {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> sessionId = JsonField.missing();
 
+    @JsonProperty("transport")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DesktopTransport> transport = JsonField.missing();
+
     @JsonProperty("virtual_machine_id")
     private UUID virtualMachineId;
 
@@ -82,16 +94,19 @@ public final class VirtualDesktopSessionLog {
 
     private VirtualDesktopSessionLog(Builder builder) {
         this.breakGlassReason = builder.breakGlassReason;
+        this.client = builder.client;
         this.clipboard = builder.clipboard;
         this.durationSeconds = builder.durationSeconds;
         this.endReason = builder.endReason;
         this.fileTransfer = builder.fileTransfer;
         this.guestUsername = builder.guestUsername;
+        this.hostReason = builder.hostReason;
         this.phase = builder.phase;
         this.recording = builder.recording;
         this.resourceId = builder.resourceId;
         this.revokeCheck = builder.revokeCheck;
         this.sessionId = builder.sessionId;
+        this.transport = builder.transport;
         this.virtualMachineId = builder.virtualMachineId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -113,16 +128,19 @@ public final class VirtualDesktopSessionLog {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.breakGlassReason = breakGlassReason;
+        builder.client = client;
         builder.clipboard = clipboard;
         builder.durationSeconds = durationSeconds;
         builder.endReason = endReason;
         builder.fileTransfer = fileTransfer;
         builder.guestUsername = guestUsername;
+        builder.hostReason = hostReason;
         builder.phase = phase;
         builder.recording = recording;
         builder.resourceId = resourceId;
         builder.revokeCheck = revokeCheck;
         builder.sessionId = sessionId;
+        builder.transport = transport;
         builder.virtualMachineId = virtualMachineId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -135,6 +153,15 @@ public final class VirtualDesktopSessionLog {
      */
     public Optional<String> breakGlassReason() {
         return breakGlassReason.asOptional();
+    }
+
+    /**
+     * The client kind of a Bluewarp session (<code>web</code>). Absent on RDP.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> client() {
+        return client.asOptional();
     }
 
     /**
@@ -183,6 +210,17 @@ public final class VirtualDesktopSessionLog {
     }
 
     /**
+     * The host's own end reason, from its events (<code>client_closed</code>, <code>lease_expired
+     * </code>, <code>hard_end</code>, <code>terminated</code>, <code>taken_over</code>, <code>
+     * host_shutdown</code>). Bluewarp <code>ended</code> only.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> hostReason() {
+        return hostReason.asOptional();
+    }
+
+    /**
      * The {@code phase} property.
      *
      * @return the value, never null
@@ -214,7 +252,8 @@ public final class VirtualDesktopSessionLog {
     /**
      * The refusal code that revoked the session (a mint refusal code, or <code>DESTINATION_MISMATCH
      * </code>, <code>UNTRACKED</code>, <code>OWNER_NOT_MEMBER</code>, <code>GATEWAY_UNAVAILABLE
-     * </code>). <code>ended</code> with <code>revoked</code> only.
+     * </code>, <code>TRANSPORT_FORBIDDEN</code>, <code>IDENTITY_MISMATCH</code>). <code>ended
+     * </code> with <code>revoked</code> only.
      *
      * @return the value, empty when unset or null
      */
@@ -230,6 +269,15 @@ public final class VirtualDesktopSessionLog {
      */
     public Optional<UUID> sessionId() {
         return sessionId.asOptional();
+    }
+
+    /**
+     * The {@code transport} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DesktopTransport> transport() {
+        return transport.asOptional();
     }
 
     /**
@@ -270,16 +318,19 @@ public final class VirtualDesktopSessionLog {
         }
         VirtualDesktopSessionLog that = (VirtualDesktopSessionLog) o;
         return Objects.equals(breakGlassReason, that.breakGlassReason)
+                && Objects.equals(client, that.client)
                 && Objects.equals(clipboard, that.clipboard)
                 && Objects.equals(durationSeconds, that.durationSeconds)
                 && Objects.equals(endReason, that.endReason)
                 && Objects.equals(fileTransfer, that.fileTransfer)
                 && Objects.equals(guestUsername, that.guestUsername)
+                && Objects.equals(hostReason, that.hostReason)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(recording, that.recording)
                 && Objects.equals(resourceId, that.resourceId)
                 && Objects.equals(revokeCheck, that.revokeCheck)
                 && Objects.equals(sessionId, that.sessionId)
+                && Objects.equals(transport, that.transport)
                 && Objects.equals(virtualMachineId, that.virtualMachineId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -288,16 +339,19 @@ public final class VirtualDesktopSessionLog {
     public int hashCode() {
         return Objects.hash(
                 breakGlassReason,
+                client,
                 clipboard,
                 durationSeconds,
                 endReason,
                 fileTransfer,
                 guestUsername,
+                hostReason,
                 phase,
                 recording,
                 resourceId,
                 revokeCheck,
                 sessionId,
+                transport,
                 virtualMachineId,
                 additionalProperties);
     }
@@ -307,6 +361,8 @@ public final class VirtualDesktopSessionLog {
         return "VirtualDesktopSessionLog{"
                 + "breakGlassReason="
                 + breakGlassReason
+                + ", client="
+                + client
                 + ", clipboard="
                 + clipboard
                 + ", durationSeconds="
@@ -317,6 +373,8 @@ public final class VirtualDesktopSessionLog {
                 + fileTransfer
                 + ", guestUsername="
                 + guestUsername
+                + ", hostReason="
+                + hostReason
                 + ", phase="
                 + phase
                 + ", recording="
@@ -327,6 +385,8 @@ public final class VirtualDesktopSessionLog {
                 + revokeCheck
                 + ", sessionId="
                 + sessionId
+                + ", transport="
+                + transport
                 + ", virtualMachineId="
                 + virtualMachineId
                 + ", additionalProperties="
@@ -337,16 +397,19 @@ public final class VirtualDesktopSessionLog {
     /** Builds {@link VirtualDesktopSessionLog}. */
     public static final class Builder {
         private JsonField<String> breakGlassReason = JsonField.missing();
+        private JsonField<String> client = JsonField.missing();
         private Boolean clipboard;
         private JsonField<Long> durationSeconds = JsonField.missing();
         private JsonField<VirtualDesktopEndReason> endReason = JsonField.missing();
         private Boolean fileTransfer;
         private String guestUsername;
+        private JsonField<String> hostReason = JsonField.missing();
         private VirtualDesktopSessionPhase phase;
         private Boolean recording;
         private String resourceId;
         private JsonField<String> revokeCheck = JsonField.missing();
         private JsonField<UUID> sessionId = JsonField.missing();
+        private JsonField<DesktopTransport> transport = JsonField.missing();
         private UUID virtualMachineId;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -360,6 +423,17 @@ public final class VirtualDesktopSessionLog {
          */
         public Builder breakGlassReason(String breakGlassReason) {
             this.breakGlassReason = JsonField.ofNullable(breakGlassReason);
+            return this;
+        }
+
+        /**
+         * The client kind of a Bluewarp session (<code>web</code>). Absent on RDP.
+         *
+         * @param client the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder client(String client) {
+            this.client = JsonField.ofNullable(client);
             return this;
         }
 
@@ -419,6 +493,19 @@ public final class VirtualDesktopSessionLog {
         }
 
         /**
+         * The host's own end reason, from its events (<code>client_closed</code>, <code>
+         * lease_expired</code>, <code>hard_end</code>, <code>terminated</code>, <code>taken_over
+         * </code>, <code>host_shutdown</code>). Bluewarp <code>ended</code> only.
+         *
+         * @param hostReason the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder hostReason(String hostReason) {
+            this.hostReason = JsonField.ofNullable(hostReason);
+            return this;
+        }
+
+        /**
          * The {@code phase} property.
          *
          * @param phase the value
@@ -456,7 +543,8 @@ public final class VirtualDesktopSessionLog {
         /**
          * The refusal code that revoked the session (a mint refusal code, or <code>
          * DESTINATION_MISMATCH</code>, <code>UNTRACKED</code>, <code>OWNER_NOT_MEMBER</code>,
-         * <code>GATEWAY_UNAVAILABLE</code>). <code>ended</code> with <code>revoked</code> only.
+         * <code>GATEWAY_UNAVAILABLE</code>, <code>TRANSPORT_FORBIDDEN</code>, <code>
+         * IDENTITY_MISMATCH</code>). <code>ended</code> with <code>revoked</code> only.
          *
          * @param revokeCheck the value, null to send an explicit {@code null}
          * @return this builder
@@ -475,6 +563,17 @@ public final class VirtualDesktopSessionLog {
          */
         public Builder sessionId(UUID sessionId) {
             this.sessionId = JsonField.ofNullable(sessionId);
+            return this;
+        }
+
+        /**
+         * The {@code transport} property.
+         *
+         * @param transport the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder transport(DesktopTransport transport) {
+            this.transport = JsonField.ofNullable(transport);
             return this;
         }
 

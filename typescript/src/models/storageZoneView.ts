@@ -8,6 +8,11 @@ import {
 } from "./zoneBucketOptions.js";
 /** A `cephZones` catalog entry joined with whether the org has enabled it. */
 export interface StorageZoneView {
+  /**
+   * The platform's `default` zone: enabled for every organization and
+   * every environment, so it can be neither enabled nor narrowed.
+   */
+  alwaysEnabled: boolean;
   bucketOptions?: ZoneBucketOptions | null | undefined;
   description?: string | null | undefined;
   driver: BackendDriver | (string & {});
@@ -28,9 +33,8 @@ export interface StorageZoneView {
   externalEndpoint?: string | null | undefined;
   /**
    * The organization's `ObjectStorageGrant` on this zone marks it
-   * `spec.primary` (ADR-0048, plan item 3.4a): the bucket-creation picker
-   * defaults to it. Distinct from [`StorageZoneView::primary`], which
-   * marks the platform's `default` zone, not an organization's choice.
+   * `spec.primary`, set from the cockpit: its default zone for new
+   * buckets, which the bucket-creation picker preselects.
    */
   grantPrimary: boolean;
   /**
@@ -40,8 +44,6 @@ export interface StorageZoneView {
    */
   granted: boolean;
   name: string;
-  /** The primary zone every org has; always enabled and never removable. */
-  primary: boolean;
   /** Whether the zone's OrgStorage is Ready (only meaningful when enabled). */
   ready: boolean;
   /**
@@ -72,6 +74,7 @@ export const StorageZoneViewSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "always_enabled",
         "bucket_options",
         "description",
         "driver",
@@ -81,13 +84,13 @@ export const StorageZoneViewSerializer = {
         "grant_primary",
         "granted",
         "name",
-        "primary",
         "ready",
         "s3_gateway_enabled",
         "s3_name_prefix",
         "tier",
         "zone_id",
       ]),
+      alwaysEnabled: decodeBoolean(json["always_enabled"], path, "always_enabled"),
       bucketOptions:
         json["bucket_options"] != null
           ? ZoneBucketOptionsSerializer.parse(
@@ -112,7 +115,6 @@ export const StorageZoneViewSerializer = {
       grantPrimary: decodeBoolean(json["grant_primary"], path, "grant_primary"),
       granted: decodeBoolean(json["granted"], path, "granted"),
       name: decodeString(json["name"], path, "name"),
-      primary: decodeBoolean(json["primary"], path, "primary"),
       ready: decodeBoolean(json["ready"], path, "ready"),
       s3GatewayEnabled: decodeBoolean(
         json["s3_gateway_enabled"],
@@ -132,6 +134,7 @@ export const StorageZoneViewSerializer = {
   serialize(value: StorageZoneView): any {
     return {
       ...extraProperties(value, [
+        "alwaysEnabled",
         "bucketOptions",
         "description",
         "driver",
@@ -141,13 +144,13 @@ export const StorageZoneViewSerializer = {
         "grantPrimary",
         "granted",
         "name",
-        "primary",
         "ready",
         "s3GatewayEnabled",
         "s3NamePrefix",
         "tier",
         "zoneId",
       ]),
+      always_enabled: value.alwaysEnabled,
       bucket_options:
         value.bucketOptions != null
           ? ZoneBucketOptionsSerializer.serialize(value.bucketOptions)
@@ -160,7 +163,6 @@ export const StorageZoneViewSerializer = {
       grant_primary: value.grantPrimary,
       granted: value.granted,
       name: value.name,
-      primary: value.primary,
       ready: value.ready,
       s3_gateway_enabled: value.s3GatewayEnabled,
       s3_name_prefix: value.s3NamePrefix,

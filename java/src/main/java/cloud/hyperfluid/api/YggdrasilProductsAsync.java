@@ -3,7 +3,9 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.AllowBuilderEgressRequest;
 import cloud.hyperfluid.models.Architecture;
+import cloud.hyperfluid.models.BuilderEgressView;
 import cloud.hyperfluid.models.ChangeView;
 import cloud.hyperfluid.models.CreateChangeRequest;
 import cloud.hyperfluid.models.DescribeRequest;
@@ -17,6 +19,7 @@ import cloud.hyperfluid.models.ProductActivity;
 import cloud.hyperfluid.models.ProductPeople;
 import cloud.hyperfluid.models.ProductView;
 import cloud.hyperfluid.models.ResourceKindsView;
+import cloud.hyperfluid.models.SetBuilderEgressRequest;
 import cloud.hyperfluid.models.SetDraftRequest;
 import cloud.hyperfluid.models.SpecEditRequest;
 import cloud.hyperfluid.models.SpecEditResult;
@@ -301,6 +304,146 @@ public final class YggdrasilProductsAsync {
             final RequestOptions requestOptions) {
         return sync.exchangeRetrieveArchitecture(
                         organizationId, harborId, productId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+     * model and the hosts its template declares), whether the caller may allow one, and the team
+     * that decides: the steward team, else the owner team.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<BuilderEgressView> retrieveBuilderEgress(
+            final UUID organizationId, final UUID harborId, final UUID productId) {
+        return retrieveBuilderEgress(organizationId, harborId, productId, RequestOptions.none());
+    }
+
+    /**
+     * The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+     * model and the hosts its template declares), whether the caller may allow one, and the team
+     * that decides: the steward team, else the owner team.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<BuilderEgressView> retrieveBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveBuilderEgress(
+                        organizationId, harborId, productId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+     * profile when the next run starts, one added reaches it at once. Only the steward team, else
+     * the owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param setBuilderEgressRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<BuilderEgressView> updateBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final SetBuilderEgressRequest setBuilderEgressRequest) {
+        return updateBuilderEgress(
+                organizationId,
+                harborId,
+                productId,
+                setBuilderEgressRequest,
+                RequestOptions.none());
+    }
+
+    /**
+     * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+     * profile when the next run starts, one added reaches it at once. Only the steward team, else
+     * the owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param setBuilderEgressRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<BuilderEgressView> updateBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final SetBuilderEgressRequest setBuilderEgressRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateBuilderEgress(
+                        organizationId,
+                        harborId,
+                        productId,
+                        setBuilderEgressRequest,
+                        requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * Allow a host a Builder ran into for every Builder session of the product: kept with the
+     * product (every teammate's run gets it too) and added at once to the product's Builder
+     * profile, so a run blocked on it goes on without a restart. Only the steward team, else the
+     * owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param allowBuilderEgressRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<BuilderEgressView> builderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final AllowBuilderEgressRequest allowBuilderEgressRequest) {
+        return builderEgress(
+                organizationId,
+                harborId,
+                productId,
+                allowBuilderEgressRequest,
+                RequestOptions.none());
+    }
+
+    /**
+     * Allow a host a Builder ran into for every Builder session of the product: kept with the
+     * product (every teammate's run gets it too) and added at once to the product's Builder
+     * profile, so a run blocked on it goes on without a restart. Only the steward team, else the
+     * owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param allowBuilderEgressRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<BuilderEgressView> builderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final AllowBuilderEgressRequest allowBuilderEgressRequest,
+            final RequestOptions requestOptions) {
+        return sync.exchangeBuilderEgress(
+                        organizationId,
+                        harborId,
+                        productId,
+                        allowBuilderEgressRequest,
+                        requestOptions)
                 .sendAsync();
     }
 
@@ -1142,6 +1285,147 @@ public final class YggdrasilProductsAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeRetrieveArchitecture(
                             organizationId, harborId, productId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * The hosts the product's architect allowed for its Builder sessions (on top of the forge,
+         * the model and the hosts its template declares), whether the caller may allow one, and the
+         * team that decides: the steward team, else the owner team.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BuilderEgressView>> retrieveBuilderEgress(
+                final UUID organizationId, final UUID harborId, final UUID productId) {
+            return retrieveBuilderEgress(
+                    organizationId, harborId, productId, RequestOptions.none());
+        }
+
+        /**
+         * The hosts the product's architect allowed for its Builder sessions (on top of the forge,
+         * the model and the hosts its template declares), whether the caller may allow one, and the
+         * team that decides: the steward team, else the owner team.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BuilderEgressView>> retrieveBuilderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveBuilderEgress(
+                            organizationId, harborId, productId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves
+         * the profile when the next run starts, one added reaches it at once. Only the steward
+         * team, else the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param setBuilderEgressRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BuilderEgressView>> updateBuilderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final SetBuilderEgressRequest setBuilderEgressRequest) {
+            return updateBuilderEgress(
+                    organizationId,
+                    harborId,
+                    productId,
+                    setBuilderEgressRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves
+         * the profile when the next run starts, one added reaches it at once. Only the steward
+         * team, else the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param setBuilderEgressRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BuilderEgressView>> updateBuilderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final SetBuilderEgressRequest setBuilderEgressRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateBuilderEgress(
+                            organizationId,
+                            harborId,
+                            productId,
+                            setBuilderEgressRequest,
+                            requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Allow a host a Builder ran into for every Builder session of the product: kept with the
+         * product (every teammate's run gets it too) and added at once to the product's Builder
+         * profile, so a run blocked on it goes on without a restart. Only the steward team, else
+         * the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param allowBuilderEgressRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BuilderEgressView>> builderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final AllowBuilderEgressRequest allowBuilderEgressRequest) {
+            return builderEgress(
+                    organizationId,
+                    harborId,
+                    productId,
+                    allowBuilderEgressRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Allow a host a Builder ran into for every Builder session of the product: kept with the
+         * product (every teammate's run gets it too) and added at once to the product's Builder
+         * profile, so a run blocked on it goes on without a restart. Only the steward team, else
+         * the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param allowBuilderEgressRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<BuilderEgressView>> builderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final AllowBuilderEgressRequest allowBuilderEgressRequest,
+                final RequestOptions requestOptions) {
+            return sync.exchangeBuilderEgress(
+                            organizationId,
+                            harborId,
+                            productId,
+                            allowBuilderEgressRequest,
+                            requestOptions)
                     .sendRawAsync();
         }
 

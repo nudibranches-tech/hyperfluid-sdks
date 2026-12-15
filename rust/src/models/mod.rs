@@ -147,6 +147,7 @@ pub mod alert_level;
 pub mod alert_rule_body;
 pub mod alert_rule_dto;
 pub mod alertable_panel_dto;
+pub mod allow_builder_egress_request;
 pub mod analytics_summary;
 pub mod analytics_trend_point;
 pub mod analytics_trends;
@@ -382,6 +383,7 @@ pub mod audit_log_event_temporary_grant_expired_variant;
 pub mod audit_log_event_trino_query_completed_variant;
 pub mod audit_log_event_type;
 pub mod audit_log_event_virtual_desktop_session_variant;
+pub mod audit_log_event_virtual_desktop_transport_variant;
 pub mod audit_log_event_virtual_machine_change_variant;
 pub mod audit_log_event_virtual_machine_console_session_variant;
 pub mod audit_log_event_volume_backup_action_variant;
@@ -432,6 +434,13 @@ pub mod bifrost_timeseries_response;
 pub mod bifrost_top_response;
 pub mod bifrost_top_row_dto;
 pub mod blocker;
+pub mod bluewarp_client_kind;
+pub mod bluewarp_codec_state;
+pub mod bluewarp_grant;
+pub mod bluewarp_host_state;
+pub mod bluewarp_key_algorithm;
+pub mod bluewarp_output;
+pub mod bluewarp_session_state;
 pub mod bounce_code;
 pub mod branch_list;
 pub mod branding_spec;
@@ -470,6 +479,7 @@ pub mod build_test;
 pub mod build_test_state;
 pub mod build_view;
 pub mod build_waiting;
+pub mod builder_egress_view;
 pub mod canonical_refs;
 pub mod capability_view;
 pub mod capacity_usage_item_response;
@@ -899,6 +909,7 @@ pub mod design_system_fact;
 pub mod design_upgrade;
 pub mod design_upgrade_request;
 pub mod design_view;
+pub mod desktop_transport;
 pub mod destination_config;
 pub mod detach_image_source_request;
 pub mod dev_workstation_audit_status;
@@ -1541,6 +1552,8 @@ pub mod open_data_column_response;
 pub mod open_data_dataset_response;
 pub mod open_data_source_config;
 pub mod open_request_ref_view;
+pub mod open_virtual_desktop_bluewarp_session_body;
+pub mod open_virtual_desktop_bluewarp_session_response;
 pub mod open_virtual_desktop_session_response;
 pub mod option_availability;
 pub mod org;
@@ -1874,6 +1887,7 @@ pub mod rename_terminal_request;
 pub mod render_finding;
 pub mod render_status;
 pub mod renew_access_request_body;
+pub mod renew_virtual_desktop_bluewarp_session_response;
 pub mod replace_workstation_scm_credential_request;
 pub mod request_changes_request;
 pub mod request_channel;
@@ -2092,6 +2106,7 @@ pub mod set_bindings_body;
 pub mod set_bucket_lifecycle_request;
 pub mod set_bucket_object_lock_request;
 pub mod set_bucket_versioning_request;
+pub mod set_builder_egress_request;
 pub mod set_draft_request;
 pub mod set_harbor_network_isolation_request;
 pub mod set_key_budget_body;
@@ -2107,6 +2122,7 @@ pub mod set_service_account_attributes_request;
 pub mod set_service_account_sponsor_request;
 pub mod set_thresholds_body;
 pub mod set_user_attributes_request;
+pub mod set_virtual_desktop_transport_body;
 pub mod settings_change;
 pub mod settings_history_entry;
 pub mod setup_outcome;
@@ -2186,6 +2202,8 @@ pub mod start_red_team_run_request;
 pub mod state_machine;
 pub mod steer_log_investigation_request;
 pub mod stop_cause;
+pub mod storage_check;
+pub mod storage_check_kind;
 pub mod storage_limit_cell;
 pub mod storage_limit_matrix;
 pub mod storage_limit_scope;
@@ -2278,6 +2296,7 @@ pub mod transcript_part_edit_variant;
 pub mod transcript_part_message_variant;
 pub mod transcript_part_omitted_variant;
 pub mod transcript_role;
+pub mod transcript_shape;
 pub mod transfer_dashboard_request;
 pub mod transition;
 pub mod translation_missing;
@@ -2397,6 +2416,8 @@ pub mod virtual_desktop_end_reason;
 pub mod virtual_desktop_response;
 pub mod virtual_desktop_session_log;
 pub mod virtual_desktop_session_phase;
+pub mod virtual_desktop_transport_log;
+pub mod virtual_desktop_transport_response;
 pub mod virtual_machine_applied_disk_dto;
 pub mod virtual_machine_applied_dto;
 pub mod virtual_machine_boot_disk_patch;
@@ -2606,7 +2627,8 @@ pub use self::{
     airflow_pod_response::AirflowPodResponse, airflow_response::AirflowResponse,
     airflow_ui_permissions_response::AirflowUiPermissionsResponse, alert_event_dto::AlertEventDto,
     alert_level::AlertLevel, alert_rule_body::AlertRuleBody, alert_rule_dto::AlertRuleDto,
-    alertable_panel_dto::AlertablePanelDto, analytics_summary::AnalyticsSummary,
+    alertable_panel_dto::AlertablePanelDto,
+    allow_builder_egress_request::AllowBuilderEgressRequest, analytics_summary::AnalyticsSummary,
     analytics_trend_point::AnalyticsTrendPoint, analytics_trends::AnalyticsTrends,
     antivirus_config::AntivirusConfig, api_error_body::ApiErrorBody,
     api_key_response::ApiKeyResponse, app_health::AppHealth, app_health_state::AppHealthState,
@@ -2783,6 +2805,7 @@ pub use self::{
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_type::AuditLogEventType,
     audit_log_event_virtual_desktop_session_variant::AuditLogEventVirtualDesktopSessionVariant,
+    audit_log_event_virtual_desktop_transport_variant::AuditLogEventVirtualDesktopTransportVariant,
     audit_log_event_virtual_machine_change_variant::AuditLogEventVirtualMachineChangeVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
@@ -2818,10 +2841,14 @@ pub use self::{
     bifrost_protocol::BifrostProtocol, bifrost_timeseries_point_dto::BifrostTimeseriesPointDto,
     bifrost_timeseries_response::BifrostTimeseriesResponse,
     bifrost_top_response::BifrostTopResponse, bifrost_top_row_dto::BifrostTopRowDto,
-    blocker::Blocker, bounce_code::BounceCode, branch_list::BranchList,
-    branding_spec::BrandingSpec, bucket_archive_operation::BucketArchiveOperation,
-    bucket_created_log::BucketCreatedLog, bucket_credentials::BucketCredentials,
-    bucket_field::BucketField, bucket_lifecycle_response::BucketLifecycleResponse,
+    blocker::Blocker, bluewarp_client_kind::BluewarpClientKind,
+    bluewarp_codec_state::BluewarpCodecState, bluewarp_grant::BluewarpGrant,
+    bluewarp_host_state::BluewarpHostState, bluewarp_key_algorithm::BluewarpKeyAlgorithm,
+    bluewarp_output::BluewarpOutput, bluewarp_session_state::BluewarpSessionState,
+    bounce_code::BounceCode, branch_list::BranchList, branding_spec::BrandingSpec,
+    bucket_archive_operation::BucketArchiveOperation, bucket_created_log::BucketCreatedLog,
+    bucket_credentials::BucketCredentials, bucket_field::BucketField,
+    bucket_lifecycle_response::BucketLifecycleResponse,
     bucket_lifecycle_updated_log::BucketLifecycleUpdatedLog, bucket_object::BucketObject,
     bucket_object_listing::BucketObjectListing,
     bucket_object_lock_response::BucketObjectLockResponse,
@@ -2840,10 +2867,10 @@ pub use self::{
     build_log_view::BuildLogView, build_request::BuildRequest, build_started::BuildStarted,
     build_status::BuildStatus, build_step::BuildStep, build_test::BuildTest,
     build_test_state::BuildTestState, build_view::BuildView, build_waiting::BuildWaiting,
-    canonical_refs::CanonicalRefs, capability_view::CapabilityView,
-    capacity_usage_item_response::CapacityUsageItemResponse, capture_mode::CaptureMode,
-    capture_status::CaptureStatus, capture_summary::CaptureSummary, carried_change::CarriedChange,
-    catalog_exposure_response::CatalogExposureResponse,
+    builder_egress_view::BuilderEgressView, canonical_refs::CanonicalRefs,
+    capability_view::CapabilityView, capacity_usage_item_response::CapacityUsageItemResponse,
+    capture_mode::CaptureMode, capture_status::CaptureStatus, capture_summary::CaptureSummary,
+    carried_change::CarriedChange, catalog_exposure_response::CatalogExposureResponse,
     catalog_exposure_table_entry::CatalogExposureTableEntry,
     catalog_failure_kind::CatalogFailureKind,
     catalog_introspection_failure::CatalogIntrospectionFailure, catalog_item::CatalogItem,
@@ -3129,7 +3156,8 @@ pub use self::{
     design_source_option::DesignSourceOption, design_state::DesignState,
     design_system_fact::DesignSystemFact, design_upgrade::DesignUpgrade,
     design_upgrade_request::DesignUpgradeRequest, design_view::DesignView,
-    destination_config::DestinationConfig, detach_image_source_request::DetachImageSourceRequest,
+    desktop_transport::DesktopTransport, destination_config::DestinationConfig,
+    detach_image_source_request::DetachImageSourceRequest,
     dev_workstation_audit_status::DevWorkstationAuditStatus,
     dev_workstation_egress_flows_response::DevWorkstationEgressFlowsResponse,
     dev_workstation_egress_response::DevWorkstationEgressResponse,
@@ -3525,6 +3553,8 @@ pub use self::{
     open_data_column_response::OpenDataColumnResponse,
     open_data_dataset_response::OpenDataDatasetResponse,
     open_data_source_config::OpenDataSourceConfig, open_request_ref_view::OpenRequestRefView,
+    open_virtual_desktop_bluewarp_session_body::OpenVirtualDesktopBluewarpSessionBody,
+    open_virtual_desktop_bluewarp_session_response::OpenVirtualDesktopBluewarpSessionResponse,
     open_virtual_desktop_session_response::OpenVirtualDesktopSessionResponse,
     option_availability::OptionAvailability, org::Org, org_ai_usage_group_by::OrgAiUsageGroupBy,
     org_cve_policy_view::OrgCvePolicyView, org_feature::OrgFeature,
@@ -3729,6 +3759,7 @@ pub use self::{
     release_view::ReleaseView, remediation::Remediation, removal::Removal,
     rename_terminal_request::RenameTerminalRequest, render_finding::RenderFinding,
     render_status::RenderStatus, renew_access_request_body::RenewAccessRequestBody,
+    renew_virtual_desktop_bluewarp_session_response::RenewVirtualDesktopBluewarpSessionResponse,
     replace_workstation_scm_credential_request::ReplaceWorkstationScmCredentialRequest,
     request_changes_request::RequestChangesRequest, request_channel::RequestChannel,
     request_closure::RequestClosure, request_kind::RequestKind, request_payload::RequestPayload,
@@ -3849,7 +3880,8 @@ pub use self::{
     set_api_key_rate_limits_request::SetApiKeyRateLimitsRequest,
     set_bindings_body::SetBindingsBody, set_bucket_lifecycle_request::SetBucketLifecycleRequest,
     set_bucket_object_lock_request::SetBucketObjectLockRequest,
-    set_bucket_versioning_request::SetBucketVersioningRequest, set_draft_request::SetDraftRequest,
+    set_bucket_versioning_request::SetBucketVersioningRequest,
+    set_builder_egress_request::SetBuilderEgressRequest, set_draft_request::SetDraftRequest,
     set_harbor_network_isolation_request::SetHarborNetworkIsolationRequest,
     set_key_budget_body::SetKeyBudgetBody,
     set_managed_postgresql_extensions_request_body::SetManagedPostgresqlExtensionsRequestBody,
@@ -3862,6 +3894,7 @@ pub use self::{
     set_service_account_attributes_request::SetServiceAccountAttributesRequest,
     set_service_account_sponsor_request::SetServiceAccountSponsorRequest,
     set_thresholds_body::SetThresholdsBody, set_user_attributes_request::SetUserAttributesRequest,
+    set_virtual_desktop_transport_body::SetVirtualDesktopTransportBody,
     settings_change::SettingsChange, settings_history_entry::SettingsHistoryEntry,
     setup_outcome::SetupOutcome, setup_readiness::SetupReadiness, severity::Severity,
     severity_assessment::SeverityAssessment, sftp_access::SftpAccess,
@@ -3902,6 +3935,7 @@ pub use self::{
     start_helm_conversion_run_request::StartHelmConversionRunRequest,
     start_red_team_run_request::StartRedTeamRunRequest, state_machine::StateMachine,
     steer_log_investigation_request::SteerLogInvestigationRequest, stop_cause::StopCause,
+    storage_check::StorageCheck, storage_check_kind::StorageCheckKind,
     storage_limit_cell::StorageLimitCell, storage_limit_matrix::StorageLimitMatrix,
     storage_limit_scope::StorageLimitScope, storage_limits::StorageLimits,
     storage_zone_view::StorageZoneView, stored_validation_error::StoredValidationError,
@@ -3957,8 +3991,9 @@ pub use self::{
     transcript_part_edit_variant::TranscriptPartEditVariant,
     transcript_part_message_variant::TranscriptPartMessageVariant,
     transcript_part_omitted_variant::TranscriptPartOmittedVariant, transcript_role::TranscriptRole,
-    transfer_dashboard_request::TransferDashboardRequest, transition::Transition,
-    translation_missing::TranslationMissing, trigger_at::TriggerAt, trino_catalog::TrinoCatalog,
+    transcript_shape::TranscriptShape, transfer_dashboard_request::TransferDashboardRequest,
+    transition::Transition, translation_missing::TranslationMissing, trigger_at::TriggerAt,
+    trino_catalog::TrinoCatalog,
     trino_connector_descriptor_response::TrinoConnectorDescriptorResponse,
     trino_internal_config::TrinoInternalConfig,
     trino_internal_config_response::TrinoInternalConfigResponse, trino_metadata::TrinoMetadata,
@@ -4042,6 +4077,8 @@ pub use self::{
     virtual_desktop_response::VirtualDesktopResponse,
     virtual_desktop_session_log::VirtualDesktopSessionLog,
     virtual_desktop_session_phase::VirtualDesktopSessionPhase,
+    virtual_desktop_transport_log::VirtualDesktopTransportLog,
+    virtual_desktop_transport_response::VirtualDesktopTransportResponse,
     virtual_machine_applied_disk_dto::VirtualMachineAppliedDiskDto,
     virtual_machine_applied_dto::VirtualMachineAppliedDto,
     virtual_machine_boot_disk_patch::VirtualMachineBootDiskPatch,

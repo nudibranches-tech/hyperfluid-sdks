@@ -19,6 +19,9 @@ type VirtualDesktopSessionLog struct {
 	// The reason the caller gave. `break_glass` only.
 	BreakGlassReason *string `json:"break_glass_reason,omitempty"`
 
+	// The client kind of a Bluewarp session (`web`). Absent on RDP.
+	Client *string `json:"client,omitempty"`
+
 	// The clipboard channel was allowed for this session.
 	Clipboard bool `json:"clipboard"`
 
@@ -33,6 +36,11 @@ type VirtualDesktopSessionLog struct {
 	// The guest account the session logs in as.
 	GuestUsername string `json:"guest_username"`
 
+	// The host's own end reason, from its events (`client_closed`,
+	// `lease_expired`, `hard_end`, `terminated`, `taken_over`,
+	// `host_shutdown`). Bluewarp `ended` only.
+	HostReason *string `json:"host_reason,omitempty"`
+
 	Phase VirtualDesktopSessionPhase `json:"phase"`
 
 	// The session is recorded. Always `false` in v1: no recorder exists.
@@ -45,12 +53,15 @@ type VirtualDesktopSessionLog struct {
 
 	// The refusal code that revoked the session (a mint refusal code, or
 	// `DESTINATION_MISMATCH`, `UNTRACKED`, `OWNER_NOT_MEMBER`,
-	// `GATEWAY_UNAVAILABLE`). `ended` with `revoked` only.
+	// `GATEWAY_UNAVAILABLE`, `TRANSPORT_FORBIDDEN`, `IDENTITY_MISMATCH`).
+	// `ended` with `revoked` only.
 	RevokeCheck *string `json:"revoke_check,omitempty"`
 
 	// The session id (the token's `jti`). Absent for `break_glass`, which is
 	// not a desktop session.
 	SessionID *uuid.UUID `json:"session_id,omitempty"`
+
+	Transport *DesktopTransport `json:"transport,omitempty"`
 
 	VirtualMachineID uuid.UUID `json:"virtual_machine_id"`
 
@@ -69,7 +80,7 @@ func (v *VirtualDesktopSessionLog) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "break_glass_reason", "clipboard", "duration_seconds", "end_reason", "file_transfer", "guest_username", "phase", "recording", "resource_id", "revoke_check", "session_id", "virtual_machine_id")
+	v.ExtraFields = extraFields(fields, "break_glass_reason", "client", "clipboard", "duration_seconds", "end_reason", "file_transfer", "guest_username", "host_reason", "phase", "recording", "resource_id", "revoke_check", "session_id", "transport", "virtual_machine_id")
 	return nil
 }
 

@@ -11,20 +11,31 @@ import (
 
 // RunTranscriptView is the RunTranscriptView object of the Hyperfluid API.
 //
-// `GET …/runs/{id}/transcript`.
+// `GET …/runs/{id}/transcript`: the snapshot of the Builder's Code session, taken when the run
+// ended. It is rendered with the Code session pane's snapshot view.
 type RunTranscriptView struct {
 	Bytes int32 `json:"bytes"`
 
-	// Kept at the run's end. A transcript kept while the run worked may lack its last minute.
+	// Kept at the run's end. Always true for a `code` snapshot, which is only taken then.
 	Complete bool `json:"complete"`
 
 	// When it was kept; absent while nothing was kept yet.
 	// RFC 3339 timestamp.
 	KeptAt *time.Time `json:"kept_at,omitempty"`
 
+	// Code's normalized messages of the conversation and its sub-agents' (`session_id` tells
+	// them apart), oldest first. Empty for a `parts` transcript.
+	Messages RequiredSlice[NormalizedMessage] `json:"messages"`
+
+	// Why the transcript is empty ("the session could not be read") or cut.
+	Note *string `json:"note,omitempty"`
+
+	// The Builder's own parts, for a transcript kept before it ran in Code. Empty otherwise.
 	Parts RequiredSlice[TranscriptPart] `json:"parts"`
 
 	RunID uuid.UUID `json:"run_id"`
+
+	Shape TranscriptShape `json:"shape"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -37,11 +48,11 @@ func (v *RunTranscriptView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "RunTranscriptView", "bytes", "complete", "parts", "run_id")
+	fields, err := objectFields(data, "RunTranscriptView", "bytes", "complete", "messages", "parts", "run_id", "shape")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bytes", "complete", "kept_at", "parts", "run_id")
+	v.ExtraFields = extraFields(fields, "bytes", "complete", "kept_at", "messages", "note", "parts", "run_id", "shape")
 	return nil
 }
 

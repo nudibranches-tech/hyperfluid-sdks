@@ -16,6 +16,16 @@ import {
   type RequestOptions,
 } from "../request.js";
 
+/** The query and header parameters of `list`. */
+export interface CodeProfilesListOptions {
+  /**
+   * Also list the profiles a platform feature keeps in sync itself
+   * (`managed_by`); they stay out of the list, and so of the profile
+   * pickers, otherwise.
+   */
+  includeManaged?: boolean | undefined;
+}
+
 /**
  * The code profiles operations, reached through the client's `code.profiles`, or on their own
  * from `createHyperfluidContext(options)`, which bundles no other API.
@@ -27,6 +37,7 @@ export class CodeProfiles {
   public list(
     organizationId: string,
     harborId: string,
+    options?: CodeProfilesListOptions,
     requestOptions?: RequestOptions
   ): APIPromise<CodeProfileResponse[]> {
     const request = new HyperfluidRequest(
@@ -36,6 +47,7 @@ export class CodeProfiles {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("include_managed", options?.includeManaged);
     return request.send(
       this.requestCtx,
       (json: any) =>

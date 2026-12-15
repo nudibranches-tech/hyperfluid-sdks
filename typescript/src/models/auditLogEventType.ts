@@ -70,6 +70,7 @@ export const AuditLogEventType = {
   SftpKeyRevoked: "sftp_key_revoked",
   YggdrasilProcess: "yggdrasil_process",
   VirtualDesktopSession: "virtual_desktop_session",
+  VirtualDesktopTransport: "virtual_desktop_transport",
   AccessRequestCreated: "access_request_created",
   AccessRequestApproved: "access_request_approved",
   AccessRequestApprovalInvalidated: "access_request_approval_invalidated",

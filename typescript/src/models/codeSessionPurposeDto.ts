@@ -4,6 +4,7 @@ import { decodeString } from "../decode.js";
 export const CodeSessionPurposeDto = {
   General: "general",
   SecurityReview: "security_review",
+  Automated: "automated",
 } as const;
 export type CodeSessionPurposeDto =
   (typeof CodeSessionPurposeDto)[keyof typeof CodeSessionPurposeDto];

@@ -35,7 +35,7 @@ public sealed partial record ReadinessItem
     /// <summary>
     /// <c>model_not_configured</c>, <c>model_auth_failed</c>, <c>model_secret_missing</c>, <c>model_not_ready</c>,
     /// <c>model_unsupported</c>, <c>model_unchecked</c>, <c>forge_missing</c>, <c>forge_unchecked</c>,
-    /// <c>workstation_permission_missing</c>, <c>runner_permission_missing</c>, <c>rights_unchecked</c>,
+    /// <c>code_permission_missing</c>, <c>runner_permission_missing</c>, <c>rights_unchecked</c>,
     /// <c>unavailable</c>…
     /// </summary>
     [JsonPropertyName("code")]

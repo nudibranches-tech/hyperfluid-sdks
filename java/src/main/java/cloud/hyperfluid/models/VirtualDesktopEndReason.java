@@ -37,13 +37,28 @@ public final class VirtualDesktopEndReason implements ToQueryParam {
     public static final VirtualDesktopEndReason REVOKED =
             new VirtualDesktopEndReason("revoked", Value.REVOKED);
 
+    /** The value {@code "host_ended"}. */
+    public static final VirtualDesktopEndReason HOST_ENDED =
+            new VirtualDesktopEndReason("host_ended", Value.HOST_ENDED);
+
+    /** The value {@code "host_lost"}. */
+    public static final VirtualDesktopEndReason HOST_LOST =
+            new VirtualDesktopEndReason("host_lost", Value.HOST_LOST);
+
+    /** The value {@code "taken_over"}. */
+    public static final VirtualDesktopEndReason TAKEN_OVER =
+            new VirtualDesktopEndReason("taken_over", Value.TAKEN_OVER);
+
     private static final Map<String, VirtualDesktopEndReason> constants =
             Map.ofEntries(
                     Map.entry("gateway_ended", GATEWAY_ENDED),
                     Map.entry("gateway_lost", GATEWAY_LOST),
                     Map.entry("never_started", NEVER_STARTED),
                     Map.entry("concurrent_start", CONCURRENT_START),
-                    Map.entry("revoked", REVOKED));
+                    Map.entry("revoked", REVOKED),
+                    Map.entry("host_ended", HOST_ENDED),
+                    Map.entry("host_lost", HOST_LOST),
+                    Map.entry("taken_over", TAKEN_OVER));
 
     private final String value;
     private final Value variant;
@@ -140,7 +155,13 @@ public final class VirtualDesktopEndReason implements ToQueryParam {
         /** The {@code CONCURRENT_START} constant. */
         CONCURRENT_START,
         /** The {@code REVOKED} constant. */
-        REVOKED
+        REVOKED,
+        /** The {@code HOST_ENDED} constant. */
+        HOST_ENDED,
+        /** The {@code HOST_LOST} constant. */
+        HOST_LOST,
+        /** The {@code TAKEN_OVER} constant. */
+        TAKEN_OVER
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -155,6 +176,12 @@ public final class VirtualDesktopEndReason implements ToQueryParam {
         CONCURRENT_START,
         /** The {@code REVOKED} constant. */
         REVOKED,
+        /** The {@code HOST_ENDED} constant. */
+        HOST_ENDED,
+        /** The {@code HOST_LOST} constant. */
+        HOST_LOST,
+        /** The {@code TAKEN_OVER} constant. */
+        TAKEN_OVER,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

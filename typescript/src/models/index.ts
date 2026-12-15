@@ -276,6 +276,8 @@ export type { AlertRuleDto } from "./alertRuleDto.js";
 export { AlertRuleDtoSerializer } from "./alertRuleDto.js";
 export type { AlertablePanelDto } from "./alertablePanelDto.js";
 export { AlertablePanelDtoSerializer } from "./alertablePanelDto.js";
+export type { AllowBuilderEgressRequest } from "./allowBuilderEgressRequest.js";
+export { AllowBuilderEgressRequestSerializer } from "./allowBuilderEgressRequest.js";
 export type { AnalyticsSummary } from "./analyticsSummary.js";
 export { AnalyticsSummarySerializer } from "./analyticsSummary.js";
 export type { AnalyticsTrendPoint } from "./analyticsTrendPoint.js";
@@ -755,6 +757,8 @@ export { AuditLogEventTrinoQueryCompletedVariantSerializer } from "./auditLogEve
 export { AuditLogEventType, AuditLogEventTypeSerializer } from "./auditLogEventType.js";
 export type { AuditLogEventVirtualDesktopSessionVariant } from "./auditLogEventVirtualDesktopSessionVariant.js";
 export { AuditLogEventVirtualDesktopSessionVariantSerializer } from "./auditLogEventVirtualDesktopSessionVariant.js";
+export type { AuditLogEventVirtualDesktopTransportVariant } from "./auditLogEventVirtualDesktopTransportVariant.js";
+export { AuditLogEventVirtualDesktopTransportVariantSerializer } from "./auditLogEventVirtualDesktopTransportVariant.js";
 export type { AuditLogEventVirtualMachineChangeVariant } from "./auditLogEventVirtualMachineChangeVariant.js";
 export { AuditLogEventVirtualMachineChangeVariantSerializer } from "./auditLogEventVirtualMachineChangeVariant.js";
 export type { AuditLogEventVirtualMachineConsoleSessionVariant } from "./auditLogEventVirtualMachineConsoleSessionVariant.js";
@@ -851,6 +855,27 @@ export type { BifrostTopRowDto } from "./bifrostTopRowDto.js";
 export { BifrostTopRowDtoSerializer } from "./bifrostTopRowDto.js";
 export type { Blocker } from "./blocker.js";
 export { BlockerSerializer } from "./blocker.js";
+export {
+  BluewarpClientKind,
+  BluewarpClientKindSerializer,
+} from "./bluewarpClientKind.js";
+export {
+  BluewarpCodecState,
+  BluewarpCodecStateSerializer,
+} from "./bluewarpCodecState.js";
+export { BluewarpGrant, BluewarpGrantSerializer } from "./bluewarpGrant.js";
+export type { BluewarpHostState } from "./bluewarpHostState.js";
+export { BluewarpHostStateSerializer } from "./bluewarpHostState.js";
+export {
+  BluewarpKeyAlgorithm,
+  BluewarpKeyAlgorithmSerializer,
+} from "./bluewarpKeyAlgorithm.js";
+export type { BluewarpOutput } from "./bluewarpOutput.js";
+export { BluewarpOutputSerializer } from "./bluewarpOutput.js";
+export {
+  BluewarpSessionState,
+  BluewarpSessionStateSerializer,
+} from "./bluewarpSessionState.js";
 export { BounceCode, BounceCodeSerializer } from "./bounceCode.js";
 export type { BranchList } from "./branchList.js";
 export { BranchListSerializer } from "./branchList.js";
@@ -930,6 +955,8 @@ export type { BuildView } from "./buildView.js";
 export { BuildViewSerializer } from "./buildView.js";
 export type { BuildWaiting } from "./buildWaiting.js";
 export { BuildWaitingSerializer } from "./buildWaiting.js";
+export type { BuilderEgressView } from "./builderEgressView.js";
+export { BuilderEgressViewSerializer } from "./builderEgressView.js";
 export type { CanonicalRefs } from "./canonicalRefs.js";
 export { CanonicalRefsSerializer } from "./canonicalRefs.js";
 export type { CapabilityView } from "./capabilityView.js";
@@ -1790,6 +1817,7 @@ export type { DesignUpgradeRequest } from "./designUpgradeRequest.js";
 export { DesignUpgradeRequestSerializer } from "./designUpgradeRequest.js";
 export type { DesignView } from "./designView.js";
 export { DesignViewSerializer } from "./designView.js";
+export { DesktopTransport, DesktopTransportSerializer } from "./desktopTransport.js";
 export type { DestinationConfig } from "./destinationConfig.js";
 export { DestinationConfigSerializer } from "./destinationConfig.js";
 export type { DetachImageSourceRequest } from "./detachImageSourceRequest.js";
@@ -3065,6 +3093,10 @@ export type { OpenDataSourceConfig } from "./openDataSourceConfig.js";
 export { OpenDataSourceConfigSerializer } from "./openDataSourceConfig.js";
 export type { OpenRequestRefView } from "./openRequestRefView.js";
 export { OpenRequestRefViewSerializer } from "./openRequestRefView.js";
+export type { OpenVirtualDesktopBluewarpSessionBody } from "./openVirtualDesktopBluewarpSessionBody.js";
+export { OpenVirtualDesktopBluewarpSessionBodySerializer } from "./openVirtualDesktopBluewarpSessionBody.js";
+export type { OpenVirtualDesktopBluewarpSessionResponse } from "./openVirtualDesktopBluewarpSessionResponse.js";
+export { OpenVirtualDesktopBluewarpSessionResponseSerializer } from "./openVirtualDesktopBluewarpSessionResponse.js";
 export type { OpenVirtualDesktopSessionResponse } from "./openVirtualDesktopSessionResponse.js";
 export { OpenVirtualDesktopSessionResponseSerializer } from "./openVirtualDesktopSessionResponse.js";
 export type { OptionAvailability } from "./optionAvailability.js";
@@ -3697,6 +3729,8 @@ export { RenderFindingSerializer } from "./renderFinding.js";
 export { RenderStatus, RenderStatusSerializer } from "./renderStatus.js";
 export type { RenewAccessRequestBody } from "./renewAccessRequestBody.js";
 export { RenewAccessRequestBodySerializer } from "./renewAccessRequestBody.js";
+export type { RenewVirtualDesktopBluewarpSessionResponse } from "./renewVirtualDesktopBluewarpSessionResponse.js";
+export { RenewVirtualDesktopBluewarpSessionResponseSerializer } from "./renewVirtualDesktopBluewarpSessionResponse.js";
 export type { ReplaceWorkstationScmCredentialRequest } from "./replaceWorkstationScmCredentialRequest.js";
 export { ReplaceWorkstationScmCredentialRequestSerializer } from "./replaceWorkstationScmCredentialRequest.js";
 export type { RequestChangesRequest } from "./requestChangesRequest.js";
@@ -4108,6 +4142,8 @@ export type { SetBucketObjectLockRequest } from "./setBucketObjectLockRequest.js
 export { SetBucketObjectLockRequestSerializer } from "./setBucketObjectLockRequest.js";
 export type { SetBucketVersioningRequest } from "./setBucketVersioningRequest.js";
 export { SetBucketVersioningRequestSerializer } from "./setBucketVersioningRequest.js";
+export type { SetBuilderEgressRequest } from "./setBuilderEgressRequest.js";
+export { SetBuilderEgressRequestSerializer } from "./setBuilderEgressRequest.js";
 export type { SetDraftRequest } from "./setDraftRequest.js";
 export { SetDraftRequestSerializer } from "./setDraftRequest.js";
 export type { SetHarborNetworkIsolationRequest } from "./setHarborNetworkIsolationRequest.js";
@@ -4138,6 +4174,8 @@ export type { SetThresholdsBody } from "./setThresholdsBody.js";
 export { SetThresholdsBodySerializer } from "./setThresholdsBody.js";
 export type { SetUserAttributesRequest } from "./setUserAttributesRequest.js";
 export { SetUserAttributesRequestSerializer } from "./setUserAttributesRequest.js";
+export type { SetVirtualDesktopTransportBody } from "./setVirtualDesktopTransportBody.js";
+export { SetVirtualDesktopTransportBodySerializer } from "./setVirtualDesktopTransportBody.js";
 export type { SettingsChange } from "./settingsChange.js";
 export { SettingsChangeSerializer } from "./settingsChange.js";
 export type { SettingsHistoryEntry } from "./settingsHistoryEntry.js";
@@ -4287,6 +4325,9 @@ export { StateMachineSerializer } from "./stateMachine.js";
 export type { SteerLogInvestigationRequest } from "./steerLogInvestigationRequest.js";
 export { SteerLogInvestigationRequestSerializer } from "./steerLogInvestigationRequest.js";
 export { StopCause, StopCauseSerializer } from "./stopCause.js";
+export type { StorageCheck } from "./storageCheck.js";
+export { StorageCheckSerializer } from "./storageCheck.js";
+export { StorageCheckKind, StorageCheckKindSerializer } from "./storageCheckKind.js";
 export type { StorageLimitCell } from "./storageLimitCell.js";
 export { StorageLimitCellSerializer } from "./storageLimitCell.js";
 export type { StorageLimitMatrix } from "./storageLimitMatrix.js";
@@ -4469,6 +4510,7 @@ export { TranscriptPartMessageVariantSerializer } from "./transcriptPartMessageV
 export type { TranscriptPartOmittedVariant } from "./transcriptPartOmittedVariant.js";
 export { TranscriptPartOmittedVariantSerializer } from "./transcriptPartOmittedVariant.js";
 export { TranscriptRole, TranscriptRoleSerializer } from "./transcriptRole.js";
+export { TranscriptShape, TranscriptShapeSerializer } from "./transcriptShape.js";
 export type { TransferDashboardRequest } from "./transferDashboardRequest.js";
 export { TransferDashboardRequestSerializer } from "./transferDashboardRequest.js";
 export type { Transition } from "./transition.js";
@@ -4702,6 +4744,10 @@ export {
   VirtualDesktopSessionPhase,
   VirtualDesktopSessionPhaseSerializer,
 } from "./virtualDesktopSessionPhase.js";
+export type { VirtualDesktopTransportLog } from "./virtualDesktopTransportLog.js";
+export { VirtualDesktopTransportLogSerializer } from "./virtualDesktopTransportLog.js";
+export type { VirtualDesktopTransportResponse } from "./virtualDesktopTransportResponse.js";
+export { VirtualDesktopTransportResponseSerializer } from "./virtualDesktopTransportResponse.js";
 export type { VirtualMachineAppliedDiskDto } from "./virtualMachineAppliedDiskDto.js";
 export { VirtualMachineAppliedDiskDtoSerializer } from "./virtualMachineAppliedDiskDto.js";
 export type { VirtualMachineAppliedDto } from "./virtualMachineAppliedDto.js";

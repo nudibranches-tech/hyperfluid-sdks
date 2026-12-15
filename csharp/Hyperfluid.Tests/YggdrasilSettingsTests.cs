@@ -11,7 +11,7 @@ public class YggdrasilSettingsTests
     [Fact]
     public async Task Retrieve()
     {
-        using var mock = new PerseidMock(200, "application/json", "{\"preset\":\"solo\"}");
+        using var mock = new PerseidMock(200, "application/json", "{\"preset\":\"organisation\"}");
         await mock.Client.Yggdrasil.Settings.RetrieveAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
@@ -28,11 +28,11 @@ public class YggdrasilSettingsTests
     [Fact]
     public async Task Update()
     {
-        using var mock = new PerseidMock(200, "application/json", "{\"preset\":\"solo\"}");
+        using var mock = new PerseidMock(200, "application/json", "{\"preset\":\"organisation\"}");
         await mock.Client.Yggdrasil.Settings.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.CatalogSettings>("{\"preset\":\"solo\"}")
+            PerseidMock.Decode<global::Hyperfluid.Models.CatalogSettings>("{\"preset\":\"organisation\"}")
         );
         Assert.Equal(
             new[]

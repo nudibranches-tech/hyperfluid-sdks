@@ -4,17 +4,37 @@ package hyperfluid_test
 
 import (
 	"testing"
+
+	"github.com/nudibranches-tech/hyperfluid-sdks/go"
 )
 import "github.com/google/uuid"
 
 func TestVirtualDesktops_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"items":[{"clipboard":false,"file_transfer":false,"guest_username":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","open_sessions":2147483647,"ready":false,"virtual_machine_id":"00000000-0000-0000-0000-000000000000"}]}`)
+	client, requests := mock(200, "application/json", `{"items":[{"clipboard":false,"file_transfer":false,"guest_username":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","open_sessions":2147483647,"ready":false,"transport":{"bluewarp_allowed":true,"bluewarp_available":true,"bluewarp_ready":true,"default":"bluewarp","rdp_allowed":true},"virtual_machine_id":"00000000-0000-0000-0000-000000000000"}]}`)
 	call(t, client.VirtualDesktops().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-desktops")
+}
+
+func TestVirtualDesktops_CreateOrganizationVirtualMachineBluewarpSession(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"expires_at":"2023-12-31T23:59:59.999-05:30","grants":["view"],"host_certificate_hashes":["sample"],"host_identity_sha256":"sample","lease_seconds":-9007199254740993,"output":{"fps":-123456789,"height":123456789,"width":2147483647},"relay_url":"sample","session_expires_at":"2024-03-15T10:30:45.123+02:00","session_id":"00000000-0000-0000-0000-000000000000","ticket":"sample","token":"sample"}`)
+	call(t, client.VirtualDesktops().CreateOrganizationVirtualMachineBluewarpSession, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.OpenVirtualDesktopBluewarpSessionBody](t, `{"client":"native","key_algorithm":"Ed25519","key_thumbprint":"sample"}`))
+	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/bluewarp-sessions")
+}
+
+func TestVirtualDesktops_RenewOrganizationVirtualMachineBluewarpSession(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"expires_at":"2023-12-31T23:59:59.999-05:30","grants":["view"],"token":"sample"}`)
+	call(t, client.VirtualDesktops().RenewOrganizationVirtualMachineBluewarpSession, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/bluewarp-sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/renew")
 }
 
 func TestVirtualDesktops_CreateOrganizationVirtualMachineDesktopSession(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"clipboard":false,"destination":"sample","expires_at":"2023-12-31T23:59:59.999-05:30","file_transfer":true,"gateway_url":"sample","password":"sample","session_expires_at":"2023-12-31T23:59:59.999-05:30","session_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","token":"sample","username":"sample"}`)
 	call(t, client.VirtualDesktops().CreateOrganizationVirtualMachineDesktopSession, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/desktop-sessions")
+}
+
+func TestVirtualDesktops_UpdateOrganizationVirtualMachineDesktopTransport(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.VirtualDesktops().UpdateOrganizationVirtualMachineDesktopTransport, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetVirtualDesktopTransportBody](t, `{}`))
+	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/desktop-transport")
 }

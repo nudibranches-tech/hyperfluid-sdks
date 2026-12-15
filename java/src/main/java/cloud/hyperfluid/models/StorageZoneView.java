@@ -31,6 +31,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class StorageZoneView {
+    @JsonProperty("always_enabled")
+    private Boolean alwaysEnabled;
+
     @JsonProperty("bucket_options")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<ZoneBucketOptions> bucketOptions = JsonField.missing();
@@ -62,9 +65,6 @@ public final class StorageZoneView {
     @JsonProperty("name")
     private String name;
 
-    @JsonProperty("primary")
-    private Boolean primary;
-
     @JsonProperty("ready")
     private Boolean ready;
 
@@ -87,6 +87,7 @@ public final class StorageZoneView {
     private StorageZoneView() {}
 
     private StorageZoneView(Builder builder) {
+        this.alwaysEnabled = builder.alwaysEnabled;
         this.bucketOptions = builder.bucketOptions;
         this.description = builder.description;
         this.driver = builder.driver;
@@ -96,7 +97,6 @@ public final class StorageZoneView {
         this.grantPrimary = builder.grantPrimary;
         this.granted = builder.granted;
         this.name = builder.name;
-        this.primary = builder.primary;
         this.ready = builder.ready;
         this.s3GatewayEnabled = builder.s3GatewayEnabled;
         this.s3NamePrefix = builder.s3NamePrefix;
@@ -121,6 +121,7 @@ public final class StorageZoneView {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alwaysEnabled = alwaysEnabled;
         builder.bucketOptions = bucketOptions;
         builder.description = description;
         builder.driver = driver;
@@ -130,7 +131,6 @@ public final class StorageZoneView {
         builder.grantPrimary = grantPrimary;
         builder.granted = granted;
         builder.name = name;
-        builder.primary = primary;
         builder.ready = ready;
         builder.s3GatewayEnabled = s3GatewayEnabled;
         builder.s3NamePrefix = s3NamePrefix;
@@ -138,6 +138,16 @@ public final class StorageZoneView {
         builder.zoneId = zoneId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The platform's <code>default</code> zone: enabled for every organization and every
+     * environment, so it can be neither enabled nor narrowed.
+     *
+     * @return the value, never null
+     */
+    public Boolean alwaysEnabled() {
+        return Utils.required(alwaysEnabled, "always_enabled");
     }
 
     /**
@@ -201,9 +211,8 @@ public final class StorageZoneView {
 
     /**
      * The organization's <code>ObjectStorageGrant</code> on this zone marks it <code>spec.primary
-     * </code> (ADR-0048, plan item 3.4a): the bucket-creation picker defaults to it. Distinct from
-     * [<code>StorageZoneView::primary</code>], which marks the platform's <code>default</code>
-     * zone, not an organization's choice.
+     * </code>, set from the cockpit: its default zone for new buckets, which the bucket-creation
+     * picker preselects.
      *
      * @return the value, never null
      */
@@ -229,15 +238,6 @@ public final class StorageZoneView {
      */
     public String name() {
         return Utils.required(name, "name");
-    }
-
-    /**
-     * The primary zone every org has; always enabled and never removable.
-     *
-     * @return the value, never null
-     */
-    public Boolean primary() {
-        return Utils.required(primary, "primary");
     }
 
     /**
@@ -320,7 +320,8 @@ public final class StorageZoneView {
             return false;
         }
         StorageZoneView that = (StorageZoneView) o;
-        return Objects.equals(bucketOptions, that.bucketOptions)
+        return Objects.equals(alwaysEnabled, that.alwaysEnabled)
+                && Objects.equals(bucketOptions, that.bucketOptions)
                 && Objects.equals(description, that.description)
                 && Objects.equals(driver, that.driver)
                 && Objects.equals(enabled, that.enabled)
@@ -329,7 +330,6 @@ public final class StorageZoneView {
                 && Objects.equals(grantPrimary, that.grantPrimary)
                 && Objects.equals(granted, that.granted)
                 && Objects.equals(name, that.name)
-                && Objects.equals(primary, that.primary)
                 && Objects.equals(ready, that.ready)
                 && Objects.equals(s3GatewayEnabled, that.s3GatewayEnabled)
                 && Objects.equals(s3NamePrefix, that.s3NamePrefix)
@@ -341,6 +341,7 @@ public final class StorageZoneView {
     @Override
     public int hashCode() {
         return Objects.hash(
+                alwaysEnabled,
                 bucketOptions,
                 description,
                 driver,
@@ -350,7 +351,6 @@ public final class StorageZoneView {
                 grantPrimary,
                 granted,
                 name,
-                primary,
                 ready,
                 s3GatewayEnabled,
                 s3NamePrefix,
@@ -362,7 +362,9 @@ public final class StorageZoneView {
     @Override
     public String toString() {
         return "StorageZoneView{"
-                + "bucketOptions="
+                + "alwaysEnabled="
+                + alwaysEnabled
+                + ", bucketOptions="
                 + bucketOptions
                 + ", description="
                 + description
@@ -380,8 +382,6 @@ public final class StorageZoneView {
                 + granted
                 + ", name="
                 + name
-                + ", primary="
-                + primary
                 + ", ready="
                 + ready
                 + ", s3GatewayEnabled="
@@ -399,6 +399,7 @@ public final class StorageZoneView {
 
     /** Builds {@link StorageZoneView}. */
     public static final class Builder {
+        private Boolean alwaysEnabled;
         private JsonField<ZoneBucketOptions> bucketOptions = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
         private BackendDriver driver;
@@ -408,7 +409,6 @@ public final class StorageZoneView {
         private Boolean grantPrimary;
         private Boolean granted;
         private String name;
-        private Boolean primary;
         private Boolean ready;
         private Boolean s3GatewayEnabled;
         private JsonField<String> s3NamePrefix = JsonField.missing();
@@ -417,6 +417,18 @@ public final class StorageZoneView {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The platform's <code>default</code> zone: enabled for every organization and every
+         * environment, so it can be neither enabled nor narrowed.
+         *
+         * @param alwaysEnabled the value
+         * @return this builder
+         */
+        public Builder alwaysEnabled(Boolean alwaysEnabled) {
+            this.alwaysEnabled = alwaysEnabled;
+            return this;
+        }
 
         /**
          * The {@code bucket_options} property.
@@ -491,9 +503,8 @@ public final class StorageZoneView {
 
         /**
          * The organization's <code>ObjectStorageGrant</code> on this zone marks it <code>
-         * spec.primary</code> (ADR-0048, plan item 3.4a): the bucket-creation picker defaults to
-         * it. Distinct from [<code>StorageZoneView::primary</code>], which marks the platform's
-         * <code>default</code> zone, not an organization's choice.
+         * spec.primary</code>, set from the cockpit: its default zone for new buckets, which the
+         * bucket-creation picker preselects.
          *
          * @param grantPrimary the value
          * @return this builder
@@ -524,17 +535,6 @@ public final class StorageZoneView {
          */
         public Builder name(String name) {
             this.name = name;
-            return this;
-        }
-
-        /**
-         * The primary zone every org has; always enabled and never removable.
-         *
-         * @param primary the value
-         * @return this builder
-         */
-        public Builder primary(Boolean primary) {
-            this.primary = primary;
             return this;
         }
 
@@ -641,12 +641,12 @@ public final class StorageZoneView {
          * @throws IllegalStateException when a required property is not set
          */
         public StorageZoneView build() {
+            Utils.checkRequired(alwaysEnabled, "always_enabled");
             Utils.checkRequired(driver, "driver");
             Utils.checkRequired(enabled, "enabled");
             Utils.checkRequired(grantPrimary, "grant_primary");
             Utils.checkRequired(granted, "granted");
             Utils.checkRequired(name, "name");
-            Utils.checkRequired(primary, "primary");
             Utils.checkRequired(ready, "ready");
             Utils.checkRequired(s3GatewayEnabled, "s3_gateway_enabled");
             Utils.checkRequired(zoneId, "zone_id");

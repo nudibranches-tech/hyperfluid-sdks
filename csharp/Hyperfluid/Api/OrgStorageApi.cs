@@ -21,9 +21,6 @@ public interface IOrgStorageApi
     /// <summary>The <c>harbors</c> operations.</summary>
     IOrgStorageHarborsApi Harbors { get; }
 
-    /// <summary>The <c>zones</c> operations.</summary>
-    IOrgStorageZonesApi Zones { get; }
-
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/storage</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -49,6 +46,17 @@ public interface IOrgStorageApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/storage/zones</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<List<StorageZoneView>> ListOrganizationStorageZonesAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>org_storage</c> operations, returning the status and headers of the response with its body.</summary>
@@ -56,9 +64,6 @@ public interface IOrgStorageApiWithRawResponse
 {
     /// <summary>The <c>harbors</c> operations, returning the status and headers of the response with its body.</summary>
     IOrgStorageHarborsApiWithRawResponse Harbors { get; }
-
-    /// <summary>The <c>zones</c> operations, returning the status and headers of the response with its body.</summary>
-    IOrgStorageZonesApiWithRawResponse Zones { get; }
 
     /// <summary><see cref="IOrgStorageApi.RetrieveOrganizationStorageAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -81,6 +86,16 @@ public interface IOrgStorageApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary><see cref="IOrgStorageApi.ListOrganizationStorageZonesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<List<StorageZoneView>>> ListOrganizationStorageZonesAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>org_storage</c> operations. Get it from <see cref="HyperfluidClient.OrgStorage"/>.</summary>
@@ -90,7 +105,6 @@ public sealed partial class OrgStorageApi : IOrgStorageApi
     {
         WithRawResponse = new(transport);
         Harbors = new(transport);
-        Zones = new(transport);
     }
 
     /// <inheritdoc cref="IOrgStorageApi.WithRawResponse"/>
@@ -102,11 +116,6 @@ public sealed partial class OrgStorageApi : IOrgStorageApi
     public OrgStorageHarborsApi Harbors { get; }
 
     IOrgStorageHarborsApi IOrgStorageApi.Harbors => Harbors;
-
-    /// <inheritdoc cref="IOrgStorageApi.Zones"/>
-    public OrgStorageZonesApi Zones { get; }
-
-    IOrgStorageZonesApi IOrgStorageApi.Zones => Zones;
 
     /// <inheritdoc/>
     public async Task<OrgStorageView> RetrieveOrganizationStorageAsync(
@@ -134,6 +143,19 @@ public sealed partial class OrgStorageApi : IOrgStorageApi
             .ConfigureAwait(false);
         return response.Value;
     }
+
+    /// <inheritdoc/>
+    public async Task<List<StorageZoneView>> ListOrganizationStorageZonesAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationStorageZonesAsync(organizationId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 }
 
 /// <summary>The <c>org_storage</c> operations, returning the status and headers of the response with its body.</summary>
@@ -145,18 +167,12 @@ public sealed class OrgStorageApiWithRawResponse : IOrgStorageApiWithRawResponse
     {
         _transport = transport;
         Harbors = new(transport);
-        Zones = new(transport);
     }
 
     /// <inheritdoc cref="IOrgStorageApiWithRawResponse.Harbors"/>
     public OrgStorageHarborsApiWithRawResponse Harbors { get; }
 
     IOrgStorageHarborsApiWithRawResponse IOrgStorageApiWithRawResponse.Harbors => Harbors;
-
-    /// <inheritdoc cref="IOrgStorageApiWithRawResponse.Zones"/>
-    public OrgStorageZonesApiWithRawResponse Zones { get; }
-
-    IOrgStorageZonesApiWithRawResponse IOrgStorageApiWithRawResponse.Zones => Zones;
 
     /// <inheritdoc/>
     public Task<ApiResponse<OrgStorageView>> RetrieveOrganizationStorageAsync(
@@ -221,6 +237,37 @@ public sealed class OrgStorageApiWithRawResponse : IOrgStorageApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.OrgStorageView,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<List<StorageZoneView>>> ListOrganizationStorageZonesAsync(
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/storage/zones",
+            "org_storage.list_organization_storage_zones"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.JsonListStorageZoneView,
             requestOptions,
             cancellationToken
         );

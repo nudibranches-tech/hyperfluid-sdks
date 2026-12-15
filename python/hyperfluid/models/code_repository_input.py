@@ -25,6 +25,12 @@ class CodeRepositoryInput(BaseModel):
     base_ref: str | None | Unset = UNSET
     """Branch to start from; absent = the remote default."""
 
+    branch: str | None | Unset = UNSET
+    """The working branch, created from `base_ref` when it does not exist
+    yet; absent = a branch the operator generates. A git ref: letters,
+    digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
+    with `-`, not holding `..`, not ending in `.lock` or `/`."""
+
     credential: CodeSecretRefDto | CodeSecretRefDtoParam | None | Unset = UNSET
 
     name: str | None | Unset = UNSET
@@ -43,6 +49,12 @@ class CodeRepositoryInputParam(_CodeRepositoryInputParamRequired, total=False):
 
     base_ref: str | None
     """Branch to start from; absent = the remote default."""
+
+    branch: str | None
+    """The working branch, created from `base_ref` when it does not exist
+    yet; absent = a branch the operator generates. A git ref: letters,
+    digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
+    with `-`, not holding `..`, not ending in `.lock` or `/`."""
 
     credential: CodeSecretRefDto | CodeSecretRefDtoParam | None
 

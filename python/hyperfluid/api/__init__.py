@@ -515,7 +515,6 @@ if _t.TYPE_CHECKING:
         AsyncOrgStorageHarborsZones,
         OrgStorageHarborsZones,
     )
-    from .org_storage_zones import AsyncOrgStorageZones, OrgStorageZones
     from .organization_features import AsyncOrganizationFeatures, OrganizationFeatures
     from .organizations import AsyncOrganizations, Organizations
     from .orgs import AsyncOrgs, Orgs
@@ -1104,8 +1103,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OrgStorageHarbors": "org_storage_harbors",
     "AsyncOrgStorageHarborsZones": "org_storage_harbors_zones",
     "OrgStorageHarborsZones": "org_storage_harbors_zones",
-    "AsyncOrgStorageZones": "org_storage_zones",
-    "OrgStorageZones": "org_storage_zones",
     "AsyncOrganizationFeatures": "organization_features",
     "OrganizationFeatures": "organization_features",
     "AsyncOrganizations": "organizations",
@@ -1796,8 +1793,6 @@ __all__ = [
     "OrgStorageHarbors",
     "AsyncOrgStorageHarborsZones",
     "OrgStorageHarborsZones",
-    "AsyncOrgStorageZones",
-    "OrgStorageZones",
     "AsyncOrganizationFeatures",
     "OrganizationFeatures",
     "AsyncOrganizations",

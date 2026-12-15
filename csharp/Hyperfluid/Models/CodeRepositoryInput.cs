@@ -18,6 +18,15 @@ public sealed partial record CodeRepositoryInput
     [JsonPropertyName("base_ref")]
     public string? BaseRef { get; init; }
 
+    /// <summary>
+    /// The working branch, created from <c>base_ref</c> when it does not exist
+    /// yet; absent = a branch the operator generates. A git ref: letters,
+    /// digits, <c>.</c>, <c>_</c>, <c>-</c> and <c>/</c>, at most 255 characters, not starting
+    /// with <c>-</c>, not holding <c>..</c>, not ending in <c>.lock</c> or <c>/</c>.
+    /// </summary>
+    [JsonPropertyName("branch")]
+    public string? Branch { get; init; }
+
     /// <summary>The <c>credential</c> property.</summary>
     [JsonPropertyName("credential")]
     public CodeSecretRefDto? Credential { get; init; }
@@ -47,6 +56,7 @@ public sealed partial record CodeRepositoryInput
     public bool Equals(CodeRepositoryInput? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(BaseRef, other.BaseRef)
+        && global::Hyperfluid.Equality.Equal(Branch, other.Branch)
         && global::Hyperfluid.Equality.Equal(Credential, other.Credential)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Provider, other.Provider)
@@ -58,6 +68,7 @@ public sealed partial record CodeRepositoryInput
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BaseRef));
+        hash.Add(global::Hyperfluid.Equality.Hash(Branch));
         hash.Add(global::Hyperfluid.Equality.Hash(Credential));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Provider));

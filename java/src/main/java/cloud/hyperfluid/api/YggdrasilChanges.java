@@ -715,11 +715,11 @@ public final class YggdrasilChanges {
     }
 
     /**
-     * The live draft of a Change for the caller: the app the Builder keeps running in the caller's
-     * own Builder workstation of the product, its port, and whether the workstation runs. Framed
-     * through the workstation preview (<code>
-     * POST /api/dev/workstations/{id}/preview-authorize/{port}</code>), which only the
-     * workstation's owner may open; absent for anyone else.
+     * The live draft of a Change for the caller: the app the Builder keeps running in the Code
+     * session of the caller's active run, its port, and whether the sandbox runs. Framed through
+     * the session's preview (<code>POST …/code/sessions/{code_session_id}/preview-authorize/{port}
+     * </code>), which only the session's owner may open; absent for anyone else, and once the run
+     * ended.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -732,11 +732,11 @@ public final class YggdrasilChanges {
     }
 
     /**
-     * The live draft of a Change for the caller: the app the Builder keeps running in the caller's
-     * own Builder workstation of the product, its port, and whether the workstation runs. Framed
-     * through the workstation preview (<code>
-     * POST /api/dev/workstations/{id}/preview-authorize/{port}</code>), which only the
-     * workstation's owner may open; absent for anyone else.
+     * The live draft of a Change for the caller: the app the Builder keeps running in the Code
+     * session of the caller's active run, its port, and whether the sandbox runs. Framed through
+     * the session's preview (<code>POST …/code/sessions/{code_session_id}/preview-authorize/{port}
+     * </code>), which only the session's owner may open; absent for anyone else, and once the run
+     * ended.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param harborId the {@code harbor_id} path parameter
@@ -1833,11 +1833,11 @@ public final class YggdrasilChanges {
         }
 
         /**
-         * The live draft of a Change for the caller: the app the Builder keeps running in the
-         * caller's own Builder workstation of the product, its port, and whether the workstation
-         * runs. Framed through the workstation preview (<code>
-         * POST /api/dev/workstations/{id}/preview-authorize/{port}</code>), which only the
-         * workstation's owner may open; absent for anyone else.
+         * The live draft of a Change for the caller: the app the Builder keeps running in the Code
+         * session of the caller's active run, its port, and whether the sandbox runs. Framed
+         * through the session's preview (<code>
+         * POST …/code/sessions/{code_session_id}/preview-authorize/{port}</code>), which only the
+         * session's owner may open; absent for anyone else, and once the run ended.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter
@@ -1850,11 +1850,11 @@ public final class YggdrasilChanges {
         }
 
         /**
-         * The live draft of a Change for the caller: the app the Builder keeps running in the
-         * caller's own Builder workstation of the product, its port, and whether the workstation
-         * runs. Framed through the workstation preview (<code>
-         * POST /api/dev/workstations/{id}/preview-authorize/{port}</code>), which only the
-         * workstation's owner may open; absent for anyone else.
+         * The live draft of a Change for the caller: the app the Builder keeps running in the Code
+         * session of the caller's active run, its port, and whether the sandbox runs. Framed
+         * through the session's preview (<code>
+         * POST …/code/sessions/{code_session_id}/preview-authorize/{port}</code>), which only the
+         * session's owner may open; absent for anyone else, and once the run ended.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param harborId the {@code harbor_id} path parameter

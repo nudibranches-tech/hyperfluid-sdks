@@ -190,7 +190,6 @@ mod open_data;
 mod org_storage;
 mod org_storage_harbors;
 mod org_storage_harbors_zones;
-mod org_storage_zones;
 mod organization_features;
 mod organizations;
 mod orgs_data_docks;

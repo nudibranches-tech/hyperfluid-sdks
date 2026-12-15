@@ -17,8 +17,11 @@ public readonly partial record struct CodeSessionPurposeDto(string Value) : IStr
     /// <summary><c>security_review</c></summary>
     public static CodeSessionPurposeDto SecurityReview { get; } = new("security_review");
 
+    /// <summary><c>automated</c></summary>
+    public static CodeSessionPurposeDto Automated { get; } = new("automated");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "general" or "security_review";
+    public bool IsKnown => Value is "general" or "security_review" or "automated";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -28,6 +31,9 @@ public readonly partial record struct CodeSessionPurposeDto(string Value) : IStr
 
         /// <summary><c>security_review</c></summary>
         public const string SecurityReview = "security_review";
+
+        /// <summary><c>automated</c></summary>
+        public const string Automated = "automated";
     }
 
     static CodeSessionPurposeDto IStringEnum<CodeSessionPurposeDto>.FromValue(string value) => new(value);

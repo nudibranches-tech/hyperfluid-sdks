@@ -10,7 +10,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The preset of a catalog, its AI model, its run limits and the forge organization that holds its
+/// The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
+/// parallel agents, and the forge organization that holds its
 /// repositories.
 /// The catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the
 /// route's, never a setting.
@@ -26,6 +27,14 @@ public sealed partial record CatalogSettings
     /// <summary>The <c>model</c> property.</summary>
     [JsonPropertyName("model")]
     public AiModel? Model { get; init; }
+
+    /// <summary>
+    /// Whether the Builder may split its work across parallel worker sub-agents. Absent until the
+    /// catalog sets it, which is off: a model served one request at a time only queues them. Stored
+    /// as NULL when unset and resolved ([<c>CatalogSettings::parallel_workers</c>]) when a run starts.
+    /// </summary>
+    [JsonPropertyName("parallel_workers")]
+    public bool? ParallelWorkers { get; init; }
 
     /// <summary>The <c>preset</c> property.</summary>
     [JsonPropertyName("preset")]
@@ -46,6 +55,7 @@ public sealed partial record CatalogSettings
         other is not null
         && global::Hyperfluid.Equality.Equal(ForgeOrg, other.ForgeOrg)
         && global::Hyperfluid.Equality.Equal(Model, other.Model)
+        && global::Hyperfluid.Equality.Equal(ParallelWorkers, other.ParallelWorkers)
         && global::Hyperfluid.Equality.Equal(Preset, other.Preset)
         && global::Hyperfluid.Equality.Equal(RunLimits, other.RunLimits)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -56,6 +66,7 @@ public sealed partial record CatalogSettings
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ForgeOrg));
         hash.Add(global::Hyperfluid.Equality.Hash(Model));
+        hash.Add(global::Hyperfluid.Equality.Hash(ParallelWorkers));
         hash.Add(global::Hyperfluid.Equality.Hash(Preset));
         hash.Add(global::Hyperfluid.Equality.Hash(RunLimits));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

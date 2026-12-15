@@ -75,6 +75,7 @@ class AuditLogEventType(StrEnum):
     SFTP_KEY_REVOKED = "sftp_key_revoked"
     YGGDRASIL_PROCESS = "yggdrasil_process"
     VIRTUAL_DESKTOP_SESSION = "virtual_desktop_session"
+    VIRTUAL_DESKTOP_TRANSPORT = "virtual_desktop_transport"
     ACCESS_REQUEST_CREATED = "access_request_created"
     ACCESS_REQUEST_APPROVED = "access_request_approved"
     ACCESS_REQUEST_APPROVAL_INVALIDATED = "access_request_approval_invalidated"
@@ -179,6 +180,7 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "sftp_key_revoked",
     "yggdrasil_process",
     "virtual_desktop_session",
+    "virtual_desktop_transport",
     "access_request_created",
     "access_request_approved",
     "access_request_approval_invalidated",

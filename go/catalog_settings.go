@@ -6,7 +6,8 @@ import "encoding/json"
 
 // CatalogSettings is the CatalogSettings object of the Hyperfluid API.
 //
-// The preset of a catalog, its AI model, its run limits and the forge organization that holds its
+// The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
+// parallel agents, and the forge organization that holds its
 // repositories.
 // The catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the
 // route's, never a setting.
@@ -15,6 +16,11 @@ type CatalogSettings struct {
 	ForgeOrg *string `json:"forge_org,omitempty"`
 
 	Model *AiModel `json:"model,omitempty"`
+
+	// Whether the Builder may split its work across parallel worker sub-agents. Absent until the
+	// catalog sets it, which is off: a model served one request at a time only queues them. Stored
+	// as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts.
+	ParallelWorkers *bool `json:"parallel_workers,omitempty"`
 
 	Preset Preset `json:"preset"`
 
@@ -35,7 +41,7 @@ func (v *CatalogSettings) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "forge_org", "model", "preset", "run_limits")
+	v.ExtraFields = extraFields(fields, "forge_org", "model", "parallel_workers", "preset", "run_limits")
 	return nil
 }
 

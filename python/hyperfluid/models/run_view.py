@@ -51,6 +51,12 @@ class RunView(BaseModel):
 
     tokens_out: int
 
+    code_session_id: UUID | None = None
+    """The Hyperfluid Code session the Builder works in (its id is the run's own): every member of
+    the environment who may read Code sessions watches it live, and the run's owner, who owns
+    it, may steer it. Absent before the session starts and once it was deleted; the transcript
+    of a finished run is its stored snapshot (`GET …/runs/{id}/transcript`)."""
+
     commits: RunCommits | None = None
 
     cost_micros: int | None = None
@@ -67,6 +73,9 @@ class RunView(BaseModel):
 
     note: str | None = None
 
+    session_id: str | None = None
+    """The agent's conversation in that session (opencode's id), while the run is active."""
+
     stage: RunStage | None = None
 
     stage_since: datetime | None = None
@@ -80,8 +89,8 @@ class RunView(BaseModel):
     transcript: TranscriptMeta | None = None
 
     waiting: str | None = None
-    """The run's workstation waits for room in this environment: what the scheduler says, in a
-    few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits."""
+    """The run waits for room in this environment: what the scheduler or the owner's cap says, in
+    a few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits."""
 
     waiting_since: datetime | None = None
     """Since when it waits for room."""

@@ -210,10 +210,10 @@ func (a *YggdrasilChanges) Merge(ctx context.Context, organizationID uuid.UUID, 
 
 // PreviewDraft sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/changes/{change_id}/preview/draft.
 //
-// The live draft of a Change for the caller: the app the Builder keeps running in the caller's
-// own Builder workstation of the product, its port, and whether the workstation runs. Framed
-// through the workstation preview (`POST /api/dev/workstations/{id}/preview-authorize/{port}`),
-// which only the workstation's owner may open; absent for anyone else.
+// The live draft of a Change for the caller: the app the Builder keeps running in the Code
+// session of the caller's active run, its port, and whether the sandbox runs. Framed through the
+// session's preview (`POST …/code/sessions/{code_session_id}/preview-authorize/{port}`), which
+// only the session's owner may open; absent for anyone else, and once the run ended.
 func (a *YggdrasilChanges) PreviewDraft(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, changeID uuid.UUID, opts ...RequestOption) (*DraftPreviewView, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/changes/{change_id}/preview/draft", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

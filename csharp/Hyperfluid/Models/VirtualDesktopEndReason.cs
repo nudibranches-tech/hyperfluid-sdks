@@ -26,9 +26,26 @@ public readonly partial record struct VirtualDesktopEndReason(string Value) : IS
     /// <summary><c>revoked</c></summary>
     public static VirtualDesktopEndReason Revoked { get; } = new("revoked");
 
+    /// <summary><c>host_ended</c></summary>
+    public static VirtualDesktopEndReason HostEnded { get; } = new("host_ended");
+
+    /// <summary><c>host_lost</c></summary>
+    public static VirtualDesktopEndReason HostLost { get; } = new("host_lost");
+
+    /// <summary><c>taken_over</c></summary>
+    public static VirtualDesktopEndReason TakenOver { get; } = new("taken_over");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
-        Value is "gateway_ended" or "gateway_lost" or "never_started" or "concurrent_start" or "revoked";
+        Value
+            is "gateway_ended"
+                or "gateway_lost"
+                or "never_started"
+                or "concurrent_start"
+                or "revoked"
+                or "host_ended"
+                or "host_lost"
+                or "taken_over";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -47,6 +64,15 @@ public readonly partial record struct VirtualDesktopEndReason(string Value) : IS
 
         /// <summary><c>revoked</c></summary>
         public const string Revoked = "revoked";
+
+        /// <summary><c>host_ended</c></summary>
+        public const string HostEnded = "host_ended";
+
+        /// <summary><c>host_lost</c></summary>
+        public const string HostLost = "host_lost";
+
+        /// <summary><c>taken_over</c></summary>
+        public const string TakenOver = "taken_over";
     }
 
     static VirtualDesktopEndReason IStringEnum<VirtualDesktopEndReason>.FromValue(string value) => new(value);

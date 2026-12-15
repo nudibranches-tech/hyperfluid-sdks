@@ -9,7 +9,10 @@ class CodeSessionPurposeDto(StrEnum):
 
     GENERAL = "general"
     SECURITY_REVIEW = "security_review"
+    AUTOMATED = "automated"
 
 
-CodeSessionPurposeDtoLiteral: t.TypeAlias = t.Literal["general", "security_review"]
+CodeSessionPurposeDtoLiteral: t.TypeAlias = t.Literal[
+    "general", "security_review", "automated"
+]
 """The values of :class:`CodeSessionPurposeDto`, which arguments take as plain strings too."""

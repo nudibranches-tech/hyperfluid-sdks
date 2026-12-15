@@ -231,7 +231,6 @@ mod open_data;
 mod org_storage;
 mod org_storage_harbors;
 mod org_storage_harbors_zones;
-mod org_storage_zones;
 mod organization_features;
 mod organizations;
 mod orgs;
@@ -419,7 +418,7 @@ pub use self::{
     cli::Cli,
     client::{Hyperfluid, HyperfluidBuilder},
     code::Code,
-    code_profiles::CodeProfiles,
+    code_profiles::{CodeProfiles, CodeProfilesListOptions},
     code_sessions::{
         CodeSessions, CodeSessionsListChangesOptions, CodeSessionsListOptions,
         CodeSessionsRetrieveNetworkOptions,
@@ -672,7 +671,6 @@ pub use self::{
     org_storage::OrgStorage,
     org_storage_harbors::OrgStorageHarbors,
     org_storage_harbors_zones::OrgStorageHarborsZones,
-    org_storage_zones::OrgStorageZones,
     organization_features::OrganizationFeatures,
     organizations::{
         Organizations, OrganizationsCheckNameAvailabilityOptions, OrganizationsListOptions,

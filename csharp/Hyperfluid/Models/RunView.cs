@@ -22,6 +22,15 @@ public sealed partial record RunView
     [JsonPropertyName("change_id")]
     public required Guid ChangeId { get; init; }
 
+    /// <summary>
+    /// The Hyperfluid Code session the Builder works in (its id is the run's own): every member of
+    /// the environment who may read Code sessions watches it live, and the run's owner, who owns
+    /// it, may steer it. Absent before the session starts and once it was deleted; the transcript
+    /// of a finished run is its stored snapshot (<c>GET …/runs/{id}/transcript</c>).
+    /// </summary>
+    [JsonPropertyName("code_session_id")]
+    public Guid? CodeSessionId { get; init; }
+
     /// <summary>The <c>commits</c> property.</summary>
     [JsonPropertyName("commits")]
     public RunCommits? Commits { get; init; }
@@ -81,6 +90,12 @@ public sealed partial record RunView
     [JsonPropertyName("rebased_over")]
     public required int RebasedOver { get; init; }
 
+    /// <summary>
+    /// The agent's conversation in that session (opencode's id), while the run is active.
+    /// </summary>
+    [JsonPropertyName("session_id")]
+    public string? SessionId { get; init; }
+
     /// <summary>The <c>stage</c> property.</summary>
     [JsonPropertyName("stage")]
     public RunStage? Stage { get; init; }
@@ -130,8 +145,8 @@ public sealed partial record RunView
     public TranscriptMeta? Transcript { get; init; }
 
     /// <summary>
-    /// The run's workstation waits for room in this environment: what the scheduler says, in a
-    /// few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
+    /// The run waits for room in this environment: what the scheduler or the owner's cap says, in
+    /// a few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
     /// </summary>
     [JsonPropertyName("waiting")]
     public string? Waiting { get; init; }
@@ -153,6 +168,7 @@ public sealed partial record RunView
         other is not null
         && global::Hyperfluid.Equality.Equal(Attempt, other.Attempt)
         && global::Hyperfluid.Equality.Equal(ChangeId, other.ChangeId)
+        && global::Hyperfluid.Equality.Equal(CodeSessionId, other.CodeSessionId)
         && global::Hyperfluid.Equality.Equal(Commits, other.Commits)
         && global::Hyperfluid.Equality.Equal(CostMicros, other.CostMicros)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
@@ -165,6 +181,7 @@ public sealed partial record RunView
         && global::Hyperfluid.Equality.Equal(NothingToChange, other.NothingToChange)
         && global::Hyperfluid.Equality.Equal(OwnerId, other.OwnerId)
         && global::Hyperfluid.Equality.Equal(RebasedOver, other.RebasedOver)
+        && global::Hyperfluid.Equality.Equal(SessionId, other.SessionId)
         && global::Hyperfluid.Equality.Equal(Stage, other.Stage)
         && global::Hyperfluid.Equality.Equal(StageSince, other.StageSince)
         && global::Hyperfluid.Equality.Equal(StartedAt, other.StartedAt)
@@ -185,6 +202,7 @@ public sealed partial record RunView
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Attempt));
         hash.Add(global::Hyperfluid.Equality.Hash(ChangeId));
+        hash.Add(global::Hyperfluid.Equality.Hash(CodeSessionId));
         hash.Add(global::Hyperfluid.Equality.Hash(Commits));
         hash.Add(global::Hyperfluid.Equality.Hash(CostMicros));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
@@ -197,6 +215,7 @@ public sealed partial record RunView
         hash.Add(global::Hyperfluid.Equality.Hash(NothingToChange));
         hash.Add(global::Hyperfluid.Equality.Hash(OwnerId));
         hash.Add(global::Hyperfluid.Equality.Hash(RebasedOver));
+        hash.Add(global::Hyperfluid.Equality.Hash(SessionId));
         hash.Add(global::Hyperfluid.Equality.Hash(Stage));
         hash.Add(global::Hyperfluid.Equality.Hash(StageSince));
         hash.Add(global::Hyperfluid.Equality.Hash(StartedAt));

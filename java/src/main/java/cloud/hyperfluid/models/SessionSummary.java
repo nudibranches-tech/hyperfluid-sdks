@@ -33,6 +33,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class SessionSummary {
+    @JsonProperty("busy")
+    private Boolean busy;
+
     @JsonProperty("created_at")
     private String createdAt;
 
@@ -59,6 +62,7 @@ public final class SessionSummary {
     private SessionSummary() {}
 
     private SessionSummary(Builder builder) {
+        this.busy = builder.busy;
         this.createdAt = builder.createdAt;
         this.directory = builder.directory;
         this.id = builder.id;
@@ -84,6 +88,7 @@ public final class SessionSummary {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.busy = busy;
         builder.createdAt = createdAt;
         builder.directory = directory;
         builder.id = id;
@@ -92,6 +97,17 @@ public final class SessionSummary {
         builder.workspace = workspace;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * opencode works on the session now (<code>GET /session/status</code>): the rail keeps the list
+     * fresh while one does, so a session started meanwhile outside this chat appears. Absent when
+     * idle, or when opencode's status could not be read.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> busy() {
+        return Optional.ofNullable(busy);
     }
 
     /**
@@ -178,7 +194,8 @@ public final class SessionSummary {
             return false;
         }
         SessionSummary that = (SessionSummary) o;
-        return Objects.equals(createdAt, that.createdAt)
+        return Objects.equals(busy, that.busy)
+                && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(directory, that.directory)
                 && Objects.equals(id, that.id)
                 && Objects.equals(parentId, that.parentId)
@@ -190,13 +207,15 @@ public final class SessionSummary {
     @Override
     public int hashCode() {
         return Objects.hash(
-                createdAt, directory, id, parentId, title, workspace, additionalProperties);
+                busy, createdAt, directory, id, parentId, title, workspace, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "SessionSummary{"
-                + "createdAt="
+                + "busy="
+                + busy
+                + ", createdAt="
                 + createdAt
                 + ", directory="
                 + directory
@@ -215,6 +234,7 @@ public final class SessionSummary {
 
     /** Builds {@link SessionSummary}. */
     public static final class Builder {
+        private Boolean busy;
         private String createdAt;
         private JsonField<String> directory = JsonField.missing();
         private String id;
@@ -224,6 +244,19 @@ public final class SessionSummary {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * opencode works on the session now (<code>GET /session/status</code>): the rail keeps the
+         * list fresh while one does, so a session started meanwhile outside this chat appears.
+         * Absent when idle, or when opencode's status could not be read.
+         *
+         * @param busy the value
+         * @return this builder
+         */
+        public Builder busy(Boolean busy) {
+            this.busy = busy;
+            return this;
+        }
 
         /**
          * ISO-8601 created timestamp from opencode's <code>time.created</code> (epoch ms).

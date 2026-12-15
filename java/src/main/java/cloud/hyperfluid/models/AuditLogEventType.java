@@ -309,6 +309,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType VIRTUAL_DESKTOP_SESSION =
             new AuditLogEventType("virtual_desktop_session", Value.VIRTUAL_DESKTOP_SESSION);
 
+    /** The value {@code "virtual_desktop_transport"}. */
+    public static final AuditLogEventType VIRTUAL_DESKTOP_TRANSPORT =
+            new AuditLogEventType("virtual_desktop_transport", Value.VIRTUAL_DESKTOP_TRANSPORT);
+
     /** The value {@code "access_request_created"}. */
     public static final AuditLogEventType ACCESS_REQUEST_CREATED =
             new AuditLogEventType("access_request_created", Value.ACCESS_REQUEST_CREATED);
@@ -535,6 +539,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("sftp_key_revoked", SFTP_KEY_REVOKED),
                     Map.entry("yggdrasil_process", YGGDRASIL_PROCESS),
                     Map.entry("virtual_desktop_session", VIRTUAL_DESKTOP_SESSION),
+                    Map.entry("virtual_desktop_transport", VIRTUAL_DESKTOP_TRANSPORT),
                     Map.entry("access_request_created", ACCESS_REQUEST_CREATED),
                     Map.entry("access_request_approved", ACCESS_REQUEST_APPROVED),
                     Map.entry(
@@ -796,6 +801,8 @@ public final class AuditLogEventType implements ToQueryParam {
         YGGDRASIL_PROCESS,
         /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
         VIRTUAL_DESKTOP_SESSION,
+        /** The {@code VIRTUAL_DESKTOP_TRANSPORT} constant. */
+        VIRTUAL_DESKTOP_TRANSPORT,
         /** The {@code ACCESS_REQUEST_CREATED} constant. */
         ACCESS_REQUEST_CREATED,
         /** The {@code ACCESS_REQUEST_APPROVED} constant. */
@@ -1002,6 +1009,8 @@ public final class AuditLogEventType implements ToQueryParam {
         YGGDRASIL_PROCESS,
         /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
         VIRTUAL_DESKTOP_SESSION,
+        /** The {@code VIRTUAL_DESKTOP_TRANSPORT} constant. */
+        VIRTUAL_DESKTOP_TRANSPORT,
         /** The {@code ACCESS_REQUEST_CREATED} constant. */
         ACCESS_REQUEST_CREATED,
         /** The {@code ACCESS_REQUEST_APPROVED} constant. */

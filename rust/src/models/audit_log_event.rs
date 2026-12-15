@@ -93,6 +93,7 @@ use super::{
     audit_log_event_temporary_grant_expired_variant::AuditLogEventTemporaryGrantExpiredVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
     audit_log_event_virtual_desktop_session_variant::AuditLogEventVirtualDesktopSessionVariant,
+    audit_log_event_virtual_desktop_transport_variant::AuditLogEventVirtualDesktopTransportVariant,
     audit_log_event_virtual_machine_change_variant::AuditLogEventVirtualMachineChangeVariant,
     audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_volume_backup_action_variant::AuditLogEventVolumeBackupActionVariant,
@@ -178,6 +179,7 @@ pub enum AuditLogEvent {
     SftpKeyRevoked(AuditLogEventSftpKeyRevokedVariant),
     YggdrasilProcess(AuditLogEventYggdrasilProcessVariant),
     VirtualDesktopSession(AuditLogEventVirtualDesktopSessionVariant),
+    VirtualDesktopTransport(AuditLogEventVirtualDesktopTransportVariant),
     AccessRequestCreated(AuditLogEventAccessRequestCreatedVariant),
     AccessRequestApproved(AuditLogEventAccessRequestApprovedVariant),
     AccessRequestApprovalInvalidated(AuditLogEventAccessRequestApprovalInvalidatedVariant),
@@ -292,6 +294,7 @@ impl AuditLogEvent {
             Self::SftpKeyRevoked(_) => Some("sftp_key_revoked"),
             Self::YggdrasilProcess(_) => Some("yggdrasil_process"),
             Self::VirtualDesktopSession(_) => Some("virtual_desktop_session"),
+            Self::VirtualDesktopTransport(_) => Some("virtual_desktop_transport"),
             Self::AccessRequestCreated(_) => Some("access_request_created"),
             Self::AccessRequestApproved(_) => Some("access_request_approved"),
             Self::AccessRequestApprovalInvalidated(_) => {
@@ -737,6 +740,12 @@ impl From<AuditLogEventYggdrasilProcessVariant> for AuditLogEvent {
 impl From<AuditLogEventVirtualDesktopSessionVariant> for AuditLogEvent {
     fn from(value: AuditLogEventVirtualDesktopSessionVariant) -> Self {
         Self::VirtualDesktopSession(value)
+    }
+}
+
+impl From<AuditLogEventVirtualDesktopTransportVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVirtualDesktopTransportVariant) -> Self {
+        Self::VirtualDesktopTransport(value)
     }
 }
 
@@ -1193,6 +1202,9 @@ impl Serialize for AuditLogEvent {
             Self::VirtualDesktopSession(value) => {
                 codec::internally_tagged(serializer, "type", "virtual_desktop_session", value)
             }
+            Self::VirtualDesktopTransport(value) => {
+                codec::internally_tagged(serializer, "type", "virtual_desktop_transport", value)
+            }
             Self::AccessRequestCreated(value) => {
                 codec::internally_tagged(serializer, "type", "access_request_created", value)
             }
@@ -1441,6 +1453,7 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             "sftp_key_revoked" => Self::SftpKeyRevoked(codec::from_value(value)?),
             "yggdrasil_process" => Self::YggdrasilProcess(codec::from_value(value)?),
             "virtual_desktop_session" => Self::VirtualDesktopSession(codec::from_value(value)?),
+            "virtual_desktop_transport" => Self::VirtualDesktopTransport(codec::from_value(value)?),
             "access_request_created" => Self::AccessRequestCreated(codec::from_value(value)?),
             "access_request_approved" => Self::AccessRequestApproved(codec::from_value(value)?),
             "access_request_approval_invalidated" => {

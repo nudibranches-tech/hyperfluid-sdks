@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum CodeSessionPurposeDto {
     General,
     SecurityReview,
+    Automated,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -19,6 +20,7 @@ impl CodeSessionPurposeDto {
         match self {
             Self::General => "general",
             Self::SecurityReview => "security_review",
+            Self::Automated => "automated",
             Self::Unknown(value) => value,
         }
     }
@@ -29,6 +31,7 @@ impl From<&str> for CodeSessionPurposeDto {
         match value {
             "general" => Self::General,
             "security_review" => Self::SecurityReview,
+            "automated" => Self::Automated,
             other => Self::Unknown(other.to_owned()),
         }
     }

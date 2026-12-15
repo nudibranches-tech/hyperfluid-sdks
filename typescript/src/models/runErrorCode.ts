@@ -9,6 +9,8 @@ export const RunErrorCode = {
   Timeout: "timeout",
   NoPush: "no_push",
   ModelAuthFailed: "model_auth_failed",
+  BuilderReplaced: "builder_replaced",
+  ModelProviderUnsupported: "model_provider_unsupported",
 } as const;
 export type RunErrorCode = (typeof RunErrorCode)[keyof typeof RunErrorCode];
 

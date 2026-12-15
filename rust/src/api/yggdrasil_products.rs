@@ -291,6 +291,83 @@ impl YggdrasilProducts {
         .json(&self.cfg)
     }
 
+    /// The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+    /// model and the hosts its template declares), whether the caller may allow one, and the team that
+    /// decides: the steward team, else the owner team.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_builder_egress(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        product_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::BuilderEgressView> {
+        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("product_id", product_id, "simple", false)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+    /// profile when the next run starts, one added reaches it at once. Only the steward team, else the
+    /// owner team, may.
+    ///
+    /// `PUT /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 422).
+    pub fn update_builder_egress(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        product_id: uuid::Uuid,
+        set_builder_egress_request: crate::models::SetBuilderEgressRequest,
+    ) -> crate::api::Call<crate::models::BuilderEgressView> {
+        crate::request::Request::new(http::Method::PUT, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("product_id", product_id, "simple", false)
+            .with_body_param(set_builder_egress_request)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Allow a host a Builder ran into for every Builder session of the product: kept with the
+    /// product (every teammate's run gets it too) and added at once to the product's Builder profile,
+    /// so a run blocked on it goes on without a restart. Only the steward team, else the owner team,
+    /// may.
+    ///
+    /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 422).
+    pub fn builder_egress(
+        &self,
+        organization_id: uuid::Uuid,
+        harbor_id: uuid::Uuid,
+        product_id: uuid::Uuid,
+        allow_builder_egress_request: crate::models::AllowBuilderEgressRequest,
+    ) -> crate::api::Call<crate::models::BuilderEgressView> {
+        crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress")
+
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("product_id", product_id, "simple", false)
+            .with_body_param(allow_builder_egress_request)
+            .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// Open a Change on a product: a branch of its repository, a proposal, and, for the Assistant, the
     /// Spec it wrote from a sentence, in one commit by the caller.
     ///

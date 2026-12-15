@@ -247,10 +247,10 @@ export class YggdrasilChanges {
   }
 
   /**
-   * The live draft of a Change for the caller: the app the Builder keeps running in the caller's
-   * own Builder workstation of the product, its port, and whether the workstation runs. Framed
-   * through the workstation preview (`POST /api/dev/workstations/{id}/preview-authorize/{port}`),
-   * which only the workstation's owner may open; absent for anyone else.
+   * The live draft of a Change for the caller: the app the Builder keeps running in the Code
+   * session of the caller's active run, its port, and whether the sandbox runs. Framed through the
+   * session's preview (`POST …/code/sessions/{code_session_id}/preview-authorize/{port}`), which
+   * only the session's owner may open; absent for anyone else, and once the run ended.
    */
   public previewDraft(
     organizationId: string,

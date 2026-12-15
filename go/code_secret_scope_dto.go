@@ -12,12 +12,14 @@ type CodeSecretScopeDto string
 const (
 	CodeSecretScopeDtoOrganization CodeSecretScopeDto = "organization"
 	CodeSecretScopeDtoOwner        CodeSecretScopeDto = "owner"
+	CodeSecretScopeDtoConsole      CodeSecretScopeDto = "console"
 )
 
 // AllCodeSecretScopeDtoValues lists every CodeSecretScopeDto value known to this SDK version.
 var AllCodeSecretScopeDtoValues = []CodeSecretScopeDto{
 	CodeSecretScopeDtoOrganization,
 	CodeSecretScopeDtoOwner,
+	CodeSecretScopeDtoConsole,
 }
 
 // String returns the wire representation of the value.

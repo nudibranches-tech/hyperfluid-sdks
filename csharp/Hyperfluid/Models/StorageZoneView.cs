@@ -14,6 +14,13 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record StorageZoneView
 {
+    /// <summary>
+    /// The platform's <c>default</c> zone: enabled for every organization and
+    /// every environment, so it can be neither enabled nor narrowed.
+    /// </summary>
+    [JsonPropertyName("always_enabled")]
+    public required bool AlwaysEnabled { get; init; }
+
     /// <summary>The <c>bucket_options</c> property.</summary>
     [JsonPropertyName("bucket_options")]
     public ZoneBucketOptions? BucketOptions { get; init; }
@@ -51,9 +58,8 @@ public sealed partial record StorageZoneView
 
     /// <summary>
     /// The organization's <c>ObjectStorageGrant</c> on this zone marks it
-    /// <c>spec.primary</c> (ADR-0048, plan item 3.4a): the bucket-creation picker
-    /// defaults to it. Distinct from [<c>StorageZoneView::primary</c>], which
-    /// marks the platform's <c>default</c> zone, not an organization's choice.
+    /// <c>spec.primary</c>, set from the cockpit: its default zone for new
+    /// buckets, which the bucket-creation picker preselects.
     /// </summary>
     [JsonPropertyName("grant_primary")]
     public required bool GrantPrimary { get; init; }
@@ -69,12 +75,6 @@ public sealed partial record StorageZoneView
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
-
-    /// <summary>
-    /// The primary zone every org has; always enabled and never removable.
-    /// </summary>
-    [JsonPropertyName("primary")]
-    public required bool Primary { get; init; }
 
     /// <summary>
     /// Whether the zone's OrgStorage is Ready (only meaningful when enabled).
@@ -120,6 +120,7 @@ public sealed partial record StorageZoneView
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(StorageZoneView? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlwaysEnabled, other.AlwaysEnabled)
         && global::Hyperfluid.Equality.Equal(BucketOptions, other.BucketOptions)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Driver, other.Driver)
@@ -129,7 +130,6 @@ public sealed partial record StorageZoneView
         && global::Hyperfluid.Equality.Equal(GrantPrimary, other.GrantPrimary)
         && global::Hyperfluid.Equality.Equal(Granted, other.Granted)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
-        && global::Hyperfluid.Equality.Equal(Primary, other.Primary)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
         && global::Hyperfluid.Equality.Equal(S3GatewayEnabled, other.S3GatewayEnabled)
         && global::Hyperfluid.Equality.Equal(S3NamePrefix, other.S3NamePrefix)
@@ -141,6 +141,7 @@ public sealed partial record StorageZoneView
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlwaysEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(BucketOptions));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Driver));
@@ -150,7 +151,6 @@ public sealed partial record StorageZoneView
         hash.Add(global::Hyperfluid.Equality.Hash(GrantPrimary));
         hash.Add(global::Hyperfluid.Equality.Hash(Granted));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
-        hash.Add(global::Hyperfluid.Equality.Hash(Primary));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
         hash.Add(global::Hyperfluid.Equality.Hash(S3GatewayEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(S3NamePrefix));

@@ -220,6 +220,10 @@ if _t.TYPE_CHECKING:
     from .alert_rule_body import AlertRuleBody, AlertRuleBodyParam
     from .alert_rule_dto import AlertRuleDto
     from .alertable_panel_dto import AlertablePanelDto
+    from .allow_builder_egress_request import (
+        AllowBuilderEgressRequest,
+        AllowBuilderEgressRequestParam,
+    )
     from .analytics_summary import AnalyticsSummary
     from .analytics_trend_point import AnalyticsTrendPoint
     from .analytics_trends import AnalyticsTrends
@@ -698,6 +702,9 @@ if _t.TYPE_CHECKING:
     from .audit_log_event_virtual_desktop_session_variant import (
         AuditLogEventVirtualDesktopSessionVariant,
     )
+    from .audit_log_event_virtual_desktop_transport_variant import (
+        AuditLogEventVirtualDesktopTransportVariant,
+    )
     from .audit_log_event_virtual_machine_change_variant import (
         AuditLogEventVirtualMachineChangeVariant,
     )
@@ -782,6 +789,19 @@ if _t.TYPE_CHECKING:
     from .bifrost_top_response import BifrostTopResponse
     from .bifrost_top_row_dto import BifrostTopRowDto
     from .blocker import Blocker
+    from .bluewarp_client_kind import BluewarpClientKind, BluewarpClientKindLiteral
+    from .bluewarp_codec_state import BluewarpCodecState, BluewarpCodecStateLiteral
+    from .bluewarp_grant import BluewarpGrant, BluewarpGrantLiteral
+    from .bluewarp_host_state import BluewarpHostState
+    from .bluewarp_key_algorithm import (
+        BluewarpKeyAlgorithm,
+        BluewarpKeyAlgorithmLiteral,
+    )
+    from .bluewarp_output import BluewarpOutput
+    from .bluewarp_session_state import (
+        BluewarpSessionState,
+        BluewarpSessionStateLiteral,
+    )
     from .bounce_code import BounceCode, BounceCodeLiteral
     from .branch_list import BranchList
     from .branding_spec import BrandingSpec, BrandingSpecParam
@@ -835,6 +855,7 @@ if _t.TYPE_CHECKING:
     from .build_test_state import BuildTestState, BuildTestStateLiteral
     from .build_view import BuildView
     from .build_waiting import BuildWaiting
+    from .builder_egress_view import BuilderEgressView
     from .canonical_refs import CanonicalRefs
     from .capability_view import CapabilityView
     from .capacity_usage_item_response import CapacityUsageItemResponse
@@ -1642,6 +1663,7 @@ if _t.TYPE_CHECKING:
     from .design_upgrade import DesignUpgrade
     from .design_upgrade_request import DesignUpgradeRequest, DesignUpgradeRequestParam
     from .design_view import DesignView
+    from .desktop_transport import DesktopTransport, DesktopTransportLiteral
     from .destination_config import DestinationConfig, DestinationConfigParam
     from .detach_image_source_request import (
         DetachImageSourceRequest,
@@ -2601,6 +2623,13 @@ if _t.TYPE_CHECKING:
     from .open_data_dataset_response import OpenDataDatasetResponse
     from .open_data_source_config import OpenDataSourceConfig, OpenDataSourceConfigParam
     from .open_request_ref_view import OpenRequestRefView
+    from .open_virtual_desktop_bluewarp_session_body import (
+        OpenVirtualDesktopBluewarpSessionBody,
+        OpenVirtualDesktopBluewarpSessionBodyParam,
+    )
+    from .open_virtual_desktop_bluewarp_session_response import (
+        OpenVirtualDesktopBluewarpSessionResponse,
+    )
     from .open_virtual_desktop_session_response import OpenVirtualDesktopSessionResponse
     from .option_availability import OptionAvailability
     from .org import Org
@@ -3091,6 +3120,9 @@ if _t.TYPE_CHECKING:
         RenewAccessRequestBody,
         RenewAccessRequestBodyParam,
     )
+    from .renew_virtual_desktop_bluewarp_session_response import (
+        RenewVirtualDesktopBluewarpSessionResponse,
+    )
     from .replace_workstation_scm_credential_request import (
         ReplaceWorkstationScmCredentialRequest,
         ReplaceWorkstationScmCredentialRequestParam,
@@ -3410,6 +3442,10 @@ if _t.TYPE_CHECKING:
         SetBucketVersioningRequest,
         SetBucketVersioningRequestParam,
     )
+    from .set_builder_egress_request import (
+        SetBuilderEgressRequest,
+        SetBuilderEgressRequestParam,
+    )
     from .set_draft_request import SetDraftRequest, SetDraftRequestParam
     from .set_harbor_network_isolation_request import (
         SetHarborNetworkIsolationRequest,
@@ -3454,6 +3490,10 @@ if _t.TYPE_CHECKING:
     from .set_user_attributes_request import (
         SetUserAttributesRequest,
         SetUserAttributesRequestParam,
+    )
+    from .set_virtual_desktop_transport_body import (
+        SetVirtualDesktopTransportBody,
+        SetVirtualDesktopTransportBodyParam,
     )
     from .settings_change import SettingsChange
     from .settings_history_entry import SettingsHistoryEntry
@@ -3561,6 +3601,8 @@ if _t.TYPE_CHECKING:
         SteerLogInvestigationRequestParam,
     )
     from .stop_cause import StopCause, StopCauseLiteral
+    from .storage_check import StorageCheck
+    from .storage_check_kind import StorageCheckKind, StorageCheckKindLiteral
     from .storage_limit_cell import StorageLimitCell
     from .storage_limit_matrix import StorageLimitMatrix
     from .storage_limit_scope import StorageLimitScope, StorageLimitScopeLiteral
@@ -3695,6 +3737,7 @@ if _t.TYPE_CHECKING:
     from .transcript_part_message_variant import TranscriptPartMessageVariant
     from .transcript_part_omitted_variant import TranscriptPartOmittedVariant
     from .transcript_role import TranscriptRole, TranscriptRoleLiteral
+    from .transcript_shape import TranscriptShape, TranscriptShapeLiteral
     from .transfer_dashboard_request import (
         TransferDashboardRequest,
         TransferDashboardRequestParam,
@@ -3982,6 +4025,8 @@ if _t.TYPE_CHECKING:
         VirtualDesktopSessionPhase,
         VirtualDesktopSessionPhaseLiteral,
     )
+    from .virtual_desktop_transport_log import VirtualDesktopTransportLog
+    from .virtual_desktop_transport_response import VirtualDesktopTransportResponse
     from .virtual_machine_applied_disk_dto import VirtualMachineAppliedDiskDto
     from .virtual_machine_applied_dto import VirtualMachineAppliedDto
     from .virtual_machine_boot_disk_patch import (
@@ -4348,6 +4393,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AlertRuleBodyParam": "alert_rule_body",
     "AlertRuleDto": "alert_rule_dto",
     "AlertablePanelDto": "alertable_panel_dto",
+    "AllowBuilderEgressRequest": "allow_builder_egress_request",
+    "AllowBuilderEgressRequestParam": "allow_builder_egress_request",
     "AnalyticsSummary": "analytics_summary",
     "AnalyticsTrendPoint": "analytics_trend_point",
     "AnalyticsTrends": "analytics_trends",
@@ -4639,6 +4686,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AuditLogEventType": "audit_log_event_type",
     "AuditLogEventTypeLiteral": "audit_log_event_type",
     "AuditLogEventVirtualDesktopSessionVariant": "audit_log_event_virtual_desktop_session_variant",
+    "AuditLogEventVirtualDesktopTransportVariant": "audit_log_event_virtual_desktop_transport_variant",
     "AuditLogEventVirtualMachineChangeVariant": "audit_log_event_virtual_machine_change_variant",
     "AuditLogEventVirtualMachineConsoleSessionVariant": "audit_log_event_virtual_machine_console_session_variant",
     "AuditLogEventVolumeBackupActionVariant": "audit_log_event_volume_backup_action_variant",
@@ -4706,6 +4754,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BifrostTopResponse": "bifrost_top_response",
     "BifrostTopRowDto": "bifrost_top_row_dto",
     "Blocker": "blocker",
+    "BluewarpClientKind": "bluewarp_client_kind",
+    "BluewarpClientKindLiteral": "bluewarp_client_kind",
+    "BluewarpCodecState": "bluewarp_codec_state",
+    "BluewarpCodecStateLiteral": "bluewarp_codec_state",
+    "BluewarpGrant": "bluewarp_grant",
+    "BluewarpGrantLiteral": "bluewarp_grant",
+    "BluewarpHostState": "bluewarp_host_state",
+    "BluewarpKeyAlgorithm": "bluewarp_key_algorithm",
+    "BluewarpKeyAlgorithmLiteral": "bluewarp_key_algorithm",
+    "BluewarpOutput": "bluewarp_output",
+    "BluewarpSessionState": "bluewarp_session_state",
+    "BluewarpSessionStateLiteral": "bluewarp_session_state",
     "BounceCode": "bounce_code",
     "BounceCodeLiteral": "bounce_code",
     "BranchList": "branch_list",
@@ -4760,6 +4820,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "BuildTestStateLiteral": "build_test_state",
     "BuildView": "build_view",
     "BuildWaiting": "build_waiting",
+    "BuilderEgressView": "builder_egress_view",
     "CanonicalRefs": "canonical_refs",
     "CapabilityView": "capability_view",
     "CapacityUsageItemResponse": "capacity_usage_item_response",
@@ -5417,6 +5478,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "DesignUpgradeRequest": "design_upgrade_request",
     "DesignUpgradeRequestParam": "design_upgrade_request",
     "DesignView": "design_view",
+    "DesktopTransport": "desktop_transport",
+    "DesktopTransportLiteral": "desktop_transport",
     "DestinationConfig": "destination_config",
     "DestinationConfigParam": "destination_config",
     "DetachImageSourceRequest": "detach_image_source_request",
@@ -6321,6 +6384,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpenDataSourceConfig": "open_data_source_config",
     "OpenDataSourceConfigParam": "open_data_source_config",
     "OpenRequestRefView": "open_request_ref_view",
+    "OpenVirtualDesktopBluewarpSessionBody": "open_virtual_desktop_bluewarp_session_body",
+    "OpenVirtualDesktopBluewarpSessionBodyParam": "open_virtual_desktop_bluewarp_session_body",
+    "OpenVirtualDesktopBluewarpSessionResponse": "open_virtual_desktop_bluewarp_session_response",
     "OpenVirtualDesktopSessionResponse": "open_virtual_desktop_session_response",
     "OptionAvailability": "option_availability",
     "Org": "org",
@@ -6792,6 +6858,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RenderStatusLiteral": "render_status",
     "RenewAccessRequestBody": "renew_access_request_body",
     "RenewAccessRequestBodyParam": "renew_access_request_body",
+    "RenewVirtualDesktopBluewarpSessionResponse": "renew_virtual_desktop_bluewarp_session_response",
     "ReplaceWorkstationScmCredentialRequest": "replace_workstation_scm_credential_request",
     "ReplaceWorkstationScmCredentialRequestParam": "replace_workstation_scm_credential_request",
     "RequestChangesRequest": "request_changes_request",
@@ -7111,6 +7178,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetBucketObjectLockRequestParam": "set_bucket_object_lock_request",
     "SetBucketVersioningRequest": "set_bucket_versioning_request",
     "SetBucketVersioningRequestParam": "set_bucket_versioning_request",
+    "SetBuilderEgressRequest": "set_builder_egress_request",
+    "SetBuilderEgressRequestParam": "set_builder_egress_request",
     "SetDraftRequest": "set_draft_request",
     "SetDraftRequestParam": "set_draft_request",
     "SetHarborNetworkIsolationRequest": "set_harbor_network_isolation_request",
@@ -7141,6 +7210,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetThresholdsBodyParam": "set_thresholds_body",
     "SetUserAttributesRequest": "set_user_attributes_request",
     "SetUserAttributesRequestParam": "set_user_attributes_request",
+    "SetVirtualDesktopTransportBody": "set_virtual_desktop_transport_body",
+    "SetVirtualDesktopTransportBodyParam": "set_virtual_desktop_transport_body",
     "SettingsChange": "settings_change",
     "SettingsHistoryEntry": "settings_history_entry",
     "SetupOutcome": "setup_outcome",
@@ -7254,6 +7325,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SteerLogInvestigationRequestParam": "steer_log_investigation_request",
     "StopCause": "stop_cause",
     "StopCauseLiteral": "stop_cause",
+    "StorageCheck": "storage_check",
+    "StorageCheckKind": "storage_check_kind",
+    "StorageCheckKindLiteral": "storage_check_kind",
     "StorageLimitCell": "storage_limit_cell",
     "StorageLimitMatrix": "storage_limit_matrix",
     "StorageLimitScope": "storage_limit_scope",
@@ -7384,6 +7458,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TranscriptPartOmittedVariant": "transcript_part_omitted_variant",
     "TranscriptRole": "transcript_role",
     "TranscriptRoleLiteral": "transcript_role",
+    "TranscriptShape": "transcript_shape",
+    "TranscriptShapeLiteral": "transcript_shape",
     "TransferDashboardRequest": "transfer_dashboard_request",
     "TransferDashboardRequestParam": "transfer_dashboard_request",
     "Transition": "transition",
@@ -7584,6 +7660,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualDesktopSessionLog": "virtual_desktop_session_log",
     "VirtualDesktopSessionPhase": "virtual_desktop_session_phase",
     "VirtualDesktopSessionPhaseLiteral": "virtual_desktop_session_phase",
+    "VirtualDesktopTransportLog": "virtual_desktop_transport_log",
+    "VirtualDesktopTransportResponse": "virtual_desktop_transport_response",
     "VirtualMachineAppliedDiskDto": "virtual_machine_applied_disk_dto",
     "VirtualMachineAppliedDto": "virtual_machine_applied_dto",
     "VirtualMachineBootDiskPatch": "virtual_machine_boot_disk_patch",
@@ -7946,6 +8024,8 @@ __all__ = [
     "AlertRuleBodyParam",
     "AlertRuleDto",
     "AlertablePanelDto",
+    "AllowBuilderEgressRequest",
+    "AllowBuilderEgressRequestParam",
     "AnalyticsSummary",
     "AnalyticsTrendPoint",
     "AnalyticsTrends",
@@ -8237,6 +8317,7 @@ __all__ = [
     "AuditLogEventType",
     "AuditLogEventTypeLiteral",
     "AuditLogEventVirtualDesktopSessionVariant",
+    "AuditLogEventVirtualDesktopTransportVariant",
     "AuditLogEventVirtualMachineChangeVariant",
     "AuditLogEventVirtualMachineConsoleSessionVariant",
     "AuditLogEventVolumeBackupActionVariant",
@@ -8304,6 +8385,18 @@ __all__ = [
     "BifrostTopResponse",
     "BifrostTopRowDto",
     "Blocker",
+    "BluewarpClientKind",
+    "BluewarpClientKindLiteral",
+    "BluewarpCodecState",
+    "BluewarpCodecStateLiteral",
+    "BluewarpGrant",
+    "BluewarpGrantLiteral",
+    "BluewarpHostState",
+    "BluewarpKeyAlgorithm",
+    "BluewarpKeyAlgorithmLiteral",
+    "BluewarpOutput",
+    "BluewarpSessionState",
+    "BluewarpSessionStateLiteral",
     "BounceCode",
     "BounceCodeLiteral",
     "BranchList",
@@ -8358,6 +8451,7 @@ __all__ = [
     "BuildTestStateLiteral",
     "BuildView",
     "BuildWaiting",
+    "BuilderEgressView",
     "CanonicalRefs",
     "CapabilityView",
     "CapacityUsageItemResponse",
@@ -9015,6 +9109,8 @@ __all__ = [
     "DesignUpgradeRequest",
     "DesignUpgradeRequestParam",
     "DesignView",
+    "DesktopTransport",
+    "DesktopTransportLiteral",
     "DestinationConfig",
     "DestinationConfigParam",
     "DetachImageSourceRequest",
@@ -9919,6 +10015,9 @@ __all__ = [
     "OpenDataSourceConfig",
     "OpenDataSourceConfigParam",
     "OpenRequestRefView",
+    "OpenVirtualDesktopBluewarpSessionBody",
+    "OpenVirtualDesktopBluewarpSessionBodyParam",
+    "OpenVirtualDesktopBluewarpSessionResponse",
     "OpenVirtualDesktopSessionResponse",
     "OptionAvailability",
     "Org",
@@ -10390,6 +10489,7 @@ __all__ = [
     "RenderStatusLiteral",
     "RenewAccessRequestBody",
     "RenewAccessRequestBodyParam",
+    "RenewVirtualDesktopBluewarpSessionResponse",
     "ReplaceWorkstationScmCredentialRequest",
     "ReplaceWorkstationScmCredentialRequestParam",
     "RequestChangesRequest",
@@ -10709,6 +10809,8 @@ __all__ = [
     "SetBucketObjectLockRequestParam",
     "SetBucketVersioningRequest",
     "SetBucketVersioningRequestParam",
+    "SetBuilderEgressRequest",
+    "SetBuilderEgressRequestParam",
     "SetDraftRequest",
     "SetDraftRequestParam",
     "SetHarborNetworkIsolationRequest",
@@ -10739,6 +10841,8 @@ __all__ = [
     "SetThresholdsBodyParam",
     "SetUserAttributesRequest",
     "SetUserAttributesRequestParam",
+    "SetVirtualDesktopTransportBody",
+    "SetVirtualDesktopTransportBodyParam",
     "SettingsChange",
     "SettingsHistoryEntry",
     "SetupOutcome",
@@ -10852,6 +10956,9 @@ __all__ = [
     "SteerLogInvestigationRequestParam",
     "StopCause",
     "StopCauseLiteral",
+    "StorageCheck",
+    "StorageCheckKind",
+    "StorageCheckKindLiteral",
     "StorageLimitCell",
     "StorageLimitMatrix",
     "StorageLimitScope",
@@ -10982,6 +11089,8 @@ __all__ = [
     "TranscriptPartOmittedVariant",
     "TranscriptRole",
     "TranscriptRoleLiteral",
+    "TranscriptShape",
+    "TranscriptShapeLiteral",
     "TransferDashboardRequest",
     "TransferDashboardRequestParam",
     "Transition",
@@ -11182,6 +11291,8 @@ __all__ = [
     "VirtualDesktopSessionLog",
     "VirtualDesktopSessionPhase",
     "VirtualDesktopSessionPhaseLiteral",
+    "VirtualDesktopTransportLog",
+    "VirtualDesktopTransportResponse",
     "VirtualMachineAppliedDiskDto",
     "VirtualMachineAppliedDto",
     "VirtualMachineBootDiskPatch",

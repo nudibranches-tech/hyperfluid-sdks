@@ -19,10 +19,11 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * The live draft of a Change (owner decision 2026-11-30): the app the Builder runs in the caller's
- * own Builder workstation while it works, framed through the workstation preview (<code>
- * /api/dev/workstations/{id}/preview-authorize/{port}</code>, owner-scoped). Labelled a draft: only
- * Staging and Production run images the platform built.
+ * The live draft of a Change (owner decision 2026-11-30): the app the Builder runs in its Code
+ * session while it works, framed through the session's preview (<code>
+ * POST …/code/sessions/{id}/preview-authorize/{port}</code>, which only the session's owner, the
+ * person who started the run, may open). Labelled a draft: only Staging and Production run images
+ * the platform built.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -33,23 +34,23 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class DraftPreview {
+    @JsonProperty("code_session_id")
+    private UUID codeSessionId;
+
     @JsonProperty("port")
     private Integer port;
 
     @JsonProperty("ready")
     private Boolean ready;
 
-    @JsonProperty("workstation_id")
-    private UUID workstationId;
-
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private DraftPreview() {}
 
     private DraftPreview(Builder builder) {
+        this.codeSessionId = builder.codeSessionId;
         this.port = builder.port;
         this.ready = builder.ready;
-        this.workstationId = builder.workstationId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -69,11 +70,20 @@ public final class DraftPreview {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.codeSessionId = codeSessionId;
         builder.port = port;
         builder.ready = ready;
-        builder.workstationId = workstationId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The caller's Builder session of the Change: the Code session of their active run.
+     *
+     * @return the value, never null
+     */
+    public UUID codeSessionId() {
+        return Utils.required(codeSessionId, "code_session_id");
     }
 
     /**
@@ -87,21 +97,12 @@ public final class DraftPreview {
     }
 
     /**
-     * The workstation runs: the port can be asked whether it listens yet.
+     * The session's sandbox runs: the port can be asked whether it listens yet.
      *
      * @return the value, never null
      */
     public Boolean ready() {
         return Utils.required(ready, "ready");
-    }
-
-    /**
-     * The caller's Builder workstation of the product.
-     *
-     * @return the value, never null
-     */
-    public UUID workstationId() {
-        return Utils.required(workstationId, "workstation_id");
     }
 
     /**
@@ -132,26 +133,26 @@ public final class DraftPreview {
             return false;
         }
         DraftPreview that = (DraftPreview) o;
-        return Objects.equals(port, that.port)
+        return Objects.equals(codeSessionId, that.codeSessionId)
+                && Objects.equals(port, that.port)
                 && Objects.equals(ready, that.ready)
-                && Objects.equals(workstationId, that.workstationId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(port, ready, workstationId, additionalProperties);
+        return Objects.hash(codeSessionId, port, ready, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "DraftPreview{"
-                + "port="
+                + "codeSessionId="
+                + codeSessionId
+                + ", port="
                 + port
                 + ", ready="
                 + ready
-                + ", workstationId="
-                + workstationId
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -159,12 +160,23 @@ public final class DraftPreview {
 
     /** Builds {@link DraftPreview}. */
     public static final class Builder {
+        private UUID codeSessionId;
         private Integer port;
         private Boolean ready;
-        private UUID workstationId;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The caller's Builder session of the Change: the Code session of their active run.
+         *
+         * @param codeSessionId the value
+         * @return this builder
+         */
+        public Builder codeSessionId(UUID codeSessionId) {
+            this.codeSessionId = codeSessionId;
+            return this;
+        }
 
         /**
          * The port of the product's entry part (<code>yggdrasil.yaml</code>, the first <code>web
@@ -179,24 +191,13 @@ public final class DraftPreview {
         }
 
         /**
-         * The workstation runs: the port can be asked whether it listens yet.
+         * The session's sandbox runs: the port can be asked whether it listens yet.
          *
          * @param ready the value
          * @return this builder
          */
         public Builder ready(Boolean ready) {
             this.ready = ready;
-            return this;
-        }
-
-        /**
-         * The caller's Builder workstation of the product.
-         *
-         * @param workstationId the value
-         * @return this builder
-         */
-        public Builder workstationId(UUID workstationId) {
-            this.workstationId = workstationId;
             return this;
         }
 
@@ -241,9 +242,9 @@ public final class DraftPreview {
          * @throws IllegalStateException when a required property is not set
          */
         public DraftPreview build() {
+            Utils.checkRequired(codeSessionId, "code_session_id");
             Utils.checkRequired(port, "port");
             Utils.checkRequired(ready, "ready");
-            Utils.checkRequired(workstationId, "workstation_id");
             return new DraftPreview(this);
         }
     }

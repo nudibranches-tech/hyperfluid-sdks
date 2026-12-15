@@ -11,6 +11,11 @@ import "encoding/json"
 // (e.g. "Code Helper"), so the rail reads as a list of named conversations
 // instead of opaque ids.
 type SessionSummary struct {
+	// opencode works on the session now (`GET /session/status`): the rail keeps the list fresh
+	// while one does, so a session started meanwhile outside this chat appears. Absent
+	// when idle, or when opencode's status could not be read.
+	Busy *bool `json:"busy,omitempty"`
+
 	// ISO-8601 created timestamp from opencode's `time.created` (epoch ms).
 	CreatedAt string `json:"created_at"`
 
@@ -44,7 +49,7 @@ func (v *SessionSummary) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "directory", "id", "parent_id", "title", "workspace")
+	v.ExtraFields = extraFields(fields, "busy", "created_at", "directory", "id", "parent_id", "title", "workspace")
 	return nil
 }
 

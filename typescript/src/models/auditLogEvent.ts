@@ -365,6 +365,10 @@ import {
   AuditLogEventVirtualDesktopSessionVariantSerializer,
 } from "./auditLogEventVirtualDesktopSessionVariant.js";
 import {
+  type AuditLogEventVirtualDesktopTransportVariant,
+  AuditLogEventVirtualDesktopTransportVariantSerializer,
+} from "./auditLogEventVirtualDesktopTransportVariant.js";
+import {
   type AuditLogEventVirtualMachineChangeVariant,
   AuditLogEventVirtualMachineChangeVariantSerializer,
 } from "./auditLogEventVirtualMachineChangeVariant.js";
@@ -671,6 +675,10 @@ export interface AuditLogEventVirtualDesktopSession
   extends AuditLogEventVirtualDesktopSessionVariant {
   type: "virtual_desktop_session";
 }
+export interface AuditLogEventVirtualDesktopTransport
+  extends AuditLogEventVirtualDesktopTransportVariant {
+  type: "virtual_desktop_transport";
+}
 export interface AuditLogEventAccessRequestCreated
   extends AuditLogEventAccessRequestCreatedVariant {
   type: "access_request_created";
@@ -872,6 +880,7 @@ export type AuditLogEvent =
   | AuditLogEventSftpKeyRevoked
   | AuditLogEventYggdrasilProcess
   | AuditLogEventVirtualDesktopSession
+  | AuditLogEventVirtualDesktopTransport
   | AuditLogEventAccessRequestCreated
   | AuditLogEventAccessRequestApproved
   | AuditLogEventAccessRequestApprovalInvalidated
@@ -1286,6 +1295,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventVirtualDesktopSessionVariantSerializer.parse(json, path),
           type: "virtual_desktop_session",
+        };
+      case "virtual_desktop_transport":
+        return {
+          ...AuditLogEventVirtualDesktopTransportVariantSerializer.parse(json, path),
+          type: "virtual_desktop_transport",
         };
       case "access_request_created":
         return {
@@ -1827,6 +1841,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventVirtualDesktopSessionVariantSerializer.serialize(value),
           type: "virtual_desktop_session",
+        };
+      case "virtual_desktop_transport":
+        return {
+          ...AuditLogEventVirtualDesktopTransportVariantSerializer.serialize(value),
+          type: "virtual_desktop_transport",
         };
       case "access_request_created":
         return {

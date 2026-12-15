@@ -7,6 +7,7 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type DesktopTransport, DesktopTransportSerializer } from "./desktopTransport.js";
 import {
   type VirtualDesktopEndReason,
   VirtualDesktopEndReasonSerializer,
@@ -25,6 +26,8 @@ import {
 export interface VirtualDesktopSessionLog {
   /** The reason the caller gave. `break_glass` only. */
   breakGlassReason?: string | null | undefined;
+  /** The client kind of a Bluewarp session (`web`). Absent on RDP. */
+  client?: string | null | undefined;
   /** The clipboard channel was allowed for this session. */
   clipboard: boolean;
   /** Seconds the session ran. `ended` only. */
@@ -34,6 +37,12 @@ export interface VirtualDesktopSessionLog {
   fileTransfer: boolean;
   /** The guest account the session logs in as. */
   guestUsername: string;
+  /**
+   * The host's own end reason, from its events (`client_closed`,
+   * `lease_expired`, `hard_end`, `terminated`, `taken_over`,
+   * `host_shutdown`). Bluewarp `ended` only.
+   */
+  hostReason?: string | null | undefined;
   phase: VirtualDesktopSessionPhase | (string & {});
   /** The session is recorded. Always `false` in v1: no recorder exists. */
   recording: boolean;
@@ -46,7 +55,8 @@ export interface VirtualDesktopSessionLog {
   /**
    * The refusal code that revoked the session (a mint refusal code, or
    * `DESTINATION_MISMATCH`, `UNTRACKED`, `OWNER_NOT_MEMBER`,
-   * `GATEWAY_UNAVAILABLE`). `ended` with `revoked` only.
+   * `GATEWAY_UNAVAILABLE`, `TRANSPORT_FORBIDDEN`, `IDENTITY_MISMATCH`).
+   * `ended` with `revoked` only.
    */
   revokeCheck?: string | null | undefined;
   /**
@@ -54,6 +64,7 @@ export interface VirtualDesktopSessionLog {
    * not a desktop session.
    */
   sessionId?: string | null | undefined;
+  transport?: (DesktopTransport | (string & {})) | null | undefined;
   virtualMachineId: string;
 }
 
@@ -64,22 +75,29 @@ export const VirtualDesktopSessionLogSerializer = {
     return {
       ...extraProperties(json, [
         "break_glass_reason",
+        "client",
         "clipboard",
         "duration_seconds",
         "end_reason",
         "file_transfer",
         "guest_username",
+        "host_reason",
         "phase",
         "recording",
         "resource_id",
         "revoke_check",
         "session_id",
+        "transport",
         "virtual_machine_id",
       ]),
       breakGlassReason:
         json["break_glass_reason"] != null
           ? decodeString(json["break_glass_reason"], path, "break_glass_reason")
           : json["break_glass_reason"],
+      client:
+        json["client"] != null
+          ? decodeString(json["client"], path, "client")
+          : json["client"],
       clipboard: decodeBoolean(json["clipboard"], path, "clipboard"),
       durationSeconds:
         json["duration_seconds"] != null
@@ -94,6 +112,10 @@ export const VirtualDesktopSessionLogSerializer = {
           : json["end_reason"],
       fileTransfer: decodeBoolean(json["file_transfer"], path, "file_transfer"),
       guestUsername: decodeString(json["guest_username"], path, "guest_username"),
+      hostReason:
+        json["host_reason"] != null
+          ? decodeString(json["host_reason"], path, "host_reason")
+          : json["host_reason"],
       phase: VirtualDesktopSessionPhaseSerializer.parse(
         json["phase"],
         decodePath(path, "phase")
@@ -108,6 +130,13 @@ export const VirtualDesktopSessionLogSerializer = {
         json["session_id"] != null
           ? decodeString(json["session_id"], path, "session_id")
           : json["session_id"],
+      transport:
+        json["transport"] != null
+          ? DesktopTransportSerializer.parse(
+              json["transport"],
+              decodePath(path, "transport")
+            )
+          : json["transport"],
       virtualMachineId: decodeString(
         json["virtual_machine_id"],
         path,
@@ -120,19 +149,23 @@ export const VirtualDesktopSessionLogSerializer = {
     return {
       ...extraProperties(value, [
         "breakGlassReason",
+        "client",
         "clipboard",
         "durationSeconds",
         "endReason",
         "fileTransfer",
         "guestUsername",
+        "hostReason",
         "phase",
         "recording",
         "resourceId",
         "revokeCheck",
         "sessionId",
+        "transport",
         "virtualMachineId",
       ]),
       break_glass_reason: value.breakGlassReason,
+      client: value.client,
       clipboard: value.clipboard,
       duration_seconds: value.durationSeconds,
       end_reason:
@@ -141,11 +174,16 @@ export const VirtualDesktopSessionLogSerializer = {
           : value.endReason,
       file_transfer: value.fileTransfer,
       guest_username: value.guestUsername,
+      host_reason: value.hostReason,
       phase: VirtualDesktopSessionPhaseSerializer.serialize(value.phase),
       recording: value.recording,
       resource_id: value.resourceId,
       revoke_check: value.revokeCheck,
       session_id: value.sessionId,
+      transport:
+        value.transport != null
+          ? DesktopTransportSerializer.serialize(value.transport)
+          : value.transport,
       virtual_machine_id: value.virtualMachineId,
     };
   },

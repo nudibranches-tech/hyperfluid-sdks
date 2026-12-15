@@ -12,13 +12,15 @@ type RunErrorCode string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	RunErrorCodeWorkstationUnavailable RunErrorCode = "workstation_unavailable"
-	RunErrorCodeNoRoom                 RunErrorCode = "no_room"
-	RunErrorCodeOwnerLostAccess        RunErrorCode = "owner_lost_access"
-	RunErrorCodeTurnFailed             RunErrorCode = "turn_failed"
-	RunErrorCodeTimeout                RunErrorCode = "timeout"
-	RunErrorCodeNoPush                 RunErrorCode = "no_push"
-	RunErrorCodeModelAuthFailed        RunErrorCode = "model_auth_failed"
+	RunErrorCodeWorkstationUnavailable   RunErrorCode = "workstation_unavailable"
+	RunErrorCodeNoRoom                   RunErrorCode = "no_room"
+	RunErrorCodeOwnerLostAccess          RunErrorCode = "owner_lost_access"
+	RunErrorCodeTurnFailed               RunErrorCode = "turn_failed"
+	RunErrorCodeTimeout                  RunErrorCode = "timeout"
+	RunErrorCodeNoPush                   RunErrorCode = "no_push"
+	RunErrorCodeModelAuthFailed          RunErrorCode = "model_auth_failed"
+	RunErrorCodeBuilderReplaced          RunErrorCode = "builder_replaced"
+	RunErrorCodeModelProviderUnsupported RunErrorCode = "model_provider_unsupported"
 )
 
 // AllRunErrorCodeValues lists every RunErrorCode value known to this SDK version.
@@ -30,6 +32,8 @@ var AllRunErrorCodeValues = []RunErrorCode{
 	RunErrorCodeTimeout,
 	RunErrorCodeNoPush,
 	RunErrorCodeModelAuthFailed,
+	RunErrorCodeBuilderReplaced,
+	RunErrorCodeModelProviderUnsupported,
 }
 
 // String returns the wire representation of the value.

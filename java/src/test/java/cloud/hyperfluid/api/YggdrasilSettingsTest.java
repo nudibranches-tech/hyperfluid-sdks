@@ -11,7 +11,8 @@ class YggdrasilSettingsTest {
 
     @Test
     void retrieve() throws Exception {
-        PerseidMock mock = new PerseidMock(200, "application/json", "{\"preset\":\"solo\"}");
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"preset\":\"organisation\"}");
         mock.client
                 .yggdrasil()
                 .settings()
@@ -26,7 +27,8 @@ class YggdrasilSettingsTest {
 
     @Test
     void update() throws Exception {
-        PerseidMock mock = new PerseidMock(200, "application/json", "{\"preset\":\"solo\"}");
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"preset\":\"organisation\"}");
         mock.client
                 .yggdrasil()
                 .settings()
@@ -35,7 +37,7 @@ class YggdrasilSettingsTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CatalogSettings.class,
-                                "{\"preset\":\"solo\"}"));
+                                "{\"preset\":\"organisation\"}"));
         assertEquals(
                 List.of(
                         "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/yggdrasil/settings"),

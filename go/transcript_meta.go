@@ -9,7 +9,7 @@ import (
 
 // TranscriptMeta is the TranscriptMeta object of the Hyperfluid API.
 //
-// What `RunView.transcript` says of the kept transcript, without its parts.
+// What `RunView.transcript` says of the kept transcript, without its messages.
 type TranscriptMeta struct {
 	Bytes int32 `json:"bytes"`
 
@@ -18,7 +18,13 @@ type TranscriptMeta struct {
 	// RFC 3339 timestamp.
 	KeptAt time.Time `json:"kept_at"`
 
+	// Why there is none, or part of it is left out.
+	Note *string `json:"note,omitempty"`
+
+	// How many messages (or, for `parts`, parts) it holds.
 	Parts int32 `json:"parts"`
+
+	Shape TranscriptShape `json:"shape"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -31,11 +37,11 @@ func (v *TranscriptMeta) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "TranscriptMeta", "bytes", "complete", "kept_at", "parts")
+	fields, err := objectFields(data, "TranscriptMeta", "bytes", "complete", "kept_at", "parts", "shape")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bytes", "complete", "kept_at", "parts")
+	v.ExtraFields = extraFields(fields, "bytes", "complete", "kept_at", "note", "parts", "shape")
 	return nil
 }
 

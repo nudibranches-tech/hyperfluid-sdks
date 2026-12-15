@@ -19,7 +19,7 @@ public sealed partial record Blocker
     public IReadOnlyList<Assignee>? Ask { get; init; }
 
     /// <summary>
-    /// <c>feature_missing</c>, <c>workstation_permission_missing</c>, <c>runner_permission_missing</c>, <c>model_not_configured</c>,
+    /// <c>feature_missing</c>, <c>code_permission_missing</c>, <c>runner_permission_missing</c>, <c>model_not_configured</c>,
     /// <c>branch_unprotected</c>, <c>item_conflict</c>…
     /// </summary>
     [JsonPropertyName("code")]
