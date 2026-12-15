@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.15.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.14.0...python/v0.15.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the python SDK to Hyperfluid Console API 0.1.0 ([#64](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/64))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([2076d79](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2076d794e804f0a8309765537cb7066ced08291d))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([2076d79](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2076d794e804f0a8309765537cb7066ced08291d))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([2076d79](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2076d794e804f0a8309765537cb7066ced08291d))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/connection`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/invitations/{invitation_id}` and 67 more ([2076d79](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2076d794e804f0a8309765537cb7066ced08291d))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/config`, `GET /api/v1/harbors/{harbor_id}/buckets`, `GET /api/v1/harbors/{harbor_id}/tiny-query/history`, `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` and 210 more ([2076d79](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2076d794e804f0a8309765537cb7066ced08291d))
+* **api:** update the python SDK to Hyperfluid Console API 0.1.0 ([#64](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/64)) ([2076d79](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/2076d794e804f0a8309765537cb7066ced08291d))
+
 ## [0.14.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/python/v0.13.1...python/v0.14.0) (2026-12-08)
 
 

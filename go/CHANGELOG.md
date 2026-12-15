@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.20.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.19.0...go/v0.20.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the go SDK to Hyperfluid Console API 0.1.0 ([#65](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/65))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #67` to the `data/items/event` response property `oneOf` list for the response status `200`
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([eae1582](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/eae15824005124cb1d758debc56b9f89d06e220d))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([eae1582](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/eae15824005124cb1d758debc56b9f89d06e220d))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#67](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/67)` to the `data/items/event` response property `oneOf` list for the response status `200` ([eae1582](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/eae15824005124cb1d758debc56b9f89d06e220d))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/clients/{client_name}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/connection`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/user-pools/{pool_name}/organizations/{org_id}/invitations/{invitation_id}` and 67 more ([eae1582](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/eae15824005124cb1d758debc56b9f89d06e220d))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/config`, `GET /api/v1/harbors/{harbor_id}/buckets`, `GET /api/v1/harbors/{harbor_id}/tiny-query/history`, `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` and 210 more ([eae1582](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/eae15824005124cb1d758debc56b9f89d06e220d))
+* **api:** update the go SDK to Hyperfluid Console API 0.1.0 ([#65](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/65)) ([eae1582](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/eae15824005124cb1d758debc56b9f89d06e220d))
+
 ## [0.19.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.18.1...go/v0.19.0) (2026-12-08)
 
 
