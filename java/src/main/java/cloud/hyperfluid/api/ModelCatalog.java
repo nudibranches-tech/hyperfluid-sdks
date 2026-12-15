@@ -7,6 +7,8 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CatalogModel;
 import cloud.hyperfluid.models.ModelCatalogResponse;
+import cloud.hyperfluid.models.ModelCatalogSort;
+import cloud.hyperfluid.models.SortDir;
 
 import okhttp3.HttpUrl;
 
@@ -42,7 +44,7 @@ public final class ModelCatalog {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page: the response body, its items and the way to the next pages
@@ -52,7 +54,7 @@ public final class ModelCatalog {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -64,7 +66,7 @@ public final class ModelCatalog {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -76,7 +78,7 @@ public final class ModelCatalog {
     }
 
     /**
-     * The models this organization may add, cheapest first.
+     * The models this organization may add, cheapest first unless <code>sort</code> asks otherwise.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -128,6 +130,14 @@ public final class ModelCatalog {
         if (value4 != null) {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value4));
         }
+        ModelCatalogSort value5 = options.sort().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value5));
+        }
+        SortDir value6 = options.dir().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value6));
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
@@ -176,7 +186,8 @@ public final class ModelCatalog {
         private WithRawResponse() {}
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page
@@ -187,7 +198,8 @@ public final class ModelCatalog {
         }
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -199,7 +211,8 @@ public final class ModelCatalog {
         }
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -211,7 +224,8 @@ public final class ModelCatalog {
         }
 
         /**
-         * The models this organization may add, cheapest first.
+         * The models this organization may add, cheapest first unless <code>sort</code> asks
+         * otherwise.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

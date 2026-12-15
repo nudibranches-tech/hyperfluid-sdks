@@ -11,8 +11,11 @@ import cloud.hyperfluid.models.DeleteDirectoryResponse;
 import cloud.hyperfluid.models.ListSecretsResponse;
 import cloud.hyperfluid.models.SecretMetadataResponse;
 import cloud.hyperfluid.models.SecretOrigin;
+import cloud.hyperfluid.models.SecretSort;
 import cloud.hyperfluid.models.SecretType;
 import cloud.hyperfluid.models.SecretValueResponse;
+import cloud.hyperfluid.models.SortDir;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.UpdateSecretRequestBody;
 
 import okhttp3.HttpUrl;
@@ -144,6 +147,18 @@ public final class Secrets {
         Long value7 = options.offset().orElse(null);
         if (value7 != null) {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value7));
+        }
+        SecretSort value8 = options.sort().orElse(null);
+        if (value8 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value8));
+        }
+        SortDir value9 = options.dir().orElse(null);
+        if (value9 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value9));
+        }
+        List<String> value10 = options.tags().orElse(null);
+        if (value10 != null) {
+            Utils.addExplodedQueryParameter(url, "tags", value10);
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
@@ -328,6 +343,10 @@ public final class Secrets {
         if (value5 != null) {
             url.addQueryParameter("origin", Utils.serializeQueryParam(value5));
         }
+        List<String> value6 = options.tags().orElse(null);
+        if (value6 != null) {
+            Utils.addExplodedQueryParameter(url, "tags", value6);
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
@@ -379,6 +398,89 @@ public final class Secrets {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
                 .options(requestOptions)
                 .returning(DeleteDirectoryResponse.class);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public TagOptions listTags(final UUID organizationId) {
+        return listTags(organizationId, SecretsListTagsOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public TagOptions listTags(final UUID organizationId, final SecretsListTagsOptions options) {
+        return listTags(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TagOptions listTags(final UUID organizationId, final RequestOptions requestOptions) {
+        return listTags(organizationId, SecretsListTagsOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TagOptions listTags(
+            final UUID organizationId,
+            final SecretsListTagsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListTags(organizationId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<TagOptions> exchangeListTags(
+            final UUID organizationId,
+            final SecretsListTagsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("secrets/tags");
+        String value1 = options.prefix().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("prefix", value1);
+        }
+        SecretType value2 = options.secretType().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("secret_type", Utils.serializeQueryParam(value2));
+        }
+        SecretOrigin value3 = options.origin().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("origin", Utils.serializeQueryParam(value3));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .options(requestOptions)
+                .returning(TagOptions.class);
     }
 
     /**
@@ -771,6 +873,55 @@ public final class Secrets {
             return Secrets.this
                     .exchangeDeleteDirectory(organizationId, prefix, requestOptions)
                     .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listTags(final UUID organizationId) {
+            return listTags(organizationId, SecretsListTagsOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listTags(
+                final UUID organizationId, final SecretsListTagsOptions options) {
+            return listTags(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listTags(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return listTags(organizationId, SecretsListTagsOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listTags(
+                final UUID organizationId,
+                final SecretsListTagsOptions options,
+                final RequestOptions requestOptions) {
+            return Secrets.this.exchangeListTags(organizationId, options, requestOptions).sendRaw();
         }
 
         /**

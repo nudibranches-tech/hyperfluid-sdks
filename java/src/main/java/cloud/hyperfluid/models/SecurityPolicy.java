@@ -204,9 +204,32 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy ALLOWED_IMAGES_ORG_ADDITIONS =
             new SecurityPolicy("allowed_images_org_additions", Value.ALLOWED_IMAGES_ORG_ADDITIONS);
 
+    /** The value {@code "user_pools_open_sign_up"}. */
+    public static final SecurityPolicy USER_POOLS_OPEN_SIGN_UP =
+            new SecurityPolicy("user_pools_open_sign_up", Value.USER_POOLS_OPEN_SIGN_UP);
+
+    /** The value {@code "user_pools_without_mfa"}. */
+    public static final SecurityPolicy USER_POOLS_WITHOUT_MFA =
+            new SecurityPolicy("user_pools_without_mfa", Value.USER_POOLS_WITHOUT_MFA);
+
+    /** The value {@code "user_pools_social_connections"}. */
+    public static final SecurityPolicy USER_POOLS_SOCIAL_CONNECTIONS =
+            new SecurityPolicy(
+                    "user_pools_social_connections", Value.USER_POOLS_SOCIAL_CONNECTIONS);
+
+    /** The value {@code "user_pools_organization_connections"}. */
+    public static final SecurityPolicy USER_POOLS_ORGANIZATION_CONNECTIONS =
+            new SecurityPolicy(
+                    "user_pools_organization_connections",
+                    Value.USER_POOLS_ORGANIZATION_CONNECTIONS);
+
     /** The value {@code "hfctl_device_login"}. */
     public static final SecurityPolicy HFCTL_DEVICE_LOGIN =
             new SecurityPolicy("hfctl_device_login", Value.HFCTL_DEVICE_LOGIN);
+
+    /** The value {@code "airflow_custom_egress"}. */
+    public static final SecurityPolicy AIRFLOW_CUSTOM_EGRESS =
+            new SecurityPolicy("airflow_custom_egress", Value.AIRFLOW_CUSTOM_EGRESS);
 
     private static final Map<String, SecurityPolicy> constants =
             Map.ofEntries(
@@ -259,7 +282,14 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry("log_investigation_agent", LOG_INVESTIGATION_AGENT),
                     Map.entry("allowed_images", ALLOWED_IMAGES),
                     Map.entry("allowed_images_org_additions", ALLOWED_IMAGES_ORG_ADDITIONS),
-                    Map.entry("hfctl_device_login", HFCTL_DEVICE_LOGIN));
+                    Map.entry("user_pools_open_sign_up", USER_POOLS_OPEN_SIGN_UP),
+                    Map.entry("user_pools_without_mfa", USER_POOLS_WITHOUT_MFA),
+                    Map.entry("user_pools_social_connections", USER_POOLS_SOCIAL_CONNECTIONS),
+                    Map.entry(
+                            "user_pools_organization_connections",
+                            USER_POOLS_ORGANIZATION_CONNECTIONS),
+                    Map.entry("hfctl_device_login", HFCTL_DEVICE_LOGIN),
+                    Map.entry("airflow_custom_egress", AIRFLOW_CUSTOM_EGRESS));
 
     private final String value;
     private final Value variant;
@@ -426,8 +456,18 @@ public final class SecurityPolicy implements ToQueryParam {
         ALLOWED_IMAGES,
         /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
         ALLOWED_IMAGES_ORG_ADDITIONS,
+        /** The {@code USER_POOLS_OPEN_SIGN_UP} constant. */
+        USER_POOLS_OPEN_SIGN_UP,
+        /** The {@code USER_POOLS_WITHOUT_MFA} constant. */
+        USER_POOLS_WITHOUT_MFA,
+        /** The {@code USER_POOLS_SOCIAL_CONNECTIONS} constant. */
+        USER_POOLS_SOCIAL_CONNECTIONS,
+        /** The {@code USER_POOLS_ORGANIZATION_CONNECTIONS} constant. */
+        USER_POOLS_ORGANIZATION_CONNECTIONS,
         /** The {@code HFCTL_DEVICE_LOGIN} constant. */
-        HFCTL_DEVICE_LOGIN
+        HFCTL_DEVICE_LOGIN,
+        /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
+        AIRFLOW_CUSTOM_EGRESS
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -512,8 +552,18 @@ public final class SecurityPolicy implements ToQueryParam {
         ALLOWED_IMAGES,
         /** The {@code ALLOWED_IMAGES_ORG_ADDITIONS} constant. */
         ALLOWED_IMAGES_ORG_ADDITIONS,
+        /** The {@code USER_POOLS_OPEN_SIGN_UP} constant. */
+        USER_POOLS_OPEN_SIGN_UP,
+        /** The {@code USER_POOLS_WITHOUT_MFA} constant. */
+        USER_POOLS_WITHOUT_MFA,
+        /** The {@code USER_POOLS_SOCIAL_CONNECTIONS} constant. */
+        USER_POOLS_SOCIAL_CONNECTIONS,
+        /** The {@code USER_POOLS_ORGANIZATION_CONNECTIONS} constant. */
+        USER_POOLS_ORGANIZATION_CONNECTIONS,
         /** The {@code HFCTL_DEVICE_LOGIN} constant. */
         HFCTL_DEVICE_LOGIN,
+        /** The {@code AIRFLOW_CUSTOM_EGRESS} constant. */
+        AIRFLOW_CUSTOM_EGRESS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

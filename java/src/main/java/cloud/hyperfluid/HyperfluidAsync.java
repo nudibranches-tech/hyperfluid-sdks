@@ -154,6 +154,7 @@ import cloud.hyperfluid.api.TokenUsageAsync;
 import cloud.hyperfluid.api.TrinoConnectorsAsync;
 import cloud.hyperfluid.api.UnifiedCatalogAsync;
 import cloud.hyperfluid.api.UserAttributesAsync;
+import cloud.hyperfluid.api.UserPoolsAsync;
 import cloud.hyperfluid.api.VerifySignupRequestAsync;
 import cloud.hyperfluid.api.VirtualDesktopsAsync;
 import cloud.hyperfluid.api.VirtualMachineUsersAsync;
@@ -163,6 +164,7 @@ import cloud.hyperfluid.api.VolumeBackupsAsync;
 import cloud.hyperfluid.api.VolumesAsync;
 import cloud.hyperfluid.api.WorkloadSecurityAsync;
 import cloud.hyperfluid.api.WorkstationTemplatesAsync;
+import cloud.hyperfluid.api.YggdrasilAsync;
 
 /**
  * The Hyperfluid client without blocking: every method returns a {@link
@@ -328,6 +330,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final TrinoConnectorsAsync trinoConnectors;
     private final UnifiedCatalogAsync unifiedCatalog;
     private final UserAttributesAsync userAttributes;
+    private final UserPoolsAsync userPools;
     private final VerifySignupRequestAsync verifySignupRequest;
     private final VirtualDesktopsAsync virtualDesktops;
     private final VirtualMachineUsersAsync virtualMachineUsers;
@@ -337,6 +340,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final VolumesAsync volumes;
     private final WorkloadSecurityAsync workloadSecurity;
     private final WorkstationTemplatesAsync workstationTemplates;
+    private final YggdrasilAsync yggdrasil;
 
     HyperfluidAsync(Hyperfluid sync) {
         this.sync = sync;
@@ -527,6 +531,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.trinoConnectors = new TrinoConnectorsAsync(sync.trinoConnectors());
         this.unifiedCatalog = new UnifiedCatalogAsync(sync.unifiedCatalog());
         this.userAttributes = new UserAttributesAsync(sync.userAttributes());
+        this.userPools = new UserPoolsAsync(sync.userPools());
         this.verifySignupRequest = new VerifySignupRequestAsync(sync.verifySignupRequest());
         this.virtualDesktops = new VirtualDesktopsAsync(sync.virtualDesktops());
         this.virtualMachineUsers = new VirtualMachineUsersAsync(sync.virtualMachineUsers());
@@ -536,6 +541,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.volumes = new VolumesAsync(sync.volumes());
         this.workloadSecurity = new WorkloadSecurityAsync(sync.workloadSecurity());
         this.workstationTemplates = new WorkstationTemplatesAsync(sync.workstationTemplates());
+        this.yggdrasil = new YggdrasilAsync(sync.yggdrasil());
         this.withRawResponse = new WithRawResponse();
     }
 
@@ -1939,6 +1945,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code user_pools} operations.
+     *
+     * @return the operations
+     */
+    public UserPoolsAsync userPools() {
+        return userPools;
+    }
+
+    /**
      * The {@code verify_signup_request} operations.
      *
      * @return the operations
@@ -2017,6 +2032,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public WorkstationTemplatesAsync workstationTemplates() {
         return workstationTemplates;
+    }
+
+    /**
+     * The {@code yggdrasil} operations.
+     *
+     * @return the operations
+     */
+    public YggdrasilAsync yggdrasil() {
+        return yggdrasil;
     }
 
     /** Closes the client shared with {@link #sync()}. */
@@ -3419,6 +3443,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code user_pools} operations.
+         *
+         * @return the operations
+         */
+        public UserPoolsAsync.WithRawResponse userPools() {
+            return userPools.withRawResponse();
+        }
+
+        /**
          * The {@code verify_signup_request} operations.
          *
          * @return the operations
@@ -3497,6 +3530,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public WorkstationTemplatesAsync.WithRawResponse workstationTemplates() {
             return workstationTemplates.withRawResponse();
+        }
+
+        /**
+         * The {@code yggdrasil} operations.
+         *
+         * @return the operations
+         */
+        public YggdrasilAsync.WithRawResponse yggdrasil() {
+            return yggdrasil.withRawResponse();
         }
     }
 }

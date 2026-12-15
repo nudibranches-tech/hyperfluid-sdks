@@ -45,7 +45,9 @@ public final class AccessRequestsAccessDirectChangesAsync {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page, once received
@@ -65,7 +67,9 @@ public final class AccessRequestsAccessDirectChangesAsync {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -83,7 +87,9 @@ public final class AccessRequestsAccessDirectChangesAsync {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -104,7 +110,9 @@ public final class AccessRequestsAccessDirectChangesAsync {
      * attribute write and guardrail removal an organization member or service account made without
      * a request, with the approval rule it stepped around when it handed out access a rule asks two
      * approvers for. What the member wrote (<code>reason</code>, the acknowledgement note) is under
-     * <code>untrusted_text</code>. Addresses are never returned.
+     * <code>untrusted_text</code>. Addresses are never returned. <code>sort</code> and <code>dir
+     * </code> order the changes otherwise; <code>cursor</code> is an offset, so a new order starts
+     * again from the first page.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -202,6 +210,8 @@ public final class AccessRequestsAccessDirectChangesAsync {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page, once received
@@ -222,6 +232,8 @@ public final class AccessRequestsAccessDirectChangesAsync {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -241,6 +253,8 @@ public final class AccessRequestsAccessDirectChangesAsync {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -262,6 +276,8 @@ public final class AccessRequestsAccessDirectChangesAsync {
          * made without a request, with the approval rule it stepped around when it handed out
          * access a rule asks two approvers for. What the member wrote (<code>reason</code>, the
          * acknowledgement note) is under <code>untrusted_text</code>. Addresses are never returned.
+         * <code>sort</code> and <code>dir</code> order the changes otherwise; <code>cursor</code>
+         * is an offset, so a new order starts again from the first page.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

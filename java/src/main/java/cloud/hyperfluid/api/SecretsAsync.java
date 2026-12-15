@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.DeleteDirectoryResponse;
 import cloud.hyperfluid.models.ListSecretsResponse;
 import cloud.hyperfluid.models.SecretMetadataResponse;
 import cloud.hyperfluid.models.SecretValueResponse;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.UpdateSecretRequestBody;
 
 import java.util.List;
@@ -213,6 +214,55 @@ public final class SecretsAsync {
     public CompletableFuture<DeleteDirectoryResponse> deleteDirectory(
             final UUID organizationId, final String prefix, final RequestOptions requestOptions) {
         return sync.exchangeDeleteDirectory(organizationId, prefix, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listTags(final UUID organizationId) {
+        return listTags(organizationId, SecretsListTagsOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listTags(
+            final UUID organizationId, final SecretsListTagsOptions options) {
+        return listTags(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listTags(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listTags(organizationId, SecretsListTagsOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listTags(
+            final UUID organizationId,
+            final SecretsListTagsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListTags(organizationId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -492,6 +542,55 @@ public final class SecretsAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeDeleteDirectory(organizationId, prefix, requestOptions)
                     .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listTags(final UUID organizationId) {
+            return listTags(organizationId, SecretsListTagsOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listTags(
+                final UUID organizationId, final SecretsListTagsOptions options) {
+            return listTags(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listTags(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return listTags(organizationId, SecretsListTagsOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/secrets/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listTags(
+                final UUID organizationId,
+                final SecretsListTagsOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListTags(organizationId, options, requestOptions).sendRawAsync();
         }
 
         /**

@@ -84,6 +84,10 @@ public final class SharedModelResponse {
     @JsonProperty("protocol")
     private ModelProtocol protocol;
 
+    @JsonProperty("quantization")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> quantization = JsonField.missing();
+
     @JsonProperty("reasoning_efforts")
     private List<String> reasoningEfforts;
 
@@ -142,6 +146,7 @@ public final class SharedModelResponse {
         this.name = builder.name;
         this.phase = builder.phase;
         this.protocol = builder.protocol;
+        this.quantization = builder.quantization;
         this.reasoningEfforts = Utils.copyList(builder.reasoningEfforts);
         this.reasoningKind = builder.reasoningKind;
         this.replicas = builder.replicas;
@@ -188,6 +193,7 @@ public final class SharedModelResponse {
         builder.name = name;
         builder.phase = phase;
         builder.protocol = protocol;
+        builder.quantization = quantization;
         builder.reasoningEfforts = Utils.mutableList(reasoningEfforts);
         builder.reasoningKind = reasoningKind;
         builder.replicas = replicas;
@@ -213,7 +219,7 @@ public final class SharedModelResponse {
     }
 
     /**
-     * Flavor-only: the active target's served context window.
+     * Served context window; a flavor carries its active target's.
      *
      * @return the value, empty when unset or null
      */
@@ -364,6 +370,17 @@ public final class SharedModelResponse {
     }
 
     /**
+     * Quantization label of the served weights (<code>FP8</code>, <code>AWQ</code>, <code>Q4_K_M
+     * </code>…); a flavor carries its active target's. <code>null</code> when unknown. <code>
+     * serde(default)</code> for a gateway that predates the field.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> quantization() {
+        return quantization.asOptional();
+    }
+
+    /**
      * Reasoning efforts the serving declares (a flavor carries its active target's); empty = no
      * effort menu. <code>serde(default)</code> for a gateway that predates the field.
      *
@@ -434,7 +451,7 @@ public final class SharedModelResponse {
     }
 
     /**
-     * Flavor-only: whether the active target advertises tool calling.
+     * Whether the model advertises tool calling; a flavor carries its active target's.
      *
      * @return the value, empty when unset or null
      */
@@ -519,6 +536,7 @@ public final class SharedModelResponse {
                 && Objects.equals(name, that.name)
                 && Objects.equals(phase, that.phase)
                 && Objects.equals(protocol, that.protocol)
+                && Objects.equals(quantization, that.quantization)
                 && Objects.equals(reasoningEfforts, that.reasoningEfforts)
                 && Objects.equals(reasoningKind, that.reasoningKind)
                 && Objects.equals(replicas, that.replicas)
@@ -553,6 +571,7 @@ public final class SharedModelResponse {
                 name,
                 phase,
                 protocol,
+                quantization,
                 reasoningEfforts,
                 reasoningKind,
                 replicas,
@@ -601,6 +620,8 @@ public final class SharedModelResponse {
                 + phase
                 + ", protocol="
                 + protocol
+                + ", quantization="
+                + quantization
                 + ", reasoningEfforts="
                 + reasoningEfforts
                 + ", reasoningKind="
@@ -644,6 +665,7 @@ public final class SharedModelResponse {
         private String name;
         private String phase;
         private ModelProtocol protocol;
+        private JsonField<String> quantization = JsonField.missing();
         private List<String> reasoningEfforts;
         private JsonField<ReasoningKind> reasoningKind = JsonField.missing();
         private JsonField<Integer> replicas = JsonField.missing();
@@ -671,7 +693,7 @@ public final class SharedModelResponse {
         }
 
         /**
-         * Flavor-only: the active target's served context window.
+         * Served context window; a flavor carries its active target's.
          *
          * @param contextTokens the value, null to send an explicit {@code null}
          * @return this builder
@@ -868,6 +890,19 @@ public final class SharedModelResponse {
         }
 
         /**
+         * Quantization label of the served weights (<code>FP8</code>, <code>AWQ</code>, <code>
+         * Q4_K_M</code>…); a flavor carries its active target's. <code>null</code> when unknown.
+         * <code>serde(default)</code> for a gateway that predates the field.
+         *
+         * @param quantization the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder quantization(String quantization) {
+            this.quantization = JsonField.ofNullable(quantization);
+            return this;
+        }
+
+        /**
          * Reasoning efforts the serving declares (a flavor carries its active target's); empty = no
          * effort menu. <code>serde(default)</code> for a gateway that predates the field.
          *
@@ -965,7 +1000,7 @@ public final class SharedModelResponse {
         }
 
         /**
-         * Flavor-only: whether the active target advertises tool calling.
+         * Whether the model advertises tool calling; a flavor carries its active target's.
          *
          * @param toolCalling the value, null to send an explicit {@code null}
          * @return this builder

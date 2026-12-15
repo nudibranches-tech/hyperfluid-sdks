@@ -4,6 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateVirtualMachineUserCrdRequestBody;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.VirtualMachineUserResponse;
 import cloud.hyperfluid.models.VirtualMachineUsersPage;
 
@@ -178,6 +179,33 @@ public final class VirtualMachineUsersAsync {
                         vmId,
                         createVirtualMachineUserCrdRequestBody,
                         requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param vmId the {@code vm_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listOrganizationVirtualMachineUsersTags(
+            final UUID organizationId, final UUID vmId) {
+        return listOrganizationVirtualMachineUsersTags(organizationId, vmId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param vmId the {@code vm_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TagOptions> listOrganizationVirtualMachineUsersTags(
+            final UUID organizationId, final UUID vmId, final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationVirtualMachineUsersTags(
+                        organizationId, vmId, requestOptions)
                 .sendAsync();
     }
 
@@ -385,6 +413,34 @@ public final class VirtualMachineUsersAsync {
                             vmId,
                             createVirtualMachineUserCrdRequestBody,
                             requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param vmId the {@code vm_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listOrganizationVirtualMachineUsersTags(
+                final UUID organizationId, final UUID vmId) {
+            return listOrganizationVirtualMachineUsersTags(
+                    organizationId, vmId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param vmId the {@code vm_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TagOptions>> listOrganizationVirtualMachineUsersTags(
+                final UUID organizationId, final UUID vmId, final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationVirtualMachineUsersTags(
+                            organizationId, vmId, requestOptions)
                     .sendRawAsync();
         }
 

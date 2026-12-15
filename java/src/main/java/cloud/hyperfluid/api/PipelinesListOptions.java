@@ -1,7 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.PipelineSort;
 import cloud.hyperfluid.models.PipelineStatusFilter;
+import cloud.hyperfluid.models.SortDir;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -14,6 +16,8 @@ public final class PipelinesListOptions {
     private final String search;
     private final PipelineStatusFilter status;
     private final UUID harborId;
+    private final PipelineSort sort;
+    private final SortDir dir;
 
     private PipelinesListOptions(Builder builder) {
         this.page = builder.page;
@@ -21,6 +25,8 @@ public final class PipelinesListOptions {
         this.search = builder.search;
         this.status = builder.status;
         this.harborId = builder.harborId;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
     }
 
     /**
@@ -53,6 +59,8 @@ public final class PipelinesListOptions {
         builder.search = search;
         builder.status = status;
         builder.harborId = harborId;
+        builder.sort = sort;
+        builder.dir = dir;
         return builder;
     }
 
@@ -104,6 +112,25 @@ public final class PipelinesListOptions {
         return Optional.ofNullable(harborId);
     }
 
+    /**
+     * Column to order by. Absent keeps the default, newest pipeline first (<code>created_at</code>
+     * descending).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<PipelineSort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -117,12 +144,14 @@ public final class PipelinesListOptions {
                 && Objects.equals(limit, that.limit)
                 && Objects.equals(search, that.search)
                 && Objects.equals(status, that.status)
-                && Objects.equals(harborId, that.harborId);
+                && Objects.equals(harborId, that.harborId)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(page, limit, search, status, harborId);
+        return Objects.hash(page, limit, search, status, harborId, sort, dir);
     }
 
     @Override
@@ -138,6 +167,10 @@ public final class PipelinesListOptions {
                 + status
                 + ", harborId="
                 + harborId
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
                 + "}";
     }
 
@@ -148,6 +181,8 @@ public final class PipelinesListOptions {
         private String search;
         private PipelineStatusFilter status;
         private UUID harborId;
+        private PipelineSort sort;
+        private SortDir dir;
 
         private Builder() {}
 
@@ -206,6 +241,29 @@ public final class PipelinesListOptions {
          */
         public Builder harborId(UUID harborId) {
             this.harborId = harborId;
+            return this;
+        }
+
+        /**
+         * Column to order by. Absent keeps the default, newest pipeline first (<code>created_at
+         * </code> descending).
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(PipelineSort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
             return this;
         }
 

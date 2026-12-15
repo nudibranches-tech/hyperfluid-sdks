@@ -10,8 +10,11 @@ import cloud.hyperfluid.models.PatchVirtualMachineCrdRequestBody;
 import cloud.hyperfluid.models.ReleaseRootDiskRequestBody;
 import cloud.hyperfluid.models.ReleaseRootDiskResponse;
 import cloud.hyperfluid.models.RestartVirtualMachineResponse;
+import cloud.hyperfluid.models.SortDir;
+import cloud.hyperfluid.models.TagOptions;
 import cloud.hyperfluid.models.VirtualMachineImageCatalog;
 import cloud.hyperfluid.models.VirtualMachineResponse;
+import cloud.hyperfluid.models.VirtualMachineSort;
 import cloud.hyperfluid.models.VirtualMachinesPage;
 
 import okhttp3.HttpUrl;
@@ -159,6 +162,18 @@ public final class VirtualMachines {
         String value3 = options.search().orElse(null);
         if (value3 != null) {
             url.addQueryParameter("search", value3);
+        }
+        VirtualMachineSort value4 = options.sort().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value4));
+        }
+        SortDir value5 = options.dir().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value5));
+        }
+        List<String> value6 = options.tags().orElse(null);
+        if (value6 != null) {
+            Utils.addExplodedQueryParameter(url, "tags", value6);
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
@@ -338,6 +353,61 @@ public final class VirtualMachines {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returning(VirtualMachineImageCatalog.class);
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public TagOptions listTags(final UUID organizationId, final UUID harborId) {
+        return listTags(organizationId, harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TagOptions listTags(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        return exchangeListTags(organizationId, harborId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<TagOptions> exchangeListTags(
+            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("virtual-machines/tags")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(TagOptions.class);
     }
 
     /**
@@ -916,6 +986,36 @@ public final class VirtualMachines {
                 final RequestOptions requestOptions) {
             return VirtualMachines.this
                     .exchangeRetrieveImageCatalog(organizationId, harborId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listTags(final UUID organizationId, final UUID harborId) {
+            return listTags(organizationId, harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TagOptions> listTags(
+                final UUID organizationId,
+                final UUID harborId,
+                final RequestOptions requestOptions) {
+            return VirtualMachines.this
+                    .exchangeListTags(organizationId, harborId, requestOptions)
                     .sendRaw();
         }
 

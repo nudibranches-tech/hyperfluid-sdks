@@ -8,7 +8,9 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateManagedPostgresqlBackupCrdRequestBody;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupCrdResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupResponse;
+import cloud.hyperfluid.models.ManagedPostgresqlBackupSort;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupsPage;
+import cloud.hyperfluid.models.SortDir;
 
 import okhttp3.HttpUrl;
 
@@ -328,6 +330,14 @@ public final class ManagedPostgresqlBackups {
         Long value2 = options.limit().orElse(null);
         if (value2 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value2));
+        }
+        ManagedPostgresqlBackupSort value3 = options.sort().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value3));
+        }
+        SortDir value4 = options.dir().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")

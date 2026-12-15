@@ -41,6 +41,10 @@ public final class PatchAirflowCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AirflowEgressRequest> egress = JsonField.missing();
 
+    @JsonProperty("egress_generation")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> egressGeneration = JsonField.missing();
+
     @JsonProperty("node_tier")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AirflowNodeTier> nodeTier = JsonField.missing();
@@ -73,6 +77,7 @@ public final class PatchAirflowCrdRequestBody {
         this.config = builder.config.map(Utils::copyMap);
         this.description = builder.description;
         this.egress = builder.egress;
+        this.egressGeneration = builder.egressGeneration;
         this.nodeTier = builder.nodeTier;
         this.runtimeImage = builder.runtimeImage;
         this.sleepMode = builder.sleepMode;
@@ -101,6 +106,7 @@ public final class PatchAirflowCrdRequestBody {
         builder.config = config.map(Utils::mutableMap);
         builder.description = description;
         builder.egress = egress;
+        builder.egressGeneration = egressGeneration;
         builder.nodeTier = nodeTier;
         builder.runtimeImage = runtimeImage;
         builder.sleepMode = sleepMode;
@@ -137,6 +143,20 @@ public final class PatchAirflowCrdRequestBody {
      */
     public Optional<AirflowEgressRequest> egress() {
         return egress.asOptional();
+    }
+
+    /**
+     * The <code>generation</code> of the <code>GET .../crd</code> the egress form was filled from.
+     * With <code>egress</code>, the <code>PATCH</code> is refused with <code>409</code> (<code>
+     * fields:
+     * ["AIRFLOW_EGRESS_CHANGED"]</code>) when the environment's spec changed since, so a stale form
+     * never re-adds what someone else just removed. Ignored without <code>egress</code>; omitted =
+     * no check.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> egressGeneration() {
+        return egressGeneration.asOptional();
     }
 
     /**
@@ -226,6 +246,7 @@ public final class PatchAirflowCrdRequestBody {
         return Objects.equals(config, that.config)
                 && Objects.equals(description, that.description)
                 && Objects.equals(egress, that.egress)
+                && Objects.equals(egressGeneration, that.egressGeneration)
                 && Objects.equals(nodeTier, that.nodeTier)
                 && Objects.equals(runtimeImage, that.runtimeImage)
                 && Objects.equals(sleepMode, that.sleepMode)
@@ -241,6 +262,7 @@ public final class PatchAirflowCrdRequestBody {
                 config,
                 description,
                 egress,
+                egressGeneration,
                 nodeTier,
                 runtimeImage,
                 sleepMode,
@@ -259,6 +281,8 @@ public final class PatchAirflowCrdRequestBody {
                 + description
                 + ", egress="
                 + egress
+                + ", egressGeneration="
+                + egressGeneration
                 + ", nodeTier="
                 + nodeTier
                 + ", runtimeImage="
@@ -281,6 +305,7 @@ public final class PatchAirflowCrdRequestBody {
         private JsonField<Map<String, String>> config = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
         private JsonField<AirflowEgressRequest> egress = JsonField.missing();
+        private JsonField<Long> egressGeneration = JsonField.missing();
         private JsonField<AirflowNodeTier> nodeTier = JsonField.missing();
         private JsonField<String> runtimeImage = JsonField.missing();
         private JsonField<Boolean> sleepMode = JsonField.missing();
@@ -339,6 +364,22 @@ public final class PatchAirflowCrdRequestBody {
          */
         public Builder egress(AirflowEgressRequest egress) {
             this.egress = JsonField.ofNullable(egress);
+            return this;
+        }
+
+        /**
+         * The <code>generation</code> of the <code>GET .../crd</code> the egress form was filled
+         * from. With <code>egress</code>, the <code>PATCH</code> is refused with <code>409</code> (
+         * <code>fields:
+         * ["AIRFLOW_EGRESS_CHANGED"]</code>) when the environment's spec changed since, so a stale
+         * form never re-adds what someone else just removed. Ignored without <code>egress</code>;
+         * omitted = no check.
+         *
+         * @param egressGeneration the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder egressGeneration(Long egressGeneration) {
+            this.egressGeneration = JsonField.ofNullable(egressGeneration);
             return this;
         }
 

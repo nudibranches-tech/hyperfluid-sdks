@@ -1,6 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.DirectAccessChangeSort;
+import cloud.hyperfluid.models.SortDir;
+
 import java.util.Objects;
 import java.util.Optional;
 
@@ -9,11 +12,15 @@ public final class AccessRequestsAccessDirectChangesListOptions {
     private final Boolean acknowledged;
     private final String cursor;
     private final Integer limit;
+    private final DirectAccessChangeSort sort;
+    private final SortDir dir;
 
     private AccessRequestsAccessDirectChangesListOptions(Builder builder) {
         this.acknowledged = builder.acknowledged;
         this.cursor = builder.cursor;
         this.limit = builder.limit;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
     }
 
     /**
@@ -44,6 +51,8 @@ public final class AccessRequestsAccessDirectChangesListOptions {
         builder.acknowledged = acknowledged;
         builder.cursor = cursor;
         builder.limit = limit;
+        builder.sort = sort;
+        builder.dir = dir;
         return builder;
     }
 
@@ -74,6 +83,24 @@ public final class AccessRequestsAccessDirectChangesListOptions {
         return Optional.ofNullable(limit);
     }
 
+    /**
+     * Column to order the changes by. Absent keeps the default, newest first.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<DirectAccessChangeSort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -86,12 +113,14 @@ public final class AccessRequestsAccessDirectChangesListOptions {
                 (AccessRequestsAccessDirectChangesListOptions) o;
         return Objects.equals(acknowledged, that.acknowledged)
                 && Objects.equals(cursor, that.cursor)
-                && Objects.equals(limit, that.limit);
+                && Objects.equals(limit, that.limit)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(acknowledged, cursor, limit);
+        return Objects.hash(acknowledged, cursor, limit, sort, dir);
     }
 
     @Override
@@ -103,6 +132,10 @@ public final class AccessRequestsAccessDirectChangesListOptions {
                 + cursor
                 + ", limit="
                 + limit
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
                 + "}";
     }
 
@@ -111,6 +144,8 @@ public final class AccessRequestsAccessDirectChangesListOptions {
         private Boolean acknowledged;
         private String cursor;
         private Integer limit;
+        private DirectAccessChangeSort sort;
+        private SortDir dir;
 
         private Builder() {}
 
@@ -145,6 +180,28 @@ public final class AccessRequestsAccessDirectChangesListOptions {
          */
         public Builder limit(Integer limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Column to order the changes by. Absent keeps the default, newest first.
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(DirectAccessChangeSort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
             return this;
         }
 

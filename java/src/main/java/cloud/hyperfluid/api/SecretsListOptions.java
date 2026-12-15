@@ -2,8 +2,11 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.models.SecretOrigin;
+import cloud.hyperfluid.models.SecretSort;
 import cloud.hyperfluid.models.SecretType;
+import cloud.hyperfluid.models.SortDir;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -16,6 +19,9 @@ public final class SecretsListOptions {
     private final SecretOrigin origin;
     private final Long limit;
     private final Long offset;
+    private final SecretSort sort;
+    private final SortDir dir;
+    private final List<String> tags;
 
     private SecretsListOptions(Builder builder) {
         this.name = builder.name;
@@ -25,6 +31,9 @@ public final class SecretsListOptions {
         this.origin = builder.origin;
         this.limit = builder.limit;
         this.offset = builder.offset;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
+        this.tags = builder.tags;
     }
 
     /**
@@ -59,6 +68,9 @@ public final class SecretsListOptions {
         builder.origin = origin;
         builder.limit = limit;
         builder.offset = offset;
+        builder.sort = sort;
+        builder.dir = dir;
+        builder.tags = tags;
         return builder;
     }
 
@@ -72,7 +84,8 @@ public final class SecretsListOptions {
     }
 
     /**
-     * The {@code tag} parameter.
+     * One tag to keep, the single-valued form of <code>tags</code>: a secret matches when it
+     * carries this tag or any of <code>tags</code>.
      *
      * @return the value, empty when unset
      */
@@ -128,6 +141,35 @@ public final class SecretsListOptions {
         return Optional.ofNullable(offset);
     }
 
+    /**
+     * Column to order the secrets by. Absent keeps the default, by name. Folders (<code>
+     * common_prefixes</code>) are not sorted by it.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SecretSort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
+    /**
+     * Keep only the rows carrying at least one of these tags. Repeat the parameter for several (
+     * <code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -143,12 +185,15 @@ public final class SecretsListOptions {
                 && Objects.equals(secretType, that.secretType)
                 && Objects.equals(origin, that.origin)
                 && Objects.equals(limit, that.limit)
-                && Objects.equals(offset, that.offset);
+                && Objects.equals(offset, that.offset)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir)
+                && Objects.equals(tags, that.tags);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, tag, prefix, secretType, origin, limit, offset);
+        return Objects.hash(name, tag, prefix, secretType, origin, limit, offset, sort, dir, tags);
     }
 
     @Override
@@ -168,6 +213,12 @@ public final class SecretsListOptions {
                 + limit
                 + ", offset="
                 + offset
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
+                + ", tags="
+                + tags
                 + "}";
     }
 
@@ -180,6 +231,9 @@ public final class SecretsListOptions {
         private SecretOrigin origin;
         private Long limit;
         private Long offset;
+        private SecretSort sort;
+        private SortDir dir;
+        private List<String> tags;
 
         private Builder() {}
 
@@ -195,7 +249,8 @@ public final class SecretsListOptions {
         }
 
         /**
-         * The {@code tag} parameter.
+         * One tag to keep, the single-valued form of <code>tags</code>: a secret matches when it
+         * carries this tag or any of <code>tags</code>.
          *
          * @param tag the value, null to leave it out
          * @return this builder
@@ -260,6 +315,41 @@ public final class SecretsListOptions {
          */
         public Builder offset(Long offset) {
             this.offset = offset;
+            return this;
+        }
+
+        /**
+         * Column to order the secrets by. Absent keeps the default, by name. Folders (<code>
+         * common_prefixes</code>) are not sorted by it.
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(SecretSort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
+            return this;
+        }
+
+        /**
+         * Keep only the rows carrying at least one of these tags. Repeat the parameter for several
+         * (<code>?tags=a&amp;tags=b</code>). Absent, or only empty values: no tag filter.
+         *
+         * @param tags the value, null to leave it out
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = tags;
             return this;
         }
 

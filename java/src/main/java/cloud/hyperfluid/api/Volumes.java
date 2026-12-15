@@ -7,7 +7,9 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateVolumeCrdRequestBody;
 import cloud.hyperfluid.models.PatchVolumeCrdRequestBody;
+import cloud.hyperfluid.models.SortDir;
 import cloud.hyperfluid.models.VolumeResponse;
+import cloud.hyperfluid.models.VolumeSort;
 import cloud.hyperfluid.models.VolumesPage;
 
 import okhttp3.HttpUrl;
@@ -139,6 +141,14 @@ public final class Volumes {
         String value3 = options.search().orElse(null);
         if (value3 != null) {
             url.addQueryParameter("search", value3);
+        }
+        VolumeSort value4 = options.sort().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value4));
+        }
+        SortDir value5 = options.dir().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value5));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")

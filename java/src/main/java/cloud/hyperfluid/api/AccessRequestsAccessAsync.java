@@ -54,13 +54,14 @@ public final class AccessRequestsAccessAsync {
      * The access of the whole organization, by person, with who wrote it.
      *
      * <p>For a holder of <code>grant:read</code>: one line per source of access of each member and
-     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal and
-     * paged by <code>cursor</code>. <code>filter</code> keeps the lines that answer one question;
-     * <code>harbor_id</code> keeps the access that reaches an environment; <code>principal_type
-     * </code> and <code>principal_id</code> keep one principal. <code>counts</code> says how many
-     * lines answer each question over the lines the environment and principal keep, so a screen can
-     * show its tiles without asking five times. A deny is not access and is not listed. Addresses
-     * are never returned.
+     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal (or
+     * by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>, an offset: a new
+     * order starts again from the first page. <code>filter</code> keeps the lines that answer one
+     * question; <code>harbor_id</code> keeps the access that reaches an environment; <code>
+     * principal_type</code> and <code>principal_id</code> keep one principal. <code>counts</code>
+     * says how many lines answer each question over the lines the environment and principal keep,
+     * so a screen can show its tiles without asking five times. A deny is not access and is not
+     * listed. Addresses are never returned.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the page, once received
@@ -77,13 +78,14 @@ public final class AccessRequestsAccessAsync {
      * The access of the whole organization, by person, with who wrote it.
      *
      * <p>For a holder of <code>grant:read</code>: one line per source of access of each member and
-     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal and
-     * paged by <code>cursor</code>. <code>filter</code> keeps the lines that answer one question;
-     * <code>harbor_id</code> keeps the access that reaches an environment; <code>principal_type
-     * </code> and <code>principal_id</code> keep one principal. <code>counts</code> says how many
-     * lines answer each question over the lines the environment and principal keep, so a screen can
-     * show its tiles without asking five times. A deny is not access and is not listed. Addresses
-     * are never returned.
+     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal (or
+     * by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>, an offset: a new
+     * order starts again from the first page. <code>filter</code> keeps the lines that answer one
+     * question; <code>harbor_id</code> keeps the access that reaches an environment; <code>
+     * principal_type</code> and <code>principal_id</code> keep one principal. <code>counts</code>
+     * says how many lines answer each question over the lines the environment and principal keep,
+     * so a screen can show its tiles without asking five times. A deny is not access and is not
+     * listed. Addresses are never returned.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -98,13 +100,14 @@ public final class AccessRequestsAccessAsync {
      * The access of the whole organization, by person, with who wrote it.
      *
      * <p>For a holder of <code>grant:read</code>: one line per source of access of each member and
-     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal and
-     * paged by <code>cursor</code>. <code>filter</code> keeps the lines that answer one question;
-     * <code>harbor_id</code> keeps the access that reaches an environment; <code>principal_type
-     * </code> and <code>principal_id</code> keep one principal. <code>counts</code> says how many
-     * lines answer each question over the lines the environment and principal keep, so a screen can
-     * show its tiles without asking five times. A deny is not access and is not listed. Addresses
-     * are never returned.
+     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal (or
+     * by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>, an offset: a new
+     * order starts again from the first page. <code>filter</code> keeps the lines that answer one
+     * question; <code>harbor_id</code> keeps the access that reaches an environment; <code>
+     * principal_type</code> and <code>principal_id</code> keep one principal. <code>counts</code>
+     * says how many lines answer each question over the lines the environment and principal keep,
+     * so a screen can show its tiles without asking five times. A deny is not access and is not
+     * listed. Addresses are never returned.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -120,13 +123,14 @@ public final class AccessRequestsAccessAsync {
      * The access of the whole organization, by person, with who wrote it.
      *
      * <p>For a holder of <code>grant:read</code>: one line per source of access of each member and
-     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal and
-     * paged by <code>cursor</code>. <code>filter</code> keeps the lines that answer one question;
-     * <code>harbor_id</code> keeps the access that reaches an environment; <code>principal_type
-     * </code> and <code>principal_id</code> keep one principal. <code>counts</code> says how many
-     * lines answer each question over the lines the environment and principal keep, so a screen can
-     * show its tiles without asking five times. A deny is not access and is not listed. Addresses
-     * are never returned.
+     * service account (the lines of <code>me/access</code>, for everyone), sorted by principal (or
+     * by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>, an offset: a new
+     * order starts again from the first page. <code>filter</code> keeps the lines that answer one
+     * question; <code>harbor_id</code> keeps the access that reaches an environment; <code>
+     * principal_type</code> and <code>principal_id</code> keep one principal. <code>counts</code>
+     * says how many lines answer each question over the lines the environment and principal keep,
+     * so a screen can show its tiles without asking five times. A deny is not access and is not
+     * listed. Addresses are never returned.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -220,12 +224,13 @@ public final class AccessRequestsAccessAsync {
          *
          * <p>For a holder of <code>grant:read</code>: one line per source of access of each member
          * and service account (the lines of <code>me/access</code>, for everyone), sorted by
-         * principal and paged by <code>cursor</code>. <code>filter</code> keeps the lines that
-         * answer one question; <code>harbor_id</code> keeps the access that reaches an environment;
-         * <code>principal_type</code> and <code>principal_id</code> keep one principal. <code>
-         * counts</code> says how many lines answer each question over the lines the environment and
-         * principal keep, so a screen can show its tiles without asking five times. A deny is not
-         * access and is not listed. Addresses are never returned.
+         * principal (or by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>
+         * , an offset: a new order starts again from the first page. <code>filter</code> keeps the
+         * lines that answer one question; <code>harbor_id</code> keeps the access that reaches an
+         * environment; <code>principal_type</code> and <code>principal_id</code> keep one
+         * principal. <code>counts</code> says how many lines answer each question over the lines
+         * the environment and principal keep, so a screen can show its tiles without asking five
+         * times. A deny is not access and is not listed. Addresses are never returned.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and page, once received
@@ -243,12 +248,13 @@ public final class AccessRequestsAccessAsync {
          *
          * <p>For a holder of <code>grant:read</code>: one line per source of access of each member
          * and service account (the lines of <code>me/access</code>, for everyone), sorted by
-         * principal and paged by <code>cursor</code>. <code>filter</code> keeps the lines that
-         * answer one question; <code>harbor_id</code> keeps the access that reaches an environment;
-         * <code>principal_type</code> and <code>principal_id</code> keep one principal. <code>
-         * counts</code> says how many lines answer each question over the lines the environment and
-         * principal keep, so a screen can show its tiles without asking five times. A deny is not
-         * access and is not listed. Addresses are never returned.
+         * principal (or by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>
+         * , an offset: a new order starts again from the first page. <code>filter</code> keeps the
+         * lines that answer one question; <code>harbor_id</code> keeps the access that reaches an
+         * environment; <code>principal_type</code> and <code>principal_id</code> keep one
+         * principal. <code>counts</code> says how many lines answer each question over the lines
+         * the environment and principal keep, so a screen can show its tiles without asking five
+         * times. A deny is not access and is not listed. Addresses are never returned.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -266,12 +272,13 @@ public final class AccessRequestsAccessAsync {
          *
          * <p>For a holder of <code>grant:read</code>: one line per source of access of each member
          * and service account (the lines of <code>me/access</code>, for everyone), sorted by
-         * principal and paged by <code>cursor</code>. <code>filter</code> keeps the lines that
-         * answer one question; <code>harbor_id</code> keeps the access that reaches an environment;
-         * <code>principal_type</code> and <code>principal_id</code> keep one principal. <code>
-         * counts</code> says how many lines answer each question over the lines the environment and
-         * principal keep, so a screen can show its tiles without asking five times. A deny is not
-         * access and is not listed. Addresses are never returned.
+         * principal (or by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>
+         * , an offset: a new order starts again from the first page. <code>filter</code> keeps the
+         * lines that answer one question; <code>harbor_id</code> keeps the access that reaches an
+         * environment; <code>principal_type</code> and <code>principal_id</code> keep one
+         * principal. <code>counts</code> says how many lines answer each question over the lines
+         * the environment and principal keep, so a screen can show its tiles without asking five
+         * times. A deny is not access and is not listed. Addresses are never returned.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -290,12 +297,13 @@ public final class AccessRequestsAccessAsync {
          *
          * <p>For a holder of <code>grant:read</code>: one line per source of access of each member
          * and service account (the lines of <code>me/access</code>, for everyone), sorted by
-         * principal and paged by <code>cursor</code>. <code>filter</code> keeps the lines that
-         * answer one question; <code>harbor_id</code> keeps the access that reaches an environment;
-         * <code>principal_type</code> and <code>principal_id</code> keep one principal. <code>
-         * counts</code> says how many lines answer each question over the lines the environment and
-         * principal keep, so a screen can show its tiles without asking five times. A deny is not
-         * access and is not listed. Addresses are never returned.
+         * principal (or by <code>sort</code> and <code>dir</code>) and paged by <code>cursor</code>
+         * , an offset: a new order starts again from the first page. <code>filter</code> keeps the
+         * lines that answer one question; <code>harbor_id</code> keeps the access that reaches an
+         * environment; <code>principal_type</code> and <code>principal_id</code> keep one
+         * principal. <code>counts</code> says how many lines answer each question over the lines
+         * the environment and principal keep, so a screen can show its tiles without asking five
+         * times. A deny is not access and is not listed. Addresses are never returned.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters

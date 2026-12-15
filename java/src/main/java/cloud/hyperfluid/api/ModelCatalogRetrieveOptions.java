@@ -1,6 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.ModelCatalogSort;
+import cloud.hyperfluid.models.SortDir;
+
 import java.util.Objects;
 import java.util.Optional;
 
@@ -10,12 +13,16 @@ public final class ModelCatalogRetrieveOptions {
     private final String vendor;
     private final Long limit;
     private final Long offset;
+    private final ModelCatalogSort sort;
+    private final SortDir dir;
 
     private ModelCatalogRetrieveOptions(Builder builder) {
         this.search = builder.search;
         this.vendor = builder.vendor;
         this.limit = builder.limit;
         this.offset = builder.offset;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
     }
 
     /**
@@ -47,6 +54,8 @@ public final class ModelCatalogRetrieveOptions {
         builder.vendor = vendor;
         builder.limit = limit;
         builder.offset = offset;
+        builder.sort = sort;
+        builder.dir = dir;
         return builder;
     }
 
@@ -86,6 +95,25 @@ public final class ModelCatalogRetrieveOptions {
         return Optional.ofNullable(offset);
     }
 
+    /**
+     * Column to order by. Absent keeps the default, cheapest prompt price first (<code>prompt_price
+     * </code> ascending).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<ModelCatalogSort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -98,12 +126,14 @@ public final class ModelCatalogRetrieveOptions {
         return Objects.equals(search, that.search)
                 && Objects.equals(vendor, that.vendor)
                 && Objects.equals(limit, that.limit)
-                && Objects.equals(offset, that.offset);
+                && Objects.equals(offset, that.offset)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(search, vendor, limit, offset);
+        return Objects.hash(search, vendor, limit, offset, sort, dir);
     }
 
     @Override
@@ -117,6 +147,10 @@ public final class ModelCatalogRetrieveOptions {
                 + limit
                 + ", offset="
                 + offset
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
                 + "}";
     }
 
@@ -126,6 +160,8 @@ public final class ModelCatalogRetrieveOptions {
         private String vendor;
         private Long limit;
         private Long offset;
+        private ModelCatalogSort sort;
+        private SortDir dir;
 
         private Builder() {}
 
@@ -170,6 +206,29 @@ public final class ModelCatalogRetrieveOptions {
          */
         public Builder offset(Long offset) {
             this.offset = offset;
+            return this;
+        }
+
+        /**
+         * Column to order by. Absent keeps the default, cheapest prompt price first (<code>
+         * prompt_price</code> ascending).
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(ModelCatalogSort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
             return this;
         }
 

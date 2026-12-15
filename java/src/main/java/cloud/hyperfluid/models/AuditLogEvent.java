@@ -210,6 +210,7 @@ import java.util.Objects;
             name = "sftp_account_updated"),
     @JsonSubTypes.Type(value = AuditLogEvent.SftpKeyAdded.class, name = "sftp_key_added"),
     @JsonSubTypes.Type(value = AuditLogEvent.SftpKeyRevoked.class, name = "sftp_key_revoked"),
+    @JsonSubTypes.Type(value = AuditLogEvent.YggdrasilProcess.class, name = "yggdrasil_process"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.VirtualDesktopSession.class,
             name = "virtual_desktop_session"),
@@ -1794,6 +1795,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code yggdrasil_process} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isYggdrasilProcess() {
+        return this instanceof YggdrasilProcess;
+    }
+
+    /**
+     * This value as the {@code yggdrasil_process} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final YggdrasilProcess asYggdrasilProcess() {
+        if (this instanceof YggdrasilProcess) {
+            return (YggdrasilProcess) this;
+        }
+        throw new IllegalStateException("not the yggdrasil_process variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code virtual_desktop_session} variant.
      *
      * @return whether it is
@@ -3123,6 +3146,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitSftpKeyRevoked(AuditLogEventSftpKeyRevokedVariant value);
+
+        /**
+         * Visits the {@code yggdrasil_process} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitYggdrasilProcess(AuditLogEventYggdrasilProcessVariant value);
 
         /**
          * Visits the {@code virtual_desktop_session} variant.
@@ -8151,6 +8182,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitSftpKeyRevoked(data);
+        }
+    }
+
+    /** The {@code yggdrasil_process} variant. */
+    @JsonTypeName("yggdrasil_process")
+    public static final class YggdrasilProcess extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventYggdrasilProcessVariant data;
+
+        private YggdrasilProcess() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public YggdrasilProcess(AuditLogEventYggdrasilProcessVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static YggdrasilProcess of(AuditLogEventYggdrasilProcessVariant data) {
+            return new YggdrasilProcess(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "yggdrasil_process";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventYggdrasilProcessVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            YggdrasilProcess that = (YggdrasilProcess) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "YggdrasilProcess{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitYggdrasilProcess(data);
         }
     }
 

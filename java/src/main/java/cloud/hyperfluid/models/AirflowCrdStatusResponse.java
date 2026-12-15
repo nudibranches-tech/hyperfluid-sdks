@@ -38,6 +38,12 @@ public final class AirflowCrdStatusResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> dagBucket = JsonField.missing();
 
+    @JsonProperty("external_egress")
+    private List<ExternalEgressPathResponse> externalEgress;
+
+    @JsonProperty("external_egress_current")
+    private Boolean externalEgressCurrent;
+
     @JsonProperty("message")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> message = JsonField.missing();
@@ -81,6 +87,8 @@ public final class AirflowCrdStatusResponse {
 
     private AirflowCrdStatusResponse(Builder builder) {
         this.dagBucket = builder.dagBucket;
+        this.externalEgress = Utils.copyList(builder.externalEgress);
+        this.externalEgressCurrent = builder.externalEgressCurrent;
         this.message = builder.message;
         this.networkMode = builder.networkMode;
         this.phase = builder.phase;
@@ -111,6 +119,8 @@ public final class AirflowCrdStatusResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.dagBucket = dagBucket;
+        builder.externalEgress = Utils.mutableList(externalEgress);
+        builder.externalEgressCurrent = externalEgressCurrent;
         builder.message = message;
         builder.networkMode = networkMode;
         builder.phase = phase;
@@ -132,6 +142,36 @@ public final class AirflowCrdStatusResponse {
      */
     public Optional<String> dagBucket() {
         return dagBucket.asOptional();
+    }
+
+    /**
+     * The network paths of the environment's custom egress hosts, as the operator last rendered
+     * them (<code>status.externalEgress</code>). Empty when there is none.
+     *
+     * <p>Not <code>required</code> in the schema: a client generated from this spec must still
+     * decode the body of a console that predates the field. Absent means empty.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<ExternalEgressPathResponse>> externalEgress() {
+        return Optional.ofNullable(externalEgress);
+    }
+
+    /**
+     * Whether <code>external_egress</code> was planned from the spec as it is now (C31): <code>
+     * false</code> only for an environment with host entries (in the spec or published) whose
+     * <code>status.externalEgressGeneration</code> is absent or differs from <code>
+     * metadata.generation</code>. While <code>false</code>, every spec entry reads pending, and a
+     * published entry the spec no longer carries may still be open (an operator that does not plan
+     * host entries, or has not yet).
+     *
+     * <p>Not <code>required</code> in the schema, like <code>external_egress</code>; absent means
+     * current.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> externalEgressCurrent() {
+        return Optional.ofNullable(externalEgressCurrent);
     }
 
     /**
@@ -261,6 +301,8 @@ public final class AirflowCrdStatusResponse {
         }
         AirflowCrdStatusResponse that = (AirflowCrdStatusResponse) o;
         return Objects.equals(dagBucket, that.dagBucket)
+                && Objects.equals(externalEgress, that.externalEgress)
+                && Objects.equals(externalEgressCurrent, that.externalEgressCurrent)
                 && Objects.equals(message, that.message)
                 && Objects.equals(networkMode, that.networkMode)
                 && Objects.equals(phase, that.phase)
@@ -278,6 +320,8 @@ public final class AirflowCrdStatusResponse {
     public int hashCode() {
         return Objects.hash(
                 dagBucket,
+                externalEgress,
+                externalEgressCurrent,
                 message,
                 networkMode,
                 phase,
@@ -296,6 +340,10 @@ public final class AirflowCrdStatusResponse {
         return "AirflowCrdStatusResponse{"
                 + "dagBucket="
                 + dagBucket
+                + ", externalEgress="
+                + externalEgress
+                + ", externalEgressCurrent="
+                + externalEgressCurrent
                 + ", message="
                 + message
                 + ", networkMode="
@@ -324,6 +372,8 @@ public final class AirflowCrdStatusResponse {
     /** Builds {@link AirflowCrdStatusResponse}. */
     public static final class Builder {
         private JsonField<String> dagBucket = JsonField.missing();
+        private List<ExternalEgressPathResponse> externalEgress;
+        private Boolean externalEgressCurrent;
         private JsonField<String> message = JsonField.missing();
         private JsonField<String> networkMode = JsonField.missing();
         private String phase;
@@ -346,6 +396,54 @@ public final class AirflowCrdStatusResponse {
          */
         public Builder dagBucket(String dagBucket) {
             this.dagBucket = JsonField.ofNullable(dagBucket);
+            return this;
+        }
+
+        /**
+         * The network paths of the environment's custom egress hosts, as the operator last rendered
+         * them (<code>status.externalEgress</code>). Empty when there is none.
+         *
+         * <p>Not <code>required</code> in the schema: a client generated from this spec must still
+         * decode the body of a console that predates the field. Absent means empty.
+         *
+         * @param externalEgress the value
+         * @return this builder
+         */
+        public Builder externalEgress(List<ExternalEgressPathResponse> externalEgress) {
+            this.externalEgress = Utils.mutableList(externalEgress);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code external_egress}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addExternalEgressItem(ExternalEgressPathResponse item) {
+            if (this.externalEgress == null) {
+                this.externalEgress = new ArrayList<>();
+            }
+            this.externalEgress.add(item);
+            return this;
+        }
+
+        /**
+         * Whether <code>external_egress</code> was planned from the spec as it is now (C31): <code>
+         * false</code> only for an environment with host entries (in the spec or published) whose
+         * <code>status.externalEgressGeneration</code> is absent or differs from <code>
+         * metadata.generation</code>. While <code>false</code>, every spec entry reads pending, and
+         * a published entry the spec no longer carries may still be open (an operator that does not
+         * plan host entries, or has not yet).
+         *
+         * <p>Not <code>required</code> in the schema, like <code>external_egress</code>; absent
+         * means current.
+         *
+         * @param externalEgressCurrent the value
+         * @return this builder
+         */
+        public Builder externalEgressCurrent(Boolean externalEgressCurrent) {
+            this.externalEgressCurrent = externalEgressCurrent;
             return this;
         }
 

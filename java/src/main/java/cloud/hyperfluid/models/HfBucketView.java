@@ -69,6 +69,9 @@ public final class HfBucketView {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> statusMessage = JsonField.missing();
 
+    @JsonProperty("tags")
+    private BucketTagsView tags;
+
     @JsonProperty("zone_id")
     private String zoneId;
 
@@ -97,6 +100,7 @@ public final class HfBucketView {
         this.readyReason = builder.readyReason;
         this.source = builder.source;
         this.statusMessage = builder.statusMessage;
+        this.tags = builder.tags;
         this.zoneId = builder.zoneId;
         this.zoneName = builder.zoneName;
         this.zoneTier = builder.zoneTier;
@@ -131,6 +135,7 @@ public final class HfBucketView {
         builder.readyReason = readyReason;
         builder.source = source;
         builder.statusMessage = statusMessage;
+        builder.tags = tags;
         builder.zoneId = zoneId;
         builder.zoneName = zoneName;
         builder.zoneTier = zoneTier;
@@ -259,6 +264,15 @@ public final class HfBucketView {
     }
 
     /**
+     * The {@code tags} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<BucketTagsView> tags() {
+        return Optional.ofNullable(tags);
+    }
+
+    /**
      * Storage zone the bucket lives in (<code>"default"</code> for the primary).
      *
      * @return the value, never null
@@ -328,6 +342,7 @@ public final class HfBucketView {
                 && Objects.equals(readyReason, that.readyReason)
                 && Objects.equals(source, that.source)
                 && Objects.equals(statusMessage, that.statusMessage)
+                && Objects.equals(tags, that.tags)
                 && Objects.equals(zoneId, that.zoneId)
                 && Objects.equals(zoneName, that.zoneName)
                 && Objects.equals(zoneTier, that.zoneTier)
@@ -349,6 +364,7 @@ public final class HfBucketView {
                 readyReason,
                 source,
                 statusMessage,
+                tags,
                 zoneId,
                 zoneName,
                 zoneTier,
@@ -382,6 +398,8 @@ public final class HfBucketView {
                 + source
                 + ", statusMessage="
                 + statusMessage
+                + ", tags="
+                + tags
                 + ", zoneId="
                 + zoneId
                 + ", zoneName="
@@ -407,6 +425,7 @@ public final class HfBucketView {
         private JsonField<String> readyReason = JsonField.missing();
         private JsonField<ResourceOrigin> source = JsonField.missing();
         private JsonField<String> statusMessage = JsonField.missing();
+        private BucketTagsView tags;
         private String zoneId;
         private JsonField<String> zoneName = JsonField.missing();
         private JsonField<String> zoneTier = JsonField.missing();
@@ -555,6 +574,17 @@ public final class HfBucketView {
          */
         public Builder statusMessage(String statusMessage) {
             this.statusMessage = JsonField.ofNullable(statusMessage);
+            return this;
+        }
+
+        /**
+         * The {@code tags} property.
+         *
+         * @param tags the value
+         * @return this builder
+         */
+        public Builder tags(BucketTagsView tags) {
+            this.tags = tags;
             return this;
         }
 

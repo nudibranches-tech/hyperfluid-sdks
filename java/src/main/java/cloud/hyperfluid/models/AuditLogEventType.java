@@ -301,6 +301,10 @@ public final class AuditLogEventType implements ToQueryParam {
     public static final AuditLogEventType SFTP_KEY_REVOKED =
             new AuditLogEventType("sftp_key_revoked", Value.SFTP_KEY_REVOKED);
 
+    /** The value {@code "yggdrasil_process"}. */
+    public static final AuditLogEventType YGGDRASIL_PROCESS =
+            new AuditLogEventType("yggdrasil_process", Value.YGGDRASIL_PROCESS);
+
     /** The value {@code "virtual_desktop_session"}. */
     public static final AuditLogEventType VIRTUAL_DESKTOP_SESSION =
             new AuditLogEventType("virtual_desktop_session", Value.VIRTUAL_DESKTOP_SESSION);
@@ -529,6 +533,7 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("sftp_account_updated", SFTP_ACCOUNT_UPDATED),
                     Map.entry("sftp_key_added", SFTP_KEY_ADDED),
                     Map.entry("sftp_key_revoked", SFTP_KEY_REVOKED),
+                    Map.entry("yggdrasil_process", YGGDRASIL_PROCESS),
                     Map.entry("virtual_desktop_session", VIRTUAL_DESKTOP_SESSION),
                     Map.entry("access_request_created", ACCESS_REQUEST_CREATED),
                     Map.entry("access_request_approved", ACCESS_REQUEST_APPROVED),
@@ -787,6 +792,8 @@ public final class AuditLogEventType implements ToQueryParam {
         SFTP_KEY_ADDED,
         /** The {@code SFTP_KEY_REVOKED} constant. */
         SFTP_KEY_REVOKED,
+        /** The {@code YGGDRASIL_PROCESS} constant. */
+        YGGDRASIL_PROCESS,
         /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
         VIRTUAL_DESKTOP_SESSION,
         /** The {@code ACCESS_REQUEST_CREATED} constant. */
@@ -991,6 +998,8 @@ public final class AuditLogEventType implements ToQueryParam {
         SFTP_KEY_ADDED,
         /** The {@code SFTP_KEY_REVOKED} constant. */
         SFTP_KEY_REVOKED,
+        /** The {@code YGGDRASIL_PROCESS} constant. */
+        YGGDRASIL_PROCESS,
         /** The {@code VIRTUAL_DESKTOP_SESSION} constant. */
         VIRTUAL_DESKTOP_SESSION,
         /** The {@code ACCESS_REQUEST_CREATED} constant. */

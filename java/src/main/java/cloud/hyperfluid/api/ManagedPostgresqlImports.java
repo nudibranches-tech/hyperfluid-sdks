@@ -10,9 +10,11 @@ import cloud.hyperfluid.models.CompleteManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.CreateManagedPostgresqlImportCrdRequestBody;
 import cloud.hyperfluid.models.ManagedPostgresqlImportCrdResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlImportResponse;
+import cloud.hyperfluid.models.ManagedPostgresqlImportSort;
 import cloud.hyperfluid.models.ManagedPostgresqlImportsPage;
 import cloud.hyperfluid.models.PrepareManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.PrepareManagedPostgresqlImportUploadResponse;
+import cloud.hyperfluid.models.SortDir;
 import cloud.hyperfluid.models.UploadManagedPostgresqlImportResponse;
 import cloud.hyperfluid.streaming.Upload;
 
@@ -334,6 +336,14 @@ public final class ManagedPostgresqlImports {
         Long value2 = options.limit().orElse(null);
         if (value2 != null) {
             url.addQueryParameter("limit", Utils.serializeQueryParam(value2));
+        }
+        ManagedPostgresqlImportSort value3 = options.sort().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value3));
+        }
+        SortDir value4 = options.dir().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")

@@ -1,6 +1,9 @@
 // this file is @generated
 package cloud.hyperfluid.api;
 
+import cloud.hyperfluid.models.ManagedPostgresqlBackupSort;
+import cloud.hyperfluid.models.SortDir;
+
 import java.util.Objects;
 import java.util.Optional;
 
@@ -11,11 +14,15 @@ import java.util.Optional;
 public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions {
     private final Long page;
     private final Long limit;
+    private final ManagedPostgresqlBackupSort sort;
+    private final SortDir dir;
 
     private ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions(
             Builder builder) {
         this.page = builder.page;
         this.limit = builder.limit;
+        this.sort = builder.sort;
+        this.dir = builder.dir;
     }
 
     /**
@@ -45,6 +52,8 @@ public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBack
         Builder builder = new Builder();
         builder.page = page;
         builder.limit = limit;
+        builder.sort = sort;
+        builder.dir = dir;
         return builder;
     }
 
@@ -66,6 +75,25 @@ public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBack
         return Optional.ofNullable(limit);
     }
 
+    /**
+     * Column to order by. Absent keeps the default, newest backup first (<code>created_at</code>
+     * descending).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<ManagedPostgresqlBackupSort> sort() {
+        return Optional.ofNullable(sort);
+    }
+
+    /**
+     * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<SortDir> dir() {
+        return Optional.ofNullable(dir);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -76,12 +104,15 @@ public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBack
         }
         ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions that =
                 (ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions) o;
-        return Objects.equals(page, that.page) && Objects.equals(limit, that.limit);
+        return Objects.equals(page, that.page)
+                && Objects.equals(limit, that.limit)
+                && Objects.equals(sort, that.sort)
+                && Objects.equals(dir, that.dir);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(page, limit);
+        return Objects.hash(page, limit, sort, dir);
     }
 
     @Override
@@ -91,6 +122,10 @@ public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBack
                 + page
                 + ", limit="
                 + limit
+                + ", sort="
+                + sort
+                + ", dir="
+                + dir
                 + "}";
     }
 
@@ -98,6 +133,8 @@ public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBack
     public static final class Builder {
         private Long page;
         private Long limit;
+        private ManagedPostgresqlBackupSort sort;
+        private SortDir dir;
 
         private Builder() {}
 
@@ -120,6 +157,29 @@ public final class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBack
          */
         public Builder limit(Long limit) {
             this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Column to order by. Absent keeps the default, newest backup first (<code>created_at
+         * </code> descending).
+         *
+         * @param sort the value, null to leave it out
+         * @return this builder
+         */
+        public Builder sort(ManagedPostgresqlBackupSort sort) {
+            this.sort = sort;
+            return this;
+        }
+
+        /**
+         * Sort direction; ignored when <code>sort</code> is absent. Defaults to <code>asc</code>.
+         *
+         * @param dir the value, null to leave it out
+         * @return this builder
+         */
+        public Builder dir(SortDir dir) {
+            this.dir = dir;
             return this;
         }
 

@@ -10,8 +10,12 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Values this version of the SDK does not know are kept, and sent back unchanged: {@link #value()}
- * is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on them.
+ * Direction of a list's <code>sort</code> column, sent as the <code>dir</code> query parameter. A
+ * list ignores it when no <code>sort</code> is given.
+ *
+ * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
+ * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
+ * them.
  */
 public final class SortDir implements ToQueryParam {
     /** The value {@code "asc"}. */

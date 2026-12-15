@@ -37,13 +37,29 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<List<String>> args = JsonField.missing();
 
+    @JsonProperty("auth")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AuthSpec> auth = JsonField.missing();
+
     @JsonProperty("autoscaling")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
 
+    @JsonProperty("bucket_refs")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<BucketRefInput>> bucketRefs = JsonField.missing();
+
+    @JsonProperty("clear_auth")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> clearAuth = JsonField.missing();
+
     @JsonProperty("clear_autoscaling")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> clearAutoscaling = JsonField.missing();
+
+    @JsonProperty("clear_cron_job")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> clearCronJob = JsonField.missing();
 
     @JsonProperty("clear_health_check")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -60,6 +76,10 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonProperty("confirm_volume_deletion")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> confirmVolumeDeletion = JsonField.missing();
+
+    @JsonProperty("cron_job")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<CronJobInput> cronJob = JsonField.missing();
 
     @JsonProperty("custom_domains")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -92,6 +112,10 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonProperty("health_check_port")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> healthCheckPort = JsonField.missing();
+
+    @JsonProperty("image_digest")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> imageDigest = JsonField.missing();
 
     @JsonProperty("image_pull_secrets")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -168,12 +192,17 @@ public final class PatchContainerAppCrdRequestBody {
     private PatchContainerAppCrdRequestBody(Builder builder) {
         this.alertOnSyncFailure = builder.alertOnSyncFailure;
         this.args = builder.args.map(Utils::copyList);
+        this.auth = builder.auth;
         this.autoscaling = builder.autoscaling;
+        this.bucketRefs = builder.bucketRefs.map(Utils::copyList);
+        this.clearAuth = builder.clearAuth;
         this.clearAutoscaling = builder.clearAutoscaling;
+        this.clearCronJob = builder.clearCronJob;
         this.clearHealthCheck = builder.clearHealthCheck;
         this.clearMetrics = builder.clearMetrics;
         this.command = builder.command.map(Utils::copyList);
         this.confirmVolumeDeletion = builder.confirmVolumeDeletion;
+        this.cronJob = builder.cronJob;
         this.customDomains = builder.customDomains.map(Utils::copyList);
         this.customResources = builder.customResources;
         this.enabled = builder.enabled;
@@ -182,6 +211,7 @@ public final class PatchContainerAppCrdRequestBody {
         this.fileMounts = builder.fileMounts.map(Utils::copyList);
         this.healthCheckPath = builder.healthCheckPath;
         this.healthCheckPort = builder.healthCheckPort;
+        this.imageDigest = builder.imageDigest;
         this.imagePullSecrets = builder.imagePullSecrets.map(Utils::copyList);
         this.imageRepository = builder.imageRepository;
         this.imageSource = builder.imageSource;
@@ -220,12 +250,17 @@ public final class PatchContainerAppCrdRequestBody {
         Builder builder = new Builder();
         builder.alertOnSyncFailure = alertOnSyncFailure;
         builder.args = args.map(Utils::mutableList);
+        builder.auth = auth;
         builder.autoscaling = autoscaling;
+        builder.bucketRefs = bucketRefs.map(Utils::mutableList);
+        builder.clearAuth = clearAuth;
         builder.clearAutoscaling = clearAutoscaling;
+        builder.clearCronJob = clearCronJob;
         builder.clearHealthCheck = clearHealthCheck;
         builder.clearMetrics = clearMetrics;
         builder.command = command.map(Utils::mutableList);
         builder.confirmVolumeDeletion = confirmVolumeDeletion;
+        builder.cronJob = cronJob;
         builder.customDomains = customDomains.map(Utils::mutableList);
         builder.customResources = customResources;
         builder.enabled = enabled;
@@ -234,6 +269,7 @@ public final class PatchContainerAppCrdRequestBody {
         builder.fileMounts = fileMounts.map(Utils::mutableList);
         builder.healthCheckPath = healthCheckPath;
         builder.healthCheckPort = healthCheckPort;
+        builder.imageDigest = imageDigest;
         builder.imagePullSecrets = imagePullSecrets.map(Utils::mutableList);
         builder.imageRepository = imageRepository;
         builder.imageSource = imageSource;
@@ -276,12 +312,41 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
+     * The {@code auth} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AuthSpec> auth() {
+        return auth.asOptional();
+    }
+
+    /**
      * The {@code autoscaling} property.
      *
      * @return the value, empty when unset or null
      */
     public Optional<AutoscalingSpec> autoscaling() {
         return autoscaling.asOptional();
+    }
+
+    /**
+     * Env vars resolved from a bucket of the organization. PATCH semantics: <code>null</code>
+     * (omit) leaves the bucket-sourced entries alone; an array (empty included) replaces them all.
+     * Admitted like the create's <code>bucket_refs</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<BucketRefInput>> bucketRefs() {
+        return bucketRefs.asOptional();
+    }
+
+    /**
+     * When <code>true</code>, turns sign-in off. Mutually exclusive with <code>auth</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> clearAuth() {
+        return clearAuth.asOptional();
     }
 
     /**
@@ -292,6 +357,17 @@ public final class PatchContainerAppCrdRequestBody {
      */
     public Optional<Boolean> clearAutoscaling() {
         return clearAutoscaling.asOptional();
+    }
+
+    /**
+     * When <code>true</code>, turns a CronJob app back into a Deployment of one replica (the same
+     * body may set <code>replicas</code> and <code>autoscaling</code>), on the resources it had.
+     * Mutually exclusive with <code>cron_job</code>; 400 for an app that is not a CronJob.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> clearCronJob() {
+        return clearCronJob.asOptional();
     }
 
     /**
@@ -337,6 +413,15 @@ public final class PatchContainerAppCrdRequestBody {
      */
     public Optional<Boolean> confirmVolumeDeletion() {
         return confirmVolumeDeletion.asOptional();
+    }
+
+    /**
+     * The {@code cron_job} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<CronJobInput> cronJob() {
+        return cronJob.asOptional();
     }
 
     /**
@@ -418,6 +503,19 @@ public final class PatchContainerAppCrdRequestBody {
      */
     public Optional<Integer> healthCheckPort() {
         return healthCheckPort.asOptional();
+    }
+
+    /**
+     * Pins the literal image to this content digest (<code>sha256:&lt;64 lowercase
+     * hex&gt;</code>): the pod runs <code>repository:tag&#64;digest</code>. Sent with a new <code>
+     * image_repository</code> or <code>image_tag</code>, it pins the new image; a new image sent
+     * without it drops the old pin. Omit to leave the digest as the rest of the patch leaves it.
+     * Refused with 409 while a Git source is attached.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> imageDigest() {
+        return imageDigest.asOptional();
     }
 
     /**
@@ -631,12 +729,17 @@ public final class PatchContainerAppCrdRequestBody {
         PatchContainerAppCrdRequestBody that = (PatchContainerAppCrdRequestBody) o;
         return Objects.equals(alertOnSyncFailure, that.alertOnSyncFailure)
                 && Objects.equals(args, that.args)
+                && Objects.equals(auth, that.auth)
                 && Objects.equals(autoscaling, that.autoscaling)
+                && Objects.equals(bucketRefs, that.bucketRefs)
+                && Objects.equals(clearAuth, that.clearAuth)
                 && Objects.equals(clearAutoscaling, that.clearAutoscaling)
+                && Objects.equals(clearCronJob, that.clearCronJob)
                 && Objects.equals(clearHealthCheck, that.clearHealthCheck)
                 && Objects.equals(clearMetrics, that.clearMetrics)
                 && Objects.equals(command, that.command)
                 && Objects.equals(confirmVolumeDeletion, that.confirmVolumeDeletion)
+                && Objects.equals(cronJob, that.cronJob)
                 && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(customResources, that.customResources)
                 && Objects.equals(enabled, that.enabled)
@@ -645,6 +748,7 @@ public final class PatchContainerAppCrdRequestBody {
                 && Objects.equals(fileMounts, that.fileMounts)
                 && Objects.equals(healthCheckPath, that.healthCheckPath)
                 && Objects.equals(healthCheckPort, that.healthCheckPort)
+                && Objects.equals(imageDigest, that.imageDigest)
                 && Objects.equals(imagePullSecrets, that.imagePullSecrets)
                 && Objects.equals(imageRepository, that.imageRepository)
                 && Objects.equals(imageSource, that.imageSource)
@@ -670,12 +774,17 @@ public final class PatchContainerAppCrdRequestBody {
         return Objects.hash(
                 alertOnSyncFailure,
                 args,
+                auth,
                 autoscaling,
+                bucketRefs,
+                clearAuth,
                 clearAutoscaling,
+                clearCronJob,
                 clearHealthCheck,
                 clearMetrics,
                 command,
                 confirmVolumeDeletion,
+                cronJob,
                 customDomains,
                 customResources,
                 enabled,
@@ -684,6 +793,7 @@ public final class PatchContainerAppCrdRequestBody {
                 fileMounts,
                 healthCheckPath,
                 healthCheckPort,
+                imageDigest,
                 imagePullSecrets,
                 imageRepository,
                 imageSource,
@@ -711,10 +821,18 @@ public final class PatchContainerAppCrdRequestBody {
                 + alertOnSyncFailure
                 + ", args="
                 + args
+                + ", auth="
+                + auth
                 + ", autoscaling="
                 + autoscaling
+                + ", bucketRefs="
+                + bucketRefs
+                + ", clearAuth="
+                + clearAuth
                 + ", clearAutoscaling="
                 + clearAutoscaling
+                + ", clearCronJob="
+                + clearCronJob
                 + ", clearHealthCheck="
                 + clearHealthCheck
                 + ", clearMetrics="
@@ -723,6 +841,8 @@ public final class PatchContainerAppCrdRequestBody {
                 + command
                 + ", confirmVolumeDeletion="
                 + confirmVolumeDeletion
+                + ", cronJob="
+                + cronJob
                 + ", customDomains="
                 + customDomains
                 + ", customResources="
@@ -739,6 +859,8 @@ public final class PatchContainerAppCrdRequestBody {
                 + healthCheckPath
                 + ", healthCheckPort="
                 + healthCheckPort
+                + ", imageDigest="
+                + imageDigest
                 + ", imagePullSecrets="
                 + imagePullSecrets
                 + ", imageRepository="
@@ -782,12 +904,17 @@ public final class PatchContainerAppCrdRequestBody {
     public static final class Builder {
         private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
         private JsonField<List<String>> args = JsonField.missing();
+        private JsonField<AuthSpec> auth = JsonField.missing();
         private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+        private JsonField<List<BucketRefInput>> bucketRefs = JsonField.missing();
+        private JsonField<Boolean> clearAuth = JsonField.missing();
         private JsonField<Boolean> clearAutoscaling = JsonField.missing();
+        private JsonField<Boolean> clearCronJob = JsonField.missing();
         private JsonField<Boolean> clearHealthCheck = JsonField.missing();
         private JsonField<Boolean> clearMetrics = JsonField.missing();
         private JsonField<List<String>> command = JsonField.missing();
         private JsonField<Boolean> confirmVolumeDeletion = JsonField.missing();
+        private JsonField<CronJobInput> cronJob = JsonField.missing();
         private JsonField<List<CustomDomainInput>> customDomains = JsonField.missing();
         private JsonField<CustomResourceInput> customResources = JsonField.missing();
         private JsonField<Boolean> enabled = JsonField.missing();
@@ -796,6 +923,7 @@ public final class PatchContainerAppCrdRequestBody {
         private JsonField<List<FileMountInput>> fileMounts = JsonField.missing();
         private JsonField<String> healthCheckPath = JsonField.missing();
         private JsonField<Integer> healthCheckPort = JsonField.missing();
+        private JsonField<String> imageDigest = JsonField.missing();
         private JsonField<List<String>> imagePullSecrets = JsonField.missing();
         private JsonField<String> imageRepository = JsonField.missing();
         private JsonField<ImageSource> imageSource = JsonField.missing();
@@ -859,6 +987,17 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
+         * The {@code auth} property.
+         *
+         * @param auth the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder auth(AuthSpec auth) {
+            this.auth = JsonField.ofNullable(auth);
+            return this;
+        }
+
+        /**
          * The {@code autoscaling} property.
          *
          * @param autoscaling the value, null to send an explicit {@code null}
@@ -866,6 +1005,46 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder autoscaling(AutoscalingSpec autoscaling) {
             this.autoscaling = JsonField.ofNullable(autoscaling);
+            return this;
+        }
+
+        /**
+         * Env vars resolved from a bucket of the organization. PATCH semantics: <code>null</code>
+         * (omit) leaves the bucket-sourced entries alone; an array (empty included) replaces them
+         * all. Admitted like the create's <code>bucket_refs</code>.
+         *
+         * @param bucketRefs the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bucketRefs(List<BucketRefInput> bucketRefs) {
+            this.bucketRefs = JsonField.ofNullable(Utils.mutableList(bucketRefs));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code bucket_refs}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addBucketRefsItem(BucketRefInput item) {
+            List<BucketRefInput> items = this.bucketRefs.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.bucketRefs = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * When <code>true</code>, turns sign-in off. Mutually exclusive with <code>auth</code>.
+         *
+         * @param clearAuth the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder clearAuth(Boolean clearAuth) {
+            this.clearAuth = JsonField.ofNullable(clearAuth);
             return this;
         }
 
@@ -878,6 +1057,20 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder clearAutoscaling(Boolean clearAutoscaling) {
             this.clearAutoscaling = JsonField.ofNullable(clearAutoscaling);
+            return this;
+        }
+
+        /**
+         * When <code>true</code>, turns a CronJob app back into a Deployment of one replica (the
+         * same body may set <code>replicas</code> and <code>autoscaling</code>), on the resources
+         * it had. Mutually exclusive with <code>cron_job</code>; 400 for an app that is not a
+         * CronJob.
+         *
+         * @param clearCronJob the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder clearCronJob(Boolean clearCronJob) {
+            this.clearCronJob = JsonField.ofNullable(clearCronJob);
             return this;
         }
 
@@ -948,6 +1141,17 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder confirmVolumeDeletion(Boolean confirmVolumeDeletion) {
             this.confirmVolumeDeletion = JsonField.ofNullable(confirmVolumeDeletion);
+            return this;
+        }
+
+        /**
+         * The {@code cron_job} property.
+         *
+         * @param cronJob the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cronJob(CronJobInput cronJob) {
+            this.cronJob = JsonField.ofNullable(cronJob);
             return this;
         }
 
@@ -1094,6 +1298,21 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder healthCheckPort(Integer healthCheckPort) {
             this.healthCheckPort = JsonField.ofNullable(healthCheckPort);
+            return this;
+        }
+
+        /**
+         * Pins the literal image to this content digest (<code>sha256:&lt;64 lowercase
+         * hex&gt;</code>): the pod runs <code>repository:tag&#64;digest</code>. Sent with a new
+         * <code>image_repository</code> or <code>image_tag</code>, it pins the new image; a new
+         * image sent without it drops the old pin. Omit to leave the digest as the rest of the
+         * patch leaves it. Refused with 409 while a Git source is attached.
+         *
+         * @param imageDigest the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageDigest(String imageDigest) {
+            this.imageDigest = JsonField.ofNullable(imageDigest);
             return this;
         }
 
