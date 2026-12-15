@@ -9,18 +9,30 @@ import (
 	"github.com/google/uuid"
 )
 
+// CodeProfilesListOptions carries the optional query and header parameters of
+// [CodeProfiles.List]. Leave a field nil to omit it.
+type CodeProfilesListOptions struct {
+	// Also list the profiles a platform feature keeps in sync itself
+	// (`managed_by`); they stay out of the list, and so of the profile
+	// pickers, otherwise.
+	IncludeManaged *bool
+}
+
 // CodeProfiles groups the code profiles operations of the Hyperfluid API.
 type CodeProfiles struct {
 	client *Client
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles.
-func (a *CodeProfiles) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]CodeProfileResponse, error) {
+func (a *CodeProfiles) List(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, options *CodeProfilesListOptions, opts ...RequestOption) ([]CodeProfileResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.IncludeManaged != nil {
+		req.SetQueryParam("include_managed", formatBool(*options.IncludeManaged))
 	}
 	var out []CodeProfileResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -74,6 +86,7 @@ func (a *CodeProfiles) Update(ctx context.Context, organizationID uuid.UUID, har
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(upsertCodeProfileRequest)
 	var out CodeProfileResponse
@@ -92,6 +105,7 @@ func (a *CodeProfiles) Delete(ctx context.Context, organizationID uuid.UUID, har
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }

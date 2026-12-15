@@ -20,9 +20,9 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * The preset of a catalog, its AI model, its run limits and the forge organization that holds its
- * repositories. The catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it
- * is the route's, never a setting.
+ * The preset of a catalog, its AI model, its run limits, whether its Builder splits work across
+ * parallel agents, and the forge organization that holds its repositories. The catalog's harbor is
+ * the one whose forge and registry it uses (ADR-0060 D12): it is the route's, never a setting.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -41,6 +41,10 @@ public final class CatalogSettings {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<AiModel> model = JsonField.missing();
 
+    @JsonProperty("parallel_workers")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> parallelWorkers = JsonField.missing();
+
     @JsonProperty("preset")
     private Preset preset;
 
@@ -55,6 +59,7 @@ public final class CatalogSettings {
     private CatalogSettings(Builder builder) {
         this.forgeOrg = builder.forgeOrg;
         this.model = builder.model;
+        this.parallelWorkers = builder.parallelWorkers;
         this.preset = builder.preset;
         this.runLimits = builder.runLimits;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -78,6 +83,7 @@ public final class CatalogSettings {
         Builder builder = new Builder();
         builder.forgeOrg = forgeOrg;
         builder.model = model;
+        builder.parallelWorkers = parallelWorkers;
         builder.preset = preset;
         builder.runLimits = runLimits;
         builder.additionalProperties.putAll(additionalProperties);
@@ -100,6 +106,18 @@ public final class CatalogSettings {
      */
     public Optional<AiModel> model() {
         return model.asOptional();
+    }
+
+    /**
+     * Whether the Builder may split its work across parallel worker sub-agents. Absent until the
+     * catalog sets it, which is off: a model served one request at a time only queues them. Stored
+     * as NULL when unset and resolved ([<code>CatalogSettings::parallel_workers</code>]) when a run
+     * starts.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> parallelWorkers() {
+        return parallelWorkers.asOptional();
     }
 
     /**
@@ -150,6 +168,7 @@ public final class CatalogSettings {
         CatalogSettings that = (CatalogSettings) o;
         return Objects.equals(forgeOrg, that.forgeOrg)
                 && Objects.equals(model, that.model)
+                && Objects.equals(parallelWorkers, that.parallelWorkers)
                 && Objects.equals(preset, that.preset)
                 && Objects.equals(runLimits, that.runLimits)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -157,7 +176,8 @@ public final class CatalogSettings {
 
     @Override
     public int hashCode() {
-        return Objects.hash(forgeOrg, model, preset, runLimits, additionalProperties);
+        return Objects.hash(
+                forgeOrg, model, parallelWorkers, preset, runLimits, additionalProperties);
     }
 
     @Override
@@ -167,6 +187,8 @@ public final class CatalogSettings {
                 + forgeOrg
                 + ", model="
                 + model
+                + ", parallelWorkers="
+                + parallelWorkers
                 + ", preset="
                 + preset
                 + ", runLimits="
@@ -180,6 +202,7 @@ public final class CatalogSettings {
     public static final class Builder {
         private JsonField<String> forgeOrg = JsonField.missing();
         private JsonField<AiModel> model = JsonField.missing();
+        private JsonField<Boolean> parallelWorkers = JsonField.missing();
         private Preset preset;
         private JsonField<RunLimits> runLimits = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -205,6 +228,20 @@ public final class CatalogSettings {
          */
         public Builder model(AiModel model) {
             this.model = JsonField.ofNullable(model);
+            return this;
+        }
+
+        /**
+         * Whether the Builder may split its work across parallel worker sub-agents. Absent until
+         * the catalog sets it, which is off: a model served one request at a time only queues them.
+         * Stored as NULL when unset and resolved ([<code>CatalogSettings::parallel_workers</code>])
+         * when a run starts.
+         *
+         * @param parallelWorkers the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder parallelWorkers(Boolean parallelWorkers) {
+            this.parallelWorkers = JsonField.ofNullable(parallelWorkers);
             return this;
         }
 

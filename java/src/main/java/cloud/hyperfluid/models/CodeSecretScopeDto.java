@@ -21,8 +21,15 @@ public final class CodeSecretScopeDto implements ToQueryParam {
     /** The value {@code "owner"}. */
     public static final CodeSecretScopeDto OWNER = new CodeSecretScopeDto("owner", Value.OWNER);
 
+    /** The value {@code "console"}. */
+    public static final CodeSecretScopeDto CONSOLE =
+            new CodeSecretScopeDto("console", Value.CONSOLE);
+
     private static final Map<String, CodeSecretScopeDto> constants =
-            Map.ofEntries(Map.entry("organization", ORGANIZATION), Map.entry("owner", OWNER));
+            Map.ofEntries(
+                    Map.entry("organization", ORGANIZATION),
+                    Map.entry("owner", OWNER),
+                    Map.entry("console", CONSOLE));
 
     private final String value;
     private final Value variant;
@@ -113,7 +120,9 @@ public final class CodeSecretScopeDto implements ToQueryParam {
         /** The {@code ORGANIZATION} constant. */
         ORGANIZATION,
         /** The {@code OWNER} constant. */
-        OWNER
+        OWNER,
+        /** The {@code CONSOLE} constant. */
+        CONSOLE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -122,6 +131,8 @@ public final class CodeSecretScopeDto implements ToQueryParam {
         ORGANIZATION,
         /** The {@code OWNER} constant. */
         OWNER,
+        /** The {@code CONSOLE} constant. */
+        CONSOLE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

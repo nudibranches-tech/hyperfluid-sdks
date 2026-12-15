@@ -14,6 +14,8 @@ class RunErrorCode(StrEnum):
     TIMEOUT = "timeout"
     NO_PUSH = "no_push"
     MODEL_AUTH_FAILED = "model_auth_failed"
+    BUILDER_REPLACED = "builder_replaced"
+    MODEL_PROVIDER_UNSUPPORTED = "model_provider_unsupported"
 
 
 RunErrorCodeLiteral: t.TypeAlias = t.Literal[
@@ -24,5 +26,7 @@ RunErrorCodeLiteral: t.TypeAlias = t.Literal[
     "timeout",
     "no_push",
     "model_auth_failed",
+    "builder_replaced",
+    "model_provider_unsupported",
 ]
 """The values of :class:`RunErrorCode`, which arguments take as plain strings too."""

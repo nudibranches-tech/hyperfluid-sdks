@@ -17,8 +17,11 @@ public readonly partial record struct CodeSecretScopeDto(string Value) : IString
     /// <summary><c>owner</c></summary>
     public static CodeSecretScopeDto Owner { get; } = new("owner");
 
+    /// <summary><c>console</c></summary>
+    public static CodeSecretScopeDto Console { get; } = new("console");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "organization" or "owner";
+    public bool IsKnown => Value is "organization" or "owner" or "console";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -28,6 +31,9 @@ public readonly partial record struct CodeSecretScopeDto(string Value) : IString
 
         /// <summary><c>owner</c></summary>
         public const string Owner = "owner";
+
+        /// <summary><c>console</c></summary>
+        public const string Console = "console";
     }
 
     static CodeSecretScopeDto IStringEnum<CodeSecretScopeDto>.FromValue(string value) => new(value);

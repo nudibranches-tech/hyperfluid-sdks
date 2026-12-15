@@ -78,6 +78,7 @@ const (
 	AuditLogEventTypeSftpKeyRevoked                     AuditLogEventType = "sftp_key_revoked"
 	AuditLogEventTypeYggdrasilProcess                   AuditLogEventType = "yggdrasil_process"
 	AuditLogEventTypeVirtualDesktopSession              AuditLogEventType = "virtual_desktop_session"
+	AuditLogEventTypeVirtualDesktopTransport            AuditLogEventType = "virtual_desktop_transport"
 	AuditLogEventTypeAccessRequestCreated               AuditLogEventType = "access_request_created"
 	AuditLogEventTypeAccessRequestApproved              AuditLogEventType = "access_request_approved"
 	AuditLogEventTypeAccessRequestApprovalInvalidated   AuditLogEventType = "access_request_approval_invalidated"
@@ -183,6 +184,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeSftpKeyRevoked,
 	AuditLogEventTypeYggdrasilProcess,
 	AuditLogEventTypeVirtualDesktopSession,
+	AuditLogEventTypeVirtualDesktopTransport,
 	AuditLogEventTypeAccessRequestCreated,
 	AuditLogEventTypeAccessRequestApproved,
 	AuditLogEventTypeAccessRequestApprovalInvalidated,

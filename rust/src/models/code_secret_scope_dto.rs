@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum CodeSecretScopeDto {
     Organization,
     Owner,
+    Console,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -19,6 +20,7 @@ impl CodeSecretScopeDto {
         match self {
             Self::Organization => "organization",
             Self::Owner => "owner",
+            Self::Console => "console",
             Self::Unknown(value) => value,
         }
     }
@@ -29,6 +31,7 @@ impl From<&str> for CodeSecretScopeDto {
         match value {
             "organization" => Self::Organization,
             "owner" => Self::Owner,
+            "console" => Self::Console,
             other => Self::Unknown(other.to_owned()),
         }
     }

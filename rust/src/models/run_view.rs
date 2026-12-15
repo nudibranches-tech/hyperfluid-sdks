@@ -12,6 +12,12 @@ pub struct RunView {
 
     pub change_id: uuid::Uuid,
 
+    /// The Hyperfluid Code session the Builder works in (its id is the run's own): every member of
+    /// the environment who may read Code sessions watches it live, and the run's owner, who owns
+    /// it, may steer it. Absent before the session starts and once it was deleted; the transcript
+    /// of a finished run is its stored snapshot (`GET …/runs/{id}/transcript`).
+    pub code_session_id: Option<uuid::Uuid>,
+
     pub commits: Option<RunCommits>,
 
     /// What the run cost, in millionths of a US dollar, when the provider says.
@@ -42,6 +48,9 @@ pub struct RunView {
     /// The person's Spec edits the agent rebased over before it pushed.
     pub rebased_over: i32,
 
+    /// The agent's conversation in that session (opencode's id), while the run is active.
+    pub session_id: Option<String>,
+
     pub stage: Option<RunStage>,
 
     /// When the current stage began: the elapsed time of the stage.
@@ -66,8 +75,8 @@ pub struct RunView {
 
     pub transcript: Option<TranscriptMeta>,
 
-    /// The run's workstation waits for room in this environment: what the scheduler says, in a
-    /// few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
+    /// The run waits for room in this environment: what the scheduler or the owner's cap says, in
+    /// a few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
     pub waiting: Option<String>,
 
     /// Since when it waits for room.
@@ -97,6 +106,7 @@ impl RunView {
         Self {
             attempt,
             change_id,
+            code_session_id: None,
             commits: None,
             cost_micros: None,
             created_at,
@@ -109,6 +119,7 @@ impl RunView {
             nothing_to_change,
             owner_id,
             rebased_over,
+            session_id: None,
             stage: None,
             stage_since: None,
             started_at: None,
@@ -131,58 +142,62 @@ impl crate::models::codec::Decode for RunView {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("attempt")?;
         let field_1 = fields.required("change_id")?;
-        let field_2 = fields.optional("commits")?;
-        let field_3 = fields.optional("cost_micros")?;
-        let field_4 = fields.required("created_at")?;
-        let field_5 = fields.optional("error")?;
-        let field_6 = fields.optional("eta_seconds")?;
-        let field_7 = fields.optional("finished_at")?;
-        let field_8 = fields.required("id")?;
-        let field_9 = fields.optional("model")?;
-        let field_10 = fields.optional("note")?;
-        let field_11 = fields.required("nothing_to_change")?;
-        let field_12 = fields.required("owner_id")?;
-        let field_13 = fields.required("rebased_over")?;
-        let field_14 = fields.optional("stage")?;
-        let field_15 = fields.optional("stage_since")?;
-        let field_16 = fields.optional("started_at")?;
-        let field_17 = fields.required("status")?;
-        let field_18 = fields.required("steps")?;
-        let field_19 = fields.optional("summary")?;
-        let field_20 = fields.required("task_keys")?;
-        let field_21 = fields.required("tokens_in")?;
-        let field_22 = fields.required("tokens_out")?;
-        let field_23 = fields.optional("transcript")?;
-        let field_24 = fields.optional("waiting")?;
-        let field_25 = fields.optional("waiting_since")?;
+        let field_2 = fields.optional("code_session_id")?;
+        let field_3 = fields.optional("commits")?;
+        let field_4 = fields.optional("cost_micros")?;
+        let field_5 = fields.required("created_at")?;
+        let field_6 = fields.optional("error")?;
+        let field_7 = fields.optional("eta_seconds")?;
+        let field_8 = fields.optional("finished_at")?;
+        let field_9 = fields.required("id")?;
+        let field_10 = fields.optional("model")?;
+        let field_11 = fields.optional("note")?;
+        let field_12 = fields.required("nothing_to_change")?;
+        let field_13 = fields.required("owner_id")?;
+        let field_14 = fields.required("rebased_over")?;
+        let field_15 = fields.optional("session_id")?;
+        let field_16 = fields.optional("stage")?;
+        let field_17 = fields.optional("stage_since")?;
+        let field_18 = fields.optional("started_at")?;
+        let field_19 = fields.required("status")?;
+        let field_20 = fields.required("steps")?;
+        let field_21 = fields.optional("summary")?;
+        let field_22 = fields.required("task_keys")?;
+        let field_23 = fields.required("tokens_in")?;
+        let field_24 = fields.required("tokens_out")?;
+        let field_25 = fields.optional("transcript")?;
+        let field_26 = fields.optional("waiting")?;
+        let field_27 = fields.optional("waiting_since")?;
         let rest = fields.rest()?;
         Ok(Self {
             attempt: field_0,
             change_id: field_1,
-            commits: field_2,
-            cost_micros: field_3,
-            created_at: field_4,
-            error: field_5,
-            eta_seconds: field_6,
-            finished_at: field_7,
-            id: field_8,
-            model: field_9,
-            note: field_10,
-            nothing_to_change: field_11,
-            owner_id: field_12,
-            rebased_over: field_13,
-            stage: field_14,
-            stage_since: field_15,
-            started_at: field_16,
-            status: field_17,
-            steps: field_18,
-            summary: field_19,
-            task_keys: field_20,
-            tokens_in: field_21,
-            tokens_out: field_22,
-            transcript: field_23,
-            waiting: field_24,
-            waiting_since: field_25,
+            code_session_id: field_2,
+            commits: field_3,
+            cost_micros: field_4,
+            created_at: field_5,
+            error: field_6,
+            eta_seconds: field_7,
+            finished_at: field_8,
+            id: field_9,
+            model: field_10,
+            note: field_11,
+            nothing_to_change: field_12,
+            owner_id: field_13,
+            rebased_over: field_14,
+            session_id: field_15,
+            stage: field_16,
+            stage_since: field_17,
+            started_at: field_18,
+            status: field_19,
+            steps: field_20,
+            summary: field_21,
+            task_keys: field_22,
+            tokens_in: field_23,
+            tokens_out: field_24,
+            transcript: field_25,
+            waiting: field_26,
+            waiting_since: field_27,
             extra: rest,
         })
     }
@@ -195,6 +210,7 @@ impl crate::models::codec::Encode for RunView {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("attempt", &self.attempt)?;
         out.put("change_id", &self.change_id)?;
+        crate::models::codec::put_some(out, "code_session_id", &self.code_session_id)?;
         crate::models::codec::put_some(out, "commits", &self.commits)?;
         crate::models::codec::put_some(out, "cost_micros", &self.cost_micros)?;
         out.put("created_at", &self.created_at)?;
@@ -207,6 +223,7 @@ impl crate::models::codec::Encode for RunView {
         out.put("nothing_to_change", &self.nothing_to_change)?;
         out.put("owner_id", &self.owner_id)?;
         out.put("rebased_over", &self.rebased_over)?;
+        crate::models::codec::put_some(out, "session_id", &self.session_id)?;
         crate::models::codec::put_some(out, "stage", &self.stage)?;
         crate::models::codec::put_some(out, "stage_since", &self.stage_since)?;
         crate::models::codec::put_some(out, "started_at", &self.started_at)?;

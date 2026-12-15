@@ -1,6 +1,7 @@
 // This file is @generated
 package cloud.hyperfluid.models;
 
+import cloud.hyperfluid.internal.JsonField;
 import cloud.hyperfluid.internal.Utils;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
@@ -17,9 +18,10 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
- * What <code>RunView.transcript</code> says of the kept transcript, without its parts.
+ * What <code>RunView.transcript</code> says of the kept transcript, without its messages.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -39,8 +41,15 @@ public final class TranscriptMeta {
     @JsonProperty("kept_at")
     private OffsetDateTime keptAt;
 
+    @JsonProperty("note")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> note = JsonField.missing();
+
     @JsonProperty("parts")
     private Integer parts;
+
+    @JsonProperty("shape")
+    private TranscriptShape shape;
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -50,7 +59,9 @@ public final class TranscriptMeta {
         this.bytes = builder.bytes;
         this.complete = builder.complete;
         this.keptAt = builder.keptAt;
+        this.note = builder.note;
         this.parts = builder.parts;
+        this.shape = builder.shape;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -73,7 +84,9 @@ public final class TranscriptMeta {
         builder.bytes = bytes;
         builder.complete = complete;
         builder.keptAt = keptAt;
+        builder.note = note;
         builder.parts = parts;
+        builder.shape = shape;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -106,12 +119,30 @@ public final class TranscriptMeta {
     }
 
     /**
-     * The {@code parts} property.
+     * Why there is none, or part of it is left out.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> note() {
+        return note.asOptional();
+    }
+
+    /**
+     * How many messages (or, for <code>parts</code>, parts) it holds.
      *
      * @return the value, never null
      */
     public Integer parts() {
         return Utils.required(parts, "parts");
+    }
+
+    /**
+     * The {@code shape} property.
+     *
+     * @return the value, never null
+     */
+    public TranscriptShape shape() {
+        return Utils.required(shape, "shape");
     }
 
     /**
@@ -145,13 +176,15 @@ public final class TranscriptMeta {
         return Objects.equals(bytes, that.bytes)
                 && Objects.equals(complete, that.complete)
                 && Objects.equals(keptAt, that.keptAt)
+                && Objects.equals(note, that.note)
                 && Objects.equals(parts, that.parts)
+                && Objects.equals(shape, that.shape)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(bytes, complete, keptAt, parts, additionalProperties);
+        return Objects.hash(bytes, complete, keptAt, note, parts, shape, additionalProperties);
     }
 
     @Override
@@ -163,8 +196,12 @@ public final class TranscriptMeta {
                 + complete
                 + ", keptAt="
                 + keptAt
+                + ", note="
+                + note
                 + ", parts="
                 + parts
+                + ", shape="
+                + shape
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -175,7 +212,9 @@ public final class TranscriptMeta {
         private Integer bytes;
         private Boolean complete;
         private OffsetDateTime keptAt;
+        private JsonField<String> note = JsonField.missing();
         private Integer parts;
+        private TranscriptShape shape;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -214,13 +253,35 @@ public final class TranscriptMeta {
         }
 
         /**
-         * The {@code parts} property.
+         * Why there is none, or part of it is left out.
+         *
+         * @param note the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder note(String note) {
+            this.note = JsonField.ofNullable(note);
+            return this;
+        }
+
+        /**
+         * How many messages (or, for <code>parts</code>, parts) it holds.
          *
          * @param parts the value
          * @return this builder
          */
         public Builder parts(Integer parts) {
             this.parts = parts;
+            return this;
+        }
+
+        /**
+         * The {@code shape} property.
+         *
+         * @param shape the value
+         * @return this builder
+         */
+        public Builder shape(TranscriptShape shape) {
+            this.shape = shape;
             return this;
         }
 
@@ -269,6 +330,7 @@ public final class TranscriptMeta {
             Utils.checkRequired(complete, "complete");
             Utils.checkRequired(keptAt, "kept_at");
             Utils.checkRequired(parts, "parts");
+            Utils.checkRequired(shape, "shape");
             return new TranscriptMeta(this);
         }
     }

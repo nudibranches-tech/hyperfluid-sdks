@@ -123,7 +123,7 @@ public final class ReadinessItem {
      * <code>model_not_configured</code>, <code>model_auth_failed</code>, <code>model_secret_missing
      * </code>, <code>model_not_ready</code>, <code>model_unsupported</code>, <code>model_unchecked
      * </code>, <code>forge_missing</code>, <code>forge_unchecked</code>, <code>
-     * workstation_permission_missing</code>, <code>runner_permission_missing</code>, <code>
+     * code_permission_missing</code>, <code>runner_permission_missing</code>, <code>
      * rights_unchecked</code>, <code>unavailable</code>…
      *
      * @return the value, never null
@@ -262,8 +262,8 @@ public final class ReadinessItem {
          * <code>model_not_configured</code>, <code>model_auth_failed</code>, <code>
          * model_secret_missing</code>, <code>model_not_ready</code>, <code>model_unsupported</code>
          * , <code>model_unchecked</code>, <code>forge_missing</code>, <code>forge_unchecked</code>,
-         * <code>workstation_permission_missing</code>, <code>runner_permission_missing</code>,
-         * <code>rights_unchecked</code>, <code>unavailable</code>…
+         * <code>code_permission_missing</code>, <code>runner_permission_missing</code>, <code>
+         * rights_unchecked</code>, <code>unavailable</code>…
          *
          * @param code the value
          * @return this builder

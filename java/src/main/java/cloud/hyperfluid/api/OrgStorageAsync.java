@@ -5,7 +5,9 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.OrgStorageView;
 import cloud.hyperfluid.models.PatchOrgStorageRequest;
+import cloud.hyperfluid.models.StorageZoneView;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -19,8 +21,6 @@ public final class OrgStorageAsync {
 
     private final OrgStorageHarborsAsync harbors;
 
-    private final OrgStorageZonesAsync zones;
-
     /**
      * The operations, sending through {@code sync}.
      *
@@ -31,8 +31,6 @@ public final class OrgStorageAsync {
         this.withRawResponse = new WithRawResponse();
 
         this.harbors = new OrgStorageHarborsAsync(sync.harbors());
-
-        this.zones = new OrgStorageZonesAsync(sync.zones());
     }
 
     /**
@@ -51,15 +49,6 @@ public final class OrgStorageAsync {
      */
     public OrgStorageHarborsAsync harbors() {
         return harbors;
-    }
-
-    /**
-     * The {@code zones} operations.
-     *
-     * @return the operations
-     */
-    public OrgStorageZonesAsync zones() {
-        return zones;
     }
 
     /**
@@ -115,6 +104,30 @@ public final class OrgStorageAsync {
                 .sendAsync();
     }
 
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<StorageZoneView>> listOrganizationStorageZones(
+            final UUID organizationId) {
+        return listOrganizationStorageZones(organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<StorageZoneView>> listOrganizationStorageZones(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationStorageZones(organizationId, requestOptions)
+                .sendAsync();
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -126,15 +139,6 @@ public final class OrgStorageAsync {
          */
         public OrgStorageHarborsAsync.WithRawResponse harbors() {
             return OrgStorageAsync.this.harbors.withRawResponse();
-        }
-
-        /**
-         * The {@code zones} operations.
-         *
-         * @return the operations
-         */
-        public OrgStorageZonesAsync.WithRawResponse zones() {
-            return OrgStorageAsync.this.zones.withRawResponse();
         }
 
         /**
@@ -188,6 +192,30 @@ public final class OrgStorageAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeUpdateOrganizationStorage(
                             organizationId, patchOrgStorageRequest, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<StorageZoneView>>> listOrganizationStorageZones(
+                final UUID organizationId) {
+            return listOrganizationStorageZones(organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/storage/zones}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<StorageZoneView>>> listOrganizationStorageZones(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationStorageZones(organizationId, requestOptions)
                     .sendRawAsync();
         }
     }

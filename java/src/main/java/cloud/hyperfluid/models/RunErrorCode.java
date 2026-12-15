@@ -42,6 +42,14 @@ public final class RunErrorCode implements ToQueryParam {
     public static final RunErrorCode MODEL_AUTH_FAILED =
             new RunErrorCode("model_auth_failed", Value.MODEL_AUTH_FAILED);
 
+    /** The value {@code "builder_replaced"}. */
+    public static final RunErrorCode BUILDER_REPLACED =
+            new RunErrorCode("builder_replaced", Value.BUILDER_REPLACED);
+
+    /** The value {@code "model_provider_unsupported"}. */
+    public static final RunErrorCode MODEL_PROVIDER_UNSUPPORTED =
+            new RunErrorCode("model_provider_unsupported", Value.MODEL_PROVIDER_UNSUPPORTED);
+
     private static final Map<String, RunErrorCode> constants =
             Map.ofEntries(
                     Map.entry("workstation_unavailable", WORKSTATION_UNAVAILABLE),
@@ -50,7 +58,9 @@ public final class RunErrorCode implements ToQueryParam {
                     Map.entry("turn_failed", TURN_FAILED),
                     Map.entry("timeout", TIMEOUT),
                     Map.entry("no_push", NO_PUSH),
-                    Map.entry("model_auth_failed", MODEL_AUTH_FAILED));
+                    Map.entry("model_auth_failed", MODEL_AUTH_FAILED),
+                    Map.entry("builder_replaced", BUILDER_REPLACED),
+                    Map.entry("model_provider_unsupported", MODEL_PROVIDER_UNSUPPORTED));
 
     private final String value;
     private final Value variant;
@@ -150,7 +160,11 @@ public final class RunErrorCode implements ToQueryParam {
         /** The {@code NO_PUSH} constant. */
         NO_PUSH,
         /** The {@code MODEL_AUTH_FAILED} constant. */
-        MODEL_AUTH_FAILED
+        MODEL_AUTH_FAILED,
+        /** The {@code BUILDER_REPLACED} constant. */
+        BUILDER_REPLACED,
+        /** The {@code MODEL_PROVIDER_UNSUPPORTED} constant. */
+        MODEL_PROVIDER_UNSUPPORTED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -169,6 +183,10 @@ public final class RunErrorCode implements ToQueryParam {
         NO_PUSH,
         /** The {@code MODEL_AUTH_FAILED} constant. */
         MODEL_AUTH_FAILED,
+        /** The {@code BUILDER_REPLACED} constant. */
+        BUILDER_REPLACED,
+        /** The {@code MODEL_PROVIDER_UNSUPPORTED} constant. */
+        MODEL_PROVIDER_UNSUPPORTED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

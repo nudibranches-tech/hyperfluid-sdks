@@ -22,9 +22,15 @@ public final class CodeSessionPurposeDto implements ToQueryParam {
     public static final CodeSessionPurposeDto SECURITY_REVIEW =
             new CodeSessionPurposeDto("security_review", Value.SECURITY_REVIEW);
 
+    /** The value {@code "automated"}. */
+    public static final CodeSessionPurposeDto AUTOMATED =
+            new CodeSessionPurposeDto("automated", Value.AUTOMATED);
+
     private static final Map<String, CodeSessionPurposeDto> constants =
             Map.ofEntries(
-                    Map.entry("general", GENERAL), Map.entry("security_review", SECURITY_REVIEW));
+                    Map.entry("general", GENERAL),
+                    Map.entry("security_review", SECURITY_REVIEW),
+                    Map.entry("automated", AUTOMATED));
 
     private final String value;
     private final Value variant;
@@ -115,7 +121,9 @@ public final class CodeSessionPurposeDto implements ToQueryParam {
         /** The {@code GENERAL} constant. */
         GENERAL,
         /** The {@code SECURITY_REVIEW} constant. */
-        SECURITY_REVIEW
+        SECURITY_REVIEW,
+        /** The {@code AUTOMATED} constant. */
+        AUTOMATED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -124,6 +132,8 @@ public final class CodeSessionPurposeDto implements ToQueryParam {
         GENERAL,
         /** The {@code SECURITY_REVIEW} constant. */
         SECURITY_REVIEW,
+        /** The {@code AUTOMATED} constant. */
+        AUTOMATED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

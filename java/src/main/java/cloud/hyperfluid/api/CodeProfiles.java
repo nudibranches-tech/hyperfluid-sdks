@@ -51,7 +51,21 @@ public final class CodeProfiles {
      * @return the response body
      */
     public List<CodeProfileResponse> list(final UUID organizationId, final UUID harborId) {
-        return list(organizationId, harborId, RequestOptions.none());
+        return list(
+                organizationId, harborId, CodeProfilesListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<CodeProfileResponse> list(
+            final UUID organizationId, final UUID harborId, final CodeProfilesListOptions options) {
+        return list(organizationId, harborId, options, RequestOptions.none());
     }
 
     /**
@@ -64,14 +78,35 @@ public final class CodeProfiles {
      */
     public List<CodeProfileResponse> list(
             final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return exchangeList(organizationId, harborId, requestOptions).send();
+        return list(organizationId, harborId, CodeProfilesListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<CodeProfileResponse> list(
+            final UUID organizationId,
+            final UUID harborId,
+            final CodeProfilesListOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeList(organizationId, harborId, options, requestOptions).send();
     }
 
     HyperfluidHttpClient.Exchange<List<CodeProfileResponse>> exchangeList(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
+            final UUID organizationId,
+            final UUID harborId,
+            final CodeProfilesListOptions options,
+            final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(harborId, "harbor_id");
-        HttpUrl url =
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
                         .addEncodedPathSegment(
@@ -88,9 +123,12 @@ public final class CodeProfiles {
                                         "harbor_id",
                                         Utils.encodePathParam(
                                                 "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("code/profiles")
-                        .build();
-        return client.call("GET", url)
+                        .addPathSegments("code/profiles");
+        Boolean value1 = options.includeManaged().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("include_managed", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(new TypeReference<List<CodeProfileResponse>>() {});
@@ -298,7 +336,7 @@ public final class CodeProfiles {
                         .build();
         return client.call("PUT", url)
                 .json(upsertCodeProfileRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
                 .options(requestOptions)
                 .returning(CodeProfileResponse.class);
     }
@@ -361,7 +399,7 @@ public final class CodeProfiles {
                         .addPathSegment(Utils.pathSegment("name", name))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -379,7 +417,26 @@ public final class CodeProfiles {
          */
         public ApiResponse<List<CodeProfileResponse>> list(
                 final UUID organizationId, final UUID harborId) {
-            return list(organizationId, harborId, RequestOptions.none());
+            return list(
+                    organizationId,
+                    harborId,
+                    CodeProfilesListOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<CodeProfileResponse>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final CodeProfilesListOptions options) {
+            return list(organizationId, harborId, options, RequestOptions.none());
         }
 
         /**
@@ -394,8 +451,25 @@ public final class CodeProfiles {
                 final UUID organizationId,
                 final UUID harborId,
                 final RequestOptions requestOptions) {
+            return list(organizationId, harborId, CodeProfilesListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<CodeProfileResponse>> list(
+                final UUID organizationId,
+                final UUID harborId,
+                final CodeProfilesListOptions options,
+                final RequestOptions requestOptions) {
             return CodeProfiles.this
-                    .exchangeList(organizationId, harborId, requestOptions)
+                    .exchangeList(organizationId, harborId, options, requestOptions)
                     .sendRaw();
         }
 

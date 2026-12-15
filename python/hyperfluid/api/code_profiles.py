@@ -30,6 +30,7 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
+    serialize_query_params,
 )
 
 if t.TYPE_CHECKING:
@@ -56,13 +57,16 @@ class AsyncCodeProfiles(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        include_managed: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[CodeProfileResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles`.
+
+        :param include_managed: Also list the profiles a platform feature keeps in sync itself (`managed_by`); they stay out of the list, and so of the profile pickers, otherwise."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -75,6 +79,11 @@ class AsyncCodeProfiles(ApiBaseAsync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "include_managed": include_managed,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -302,13 +311,16 @@ class CodeProfiles(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
+        include_managed: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[CodeProfileResponse]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles`."""
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles`.
+
+        :param include_managed: Also list the profiles a platform feature keeps in sync itself (`managed_by`); they stay out of the list, and so of the profile pickers, otherwise."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -321,6 +333,11 @@ class CodeProfiles(ApiBaseSync):
                         "harbor_id", harbor_id, "simple", False
                     ),
                 },
+                query_params=serialize_query_params(
+                    {
+                        "include_managed": include_managed,
+                    },
+                ),
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

@@ -8,6 +8,10 @@ import "encoding/json"
 //
 // A `cephZones` catalog entry joined with whether the org has enabled it.
 type StorageZoneView struct {
+	// The platform's `default` zone: enabled for every organization and
+	// every environment, so it can be neither enabled nor narrowed.
+	AlwaysEnabled bool `json:"always_enabled"`
+
 	BucketOptions *ZoneBucketOptions `json:"bucket_options,omitempty"`
 
 	Description *string `json:"description,omitempty"`
@@ -29,9 +33,8 @@ type StorageZoneView struct {
 	ExternalEndpoint *string `json:"external_endpoint,omitempty"`
 
 	// The organization's `ObjectStorageGrant` on this zone marks it
-	// `spec.primary` (ADR-0048, plan item 3.4a): the bucket-creation picker
-	// defaults to it. Distinct from [`StorageZoneView::primary`], which
-	// marks the platform's `default` zone, not an organization's choice.
+	// `spec.primary`, set from the cockpit: its default zone for new
+	// buckets, which the bucket-creation picker preselects.
 	GrantPrimary bool `json:"grant_primary"`
 
 	// Always `true`: this listing already excludes every zone the
@@ -40,9 +43,6 @@ type StorageZoneView struct {
 	Granted bool `json:"granted"`
 
 	Name string `json:"name"`
-
-	// The primary zone every org has; always enabled and never removable.
-	Primary bool `json:"primary"`
 
 	// Whether the zone's OrgStorage is Ready (only meaningful when enabled).
 	Ready bool `json:"ready"`
@@ -76,11 +76,11 @@ func (v *StorageZoneView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "StorageZoneView", "driver", "enabled", "grant_primary", "granted", "name", "primary", "ready", "s3_gateway_enabled", "zone_id")
+	fields, err := objectFields(data, "StorageZoneView", "always_enabled", "driver", "enabled", "grant_primary", "granted", "name", "ready", "s3_gateway_enabled", "zone_id")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_options", "description", "driver", "enabled", "endpoint", "external_endpoint", "grant_primary", "granted", "name", "primary", "ready", "s3_gateway_enabled", "s3_name_prefix", "tier", "zone_id")
+	v.ExtraFields = extraFields(fields, "always_enabled", "bucket_options", "description", "driver", "enabled", "endpoint", "external_endpoint", "grant_primary", "granted", "name", "ready", "s3_gateway_enabled", "s3_name_prefix", "tier", "zone_id")
 	return nil
 }
 

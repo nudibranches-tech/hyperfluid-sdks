@@ -3,7 +3,11 @@ use crate::{decode, mock};
 
 #[tokio::test]
 async fn retrieve() {
-    let (client, requests) = mock(200, Some("application/json"), r#"{"preset":"solo"}"#);
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"preset":"organisation"}"#,
+    );
     client
         .yggdrasil()
         .settings()
@@ -18,14 +22,18 @@ async fn retrieve() {
 
 #[tokio::test]
 async fn update() {
-    let (client, requests) = mock(200, Some("application/json"), r#"{"preset":"solo"}"#);
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"preset":"organisation"}"#,
+    );
     client
         .yggdrasil()
         .settings()
         .update(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            decode::<hyperfluid::models::CatalogSettings>(r#"{"preset":"solo"}"#),
+            decode::<hyperfluid::models::CatalogSettings>(r#"{"preset":"organisation"}"#),
         )
         .await
         .unwrap();

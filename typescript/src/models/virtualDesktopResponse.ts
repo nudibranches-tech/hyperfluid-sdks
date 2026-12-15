@@ -1,6 +1,16 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type VirtualDesktopTransportResponse,
+  VirtualDesktopTransportResponseSerializer,
+} from "./virtualDesktopTransportResponse.js";
 /** One of the caller's desktops. */
 export interface VirtualDesktopResponse {
   clipboard: boolean;
@@ -16,6 +26,7 @@ export interface VirtualDesktopResponse {
   phase?: string | null | undefined;
   /** Whether a session can be opened now. */
   ready: boolean;
+  transport: VirtualDesktopTransportResponse;
   virtualMachineId: string;
 }
 
@@ -34,6 +45,7 @@ export const VirtualDesktopResponseSerializer = {
         "open_sessions",
         "phase",
         "ready",
+        "transport",
         "virtual_machine_id",
       ]),
       clipboard: decodeBoolean(json["clipboard"], path, "clipboard"),
@@ -51,6 +63,10 @@ export const VirtualDesktopResponseSerializer = {
           ? decodeString(json["phase"], path, "phase")
           : json["phase"],
       ready: decodeBoolean(json["ready"], path, "ready"),
+      transport: VirtualDesktopTransportResponseSerializer.parse(
+        json["transport"],
+        decodePath(path, "transport")
+      ),
       virtualMachineId: decodeString(
         json["virtual_machine_id"],
         path,
@@ -71,6 +87,7 @@ export const VirtualDesktopResponseSerializer = {
         "openSessions",
         "phase",
         "ready",
+        "transport",
         "virtualMachineId",
       ]),
       clipboard: value.clipboard,
@@ -82,6 +99,7 @@ export const VirtualDesktopResponseSerializer = {
       open_sessions: value.openSessions,
       phase: value.phase,
       ready: value.ready,
+      transport: VirtualDesktopTransportResponseSerializer.serialize(value.transport),
       virtual_machine_id: value.virtualMachineId,
     };
   },

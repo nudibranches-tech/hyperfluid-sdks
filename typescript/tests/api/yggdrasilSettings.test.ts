@@ -8,7 +8,7 @@ test("yggdrasil.settings.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"preset":"solo"}',
+    body: '{"preset":"organisation"}',
   });
   await client.yggdrasil.settings.retrieve(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -23,12 +23,12 @@ test("yggdrasil.settings.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"preset":"solo"}',
+    body: '{"preset":"organisation"}',
   });
   await client.yggdrasil.settings.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    CatalogSettingsSerializer.parse(parseJson('{"preset":"solo"}'))
+    CatalogSettingsSerializer.parse(parseJson('{"preset":"organisation"}'))
   );
   assert.deepEqual(requests, [
     "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/yggdrasil/settings",

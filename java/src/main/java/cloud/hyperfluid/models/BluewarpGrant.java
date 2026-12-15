@@ -1,0 +1,168 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.Utils.ToQueryParam;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
+
+import java.util.Map;
+import java.util.Objects;
+
+/**
+ * A capability of a Bluewarp session. Increment 1 signs <code>view</code> and <code>control</code>;
+ * the four channel grants are reserved and refused by the signer.
+ *
+ * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
+ * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
+ * them.
+ */
+public final class BluewarpGrant implements ToQueryParam {
+    /** The value {@code "view"}. */
+    public static final BluewarpGrant VIEW = new BluewarpGrant("view", Value.VIEW);
+
+    /** The value {@code "control"}. */
+    public static final BluewarpGrant CONTROL = new BluewarpGrant("control", Value.CONTROL);
+
+    /** The value {@code "clipboard_to_host"}. */
+    public static final BluewarpGrant CLIPBOARD_TO_HOST =
+            new BluewarpGrant("clipboard_to_host", Value.CLIPBOARD_TO_HOST);
+
+    /** The value {@code "clipboard_from_host"}. */
+    public static final BluewarpGrant CLIPBOARD_FROM_HOST =
+            new BluewarpGrant("clipboard_from_host", Value.CLIPBOARD_FROM_HOST);
+
+    /** The value {@code "file_to_host"}. */
+    public static final BluewarpGrant FILE_TO_HOST =
+            new BluewarpGrant("file_to_host", Value.FILE_TO_HOST);
+
+    /** The value {@code "file_from_host"}. */
+    public static final BluewarpGrant FILE_FROM_HOST =
+            new BluewarpGrant("file_from_host", Value.FILE_FROM_HOST);
+
+    private static final Map<String, BluewarpGrant> constants =
+            Map.ofEntries(
+                    Map.entry("view", VIEW),
+                    Map.entry("control", CONTROL),
+                    Map.entry("clipboard_to_host", CLIPBOARD_TO_HOST),
+                    Map.entry("clipboard_from_host", CLIPBOARD_FROM_HOST),
+                    Map.entry("file_to_host", FILE_TO_HOST),
+                    Map.entry("file_from_host", FILE_FROM_HOST));
+
+    private final String value;
+    private final Value variant;
+
+    private BluewarpGrant(String value, Value variant) {
+        this.value = value;
+        this.variant = variant;
+    }
+
+    /**
+     * The constant for {@code value}, or an unknown BluewarpGrant holding it.
+     *
+     * @param value the value
+     * @return the constant
+     */
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    public static BluewarpGrant of(String value) {
+        BluewarpGrant constant = constants.get(Objects.requireNonNull(value, "value"));
+        return constant != null ? constant : new BluewarpGrant(value, Value._UNKNOWN);
+    }
+
+    /**
+     * The value as sent.
+     *
+     * @return the value
+     */
+    @JsonValue
+    public String asString() {
+        return value;
+    }
+
+    /**
+     * Whether this version of the SDK knows the value.
+     *
+     * @return whether it is known
+     */
+    public boolean isKnown() {
+        return variant != Value._UNKNOWN;
+    }
+
+    /**
+     * The value as an enum to switch on, unknown values included.
+     *
+     * @return the enum, {@code _UNKNOWN} when unknown
+     */
+    public Value value() {
+        return variant;
+    }
+
+    /**
+     * The value as an enum of the known values only.
+     *
+     * @return the enum
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException when this version of the SDK does
+     *     not know the value
+     */
+    public Known known() {
+        if (!isKnown()) {
+            throw new cloud.hyperfluid.exceptions.InvalidDataException(
+                    "unknown BluewarpGrant: " + value);
+        }
+        return Known.valueOf(variant.name());
+    }
+
+    @Override
+    public String toQueryParam() {
+        return String.valueOf(value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof BluewarpGrant && Objects.equals(value, ((BluewarpGrant) o).value);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(value);
+    }
+
+    @Override
+    public String toString() {
+        return String.valueOf(value);
+    }
+
+    /** The values this version of the SDK knows. */
+    public enum Known {
+        /** The {@code VIEW} constant. */
+        VIEW,
+        /** The {@code CONTROL} constant. */
+        CONTROL,
+        /** The {@code CLIPBOARD_TO_HOST} constant. */
+        CLIPBOARD_TO_HOST,
+        /** The {@code CLIPBOARD_FROM_HOST} constant. */
+        CLIPBOARD_FROM_HOST,
+        /** The {@code FILE_TO_HOST} constant. */
+        FILE_TO_HOST,
+        /** The {@code FILE_FROM_HOST} constant. */
+        FILE_FROM_HOST
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code VIEW} constant. */
+        VIEW,
+        /** The {@code CONTROL} constant. */
+        CONTROL,
+        /** The {@code CLIPBOARD_TO_HOST} constant. */
+        CLIPBOARD_TO_HOST,
+        /** The {@code CLIPBOARD_FROM_HOST} constant. */
+        CLIPBOARD_FROM_HOST,
+        /** The {@code FILE_TO_HOST} constant. */
+        FILE_TO_HOST,
+        /** The {@code FILE_FROM_HOST} constant. */
+        FILE_FROM_HOST,
+        /** A value this version of the SDK does not know. */
+        _UNKNOWN
+    }
+}

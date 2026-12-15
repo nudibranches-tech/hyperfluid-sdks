@@ -9,7 +9,8 @@ class CodeSecretScopeDto(StrEnum):
 
     ORGANIZATION = "organization"
     OWNER = "owner"
+    CONSOLE = "console"
 
 
-CodeSecretScopeDtoLiteral: t.TypeAlias = t.Literal["organization", "owner"]
+CodeSecretScopeDtoLiteral: t.TypeAlias = t.Literal["organization", "owner", "console"]
 """The values of :class:`CodeSecretScopeDto`, which arguments take as plain strings too."""

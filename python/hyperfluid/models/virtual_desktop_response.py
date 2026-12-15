@@ -2,9 +2,13 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 from uuid import UUID
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .virtual_desktop_transport_response import VirtualDesktopTransportResponse
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -26,6 +30,8 @@ class VirtualDesktopResponse(BaseModel):
 
     ready: bool
     """Whether a session can be opened now."""
+
+    transport: VirtualDesktopTransportResponse
 
     virtual_machine_id: UUID
 

@@ -26,6 +26,12 @@ public sealed partial record VirtualDesktopSessionLog
     public string? BreakGlassReason { get; init; }
 
     /// <summary>
+    /// The client kind of a Bluewarp session (<c>web</c>). Absent on RDP.
+    /// </summary>
+    [JsonPropertyName("client")]
+    public string? Client { get; init; }
+
+    /// <summary>
     /// The clipboard channel was allowed for this session.
     /// </summary>
     [JsonPropertyName("clipboard")]
@@ -53,6 +59,14 @@ public sealed partial record VirtualDesktopSessionLog
     [JsonPropertyName("guest_username")]
     public required string GuestUsername { get; init; }
 
+    /// <summary>
+    /// The host's own end reason, from its events (<c>client_closed</c>,
+    /// <c>lease_expired</c>, <c>hard_end</c>, <c>terminated</c>, <c>taken_over</c>,
+    /// <c>host_shutdown</c>). Bluewarp <c>ended</c> only.
+    /// </summary>
+    [JsonPropertyName("host_reason")]
+    public string? HostReason { get; init; }
+
     /// <summary>The <c>phase</c> property.</summary>
     [JsonPropertyName("phase")]
     public required VirtualDesktopSessionPhase Phase { get; init; }
@@ -74,7 +88,8 @@ public sealed partial record VirtualDesktopSessionLog
     /// <summary>
     /// The refusal code that revoked the session (a mint refusal code, or
     /// <c>DESTINATION_MISMATCH</c>, <c>UNTRACKED</c>, <c>OWNER_NOT_MEMBER</c>,
-    /// <c>GATEWAY_UNAVAILABLE</c>). <c>ended</c> with <c>revoked</c> only.
+    /// <c>GATEWAY_UNAVAILABLE</c>, <c>TRANSPORT_FORBIDDEN</c>, <c>IDENTITY_MISMATCH</c>).
+    /// <c>ended</c> with <c>revoked</c> only.
     /// </summary>
     [JsonPropertyName("revoke_check")]
     public string? RevokeCheck { get; init; }
@@ -85,6 +100,10 @@ public sealed partial record VirtualDesktopSessionLog
     /// </summary>
     [JsonPropertyName("session_id")]
     public Guid? SessionId { get; init; }
+
+    /// <summary>The <c>transport</c> property.</summary>
+    [JsonPropertyName("transport")]
+    public DesktopTransport? Transport { get; init; }
 
     /// <summary>The <c>virtual_machine_id</c> property.</summary>
     [JsonPropertyName("virtual_machine_id")]
@@ -100,16 +119,19 @@ public sealed partial record VirtualDesktopSessionLog
     public bool Equals(VirtualDesktopSessionLog? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(BreakGlassReason, other.BreakGlassReason)
+        && global::Hyperfluid.Equality.Equal(Client, other.Client)
         && global::Hyperfluid.Equality.Equal(Clipboard, other.Clipboard)
         && global::Hyperfluid.Equality.Equal(DurationSeconds, other.DurationSeconds)
         && global::Hyperfluid.Equality.Equal(EndReason, other.EndReason)
         && global::Hyperfluid.Equality.Equal(FileTransfer, other.FileTransfer)
         && global::Hyperfluid.Equality.Equal(GuestUsername, other.GuestUsername)
+        && global::Hyperfluid.Equality.Equal(HostReason, other.HostReason)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(Recording, other.Recording)
         && global::Hyperfluid.Equality.Equal(ResourceId, other.ResourceId)
         && global::Hyperfluid.Equality.Equal(RevokeCheck, other.RevokeCheck)
         && global::Hyperfluid.Equality.Equal(SessionId, other.SessionId)
+        && global::Hyperfluid.Equality.Equal(Transport, other.Transport)
         && global::Hyperfluid.Equality.Equal(VirtualMachineId, other.VirtualMachineId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -118,16 +140,19 @@ public sealed partial record VirtualDesktopSessionLog
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BreakGlassReason));
+        hash.Add(global::Hyperfluid.Equality.Hash(Client));
         hash.Add(global::Hyperfluid.Equality.Hash(Clipboard));
         hash.Add(global::Hyperfluid.Equality.Hash(DurationSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(EndReason));
         hash.Add(global::Hyperfluid.Equality.Hash(FileTransfer));
         hash.Add(global::Hyperfluid.Equality.Hash(GuestUsername));
+        hash.Add(global::Hyperfluid.Equality.Hash(HostReason));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(Recording));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceId));
         hash.Add(global::Hyperfluid.Equality.Hash(RevokeCheck));
         hash.Add(global::Hyperfluid.Equality.Hash(SessionId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Transport));
         hash.Add(global::Hyperfluid.Equality.Hash(VirtualMachineId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

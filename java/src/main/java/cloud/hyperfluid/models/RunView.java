@@ -41,6 +41,10 @@ public final class RunView {
     @JsonProperty("change_id")
     private UUID changeId;
 
+    @JsonProperty("code_session_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> codeSessionId = JsonField.missing();
+
     @JsonProperty("commits")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<RunCommits> commits = JsonField.missing();
@@ -83,6 +87,10 @@ public final class RunView {
 
     @JsonProperty("rebased_over")
     private Integer rebasedOver;
+
+    @JsonProperty("session_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> sessionId = JsonField.missing();
 
     @JsonProperty("stage")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -134,6 +142,7 @@ public final class RunView {
     private RunView(Builder builder) {
         this.attempt = builder.attempt;
         this.changeId = builder.changeId;
+        this.codeSessionId = builder.codeSessionId;
         this.commits = builder.commits;
         this.costMicros = builder.costMicros;
         this.createdAt = builder.createdAt;
@@ -146,6 +155,7 @@ public final class RunView {
         this.nothingToChange = builder.nothingToChange;
         this.ownerId = builder.ownerId;
         this.rebasedOver = builder.rebasedOver;
+        this.sessionId = builder.sessionId;
         this.stage = builder.stage;
         this.stageSince = builder.stageSince;
         this.startedAt = builder.startedAt;
@@ -179,6 +189,7 @@ public final class RunView {
         Builder builder = new Builder();
         builder.attempt = attempt;
         builder.changeId = changeId;
+        builder.codeSessionId = codeSessionId;
         builder.commits = commits;
         builder.costMicros = costMicros;
         builder.createdAt = createdAt;
@@ -191,6 +202,7 @@ public final class RunView {
         builder.nothingToChange = nothingToChange;
         builder.ownerId = ownerId;
         builder.rebasedOver = rebasedOver;
+        builder.sessionId = sessionId;
         builder.stage = stage;
         builder.stageSince = stageSince;
         builder.startedAt = startedAt;
@@ -223,6 +235,18 @@ public final class RunView {
      */
     public UUID changeId() {
         return Utils.required(changeId, "change_id");
+    }
+
+    /**
+     * The Hyperfluid Code session the Builder works in (its id is the run's own): every member of
+     * the environment who may read Code sessions watches it live, and the run's owner, who owns it,
+     * may steer it. Absent before the session starts and once it was deleted; the transcript of a
+     * finished run is its stored snapshot (<code>GET …/runs/{id}/transcript</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> codeSessionId() {
+        return codeSessionId.asOptional();
     }
 
     /**
@@ -335,6 +359,15 @@ public final class RunView {
     }
 
     /**
+     * The agent's conversation in that session (opencode's id), while the run is active.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> sessionId() {
+        return sessionId.asOptional();
+    }
+
+    /**
      * The {@code stage} property.
      *
      * @return the value, empty when unset or null
@@ -425,8 +458,8 @@ public final class RunView {
     }
 
     /**
-     * The run's workstation waits for room in this environment: what the scheduler says, in a few
-     * words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
+     * The run waits for room in this environment: what the scheduler or the owner's cap says, in a
+     * few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
      *
      * @return the value, empty when unset or null
      */
@@ -473,6 +506,7 @@ public final class RunView {
         RunView that = (RunView) o;
         return Objects.equals(attempt, that.attempt)
                 && Objects.equals(changeId, that.changeId)
+                && Objects.equals(codeSessionId, that.codeSessionId)
                 && Objects.equals(commits, that.commits)
                 && Objects.equals(costMicros, that.costMicros)
                 && Objects.equals(createdAt, that.createdAt)
@@ -485,6 +519,7 @@ public final class RunView {
                 && Objects.equals(nothingToChange, that.nothingToChange)
                 && Objects.equals(ownerId, that.ownerId)
                 && Objects.equals(rebasedOver, that.rebasedOver)
+                && Objects.equals(sessionId, that.sessionId)
                 && Objects.equals(stage, that.stage)
                 && Objects.equals(stageSince, that.stageSince)
                 && Objects.equals(startedAt, that.startedAt)
@@ -505,6 +540,7 @@ public final class RunView {
         return Objects.hash(
                 attempt,
                 changeId,
+                codeSessionId,
                 commits,
                 costMicros,
                 createdAt,
@@ -517,6 +553,7 @@ public final class RunView {
                 nothingToChange,
                 ownerId,
                 rebasedOver,
+                sessionId,
                 stage,
                 stageSince,
                 startedAt,
@@ -539,6 +576,8 @@ public final class RunView {
                 + attempt
                 + ", changeId="
                 + changeId
+                + ", codeSessionId="
+                + codeSessionId
                 + ", commits="
                 + commits
                 + ", costMicros="
@@ -563,6 +602,8 @@ public final class RunView {
                 + ownerId
                 + ", rebasedOver="
                 + rebasedOver
+                + ", sessionId="
+                + sessionId
                 + ", stage="
                 + stage
                 + ", stageSince="
@@ -596,6 +637,7 @@ public final class RunView {
     public static final class Builder {
         private Integer attempt;
         private UUID changeId;
+        private JsonField<UUID> codeSessionId = JsonField.missing();
         private JsonField<RunCommits> commits = JsonField.missing();
         private JsonField<Long> costMicros = JsonField.missing();
         private OffsetDateTime createdAt;
@@ -608,6 +650,7 @@ public final class RunView {
         private Boolean nothingToChange;
         private UUID ownerId;
         private Integer rebasedOver;
+        private JsonField<String> sessionId = JsonField.missing();
         private JsonField<RunStage> stage = JsonField.missing();
         private JsonField<OffsetDateTime> stageSince = JsonField.missing();
         private JsonField<OffsetDateTime> startedAt = JsonField.missing();
@@ -643,6 +686,21 @@ public final class RunView {
          */
         public Builder changeId(UUID changeId) {
             this.changeId = changeId;
+            return this;
+        }
+
+        /**
+         * The Hyperfluid Code session the Builder works in (its id is the run's own): every member
+         * of the environment who may read Code sessions watches it live, and the run's owner, who
+         * owns it, may steer it. Absent before the session starts and once it was deleted; the
+         * transcript of a finished run is its stored snapshot (<code>GET …/runs/{id}/transcript
+         * </code>).
+         *
+         * @param codeSessionId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder codeSessionId(UUID codeSessionId) {
+            this.codeSessionId = JsonField.ofNullable(codeSessionId);
             return this;
         }
 
@@ -776,6 +834,17 @@ public final class RunView {
          */
         public Builder rebasedOver(Integer rebasedOver) {
             this.rebasedOver = rebasedOver;
+            return this;
+        }
+
+        /**
+         * The agent's conversation in that session (opencode's id), while the run is active.
+         *
+         * @param sessionId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sessionId(String sessionId) {
+            this.sessionId = JsonField.ofNullable(sessionId);
             return this;
         }
 
@@ -918,8 +987,8 @@ public final class RunView {
         }
 
         /**
-         * The run's workstation waits for room in this environment: what the scheduler says, in a
-         * few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
+         * The run waits for room in this environment: what the scheduler or the owner's cap says,
+         * in a few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
          *
          * @param waiting the value, null to send an explicit {@code null}
          * @return this builder

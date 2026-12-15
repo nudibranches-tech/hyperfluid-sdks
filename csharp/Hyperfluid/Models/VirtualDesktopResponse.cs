@@ -58,6 +58,10 @@ public sealed partial record VirtualDesktopResponse
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }
 
+    /// <summary>The <c>transport</c> property.</summary>
+    [JsonPropertyName("transport")]
+    public required VirtualDesktopTransportResponse Transport { get; init; }
+
     /// <summary>The <c>virtual_machine_id</c> property.</summary>
     [JsonPropertyName("virtual_machine_id")]
     public required Guid VirtualMachineId { get; init; }
@@ -80,6 +84,7 @@ public sealed partial record VirtualDesktopResponse
         && global::Hyperfluid.Equality.Equal(OpenSessions, other.OpenSessions)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
+        && global::Hyperfluid.Equality.Equal(Transport, other.Transport)
         && global::Hyperfluid.Equality.Equal(VirtualMachineId, other.VirtualMachineId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -96,6 +101,7 @@ public sealed partial record VirtualDesktopResponse
         hash.Add(global::Hyperfluid.Equality.Hash(OpenSessions));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
+        hash.Add(global::Hyperfluid.Equality.Hash(Transport));
         hash.Add(global::Hyperfluid.Equality.Hash(VirtualMachineId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

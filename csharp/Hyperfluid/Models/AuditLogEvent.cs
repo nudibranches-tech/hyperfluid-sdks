@@ -921,6 +921,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventVirtualDesktopSessionVariant value) =>
         new VirtualDesktopSession(value);
 
+    /// <summary>The <c>virtual_desktop_transport</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VirtualDesktopTransport(AuditLogEventVirtualDesktopTransportVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "virtual_desktop_transport";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VirtualDesktopTransport"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVirtualDesktopTransportVariant value) =>
+        new VirtualDesktopTransport(value);
+
     /// <summary>The <c>access_request_created</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record AccessRequestCreated(AuditLogEventAccessRequestCreatedVariant Value) : AuditLogEvent
@@ -1587,6 +1600,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "virtual_desktop_session" => new AuditLogEvent.VirtualDesktopSession(
                 Json.Deserialize<AuditLogEventVirtualDesktopSessionVariant>(root, options)
             ),
+            "virtual_desktop_transport" => new AuditLogEvent.VirtualDesktopTransport(
+                Json.Deserialize<AuditLogEventVirtualDesktopTransportVariant>(root, options)
+            ),
             "access_request_created" => new AuditLogEvent.AccessRequestCreated(
                 Json.Deserialize<AuditLogEventAccessRequestCreatedVariant>(root, options)
             ),
@@ -1902,6 +1918,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.VirtualDesktopSession variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VirtualDesktopTransport variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.AccessRequestCreated variant:

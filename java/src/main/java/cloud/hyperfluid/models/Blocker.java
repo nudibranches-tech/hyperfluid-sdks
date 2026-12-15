@@ -85,7 +85,7 @@ public final class Blocker {
     }
 
     /**
-     * <code>feature_missing</code>, <code>workstation_permission_missing</code>, <code>
+     * <code>feature_missing</code>, <code>code_permission_missing</code>, <code>
      * runner_permission_missing</code>, <code>model_not_configured</code>, <code>branch_unprotected
      * </code>, <code>item_conflict</code>…
      *
@@ -192,7 +192,7 @@ public final class Blocker {
         }
 
         /**
-         * <code>feature_missing</code>, <code>workstation_permission_missing</code>, <code>
+         * <code>feature_missing</code>, <code>code_permission_missing</code>, <code>
          * runner_permission_missing</code>, <code>model_not_configured</code>, <code>
          * branch_unprotected</code>, <code>item_conflict</code>…
          *

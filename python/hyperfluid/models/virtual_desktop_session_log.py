@@ -8,6 +8,7 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .desktop_transport import DesktopTransport
     from .virtual_desktop_end_reason import VirtualDesktopEndReason
     from .virtual_desktop_session_phase import VirtualDesktopSessionPhase
 
@@ -44,16 +45,27 @@ class VirtualDesktopSessionLog(BaseModel):
     break_glass_reason: str | None = None
     """The reason the caller gave. `break_glass` only."""
 
+    client: str | None = None
+    """The client kind of a Bluewarp session (`web`). Absent on RDP."""
+
     duration_seconds: int | None = None
     """Seconds the session ran. `ended` only."""
 
     end_reason: VirtualDesktopEndReason | None = None
 
+    host_reason: str | None = None
+    """The host's own end reason, from its events (`client_closed`,
+    `lease_expired`, `hard_end`, `terminated`, `taken_over`,
+    `host_shutdown`). Bluewarp `ended` only."""
+
     revoke_check: str | None = None
     """The refusal code that revoked the session (a mint refusal code, or
     `DESTINATION_MISMATCH`, `UNTRACKED`, `OWNER_NOT_MEMBER`,
-    `GATEWAY_UNAVAILABLE`). `ended` with `revoked` only."""
+    `GATEWAY_UNAVAILABLE`, `TRANSPORT_FORBIDDEN`, `IDENTITY_MISMATCH`).
+    `ended` with `revoked` only."""
 
     session_id: UUID | None = None
     """The session id (the token's `jti`). Absent for `break_glass`, which is
     not a desktop session."""
+
+    transport: DesktopTransport | None = None

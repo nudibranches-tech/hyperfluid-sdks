@@ -192,10 +192,10 @@ public interface IYggdrasilChangesApi
     );
 
     /// <summary>
-    /// The live draft of a Change for the caller: the app the Builder keeps running in the caller's
-    /// own Builder workstation of the product, its port, and whether the workstation runs. Framed
-    /// through the workstation preview (<c>POST /api/dev/workstations/{id}/preview-authorize/{port}</c>),
-    /// which only the workstation's owner may open; absent for anyone else.
+    /// The live draft of a Change for the caller: the app the Builder keeps running in the Code
+    /// session of the caller's active run, its port, and whether the sandbox runs. Framed through the
+    /// session's preview (<c>POST …/code/sessions/{code_session_id}/preview-authorize/{port}</c>), which
+    /// only the session's owner may open; absent for anyone else, and once the run ended.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>

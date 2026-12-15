@@ -8,6 +8,12 @@ pub struct CodeRepositoryInput {
     /// Branch to start from; absent = the remote default.
     pub base_ref: Option<Option<String>>,
 
+    /// The working branch, created from `base_ref` when it does not exist
+    /// yet; absent = a branch the operator generates. A git ref: letters,
+    /// digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
+    /// with `-`, not holding `..`, not ending in `.lock` or `/`.
+    pub branch: Option<Option<String>>,
+
     pub credential: Option<Option<CodeSecretRefDto>>,
 
     /// The clone directory, a DNS label unique in the session; absent =
@@ -28,6 +34,7 @@ impl CodeRepositoryInput {
     pub fn new(provider: impl Into<CodeRepositoryProviderDto>, url: impl Into<String>) -> Self {
         Self {
             base_ref: None,
+            branch: None,
             credential: None,
             name: None,
             provider: provider.into(),
@@ -47,6 +54,20 @@ impl CodeRepositoryInput {
     #[must_use]
     pub fn clear_base_ref(mut self) -> Self {
         self.base_ref = Some(None);
+        self
+    }
+
+    /// Sets `branch`.
+    #[must_use]
+    pub fn branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = Some(Some(branch.into()));
+        self
+    }
+
+    /// Sends `branch` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_branch(mut self) -> Self {
+        self.branch = Some(None);
         self
     }
 
@@ -83,17 +104,19 @@ impl crate::models::codec::Decode for CodeRepositoryInput {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.nullable("base_ref")?;
-        let field_1 = fields.nullable("credential")?;
-        let field_2 = fields.nullable("name")?;
-        let field_3 = fields.required("provider")?;
-        let field_4 = fields.required("url")?;
+        let field_1 = fields.nullable("branch")?;
+        let field_2 = fields.nullable("credential")?;
+        let field_3 = fields.nullable("name")?;
+        let field_4 = fields.required("provider")?;
+        let field_5 = fields.required("url")?;
         let rest = fields.rest()?;
         Ok(Self {
             base_ref: field_0,
-            credential: field_1,
-            name: field_2,
-            provider: field_3,
-            url: field_4,
+            branch: field_1,
+            credential: field_2,
+            name: field_3,
+            provider: field_4,
+            url: field_5,
             extra: rest,
         })
     }
@@ -105,6 +128,7 @@ impl crate::models::codec::Encode for CodeRepositoryInput {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "base_ref", &self.base_ref)?;
+        crate::models::codec::put_some(out, "branch", &self.branch)?;
         crate::models::codec::put_some(out, "credential", &self.credential)?;
         crate::models::codec::put_some(out, "name", &self.name)?;
         out.put("provider", &self.provider)?;

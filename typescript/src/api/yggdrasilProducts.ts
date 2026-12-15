@@ -1,6 +1,14 @@
 // this file is @generated
 
+import {
+  type AllowBuilderEgressRequest,
+  AllowBuilderEgressRequestSerializer,
+} from "../models/allowBuilderEgressRequest.js";
 import { type Architecture, ArchitectureSerializer } from "../models/architecture.js";
+import {
+  type BuilderEgressView,
+  BuilderEgressViewSerializer,
+} from "../models/builderEgressView.js";
 import { type ChangeView, ChangeViewSerializer } from "../models/changeView.js";
 import {
   type CreateChangeRequest,
@@ -35,6 +43,10 @@ import {
   type ResourceKindsView,
   ResourceKindsViewSerializer,
 } from "../models/resourceKindsView.js";
+import {
+  type SetBuilderEgressRequest,
+  SetBuilderEgressRequestSerializer,
+} from "../models/setBuilderEgressRequest.js";
 import {
   type SetDraftRequest,
   SetDraftRequestSerializer,
@@ -209,6 +221,91 @@ export class YggdrasilProducts {
     request.setQueryParam("version", options?.version);
     request.setQueryParam("change", options?.change);
     return request.send(this.requestCtx, ArchitectureSerializer.parse, requestOptions);
+  }
+
+  /**
+   * The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+   * model and the hosts its template declares), whether the caller may allow one, and the team that
+   * decides: the steward team, else the owner team.
+   */
+  public retrieveBuilderEgress(
+    organizationId: string,
+    harborId: string,
+    productId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<BuilderEgressView> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("product_id", productId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      BuilderEgressViewSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+   * profile when the next run starts, one added reaches it at once. Only the steward team, else the
+   * owner team, may.
+   */
+  public updateBuilderEgress(
+    organizationId: string,
+    harborId: string,
+    productId: string,
+    setBuilderEgressRequest: SetBuilderEgressRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<BuilderEgressView> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("product_id", productId, "simple", false);
+    request.setBody(SetBuilderEgressRequestSerializer.serialize(setBuilderEgressRequest));
+    return request.send(
+      this.requestCtx,
+      BuilderEgressViewSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Allow a host a Builder ran into for every Builder session of the product: kept with the
+   * product (every teammate's run gets it too) and added at once to the product's Builder profile,
+   * so a run blocked on it goes on without a restart. Only the steward team, else the owner team,
+   * may.
+   */
+  public builderEgress(
+    organizationId: string,
+    harborId: string,
+    productId: string,
+    allowBuilderEgressRequest: AllowBuilderEgressRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<BuilderEgressView> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setStyledPathParam("product_id", productId, "simple", false);
+    request.setBody(
+      AllowBuilderEgressRequestSerializer.serialize(allowBuilderEgressRequest)
+    );
+    return request.send(
+      this.requestCtx,
+      BuilderEgressViewSerializer.parse,
+      requestOptions
+    );
   }
 
   /**

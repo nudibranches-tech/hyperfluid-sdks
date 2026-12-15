@@ -8,8 +8,12 @@ import {
   type PatchOrgStorageRequest,
   PatchOrgStorageRequestSerializer,
 } from "../models/patchOrgStorageRequest.js";
+import {
+  type StorageZoneView,
+  StorageZoneViewSerializer,
+} from "../models/storageZoneView.js";
+import { decodeList, decodePath } from "../decode.js";
 import { OrgStorageHarbors } from "./orgStorageHarbors.js";
-import { OrgStorageZones } from "./orgStorageZones.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -23,19 +27,12 @@ import {
  */
 export class OrgStorage {
   private _harbors?: OrgStorageHarbors;
-  private _zones?: OrgStorageZones;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The harbors operations. */
   public get harbors(): OrgStorageHarbors {
     this._harbors ??= new OrgStorageHarbors(this.requestCtx);
     return this._harbors;
-  }
-
-  /** The zones operations. */
-  public get zones(): OrgStorageZones {
-    this._zones ??= new OrgStorageZones(this.requestCtx);
-    return this._zones;
   }
 
   /** `GET /api/v1/organizations/{organization_id}/storage`. */
@@ -66,5 +63,26 @@ export class OrgStorage {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setBody(PatchOrgStorageRequestSerializer.serialize(patchOrgStorageRequest));
     return request.send(this.requestCtx, OrgStorageViewSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/storage/zones`. */
+  public listOrganizationStorageZones(
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<StorageZoneView[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/storage/zones"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          StorageZoneViewSerializer.parse(item, decodePath(p, i))
+        ),
+      requestOptions
+    );
   }
 }

@@ -10,12 +10,9 @@ import (
 
 // OrgStorageView is the OrgStorageView object of the Hyperfluid API.
 type OrgStorageView struct {
-	BucketIndexMaxShards int32 `json:"bucket_index_max_shards"`
-
-	// Full set of `.status.conditions` from the OrgStorage CRD, surfaced
-	// to the UI so operators can see per-subsystem state
-	// (CephObjectStore, OPA, organization, STS role).
-	Conditions []ConditionView `json:"conditions,omitzero"`
+	// The parts of the storage and whether each works; `ready` with a failing
+	// check is degraded storage.
+	Checks []StorageCheck `json:"checks,omitzero"`
 
 	DefaultPerBucketQuotaGb int32 `json:"default_per_bucket_quota_gb"`
 
@@ -25,13 +22,9 @@ type OrgStorageView struct {
 
 	Namespace string `json:"namespace"`
 
-	OpaEndpoint *string `json:"opa_endpoint,omitempty"`
-
 	OrganizationID *uuid.UUID `json:"organization_id,omitempty"`
 
 	Ready bool `json:"ready"`
-
-	ReplicationSize int32 `json:"replication_size"`
 
 	RgwInstances int32 `json:"rgw_instances"`
 
@@ -41,8 +34,6 @@ type OrgStorageView struct {
 	// endpoint this field used to carry (`hfctl storage get`'s data source;
 	// decommission PR 5e).
 	S3GatewayEndpoint *string `json:"s3_gateway_endpoint,omitempty"`
-
-	StorageNamespace *string `json:"storage_namespace,omitempty"`
 
 	StorageQuotaGb int32 `json:"storage_quota_gb"`
 
@@ -57,11 +48,11 @@ func (v *OrgStorageView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "OrgStorageView", "bucket_index_max_shards", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "ready", "replication_size", "rgw_instances", "storage_quota_gb")
+	fields, err := objectFields(data, "OrgStorageView", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "ready", "rgw_instances", "storage_quota_gb")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_index_max_shards", "conditions", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "opa_endpoint", "organization_id", "ready", "replication_size", "rgw_instances", "s3_gateway_endpoint", "storage_namespace", "storage_quota_gb")
+	v.ExtraFields = extraFields(fields, "checks", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "organization_id", "ready", "rgw_instances", "s3_gateway_endpoint", "storage_quota_gb")
 	return nil
 }
 

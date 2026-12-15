@@ -26,6 +26,11 @@ class SessionSummary(BaseModel):
     title: str
     """Human title set at create time; empty if opencode had none."""
 
+    busy: bool | None = None
+    """opencode works on the session now (`GET /session/status`): the rail keeps the list fresh
+    while one does, so a session started meanwhile outside this chat appears. Absent
+    when idle, or when opencode's status could not be read."""
+
     directory: str | None = None
 
     parent_id: str | None = None

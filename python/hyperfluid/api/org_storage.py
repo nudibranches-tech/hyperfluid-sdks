@@ -11,6 +11,7 @@ from .. import models as _models
 from ..models import (
     OrgStorageView,
     PatchOrgStorageRequest,
+    StorageZoneView,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -27,12 +28,6 @@ from .org_storage_harbors import (
     AsyncOrgStorageHarborsWithRawResponse,
     OrgStorageHarbors,
     OrgStorageHarborsWithRawResponse,
-)
-from .org_storage_zones import (
-    AsyncOrgStorageZones,
-    AsyncOrgStorageZonesWithRawResponse,
-    OrgStorageZones,
-    OrgStorageZonesWithRawResponse,
 )
 
 if t.TYPE_CHECKING:
@@ -51,11 +46,6 @@ class AsyncOrgStorage(ApiBaseAsync):
     def harbors(self) -> AsyncOrgStorageHarbors:
         """The harbors API."""
         return AsyncOrgStorageHarbors(self._cfg, self._httpx_client)
-
-    @functools.cached_property
-    def zones(self) -> AsyncOrgStorageZones:
-        """The zones API."""
-        return AsyncOrgStorageZones(self._cfg, self._httpx_client)
 
     async def retrieve_organization_storage(
         self,
@@ -139,6 +129,38 @@ class AsyncOrgStorage(ApiBaseAsync):
         )
         return decode_response(response, OrgStorageView)
 
+    async def list_organization_storage_zones(
+        self,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[StorageZoneView]:
+        """`GET /api/v1/organizations/{organization_id}/storage/zones`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/storage/zones",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[StorageZoneView])
+
 
 class AsyncOrgStorageWithRawResponse:
     """The methods of :class:`AsyncOrgStorage`, returning an :class:`APIResponse`."""
@@ -151,16 +173,14 @@ class AsyncOrgStorageWithRawResponse:
         self.update_organization_storage = async_to_raw_response_wrapper(
             resource.update_organization_storage
         )
+        self.list_organization_storage_zones = async_to_raw_response_wrapper(
+            resource.list_organization_storage_zones
+        )
 
     @property
     def harbors(self) -> AsyncOrgStorageHarborsWithRawResponse:
         """The harbors API."""
         return AsyncOrgStorageHarborsWithRawResponse(self._resource.harbors)
-
-    @property
-    def zones(self) -> AsyncOrgStorageZonesWithRawResponse:
-        """The zones API."""
-        return AsyncOrgStorageZonesWithRawResponse(self._resource.zones)
 
 
 class OrgStorage(ApiBaseSync):
@@ -175,11 +195,6 @@ class OrgStorage(ApiBaseSync):
     def harbors(self) -> OrgStorageHarbors:
         """The harbors API."""
         return OrgStorageHarbors(self._cfg, self._httpx_client)
-
-    @functools.cached_property
-    def zones(self) -> OrgStorageZones:
-        """The zones API."""
-        return OrgStorageZones(self._cfg, self._httpx_client)
 
     def retrieve_organization_storage(
         self,
@@ -263,6 +278,38 @@ class OrgStorage(ApiBaseSync):
         )
         return decode_response(response, OrgStorageView)
 
+    def list_organization_storage_zones(
+        self,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[StorageZoneView]:
+        """`GET /api/v1/organizations/{organization_id}/storage/zones`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/storage/zones",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[StorageZoneView])
+
 
 class OrgStorageWithRawResponse:
     """The methods of :class:`OrgStorage`, returning an :class:`APIResponse`."""
@@ -275,13 +322,11 @@ class OrgStorageWithRawResponse:
         self.update_organization_storage = to_raw_response_wrapper(
             resource.update_organization_storage
         )
+        self.list_organization_storage_zones = to_raw_response_wrapper(
+            resource.list_organization_storage_zones
+        )
 
     @property
     def harbors(self) -> OrgStorageHarborsWithRawResponse:
         """The harbors API."""
         return OrgStorageHarborsWithRawResponse(self._resource.harbors)
-
-    @property
-    def zones(self) -> OrgStorageZonesWithRawResponse:
-        """The zones API."""
-        return OrgStorageZonesWithRawResponse(self._resource.zones)

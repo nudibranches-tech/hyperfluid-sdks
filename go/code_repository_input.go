@@ -9,6 +9,12 @@ type CodeRepositoryInput struct {
 	// Branch to start from; absent = the remote default.
 	BaseRef *string `json:"base_ref,omitempty"`
 
+	// The working branch, created from `base_ref` when it does not exist
+	// yet; absent = a branch the operator generates. A git ref: letters,
+	// digits, `.`, `_`, `-` and `/`, at most 255 characters, not starting
+	// with `-`, not holding `..`, not ending in `.lock` or `/`.
+	Branch *string `json:"branch,omitempty"`
+
 	Credential *CodeSecretRefDto `json:"credential,omitempty"`
 
 	// The clone directory, a DNS label unique in the session; absent =
@@ -34,7 +40,7 @@ func (v *CodeRepositoryInput) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "base_ref", "credential", "name", "provider", "url")
+	v.ExtraFields = extraFields(fields, "base_ref", "branch", "credential", "name", "provider", "url")
 	return nil
 }
 

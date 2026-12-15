@@ -4,6 +4,40 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
+/// Query and header parameters of [`CodeProfiles::list`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct CodeProfilesListOptions {
+    /// Also list the profiles a platform feature keeps in sync itself
+    /// (`managed_by`); they stay out of the list, and so of the profile
+    /// pickers, otherwise.
+    pub include_managed: Option<bool>,
+}
+
+impl CodeProfilesListOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            include_managed: None,
+        }
+    }
+
+    /// Sets the `include_managed` query parameter.
+    #[must_use]
+    pub fn include_managed(mut self, include_managed: impl Into<bool>) -> Self {
+        self.include_managed = Some(include_managed.into());
+        self
+    }
+
+    /// Sets the `include_managed` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_include_managed(mut self, include_managed: Option<bool>) -> Self {
+        self.include_managed = include_managed;
+        self
+    }
+}
+
 /// The code profiles API, from
 /// [`Code::profiles`](crate::api::Code::profiles).
 #[derive(Clone)]
@@ -45,13 +79,17 @@ impl CodeProfiles {
         &self,
         organization_id: uuid::Uuid,
         harbor_id: uuid::Uuid,
+        options: impl Into<Option<CodeProfilesListOptions>>,
     ) -> crate::api::Call<Vec<crate::models::CodeProfileResponse>> {
+        let CodeProfilesListOptions { include_managed } = options.into().unwrap_or_default();
+
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_optional_query_param("include_managed", include_managed)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -104,7 +142,7 @@ impl CodeProfiles {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
     pub fn update(
         &self,
         organization_id: uuid::Uuid,
@@ -128,7 +166,7 @@ impl CodeProfiles {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
     pub fn delete(
         &self,
         organization_id: uuid::Uuid,

@@ -18,6 +18,14 @@ namespace Hyperfluid.Models;
 public sealed partial record SessionSummary
 {
     /// <summary>
+    /// opencode works on the session now (<c>GET /session/status</c>): the rail keeps the list fresh
+    /// while one does, so a session started meanwhile outside this chat appears. Absent
+    /// when idle, or when opencode's status could not be read.
+    /// </summary>
+    [JsonPropertyName("busy")]
+    public bool? Busy { get; init; }
+
+    /// <summary>
     /// ISO-8601 created timestamp from opencode's <c>time.created</c> (epoch ms).
     /// </summary>
     [JsonPropertyName("created_at")]
@@ -60,6 +68,7 @@ public sealed partial record SessionSummary
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(SessionSummary? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Busy, other.Busy)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Directory, other.Directory)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -72,6 +81,7 @@ public sealed partial record SessionSummary
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Busy));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Directory));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

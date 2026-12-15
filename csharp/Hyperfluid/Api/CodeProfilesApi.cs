@@ -21,12 +21,14 @@ public interface ICodeProfilesApi
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<CodeProfileResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        CodeProfilesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -74,6 +76,7 @@ public interface ICodeProfilesApi
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<CodeProfileResponse> UpdateAsync(
         Guid organizationId,
         Guid harborId,
@@ -91,6 +94,7 @@ public interface ICodeProfilesApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteAsync(
         Guid organizationId,
         Guid harborId,
@@ -106,11 +110,13 @@ public interface ICodeProfilesApiWithRawResponse
     /// <summary><see cref="ICodeProfilesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<List<CodeProfileResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        CodeProfilesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -191,12 +197,13 @@ public sealed partial class CodeProfilesApi : ICodeProfilesApi
     public async Task<List<CodeProfileResponse>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        CodeProfilesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .ListAsync(organizationId, harborId, requestOptions, cancellationToken)
+            .ListAsync(organizationId, harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -271,6 +278,7 @@ public sealed class CodeProfilesApiWithRawResponse : ICodeProfilesApiWithRawResp
     public Task<ApiResponse<List<CodeProfileResponse>>> ListAsync(
         Guid organizationId,
         Guid harborId,
+        CodeProfilesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -298,6 +306,7 @@ public sealed class CodeProfilesApiWithRawResponse : ICodeProfilesApiWithRawResp
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
+        request.AddQuery("include_managed", options?.IncludeManaged);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListCodeProfileResponse,
@@ -431,6 +440,7 @@ public sealed class CodeProfilesApiWithRawResponse : ICodeProfilesApiWithRawResp
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(upsertCodeProfileRequest, HyperfluidJsonContext.Default.UpsertCodeProfileRequest);
         return _transport.SendJsonAsync(
@@ -475,6 +485,7 @@ public sealed class CodeProfilesApiWithRawResponse : ICodeProfilesApiWithRawResp
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }

@@ -1,4 +1,5 @@
 // this file is @generated
+use super::virtual_desktop_transport_response::VirtualDesktopTransportResponse;
 
 /// One of the caller's desktops.
 #[derive(Clone, Debug, PartialEq)]
@@ -26,6 +27,8 @@ pub struct VirtualDesktopResponse {
     /// Whether a session can be opened now.
     pub ready: bool,
 
+    pub transport: VirtualDesktopTransportResponse,
+
     pub virtual_machine_id: uuid::Uuid,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -43,6 +46,7 @@ impl VirtualDesktopResponse {
         name: impl Into<String>,
         open_sessions: i32,
         ready: bool,
+        transport: VirtualDesktopTransportResponse,
         virtual_machine_id: uuid::Uuid,
     ) -> Self {
         Self {
@@ -55,6 +59,7 @@ impl VirtualDesktopResponse {
             open_sessions,
             phase: None,
             ready,
+            transport,
             virtual_machine_id,
             extra: serde_json::Map::new(),
         }
@@ -73,7 +78,8 @@ impl crate::models::codec::Decode for VirtualDesktopResponse {
         let field_6 = fields.required("open_sessions")?;
         let field_7 = fields.optional("phase")?;
         let field_8 = fields.required("ready")?;
-        let field_9 = fields.required("virtual_machine_id")?;
+        let field_9 = fields.required("transport")?;
+        let field_10 = fields.required("virtual_machine_id")?;
         let rest = fields.rest()?;
         Ok(Self {
             clipboard: field_0,
@@ -85,7 +91,8 @@ impl crate::models::codec::Decode for VirtualDesktopResponse {
             open_sessions: field_6,
             phase: field_7,
             ready: field_8,
-            virtual_machine_id: field_9,
+            transport: field_9,
+            virtual_machine_id: field_10,
             extra: rest,
         })
     }
@@ -105,6 +112,7 @@ impl crate::models::codec::Encode for VirtualDesktopResponse {
         out.put("open_sessions", &self.open_sessions)?;
         crate::models::codec::put_some(out, "phase", &self.phase)?;
         out.put("ready", &self.ready)?;
+        out.put("transport", &self.transport)?;
         out.put("virtual_machine_id", &self.virtual_machine_id)?;
         crate::models::codec::flatten(out, &self.extra)
     }

@@ -12,12 +12,14 @@ type CodeSessionPurposeDto string
 const (
 	CodeSessionPurposeDtoGeneral        CodeSessionPurposeDto = "general"
 	CodeSessionPurposeDtoSecurityReview CodeSessionPurposeDto = "security_review"
+	CodeSessionPurposeDtoAutomated      CodeSessionPurposeDto = "automated"
 )
 
 // AllCodeSessionPurposeDtoValues lists every CodeSessionPurposeDto value known to this SDK version.
 var AllCodeSessionPurposeDtoValues = []CodeSessionPurposeDto{
 	CodeSessionPurposeDtoGeneral,
 	CodeSessionPurposeDtoSecurityReview,
+	CodeSessionPurposeDtoAutomated,
 }
 
 // String returns the wire representation of the value.

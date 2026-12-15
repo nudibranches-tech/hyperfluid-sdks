@@ -120,6 +120,73 @@ public interface IYggdrasilProductsApi
     );
 
     /// <summary>
+    /// The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+    /// model and the hosts its template declares), whether the caller may allow one, and the team that
+    /// decides: the steward team, else the owner team.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="productId">The <c>product_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BuilderEgressView> RetrieveBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+    /// profile when the next run starts, one added reaches it at once. Only the steward team, else the
+    /// owner team, may.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="productId">The <c>product_id</c> path parameter.</param>
+    /// <param name="setBuilderEgressRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BuilderEgressView> UpdateBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        SetBuilderEgressRequest setBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Allow a host a Builder ran into for every Builder session of the product: kept with the
+    /// product (every teammate's run gets it too) and added at once to the product's Builder profile,
+    /// so a run blocked on it goes on without a restart. Only the steward team, else the owner team,
+    /// may.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="productId">The <c>product_id</c> path parameter.</param>
+    /// <param name="allowBuilderEgressRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<BuilderEgressView> BuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        AllowBuilderEgressRequest allowBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Open a Change on a product: a branch of its repository, a proposal, and, for the Assistant, the
     /// Spec it wrote from a sentence, in one commit by the caller.
     /// </summary>
@@ -485,6 +552,52 @@ public interface IYggdrasilProductsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IYggdrasilProductsApi.RetrieveBuilderEgressAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="productId">The <c>product_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BuilderEgressView>> RetrieveBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IYggdrasilProductsApi.UpdateBuilderEgressAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="productId">The <c>product_id</c> path parameter.</param>
+    /// <param name="setBuilderEgressRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BuilderEgressView>> UpdateBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        SetBuilderEgressRequest setBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IYggdrasilProductsApi.BuilderEgressAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="productId">The <c>product_id</c> path parameter.</param>
+    /// <param name="allowBuilderEgressRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<BuilderEgressView>> BuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        AllowBuilderEgressRequest allowBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IYggdrasilProductsApi.CreateChangeAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -771,6 +884,67 @@ public sealed partial class YggdrasilProductsApi : IYggdrasilProductsApi
     {
         var response = await WithRawResponse
             .RetrieveArchitectureAsync(organizationId, harborId, productId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BuilderEgressView> RetrieveBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveBuilderEgressAsync(organizationId, harborId, productId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BuilderEgressView> UpdateBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        SetBuilderEgressRequest setBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateBuilderEgressAsync(
+                organizationId,
+                harborId,
+                productId,
+                setBuilderEgressRequest,
+                requestOptions,
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<BuilderEgressView> BuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        AllowBuilderEgressRequest allowBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .BuilderEgressAsync(
+                organizationId,
+                harborId,
+                productId,
+                allowBuilderEgressRequest,
+                requestOptions,
+                cancellationToken
+            )
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -1222,6 +1396,160 @@ public sealed class YggdrasilProductsApiWithRawResponse : IYggdrasilProductsApiW
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.Architecture,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BuilderEgressView>> RetrieveBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var productIdSegment = ApiRequest.EncodePathParam(
+            "product_id",
+            productId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/yggdrasil/products/{productIdSegment}/builder-egress",
+            "yggdrasil_products.retrieve_builder_egress"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BuilderEgressView,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BuilderEgressView>> UpdateBuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        SetBuilderEgressRequest setBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(setBuilderEgressRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var productIdSegment = ApiRequest.EncodePathParam(
+            "product_id",
+            productId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Put,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/yggdrasil/products/{productIdSegment}/builder-egress",
+            "yggdrasil_products.update_builder_egress"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(setBuilderEgressRequest, HyperfluidJsonContext.Default.SetBuilderEgressRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BuilderEgressView,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<BuilderEgressView>> BuilderEgressAsync(
+        Guid organizationId,
+        Guid harborId,
+        Guid productId,
+        AllowBuilderEgressRequest allowBuilderEgressRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(allowBuilderEgressRequest);
+
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var productIdSegment = ApiRequest.EncodePathParam(
+            "product_id",
+            productId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/yggdrasil/products/{productIdSegment}/builder-egress",
+            "yggdrasil_products.builder_egress"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(allowBuilderEgressRequest, HyperfluidJsonContext.Default.AllowBuilderEgressRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.BuilderEgressView,
             requestOptions,
             cancellationToken
         );

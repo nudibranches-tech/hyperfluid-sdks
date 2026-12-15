@@ -7,6 +7,9 @@ export const VirtualDesktopEndReason = {
   NeverStarted: "never_started",
   ConcurrentStart: "concurrent_start",
   Revoked: "revoked",
+  HostEnded: "host_ended",
+  HostLost: "host_lost",
+  TakenOver: "taken_over",
 } as const;
 export type VirtualDesktopEndReason =
   (typeof VirtualDesktopEndReason)[keyof typeof VirtualDesktopEndReason];

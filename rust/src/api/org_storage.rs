@@ -42,12 +42,6 @@ impl OrgStorage {
         super::OrgStorageHarbors::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
-    /// The zones API, with the options of this one.
-    #[must_use]
-    pub fn zones(&self) -> super::OrgStorageZones {
-        super::OrgStorageZones::new(self.cfg.clone()).with_options(self.options.clone())
-    }
-
     /// `GET /api/v1/organizations/{organization_id}/storage`.
     ///
     /// # Errors
@@ -82,6 +76,24 @@ impl OrgStorage {
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(patch_org_storage_request)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/storage/zones`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn list_organization_storage_zones(
+        &self,
+        organization_id: uuid::Uuid,
+    ) -> crate::api::Call<Vec<crate::models::StorageZoneView>> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/storage/zones",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

@@ -16,7 +16,7 @@ pub struct ReadinessItem {
 
     /// `model_not_configured`, `model_auth_failed`, `model_secret_missing`, `model_not_ready`,
     /// `model_unsupported`, `model_unchecked`, `forge_missing`, `forge_unchecked`,
-    /// `workstation_permission_missing`, `runner_permission_missing`, `rights_unchecked`,
+    /// `code_permission_missing`, `runner_permission_missing`, `rights_unchecked`,
     /// `unavailable`…
     pub code: String,
 

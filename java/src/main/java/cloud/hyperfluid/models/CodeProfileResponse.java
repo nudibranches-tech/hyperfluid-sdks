@@ -47,6 +47,10 @@ public final class CodeProfileResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> idleTimeoutMinutes = JsonField.missing();
 
+    @JsonProperty("managed_by")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> managedBy = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
 
@@ -96,6 +100,7 @@ public final class CodeProfileResponse {
         this.displayName = builder.displayName;
         this.docker = builder.docker;
         this.idleTimeoutMinutes = builder.idleTimeoutMinutes;
+        this.managedBy = builder.managedBy;
         this.name = builder.name;
         this.network = builder.network;
         this.openrouterKey = builder.openrouterKey;
@@ -131,6 +136,7 @@ public final class CodeProfileResponse {
         builder.displayName = displayName;
         builder.docker = docker;
         builder.idleTimeoutMinutes = idleTimeoutMinutes;
+        builder.managedBy = managedBy;
         builder.name = name;
         builder.network = network;
         builder.openrouterKey = openrouterKey;
@@ -147,7 +153,7 @@ public final class CodeProfileResponse {
     }
 
     /**
-     * The caller may edit and delete it.
+     * The caller may edit and delete it. Never for a managed profile.
      *
      * @return the value, never null
      */
@@ -189,6 +195,17 @@ public final class CodeProfileResponse {
      */
     public Optional<Integer> idleTimeoutMinutes() {
         return idleTimeoutMinutes.asOptional();
+    }
+
+    /**
+     * The platform feature that keeps this profile in sync itself. It is listed only on request (
+     * <code>include_managed</code>), and the update and delete routes refuse it (409 <code>
+     * PROFILE_MANAGED</code>). Absent on every other profile.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> managedBy() {
+        return managedBy.asOptional();
     }
 
     /**
@@ -323,6 +340,7 @@ public final class CodeProfileResponse {
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(docker, that.docker)
                 && Objects.equals(idleTimeoutMinutes, that.idleTimeoutMinutes)
+                && Objects.equals(managedBy, that.managedBy)
                 && Objects.equals(name, that.name)
                 && Objects.equals(network, that.network)
                 && Objects.equals(openrouterKey, that.openrouterKey)
@@ -345,6 +363,7 @@ public final class CodeProfileResponse {
                 displayName,
                 docker,
                 idleTimeoutMinutes,
+                managedBy,
                 name,
                 network,
                 openrouterKey,
@@ -372,6 +391,8 @@ public final class CodeProfileResponse {
                 + docker
                 + ", idleTimeoutMinutes="
                 + idleTimeoutMinutes
+                + ", managedBy="
+                + managedBy
                 + ", name="
                 + name
                 + ", network="
@@ -406,6 +427,7 @@ public final class CodeProfileResponse {
         private String displayName;
         private JsonField<Boolean> docker = JsonField.missing();
         private JsonField<Integer> idleTimeoutMinutes = JsonField.missing();
+        private JsonField<String> managedBy = JsonField.missing();
         private String name;
         private CodeNetworkDto network;
         private JsonField<CodeSecretRefDto> openrouterKey = JsonField.missing();
@@ -422,7 +444,7 @@ public final class CodeProfileResponse {
         private Builder() {}
 
         /**
-         * The caller may edit and delete it.
+         * The caller may edit and delete it. Never for a managed profile.
          *
          * @param canEdit the value
          * @return this builder
@@ -473,6 +495,19 @@ public final class CodeProfileResponse {
          */
         public Builder idleTimeoutMinutes(Integer idleTimeoutMinutes) {
             this.idleTimeoutMinutes = JsonField.ofNullable(idleTimeoutMinutes);
+            return this;
+        }
+
+        /**
+         * The platform feature that keeps this profile in sync itself. It is listed only on request
+         * (<code>include_managed</code>), and the update and delete routes refuse it (409 <code>
+         * PROFILE_MANAGED</code>). Absent on every other profile.
+         *
+         * @param managedBy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder managedBy(String managedBy) {
+            this.managedBy = JsonField.ofNullable(managedBy);
             return this;
         }
 

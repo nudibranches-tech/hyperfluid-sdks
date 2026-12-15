@@ -5,7 +5,9 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.AllowBuilderEgressRequest;
 import cloud.hyperfluid.models.Architecture;
+import cloud.hyperfluid.models.BuilderEgressView;
 import cloud.hyperfluid.models.ChangeView;
 import cloud.hyperfluid.models.CreateChangeRequest;
 import cloud.hyperfluid.models.DescribeRequest;
@@ -19,6 +21,7 @@ import cloud.hyperfluid.models.ProductActivity;
 import cloud.hyperfluid.models.ProductPeople;
 import cloud.hyperfluid.models.ProductView;
 import cloud.hyperfluid.models.ResourceKindsView;
+import cloud.hyperfluid.models.SetBuilderEgressRequest;
 import cloud.hyperfluid.models.SetDraftRequest;
 import cloud.hyperfluid.models.SpecEditRequest;
 import cloud.hyperfluid.models.SpecEditResult;
@@ -469,6 +472,268 @@ public final class YggdrasilProducts {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "502")
                 .options(requestOptions)
                 .returning(Architecture.class);
+    }
+
+    /**
+     * The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+     * model and the hosts its template declares), whether the caller may allow one, and the team
+     * that decides: the steward team, else the owner team.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @return the response body
+     */
+    public BuilderEgressView retrieveBuilderEgress(
+            final UUID organizationId, final UUID harborId, final UUID productId) {
+        return retrieveBuilderEgress(organizationId, harborId, productId, RequestOptions.none());
+    }
+
+    /**
+     * The hosts the product's architect allowed for its Builder sessions (on top of the forge, the
+     * model and the hosts its template declares), whether the caller may allow one, and the team
+     * that decides: the steward team, else the owner team.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BuilderEgressView retrieveBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveBuilderEgress(organizationId, harborId, productId, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<BuilderEgressView> exchangeRetrieveBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(productId, "product_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("yggdrasil/products")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "product_id",
+                                        Utils.encodePathParam(
+                                                "product_id", productId, "simple", false)))
+                        .addPathSegments("builder-egress")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(BuilderEgressView.class);
+    }
+
+    /**
+     * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+     * profile when the next run starts, one added reaches it at once. Only the steward team, else
+     * the owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param setBuilderEgressRequest the request body
+     * @return the response body
+     */
+    public BuilderEgressView updateBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final SetBuilderEgressRequest setBuilderEgressRequest) {
+        return updateBuilderEgress(
+                organizationId,
+                harborId,
+                productId,
+                setBuilderEgressRequest,
+                RequestOptions.none());
+    }
+
+    /**
+     * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the
+     * profile when the next run starts, one added reaches it at once. Only the steward team, else
+     * the owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param setBuilderEgressRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BuilderEgressView updateBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final SetBuilderEgressRequest setBuilderEgressRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateBuilderEgress(
+                        organizationId,
+                        harborId,
+                        productId,
+                        setBuilderEgressRequest,
+                        requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<BuilderEgressView> exchangeUpdateBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final SetBuilderEgressRequest setBuilderEgressRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(productId, "product_id");
+        Objects.requireNonNull(setBuilderEgressRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("yggdrasil/products")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "product_id",
+                                        Utils.encodePathParam(
+                                                "product_id", productId, "simple", false)))
+                        .addPathSegments("builder-egress")
+                        .build();
+        return client.call("PUT", url)
+                .json(setBuilderEgressRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "422")
+                .options(requestOptions)
+                .returning(BuilderEgressView.class);
+    }
+
+    /**
+     * Allow a host a Builder ran into for every Builder session of the product: kept with the
+     * product (every teammate's run gets it too) and added at once to the product's Builder
+     * profile, so a run blocked on it goes on without a restart. Only the steward team, else the
+     * owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param allowBuilderEgressRequest the request body
+     * @return the response body
+     */
+    public BuilderEgressView builderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final AllowBuilderEgressRequest allowBuilderEgressRequest) {
+        return builderEgress(
+                organizationId,
+                harborId,
+                productId,
+                allowBuilderEgressRequest,
+                RequestOptions.none());
+    }
+
+    /**
+     * Allow a host a Builder ran into for every Builder session of the product: kept with the
+     * product (every teammate's run gets it too) and added at once to the product's Builder
+     * profile, so a run blocked on it goes on without a restart. Only the steward team, else the
+     * owner team, may.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param harborId the {@code harbor_id} path parameter
+     * @param productId the {@code product_id} path parameter
+     * @param allowBuilderEgressRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public BuilderEgressView builderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final AllowBuilderEgressRequest allowBuilderEgressRequest,
+            final RequestOptions requestOptions) {
+        return exchangeBuilderEgress(
+                        organizationId,
+                        harborId,
+                        productId,
+                        allowBuilderEgressRequest,
+                        requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<BuilderEgressView> exchangeBuilderEgress(
+            final UUID organizationId,
+            final UUID harborId,
+            final UUID productId,
+            final AllowBuilderEgressRequest allowBuilderEgressRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(productId, "product_id");
+        Objects.requireNonNull(allowBuilderEgressRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("yggdrasil/products")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "product_id",
+                                        Utils.encodePathParam(
+                                                "product_id", productId, "simple", false)))
+                        .addPathSegments("builder-egress")
+                        .build();
+        return client.call("POST", url)
+                .json(allowBuilderEgressRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "422")
+                .options(requestOptions)
+                .returning(BuilderEgressView.class);
     }
 
     /**
@@ -1861,6 +2126,150 @@ public final class YggdrasilProducts {
             return YggdrasilProducts.this
                     .exchangeRetrieveArchitecture(
                             organizationId, harborId, productId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * The hosts the product's architect allowed for its Builder sessions (on top of the forge,
+         * the model and the hosts its template declares), whether the caller may allow one, and the
+         * team that decides: the steward team, else the owner team.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<BuilderEgressView> retrieveBuilderEgress(
+                final UUID organizationId, final UUID harborId, final UUID productId) {
+            return retrieveBuilderEgress(
+                    organizationId, harborId, productId, RequestOptions.none());
+        }
+
+        /**
+         * The hosts the product's architect allowed for its Builder sessions (on top of the forge,
+         * the model and the hosts its template declares), whether the caller may allow one, and the
+         * team that decides: the steward team, else the owner team.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BuilderEgressView> retrieveBuilderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final RequestOptions requestOptions) {
+            return YggdrasilProducts.this
+                    .exchangeRetrieveBuilderEgress(
+                            organizationId, harborId, productId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves
+         * the profile when the next run starts, one added reaches it at once. Only the steward
+         * team, else the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param setBuilderEgressRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<BuilderEgressView> updateBuilderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final SetBuilderEgressRequest setBuilderEgressRequest) {
+            return updateBuilderEgress(
+                    organizationId,
+                    harborId,
+                    productId,
+                    setBuilderEgressRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Replace the hosts allowed for the product's Builder sessions: a host taken away leaves
+         * the profile when the next run starts, one added reaches it at once. Only the steward
+         * team, else the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param setBuilderEgressRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BuilderEgressView> updateBuilderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final SetBuilderEgressRequest setBuilderEgressRequest,
+                final RequestOptions requestOptions) {
+            return YggdrasilProducts.this
+                    .exchangeUpdateBuilderEgress(
+                            organizationId,
+                            harborId,
+                            productId,
+                            setBuilderEgressRequest,
+                            requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Allow a host a Builder ran into for every Builder session of the product: kept with the
+         * product (every teammate's run gets it too) and added at once to the product's Builder
+         * profile, so a run blocked on it goes on without a restart. Only the steward team, else
+         * the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param allowBuilderEgressRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<BuilderEgressView> builderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final AllowBuilderEgressRequest allowBuilderEgressRequest) {
+            return builderEgress(
+                    organizationId,
+                    harborId,
+                    productId,
+                    allowBuilderEgressRequest,
+                    RequestOptions.none());
+        }
+
+        /**
+         * Allow a host a Builder ran into for every Builder session of the product: kept with the
+         * product (every teammate's run gets it too) and added at once to the product's Builder
+         * profile, so a run blocked on it goes on without a restart. Only the steward team, else
+         * the owner team, may.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param harborId the {@code harbor_id} path parameter
+         * @param productId the {@code product_id} path parameter
+         * @param allowBuilderEgressRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<BuilderEgressView> builderEgress(
+                final UUID organizationId,
+                final UUID harborId,
+                final UUID productId,
+                final AllowBuilderEgressRequest allowBuilderEgressRequest,
+                final RequestOptions requestOptions) {
+            return YggdrasilProducts.this
+                    .exchangeBuilderEgress(
+                            organizationId,
+                            harborId,
+                            productId,
+                            allowBuilderEgressRequest,
+                            requestOptions)
                     .sendRaw();
         }
 

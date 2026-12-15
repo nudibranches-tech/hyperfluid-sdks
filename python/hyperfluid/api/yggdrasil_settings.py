@@ -85,6 +85,7 @@ class AsyncYggdrasilSettings(ApiBaseAsync):
         preset: Preset | PresetLiteral,
         forge_org: str | None | Unset = UNSET,
         model: AiModel | AiModelParam | None | Unset = UNSET,
+        parallel_workers: bool | None | Unset = UNSET,
         run_limits: RunLimits | RunLimitsParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -103,7 +104,8 @@ class AsyncYggdrasilSettings(ApiBaseAsync):
         stop the save, and `GET …/yggdrasil/readiness` says the key was not checked. A body without
         `model` removes the model.
 
-        :param forge_org: The organization on the forge that holds its repositories."""
+        :param forge_org: The organization on the forge that holds its repositories.
+        :param parallel_workers: Whether the Builder may split its work across parallel worker sub-agents. Absent until the catalog sets it, which is off: a model served one request at a time only queues them. Stored as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -126,6 +128,9 @@ class AsyncYggdrasilSettings(ApiBaseAsync):
                                 "AiModel | None",
                                 None if isinstance(model, Unset) else model,
                             ),
+                            parallel_workers=None
+                            if isinstance(parallel_workers, Unset)
+                            else parallel_workers,
                             preset=t.cast("Preset", preset),
                             run_limits=t.cast(
                                 "RunLimits | None",
@@ -134,6 +139,7 @@ class AsyncYggdrasilSettings(ApiBaseAsync):
                         ),
                         forge_org=forge_org,
                         model=model,
+                        parallel_workers=parallel_workers,
                         run_limits=run_limits,
                     ),
                     CatalogSettings,
@@ -249,6 +255,7 @@ class YggdrasilSettings(ApiBaseSync):
         preset: Preset | PresetLiteral,
         forge_org: str | None | Unset = UNSET,
         model: AiModel | AiModelParam | None | Unset = UNSET,
+        parallel_workers: bool | None | Unset = UNSET,
         run_limits: RunLimits | RunLimitsParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -267,7 +274,8 @@ class YggdrasilSettings(ApiBaseSync):
         stop the save, and `GET …/yggdrasil/readiness` says the key was not checked. A body without
         `model` removes the model.
 
-        :param forge_org: The organization on the forge that holds its repositories."""
+        :param forge_org: The organization on the forge that holds its repositories.
+        :param parallel_workers: Whether the Builder may split its work across parallel worker sub-agents. Absent until the catalog sets it, which is off: a model served one request at a time only queues them. Stored as NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts."""
         response = self._request(
             ApiRequest(
                 method="put",
@@ -290,6 +298,9 @@ class YggdrasilSettings(ApiBaseSync):
                                 "AiModel | None",
                                 None if isinstance(model, Unset) else model,
                             ),
+                            parallel_workers=None
+                            if isinstance(parallel_workers, Unset)
+                            else parallel_workers,
                             preset=t.cast("Preset", preset),
                             run_limits=t.cast(
                                 "RunLimits | None",
@@ -298,6 +309,7 @@ class YggdrasilSettings(ApiBaseSync):
                         ),
                         forge_org=forge_org,
                         model=model,
+                        parallel_workers=parallel_workers,
                         run_limits=run_limits,
                     ),
                     CatalogSettings,

@@ -13,7 +13,7 @@ namespace Hyperfluid.Models;
 public sealed partial record CodeProfileResponse
 {
     /// <summary>
-    /// The caller may edit and delete it.
+    /// The caller may edit and delete it. Never for a managed profile.
     /// </summary>
     [JsonPropertyName("can_edit")]
     public required bool CanEdit { get; init; }
@@ -33,6 +33,14 @@ public sealed partial record CodeProfileResponse
     /// <summary>The <c>idle_timeout_minutes</c> property.</summary>
     [JsonPropertyName("idle_timeout_minutes")]
     public int? IdleTimeoutMinutes { get; init; }
+
+    /// <summary>
+    /// The platform feature that keeps this profile in sync itself. It is
+    /// listed only on request (<c>include_managed</c>), and the update and delete
+    /// routes refuse it (409 <c>PROFILE_MANAGED</c>). Absent on every other profile.
+    /// </summary>
+    [JsonPropertyName("managed_by")]
+    public string? ManagedBy { get; init; }
 
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
@@ -97,6 +105,7 @@ public sealed partial record CodeProfileResponse
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Docker, other.Docker)
         && global::Hyperfluid.Equality.Equal(IdleTimeoutMinutes, other.IdleTimeoutMinutes)
+        && global::Hyperfluid.Equality.Equal(ManagedBy, other.ManagedBy)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Network, other.Network)
         && global::Hyperfluid.Equality.Equal(OpenrouterKey, other.OpenrouterKey)
@@ -119,6 +128,7 @@ public sealed partial record CodeProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Docker));
         hash.Add(global::Hyperfluid.Equality.Hash(IdleTimeoutMinutes));
+        hash.Add(global::Hyperfluid.Equality.Hash(ManagedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Network));
         hash.Add(global::Hyperfluid.Equality.Hash(OpenrouterKey));

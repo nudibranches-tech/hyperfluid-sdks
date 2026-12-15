@@ -14,6 +14,8 @@ pub enum RunErrorCode {
     Timeout,
     NoPush,
     ModelAuthFailed,
+    BuilderReplaced,
+    ModelProviderUnsupported,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -30,6 +32,8 @@ impl RunErrorCode {
             Self::Timeout => "timeout",
             Self::NoPush => "no_push",
             Self::ModelAuthFailed => "model_auth_failed",
+            Self::BuilderReplaced => "builder_replaced",
+            Self::ModelProviderUnsupported => "model_provider_unsupported",
             Self::Unknown(value) => value,
         }
     }
@@ -45,6 +49,8 @@ impl From<&str> for RunErrorCode {
             "timeout" => Self::Timeout,
             "no_push" => Self::NoPush,
             "model_auth_failed" => Self::ModelAuthFailed,
+            "builder_replaced" => Self::BuilderReplaced,
+            "model_provider_unsupported" => Self::ModelProviderUnsupported,
             other => Self::Unknown(other.to_owned()),
         }
     }

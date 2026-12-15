@@ -12,6 +12,9 @@ pub enum VirtualDesktopEndReason {
     NeverStarted,
     ConcurrentStart,
     Revoked,
+    HostEnded,
+    HostLost,
+    TakenOver,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -26,6 +29,9 @@ impl VirtualDesktopEndReason {
             Self::NeverStarted => "never_started",
             Self::ConcurrentStart => "concurrent_start",
             Self::Revoked => "revoked",
+            Self::HostEnded => "host_ended",
+            Self::HostLost => "host_lost",
+            Self::TakenOver => "taken_over",
             Self::Unknown(value) => value,
         }
     }
@@ -39,6 +45,9 @@ impl From<&str> for VirtualDesktopEndReason {
             "never_started" => Self::NeverStarted,
             "concurrent_start" => Self::ConcurrentStart,
             "revoked" => Self::Revoked,
+            "host_ended" => Self::HostEnded,
+            "host_lost" => Self::HostLost,
+            "taken_over" => Self::TakenOver,
             other => Self::Unknown(other.to_owned()),
         }
     }

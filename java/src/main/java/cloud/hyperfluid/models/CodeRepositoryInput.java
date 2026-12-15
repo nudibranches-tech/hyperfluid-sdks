@@ -31,6 +31,10 @@ public final class CodeRepositoryInput {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> baseRef = JsonField.missing();
 
+    @JsonProperty("branch")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> branch = JsonField.missing();
+
     @JsonProperty("credential")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<CodeSecretRefDto> credential = JsonField.missing();
@@ -51,6 +55,7 @@ public final class CodeRepositoryInput {
 
     private CodeRepositoryInput(Builder builder) {
         this.baseRef = builder.baseRef;
+        this.branch = builder.branch;
         this.credential = builder.credential;
         this.name = builder.name;
         this.provider = builder.provider;
@@ -75,6 +80,7 @@ public final class CodeRepositoryInput {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.baseRef = baseRef;
+        builder.branch = branch;
         builder.credential = credential;
         builder.name = name;
         builder.provider = provider;
@@ -90,6 +96,18 @@ public final class CodeRepositoryInput {
      */
     public Optional<String> baseRef() {
         return baseRef.asOptional();
+    }
+
+    /**
+     * The working branch, created from <code>base_ref</code> when it does not exist yet; absent = a
+     * branch the operator generates. A git ref: letters, digits, <code>.</code>, <code>_</code>,
+     * <code>-</code> and <code>/</code>, at most 255 characters, not starting with <code>-</code>,
+     * not holding <code>..</code>, not ending in <code>.lock</code> or <code>/</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> branch() {
+        return branch.asOptional();
     }
 
     /**
@@ -158,6 +176,7 @@ public final class CodeRepositoryInput {
         }
         CodeRepositoryInput that = (CodeRepositoryInput) o;
         return Objects.equals(baseRef, that.baseRef)
+                && Objects.equals(branch, that.branch)
                 && Objects.equals(credential, that.credential)
                 && Objects.equals(name, that.name)
                 && Objects.equals(provider, that.provider)
@@ -167,7 +186,7 @@ public final class CodeRepositoryInput {
 
     @Override
     public int hashCode() {
-        return Objects.hash(baseRef, credential, name, provider, url, additionalProperties);
+        return Objects.hash(baseRef, branch, credential, name, provider, url, additionalProperties);
     }
 
     @Override
@@ -175,6 +194,8 @@ public final class CodeRepositoryInput {
         return "CodeRepositoryInput{"
                 + "baseRef="
                 + baseRef
+                + ", branch="
+                + branch
                 + ", credential="
                 + credential
                 + ", name="
@@ -191,6 +212,7 @@ public final class CodeRepositoryInput {
     /** Builds {@link CodeRepositoryInput}. */
     public static final class Builder {
         private JsonField<String> baseRef = JsonField.missing();
+        private JsonField<String> branch = JsonField.missing();
         private JsonField<CodeSecretRefDto> credential = JsonField.missing();
         private JsonField<String> name = JsonField.missing();
         private CodeRepositoryProviderDto provider;
@@ -207,6 +229,21 @@ public final class CodeRepositoryInput {
          */
         public Builder baseRef(String baseRef) {
             this.baseRef = JsonField.ofNullable(baseRef);
+            return this;
+        }
+
+        /**
+         * The working branch, created from <code>base_ref</code> when it does not exist yet; absent
+         * = a branch the operator generates. A git ref: letters, digits, <code>.</code>, <code>_
+         * </code>, <code>-</code> and <code>/</code>, at most 255 characters, not starting with
+         * <code>-</code>, not holding <code>..</code>, not ending in <code>.lock</code> or <code>/
+         * </code>.
+         *
+         * @param branch the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder branch(String branch) {
+            this.branch = JsonField.ofNullable(branch);
             return this;
         }
 

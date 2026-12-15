@@ -19,6 +19,13 @@ import { type YggRunStatus, YggRunStatusSerializer } from "./yggRunStatus.js";
 export interface RunView {
   attempt: number;
   changeId: string;
+  /**
+   * The Hyperfluid Code session the Builder works in (its id is the run's own): every member of
+   * the environment who may read Code sessions watches it live, and the run's owner, who owns
+   * it, may steer it. Absent before the session starts and once it was deleted; the transcript
+   * of a finished run is its stored snapshot (`GET …/runs/{id}/transcript`).
+   */
+  codeSessionId?: string | null | undefined;
   commits?: RunCommits | null | undefined;
   /** What the run cost, in millionths of a US dollar, when the provider says. */
   costMicros?: number | null | undefined;
@@ -39,6 +46,8 @@ export interface RunView {
   ownerId: string;
   /** The person's Spec edits the agent rebased over before it pushed. */
   rebasedOver: number;
+  /** The agent's conversation in that session (opencode's id), while the run is active. */
+  sessionId?: string | null | undefined;
   stage?: (RunStage | (string & {})) | null | undefined;
   /** When the current stage began: the elapsed time of the stage. */
   stageSince?: Date | null | undefined;
@@ -54,8 +63,8 @@ export interface RunView {
   tokensOut: number;
   transcript?: TranscriptMeta | null | undefined;
   /**
-   * The run's workstation waits for room in this environment: what the scheduler says, in a
-   * few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
+   * The run waits for room in this environment: what the scheduler or the owner's cap says, in
+   * a few words ("0/3 nodes: Insufficient cpu"). Absent while nothing waits.
    */
   waiting?: string | null | undefined;
   /** Since when it waits for room. */
@@ -70,6 +79,7 @@ export const RunViewSerializer = {
       ...extraProperties(json, [
         "attempt",
         "change_id",
+        "code_session_id",
         "commits",
         "cost_micros",
         "created_at",
@@ -82,6 +92,7 @@ export const RunViewSerializer = {
         "nothing_to_change",
         "owner_id",
         "rebased_over",
+        "session_id",
         "stage",
         "stage_since",
         "started_at",
@@ -97,6 +108,10 @@ export const RunViewSerializer = {
       ]),
       attempt: decodeInteger(json["attempt"], path, "attempt"),
       changeId: decodeString(json["change_id"], path, "change_id"),
+      codeSessionId:
+        json["code_session_id"] != null
+          ? decodeString(json["code_session_id"], path, "code_session_id")
+          : json["code_session_id"],
       commits:
         json["commits"] != null
           ? RunCommitsSerializer.parse(json["commits"], decodePath(path, "commits"))
@@ -132,6 +147,10 @@ export const RunViewSerializer = {
       ),
       ownerId: decodeString(json["owner_id"], path, "owner_id"),
       rebasedOver: decodeInteger(json["rebased_over"], path, "rebased_over"),
+      sessionId:
+        json["session_id"] != null
+          ? decodeString(json["session_id"], path, "session_id")
+          : json["session_id"],
       stage:
         json["stage"] != null
           ? RunStageSerializer.parse(json["stage"], decodePath(path, "stage"))
@@ -183,6 +202,7 @@ export const RunViewSerializer = {
       ...extraProperties(value, [
         "attempt",
         "changeId",
+        "codeSessionId",
         "commits",
         "costMicros",
         "createdAt",
@@ -195,6 +215,7 @@ export const RunViewSerializer = {
         "nothingToChange",
         "ownerId",
         "rebasedOver",
+        "sessionId",
         "stage",
         "stageSince",
         "startedAt",
@@ -210,6 +231,7 @@ export const RunViewSerializer = {
       ]),
       attempt: value.attempt,
       change_id: value.changeId,
+      code_session_id: value.codeSessionId,
       commits:
         value.commits != null
           ? RunCommitsSerializer.serialize(value.commits)
@@ -226,6 +248,7 @@ export const RunViewSerializer = {
       nothing_to_change: value.nothingToChange,
       owner_id: value.ownerId,
       rebased_over: value.rebasedOver,
+      session_id: value.sessionId,
       stage:
         value.stage != null ? RunStageSerializer.serialize(value.stage) : value.stage,
       stage_since: value.stageSince,

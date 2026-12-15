@@ -10,7 +10,7 @@ from perseid_mock import call, decode, mock
 
 class YggdrasilSettingsTest(unittest.TestCase):
     def test_retrieve(self) -> None:
-        client, requests = mock(200, "application/json", '{"preset":"solo"}')
+        client, requests = mock(200, "application/json", '{"preset":"organisation"}')
         call(
             client.yggdrasil.settings.retrieve,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -24,12 +24,12 @@ class YggdrasilSettingsTest(unittest.TestCase):
         )
 
     def test_update(self) -> None:
-        client, requests = mock(200, "application/json", '{"preset":"solo"}')
+        client, requests = mock(200, "application/json", '{"preset":"organisation"}')
         call(
             client.yggdrasil.settings.update,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(CatalogSettings, '{"preset":"solo"}'),
+            body=decode(CatalogSettings, '{"preset":"organisation"}'),
         )
         self.assertEqual(
             requests,

@@ -6,7 +6,7 @@ import "encoding/json"
 
 // CodeProfileResponse is the CodeProfileResponse object of the Hyperfluid API.
 type CodeProfileResponse struct {
-	// The caller may edit and delete it.
+	// The caller may edit and delete it. Never for a managed profile.
 	CanEdit bool `json:"can_edit"`
 
 	Description *string `json:"description,omitempty"`
@@ -16,6 +16,11 @@ type CodeProfileResponse struct {
 	Docker *bool `json:"docker,omitempty"`
 
 	IdleTimeoutMinutes *int32 `json:"idle_timeout_minutes,omitempty"`
+
+	// The platform feature that keeps this profile in sync itself. It is
+	// listed only on request (`include_managed`), and the update and delete
+	// routes refuse it (409 `PROFILE_MANAGED`). Absent on every other profile.
+	ManagedBy *string `json:"managed_by,omitempty"`
 
 	Name string `json:"name"`
 
@@ -57,7 +62,7 @@ func (v *CodeProfileResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "can_edit", "description", "display_name", "docker", "idle_timeout_minutes", "name", "network", "openrouter_key", "owner", "secrets", "service_account", "setup_script", "sharing", "size", "skill_registries", "variables")
+	v.ExtraFields = extraFields(fields, "can_edit", "description", "display_name", "docker", "idle_timeout_minutes", "managed_by", "name", "network", "openrouter_key", "owner", "secrets", "service_account", "setup_script", "sharing", "size", "skill_registries", "variables")
 	return nil
 }
 

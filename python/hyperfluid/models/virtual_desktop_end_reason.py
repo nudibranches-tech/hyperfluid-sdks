@@ -12,9 +12,19 @@ class VirtualDesktopEndReason(StrEnum):
     NEVER_STARTED = "never_started"
     CONCURRENT_START = "concurrent_start"
     REVOKED = "revoked"
+    HOST_ENDED = "host_ended"
+    HOST_LOST = "host_lost"
+    TAKEN_OVER = "taken_over"
 
 
 VirtualDesktopEndReasonLiteral: t.TypeAlias = t.Literal[
-    "gateway_ended", "gateway_lost", "never_started", "concurrent_start", "revoked"
+    "gateway_ended",
+    "gateway_lost",
+    "never_started",
+    "concurrent_start",
+    "revoked",
+    "host_ended",
+    "host_lost",
+    "taken_over",
 ]
 """The values of :class:`VirtualDesktopEndReason`, which arguments take as plain strings too."""

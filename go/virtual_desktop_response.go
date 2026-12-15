@@ -34,6 +34,8 @@ type VirtualDesktopResponse struct {
 	// Whether a session can be opened now.
 	Ready bool `json:"ready"`
 
+	Transport VirtualDesktopTransportResponse `json:"transport"`
+
 	VirtualMachineID uuid.UUID `json:"virtual_machine_id"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -47,11 +49,11 @@ func (v *VirtualDesktopResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "VirtualDesktopResponse", "clipboard", "file_transfer", "guest_username", "harbor_id", "name", "open_sessions", "ready", "virtual_machine_id")
+	fields, err := objectFields(data, "VirtualDesktopResponse", "clipboard", "file_transfer", "guest_username", "harbor_id", "name", "open_sessions", "ready", "transport", "virtual_machine_id")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "clipboard", "file_transfer", "guest_username", "harbor_id", "name", "not_ready_reason", "open_sessions", "phase", "ready", "virtual_machine_id")
+	v.ExtraFields = extraFields(fields, "clipboard", "file_transfer", "guest_username", "harbor_id", "name", "not_ready_reason", "open_sessions", "phase", "ready", "transport", "virtual_machine_id")
 	return nil
 }
 

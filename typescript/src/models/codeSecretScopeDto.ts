@@ -4,6 +4,7 @@ import { decodeString } from "../decode.js";
 export const CodeSecretScopeDto = {
   Organization: "organization",
   Owner: "owner",
+  Console: "console",
 } as const;
 export type CodeSecretScopeDto =
   (typeof CodeSecretScopeDto)[keyof typeof CodeSecretScopeDto];

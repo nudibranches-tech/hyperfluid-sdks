@@ -221,6 +221,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>virtual_desktop_session</c></summary>
     public static AuditLogEventType VirtualDesktopSession { get; } = new("virtual_desktop_session");
 
+    /// <summary><c>virtual_desktop_transport</c></summary>
+    public static AuditLogEventType VirtualDesktopTransport { get; } = new("virtual_desktop_transport");
+
     /// <summary><c>access_request_created</c></summary>
     public static AuditLogEventType AccessRequestCreated { get; } = new("access_request_created");
 
@@ -392,6 +395,7 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "sftp_key_revoked"
                 or "yggdrasil_process"
                 or "virtual_desktop_session"
+                or "virtual_desktop_transport"
                 or "access_request_created"
                 or "access_request_approved"
                 or "access_request_approval_invalidated"
@@ -632,6 +636,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>virtual_desktop_session</c></summary>
         public const string VirtualDesktopSession = "virtual_desktop_session";
+
+        /// <summary><c>virtual_desktop_transport</c></summary>
+        public const string VirtualDesktopTransport = "virtual_desktop_transport";
 
         /// <summary><c>access_request_created</c></summary>
         public const string AccessRequestCreated = "access_request_created";

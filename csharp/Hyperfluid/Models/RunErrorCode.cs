@@ -32,6 +32,12 @@ public readonly partial record struct RunErrorCode(string Value) : IStringEnum<R
     /// <summary><c>model_auth_failed</c></summary>
     public static RunErrorCode ModelAuthFailed { get; } = new("model_auth_failed");
 
+    /// <summary><c>builder_replaced</c></summary>
+    public static RunErrorCode BuilderReplaced { get; } = new("builder_replaced");
+
+    /// <summary><c>model_provider_unsupported</c></summary>
+    public static RunErrorCode ModelProviderUnsupported { get; } = new("model_provider_unsupported");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -41,7 +47,9 @@ public readonly partial record struct RunErrorCode(string Value) : IStringEnum<R
                 or "turn_failed"
                 or "timeout"
                 or "no_push"
-                or "model_auth_failed";
+                or "model_auth_failed"
+                or "builder_replaced"
+                or "model_provider_unsupported";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -66,6 +74,12 @@ public readonly partial record struct RunErrorCode(string Value) : IStringEnum<R
 
         /// <summary><c>model_auth_failed</c></summary>
         public const string ModelAuthFailed = "model_auth_failed";
+
+        /// <summary><c>builder_replaced</c></summary>
+        public const string BuilderReplaced = "builder_replaced";
+
+        /// <summary><c>model_provider_unsupported</c></summary>
+        public const string ModelProviderUnsupported = "model_provider_unsupported";
     }
 
     static RunErrorCode IStringEnum<RunErrorCode>.FromValue(string value) => new(value);

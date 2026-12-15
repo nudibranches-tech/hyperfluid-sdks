@@ -215,6 +215,9 @@ import java.util.Objects;
             value = AuditLogEvent.VirtualDesktopSession.class,
             name = "virtual_desktop_session"),
     @JsonSubTypes.Type(
+            value = AuditLogEvent.VirtualDesktopTransport.class,
+            name = "virtual_desktop_transport"),
+    @JsonSubTypes.Type(
             value = AuditLogEvent.AccessRequestCreated.class,
             name = "access_request_created"),
     @JsonSubTypes.Type(
@@ -1839,6 +1842,28 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code virtual_desktop_transport} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVirtualDesktopTransport() {
+        return this instanceof VirtualDesktopTransport;
+    }
+
+    /**
+     * This value as the {@code virtual_desktop_transport} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VirtualDesktopTransport asVirtualDesktopTransport() {
+        if (this instanceof VirtualDesktopTransport) {
+            return (VirtualDesktopTransport) this;
+        }
+        throw new IllegalStateException("not the virtual_desktop_transport variant: " + type());
+    }
+
+    /**
      * Whether this is the {@code access_request_created} variant.
      *
      * @return whether it is
@@ -3162,6 +3187,14 @@ public abstract class AuditLogEvent {
          * @return the result
          */
         R visitVirtualDesktopSession(AuditLogEventVirtualDesktopSessionVariant value);
+
+        /**
+         * Visits the {@code virtual_desktop_transport} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVirtualDesktopTransport(AuditLogEventVirtualDesktopTransportVariant value);
 
         /**
          * Visits the {@code access_request_created} variant.
@@ -8324,6 +8357,77 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitVirtualDesktopSession(data);
+        }
+    }
+
+    /** The {@code virtual_desktop_transport} variant. */
+    @JsonTypeName("virtual_desktop_transport")
+    public static final class VirtualDesktopTransport extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVirtualDesktopTransportVariant data;
+
+        private VirtualDesktopTransport() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VirtualDesktopTransport(AuditLogEventVirtualDesktopTransportVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VirtualDesktopTransport of(AuditLogEventVirtualDesktopTransportVariant data) {
+            return new VirtualDesktopTransport(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "virtual_desktop_transport";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVirtualDesktopTransportVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VirtualDesktopTransport that = (VirtualDesktopTransport) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VirtualDesktopTransport{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVirtualDesktopTransport(data);
         }
     }
 
