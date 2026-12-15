@@ -30096,11 +30096,20 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "include_managed",
+            "in": "query",
+            "description": "Also list the profiles a platform feature keeps in sync itself\n(`managed_by`); they stay out of the list, and so of the profile\npickers, otherwise.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Team profiles and the caller's personal ones",
+            "description": "Team profiles and the caller's personal ones, without the profiles a platform feature keeps in sync itself unless `include_managed`",
             "content": {
               "application/json": {
                 "schema": {
@@ -30361,6 +30370,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "A profile a platform feature keeps in sync itself (`PROFILE_MANAGED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
           }
         }
       },
@@ -30416,6 +30435,16 @@
           },
           "404": {
             "description": "No such profile the caller may see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A profile a platform feature keeps in sync itself (`PROFILE_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -30538,7 +30567,7 @@
             }
           },
           "400": {
-            "description": "Invalid repositories, credential, profile, model or attachment",
+            "description": "Invalid repositories (a `branch` that is not a git ref included), credential (a secret of scope `console` included), profile, model or attachment",
             "content": {
               "application/json": {
                 "schema": {
@@ -44665,7 +44694,7 @@
             }
           },
           "422": {
-            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label, codes `length` and `regex`; code `ambiguous_name` when it ends with `-cd` or `-importer` or contains `-cd-`, which would make its objects' names those of another virtual machine, when a virtual machine of the environment named `<name>-cd`, `<name>-importer` or `<name>-cd-…` exists, or when a volume of the environment adopted the root disk of an earlier virtual machine of that name) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
+            "description": "Invalid `name` (1 to 60 characters, a lowercase DNS label, codes `length` and `regex`; code `ambiguous_name` when it ends with `-cd` or `-importer` or contains `-cd-`, which would make its objects' names those of another virtual machine, when a virtual machine of the environment named `<name>-cd`, `<name>-importer` or `<name>-cd-…` exists, or when a volume of the environment adopted the root disk of an earlier virtual machine of that name) or `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`, `reserved_port`); `root_disk_volume_backend` is not ready (`VolumeBackendNotReady`), does not exist or does not serve virtual machines; or a `placement_group` that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or whose storage would not serve it (`STORAGE_NOT_SERVING`); or a `desktop` with `user_data_secret_name` (`DESKTOP_USER_DATA_CONFLICT`), an installer image (`DESKTOP_IMAGE_NOT_DISK`), `network_ports` or `port_forward: true` (`DESKTOP_NETWORK_MANAGED`), or a channel its security rule forbids (`DESKTOP_POLICY_FORBIDS`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -47516,7 +47545,7 @@
             }
           },
           "403": {
-            "description": "Not a writer of the Change; needs_workstation_create: building runs a workstation for the caller",
+            "description": "Not a writer of the Change; needs_workstation_create: building runs a Code session for the caller",
             "content": {
               "application/json": {
                 "schema": {
@@ -47536,7 +47565,7 @@
             }
           },
           "409": {
-            "description": "plan_stale, plan_missing, run_active, model_not_configured, feature_missing, branch_unprotected, change_closed, rights_unchecked (the right to create workstations could not be checked yet: try again)",
+            "description": "plan_stale, plan_missing, run_active, model_not_configured, feature_missing, branch_unprotected, change_closed, rights_unchecked (the right to create Code sessions could not be checked yet: try again)",
             "content": {
               "application/json": {
                 "schema": {
@@ -49042,7 +49071,7 @@
         "tags": [
           "Yggdrasil"
         ],
-        "summary": "The live draft of a Change for the caller: the app the Builder keeps running in the caller's\nown Builder workstation of the product, its port, and whether the workstation runs. Framed\nthrough the workstation preview (`POST /api/dev/workstations/{id}/preview-authorize/{port}`),\nwhich only the workstation's owner may open; absent for anyone else.",
+        "summary": "The live draft of a Change for the caller: the app the Builder keeps running in the Code\nsession of the caller's active run, its port, and whether the sandbox runs. Framed through the\nsession's preview (`POST …/code/sessions/{code_session_id}/preview-authorize/{port}`), which\nonly the session's owner may open; absent for anyone else, and once the run ended.",
         "operationId": "get_yggdrasil_draft_preview",
         "parameters": [
           {
@@ -51625,6 +51654,252 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "The hosts the product's architect allowed for its Builder sessions (on top of the forge, the\nmodel and the hosts its template declares), whether the caller may allow one, and the team that\ndecides: the steward team, else the owner team.",
+        "operationId": "get_yggdrasil_builder_egress",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The allowed hosts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuilderEgressView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such product in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Replace the hosts allowed for the product's Builder sessions: a host taken away leaves the\nprofile when the next run starts, one added reaches it at once. Only the steward team, else the\nowner team, may.",
+        "operationId": "set_yggdrasil_builder_egress",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetBuilderEgressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The allowed hosts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuilderEgressView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not in the team that decides (reason not_steward)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such product in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A host the platform does not admit, or too many",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Allow a host a Builder ran into for every Builder session of the product: kept with the\nproduct (every teammate's run gets it too) and added at once to the product's Builder profile,\nso a run blocked on it goes on without a restart. Only the steward team, else the owner team,\nmay.",
+        "operationId": "allow_yggdrasil_builder_egress",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllowBuilderEgressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The allowed hosts, and whether the product's Builder profile has it now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuilderEgressView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not in the team that decides (reason not_steward)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such product in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not a host the platform admits, or the list is full",
             "content": {
               "application/json": {
                 "schema": {
@@ -75247,86 +75522,6 @@
         }
       }
     },
-    "/api/v1/organizations/{organization_id}/storage/zones/{zone_id}": {
-      "post": {
-        "tags": [
-          "OrgStorage"
-        ],
-        "operationId": "enable_org_storage_zone",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "zone_id",
-            "in": "path",
-            "description": "Catalog id of the storage zone (matches a `cephZones` entry and the\nOrgStorage CR name in the org namespace).",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Zone enabled (or already enabled)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrgStorageView"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Primary zone, unknown zone id, or zone shares the primary's CephCluster",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "No grant of the organization covers the zone's storage backend",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Primary storage backend not provisioned for this organization",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "The zone's s0 host label `<org>-<zone>` overflows 63 characters or is already another organization's",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/organizations/{organization_id}/support/tickets": {
       "get": {
         "tags": [
@@ -76851,6 +77046,219 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions": {
+      "post": {
+        "tags": [
+          "VirtualDesktops"
+        ],
+        "summary": "Opens a Bluewarp session on the caller's own desktop.",
+        "description": "Every check runs first, in the RDP mint's order with the transport steps\n(build contract 1.9). The session is written and its `Authorized` audit\nrow acknowledged, the relay ticket registered, and only then the\n60-second token signed. The token is bound to the key whose thumbprint the\nbody names and is verified by the desktop's host; there is no username and\nno password. Never cached.",
+        "operationId": "open_virtual_desktop_bluewarp_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenVirtualDesktopBluewarpSessionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "A session was opened: the relay URL and ticket, the host certificate hashes to pin, and the session token. Sent with `Cache-Control: no-store`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenVirtualDesktopBluewarpSessionResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A user login from hfctl (`CLI_TOKEN_NOT_ALLOWED`), a service account (`DESKTOP_HUMAN_ONLY`), the feature is off (`FEATURE_DISABLED`), the caller does not own the desktop (`DESKTOP_NOT_OWNED`), the rules no longer allow Bluewarp (`DESKTOP_TRANSPORT_FORBIDDEN`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not a desktop (`NOT_A_DESKTOP`), the desktop runs on RDP (`DESKTOP_TRANSPORT_MISMATCH`), quarantined (`DESKTOP_QUARANTINED`), not ready (`DESKTOP_NOT_READY`), or its host is not ready (`DESKTOP_HOST_NOT_READY`, with `Retry-After` unless waiting cannot help)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The client is not `web` (`DESKTOP_CLIENT_UNSUPPORTED`), or the key algorithm or thumbprint is malformed (`DESKTOP_KEY_INVALID`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The organization or the user has too many open sessions (`DESKTOP_SESSION_LIMIT`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bluewarp is not available on this installation, its issuer key is not loaded, or no relay replica took the ticket (`DESKTOP_BLUEWARP_UNAVAILABLE`); or the session could not be recorded (`AUDIT_UNAVAILABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/bluewarp-sessions/{session_id}/renew": {
+      "post": {
+        "tags": [
+          "VirtualDesktops"
+        ],
+        "summary": "Renews the caller's running Bluewarp session.",
+        "description": "Re-runs the mint's checks (membership and permission by the route's\nguards; feature, desktop, owner, transport, recording, quarantine here) and\nsigns a token with the same session, key, hard end and host, whose grants\ncan only narrow. A refusal answers its code and the host then ends the\nsession when its lease runs out. Never cached.",
+        "operationId": "renew_virtual_desktop_bluewarp_session",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A renewal token. Sent with `Cache-Control: no-store`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenewVirtualDesktopBluewarpSessionResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`CLI_TOKEN_NOT_ALLOWED`, `DESKTOP_HUMAN_ONLY`, `FEATURE_DISABLED`, `DESKTOP_NOT_OWNED`, `DESKTOP_TRANSPORT_FORBIDDEN` or `DESKTOP_RECORDING_REQUIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The session is ended, past its hard end, not the caller's, not on this desktop, or its host restarted (`DESKTOP_SESSION_NOT_OPEN`); `NOT_A_DESKTOP`, `DESKTOP_TRANSPORT_MISMATCH`, `DESKTOP_QUARANTINED`; or the host has not answered recently (`DESKTOP_HOST_NOT_READY`, with `Retry-After`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bluewarp is not available on this installation or its issuer key is not loaded (`DESKTOP_BLUEWARP_UNAVAILABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd": {
       "delete": {
         "tags": [
@@ -77003,7 +77411,7 @@
             }
           },
           "422": {
-            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`), or invalid `resources` (`resources.cpu`: `invalid_cpu`; `resources.memory`: `invalid_memory`; `resources.disk`: `invalid_disk` (also any disk change once the root disk was handed over to a volume), `disk_shrink`), or a root disk growth on a backend that cannot expand a volume, or invalid `media` (`too_many_media`, `invalid_media_name`, `reserved_media_name` (also for a new name whose import objects a virtual machine `<vm>-cd-<media>` or `<vm>-cd-<media>-importer` of the environment holds), `duplicate_media_name`, `not_an_iso`, `image_not_available`, `media_in_use`), `boot_order` (`invalid_boot_order`) or `boot_disk.volume_name` (`boot_disk_is_data_disk`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
+            "description": "Invalid `network_ports` (codes `too_many_ports`, `invalid_port_name`, `duplicate_port_name`, `duplicate_port`, `invalid_port`, `reserved_port`), or invalid `resources` (`resources.cpu`: `invalid_cpu`; `resources.memory`: `invalid_memory`; `resources.disk`: `invalid_disk` (also any disk change once the root disk was handed over to a volume), `disk_shrink`), or a root disk growth on a backend that cannot expand a volume, or invalid `media` (`too_many_media`, `invalid_media_name`, `reserved_media_name` (also for a new name whose import objects a virtual machine `<vm>-cd-<media>` or `<vm>-cd-<media>-importer` of the environment holds), `duplicate_media_name`, `not_an_iso`, `image_not_available`, `media_in_use`), `boot_order` (`invalid_boot_order`) or `boot_disk.volume_name` (`boot_disk_is_data_disk`), or a `placement` group that is not usable (`PLACEMENT_GROUP_NOT_USABLE`) or that a volume's storage does not serve, or a volume bound inside machines the group does not have, cannot follow (`STORAGE_NOT_SERVING`); or any `network_ports` / `port_forward: true` on a virtual desktop (code `DESKTOP_NETWORK_MANAGED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -77116,6 +77524,121 @@
           },
           "503": {
             "description": "The gateway is not available (`DESKTOP_GATEWAY_UNAVAILABLE`), or the session could not be recorded (`AUDIT_UNAVAILABLE`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport": {
+      "put": {
+        "tags": [
+          "VirtualDesktops"
+        ],
+        "summary": "Sets or removes a desktop's transport override.",
+        "description": "The desktop's owner, or anyone holding `virtual_machine:desktop_break_glass`\non it with a `reason`. The override must name a transport the rules allow;\n`null` removes it. Audited (`virtual_desktop_transport`) before the write.\nA running desktop is restarted by the operator to apply it: the same\nconditional write sets a fresh `spec.restartRequest` (the caller does not\nrestart it). A stopped desktop moves at its next start; meanwhile the\nchange is reported as `pending`.",
+        "operationId": "set_virtual_desktop_transport",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetVirtualDesktopTransportBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "The override is set (or removed, or already had that value); a running desktop restarts to apply it"
+          },
+          "400": {
+            "description": "A break-glass change without a `reason` of 1 to 500 characters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`CLI_TOKEN_NOT_ALLOWED`, `DESKTOP_HUMAN_ONLY`, `FEATURE_DISABLED`, or not the owner and no break-glass permission (`DESKTOP_BREAK_GLASS_REQUIRED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not a desktop (`NOT_A_DESKTOP`), or the desktop changed meanwhile (`CONFLICT`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The rules do not allow that transport (`DESKTOP_TRANSPORT_FORBIDDEN`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bluewarp is not available on this installation (`DESKTOP_BLUEWARP_UNAVAILABLE`), or the change could not be recorded (`AUDIT_UNAVAILABLE`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -90589,6 +91112,19 @@
           }
         }
       },
+      "AllowBuilderEgressRequest": {
+        "type": "object",
+        "description": "Allow one more host for the product's Builder sessions.",
+        "required": [
+          "fqdn"
+        ],
+        "properties": {
+          "fqdn": {
+            "type": "string",
+            "description": "A host name (`registry.npmjs.org`) or a wildcard of at least two labels (`*.example.com`)."
+          }
+        }
+      },
       "AnalyticsSummary": {
         "type": "object",
         "required": [
@@ -95565,6 +96101,25 @@
           },
           {
             "type": "object",
+            "description": "The per-desktop transport override changed (ADR-0094): set, changed\nor removed by the owner, or by a break-glass holder with a reason.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/VirtualDesktopTransportLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "virtual_desktop_transport"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "A member opened an access request (ADR-0077).",
             "required": [
               "data",
@@ -96262,6 +96817,7 @@
           "sftp_key_revoked",
           "yggdrasil_process",
           "virtual_desktop_session",
+          "virtual_desktop_transport",
           "access_request_created",
           "access_request_approved",
           "access_request_approval_invalidated",
@@ -97542,13 +98098,110 @@
           },
           "code": {
             "type": "string",
-            "description": "`feature_missing`, `workstation_permission_missing`, `runner_permission_missing`, `model_not_configured`,\n`branch_unprotected`, `item_conflict`…"
+            "description": "`feature_missing`, `code_permission_missing`, `runner_permission_missing`, `model_not_configured`,\n`branch_unprotected`, `item_conflict`…"
           },
           "text": {
             "type": "string",
             "description": "The plain sentence the Change shows."
           }
         }
+      },
+      "BluewarpClientKind": {
+        "type": "string",
+        "description": "`client` of the mint body.",
+        "enum": [
+          "web",
+          "native"
+        ]
+      },
+      "BluewarpCodecState": {
+        "type": "string",
+        "description": "The host's video encoder.",
+        "enum": [
+          "available",
+          "unavailable",
+          "loading"
+        ]
+      },
+      "BluewarpGrant": {
+        "type": "string",
+        "description": "A capability of a Bluewarp session. Increment 1 signs `view` and\n`control`; the four channel grants are reserved and refused by the signer.",
+        "enum": [
+          "view",
+          "control",
+          "clipboard_to_host",
+          "clipboard_from_host",
+          "file_to_host",
+          "file_from_host"
+        ]
+      },
+      "BluewarpHostState": {
+        "type": "object",
+        "description": "A Bluewarp desktop's host, from its last verified status.",
+        "required": [
+          "reachable",
+          "codec",
+          "session"
+        ],
+        "properties": {
+          "codec": {
+            "$ref": "#/components/schemas/BluewarpCodecState"
+          },
+          "reachable": {
+            "type": "boolean",
+            "description": "A status signed by the desktop's identity was verified within two\npolls."
+          },
+          "session": {
+            "$ref": "#/components/schemas/BluewarpSessionState"
+          },
+          "version": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "BluewarpKeyAlgorithm": {
+        "type": "string",
+        "description": "`key_algorithm` of the mint body: the algorithm of the key the client\ngenerated (WebCrypto, non-extractable).",
+        "enum": [
+          "Ed25519",
+          "ES256"
+        ]
+      },
+      "BluewarpOutput": {
+        "type": "object",
+        "description": "The fixed output of increment 1, scaled in the page.",
+        "required": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "properties": {
+          "fps": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "BluewarpSessionState": {
+        "type": "string",
+        "description": "The owner's desktop session unit in the guest.",
+        "enum": [
+          "running",
+          "starting",
+          "failed"
+        ]
       },
       "BounceCode": {
         "type": "string",
@@ -98656,6 +99309,38 @@
           }
         }
       },
+      "BuilderEgressView": {
+        "type": "object",
+        "description": "The product-allowed hosts and who may change them.",
+        "required": [
+          "allowed",
+          "may_allow"
+        ],
+        "properties": {
+          "allowed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The hosts the product's architect allowed for its Builder sessions, oldest first. The\ntemplate's own hosts (`egress` in `yggdrasil.yaml`) come on top of them."
+          },
+          "applied": {
+            "type": "integer",
+            "format": "int32",
+            "description": "After a change: how many Builder profiles of the product took it at once (1, or 0 when the\nproduct has none yet: its next run writes it).",
+            "minimum": 0,
+            "nullable": true
+          },
+          "decided_by": {
+            "$ref": "#/components/schemas/Team",
+            "nullable": true
+          },
+          "may_allow": {
+            "type": "boolean",
+            "description": "The caller is in the team that decides: they may allow a host."
+          }
+        }
+      },
       "CanonicalRefs": {
         "type": "object",
         "required": [
@@ -99155,7 +99840,7 @@
       },
       "CatalogSettings": {
         "type": "object",
-        "description": "The preset of a catalog, its AI model, its run limits and the forge organization that holds its\nrepositories.\nThe catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the\nroute's, never a setting.",
+        "description": "The preset of a catalog, its AI model, its run limits, whether its Builder splits work across\nparallel agents, and the forge organization that holds its\nrepositories.\nThe catalog's harbor is the one whose forge and registry it uses (ADR-0060 D12): it is the\nroute's, never a setting.",
         "required": [
           "preset"
         ],
@@ -99167,6 +99852,11 @@
           },
           "model": {
             "$ref": "#/components/schemas/AiModel",
+            "nullable": true
+          },
+          "parallel_workers": {
+            "type": "boolean",
+            "description": "Whether the Builder may split its work across parallel worker sub-agents. Absent until the\ncatalog sets it, which is off: a model served one request at a time only queues them. Stored\nas NULL when unset and resolved ([`CatalogSettings::parallel_workers`]) when a run starts.",
             "nullable": true
           },
           "preset": {
@@ -101137,7 +101827,7 @@
         "properties": {
           "can_edit": {
             "type": "boolean",
-            "description": "The caller may edit and delete it."
+            "description": "The caller may edit and delete it. Never for a managed profile."
           },
           "description": {
             "type": "string",
@@ -101154,6 +101844,11 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
+            "nullable": true
+          },
+          "managed_by": {
+            "type": "string",
+            "description": "The platform feature that keeps this profile in sync itself. It is\nlisted only on request (`include_managed`), and the update and delete\nroutes refuse it (409 `PROFILE_MANAGED`). Absent on every other profile.",
             "nullable": true
           },
           "name": {
@@ -101423,6 +102118,11 @@
             "description": "Branch to start from; absent = the remote default.",
             "nullable": true
           },
+          "branch": {
+            "type": "string",
+            "description": "The working branch, created from `base_ref` when it does not exist\nyet; absent = a branch the operator generates. A git ref: letters,\ndigits, `.`, `_`, `-` and `/`, at most 255 characters, not starting\nwith `-`, not holding `..`, not ending in `.lock` or `/`.",
+            "nullable": true
+          },
           "credential": {
             "$ref": "#/components/schemas/CodeSecretRefDto",
             "nullable": true
@@ -101476,7 +102176,8 @@
         "type": "string",
         "enum": [
           "organization",
-          "owner"
+          "owner",
+          "console"
         ]
       },
       "CodeSecretVariableDto": {
@@ -101701,7 +102402,8 @@
         "type": "string",
         "enum": [
           "general",
-          "security_review"
+          "security_review",
+          "automated"
         ]
       },
       "CodeSessionResources": {
@@ -112121,6 +112823,14 @@
           }
         }
       },
+      "DesktopTransport": {
+        "type": "string",
+        "description": "How a desktop is reached. One per desktop per boot: the other stack is\ninstalled and masked, and its network path is closed (C-BW-MODE-1).",
+        "enum": [
+          "bluewarp",
+          "rdp"
+        ]
+      },
       "DestinationConfig": {
         "type": "object",
         "description": "Configuration for a FileRouter destination\nAllows routing to different Data Docks with specific prefixes",
@@ -113733,13 +114443,18 @@
       },
       "DraftPreview": {
         "type": "object",
-        "description": "The live draft of a Change (owner decision 2026-11-30): the app the Builder runs in the\ncaller's own Builder workstation while it works, framed through the workstation preview\n(`/api/dev/workstations/{id}/preview-authorize/{port}`, owner-scoped). Labelled a draft: only\nStaging and Production run images the platform built.",
+        "description": "The live draft of a Change (owner decision 2026-11-30): the app the Builder runs in its Code\nsession while it works, framed through the session's preview\n(`POST …/code/sessions/{id}/preview-authorize/{port}`, which only the session's owner, the\nperson who started the run, may open). Labelled a draft: only Staging and Production run images\nthe platform built.",
         "required": [
-          "workstation_id",
+          "code_session_id",
           "port",
           "ready"
         ],
         "properties": {
+          "code_session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The caller's Builder session of the Change: the Code session of their active run."
+          },
           "port": {
             "type": "integer",
             "format": "int32",
@@ -113748,12 +114463,7 @@
           },
           "ready": {
             "type": "boolean",
-            "description": "The workstation runs: the port can be asked whether it listens yet."
-          },
-          "workstation_id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The caller's Builder workstation of the product."
+            "description": "The session's sandbox runs: the port can be asked whether it listens yet."
           }
         }
       },
@@ -131061,6 +131771,97 @@
           }
         }
       },
+      "OpenVirtualDesktopBluewarpSessionBody": {
+        "type": "object",
+        "description": "The body of `POST …/bluewarp-sessions`. The two names are read as text so\na value outside the enums answers its pinned code (`DESKTOP_CLIENT_UNSUPPORTED`,\n`DESKTOP_KEY_INVALID`) at its place in the check order.",
+        "required": [
+          "client",
+          "key_algorithm",
+          "key_thumbprint"
+        ],
+        "properties": {
+          "client": {
+            "$ref": "#/components/schemas/BluewarpClientKind"
+          },
+          "key_algorithm": {
+            "$ref": "#/components/schemas/BluewarpKeyAlgorithm"
+          },
+          "key_thumbprint": {
+            "type": "string",
+            "description": "base64url (no padding) of SHA-256 of the raw public key: 43 characters."
+          }
+        }
+      },
+      "OpenVirtualDesktopBluewarpSessionResponse": {
+        "type": "object",
+        "description": "What a browser needs to open a Bluewarp session (build contract 1.9). No\nusername, no password: the token is bound to the client's key and verified\nby the host. Sent with `Cache-Control: no-store`; its `Debug` never prints\nthe token, the ticket or the relay URL (which carries the ticket).",
+        "required": [
+          "session_id",
+          "relay_url",
+          "ticket",
+          "host_identity_sha256",
+          "host_certificate_hashes",
+          "token",
+          "expires_at",
+          "lease_seconds",
+          "session_expires_at",
+          "grants",
+          "output"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BluewarpGrant"
+            }
+          },
+          "host_certificate_hashes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The certificate hashes the browser pins (lowercase hex)."
+          },
+          "host_identity_sha256": {
+            "type": "string",
+            "description": "Lowercase hex SHA-256 of the host identity certificate (the token's\n`hid`)."
+          },
+          "lease_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Renew before this many seconds pass, or the host ends the session.",
+            "minimum": 0
+          },
+          "output": {
+            "$ref": "#/components/schemas/BluewarpOutput"
+          },
+          "relay_url": {
+            "type": "string",
+            "description": "`https://<ticket>.<relay public host>:<port>/bw`."
+          },
+          "session_expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The session's hard end (the token's `send`)."
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ticket": {
+            "type": "string",
+            "description": "The single-use relay ticket (26 characters)."
+          },
+          "token": {
+            "type": "string",
+            "description": "The `use: open` session token (compact JWS), valid until `expires_at`."
+          }
+        }
+      },
       "OpenVirtualDesktopSessionResponse": {
         "type": "object",
         "description": "What a browser needs to open a desktop: the one-session credential and a\n60-second token. Sent with `Cache-Control: no-store`; its `Debug` never\nprints the token or the password.",
@@ -131637,24 +132438,18 @@
           "name",
           "namespace",
           "rgw_instances",
-          "replication_size",
           "storage_quota_gb",
-          "bucket_index_max_shards",
           "default_per_bucket_quota_gb",
           "freeze_writes",
           "ready"
         ],
         "properties": {
-          "bucket_index_max_shards": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "conditions": {
+          "checks": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ConditionView"
+              "$ref": "#/components/schemas/StorageCheck"
             },
-            "description": "Full set of `.status.conditions` from the OrgStorage CRD, surfaced\nto the UI so operators can see per-subsystem state\n(CephObjectStore, OPA, organization, STS role)."
+            "description": "The parts of the storage and whether each works; `ready` with a failing\ncheck is degraded storage."
           },
           "default_per_bucket_quota_gb": {
             "type": "integer",
@@ -131670,10 +132465,6 @@
           "namespace": {
             "type": "string"
           },
-          "opa_endpoint": {
-            "type": "string",
-            "nullable": true
-          },
           "organization_id": {
             "type": "string",
             "format": "uuid",
@@ -131682,10 +132473,6 @@
           "ready": {
             "type": "boolean"
           },
-          "replication_size": {
-            "type": "integer",
-            "format": "int32"
-          },
           "rgw_instances": {
             "type": "integer",
             "format": "int32"
@@ -131693,10 +132480,6 @@
           "s3_gateway_endpoint": {
             "type": "string",
             "description": "External HTTPS endpoint of the per-org s0 gateway — the org's only\npath to object storage (ADR-0048 Amendment 1: s0 is mandatory). `None`\nuntil the operator's first reconcile publishes it. Replaces the RGW\nendpoint this field used to carry (`hfctl storage get`'s data source;\ndecommission PR 5e).",
-            "nullable": true
-          },
-          "storage_namespace": {
-            "type": "string",
             "nullable": true
           },
           "storage_quota_gb": {
@@ -138616,7 +139399,7 @@
           },
           "code": {
             "type": "string",
-            "description": "`model_not_configured`, `model_auth_failed`, `model_secret_missing`, `model_not_ready`,\n`model_unsupported`, `model_unchecked`, `forge_missing`, `forge_unchecked`,\n`workstation_permission_missing`, `runner_permission_missing`, `rights_unchecked`,\n`unavailable`…"
+            "description": "`model_not_configured`, `model_auth_failed`, `model_secret_missing`, `model_not_ready`,\n`model_unsupported`, `model_unchecked`, `forge_missing`, `forge_unchecked`,\n`code_permission_missing`, `runner_permission_missing`, `rights_unchecked`,\n`unavailable`…"
           },
           "fix": {
             "$ref": "#/components/schemas/ReadinessFix",
@@ -141555,6 +142338,30 @@
           }
         }
       },
+      "RenewVirtualDesktopBluewarpSessionResponse": {
+        "type": "object",
+        "description": "The answer of a renewal: a `use: renew` token with the same `sid`, `cnf`,\n`send` and `hid`. `Debug` never prints the token.",
+        "required": [
+          "token",
+          "expires_at",
+          "grants"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BluewarpGrant"
+            }
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
       "ReplaceWorkstationScmCredentialRequest": {
         "type": "object",
         "required": [
@@ -143420,7 +144227,9 @@
           "turn_failed",
           "timeout",
           "no_push",
-          "model_auth_failed"
+          "model_auth_failed",
+          "builder_replaced",
+          "model_provider_unsupported"
         ]
       },
       "RunLimits": {
@@ -143645,11 +144454,13 @@
       },
       "RunTranscriptView": {
         "type": "object",
-        "description": "`GET …/runs/{id}/transcript`.",
+        "description": "`GET …/runs/{id}/transcript`: the snapshot of the Builder's Code session, taken when the run\nended. It is rendered with the Code session pane's snapshot view.",
         "required": [
           "run_id",
           "complete",
           "bytes",
+          "shape",
+          "messages",
           "parts"
         ],
         "properties": {
@@ -143659,7 +144470,7 @@
           },
           "complete": {
             "type": "boolean",
-            "description": "Kept at the run's end. A transcript kept while the run worked may lack its last minute."
+            "description": "Kept at the run's end. Always true for a `code` snapshot, which is only taken then."
           },
           "kept_at": {
             "type": "string",
@@ -143667,15 +144478,31 @@
             "description": "When it was kept; absent while nothing was kept yet.",
             "nullable": true
           },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NormalizedMessage"
+            },
+            "description": "Code's normalized messages of the conversation and its sub-agents' (`session_id` tells\nthem apart), oldest first. Empty for a `parts` transcript."
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the transcript is empty (\"the session could not be read\") or cut.",
+            "nullable": true
+          },
           "parts": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TranscriptPart"
-            }
+            },
+            "description": "The Builder's own parts, for a transcript kept before it ran in Code. Empty otherwise."
           },
           "run_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "shape": {
+            "$ref": "#/components/schemas/TranscriptShape"
           }
         }
       },
@@ -143753,6 +144580,12 @@
             "type": "string",
             "format": "uuid"
           },
+          "code_session_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Hyperfluid Code session the Builder works in (its id is the run's own): every member of\nthe environment who may read Code sessions watches it live, and the run's owner, who owns\nit, may steer it. Absent before the session starts and once it was deleted; the transcript\nof a finished run is its stored snapshot (`GET …/runs/{id}/transcript`).",
+            "nullable": true
+          },
           "commits": {
             "$ref": "#/components/schemas/RunCommits",
             "nullable": true
@@ -143808,6 +144641,11 @@
             "format": "int32",
             "description": "The person's Spec edits the agent rebased over before it pushed."
           },
+          "session_id": {
+            "type": "string",
+            "description": "The agent's conversation in that session (opencode's id), while the run is active.",
+            "nullable": true
+          },
           "stage": {
             "$ref": "#/components/schemas/RunStage",
             "nullable": true
@@ -143859,7 +144697,7 @@
           },
           "waiting": {
             "type": "string",
-            "description": "The run's workstation waits for room in this environment: what the scheduler says, in a\nfew words (\"0/3 nodes: Insufficient cpu\"). Absent while nothing waits.",
+            "description": "The run waits for room in this environment: what the scheduler or the owner's cap says, in\na few words (\"0/3 nodes: Insufficient cpu\"). Absent while nothing waits.",
             "nullable": true
           },
           "waiting_since": {
@@ -146346,6 +147184,8 @@
           "virtual_desktops_clipboard",
           "virtual_desktops_file_transfer",
           "virtual_desktops_recording_required",
+          "virtual_desktops_bluewarp",
+          "virtual_desktops_rdp_fallback",
           "red_team_max_profile",
           "red_team_branch_runs",
           "red_team_scheduled_runs",
@@ -147283,6 +148123,10 @@
           "created_at"
         ],
         "properties": {
+          "busy": {
+            "type": "boolean",
+            "description": "opencode works on the session now (`GET /session/status`): the rail keeps the list fresh\nwhile one does, so a session started meanwhile outside this chat appears. Absent\nwhen idle, or when opencode's status could not be read."
+          },
           "created_at": {
             "type": "string",
             "description": "ISO-8601 created timestamp from opencode's `time.created` (epoch ms)."
@@ -147447,6 +148291,21 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/BucketVersioningRequestStatus"
+          }
+        }
+      },
+      "SetBuilderEgressRequest": {
+        "type": "object",
+        "description": "Replace the hosts allowed for the product's Builder sessions (to take some away).",
+        "required": [
+          "fqdns"
+        ],
+        "properties": {
+          "fqdns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -147671,6 +148530,21 @@
             },
             "description": "List of attributes in `namespace::value` format.\nExample: `[\"region::occitanie\", \"department::sales\"]`\n\nRepeats are collapsed, so the limit applies to distinct attributes. The\nnamespaces `role`, `email`, `email_domain` and `client_id` are reserved —\nthe authorization bundles derive keys of those names from the principal's\nown identity and roles, so an attribute using one is refused.",
             "maxItems": 100
+          }
+        }
+      },
+      "SetVirtualDesktopTransportBody": {
+        "type": "object",
+        "description": "The body of `PUT …/virtual-machines/{instance_id}/desktop-transport`.",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Required, 1 to 500 characters, when the caller is not the owner\n(break-glass).",
+            "nullable": true
+          },
+          "transport": {
+            "$ref": "#/components/schemas/DesktopTransport",
+            "nullable": true
           }
         }
       },
@@ -150041,6 +150915,34 @@
           "outside"
         ]
       },
+      "StorageCheck": {
+        "type": "object",
+        "description": "Whether a part of the organization's storage works. Carries no reason or\nmessage: those name internals (secrets, identities) the tenant must not see.",
+        "required": [
+          "check",
+          "ok"
+        ],
+        "properties": {
+          "check": {
+            "$ref": "#/components/schemas/StorageCheckKind"
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
+      "StorageCheckKind": {
+        "type": "string",
+        "description": "One part of the organization's storage the tenant may see the state of.",
+        "enum": [
+          "organization",
+          "storage",
+          "access_policy",
+          "access_tokens",
+          "s3_gateway",
+          "encryption"
+        ]
+      },
       "StorageLimitCell": {
         "type": "object",
         "description": "One cell of the organization's limits.",
@@ -150223,7 +151125,7 @@
         "required": [
           "zone_id",
           "name",
-          "primary",
+          "always_enabled",
           "enabled",
           "ready",
           "s3_gateway_enabled",
@@ -150232,6 +151134,10 @@
           "grant_primary"
         ],
         "properties": {
+          "always_enabled": {
+            "type": "boolean",
+            "description": "The platform's `default` zone: enabled for every organization and\nevery environment, so it can be neither enabled nor narrowed."
+          },
           "bucket_options": {
             "$ref": "#/components/schemas/ZoneBucketOptions",
             "nullable": true
@@ -150259,7 +151165,7 @@
           },
           "grant_primary": {
             "type": "boolean",
-            "description": "The organization's `ObjectStorageGrant` on this zone marks it\n`spec.primary` (ADR-0048, plan item 3.4a): the bucket-creation picker\ndefaults to it. Distinct from [`StorageZoneView::primary`], which\nmarks the platform's `default` zone, not an organization's choice."
+            "description": "The organization's `ObjectStorageGrant` on this zone marks it\n`spec.primary`, set from the cockpit: its default zone for new\nbuckets, which the bucket-creation picker preselects."
           },
           "granted": {
             "type": "boolean",
@@ -150267,10 +151173,6 @@
           },
           "name": {
             "type": "string"
-          },
-          "primary": {
-            "type": "boolean",
-            "description": "The primary zone every org has; always enabled and never removable."
           },
           "ready": {
             "type": "boolean",
@@ -152168,12 +153070,13 @@
       },
       "TranscriptMeta": {
         "type": "object",
-        "description": "What `RunView.transcript` says of the kept transcript, without its parts.",
+        "description": "What `RunView.transcript` says of the kept transcript, without its messages.",
         "required": [
           "kept_at",
           "parts",
           "bytes",
-          "complete"
+          "complete",
+          "shape"
         ],
         "properties": {
           "bytes": {
@@ -152187,9 +153090,18 @@
             "type": "string",
             "format": "date-time"
           },
+          "note": {
+            "type": "string",
+            "description": "Why there is none, or part of it is left out.",
+            "nullable": true
+          },
           "parts": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "description": "How many messages (or, for `parts`, parts) it holds."
+          },
+          "shape": {
+            "$ref": "#/components/schemas/TranscriptShape"
           }
         }
       },
@@ -152366,6 +153278,14 @@
         "enum": [
           "prompt",
           "builder"
+        ]
+      },
+      "TranscriptShape": {
+        "type": "string",
+        "description": "Which stored shape a transcript has.",
+        "enum": [
+          "parts",
+          "code"
         ]
       },
       "TransferDashboardRequest": {
@@ -155609,7 +156529,10 @@
           "gateway_lost",
           "never_started",
           "concurrent_start",
-          "revoked"
+          "revoked",
+          "host_ended",
+          "host_lost",
+          "taken_over"
         ]
       },
       "VirtualDesktopResponse": {
@@ -155623,7 +156546,8 @@
           "guest_username",
           "clipboard",
           "file_transfer",
-          "open_sessions"
+          "open_sessions",
+          "transport"
         ],
         "properties": {
           "clipboard": {
@@ -155662,6 +156586,9 @@
             "type": "boolean",
             "description": "Whether a session can be opened now."
           },
+          "transport": {
+            "$ref": "#/components/schemas/VirtualDesktopTransportResponse"
+          },
           "virtual_machine_id": {
             "type": "string",
             "format": "uuid"
@@ -155686,6 +156613,11 @@
             "description": "The reason the caller gave. `break_glass` only.",
             "nullable": true
           },
+          "client": {
+            "type": "string",
+            "description": "The client kind of a Bluewarp session (`web`). Absent on RDP.",
+            "nullable": true
+          },
           "clipboard": {
             "type": "boolean",
             "description": "The clipboard channel was allowed for this session."
@@ -155708,6 +156640,11 @@
             "type": "string",
             "description": "The guest account the session logs in as."
           },
+          "host_reason": {
+            "type": "string",
+            "description": "The host's own end reason, from its events (`client_closed`,\n`lease_expired`, `hard_end`, `terminated`, `taken_over`,\n`host_shutdown`). Bluewarp `ended` only.",
+            "nullable": true
+          },
           "phase": {
             "$ref": "#/components/schemas/VirtualDesktopSessionPhase"
           },
@@ -155721,13 +156658,17 @@
           },
           "revoke_check": {
             "type": "string",
-            "description": "The refusal code that revoked the session (a mint refusal code, or\n`DESTINATION_MISMATCH`, `UNTRACKED`, `OWNER_NOT_MEMBER`,\n`GATEWAY_UNAVAILABLE`). `ended` with `revoked` only.",
+            "description": "The refusal code that revoked the session (a mint refusal code, or\n`DESTINATION_MISMATCH`, `UNTRACKED`, `OWNER_NOT_MEMBER`,\n`GATEWAY_UNAVAILABLE`, `TRANSPORT_FORBIDDEN`, `IDENTITY_MISMATCH`).\n`ended` with `revoked` only.",
             "nullable": true
           },
           "session_id": {
             "type": "string",
             "format": "uuid",
             "description": "The session id (the token's `jti`). Absent for `break_glass`, which is\nnot a desktop session.",
+            "nullable": true
+          },
+          "transport": {
+            "$ref": "#/components/schemas/DesktopTransport",
             "nullable": true
           },
           "virtual_machine_id": {
@@ -155745,6 +156686,88 @@
           "ended",
           "break_glass"
         ]
+      },
+      "VirtualDesktopTransportLog": {
+        "type": "object",
+        "description": "Audit payload for a change of a desktop's transport override (ADR-0094).\n`None` on either side is \"follow the default\".",
+        "required": [
+          "virtual_machine_id"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/DesktopTransport",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "The reason a break-glass holder gave. Absent for the owner.",
+            "nullable": true
+          },
+          "to": {
+            "$ref": "#/components/schemas/DesktopTransport",
+            "nullable": true
+          },
+          "virtual_machine_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VirtualDesktopTransportResponse": {
+        "type": "object",
+        "description": "The transport of a desktop.",
+        "required": [
+          "default",
+          "bluewarp_allowed",
+          "bluewarp_available",
+          "rdp_allowed",
+          "bluewarp_ready"
+        ],
+        "properties": {
+          "bluewarp_allowed": {
+            "type": "boolean"
+          },
+          "bluewarp_available": {
+            "type": "boolean",
+            "description": "The install has a usable Bluewarp configuration (whatever the\norganization's rule says): the page offers the transport setting only\nthen (on an install without Bluewarp every desktop runs RDP and the\ntransport `PUT` answers `DESKTOP_BLUEWARP_UNAVAILABLE`)."
+          },
+          "bluewarp_ready": {
+            "type": "boolean",
+            "description": "The operator's `BluewarpReady` condition is `True`."
+          },
+          "configured": {
+            "$ref": "#/components/schemas/DesktopTransport",
+            "nullable": true
+          },
+          "default": {
+            "$ref": "#/components/schemas/DesktopTransport"
+          },
+          "effective": {
+            "$ref": "#/components/schemas/DesktopTransport",
+            "nullable": true
+          },
+          "host_state": {
+            "$ref": "#/components/schemas/BluewarpHostState",
+            "nullable": true
+          },
+          "not_ready_reason": {
+            "type": "string",
+            "description": "Its reason while it is not.",
+            "nullable": true
+          },
+          "pending": {
+            "$ref": "#/components/schemas/DesktopTransport",
+            "nullable": true
+          },
+          "rdp_allowed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why (`Override`, `Default`, `NotAllowed`, `BluewarpNotConfigured`).",
+            "nullable": true
+          }
+        }
       },
       "VirtualMachineAppliedDiskDto": {
         "type": "object",
