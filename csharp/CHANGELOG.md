@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.20.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.19.0...csharp/v0.20.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#74](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/74))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #68, subschema #69` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/changes/{change_id}/preview/draft`: removed the required property `draft_preview/workstation_id` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/storage`: removed the required property `bucket_index_max_shards` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/storage`: removed the required property `replication_size` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/storage/zones`: removed the required property `items/primary` from the response with the `200` status
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #68, subschema #69` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #68, subschema #69` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `PATCH /api/v1/organizations/{organization_id}/storage`: removed the required property `bucket_index_max_shards` from the response with the `200` status
+* **api:** `PATCH /api/v1/organizations/{organization_id}/storage`: removed the required property `replication_size` from the response with the `200` status
+* **api:** `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}`: api path removed without deprecation
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#68](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/68), subschema [#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)` to the `data/items/event` response property `oneOf` list for the response status `200` ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/changes/{change_id}/preview/draft`: removed the required property `draft_preview/workstation_id` from the response with the `200` status ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `GET /api/v1/organizations/{organization_id}/storage/zones`: removed the required property `items/primary` from the response with the `200` status ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `GET /api/v1/organizations/{organization_id}/storage`: removed the required property `bucket_index_max_shards` from the response with the `200` status ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `GET /api/v1/organizations/{organization_id}/storage`: removed the required property `replication_size` from the response with the `200` status ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#68](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/68), subschema [#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)` to the `data/items/event` response property `oneOf` list for the response status `200` ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#68](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/68), subschema [#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)` to the `data/items/event` response property `oneOf` list for the response status `200` ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `PATCH /api/v1/organizations/{organization_id}/storage`: removed the required property `bucket_index_max_shards` from the response with the `200` status ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `PATCH /api/v1/organizations/{organization_id}/storage`: removed the required property `replication_size` from the response with the `200` status ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}`: api path removed without deprecation ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** add `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/builder-egress` ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** update `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}`, `GET /api/dev/workstations/{id}/agent/sessions`, `GET /api/v1/audit-logs`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/profiles/{name}` and 121 more ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#74](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/74)) ([cacb196](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/cacb1962ebafd799d72ef95a673e2771ad4a4044))
+
 ## [0.19.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.18.0...csharp/v0.19.0) (2026-12-15)
 
 
