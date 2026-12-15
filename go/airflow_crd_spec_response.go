@@ -24,6 +24,11 @@ type AirflowCrdSpecResponse struct {
 
 	Egress *AirflowEgressRequest `json:"egress,omitempty"`
 
+	// The CR's `metadata.generation` this spec was read at. Send it back as
+	// `egress_generation` on an egress `PATCH` to have it refused with a
+	// `409` if the spec changed in between (C30).
+	Generation *int64 `json:"generation,omitempty"`
+
 	MemoryLimit *string `json:"memory_limit,omitempty"`
 
 	MemoryRequest *string `json:"memory_request,omitempty"`
@@ -56,7 +61,7 @@ func (v *AirflowCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "config", "cpu_limit", "cpu_request", "dag_bucket_ref", "egress", "memory_limit", "memory_request", "postgres_ref", "runtime_image", "sleep_mode", "status", "task_quota_max_pods", "triggerer_enabled")
+	v.ExtraFields = extraFields(fields, "config", "cpu_limit", "cpu_request", "dag_bucket_ref", "egress", "generation", "memory_limit", "memory_request", "postgres_ref", "runtime_image", "sleep_mode", "status", "task_quota_max_pods", "triggerer_enabled")
 	return nil
 }
 

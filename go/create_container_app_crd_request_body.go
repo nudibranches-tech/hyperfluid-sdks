@@ -16,9 +16,15 @@ type CreateContainerAppCrdRequestBody struct {
 
 	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
 
+	// Env vars resolved from a bucket of the organization (endpoint, name,
+	// credentials…). See [`BucketRefInput`].
+	BucketRefs []BucketRefInput `json:"bucket_refs,omitzero"`
+
 	// Entrypoint of the main container. Empty (or omitted) keeps the image's
 	// ENTRYPOINT.
 	Command []string `json:"command,omitzero"`
+
+	CronJob *CronJobInput `json:"cron_job,omitempty"`
 
 	// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
 	// `DomainVerification` for the operator to provision a route + cert; otherwise
@@ -51,6 +57,13 @@ type CreateContainerAppCrdRequestBody struct {
 	HealthCheckPath *string `json:"health_check_path,omitempty"`
 
 	HealthCheckPort *int32 `json:"health_check_port,omitempty"`
+
+	// Content digest (`sha256:<64 lowercase hex>`) that pins the literal
+	// image: the pod runs `image_repository:image_tag@image_digest`, so what
+	// runs is exactly what was built even if the tag moves. Refused with
+	// `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves
+	// the spec without a digest.
+	ImageDigest *string `json:"image_digest,omitempty"`
 
 	// Names of secrets from the secret store to use as image pull secrets.
 	ImagePullSecrets []string `json:"image_pull_secrets,omitzero"`
@@ -144,7 +157,7 @@ func (v *CreateContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "command", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bucket_refs", "command", "cron_job", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "placement_group", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags", "volume_backup")
 	return nil
 }
 

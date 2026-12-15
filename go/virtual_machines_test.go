@@ -27,6 +27,12 @@ func TestVirtualMachines_RetrieveImageCatalog(t *testing.T) {
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/image-catalog")
 }
 
+func TestVirtualMachines_ListTags(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"tags":["sample"]}`)
+	call(t, client.VirtualMachines().ListTags, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/tags")
+}
+
 func TestVirtualMachines_Retrieve(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"cpu":"sample","created_at":"2023-12-31T23:59:59.999-05:30","disk":"sample","disks":[{"guest_path":"sample","serial":"sample","state":"PendingRestart","volume_name":"sample"}],"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","network":{"ports":[{"container_port":2147483647,"name":"sample"}],"service_state":"InvalidName"},"organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":true,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.VirtualMachines().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

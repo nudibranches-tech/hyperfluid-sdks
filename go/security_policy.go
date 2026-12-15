@@ -70,7 +70,12 @@ const (
 	SecurityPolicyLogInvestigationAgent               SecurityPolicy = "log_investigation_agent"
 	SecurityPolicyAllowedImages                       SecurityPolicy = "allowed_images"
 	SecurityPolicyAllowedImagesOrgAdditions           SecurityPolicy = "allowed_images_org_additions"
+	SecurityPolicyUserPoolsOpenSignUp                 SecurityPolicy = "user_pools_open_sign_up"
+	SecurityPolicyUserPoolsWithoutMfa                 SecurityPolicy = "user_pools_without_mfa"
+	SecurityPolicyUserPoolsSocialConnections          SecurityPolicy = "user_pools_social_connections"
+	SecurityPolicyUserPoolsOrganizationConnections    SecurityPolicy = "user_pools_organization_connections"
 	SecurityPolicyHfctlDeviceLogin                    SecurityPolicy = "hfctl_device_login"
+	SecurityPolicyAirflowCustomEgress                 SecurityPolicy = "airflow_custom_egress"
 )
 
 // AllSecurityPolicyValues lists every SecurityPolicy value known to this SDK version.
@@ -115,7 +120,12 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyLogInvestigationAgent,
 	SecurityPolicyAllowedImages,
 	SecurityPolicyAllowedImagesOrgAdditions,
+	SecurityPolicyUserPoolsOpenSignUp,
+	SecurityPolicyUserPoolsWithoutMfa,
+	SecurityPolicyUserPoolsSocialConnections,
+	SecurityPolicyUserPoolsOrganizationConnections,
 	SecurityPolicyHfctlDeviceLogin,
+	SecurityPolicyAirflowCustomEgress,
 }
 
 // String returns the wire representation of the value.

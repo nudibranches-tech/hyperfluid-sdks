@@ -12,6 +12,26 @@ import "encoding/json"
 type AirflowCrdStatusResponse struct {
 	DagBucket *string `json:"dag_bucket,omitempty"`
 
+	// The network paths of the environment's custom egress hosts, as the
+	// operator last rendered them (`status.externalEgress`). Empty when there
+	// is none.
+	//
+	// Not `required` in the schema: a client generated from this spec must
+	// still decode the body of a console that predates the field. Absent
+	// means empty.
+	ExternalEgress []ExternalEgressPathResponse `json:"external_egress,omitzero"`
+
+	// Whether `external_egress` was planned from the spec as it is now (C31):
+	// `false` only for an environment with host entries (in the spec or
+	// published) whose `status.externalEgressGeneration` is absent or differs
+	// from `metadata.generation`. While `false`, every spec entry reads
+	// pending, and a published entry the spec no longer carries may still be
+	// open (an operator that does not plan host entries, or has not yet).
+	//
+	// Not `required` in the schema, like `external_egress`; absent means
+	// current.
+	ExternalEgressCurrent *bool `json:"external_egress_current,omitempty"`
+
 	Message *string `json:"message,omitempty"`
 
 	// `ingress` or `httproute`.
@@ -61,7 +81,7 @@ func (v *AirflowCrdStatusResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "dag_bucket", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "unresolved_allowlists", "web_url")
+	v.ExtraFields = extraFields(fields, "dag_bucket", "external_egress", "external_egress_current", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "unresolved_allowlists", "web_url")
 	return nil
 }
 

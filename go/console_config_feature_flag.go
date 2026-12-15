@@ -39,6 +39,7 @@ const (
 	ConsoleConfigFeatureFlagSourceControlEnabled       ConsoleConfigFeatureFlag = "source_control_enabled"
 	ConsoleConfigFeatureFlagAiGatewayEnabled           ConsoleConfigFeatureFlag = "ai_gateway_enabled"
 	ConsoleConfigFeatureFlagRabbitmqEnabled            ConsoleConfigFeatureFlag = "rabbitmq_enabled"
+	ConsoleConfigFeatureFlagUserPoolsEnabled           ConsoleConfigFeatureFlag = "user_pools_enabled"
 	ConsoleConfigFeatureFlagRedTeamEnabled             ConsoleConfigFeatureFlag = "red_team_enabled"
 	ConsoleConfigFeatureFlagHelmConversionEnabled      ConsoleConfigFeatureFlag = "helm_conversion_enabled"
 	ConsoleConfigFeatureFlagSftpEnabled                ConsoleConfigFeatureFlag = "sftp_enabled"
@@ -46,6 +47,7 @@ const (
 	ConsoleConfigFeatureFlagTranscriptionModelsEnabled ConsoleConfigFeatureFlag = "transcription_models_enabled"
 	ConsoleConfigFeatureFlagArgocdEnabled              ConsoleConfigFeatureFlag = "argocd_enabled"
 	ConsoleConfigFeatureFlagShowSignupPage             ConsoleConfigFeatureFlag = "show_signup_page"
+	ConsoleConfigFeatureFlagYggdrasilEnabled           ConsoleConfigFeatureFlag = "yggdrasil_enabled"
 )
 
 // AllConsoleConfigFeatureFlagValues lists every ConsoleConfigFeatureFlag value known to this SDK version.
@@ -79,6 +81,7 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagSourceControlEnabled,
 	ConsoleConfigFeatureFlagAiGatewayEnabled,
 	ConsoleConfigFeatureFlagRabbitmqEnabled,
+	ConsoleConfigFeatureFlagUserPoolsEnabled,
 	ConsoleConfigFeatureFlagRedTeamEnabled,
 	ConsoleConfigFeatureFlagHelmConversionEnabled,
 	ConsoleConfigFeatureFlagSftpEnabled,
@@ -86,6 +89,7 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagTranscriptionModelsEnabled,
 	ConsoleConfigFeatureFlagArgocdEnabled,
 	ConsoleConfigFeatureFlagShowSignupPage,
+	ConsoleConfigFeatureFlagYggdrasilEnabled,
 }
 
 // String returns the wire representation of the value.

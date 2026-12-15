@@ -93,6 +93,11 @@ const (
 	PermissionKeyManagedPostgresqlImportCreate   PermissionKey = "managed_postgresql_import:create"
 	PermissionKeyManagedPostgresqlImportRead     PermissionKey = "managed_postgresql_import:read"
 	PermissionKeyManagedPostgresqlImportDelete   PermissionKey = "managed_postgresql_import:delete"
+	PermissionKeyUserPoolCreate                  PermissionKey = "user_pool:create"
+	PermissionKeyUserPoolRead                    PermissionKey = "user_pool:read"
+	PermissionKeyUserPoolUpdate                  PermissionKey = "user_pool:update"
+	PermissionKeyUserPoolDelete                  PermissionKey = "user_pool:delete"
+	PermissionKeyUserPoolManageUsers             PermissionKey = "user_pool:manage_users"
 	PermissionKeyVirtualMachineCreate            PermissionKey = "virtual_machine:create"
 	PermissionKeyVirtualMachineRead              PermissionKey = "virtual_machine:read"
 	PermissionKeyVirtualMachineUpdate            PermissionKey = "virtual_machine:update"
@@ -218,6 +223,8 @@ const (
 	PermissionKeyLogInvestigationPurge           PermissionKey = "log_investigation:purge"
 	PermissionKeyDocsRead                        PermissionKey = "docs:read"
 	PermissionKeyDocsManage                      PermissionKey = "docs:manage"
+	PermissionKeyYggdrasilRead                   PermissionKey = "yggdrasil:read"
+	PermissionKeyYggdrasilWrite                  PermissionKey = "yggdrasil:write"
 	PermissionKeyRegistryPull                    PermissionKey = "registry:pull"
 	PermissionKeyRegistryPush                    PermissionKey = "registry:push"
 	PermissionKeyRegistryDelete                  PermissionKey = "registry:delete"
@@ -347,6 +354,11 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyManagedPostgresqlImportCreate,
 	PermissionKeyManagedPostgresqlImportRead,
 	PermissionKeyManagedPostgresqlImportDelete,
+	PermissionKeyUserPoolCreate,
+	PermissionKeyUserPoolRead,
+	PermissionKeyUserPoolUpdate,
+	PermissionKeyUserPoolDelete,
+	PermissionKeyUserPoolManageUsers,
 	PermissionKeyVirtualMachineCreate,
 	PermissionKeyVirtualMachineRead,
 	PermissionKeyVirtualMachineUpdate,
@@ -472,6 +484,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyLogInvestigationPurge,
 	PermissionKeyDocsRead,
 	PermissionKeyDocsManage,
+	PermissionKeyYggdrasilRead,
+	PermissionKeyYggdrasilWrite,
 	PermissionKeyRegistryPull,
 	PermissionKeyRegistryPush,
 	PermissionKeyRegistryDelete,

@@ -45,6 +45,12 @@ func TestPetiteRequete_ListHarborTinyQueryQueries(t *testing.T) {
 	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/queries")
 }
 
+func TestPetiteRequete_ListHarborTinyQueryQueriesTags(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"tags":["sample"]}`)
+	call(t, client.PetiteRequete().ListHarborTinyQueryQueriesTags, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/queries/tags")
+}
+
 func TestPetiteRequete_TinyQueryCopilotGenerate(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"model":"sample","sql":"sample","statement_type":"sample"}`)
 	call(t, client.PetiteRequete().TinyQueryCopilotGenerate, decode[hyperfluid.SQLCopilotRequest](t, `{"data_dock_id":"00000000-0000-0000-0000-000000000000"}`))

@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestDevWorkstationsSkillRegistriesSkills_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"content":"sample","name":"sample"}`)
+	client, requests := mock(200, "application/json", `{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}`)
 	call(t, client.DevWorkstationsSkillRegistries().Skills().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateSkillRequest](t, `{"content":"sample","name":"sample"}`))
 	expect(t, requests, "POST /api/dev/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries/3fa85f64-5717-4562-b3fc-2c963f66afa6/skills")
 }
@@ -22,7 +22,7 @@ func TestDevWorkstationsSkillRegistriesSkills_Delete(t *testing.T) {
 }
 
 func TestDevWorkstationsSkillRegistriesSkills_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"content":"sample","name":"sample"}`)
+	client, requests := mock(200, "application/json", `{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}`)
 	call(t, client.DevWorkstationsSkillRegistries().Skills().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateSkillRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/dev/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries/3fa85f64-5717-4562-b3fc-2c963f66afa6/skills/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }

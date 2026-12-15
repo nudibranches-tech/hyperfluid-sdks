@@ -60,6 +60,12 @@ type CreateDevWorkstationRequest struct {
 	// "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
 	OciStoreSize *string `json:"oci_store_size,omitempty"`
 
+	// With `inference_provider: claude` and a key: the workstation's opencode
+	// (the agent chat) also answers, through opencode's native `anthropic`
+	// provider, on that key; `inference_model` is then an Anthropic model id.
+	// Refused with any other provider or without a key. Omitted is off.
+	OpencodeAnthropic *bool `json:"opencode_anthropic,omitempty"`
+
 	// Id of a Passe Partout secret of type `plaintext` holding the external
 	// provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude).
 	// Required when `inference_provider` is `openrouter`; optional for
@@ -133,7 +139,7 @@ func (v *CreateDevWorkstationRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "restore_workspace_from", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version", "volume_backup")
+	v.ExtraFields = extraFields(fields, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "opencode_anthropic", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "restore_workspace_from", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version", "volume_backup")
 	return nil
 }
 

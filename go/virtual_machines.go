@@ -22,6 +22,18 @@ type VirtualMachinesListOptions struct {
 	// Case-insensitive substring match on the virtual machine name. Absent
 	// matches every name.
 	Search *string
+
+	// Column to order by. Absent keeps the default, newest machine first
+	// (`created_at` descending).
+	Sort *VirtualMachineSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
+
+	// Keep only the rows carrying at least one of these tags. Repeat the
+	// parameter for several (`?tags=a&tags=b`). Absent, or only empty
+	// values: no tag filter.
+	Tags []string
 }
 
 // VirtualMachines groups the virtual machines operations of the Hyperfluid API.
@@ -52,6 +64,17 @@ func (a *VirtualMachines) fetchList(ctx context.Context, organizationID uuid.UUI
 	}
 	if options != nil && options.Search != nil {
 		req.SetQueryParam("search", *options.Search)
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
+	}
+	if options != nil && len(options.Tags) > 0 {
+		for _, item := range options.Tags {
+			req.AddQueryParam("tags", item)
+		}
 	}
 	var out VirtualMachinesPage
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -161,6 +184,23 @@ func (a *VirtualMachines) RetrieveImageCatalog(ctx context.Context, organization
 		"500": errorSchema[APIErrorBody],
 	}
 	var out VirtualMachineImageCatalog
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTags sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags.
+func (a *VirtualMachines) ListTags(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) (*TagOptions, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out TagOptions
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

@@ -4,6 +4,9 @@ package hyperfluid
 
 // SortDir is one of [AllSortDirValues], or a value this SDK version
 // does not know.
+//
+// Direction of a list's `sort` column, sent as the `dir` query parameter.
+// A list ignores it when no `sort` is given.
 type SortDir string
 
 // Known values of SortDir.

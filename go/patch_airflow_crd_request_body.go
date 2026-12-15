@@ -15,6 +15,13 @@ type PatchAirflowCrdRequestBody struct {
 
 	Egress *Nullable[AirflowEgressRequest] `json:"egress,omitempty"`
 
+	// The `generation` of the `GET .../crd` the egress form was filled from.
+	// With `egress`, the `PATCH` is refused with `409` (`fields:
+	// ["AIRFLOW_EGRESS_CHANGED"]`) when the environment's spec changed since,
+	// so a stale form never re-adds what someone else just removed. Ignored
+	// without `egress`; omitted = no check.
+	EgressGeneration *Nullable[int64] `json:"egress_generation,omitempty"`
+
 	NodeTier *Nullable[AirflowNodeTier] `json:"node_tier,omitempty"`
 
 	// Override the platform Airflow runtime image. Omitted = unchanged;
@@ -49,7 +56,7 @@ func (v *PatchAirflowCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "config", "description", "egress", "node_tier", "runtime_image", "sleep_mode", "tags", "task_quota_max_pods", "triggerer_enabled")
+	v.ExtraFields = extraFields(fields, "config", "description", "egress", "egress_generation", "node_tier", "runtime_image", "sleep_mode", "tags", "task_quota_max_pods", "triggerer_enabled")
 	return nil
 }
 

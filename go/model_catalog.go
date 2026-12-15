@@ -20,6 +20,13 @@ type ModelCatalogRetrieveOptions struct {
 	Limit *int64
 
 	Offset *int64
+
+	// Column to order by. Absent keeps the default, cheapest prompt price
+	// first (`prompt_price` ascending).
+	Sort *ModelCatalogSort
+
+	// Sort direction; ignored when `sort` is absent. Defaults to `asc`.
+	Dir *SortDir
 }
 
 // ModelCatalog groups the model catalog operations of the Hyperfluid API.
@@ -45,6 +52,12 @@ func (a *ModelCatalog) fetchRetrieve(ctx context.Context, organizationID uuid.UU
 	}
 	if options != nil && options.Offset != nil {
 		req.SetQueryParam("offset", formatInt(*options.Offset))
+	}
+	if options != nil && options.Sort != nil {
+		req.SetQueryParam("sort", formatValue(*options.Sort))
+	}
+	if options != nil && options.Dir != nil {
+		req.SetQueryParam("dir", formatValue(*options.Dir))
 	}
 	var out ModelCatalogResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -88,7 +101,8 @@ func (p *ModelCatalogRetrievePage) pageItems() []CatalogModel { return p.Items }
 
 // Retrieve sends GET /api/v1/organizations/{organization_id}/sapience/model-catalog and returns the first page of results.
 //
-// The models this organization may add, cheapest first.
+// The models this organization may add, cheapest first unless `sort` asks
+// otherwise.
 //
 // [ModelCatalog.RetrieveAutoPaging] iterates over every item instead.
 func (a *ModelCatalog) Retrieve(ctx context.Context, organizationID uuid.UUID, options *ModelCatalogRetrieveOptions, opts ...RequestOption) (*ModelCatalogRetrievePage, error) {

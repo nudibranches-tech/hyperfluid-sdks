@@ -20,6 +20,18 @@ type AirflowEgressRequest struct {
 	// `MAX_ALLOWLIST_FQDNS` entries.
 	Fqdns []string `json:"fqdns,omitzero"`
 
+	// Public hosts task pods may reach on explicit TCP ports (1 to 5 per
+	// host, at most `MAX_EGRESS_HOSTS` hosts). Each entry is refused with
+	// `400 egress host refused: “ when its host is not public, names a
+	// cluster service or a wildcard-IP DNS service, or a port is one of the
+	// abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
+	// why).
+	//
+	// On a `PATCH`, absent keeps the environment's current entries (a
+	// client that predates the field never clears them) and `[]` clears them.
+	// On a create, absent means none.
+	Hosts []AirflowEgressHostRequest `json:"hosts,omitzero"`
+
 	// Same-Harbor services task pods may reach (by kind + name).
 	InCluster []AirflowInClusterLinkRequest `json:"in_cluster,omitzero"`
 
@@ -38,7 +50,7 @@ func (v *AirflowEgressRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowlists", "fqdns", "in_cluster")
+	v.ExtraFields = extraFields(fields, "allowlists", "fqdns", "hosts", "in_cluster")
 	return nil
 }
 

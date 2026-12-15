@@ -13,6 +13,10 @@ type ContainerAppCrdSpecResponse struct {
 	// Main container arguments override. Empty = the image's CMD.
 	Args []string `json:"args,omitzero"`
 
+	Auth *AuthSpec `json:"auth,omitempty"`
+
+	AuthStatus *ContainerAppAuthStatus `json:"auth_status,omitempty"`
+
 	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
 
 	// The free burst above the sold envelope, in millicores
@@ -31,6 +35,8 @@ type ContainerAppCrdSpecResponse struct {
 	CPULimit *string `json:"cpu_limit,omitempty"`
 
 	CPURequest *string `json:"cpu_request,omitempty"`
+
+	CronJob *CronJobResponse `json:"cron_job,omitempty"`
 
 	CustomDomains RequiredSlice[CustomDomainResponse] `json:"custom_domains"`
 
@@ -131,6 +137,8 @@ type ContainerAppCrdSpecResponse struct {
 	// landed still reports one entry here.
 	Ports RequiredSlice[ContainerAppPortResponse] `json:"ports"`
 
+	// Replicas of a Deployment app; 0 for a CronJob app, which keeps none
+	// running between its runs.
 	Replicas int32 `json:"replicas"`
 
 	ResourceMode ResourceMode `json:"resource_mode"`
@@ -188,7 +196,7 @@ func (v *ContainerAppCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "placement_group", "port", "port_forward", "port_forward_allowed", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "auth_status", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "cron_job", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "placement_group", "port", "port_forward", "port_forward_allowed", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating", "volume_backup_enabled", "volume_backup_target")
 	return nil
 }
 

@@ -15,11 +15,27 @@ type PatchContainerAppCrdRequestBody struct {
 	// a non-empty array replaces it.
 	Args *Nullable[[]string] `json:"args,omitempty"`
 
+	Auth *Nullable[AuthSpec] `json:"auth,omitempty"`
+
 	Autoscaling *Nullable[AutoscalingSpec] `json:"autoscaling,omitempty"`
+
+	// Env vars resolved from a bucket of the organization. PATCH semantics:
+	// `null` (omit) leaves the bucket-sourced entries alone; an array (empty
+	// included) replaces them all. Admitted like the create's `bucket_refs`.
+	BucketRefs *Nullable[[]BucketRefInput] `json:"bucket_refs,omitempty"`
+
+	// When `true`, turns sign-in off. Mutually exclusive with `auth`.
+	ClearAuth *Nullable[bool] `json:"clear_auth,omitempty"`
 
 	// When `true`, removes the autoscaling: the app runs `replicas` again.
 	// Mutually exclusive with `autoscaling`.
 	ClearAutoscaling *Nullable[bool] `json:"clear_autoscaling,omitempty"`
+
+	// When `true`, turns a CronJob app back into a Deployment of one replica
+	// (the same body may set `replicas` and `autoscaling`), on the resources
+	// it had. Mutually exclusive with `cron_job`; 400 for an app that is not a
+	// CronJob.
+	ClearCronJob *Nullable[bool] `json:"clear_cron_job,omitempty"`
 
 	// When `true`, removes any existing health check from the spec. Mutually
 	// exclusive with `health_check_path` / `health_check_port`: sending both
@@ -42,6 +58,8 @@ type PatchContainerAppCrdRequestBody struct {
 	// Without it such a patch is refused with 400. Stopping the app
 	// (`enabled: false`) keeps every volume and needs no confirmation.
 	ConfirmVolumeDeletion *Nullable[bool] `json:"confirm_volume_deletion,omitempty"`
+
+	CronJob *Nullable[CronJobInput] `json:"cron_job,omitempty"`
 
 	// Custom domains to expose the app on. PATCH semantics: `null` (omit)
 	// leaves existing entries alone; an empty array clears them; a non-empty
@@ -73,6 +91,13 @@ type PatchContainerAppCrdRequestBody struct {
 	HealthCheckPath *Nullable[string] `json:"health_check_path,omitempty"`
 
 	HealthCheckPort *Nullable[int32] `json:"health_check_port,omitempty"`
+
+	// Pins the literal image to this content digest (`sha256:<64 lowercase
+	// hex>`): the pod runs `repository:tag@digest`. Sent with a new
+	// `image_repository` or `image_tag`, it pins the new image; a new image
+	// sent without it drops the old pin. Omit to leave the digest as the rest
+	// of the patch leaves it. Refused with 409 while a Git source is attached.
+	ImageDigest *Nullable[string] `json:"image_digest,omitempty"`
 
 	// Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set.
 	ImagePullSecrets *Nullable[[]string] `json:"image_pull_secrets,omitempty"`
@@ -162,7 +187,7 @@ func (v *PatchContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "clear_autoscaling", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "auth", "autoscaling", "bucket_refs", "clear_auth", "clear_autoscaling", "clear_cron_job", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "cron_job", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "placement", "port", "port_forward", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs", "volume_backup")
 	return nil
 }
 

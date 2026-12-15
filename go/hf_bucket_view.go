@@ -49,6 +49,8 @@ type HfBucketView struct {
 
 	StatusMessage *string `json:"status_message,omitempty"`
 
+	Tags *BucketTagsView `json:"tags,omitempty"`
+
 	// Storage zone the bucket lives in (`"default"` for the primary).
 	ZoneID string `json:"zone_id"`
 
@@ -76,7 +78,7 @@ func (v *HfBucketView) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "deleting", "harbor_name", "name", "namespace", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "source", "status_message", "zone_id", "zone_name", "zone_tier")
+	v.ExtraFields = extraFields(fields, "created_at", "deleting", "harbor_name", "name", "namespace", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "source", "status_message", "tags", "zone_id", "zone_name", "zone_tier")
 	return nil
 }
 

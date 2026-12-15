@@ -149,6 +149,8 @@ type AuditLogEvent struct {
 	SftpKeyAdded *AuditLogEventSftpKeyAddedVariant `json:"-"`
 	// SftpKeyRevoked is set when Type is AuditLogEventSftpKeyRevoked.
 	SftpKeyRevoked *AuditLogEventSftpKeyRevokedVariant `json:"-"`
+	// YggdrasilProcess is set when Type is AuditLogEventYggdrasilProcess.
+	YggdrasilProcess *AuditLogEventYggdrasilProcessVariant `json:"-"`
 	// VirtualDesktopSession is set when Type is AuditLogEventVirtualDesktopSession.
 	VirtualDesktopSession *AuditLogEventVirtualDesktopSessionVariant `json:"-"`
 	// AccessRequestCreated is set when Type is AuditLogEventAccessRequestCreated.
@@ -297,6 +299,7 @@ const (
 	AuditLogEventSftpAccountUpdated                 AuditLogEventDiscriminator = "sftp_account_updated"
 	AuditLogEventSftpKeyAdded                       AuditLogEventDiscriminator = "sftp_key_added"
 	AuditLogEventSftpKeyRevoked                     AuditLogEventDiscriminator = "sftp_key_revoked"
+	AuditLogEventYggdrasilProcess                   AuditLogEventDiscriminator = "yggdrasil_process"
 	AuditLogEventVirtualDesktopSession              AuditLogEventDiscriminator = "virtual_desktop_session"
 	AuditLogEventAccessRequestCreated               AuditLogEventDiscriminator = "access_request_created"
 	AuditLogEventAccessRequestApproved              AuditLogEventDiscriminator = "access_request_approved"
@@ -663,6 +666,11 @@ func NewAuditLogEventSftpKeyRevoked(value AuditLogEventSftpKeyRevokedVariant) Au
 	return AuditLogEvent{Type: AuditLogEventSftpKeyRevoked, SftpKeyRevoked: &value}
 }
 
+// NewAuditLogEventYggdrasilProcess builds a AuditLogEvent holding the yggdrasil_process variant.
+func NewAuditLogEventYggdrasilProcess(value AuditLogEventYggdrasilProcessVariant) AuditLogEvent {
+	return AuditLogEvent{Type: AuditLogEventYggdrasilProcess, YggdrasilProcess: &value}
+}
+
 // NewAuditLogEventVirtualDesktopSession builds a AuditLogEvent holding the virtual_desktop_session variant.
 func NewAuditLogEventVirtualDesktopSession(value AuditLogEventVirtualDesktopSessionVariant) AuditLogEvent {
 	return AuditLogEvent{Type: AuditLogEventVirtualDesktopSession, VirtualDesktopSession: &value}
@@ -839,7 +847,7 @@ func NewAuditLogEventMcpToolCall(value AuditLogEventMcpToolCallVariant) AuditLog
 // [AuditLogEvent.Raw].
 func (u AuditLogEvent) IsKnown() bool {
 	switch u.Type {
-	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventSftpSession, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventVirtualMachineChange, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventManifestsApplied, AuditLogEventHelmConversionRepositoryRegistered, AuditLogEventHelmConversionRepositoryDeleted, AuditLogEventHelmConversionPullRequestsConsent, AuditLogEventHelmConversionSettingsUpdated, AuditLogEventHelmConversionRunStarted, AuditLogEventHelmConversionRunCancelled, AuditLogEventHelmConversionDeliveryAttempted, AuditLogEventHelmConversionBranchPushed, AuditLogEventHelmConversionPullRequestOpened, AuditLogEventHelmConversionDeliveryFailed, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated, AuditLogEventSftpExposureChanged, AuditLogEventSftpAccountCreated, AuditLogEventSftpAccountDeleted, AuditLogEventSftpAccountUpdated, AuditLogEventSftpKeyAdded, AuditLogEventSftpKeyRevoked, AuditLogEventVirtualDesktopSession, AuditLogEventAccessRequestCreated, AuditLogEventAccessRequestApproved, AuditLogEventAccessRequestApprovalInvalidated, AuditLogEventAccessRequestNarrowed, AuditLogEventAccessRequestRejected, AuditLogEventAccessRequestCancelled, AuditLogEventAccessRequestReplaced, AuditLogEventAccessRelinquished, AuditLogEventAccessRequestExpired, AuditLogEventAccessRequestApplied, AuditLogEventAccessRequestApplyFailed, AuditLogEventAccessRequestRetried, AuditLogEventAccessRequestEscalated, AuditLogEventAccessRequestPlatformApproved, AuditLogEventQuotaTemporaryRaiseReverted, AuditLogEventApprovalRuleChanged, AuditLogEventTemporaryGrantExpired, AuditLogEventDirectAccessChangeBypassedRule, AuditLogEventDirectAccessChanged, AuditLogEventDirectAccessChangeAcknowledged, AuditLogEventServiceAccountSponsorChanged, AuditLogEventServiceAccountSponsorLost, AuditLogEventSponsoredAccessRemoved, AuditLogEventEnvironmentClassified, AuditLogEventLogInvestigation, AuditLogEventCodeSessionAction, AuditLogEventArgocdConnectionChanged, AuditLogEventArgocdSyncRequested, AuditLogEventArgocdAutoSyncPaused, AuditLogEventArgocdAutoSyncResumed, AuditLogEventArgocdRevisionChanged, AuditLogEventArgocdApplicationDeleted, AuditLogEventMcpToolCall:
+	case AuditLogEventDataDockOpaEvaluation, AuditLogEventSecurityDecision, AuditLogEventConsoleAuthzDecision, AuditLogEventS3GatewayDecision, AuditLogEventS3GatewaySessionIssued, AuditLogEventS3GatewayGateDenied, AuditLogEventS3GatewayAccessSummary, AuditLogEventS3GatewayDelegated, AuditLogEventSftpSession, AuditLogEventAuthzOrganizationPolicyRevoked, AuditLogEventAuthzBreakGlassUsed, AuditLogEventPlatformAdminAction, AuditLogEventRuntimeSecurityAlert, AuditLogEventTrinoQueryCompleted, AuditLogEventWorkstationAgentRequest, AuditLogEventWorkstationTerminalCommand, AuditLogEventWorkstationPreviewSession, AuditLogEventWorkstationFileAccess, AuditLogEventManagedPostgresqlImportCreated, AuditLogEventVirtualMachineConsoleSession, AuditLogEventContainerAppImageSynced, AuditLogEventObjectStorageOwnerKeyRevealed, AuditLogEventObjectStorageUsageCollected, AuditLogEventObjectStorageReplicated, AuditLogEventScmCredentialChanged, AuditLogEventAiAgentMatrixReloginRequested, AuditLogEventMatrixBotReloginRequested, AuditLogEventVolumeBackupWorkspaceAccessed, AuditLogEventVolumeBackupAction, AuditLogEventServiceLinkCreated, AuditLogEventServiceLinkDeleted, AuditLogEventNetworkEdgeCut, AuditLogEventNetworkEdgeRestored, AuditLogEventVolumeLifecycle, AuditLogEventVirtualMachineChange, AuditLogEventPortForward, AuditLogEventPlatformUplinkEvent, AuditLogEventServiceAccountCredentialsIssued, AuditLogEventRedTeamRepositoryRegistered, AuditLogEventRedTeamRunRequested, AuditLogEventRedTeamRunCancelled, AuditLogEventRedTeamFindingTriaged, AuditLogEventRedTeamFindingsExported, AuditLogEventRedTeamFindingHandedOff, AuditLogEventRedTeamSettingsChanged, AuditLogEventRedTeamScheduleDisabled, AuditLogEventManifestsApplied, AuditLogEventHelmConversionRepositoryRegistered, AuditLogEventHelmConversionRepositoryDeleted, AuditLogEventHelmConversionPullRequestsConsent, AuditLogEventHelmConversionSettingsUpdated, AuditLogEventHelmConversionRunStarted, AuditLogEventHelmConversionRunCancelled, AuditLogEventHelmConversionDeliveryAttempted, AuditLogEventHelmConversionBranchPushed, AuditLogEventHelmConversionPullRequestOpened, AuditLogEventHelmConversionDeliveryFailed, AuditLogEventBucketCreated, AuditLogEventBucketObjectLockUpdated, AuditLogEventBucketLifecycleUpdated, AuditLogEventSftpExposureChanged, AuditLogEventSftpAccountCreated, AuditLogEventSftpAccountDeleted, AuditLogEventSftpAccountUpdated, AuditLogEventSftpKeyAdded, AuditLogEventSftpKeyRevoked, AuditLogEventYggdrasilProcess, AuditLogEventVirtualDesktopSession, AuditLogEventAccessRequestCreated, AuditLogEventAccessRequestApproved, AuditLogEventAccessRequestApprovalInvalidated, AuditLogEventAccessRequestNarrowed, AuditLogEventAccessRequestRejected, AuditLogEventAccessRequestCancelled, AuditLogEventAccessRequestReplaced, AuditLogEventAccessRelinquished, AuditLogEventAccessRequestExpired, AuditLogEventAccessRequestApplied, AuditLogEventAccessRequestApplyFailed, AuditLogEventAccessRequestRetried, AuditLogEventAccessRequestEscalated, AuditLogEventAccessRequestPlatformApproved, AuditLogEventQuotaTemporaryRaiseReverted, AuditLogEventApprovalRuleChanged, AuditLogEventTemporaryGrantExpired, AuditLogEventDirectAccessChangeBypassedRule, AuditLogEventDirectAccessChanged, AuditLogEventDirectAccessChangeAcknowledged, AuditLogEventServiceAccountSponsorChanged, AuditLogEventServiceAccountSponsorLost, AuditLogEventSponsoredAccessRemoved, AuditLogEventEnvironmentClassified, AuditLogEventLogInvestigation, AuditLogEventCodeSessionAction, AuditLogEventArgocdConnectionChanged, AuditLogEventArgocdSyncRequested, AuditLogEventArgocdAutoSyncPaused, AuditLogEventArgocdAutoSyncResumed, AuditLogEventArgocdRevisionChanged, AuditLogEventArgocdApplicationDeleted, AuditLogEventMcpToolCall:
 		return true
 	}
 	return false
@@ -1188,6 +1196,11 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "sftp_key_revoked", u.SftpKeyRevoked)
+	case AuditLogEventYggdrasilProcess:
+		if u.YggdrasilProcess == nil {
+			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "yggdrasil_process", u.YggdrasilProcess)
 	case AuditLogEventVirtualDesktopSession:
 		if u.VirtualDesktopSession == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
@@ -1583,6 +1596,9 @@ func (u *AuditLogEvent) UnmarshalJSON(data []byte) error {
 	case AuditLogEventSftpKeyRevoked:
 		u.SftpKeyRevoked = new(AuditLogEventSftpKeyRevokedVariant)
 		return json.Unmarshal(data, u.SftpKeyRevoked)
+	case AuditLogEventYggdrasilProcess:
+		u.YggdrasilProcess = new(AuditLogEventYggdrasilProcessVariant)
+		return json.Unmarshal(data, u.YggdrasilProcess)
 	case AuditLogEventVirtualDesktopSession:
 		u.VirtualDesktopSession = new(AuditLogEventVirtualDesktopSessionVariant)
 		return json.Unmarshal(data, u.VirtualDesktopSession)

@@ -76,6 +76,7 @@ const (
 	AuditLogEventTypeSftpAccountUpdated                 AuditLogEventType = "sftp_account_updated"
 	AuditLogEventTypeSftpKeyAdded                       AuditLogEventType = "sftp_key_added"
 	AuditLogEventTypeSftpKeyRevoked                     AuditLogEventType = "sftp_key_revoked"
+	AuditLogEventTypeYggdrasilProcess                   AuditLogEventType = "yggdrasil_process"
 	AuditLogEventTypeVirtualDesktopSession              AuditLogEventType = "virtual_desktop_session"
 	AuditLogEventTypeAccessRequestCreated               AuditLogEventType = "access_request_created"
 	AuditLogEventTypeAccessRequestApproved              AuditLogEventType = "access_request_approved"
@@ -180,6 +181,7 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeSftpAccountUpdated,
 	AuditLogEventTypeSftpKeyAdded,
 	AuditLogEventTypeSftpKeyRevoked,
+	AuditLogEventTypeYggdrasilProcess,
 	AuditLogEventTypeVirtualDesktopSession,
 	AuditLogEventTypeAccessRequestCreated,
 	AuditLogEventTypeAccessRequestApproved,
