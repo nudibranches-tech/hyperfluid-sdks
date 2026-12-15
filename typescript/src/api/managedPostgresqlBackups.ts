@@ -12,10 +12,12 @@ import {
   type ManagedPostgresqlBackupResponse,
   ManagedPostgresqlBackupResponseSerializer,
 } from "../models/managedPostgresqlBackupResponse.js";
+import type { ManagedPostgresqlBackupSort } from "../models/managedPostgresqlBackupSort.js";
 import {
   type ManagedPostgresqlBackupsPage,
   ManagedPostgresqlBackupsPageSerializer,
 } from "../models/managedPostgresqlBackupsPage.js";
+import type { SortDir } from "../models/sortDir.js";
 import type { APIPromise } from "../apiPromise.js";
 import { PagePromise } from "../pagination.js";
 import {
@@ -30,6 +32,13 @@ export interface ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackup
   page?: number | undefined;
   /** Page size (max 50). */
   limit?: number | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest backup first
+   * (`created_at` descending).
+   */
+  sort?: ManagedPostgresqlBackupSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /**
@@ -145,6 +154,8 @@ export class ManagedPostgresqlBackups {
     );
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(
       this.requestCtx,
       ManagedPostgresqlBackupsPageSerializer.parse,

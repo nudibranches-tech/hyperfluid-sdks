@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
+import { type BucketTagsView, BucketTagsViewSerializer } from "./bucketTagsView.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
 
 export interface HfBucketView {
@@ -45,6 +46,7 @@ export interface HfBucketView {
   readyReason?: string | null | undefined;
   source?: ResourceOrigin | null | undefined;
   statusMessage?: string | null | undefined;
+  tags?: BucketTagsView | undefined;
   /** Storage zone the bucket lives in (`"default"` for the primary). */
   zoneId: string;
   /**
@@ -78,6 +80,7 @@ export const HfBucketViewSerializer = {
         "ready_reason",
         "source",
         "status_message",
+        "tags",
         "zone_id",
         "zone_name",
         "zone_tier",
@@ -118,6 +121,10 @@ export const HfBucketViewSerializer = {
         json["status_message"] != null
           ? decodeString(json["status_message"], path, "status_message")
           : json["status_message"],
+      tags:
+        json["tags"] != null
+          ? BucketTagsViewSerializer.parse(json["tags"], decodePath(path, "tags"))
+          : undefined,
       zoneId: decodeString(json["zone_id"], path, "zone_id"),
       zoneName:
         json["zone_name"] != null
@@ -145,6 +152,7 @@ export const HfBucketViewSerializer = {
         "readyReason",
         "source",
         "statusMessage",
+        "tags",
         "zoneId",
         "zoneName",
         "zoneTier",
@@ -164,6 +172,8 @@ export const HfBucketViewSerializer = {
           ? ResourceOriginSerializer.serialize(value.source)
           : value.source,
       status_message: value.statusMessage,
+      tags:
+        value.tags != null ? BucketTagsViewSerializer.serialize(value.tags) : undefined,
       zone_id: value.zoneId,
       zone_name: value.zoneName,
       zone_tier: value.zoneTier,

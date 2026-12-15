@@ -8,10 +8,12 @@ import {
   type PatchVolumeCrdRequestBody,
   PatchVolumeCrdRequestBodySerializer,
 } from "../models/patchVolumeCrdRequestBody.js";
+import type { SortDir } from "../models/sortDir.js";
 import {
   type VolumeResponse,
   VolumeResponseSerializer,
 } from "../models/volumeResponse.js";
+import type { VolumeSort } from "../models/volumeSort.js";
 import { type VolumesPage, VolumesPageSerializer } from "../models/volumesPage.js";
 import type { APIPromise } from "../apiPromise.js";
 import { PagePromise } from "../pagination.js";
@@ -32,6 +34,13 @@ export interface VolumesListOptions {
    * every name.
    */
   search?: string | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest volume first
+   * (`created_at` descending).
+   */
+  sort?: VolumeSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /**
@@ -87,6 +96,8 @@ export class Volumes {
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("search", options?.search);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(this.requestCtx, VolumesPageSerializer.parse, requestOptions);
   }
 

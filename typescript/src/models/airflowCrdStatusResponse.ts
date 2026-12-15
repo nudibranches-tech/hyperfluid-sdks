@@ -11,6 +11,10 @@ import {
   type AirflowUiPermissionsResponse,
   AirflowUiPermissionsResponseSerializer,
 } from "./airflowUiPermissionsResponse.js";
+import {
+  type ExternalEgressPathResponse,
+  ExternalEgressPathResponseSerializer,
+} from "./externalEgressPathResponse.js";
 /**
  * Operator-owned runtime state read straight off the `Airflow` CR status —
  * the fields the console DB does not cache (task namespace, network mode,
@@ -18,6 +22,28 @@ import {
  */
 export interface AirflowCrdStatusResponse {
   dagBucket?: string | null | undefined;
+  /**
+   * The network paths of the environment's custom egress hosts, as the
+   * operator last rendered them (`status.externalEgress`). Empty when there
+   * is none.
+   *
+   * Not `required` in the schema: a client generated from this spec must
+   * still decode the body of a console that predates the field. Absent
+   * means empty.
+   */
+  externalEgress?: ExternalEgressPathResponse[] | undefined;
+  /**
+   * Whether `external_egress` was planned from the spec as it is now (C31):
+   * `false` only for an environment with host entries (in the spec or
+   * published) whose `status.externalEgressGeneration` is absent or differs
+   * from `metadata.generation`. While `false`, every spec entry reads
+   * pending, and a published entry the spec no longer carries may still be
+   * open (an operator that does not plan host entries, or has not yet).
+   *
+   * Not `required` in the schema, like `external_egress`; absent means
+   * current.
+   */
+  externalEgressCurrent?: boolean | undefined;
   message?: string | null | undefined;
   /** `ingress` or `httproute`. */
   networkMode?: string | null | undefined;
@@ -57,6 +83,8 @@ export const AirflowCrdStatusResponseSerializer = {
     return {
       ...extraProperties(json, [
         "dag_bucket",
+        "external_egress",
+        "external_egress_current",
         "message",
         "network_mode",
         "phase",
@@ -72,6 +100,24 @@ export const AirflowCrdStatusResponseSerializer = {
         json["dag_bucket"] != null
           ? decodeString(json["dag_bucket"], path, "dag_bucket")
           : json["dag_bucket"],
+      externalEgress:
+        json["external_egress"] != null
+          ? decodeList(
+              json["external_egress"],
+              path,
+              "external_egress",
+              (item: any, p: string, i: number) =>
+                ExternalEgressPathResponseSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
+      externalEgressCurrent:
+        json["external_egress_current"] != null
+          ? decodeBoolean(
+              json["external_egress_current"],
+              path,
+              "external_egress_current"
+            )
+          : undefined,
       message:
         json["message"] != null
           ? decodeString(json["message"], path, "message")
@@ -118,6 +164,8 @@ export const AirflowCrdStatusResponseSerializer = {
     return {
       ...extraProperties(value, [
         "dagBucket",
+        "externalEgress",
+        "externalEgressCurrent",
         "message",
         "networkMode",
         "phase",
@@ -130,6 +178,13 @@ export const AirflowCrdStatusResponseSerializer = {
         "webUrl",
       ]),
       dag_bucket: value.dagBucket,
+      external_egress:
+        value.externalEgress != null
+          ? value.externalEgress.map((item: any) =>
+              ExternalEgressPathResponseSerializer.serialize(item)
+            )
+          : undefined,
+      external_egress_current: value.externalEgressCurrent,
       message: value.message,
       network_mode: value.networkMode,
       phase: value.phase,

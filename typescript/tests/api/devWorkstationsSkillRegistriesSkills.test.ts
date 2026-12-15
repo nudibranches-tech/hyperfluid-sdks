@@ -12,7 +12,7 @@ test("dev_workstations_skill_registries.skills.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"content":"sample","name":"sample"}',
+    body: '{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}',
   });
   await client.devWorkstationsSkillRegistries.skills.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -44,7 +44,7 @@ test("dev_workstations_skill_registries.skills.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"content":"sample","name":"sample"}',
+    body: '{"content":"sample","files":[{"content":"sample","path":"sample"}],"name":"sample"}',
   });
   await client.devWorkstationsSkillRegistries.skills.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

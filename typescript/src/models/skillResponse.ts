@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import { type SkillFileDto, SkillFileDtoSerializer } from "./skillFileDto.js";
 /**
  * One skill of a registry, with its markdown body.
  *
@@ -13,6 +20,8 @@ export interface SkillResponse {
   content: string;
   createdAt?: Date | null | undefined;
   description?: string | null | undefined;
+  /** Supporting files, ordered by path. Empty when the skill is a body only. */
+  files: SkillFileDto[];
   /** `null` for a skill of a platform registry — it has no row. */
   id?: string | null | undefined;
   name: string;
@@ -28,6 +37,7 @@ export const SkillResponseSerializer = {
         "content",
         "created_at",
         "description",
+        "files",
         "id",
         "name",
         "updated_at",
@@ -41,6 +51,9 @@ export const SkillResponseSerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      files: decodeList(json["files"], path, "files", (item: any, p: string, i: number) =>
+        SkillFileDtoSerializer.parse(item, decodePath(p, i))
+      ),
       id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
       name: decodeString(json["name"], path, "name"),
       updatedAt:
@@ -56,6 +69,7 @@ export const SkillResponseSerializer = {
         "content",
         "createdAt",
         "description",
+        "files",
         "id",
         "name",
         "updatedAt",
@@ -63,6 +77,7 @@ export const SkillResponseSerializer = {
       content: value.content,
       created_at: value.createdAt,
       description: value.description,
+      files: value.files.map((item: any) => SkillFileDtoSerializer.serialize(item)),
       id: value.id,
       name: value.name,
       updated_at: value.updatedAt,

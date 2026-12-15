@@ -20,6 +20,8 @@ import {
   type RestartVirtualMachineResponse,
   RestartVirtualMachineResponseSerializer,
 } from "../models/restartVirtualMachineResponse.js";
+import type { SortDir } from "../models/sortDir.js";
+import { type TagOptions, TagOptionsSerializer } from "../models/tagOptions.js";
 import {
   type VirtualMachineImageCatalog,
   VirtualMachineImageCatalogSerializer,
@@ -28,6 +30,7 @@ import {
   type VirtualMachineResponse,
   VirtualMachineResponseSerializer,
 } from "../models/virtualMachineResponse.js";
+import type { VirtualMachineSort } from "../models/virtualMachineSort.js";
 import {
   type VirtualMachinesPage,
   VirtualMachinesPageSerializer,
@@ -52,6 +55,19 @@ export interface VirtualMachinesListOptions {
    * matches every name.
    */
   search?: string | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest machine first
+   * (`created_at` descending).
+   */
+  sort?: VirtualMachineSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
+  /**
+   * Keep only the rows carrying at least one of these tags. Repeat the
+   * parameter for several (`?tags=a&tags=b`). Absent, or only empty
+   * values: no tag filter.
+   */
+  tags?: string[] | undefined;
 }
 
 /**
@@ -114,6 +130,9 @@ export class VirtualMachines {
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("search", options?.search);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
+    request.setExplodedQueryParam("tags", options?.tags);
     return request.send(
       this.requestCtx,
       VirtualMachinesPageSerializer.parse,
@@ -165,6 +184,22 @@ export class VirtualMachines {
       VirtualMachineImageCatalogSerializer.parse,
       requestOptions
     );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags`. */
+  public listTags(
+    organizationId: string,
+    harborId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<TagOptions> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/tags"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(this.requestCtx, TagOptionsSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}`. */

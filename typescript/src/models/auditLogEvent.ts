@@ -400,6 +400,10 @@ import {
   type AuditLogEventWorkstationTerminalCommandVariant,
   AuditLogEventWorkstationTerminalCommandVariantSerializer,
 } from "./auditLogEventWorkstationTerminalCommandVariant.js";
+import {
+  type AuditLogEventYggdrasilProcessVariant,
+  AuditLogEventYggdrasilProcessVariantSerializer,
+} from "./auditLogEventYggdrasilProcessVariant.js";
 
 export interface AuditLogEventDataDockOpaEvaluation
   extends AuditLogEventDataDockOpaEvaluationVariant {
@@ -659,6 +663,10 @@ export interface AuditLogEventSftpKeyAdded extends AuditLogEventSftpKeyAddedVari
 export interface AuditLogEventSftpKeyRevoked extends AuditLogEventSftpKeyRevokedVariant {
   type: "sftp_key_revoked";
 }
+export interface AuditLogEventYggdrasilProcess
+  extends AuditLogEventYggdrasilProcessVariant {
+  type: "yggdrasil_process";
+}
 export interface AuditLogEventVirtualDesktopSession
   extends AuditLogEventVirtualDesktopSessionVariant {
   type: "virtual_desktop_session";
@@ -862,6 +870,7 @@ export type AuditLogEvent =
   | AuditLogEventSftpAccountUpdated
   | AuditLogEventSftpKeyAdded
   | AuditLogEventSftpKeyRevoked
+  | AuditLogEventYggdrasilProcess
   | AuditLogEventVirtualDesktopSession
   | AuditLogEventAccessRequestCreated
   | AuditLogEventAccessRequestApproved
@@ -1267,6 +1276,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventSftpKeyRevokedVariantSerializer.parse(json, path),
           type: "sftp_key_revoked",
+        };
+      case "yggdrasil_process":
+        return {
+          ...AuditLogEventYggdrasilProcessVariantSerializer.parse(json, path),
+          type: "yggdrasil_process",
         };
       case "virtual_desktop_session":
         return {
@@ -1803,6 +1817,11 @@ export const AuditLogEventSerializer = {
         return {
           ...AuditLogEventSftpKeyRevokedVariantSerializer.serialize(value),
           type: "sftp_key_revoked",
+        };
+      case "yggdrasil_process":
+        return {
+          ...AuditLogEventYggdrasilProcessVariantSerializer.serialize(value),
+          type: "yggdrasil_process",
         };
       case "virtual_desktop_session":
         return {

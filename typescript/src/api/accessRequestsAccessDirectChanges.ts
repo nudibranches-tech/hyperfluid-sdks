@@ -12,6 +12,8 @@ import {
   type DirectAccessChangeResponse,
   DirectAccessChangeResponseSerializer,
 } from "../models/directAccessChangeResponse.js";
+import type { DirectAccessChangeSort } from "../models/directAccessChangeSort.js";
+import type { SortDir } from "../models/sortDir.js";
 import type { APIPromise } from "../apiPromise.js";
 import { PagePromise } from "../pagination.js";
 import {
@@ -28,6 +30,13 @@ export interface AccessRequestsAccessDirectChangesListOptions {
   cursor?: string | undefined;
   /** Changes per page: 50 by default, 200 at most. */
   limit?: number | undefined;
+  /**
+   * Column to order the changes by. Absent keeps the default, newest
+   * first.
+   */
+  sort?: DirectAccessChangeSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /**
@@ -45,7 +54,9 @@ export class AccessRequestsAccessDirectChanges {
    * member or service account made without a request, with the approval rule it
    * stepped around when it handed out access a rule asks two approvers for. What
    * the member wrote (`reason`, the acknowledgement note) is under
-   * `untrusted_text`. Addresses are never returned.
+   * `untrusted_text`. Addresses are never returned. `sort` and `dir` order
+   * the changes otherwise; `cursor` is an offset, so a new order starts again
+   * from the first page.
    *
    * Await it for the first page: the response body, its properties read on the page, with
    * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
@@ -86,6 +97,8 @@ export class AccessRequestsAccessDirectChanges {
     request.setQueryParam("acknowledged", options?.acknowledged);
     request.setQueryParam("cursor", options?.cursor);
     request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(
       this.requestCtx,
       DirectAccessChangePageSerializer.parse,

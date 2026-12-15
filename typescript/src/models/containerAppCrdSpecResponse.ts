@@ -8,11 +8,16 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type AuthSpec, AuthSpecSerializer } from "./authSpec.js";
 import { type AutoscalingSpec, AutoscalingSpecSerializer } from "./autoscalingSpec.js";
 import {
   type BucketRefSpecResponse,
   BucketRefSpecResponseSerializer,
 } from "./bucketRefSpecResponse.js";
+import {
+  type ContainerAppAuthStatus,
+  ContainerAppAuthStatusSerializer,
+} from "./containerAppAuthStatus.js";
 import {
   type ContainerAppMetrics,
   ContainerAppMetricsSerializer,
@@ -21,6 +26,7 @@ import {
   type ContainerAppPortResponse,
   ContainerAppPortResponseSerializer,
 } from "./containerAppPortResponse.js";
+import { type CronJobResponse, CronJobResponseSerializer } from "./cronJobResponse.js";
 import {
   type CustomDomainResponse,
   CustomDomainResponseSerializer,
@@ -65,6 +71,8 @@ export interface ContainerAppCrdSpecResponse {
   alertOnSyncFailure?: boolean | null | undefined;
   /** Main container arguments override. Empty = the image's CMD. */
   args?: string[] | undefined;
+  auth?: AuthSpec | null | undefined;
+  authStatus?: ContainerAppAuthStatus | null | undefined;
   autoscaling?: AutoscalingSpec | null | undefined;
   /**
    * The free burst above the sold envelope, in millicores
@@ -80,6 +88,7 @@ export interface ContainerAppCrdSpecResponse {
   command?: string[] | undefined;
   cpuLimit?: string | null | undefined;
   cpuRequest?: string | null | undefined;
+  cronJob?: CronJobResponse | null | undefined;
   customDomains: CustomDomainResponse[];
   enabled: boolean;
   /**
@@ -173,6 +182,10 @@ export interface ContainerAppCrdSpecResponse {
    * landed still reports one entry here.
    */
   ports: ContainerAppPortResponse[];
+  /**
+   * Replicas of a Deployment app; 0 for a CronJob app, which keeps none
+   * running between its runs.
+   */
   replicas: number;
   resourceMode: ResourceMode | (string & {});
   resourceTier?: (ResourceTier | (string & {})) | null | undefined;
@@ -224,12 +237,15 @@ export const ContainerAppCrdSpecResponseSerializer = {
       ...extraProperties(json, [
         "alert_on_sync_failure",
         "args",
+        "auth",
+        "auth_status",
         "autoscaling",
         "bonus_cpu_millis",
         "bucket_refs",
         "command",
         "cpu_limit",
         "cpu_request",
+        "cron_job",
         "custom_domains",
         "enabled",
         "entitlement_cpu_millis",
@@ -276,6 +292,17 @@ export const ContainerAppCrdSpecResponseSerializer = {
               decodeString(item, p, i)
             )
           : undefined,
+      auth:
+        json["auth"] != null
+          ? AuthSpecSerializer.parse(json["auth"], decodePath(path, "auth"))
+          : json["auth"],
+      authStatus:
+        json["auth_status"] != null
+          ? ContainerAppAuthStatusSerializer.parse(
+              json["auth_status"],
+              decodePath(path, "auth_status")
+            )
+          : json["auth_status"],
       autoscaling:
         json["autoscaling"] != null
           ? AutoscalingSpecSerializer.parse(
@@ -311,6 +338,13 @@ export const ContainerAppCrdSpecResponseSerializer = {
         json["cpu_request"] != null
           ? decodeString(json["cpu_request"], path, "cpu_request")
           : json["cpu_request"],
+      cronJob:
+        json["cron_job"] != null
+          ? CronJobResponseSerializer.parse(
+              json["cron_job"],
+              decodePath(path, "cron_job")
+            )
+          : json["cron_job"],
       customDomains: decodeList(
         json["custom_domains"],
         path,
@@ -473,12 +507,15 @@ export const ContainerAppCrdSpecResponseSerializer = {
       ...extraProperties(value, [
         "alertOnSyncFailure",
         "args",
+        "auth",
+        "authStatus",
         "autoscaling",
         "bonusCpuMillis",
         "bucketRefs",
         "command",
         "cpuLimit",
         "cpuRequest",
+        "cronJob",
         "customDomains",
         "enabled",
         "entitlementCpuMillis",
@@ -517,6 +554,11 @@ export const ContainerAppCrdSpecResponseSerializer = {
       ]),
       alert_on_sync_failure: value.alertOnSyncFailure,
       args: value.args,
+      auth: value.auth != null ? AuthSpecSerializer.serialize(value.auth) : value.auth,
+      auth_status:
+        value.authStatus != null
+          ? ContainerAppAuthStatusSerializer.serialize(value.authStatus)
+          : value.authStatus,
       autoscaling:
         value.autoscaling != null
           ? AutoscalingSpecSerializer.serialize(value.autoscaling)
@@ -528,6 +570,10 @@ export const ContainerAppCrdSpecResponseSerializer = {
       command: value.command,
       cpu_limit: value.cpuLimit,
       cpu_request: value.cpuRequest,
+      cron_job:
+        value.cronJob != null
+          ? CronJobResponseSerializer.serialize(value.cronJob)
+          : value.cronJob,
       custom_domains: value.customDomains.map((item: any) =>
         CustomDomainResponseSerializer.serialize(item)
       ),

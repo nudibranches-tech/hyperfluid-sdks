@@ -21,11 +21,14 @@ import {
   SecretMetadataResponseSerializer,
 } from "../models/secretMetadataResponse.js";
 import type { SecretOrigin } from "../models/secretOrigin.js";
+import type { SecretSort } from "../models/secretSort.js";
 import type { SecretType } from "../models/secretType.js";
 import {
   type SecretValueResponse,
   SecretValueResponseSerializer,
 } from "../models/secretValueResponse.js";
+import type { SortDir } from "../models/sortDir.js";
+import { type TagOptions, TagOptionsSerializer } from "../models/tagOptions.js";
 import {
   type UpdateSecretRequestBody,
   UpdateSecretRequestBodySerializer,
@@ -41,6 +44,10 @@ import {
 /** The query and header parameters of `list`. */
 export interface SecretsListOptions {
   name?: string | undefined;
+  /**
+   * One tag to keep, the single-valued form of `tags`: a secret matches
+   * when it carries this tag or any of `tags`.
+   */
   tag?: string | undefined;
   /**
    * Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the
@@ -56,11 +63,28 @@ export interface SecretsListOptions {
   origin?: SecretOrigin | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
+  /**
+   * Column to order the secrets by. Absent keeps the default, by name.
+   * Folders (`common_prefixes`) are not sorted by it.
+   */
+  sort?: SecretSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
+  /**
+   * Keep only the rows carrying at least one of these tags. Repeat the
+   * parameter for several (`?tags=a&tags=b`). Absent, or only empty
+   * values: no tag filter.
+   */
+  tags?: string[] | undefined;
 }
 
 /** The query and header parameters of `count`. */
 export interface SecretsCountOptions {
   name?: string | undefined;
+  /**
+   * One tag to keep, the single-valued form of `tags`: a secret counts
+   * when it carries this tag or any of `tags`.
+   */
   tag?: string | undefined;
   /**
    * Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
@@ -74,6 +98,12 @@ export interface SecretsCountOptions {
    * as `list_secrets`'s `total`.
    */
   origin?: SecretOrigin | undefined;
+  /**
+   * Keep only the rows carrying at least one of these tags. Repeat the
+   * parameter for several (`?tags=a&tags=b`). Absent, or only empty
+   * values: no tag filter.
+   */
+  tags?: string[] | undefined;
 }
 
 /** The query and header parameters of `deleteDirectory`. */
@@ -84,6 +114,23 @@ export interface SecretsDeleteDirectoryOptions {
    * recursive: every secret whose name starts with this prefix is removed.
    */
   prefix: string;
+}
+
+/** The query and header parameters of `listTags`. */
+export interface SecretsListTagsOptions {
+  /**
+   * Folder whose secrets' tags to read (e.g. `my-app/staging`, trailing `/`
+   * optional): only the secrets directly in it, as `list_secrets` lists
+   * them. Ignored for a caller without org-wide `secret:read`, whose
+   * listing is flat.
+   */
+  prefix?: string | undefined;
+  secretType?: SecretType | undefined;
+  /**
+   * `user`: the tags of the secrets people created; `platform`: of the
+   * credentials the operator provisions. Omitted = both.
+   */
+  origin?: SecretOrigin | undefined;
 }
 
 /**
@@ -135,6 +182,9 @@ export class Secrets {
     request.setQueryParam("origin", options?.origin);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
+    request.setExplodedQueryParam("tags", options?.tags);
     return request.send(
       this.requestCtx,
       ListSecretsResponseSerializer.parse,
@@ -179,6 +229,7 @@ export class Secrets {
     request.setQueryParam("prefix", options?.prefix);
     request.setQueryParam("secret_type", options?.secretType);
     request.setQueryParam("origin", options?.origin);
+    request.setExplodedQueryParam("tags", options?.tags);
     return request.send(
       this.requestCtx,
       CountSecretsResponseSerializer.parse,
@@ -204,6 +255,24 @@ export class Secrets {
       DeleteDirectoryResponseSerializer.parse,
       requestOptions
     );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/secrets/tags`. */
+  public listTags(
+    organizationId: string,
+    options?: SecretsListTagsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<TagOptions> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/secrets/tags"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("prefix", options?.prefix);
+    request.setQueryParam("secret_type", options?.secretType);
+    request.setQueryParam("origin", options?.origin);
+    return request.send(this.requestCtx, TagOptionsSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/secrets/{secret_id}`. */

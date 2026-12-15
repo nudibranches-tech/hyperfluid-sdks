@@ -4,8 +4,10 @@ import {
   type AccessInventoryPage,
   AccessInventoryPageSerializer,
 } from "../models/accessInventoryPage.js";
+import type { AccessInventorySort } from "../models/accessInventorySort.js";
 import { type AccessLine, AccessLineSerializer } from "../models/accessLine.js";
 import type { InventoryFilter } from "../models/inventoryFilter.js";
+import type { SortDir } from "../models/sortDir.js";
 import { decodeList, decodePath } from "../decode.js";
 import { AccessRequestsAccessDirectChanges } from "./accessRequestsAccessDirectChanges.js";
 import type { APIPromise } from "../apiPromise.js";
@@ -32,6 +34,13 @@ export interface AccessRequestsAccessListInventoryOptions {
   cursor?: string | undefined;
   /** Lines per page: 50 by default, 200 at most. */
   limit?: number | undefined;
+  /**
+   * Column to order the lines by, over every page. Absent keeps the
+   * default, by principal.
+   */
+  sort?: AccessInventorySort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /**
@@ -53,8 +62,9 @@ export class AccessRequestsAccess {
    *
    * For a holder of `grant:read`: one line per source of access of each member
    * and service account (the lines of `me/access`, for everyone), sorted by
-   * principal and paged by `cursor`. `filter` keeps the lines that answer one
-   * question; `harbor_id` keeps the access that reaches an environment;
+   * principal (or by `sort` and `dir`) and paged by `cursor`, an offset: a new
+   * order starts again from the first page. `filter` keeps the lines that
+   * answer one question; `harbor_id` keeps the access that reaches an environment;
    * `principal_type` and `principal_id` keep one principal. `counts` says how
    * many lines answer each question over the lines the environment and principal
    * keep, so a screen can show its tiles without asking five times. A deny is not
@@ -102,6 +112,8 @@ export class AccessRequestsAccess {
     request.setQueryParam("principal_id", options?.principalId);
     request.setQueryParam("cursor", options?.cursor);
     request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(
       this.requestCtx,
       AccessInventoryPageSerializer.parse,

@@ -9,6 +9,7 @@ import {
   decodeString,
 } from "../decode.js";
 import { type AutoscalingSpec, AutoscalingSpecSerializer } from "./autoscalingSpec.js";
+import { type BucketRefInput, BucketRefInputSerializer } from "./bucketRefInput.js";
 import {
   type ContainerAppMetrics,
   ContainerAppMetricsSerializer,
@@ -17,6 +18,7 @@ import {
   type ContainerAppPortInput,
   ContainerAppPortInputSerializer,
 } from "./containerAppPortInput.js";
+import { type CronJobInput, CronJobInputSerializer } from "./cronJobInput.js";
 import {
   type CustomDomainInput,
   CustomDomainInputSerializer,
@@ -54,10 +56,16 @@ export interface CreateContainerAppCrdRequestBody {
   args?: string[] | undefined;
   autoscaling?: AutoscalingSpec | null | undefined;
   /**
+   * Env vars resolved from a bucket of the organization (endpoint, name,
+   * credentials…). See [`BucketRefInput`].
+   */
+  bucketRefs?: BucketRefInput[] | undefined;
+  /**
    * Entrypoint of the main container. Empty (or omitted) keeps the image's
    * ENTRYPOINT.
    */
   command?: string[] | undefined;
+  cronJob?: CronJobInput | null | undefined;
   /**
    * Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
    * `DomainVerification` for the operator to provision a route + cert; otherwise
@@ -89,6 +97,14 @@ export interface CreateContainerAppCrdRequestBody {
   fileMounts?: FileMountInput[] | undefined;
   healthCheckPath?: string | null | undefined;
   healthCheckPort?: number | null | undefined;
+  /**
+   * Content digest (`sha256:<64 lowercase hex>`) that pins the literal
+   * image: the pod runs `image_repository:image_tag@image_digest`, so what
+   * runs is exactly what was built even if the tag moves. Refused with
+   * `image_source`, whose digest comes from `hyperfluid.toml`. Absent leaves
+   * the spec without a digest.
+   */
+  imageDigest?: string | null | undefined;
   /** Names of secrets from the secret store to use as image pull secrets. */
   imagePullSecrets?: string[] | undefined;
   /** Required unless `image_source` is set, and refused with it. */
@@ -174,7 +190,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "alert_on_sync_failure",
         "args",
         "autoscaling",
+        "bucket_refs",
         "command",
+        "cron_job",
         "custom_domains",
         "custom_resources",
         "description",
@@ -184,6 +202,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "file_mounts",
         "health_check_path",
         "health_check_port",
+        "image_digest",
         "image_pull_secrets",
         "image_repository",
         "image_source",
@@ -221,6 +240,16 @@ export const CreateContainerAppCrdRequestBodySerializer = {
               decodePath(path, "autoscaling")
             )
           : json["autoscaling"],
+      bucketRefs:
+        json["bucket_refs"] != null
+          ? decodeList(
+              json["bucket_refs"],
+              path,
+              "bucket_refs",
+              (item: any, p: string, i: number) =>
+                BucketRefInputSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
       command:
         json["command"] != null
           ? decodeList(
@@ -230,6 +259,10 @@ export const CreateContainerAppCrdRequestBodySerializer = {
               (item: any, p: string, i: number) => decodeString(item, p, i)
             )
           : undefined,
+      cronJob:
+        json["cron_job"] != null
+          ? CronJobInputSerializer.parse(json["cron_job"], decodePath(path, "cron_job"))
+          : json["cron_job"],
       customDomains:
         json["custom_domains"] != null
           ? decodeList(
@@ -280,6 +313,10 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         json["health_check_port"] != null
           ? decodeInteger(json["health_check_port"], path, "health_check_port")
           : json["health_check_port"],
+      imageDigest:
+        json["image_digest"] != null
+          ? decodeString(json["image_digest"], path, "image_digest")
+          : json["image_digest"],
       imagePullSecrets:
         json["image_pull_secrets"] != null
           ? decodeList(
@@ -400,7 +437,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "alertOnSyncFailure",
         "args",
         "autoscaling",
+        "bucketRefs",
         "command",
+        "cronJob",
         "customDomains",
         "customResources",
         "description",
@@ -410,6 +449,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "fileMounts",
         "healthCheckPath",
         "healthCheckPort",
+        "imageDigest",
         "imagePullSecrets",
         "imageRepository",
         "imageSource",
@@ -436,7 +476,15 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         value.autoscaling != null
           ? AutoscalingSpecSerializer.serialize(value.autoscaling)
           : value.autoscaling,
+      bucket_refs:
+        value.bucketRefs != null
+          ? value.bucketRefs.map((item: any) => BucketRefInputSerializer.serialize(item))
+          : undefined,
       command: value.command,
+      cron_job:
+        value.cronJob != null
+          ? CronJobInputSerializer.serialize(value.cronJob)
+          : value.cronJob,
       custom_domains:
         value.customDomains != null
           ? value.customDomains.map((item: any) =>
@@ -460,6 +508,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
           : undefined,
       health_check_path: value.healthCheckPath,
       health_check_port: value.healthCheckPort,
+      image_digest: value.imageDigest,
       image_pull_secrets: value.imagePullSecrets,
       image_repository: value.imageRepository,
       image_source:

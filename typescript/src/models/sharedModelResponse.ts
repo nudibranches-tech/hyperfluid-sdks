@@ -18,7 +18,7 @@ export interface SharedModelResponse {
    * one shown to users as "active").
    */
   activeModel?: string | null | undefined;
-  /** Flavor-only: the active target's served context window. */
+  /** Served context window; a flavor carries its active target's. */
   contextTokens?: number | null | undefined;
   /** CPU resources */
   cpu: string;
@@ -86,6 +86,12 @@ export interface SharedModelResponse {
   phase: string;
   protocol?: (ModelProtocol | (string & {})) | undefined;
   /**
+   * Quantization label of the served weights (`FP8`, `AWQ`, `Q4_K_M`…); a
+   * flavor carries its active target's. `null` when unknown. `serde(default)`
+   * for a gateway that predates the field.
+   */
+  quantization?: string | null | undefined;
+  /**
    * Reasoning efforts the serving declares (a flavor carries its active
    * target's); empty = no effort menu. `serde(default)` for a gateway that
    * predates the field.
@@ -122,7 +128,10 @@ export interface SharedModelResponse {
   servable?: boolean | undefined;
   /** Served model name (the OpenAI `model` id) */
   servedModelName?: string | null | undefined;
-  /** Flavor-only: whether the active target advertises tool calling. */
+  /**
+   * Whether the model advertises tool calling; a flavor carries its active
+   * target's.
+   */
   toolCalling?: boolean | null | undefined;
   /**
    * Price of one second of transcribed audio in micro-credits, as the
@@ -167,6 +176,7 @@ export const SharedModelResponseSerializer = {
         "name",
         "phase",
         "protocol",
+        "quantization",
         "reasoning_efforts",
         "reasoning_kind",
         "replicas",
@@ -235,6 +245,10 @@ export const SharedModelResponseSerializer = {
         json["protocol"] != null
           ? ModelProtocolSerializer.parse(json["protocol"], decodePath(path, "protocol"))
           : undefined,
+      quantization:
+        json["quantization"] != null
+          ? decodeString(json["quantization"], path, "quantization")
+          : json["quantization"],
       reasoningEfforts:
         json["reasoning_efforts"] != null
           ? decodeList(
@@ -306,6 +320,7 @@ export const SharedModelResponseSerializer = {
         "name",
         "phase",
         "protocol",
+        "quantization",
         "reasoningEfforts",
         "reasoningKind",
         "replicas",
@@ -341,6 +356,7 @@ export const SharedModelResponseSerializer = {
         value.protocol != null
           ? ModelProtocolSerializer.serialize(value.protocol)
           : undefined,
+      quantization: value.quantization,
       reasoning_efforts: value.reasoningEfforts,
       reasoning_kind:
         value.reasoningKind != null

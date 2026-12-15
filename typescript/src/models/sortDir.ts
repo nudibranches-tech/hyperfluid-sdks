@@ -1,6 +1,9 @@
 // this file is @generated
 import { decodeString } from "../decode.js";
-
+/**
+ * Direction of a list's `sort` column, sent as the `dir` query parameter.
+ * A list ignores it when no `sort` is given.
+ */
 export const SortDir = {
   Asc: "asc",
   Desc: "desc",

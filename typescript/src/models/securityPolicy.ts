@@ -56,7 +56,12 @@ export const SecurityPolicy = {
   LogInvestigationAgent: "log_investigation_agent",
   AllowedImages: "allowed_images",
   AllowedImagesOrgAdditions: "allowed_images_org_additions",
+  UserPoolsOpenSignUp: "user_pools_open_sign_up",
+  UserPoolsWithoutMfa: "user_pools_without_mfa",
+  UserPoolsSocialConnections: "user_pools_social_connections",
+  UserPoolsOrganizationConnections: "user_pools_organization_connections",
   HfctlDeviceLogin: "hfctl_device_login",
+  AirflowCustomEgress: "airflow_custom_egress",
 } as const;
 export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 

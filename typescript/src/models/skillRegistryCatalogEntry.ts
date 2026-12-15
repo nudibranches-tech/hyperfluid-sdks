@@ -17,6 +17,11 @@ export interface SkillRegistryCatalogEntry {
   autoAttach: boolean;
   description?: string | null | undefined;
   displayName?: string | null | undefined;
+  /**
+   * Total number of supporting files across the registry's skills (a count,
+   * never content).
+   */
+  fileCount: number;
   /** Whether the registry ships a `REGISTRY.md`. */
   hasRootDoc: boolean;
   /** `null` for a platform registry. */
@@ -39,6 +44,7 @@ export const SkillRegistryCatalogEntrySerializer = {
         "auto_attach",
         "description",
         "display_name",
+        "file_count",
         "has_root_doc",
         "id",
         "name",
@@ -57,6 +63,7 @@ export const SkillRegistryCatalogEntrySerializer = {
         json["display_name"] != null
           ? decodeString(json["display_name"], path, "display_name")
           : json["display_name"],
+      fileCount: decodeInteger(json["file_count"], path, "file_count"),
       hasRootDoc: decodeBoolean(json["has_root_doc"], path, "has_root_doc"),
       id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
       name: decodeString(json["name"], path, "name"),
@@ -80,6 +87,7 @@ export const SkillRegistryCatalogEntrySerializer = {
         "autoAttach",
         "description",
         "displayName",
+        "fileCount",
         "hasRootDoc",
         "id",
         "name",
@@ -92,6 +100,7 @@ export const SkillRegistryCatalogEntrySerializer = {
       auto_attach: value.autoAttach,
       description: value.description,
       display_name: value.displayName,
+      file_count: value.fileCount,
       has_root_doc: value.hasRootDoc,
       id: value.id,
       name: value.name,

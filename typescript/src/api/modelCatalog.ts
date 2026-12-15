@@ -5,6 +5,8 @@ import {
   type ModelCatalogResponse,
   ModelCatalogResponseSerializer,
 } from "../models/modelCatalogResponse.js";
+import type { ModelCatalogSort } from "../models/modelCatalogSort.js";
+import type { SortDir } from "../models/sortDir.js";
 import type { APIPromise } from "../apiPromise.js";
 import { PagePromise } from "../pagination.js";
 import {
@@ -19,6 +21,13 @@ export interface ModelCatalogRetrieveOptions {
   vendor?: string | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
+  /**
+   * Column to order by. Absent keeps the default, cheapest prompt price
+   * first (`prompt_price` ascending).
+   */
+  sort?: ModelCatalogSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /**
@@ -29,7 +38,8 @@ export class ModelCatalog {
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /**
-   * The models this organization may add, cheapest first.
+   * The models this organization may add, cheapest first unless `sort` asks
+   * otherwise.
    *
    * Await it for the first page: the response body, its properties read on the page, with
    * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
@@ -67,6 +77,8 @@ export class ModelCatalog {
     request.setQueryParam("vendor", options?.vendor);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(
       this.requestCtx,
       ModelCatalogResponseSerializer.parse,

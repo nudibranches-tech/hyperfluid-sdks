@@ -20,6 +20,7 @@ import {
   type ManagedPostgresqlImportResponse,
   ManagedPostgresqlImportResponseSerializer,
 } from "../models/managedPostgresqlImportResponse.js";
+import type { ManagedPostgresqlImportSort } from "../models/managedPostgresqlImportSort.js";
 import {
   type ManagedPostgresqlImportsPage,
   ManagedPostgresqlImportsPageSerializer,
@@ -32,6 +33,7 @@ import {
   type PrepareManagedPostgresqlImportUploadResponse,
   PrepareManagedPostgresqlImportUploadResponseSerializer,
 } from "../models/prepareManagedPostgresqlImportUploadResponse.js";
+import type { SortDir } from "../models/sortDir.js";
 import {
   type UploadManagedPostgresqlImportResponse,
   UploadManagedPostgresqlImportResponseSerializer,
@@ -51,6 +53,13 @@ export interface ManagedPostgresqlImportsListOrganizationManagedPostgresqlImport
   page?: number | undefined;
   /** Page size (max 50). */
   limit?: number | undefined;
+  /**
+   * Column to order by. Absent keeps the default, newest import first
+   * (`created_at` descending).
+   */
+  sort?: ManagedPostgresqlImportSort | undefined;
+  /** Sort direction; ignored when `sort` is absent. Defaults to `asc`. */
+  dir?: SortDir | undefined;
 }
 
 /** The query and header parameters of `upload`. */
@@ -182,6 +191,8 @@ export class ManagedPostgresqlImports {
     );
     request.setQueryParam("page", options?.page);
     request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
     return request.send(
       this.requestCtx,
       ManagedPostgresqlImportsPageSerializer.parse,
