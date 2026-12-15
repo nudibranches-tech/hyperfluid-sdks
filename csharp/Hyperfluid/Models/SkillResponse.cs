@@ -33,6 +33,12 @@ public sealed partial record SkillResponse
     public string? Description { get; init; }
 
     /// <summary>
+    /// Supporting files, ordered by path. Empty when the skill is a body only.
+    /// </summary>
+    [JsonPropertyName("files")]
+    public required IReadOnlyList<SkillFileDto> Files { get; init; }
+
+    /// <summary>
     /// <c>null</c> for a skill of a platform registry — it has no row.
     /// </summary>
     [JsonPropertyName("id")]
@@ -58,6 +64,7 @@ public sealed partial record SkillResponse
         && global::Hyperfluid.Equality.Equal(Content, other.Content)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(Files, other.Files)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(UpdatedAt, other.UpdatedAt)
@@ -70,6 +77,7 @@ public sealed partial record SkillResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Content));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(Files));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(UpdatedAt));

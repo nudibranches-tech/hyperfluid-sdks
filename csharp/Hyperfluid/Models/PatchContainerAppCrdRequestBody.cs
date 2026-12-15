@@ -31,11 +31,35 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
     public MaybeUnset<IReadOnlyList<string>?> Args { get; init; }
 
+    /// <summary>The <c>auth</c> property.</summary>
+    [JsonPropertyName("auth")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<AuthSpec?>))]
+    public MaybeUnset<AuthSpec?> Auth { get; init; }
+
     /// <summary>The <c>autoscaling</c> property.</summary>
     [JsonPropertyName("autoscaling")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<AutoscalingSpec?>))]
     public MaybeUnset<AutoscalingSpec?> Autoscaling { get; init; }
+
+    /// <summary>
+    /// Env vars resolved from a bucket of the organization. PATCH semantics:
+    /// <c>null</c> (omit) leaves the bucket-sourced entries alone; an array (empty
+    /// included) replaces them all. Admitted like the create's <c>bucket_refs</c>.
+    /// </summary>
+    [JsonPropertyName("bucket_refs")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<BucketRefInput>?>))]
+    public MaybeUnset<IReadOnlyList<BucketRefInput>?> BucketRefs { get; init; }
+
+    /// <summary>
+    /// When <c>true</c>, turns sign-in off. Mutually exclusive with <c>auth</c>.
+    /// </summary>
+    [JsonPropertyName("clear_auth")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> ClearAuth { get; init; }
 
     /// <summary>
     /// When <c>true</c>, removes the autoscaling: the app runs <c>replicas</c> again.
@@ -45,6 +69,17 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
     public MaybeUnset<bool?> ClearAutoscaling { get; init; }
+
+    /// <summary>
+    /// When <c>true</c>, turns a CronJob app back into a Deployment of one replica
+    /// (the same body may set <c>replicas</c> and <c>autoscaling</c>), on the resources
+    /// it had. Mutually exclusive with <c>cron_job</c>; 400 for an app that is not a
+    /// CronJob.
+    /// </summary>
+    [JsonPropertyName("clear_cron_job")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> ClearCronJob { get; init; }
 
     /// <summary>
     /// When <c>true</c>, removes any existing health check from the spec. Mutually
@@ -87,6 +122,12 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
     public MaybeUnset<bool?> ConfirmVolumeDeletion { get; init; }
+
+    /// <summary>The <c>cron_job</c> property.</summary>
+    [JsonPropertyName("cron_job")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<CronJobInput?>))]
+    public MaybeUnset<CronJobInput?> CronJob { get; init; }
 
     /// <summary>
     /// Custom domains to expose the app on. PATCH semantics: <c>null</c> (omit)
@@ -154,6 +195,18 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<int?>))]
     public MaybeUnset<int?> HealthCheckPort { get; init; }
+
+    /// <summary>
+    /// Pins the literal image to this content digest (<c>sha256:&lt;64 lowercase
+    /// hex&gt;</c>): the pod runs <c>repository:tag@digest</c>. Sent with a new
+    /// <c>image_repository</c> or <c>image_tag</c>, it pins the new image; a new image
+    /// sent without it drops the old pin. Omit to leave the digest as the rest
+    /// of the patch leaves it. Refused with 409 while a Git source is attached.
+    /// </summary>
+    [JsonPropertyName("image_digest")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
+    public MaybeUnset<string?> ImageDigest { get; init; }
 
     /// <summary>
     /// Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set.
@@ -320,12 +373,17 @@ public sealed partial record PatchContainerAppCrdRequestBody
         other is not null
         && global::Hyperfluid.Equality.Equal(AlertOnSyncFailure, other.AlertOnSyncFailure)
         && global::Hyperfluid.Equality.Equal(Args, other.Args)
+        && global::Hyperfluid.Equality.Equal(Auth, other.Auth)
         && global::Hyperfluid.Equality.Equal(Autoscaling, other.Autoscaling)
+        && global::Hyperfluid.Equality.Equal(BucketRefs, other.BucketRefs)
+        && global::Hyperfluid.Equality.Equal(ClearAuth, other.ClearAuth)
         && global::Hyperfluid.Equality.Equal(ClearAutoscaling, other.ClearAutoscaling)
+        && global::Hyperfluid.Equality.Equal(ClearCronJob, other.ClearCronJob)
         && global::Hyperfluid.Equality.Equal(ClearHealthCheck, other.ClearHealthCheck)
         && global::Hyperfluid.Equality.Equal(ClearMetrics, other.ClearMetrics)
         && global::Hyperfluid.Equality.Equal(Command, other.Command)
         && global::Hyperfluid.Equality.Equal(ConfirmVolumeDeletion, other.ConfirmVolumeDeletion)
+        && global::Hyperfluid.Equality.Equal(CronJob, other.CronJob)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(CustomResources, other.CustomResources)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
@@ -334,6 +392,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(FileMounts, other.FileMounts)
         && global::Hyperfluid.Equality.Equal(HealthCheckPath, other.HealthCheckPath)
         && global::Hyperfluid.Equality.Equal(HealthCheckPort, other.HealthCheckPort)
+        && global::Hyperfluid.Equality.Equal(ImageDigest, other.ImageDigest)
         && global::Hyperfluid.Equality.Equal(ImagePullSecrets, other.ImagePullSecrets)
         && global::Hyperfluid.Equality.Equal(ImageRepository, other.ImageRepository)
         && global::Hyperfluid.Equality.Equal(ImageSource, other.ImageSource)
@@ -359,12 +418,17 @@ public sealed partial record PatchContainerAppCrdRequestBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(AlertOnSyncFailure));
         hash.Add(global::Hyperfluid.Equality.Hash(Args));
+        hash.Add(global::Hyperfluid.Equality.Hash(Auth));
         hash.Add(global::Hyperfluid.Equality.Hash(Autoscaling));
+        hash.Add(global::Hyperfluid.Equality.Hash(BucketRefs));
+        hash.Add(global::Hyperfluid.Equality.Hash(ClearAuth));
         hash.Add(global::Hyperfluid.Equality.Hash(ClearAutoscaling));
+        hash.Add(global::Hyperfluid.Equality.Hash(ClearCronJob));
         hash.Add(global::Hyperfluid.Equality.Hash(ClearHealthCheck));
         hash.Add(global::Hyperfluid.Equality.Hash(ClearMetrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Command));
         hash.Add(global::Hyperfluid.Equality.Hash(ConfirmVolumeDeletion));
+        hash.Add(global::Hyperfluid.Equality.Hash(CronJob));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomResources));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
@@ -373,6 +437,7 @@ public sealed partial record PatchContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(FileMounts));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPath));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPort));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageDigest));
         hash.Add(global::Hyperfluid.Equality.Hash(ImagePullSecrets));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageRepository));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageSource));

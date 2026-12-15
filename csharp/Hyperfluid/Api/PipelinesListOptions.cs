@@ -40,4 +40,15 @@ public sealed record PipelinesListOptions
     /// that harbor.
     /// </summary>
     public Guid? HarborId { get; init; }
+
+    /// <summary>
+    /// Column to order by. Absent keeps the default, newest pipeline first
+    /// (<c>created_at</c> descending).
+    /// </summary>
+    public PipelineSort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
 }

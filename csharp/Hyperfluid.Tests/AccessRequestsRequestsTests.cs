@@ -39,7 +39,7 @@ public class AccessRequestsRequestsTests
         await mock.Client.AccessRequests.Requests.ExplainAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.ExplainAccessBody>(
-                "{\"checks\":[{\"action\":\"registry:read\"}]}"
+                "{\"checks\":[{\"action\":\"sql_engine_table:drop\"}]}"
             )
         );
         Assert.Equal(

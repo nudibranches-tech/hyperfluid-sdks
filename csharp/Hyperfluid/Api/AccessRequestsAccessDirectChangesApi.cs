@@ -27,7 +27,9 @@ public interface IAccessRequestsAccessDirectChangesApi
     /// member or service account made without a request, with the approval rule it
     /// stepped around when it handed out access a rule asks two approvers for. What
     /// the member wrote (<c>reason</c>, the acknowledgement note) is under
-    /// <c>untrusted_text</c>. Addresses are never returned.
+    /// <c>untrusted_text</c>. Addresses are never returned. <c>sort</c> and <c>dir</c> order
+    /// the changes otherwise; <c>cursor</c> is an offset, so a new order starts again
+    /// from the first page.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -209,6 +211,8 @@ public sealed class AccessRequestsAccessDirectChangesApiWithRawResponse
         request.AddQuery("acknowledged", options?.Acknowledged);
         request.AddQuery("cursor", options?.Cursor);
         request.AddQuery("limit", options?.Limit);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.DirectAccessChangePage,

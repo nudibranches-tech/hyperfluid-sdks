@@ -19,7 +19,8 @@ public interface IModelCatalogApi
     IModelCatalogApiWithRawResponse WithRawResponse { get; }
 
     /// <summary>
-    /// The models this organization may add, cheapest first.
+    /// The models this organization may add, cheapest first unless <c>sort</c> asks
+    /// otherwise.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -134,6 +135,8 @@ public sealed class ModelCatalogApiWithRawResponse : IModelCatalogApiWithRawResp
         request.AddQuery("vendor", options?.Vendor);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("offset", options?.Offset);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ModelCatalogResponse,

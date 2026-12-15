@@ -60,6 +60,21 @@ public interface IVirtualMachineUsersApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/tags</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="vmId">The <c>vm_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<TagOptions> ListOrganizationVirtualMachineUsersTagsAsync(
+        Guid organizationId,
+        Guid vmId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="vmId">The <c>vm_id</c> path parameter.</param>
@@ -123,6 +138,18 @@ public interface IVirtualMachineUsersApiWithRawResponse
         Guid organizationId,
         Guid vmId,
         CreateVirtualMachineUserCrdRequestBody createVirtualMachineUserCrdRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IVirtualMachineUsersApi.ListOrganizationVirtualMachineUsersTagsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="vmId">The <c>vm_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<TagOptions>> ListOrganizationVirtualMachineUsersTagsAsync(
+        Guid organizationId,
+        Guid vmId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -230,6 +257,20 @@ public sealed partial class VirtualMachineUsersApi : IVirtualMachineUsersApi
     }
 
     /// <inheritdoc/>
+    public async Task<TagOptions> ListOrganizationVirtualMachineUsersTagsAsync(
+        Guid organizationId,
+        Guid vmId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationVirtualMachineUsersTagsAsync(organizationId, vmId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public async Task<VirtualMachineUserResponse> RetrieveOrganizationVirtualMachineUserAsync(
         Guid organizationId,
         Guid vmId,
@@ -314,6 +355,9 @@ public sealed class VirtualMachineUsersApiWithRawResponse : IVirtualMachineUsers
         request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
         request.AddQuery("search", options?.Search);
+        request.AddQuery("sort", options?.Sort);
+        request.AddQuery("dir", options?.Dir);
+        request.AddQuery("tags", options?.Tags);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VirtualMachineUsersPage,
@@ -368,6 +412,47 @@ public sealed class VirtualMachineUsersApiWithRawResponse : IVirtualMachineUsers
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.VirtualMachineUserResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<TagOptions>> ListOrganizationVirtualMachineUsersTagsAsync(
+        Guid organizationId,
+        Guid vmId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var vmIdSegment = ApiRequest.EncodePathParam(
+            "vm_id",
+            vmId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/virtual-machines/{vmIdSegment}/users/tags",
+            "virtual_machine_users.list_organization_virtual_machine_users_tags"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.TagOptions,
             requestOptions,
             cancellationToken
         );

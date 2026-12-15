@@ -37,6 +37,16 @@ public sealed record PetiteRequeteListHarborTinyQueryHistoryOptions
     public Guid? ScheduledQueryId { get; init; }
 
     /// <summary>
+    /// Column to order by. Absent: newest run first (<c>created_at</c> descending).
+    /// </summary>
+    public QueryHistorySort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored without <c>sort</c>. Defaults to asc.
+    /// </summary>
+    public SortDir? Dir { get; init; }
+
+    /// <summary>
     /// Page number (default 0)
     /// </summary>
     public long? Page { get; init; }

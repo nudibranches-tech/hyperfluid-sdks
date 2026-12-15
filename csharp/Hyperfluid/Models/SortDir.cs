@@ -5,7 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One of the known values below, or any other string a newer API version sends.
+/// Direction of a list's <c>sort</c> column, sent as the <c>dir</c> query parameter.
+/// A list ignores it when no <c>sort</c> is given.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<SortDir>))]

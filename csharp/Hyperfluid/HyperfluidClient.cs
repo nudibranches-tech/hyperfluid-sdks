@@ -471,6 +471,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>user_attributes</c> operations.</summary>
     IUserAttributesApi UserAttributes { get; }
 
+    /// <summary>The <c>user_pools</c> operations.</summary>
+    IUserPoolsApi UserPools { get; }
+
     /// <summary>The <c>verify_signup_request</c> operations.</summary>
     IVerifySignupRequestApi VerifySignupRequest { get; }
 
@@ -497,6 +500,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>workstation_templates</c> operations.</summary>
     IWorkstationTemplatesApi WorkstationTemplates { get; }
+
+    /// <summary>The <c>yggdrasil</c> operations.</summary>
+    IYggdrasilApi Yggdrasil { get; }
 }
 
 /// <summary>
@@ -678,6 +684,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         TrinoConnectors = new(_transport);
         UnifiedCatalog = new(_transport);
         UserAttributes = new(_transport);
+        UserPools = new(_transport);
         VerifySignupRequest = new(_transport);
         VirtualDesktops = new(_transport);
         VirtualMachineUsers = new(_transport);
@@ -687,6 +694,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         Volumes = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
+        Yggdrasil = new(_transport);
     }
 
     /// <summary>
@@ -853,6 +861,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         TrinoConnectors = new(_transport);
         UnifiedCatalog = new(_transport);
         UserAttributes = new(_transport);
+        UserPools = new(_transport);
         VerifySignupRequest = new(_transport);
         VirtualDesktops = new(_transport);
         VirtualMachineUsers = new(_transport);
@@ -862,6 +871,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         Volumes = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
+        Yggdrasil = new(_transport);
     }
 
     private static ApiTransport CreateTransport(string? token, HyperfluidClientOptions options, HttpClient? http)
@@ -1648,6 +1658,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IUserAttributesApi IHyperfluidClient.UserAttributes => UserAttributes;
 
+    /// <summary>The <c>user_pools</c> operations.</summary>
+    public UserPoolsApi UserPools { get; }
+
+    IUserPoolsApi IHyperfluidClient.UserPools => UserPools;
+
     /// <summary>The <c>verify_signup_request</c> operations.</summary>
     public VerifySignupRequestApi VerifySignupRequest { get; }
 
@@ -1692,6 +1707,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public WorkstationTemplatesApi WorkstationTemplates { get; }
 
     IWorkstationTemplatesApi IHyperfluidClient.WorkstationTemplates => WorkstationTemplates;
+
+    /// <summary>The <c>yggdrasil</c> operations.</summary>
+    public YggdrasilApi Yggdrasil { get; }
+
+    IYggdrasilApi IHyperfluidClient.Yggdrasil => Yggdrasil;
 
     /// <summary>Releases the connection pool and middleware, unless the caller owns the <see cref="HttpClient"/>.</summary>
     public void Dispose() => _transport.Dispose();

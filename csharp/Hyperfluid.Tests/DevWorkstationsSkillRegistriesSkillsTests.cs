@@ -11,7 +11,11 @@ public class DevWorkstationsSkillRegistriesSkillsTests
     [Fact]
     public async Task Create()
     {
-        using var mock = new PerseidMock(200, "application/json", "{\"content\":\"sample\",\"name\":\"sample\"}");
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}"
+        );
         await mock.Client.DevWorkstationsSkillRegistries.Skills.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -49,7 +53,11 @@ public class DevWorkstationsSkillRegistriesSkillsTests
     [Fact]
     public async Task Update()
     {
-        using var mock = new PerseidMock(200, "application/json", "{\"content\":\"sample\",\"name\":\"sample\"}");
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}"
+        );
         await mock.Client.DevWorkstationsSkillRegistries.Skills.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

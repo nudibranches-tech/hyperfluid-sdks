@@ -70,4 +70,11 @@ public sealed record PetiteRequeteListHarborTinyQueryQueriesOptions
     /// Page size, clamped to [1, 200]. Absent defaults to 50.
     /// </summary>
     public long? Limit { get; init; }
+
+    /// <summary>
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (<c>?tags=a&amp;tags=b</c>). Absent, or only empty
+    /// values: no tag filter.
+    /// </summary>
+    public List<string>? Tags { get; init; }
 }

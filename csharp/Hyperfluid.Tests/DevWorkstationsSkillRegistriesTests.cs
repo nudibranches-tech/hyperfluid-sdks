@@ -14,7 +14,7 @@ public class DevWorkstationsSkillRegistriesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"auto_attach\":false,\"has_root_doc\":true,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"harbor\",\"skill_count\":9007199254740993}]"
+            "[{\"auto_attach\":false,\"file_count\":9007199254740993,\"has_root_doc\":false,\"name\":\"sample\",\"read_only\":true,\"revision\":-9007199254740993,\"scope\":\"platform\",\"skill_count\":-9007199254740993}]"
         );
         await mock.Client.DevWorkstationsSkillRegistries.ListDevHarborSkillRegistriesAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
@@ -31,7 +31,7 @@ public class DevWorkstationsSkillRegistriesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"name\":\"sample\"}]}"
+            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}]}"
         );
         await mock.Client.DevWorkstationsSkillRegistries.CreateDevHarborSkillRegistryAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -49,7 +49,7 @@ public class DevWorkstationsSkillRegistriesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"name\":\"sample\"}]}"
+            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}]}"
         );
         await mock.Client.DevWorkstationsSkillRegistries.RetrieveDevHarborSkillRegistryPlatformAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -67,7 +67,7 @@ public class DevWorkstationsSkillRegistriesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"name\":\"sample\"}]}"
+            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}]}"
         );
         await mock.Client.DevWorkstationsSkillRegistries.RetrieveDevHarborSkillRegistryAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -105,7 +105,7 @@ public class DevWorkstationsSkillRegistriesTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"name\":\"sample\"}]}"
+            "{\"auto_attach\":false,\"name\":\"sample\",\"read_only\":false,\"revision\":9007199254740993,\"scope\":\"platform\",\"skills\":[{\"content\":\"sample\",\"files\":[{\"content\":\"sample\",\"path\":\"sample\"}],\"name\":\"sample\"}]}"
         );
         await mock.Client.DevWorkstationsSkillRegistries.UpdateDevHarborSkillRegistryAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

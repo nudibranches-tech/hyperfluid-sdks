@@ -39,4 +39,15 @@ public sealed record AccessRequestsAccessListInventoryOptions
     /// Lines per page: 50 by default, 200 at most.
     /// </summary>
     public int? Limit { get; init; }
+
+    /// <summary>
+    /// Column to order the lines by, over every page. Absent keeps the
+    /// default, by principal.
+    /// </summary>
+    public AccessInventorySort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
 }

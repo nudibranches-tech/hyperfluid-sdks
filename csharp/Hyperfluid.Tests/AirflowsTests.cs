@@ -35,7 +35,7 @@ public class AirflowsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"sleep_mode\":true,\"status\":{\"phase\":\"sample\",\"spec_observed\":false,\"unresolved_allowlists\":[\"sample\"]},\"triggerer_enabled\":false}"
+            "{\"sleep_mode\":false,\"status\":{\"phase\":\"sample\",\"spec_observed\":true,\"unresolved_allowlists\":[\"sample\"]},\"triggerer_enabled\":false}"
         );
         await mock.Client.Airflows.RetrieveCrdAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

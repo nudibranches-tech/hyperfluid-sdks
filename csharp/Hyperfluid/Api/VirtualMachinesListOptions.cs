@@ -26,4 +26,22 @@ public sealed record VirtualMachinesListOptions
     /// matches every name.
     /// </summary>
     public string? Search { get; init; }
+
+    /// <summary>
+    /// Column to order by. Absent keeps the default, newest machine first
+    /// (<c>created_at</c> descending).
+    /// </summary>
+    public VirtualMachineSort? Sort { get; init; }
+
+    /// <summary>
+    /// Sort direction; ignored when <c>sort</c> is absent. Defaults to <c>asc</c>.
+    /// </summary>
+    public SortDir? Dir { get; init; }
+
+    /// <summary>
+    /// Keep only the rows carrying at least one of these tags. Repeat the
+    /// parameter for several (<c>?tags=a&amp;tags=b</c>). Absent, or only empty
+    /// values: no tag filter.
+    /// </summary>
+    public List<string>? Tags { get; init; }
 }

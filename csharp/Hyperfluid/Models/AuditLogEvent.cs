@@ -895,6 +895,19 @@ public abstract partial record AuditLogEvent
     public static implicit operator AuditLogEvent(AuditLogEventSftpKeyRevokedVariant value) =>
         new SftpKeyRevoked(value);
 
+    /// <summary>The <c>yggdrasil_process</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record YggdrasilProcess(AuditLogEventYggdrasilProcessVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "yggdrasil_process";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="YggdrasilProcess"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventYggdrasilProcessVariant value) =>
+        new YggdrasilProcess(value);
+
     /// <summary>The <c>virtual_desktop_session</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record VirtualDesktopSession(AuditLogEventVirtualDesktopSessionVariant Value) : AuditLogEvent
@@ -1568,6 +1581,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "sftp_key_revoked" => new AuditLogEvent.SftpKeyRevoked(
                 Json.Deserialize<AuditLogEventSftpKeyRevokedVariant>(root, options)
             ),
+            "yggdrasil_process" => new AuditLogEvent.YggdrasilProcess(
+                Json.Deserialize<AuditLogEventYggdrasilProcessVariant>(root, options)
+            ),
             "virtual_desktop_session" => new AuditLogEvent.VirtualDesktopSession(
                 Json.Deserialize<AuditLogEventVirtualDesktopSessionVariant>(root, options)
             ),
@@ -1880,6 +1896,9 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.SftpKeyRevoked variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.YggdrasilProcess variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.VirtualDesktopSession variant:

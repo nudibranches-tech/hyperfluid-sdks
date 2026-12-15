@@ -20,7 +20,7 @@ public sealed partial record SharedModelResponse
     public string? ActiveModel { get; init; }
 
     /// <summary>
-    /// Flavor-only: the active target's served context window.
+    /// Served context window; a flavor carries its active target's.
     /// </summary>
     [JsonPropertyName("context_tokens")]
     public int? ContextTokens { get; init; }
@@ -128,6 +128,14 @@ public sealed partial record SharedModelResponse
     public ModelProtocol? Protocol { get; init; }
 
     /// <summary>
+    /// Quantization label of the served weights (<c>FP8</c>, <c>AWQ</c>, <c>Q4_K_M</c>…); a
+    /// flavor carries its active target's. <c>null</c> when unknown. <c>serde(default)</c>
+    /// for a gateway that predates the field.
+    /// </summary>
+    [JsonPropertyName("quantization")]
+    public string? Quantization { get; init; }
+
+    /// <summary>
     /// Reasoning efforts the serving declares (a flavor carries its active
     /// target's); empty = no effort menu. <c>serde(default)</c> for a gateway that
     /// predates the field.
@@ -184,7 +192,8 @@ public sealed partial record SharedModelResponse
     public string? ServedModelName { get; init; }
 
     /// <summary>
-    /// Flavor-only: whether the active target advertises tool calling.
+    /// Whether the model advertises tool calling; a flavor carries its active
+    /// target's.
     /// </summary>
     [JsonPropertyName("tool_calling")]
     public bool? ToolCalling { get; init; }
@@ -239,6 +248,7 @@ public sealed partial record SharedModelResponse
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
         && global::Hyperfluid.Equality.Equal(Protocol, other.Protocol)
+        && global::Hyperfluid.Equality.Equal(Quantization, other.Quantization)
         && global::Hyperfluid.Equality.Equal(ReasoningEfforts, other.ReasoningEfforts)
         && global::Hyperfluid.Equality.Equal(ReasoningKind, other.ReasoningKind)
         && global::Hyperfluid.Equality.Equal(Replicas, other.Replicas)
@@ -274,6 +284,7 @@ public sealed partial record SharedModelResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
         hash.Add(global::Hyperfluid.Equality.Hash(Protocol));
+        hash.Add(global::Hyperfluid.Equality.Hash(Quantization));
         hash.Add(global::Hyperfluid.Equality.Hash(ReasoningEfforts));
         hash.Add(global::Hyperfluid.Equality.Hash(ReasoningKind));
         hash.Add(global::Hyperfluid.Equality.Hash(Replicas));

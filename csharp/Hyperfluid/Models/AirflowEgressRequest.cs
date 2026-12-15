@@ -33,6 +33,22 @@ public sealed partial record AirflowEgressRequest
     public IReadOnlyList<string>? Fqdns { get; init; }
 
     /// <summary>
+    /// Public hosts task pods may reach on explicit TCP ports (1 to 5 per
+    /// host, at most `MAX_EGRESS_HOSTS` hosts). Each entry is refused with
+    /// `400 egress host refused: `` when its host is not public, names a
+    /// cluster service or a wildcard-IP DNS service, or a port is one of the
+    /// abuse ports 25, 23, 135-139, 445, 3389 (the message names the port and
+    /// why).
+    /// </summary>
+    /// <remarks>
+    /// On a <c>PATCH</c>, **absent keeps** the environment's current entries (a
+    /// client that predates the field never clears them) and <c>[]</c> clears them.
+    /// On a create, absent means none.
+    /// </remarks>
+    [JsonPropertyName("hosts")]
+    public IReadOnlyList<AirflowEgressHostRequest>? Hosts { get; init; }
+
+    /// <summary>
     /// Same-Harbor services task pods may reach (by kind + name).
     /// </summary>
     [JsonPropertyName("in_cluster")]
@@ -49,6 +65,7 @@ public sealed partial record AirflowEgressRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(Allowlists, other.Allowlists)
         && global::Hyperfluid.Equality.Equal(Fqdns, other.Fqdns)
+        && global::Hyperfluid.Equality.Equal(Hosts, other.Hosts)
         && global::Hyperfluid.Equality.Equal(InCluster, other.InCluster)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -58,6 +75,7 @@ public sealed partial record AirflowEgressRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Allowlists));
         hash.Add(global::Hyperfluid.Equality.Hash(Fqdns));
+        hash.Add(global::Hyperfluid.Equality.Hash(Hosts));
         hash.Add(global::Hyperfluid.Equality.Hash(InCluster));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

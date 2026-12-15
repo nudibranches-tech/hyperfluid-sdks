@@ -95,6 +95,15 @@ public sealed partial record CreateDevWorkstationRequest
     public string? OciStoreSize { get; init; }
 
     /// <summary>
+    /// With <c>inference_provider: claude</c> and a key: the workstation's opencode
+    /// (the agent chat) also answers, through opencode's native <c>anthropic</c>
+    /// provider, on that key; <c>inference_model</c> is then an Anthropic model id.
+    /// Refused with any other provider or without a key. Omitted is off.
+    /// </summary>
+    [JsonPropertyName("opencode_anthropic")]
+    public bool? OpencodeAnthropic { get; init; }
+
+    /// <summary>
     /// Id of a Passe Partout secret of type <c>plaintext</c> holding the external
     /// provider API key (<c>sk-or-...</c> for OpenRouter, <c>sk-ant-...</c> for Claude).
     /// Required when <c>inference_provider</c> is <c>openrouter</c>; optional for
@@ -203,6 +212,7 @@ public sealed partial record CreateDevWorkstationRequest
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OciEnabled, other.OciEnabled)
         && global::Hyperfluid.Equality.Equal(OciStoreSize, other.OciStoreSize)
+        && global::Hyperfluid.Equality.Equal(OpencodeAnthropic, other.OpencodeAnthropic)
         && global::Hyperfluid.Equality.Equal(OpenrouterKeySecretId, other.OpenrouterKeySecretId)
         && global::Hyperfluid.Equality.Equal(RepoProvider, other.RepoProvider)
         && global::Hyperfluid.Equality.Equal(RepoRef, other.RepoRef)
@@ -231,6 +241,7 @@ public sealed partial record CreateDevWorkstationRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OciEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(OciStoreSize));
+        hash.Add(global::Hyperfluid.Equality.Hash(OpencodeAnthropic));
         hash.Add(global::Hyperfluid.Equality.Hash(OpenrouterKeySecretId));
         hash.Add(global::Hyperfluid.Equality.Hash(RepoProvider));
         hash.Add(global::Hyperfluid.Equality.Hash(RepoRef));

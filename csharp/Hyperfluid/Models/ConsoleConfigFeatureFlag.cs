@@ -98,6 +98,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>rabbitmq_enabled</c></summary>
     public static ConsoleConfigFeatureFlag RabbitmqEnabled { get; } = new("rabbitmq_enabled");
 
+    /// <summary><c>user_pools_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag UserPoolsEnabled { get; } = new("user_pools_enabled");
+
     /// <summary><c>red_team_enabled</c></summary>
     public static ConsoleConfigFeatureFlag RedTeamEnabled { get; } = new("red_team_enabled");
 
@@ -118,6 +121,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
     /// <summary><c>show_signup_page</c></summary>
     public static ConsoleConfigFeatureFlag ShowSignupPage { get; } = new("show_signup_page");
+
+    /// <summary><c>yggdrasil_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag YggdrasilEnabled { get; } = new("yggdrasil_enabled");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -151,13 +157,15 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "source_control_enabled"
                 or "ai_gateway_enabled"
                 or "rabbitmq_enabled"
+                or "user_pools_enabled"
                 or "red_team_enabled"
                 or "helm_conversion_enabled"
                 or "sftp_enabled"
                 or "virtual_desktops_enabled"
                 or "transcription_models_enabled"
                 or "argocd_enabled"
-                or "show_signup_page";
+                or "show_signup_page"
+                or "yggdrasil_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -249,6 +257,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
         /// <summary><c>rabbitmq_enabled</c></summary>
         public const string RabbitmqEnabled = "rabbitmq_enabled";
 
+        /// <summary><c>user_pools_enabled</c></summary>
+        public const string UserPoolsEnabled = "user_pools_enabled";
+
         /// <summary><c>red_team_enabled</c></summary>
         public const string RedTeamEnabled = "red_team_enabled";
 
@@ -269,6 +280,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>show_signup_page</c></summary>
         public const string ShowSignupPage = "show_signup_page";
+
+        /// <summary><c>yggdrasil_enabled</c></summary>
+        public const string YggdrasilEnabled = "yggdrasil_enabled";
     }
 
     static ConsoleConfigFeatureFlag IStringEnum<ConsoleConfigFeatureFlag>.FromValue(string value) => new(value);

@@ -215,6 +215,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>sftp_key_revoked</c></summary>
     public static AuditLogEventType SftpKeyRevoked { get; } = new("sftp_key_revoked");
 
+    /// <summary><c>yggdrasil_process</c></summary>
+    public static AuditLogEventType YggdrasilProcess { get; } = new("yggdrasil_process");
+
     /// <summary><c>virtual_desktop_session</c></summary>
     public static AuditLogEventType VirtualDesktopSession { get; } = new("virtual_desktop_session");
 
@@ -387,6 +390,7 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "sftp_account_updated"
                 or "sftp_key_added"
                 or "sftp_key_revoked"
+                or "yggdrasil_process"
                 or "virtual_desktop_session"
                 or "access_request_created"
                 or "access_request_approved"
@@ -622,6 +626,9 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>sftp_key_revoked</c></summary>
         public const string SftpKeyRevoked = "sftp_key_revoked";
+
+        /// <summary><c>yggdrasil_process</c></summary>
+        public const string YggdrasilProcess = "yggdrasil_process";
 
         /// <summary><c>virtual_desktop_session</c></summary>
         public const string VirtualDesktopSession = "virtual_desktop_session";

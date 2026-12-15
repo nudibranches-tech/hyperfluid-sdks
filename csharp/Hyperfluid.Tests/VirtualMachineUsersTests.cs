@@ -54,6 +54,23 @@ public class VirtualMachineUsersTests
     }
 
     [Fact]
+    public async Task ListOrganizationVirtualMachineUsersTags()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"tags\":[\"sample\"]}");
+        await mock.Client.VirtualMachineUsers.ListOrganizationVirtualMachineUsersTagsAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/tags",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task RetrieveOrganizationVirtualMachineUser()
     {
         using var mock = new PerseidMock(
