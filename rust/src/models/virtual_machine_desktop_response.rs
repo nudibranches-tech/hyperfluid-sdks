@@ -11,7 +11,7 @@ pub struct VirtualMachineDesktopResponse {
     /// The guest account the owner logs into.
     pub guest_username: String,
 
-    /// The `DesktopReady` reason while it is not `True`; absent when ready or
+    /// That condition's reason while it is not `True`; absent when ready or
     /// when the operator has not reported the condition yet.
     pub not_ready_reason: Option<String>,
 
@@ -22,7 +22,9 @@ pub struct VirtualMachineDesktopResponse {
     /// The owner's OIDC `sub`: the only identity a session can be opened for.
     pub owner_user_id: uuid::Uuid,
 
-    /// Whether a session can be opened: the `DesktopReady` condition is `True`.
+    /// Whether a session can be opened: the readiness condition of the
+    /// transport the desktop runs on is `True` (`BluewarpReady` on a desktop
+    /// whose effective transport is Bluewarp, `DesktopReady` otherwise).
     pub ready: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.

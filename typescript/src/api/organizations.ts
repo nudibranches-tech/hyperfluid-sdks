@@ -10,10 +10,6 @@ import {
 } from "../models/createOrganizationRequestBody.js";
 import { type Org, OrgSerializer } from "../models/org.js";
 import {
-  type OrganizationOverviewResponse,
-  OrganizationOverviewResponseSerializer,
-} from "../models/organizationOverviewResponse.js";
-import {
   type SetOrganizationLogsRetentionRequestBody,
   SetOrganizationLogsRetentionRequestBodySerializer,
 } from "../models/setOrganizationLogsRetentionRequestBody.js";
@@ -154,23 +150,5 @@ export class Organizations {
       )
     );
     return request.send(this.requestCtx, OrgSerializer.parse, requestOptions);
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/overview`. */
-  public retrieveOverview(
-    organizationId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<OrganizationOverviewResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/overview"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      OrganizationOverviewResponseSerializer.parse,
-      requestOptions
-    );
   }
 }

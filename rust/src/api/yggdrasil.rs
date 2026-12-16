@@ -96,6 +96,12 @@ impl Yggdrasil {
         super::YggdrasilSettings::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The style API, with the options of this one.
+    #[must_use]
+    pub fn style(&self) -> super::YggdrasilStyle {
+        super::YggdrasilStyle::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// One attempt to wake an app of the organization (a Preview's, or Staging's or Production's, which
     /// may run in another harbor) before it is opened: one request to the address the operator
     /// reported for it, which wakes a Preview asleep. `awake` once the app answers with something other

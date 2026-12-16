@@ -569,6 +569,12 @@ if t.TYPE_CHECKING:
         ImageTrust,
         ImageTrustWithRawResponse,
     )
+    from .inventory import (
+        AsyncInventory,
+        AsyncInventoryWithRawResponse,
+        Inventory,
+        InventoryWithRawResponse,
+    )
     from .kafka_services import (
         AsyncKafkaServices,
         AsyncKafkaServicesWithRawResponse,
@@ -1809,6 +1815,13 @@ class Hyperfluid:
         from .image_trust import ImageTrust
 
         return ImageTrust(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def inventory(self) -> Inventory:
+        """The inventory API."""
+        from .inventory import Inventory
+
+        return Inventory(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def kafka_services(self) -> KafkaServices:
@@ -3068,6 +3081,13 @@ class HyperfluidWithRawResponse:
         from .image_trust import ImageTrustWithRawResponse
 
         return ImageTrustWithRawResponse(self._client.image_trust)
+
+    @property
+    def inventory(self) -> InventoryWithRawResponse:
+        """The inventory API."""
+        from .inventory import InventoryWithRawResponse
+
+        return InventoryWithRawResponse(self._client.inventory)
 
     @property
     def kafka_services(self) -> KafkaServicesWithRawResponse:
@@ -4395,6 +4415,13 @@ class AsyncHyperfluid:
         return AsyncImageTrust(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def inventory(self) -> AsyncInventory:
+        """The inventory API."""
+        from .inventory import AsyncInventory
+
+        return AsyncInventory(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> AsyncKafkaServices:
         """The kafka services API."""
         from .kafka_services import AsyncKafkaServices
@@ -5682,6 +5709,13 @@ class AsyncHyperfluidWithRawResponse:
         from .image_trust import AsyncImageTrustWithRawResponse
 
         return AsyncImageTrustWithRawResponse(self._client.image_trust)
+
+    @property
+    def inventory(self) -> AsyncInventoryWithRawResponse:
+        """The inventory API."""
+        from .inventory import AsyncInventoryWithRawResponse
+
+        return AsyncInventoryWithRawResponse(self._client.inventory)
 
     @property
     def kafka_services(self) -> AsyncKafkaServicesWithRawResponse:

@@ -250,22 +250,4 @@ impl Organizations {
         .with_options(&self.options)
         .json(&self.cfg)
     }
-
-    /// `GET /api/v1/organizations/{organization_id}/overview`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn retrieve_overview(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::OrganizationOverviewResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/overview",
-        )
-        .with_styled_path_param("organization_id", organization_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
 }

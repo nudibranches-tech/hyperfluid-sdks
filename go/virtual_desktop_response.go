@@ -22,7 +22,8 @@ type VirtualDesktopResponse struct {
 
 	Name string `json:"name"`
 
-	// The `DesktopReady` reason while it is not ready.
+	// Why not: the reason of that condition, or on Bluewarp `HostStarting`,
+	// `CodecLoading`, `CodecUnavailable`, `SessionStarting`, `SessionFailed`.
 	NotReadyReason *string `json:"not_ready_reason,omitempty"`
 
 	// Sessions open now.
@@ -31,7 +32,9 @@ type VirtualDesktopResponse struct {
 	// The VM's phase, as the operator last reported it.
 	Phase *string `json:"phase,omitempty"`
 
-	// Whether a session can be opened now.
+	// Whether a session can be opened now, on the transport the desktop
+	// runs: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host
+	// that answers with its encoder and the owner's session running.
 	Ready bool `json:"ready"`
 
 	Transport VirtualDesktopTransportResponse `json:"transport"`

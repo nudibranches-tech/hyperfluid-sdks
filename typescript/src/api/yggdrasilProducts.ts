@@ -69,6 +69,7 @@ import { YggdrasilProductsCode } from "./yggdrasilProductsCode.js";
 import { YggdrasilProductsDesign } from "./yggdrasilProductsDesign.js";
 import { YggdrasilProductsEnvironments } from "./yggdrasilProductsEnvironments.js";
 import { YggdrasilProductsReleases } from "./yggdrasilProductsReleases.js";
+import { YggdrasilProductsStyle } from "./yggdrasilProductsStyle.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -108,6 +109,7 @@ export class YggdrasilProducts {
   private _design?: YggdrasilProductsDesign;
   private _environments?: YggdrasilProductsEnvironments;
   private _releases?: YggdrasilProductsReleases;
+  private _style?: YggdrasilProductsStyle;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The code operations. */
@@ -132,6 +134,12 @@ export class YggdrasilProducts {
   public get releases(): YggdrasilProductsReleases {
     this._releases ??= new YggdrasilProductsReleases(this.requestCtx);
     return this._releases;
+  }
+
+  /** The style operations. */
+  public get style(): YggdrasilProductsStyle {
+    this._style ??= new YggdrasilProductsStyle(this.requestCtx);
+    return this._style;
   }
 
   /** A product with its owner, Changes and releases. */

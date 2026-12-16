@@ -37,6 +37,7 @@ import { YggdrasilProducts } from "./yggdrasilProducts.js";
 import { YggdrasilReleases } from "./yggdrasilReleases.js";
 import { YggdrasilRuns } from "./yggdrasilRuns.js";
 import { YggdrasilSettings } from "./yggdrasilSettings.js";
+import { YggdrasilStyle } from "./yggdrasilStyle.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -59,6 +60,7 @@ export class Yggdrasil {
   private _releases?: YggdrasilReleases;
   private _runs?: YggdrasilRuns;
   private _settings?: YggdrasilSettings;
+  private _style?: YggdrasilStyle;
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
   /** The approval rules operations. */
@@ -119,6 +121,12 @@ export class Yggdrasil {
   public get settings(): YggdrasilSettings {
     this._settings ??= new YggdrasilSettings(this.requestCtx);
     return this._settings;
+  }
+
+  /** The style operations. */
+  public get style(): YggdrasilStyle {
+    this._style ??= new YggdrasilStyle(this.requestCtx);
+    return this._style;
   }
 
   /**

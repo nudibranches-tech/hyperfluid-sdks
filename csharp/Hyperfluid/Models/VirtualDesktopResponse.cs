@@ -35,7 +35,8 @@ public sealed partial record VirtualDesktopResponse
     public required string Name { get; init; }
 
     /// <summary>
-    /// The <c>DesktopReady</c> reason while it is not ready.
+    /// Why not: the reason of that condition, or on Bluewarp <c>HostStarting</c>,
+    /// <c>CodecLoading</c>, <c>CodecUnavailable</c>, <c>SessionStarting</c>, <c>SessionFailed</c>.
     /// </summary>
     [JsonPropertyName("not_ready_reason")]
     public string? NotReadyReason { get; init; }
@@ -53,7 +54,9 @@ public sealed partial record VirtualDesktopResponse
     public string? Phase { get; init; }
 
     /// <summary>
-    /// Whether a session can be opened now.
+    /// Whether a session can be opened now, on the transport the desktop
+    /// runs: <c>DesktopReady</c> on RDP; on Bluewarp, <c>BluewarpReady</c> and a host
+    /// that answers with its encoder and the owner's session running.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }

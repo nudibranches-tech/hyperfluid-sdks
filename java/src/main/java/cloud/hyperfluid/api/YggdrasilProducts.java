@@ -53,6 +53,8 @@ public final class YggdrasilProducts {
 
     private final YggdrasilProductsReleases releases;
 
+    private final YggdrasilProductsStyle style;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -69,6 +71,8 @@ public final class YggdrasilProducts {
         this.environments = new YggdrasilProductsEnvironments(client);
 
         this.releases = new YggdrasilProductsReleases(client);
+
+        this.style = new YggdrasilProductsStyle(client);
     }
 
     /**
@@ -114,6 +118,15 @@ public final class YggdrasilProducts {
      */
     public YggdrasilProductsReleases releases() {
         return releases;
+    }
+
+    /**
+     * The {@code style} operations.
+     *
+     * @return the operations
+     */
+    public YggdrasilProductsStyle style() {
+        return style;
     }
 
     /**
@@ -1917,6 +1930,15 @@ public final class YggdrasilProducts {
          */
         public YggdrasilProductsReleases.WithRawResponse releases() {
             return YggdrasilProducts.this.releases.withRawResponse();
+        }
+
+        /**
+         * The {@code style} operations.
+         *
+         * @return the operations
+         */
+        public YggdrasilProductsStyle.WithRawResponse style() {
+            return YggdrasilProducts.this.style.withRawResponse();
         }
 
         /**

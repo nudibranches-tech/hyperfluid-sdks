@@ -64,6 +64,11 @@ func (a *Yggdrasil) Settings() *YggdrasilSettings {
 	return &YggdrasilSettings{client: a.client}
 }
 
+// Style returns the style API.
+func (a *Yggdrasil) Style() *YggdrasilStyle {
+	return &YggdrasilStyle{client: a.client}
+}
+
 // WakeApp sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/apps/{app_id}/wake.
 //
 // One attempt to wake an app of the organization (a Preview's, or Staging's or Production's, which

@@ -93,6 +93,7 @@ import cloud.hyperfluid.api.IcebergHealthAsync;
 import cloud.hyperfluid.api.IcebergOptimizeAsync;
 import cloud.hyperfluid.api.IdentityProvidersAsync;
 import cloud.hyperfluid.api.ImageTrustAsync;
+import cloud.hyperfluid.api.InventoryAsync;
 import cloud.hyperfluid.api.KafkaServicesAsync;
 import cloud.hyperfluid.api.KafkaTopicsAsync;
 import cloud.hyperfluid.api.ListIdentityProvidersAsync;
@@ -268,6 +269,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final IcebergOptimizeAsync icebergOptimize;
     private final IdentityProvidersAsync identityProviders;
     private final ImageTrustAsync imageTrust;
+    private final InventoryAsync inventory;
     private final KafkaServicesAsync kafkaServices;
     private final KafkaTopicsAsync kafkaTopics;
     private final ListIdentityProvidersAsync listIdentityProviders;
@@ -458,6 +460,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.icebergOptimize = new IcebergOptimizeAsync(sync.icebergOptimize());
         this.identityProviders = new IdentityProvidersAsync(sync.identityProviders());
         this.imageTrust = new ImageTrustAsync(sync.imageTrust());
+        this.inventory = new InventoryAsync(sync.inventory());
         this.kafkaServices = new KafkaServicesAsync(sync.kafkaServices());
         this.kafkaTopics = new KafkaTopicsAsync(sync.kafkaTopics());
         this.listIdentityProviders = new ListIdentityProvidersAsync(sync.listIdentityProviders());
@@ -1393,6 +1396,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public ImageTrustAsync imageTrust() {
         return imageTrust;
+    }
+
+    /**
+     * The {@code inventory} operations.
+     *
+     * @return the operations
+     */
+    public InventoryAsync inventory() {
+        return inventory;
     }
 
     /**
@@ -2889,6 +2901,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public ImageTrustAsync.WithRawResponse imageTrust() {
             return imageTrust.withRawResponse();
+        }
+
+        /**
+         * The {@code inventory} operations.
+         *
+         * @return the operations
+         */
+        public InventoryAsync.WithRawResponse inventory() {
+            return inventory.withRawResponse();
         }
 
         /**

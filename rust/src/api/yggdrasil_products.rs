@@ -189,6 +189,12 @@ impl YggdrasilProducts {
         super::YggdrasilProductsReleases::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The style API, with the options of this one.
+    #[must_use]
+    pub fn style(&self) -> super::YggdrasilProductsStyle {
+        super::YggdrasilProductsStyle::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// A product with its owner, Changes and releases.
     ///
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}`.

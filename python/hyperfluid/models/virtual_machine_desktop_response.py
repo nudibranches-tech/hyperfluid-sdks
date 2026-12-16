@@ -26,8 +26,10 @@ class VirtualMachineDesktopResponse(BaseModel):
     """The owner's OIDC `sub`: the only identity a session can be opened for."""
 
     ready: bool
-    """Whether a session can be opened: the `DesktopReady` condition is `True`."""
+    """Whether a session can be opened: the readiness condition of the
+    transport the desktop runs on is `True` (`BluewarpReady` on a desktop
+    whose effective transport is Bluewarp, `DesktopReady` otherwise)."""
 
     not_ready_reason: str | None = None
-    """The `DesktopReady` reason while it is not `True`; absent when ready or
+    """That condition's reason while it is not `True`; absent when ready or
     when the operator has not reported the condition yet."""

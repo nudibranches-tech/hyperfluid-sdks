@@ -649,6 +649,12 @@ impl Hyperfluid {
         super::ImageTrust::new(self.cfg.clone())
     }
 
+    /// The inventory API.
+    #[must_use]
+    pub fn inventory(&self) -> super::Inventory {
+        super::Inventory::new(self.cfg.clone())
+    }
+
     /// The kafka services API.
     #[must_use]
     pub fn kafka_services(&self) -> super::KafkaServices {

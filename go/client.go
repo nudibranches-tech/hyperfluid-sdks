@@ -511,6 +511,11 @@ func (c *Client) ImageTrust() *ImageTrust {
 	return &ImageTrust{client: c}
 }
 
+// Inventory returns the inventory API.
+func (c *Client) Inventory() *Inventory {
+	return &Inventory{client: c}
+}
+
 // KafkaServices returns the kafka services API.
 func (c *Client) KafkaServices() *KafkaServices {
 	return &KafkaServices{client: c}
