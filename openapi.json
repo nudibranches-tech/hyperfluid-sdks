@@ -54544,6 +54544,186 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/style": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Where a product stands against the catalog Style: the version on its `main` (byte for byte),\nwhether `theme.css` was edited by hand, the newest version, its design system and the open Apply\nChange.",
+        "operationId": "get_yggdrasil_product_style",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The product's Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductStyle"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such product in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "forge_missing or repo_missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/style/apply": {
+      "post": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Apply a published version of the catalog Style to a product: one Change that writes\n`web/app/static/ui/theme.css` (and moves a product on Yggdrasil UI 1.0 to 1.1), with its Build\nqueued. A person only, with no model needed. 201 for a new Change, 200 for the open one of that\nversion.",
+        "operationId": "apply_yggdrasil_style",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyStyle"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The open Change of that version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StyleApplied"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The Change that applies the Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StyleApplied"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "A service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such product or version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "branch_unprotected, no_published_style, style_already_applied, style_apply_open, not_template_3, unknown_ui, ui_modified, ui_in_use or settings_unparsable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/readiness": {
       "get": {
         "tags": [
@@ -55412,6 +55592,870 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "The catalog's Style: the draft, the latest version, the contrast of the draft and what the\ncaller may do (`can_edit_style`, `can_name_editors`).",
+        "operationId": "get_yggdrasil_style",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStyle"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Save the draft's values, as the caller saw it at `revision`. A save that changes nothing keeps\nthe revision.",
+        "operationId": "save_yggdrasil_style_draft",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveStyleDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStyle"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "not_style_editor, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "style_changed or style_rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value that is not a colour, a font of the list, a radius or a density",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/editors": {
+      "put": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Name the team that edits the Style (or clear it), under the Style's revision. A catalog admin\nonly.",
+        "operationId": "set_yggdrasil_style_editors",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetStyleEditors"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStyle"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "needs_group_admin, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "style_changed or style_rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A team that is not the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/export": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "The Style as a design tokens document (DTCG 2025.10): a published version, or the draft.",
+        "operationId": "export_yggdrasil_style",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "A published version; absent, the draft.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The design tokens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such version in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/history": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Who did what to the Style, newest first, the last 100 changes.",
+        "operationId": "list_yggdrasil_style_history",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The changes, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StyleHistoryEntry"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/import": {
+      "post": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Merge a design tokens document into the draft. Aliases and unknown tokens are refused, each\nwith its path.",
+        "operationId": "import_yggdrasil_style",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportStyle"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Style and what was mapped",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StyleImport"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "not_style_editor, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "style_changed or style_rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A document that is too large or deep, or a token that is refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/logo": {
+      "put": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Set the draft's logo: an SVG (32 KiB) or a PNG (64 KiB), checked by its content.",
+        "operationId": "set_yggdrasil_style_logo",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetStyleLogo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStyle"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "not_style_editor, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "style_changed or style_rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not a safe SVG or PNG of the declared type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Remove the draft's logo.",
+        "operationId": "remove_yggdrasil_style_logo",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "description": "The revision of the Style the caller saw.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Style",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStyle"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "not_style_editor, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "style_changed or style_rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/publish": {
+      "post": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Publish the draft as the next version. The contrast of every pair `components.css` paints is\nchecked first.",
+        "operationId": "publish_yggdrasil_style",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishStyle"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StyleVersion"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "not_style_editor, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "style_changed, no_draft, nothing_to_publish, too_many_versions or style_rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value that is invalid, or a pair that fails the contrast",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/versions": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "The published versions, newest first.",
+        "operationId": "list_yggdrasil_style_versions",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StyleVersionSummary"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/versions/{version}": {
+      "get": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "One published version, with its values and its contrast report.",
+        "operationId": "get_yggdrasil_style_version",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StyleVersion"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such version in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Yggdrasil"
+        ],
+        "summary": "Delete a version nobody needs. A catalog admin only; never the latest version, nor one that was\napplied to a product.",
+        "operationId": "prune_yggdrasil_style_version",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "403": {
+            "description": "needs_group_admin, or a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such version in the catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "version_in_use",
             "content": {
               "application/json": {
                 "schema": {
@@ -67222,8 +68266,9 @@
     "/api/v1/organizations/{organization_id}/overview": {
       "get": {
         "tags": [
-          "Organizations"
+          "Inventory"
         ],
+        "summary": "What the caller has deployed in the organization: counts per kind and\nenvironment, what needs attention and what was created lately. Read from the\ndatabase only, and limited to what the caller's own list pages would show.",
         "operationId": "get_organization_overview",
         "parameters": [
           {
@@ -67234,15 +68279,26 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "environment_id",
+            "in": "query",
+            "description": "Only what needs attention, what is recent and the weekly count of this\nenvironment. The counts stay organization-wide.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Per-service resource counts across the organization",
+            "description": "The organization home of the caller",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OrganizationOverviewResponse"
+                  "$ref": "#/components/schemas/OrgHomeResponse"
                 }
               }
             }
@@ -67259,6 +68315,16 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The authorization engine could not be asked",
             "content": {
               "application/json": {
                 "schema": {
@@ -70803,6 +71869,176 @@
           },
           "409": {
             "description": "REQUEST_STATE_CHANGED: it did not fail to apply (code in `fields`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/resources": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "The resources the caller may see, with the filters of the home page.",
+        "operationId": "list_org_resources",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "mine",
+            "in": "query",
+            "description": "Only resources the caller owns.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive substring of the name.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Zero-based page index. Absent defaults to the first page.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Page size, clamped to `[1, 100]`. Absent defaults to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to order by. Absent keeps the default, name ascending.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceSort",
+              "nullable": true
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Sort direction; ignored when `sort` is absent. Defaults to `asc`.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir",
+              "nullable": true
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "description": "Keep only resources of any of these kinds. Repeat the parameter for\nseveral (`?kind=a&kind=b`). Absent: every kind.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/InventoryKind"
+              }
+            }
+          },
+          {
+            "name": "environment_id",
+            "in": "query",
+            "description": "Keep only resources of any of these environments. Repeat the parameter\nfor several. Absent: every environment.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Keep only resources in any of these statuses. Repeat the parameter for\nseveral. Absent: every status.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/InventoryStatus"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the caller's resources. Ordered by name, then kind, unless `sort` and `dir` ask for another column; resources without a date come last when sorting by a date",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgResourcesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A `kind`, `environment_id` or `status` value is unknown or malformed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The authorization engine could not be asked",
             "content": {
               "application/json": {
                 "schema": {
@@ -91749,6 +92985,17 @@
           "bounced"
         ]
       },
+      "ApplyStyle": {
+        "type": "object",
+        "description": "Apply a published Style to a product: `None` is the latest version.",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      },
       "ApplyView": {
         "type": "object",
         "description": "An apply as the Change shows it (\"Applying\", \"Sent back\").",
@@ -94566,6 +95813,49 @@
           "candidate",
           "blocked"
         ]
+      },
+      "AttentionItem": {
+        "type": "object",
+        "description": "A resource that is failing, or has been in progress for too long.",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InventoryKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the current phase began; absent where the source does not record it and the resource is past creation.",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/InventoryStatus"
+          }
+        }
       },
       "AuditActor": {
         "type": "object",
@@ -99868,6 +101158,61 @@
           }
         }
       },
+      "CatalogStyle": {
+        "type": "object",
+        "description": "The Style of a catalog. `revision` 0 means no row yet: the first write creates it.",
+        "required": [
+          "revision",
+          "defaults",
+          "contrast_pairs",
+          "contrast",
+          "editors",
+          "can_edit_style",
+          "can_name_editors",
+          "fonts"
+        ],
+        "properties": {
+          "can_edit_style": {
+            "type": "boolean"
+          },
+          "can_name_editors": {
+            "type": "boolean"
+          },
+          "contrast": {
+            "$ref": "#/components/schemas/ContrastReport"
+          },
+          "contrast_pairs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContrastPair"
+            }
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/StyleDefaults"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/StyleDraft",
+            "nullable": true
+          },
+          "editors": {
+            "$ref": "#/components/schemas/StyleEditors"
+          },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FontOption"
+            }
+          },
+          "published": {
+            "$ref": "#/components/schemas/StyleVersionSummary",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "CatalogueMode": {
         "type": "string",
         "description": "Whether the catalogue drives placement (ADR-0056 D8). One switch, from the\nHelm value `volumeStorage.catalogue`, read by the operator, the console\nand the cockpit.",
@@ -104573,6 +105918,74 @@
             "format": "date-time"
           },
           "user_requirement": {}
+        }
+      },
+      "ContrastPair": {
+        "type": "object",
+        "required": [
+          "fg",
+          "bg",
+          "min"
+        ],
+        "properties": {
+          "bg": {
+            "$ref": "#/components/schemas/StyleToken"
+          },
+          "fg": {
+            "$ref": "#/components/schemas/StyleToken"
+          },
+          "min": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "ContrastReport": {
+        "type": "object",
+        "required": [
+          "pairs",
+          "pass"
+        ],
+        "properties": {
+          "pairs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContrastResult"
+            }
+          },
+          "pass": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ContrastResult": {
+        "type": "object",
+        "required": [
+          "fg",
+          "bg",
+          "ratio",
+          "min",
+          "pass"
+        ],
+        "properties": {
+          "bg": {
+            "$ref": "#/components/schemas/StyleToken"
+          },
+          "fg": {
+            "$ref": "#/components/schemas/StyleToken"
+          },
+          "min": {
+            "type": "number",
+            "format": "double"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "ratio": {
+            "type": "number",
+            "format": "double",
+            "description": "Floored to two decimals."
+          }
         }
       },
       "CopilotGenerateRequest": {
@@ -115556,6 +116969,27 @@
           }
         }
       },
+      "Environment": {
+        "type": "object",
+        "description": "An environment (harbor) of the organization.",
+        "required": [
+          "id",
+          "slug",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
       "EnvironmentClassification": {
         "type": "string",
         "description": "How an environment was labelled by the organization (D-C2-13). Production\nis a label, never a guess: until an organization labels it, an environment\nis `unlabelled`.",
@@ -117606,6 +119040,18 @@
           }
         }
       },
+      "FontOption": {
+        "type": "object",
+        "description": "One entry of the font picker.",
+        "required": [
+          "family"
+        ],
+        "properties": {
+          "family": {
+            "type": "string"
+          }
+        }
+      },
       "ForbiddenReason": {
         "type": "string",
         "description": "Why a caller may not, in a word the console translates.",
@@ -117624,7 +119070,8 @@
           "staging_not_live",
           "not_approver",
           "no_approver",
-          "needs_workstation_create"
+          "needs_workstation_create",
+          "not_style_editor"
         ]
       },
       "ForeignAirflowConnectionResponse": {
@@ -122708,6 +124155,22 @@
           }
         }
       },
+      "ImportStyle": {
+        "type": "object",
+        "required": [
+          "revision",
+          "document"
+        ],
+        "properties": {
+          "document": {
+            "description": "A DTCG document."
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "ImportedColumn": {
         "type": "object",
         "required": [
@@ -124130,6 +125593,49 @@
           "roles_changed_since_request"
         ]
       },
+      "InventoryKind": {
+        "type": "string",
+        "enum": [
+          "container_app",
+          "managed_postgresql",
+          "kafka",
+          "kv_cache",
+          "rabbitmq",
+          "virtual_machine",
+          "volume",
+          "airflow",
+          "nextflow",
+          "app_instance",
+          "compute_dock",
+          "backup_target",
+          "sql_engine",
+          "catalog",
+          "registry_project",
+          "pipeline",
+          "scheduled_query",
+          "dashboard",
+          "ai_agent",
+          "dev_workstation",
+          "code_session",
+          "model_serving",
+          "hf_bucket",
+          "volume_backup_schedule",
+          "github_runner",
+          "forgejo_runner",
+          "user_pool"
+        ]
+      },
+      "InventoryStatus": {
+        "type": "string",
+        "description": "The five states every product's own phase words fold into\n(`inventory_status` in the database).",
+        "enum": [
+          "running",
+          "in_progress",
+          "failing",
+          "stopped",
+          "unknown"
+        ]
+      },
       "InvestigationConfidence": {
         "type": "string",
         "description": "How sure the agent is of the cause it found.",
@@ -125207,6 +126713,49 @@
           "id": {
             "type": "string",
             "description": "The proposed edit (`p1`, `p2`…)."
+          }
+        }
+      },
+      "KindCount": {
+        "type": "object",
+        "description": "How many resources of one kind, in one environment, are in each state.",
+        "required": [
+          "kind",
+          "running",
+          "in_progress",
+          "failing",
+          "stopped",
+          "unknown"
+        ],
+        "properties": {
+          "failing": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "`null` for a kind that belongs to no environment.",
+            "nullable": true
+          },
+          "in_progress": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InventoryKind"
+          },
+          "running": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stopped": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unknown": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -126767,6 +128316,13 @@
           }
         }
       },
+      "LogoMediaType": {
+        "type": "string",
+        "enum": [
+          "image/svg+xml",
+          "image/png"
+        ]
+      },
       "LogsInclude": {
         "type": "string",
         "description": "Which parts of a logs answer the caller wants computed (ADR-0064 §4.1).\n\n`all` (default) is the historical behaviour: entries, sources and\nhistogram in one answer. `entries` sends one query, `facets` sends the two\nfacet queries and never the entries query.",
@@ -127893,6 +129449,22 @@
           "severity_max": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "MappedToken": {
+        "type": "object",
+        "description": "A token the DTCG import mapped: the DTCG path and the Style field it landed in.",
+        "required": [
+          "path",
+          "token"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
           }
         }
       },
@@ -132244,6 +133816,62 @@
           }
         }
       },
+      "OrgHomeResponse": {
+        "type": "object",
+        "description": "What the org home shows, for the calling member only.",
+        "required": [
+          "environments",
+          "organization_has_environments",
+          "counts",
+          "attention",
+          "attention_total",
+          "recent",
+          "created_this_week"
+        ],
+        "properties": {
+          "attention": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttentionItem"
+            },
+            "description": "Failing, or in progress for over 30 minutes: counted from creation while a resource created in the last 24 hours is still being created, otherwise from the phase start where the kind records one; failing first, then the most recent phase, at most 20."
+          },
+          "attention_total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Every resource that is failing or in progress too long, not capped at the 20 listed."
+          },
+          "counts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KindCount"
+            }
+          },
+          "created_this_week": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Resources created in the last 7 days."
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Environment"
+            },
+            "description": "The environments the caller may read."
+          },
+          "organization_has_environments": {
+            "type": "boolean",
+            "description": "Whether the organization has any environment at all, readable or not."
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentItem"
+            },
+            "description": "Created in the last 7 days, newest first, at most 10."
+          }
+        }
+      },
       "OrgPosture": {
         "type": "object",
         "description": "Per-org (or platform/unattributed bucket) aggregate posture tile.",
@@ -132361,6 +133989,43 @@
           },
           "scope": {
             "$ref": "#/components/schemas/RescanScope"
+          }
+        }
+      },
+      "OrgResourcesResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "per_page",
+          "kinds"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceItem"
+            }
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryKind"
+            },
+            "description": "The kinds the caller may see some of, whatever the filters: the\nproducts the organization has and the caller's list pages would show."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "per_page": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -132707,74 +134372,6 @@
           },
           "status": {
             "type": "string"
-          }
-        }
-      },
-      "OrganizationOverviewResponse": {
-        "type": "object",
-        "description": "Per-service resource overview for an organization's home page.\n\nOne indexed `COUNT(*)` (plus the distinct harbor slugs) per service in a\nsingle query, plus a K8s list for model servings (no DB table), so the home\npage loads its deployed-services grid in one request. Each card links into a\nharbor that actually holds the resource (see [`ResourceOverviewResponse`]).",
-        "required": [
-          "sql_clusters",
-          "catalogs",
-          "databases",
-          "message_queues",
-          "key_value_caches",
-          "rabbitmqs",
-          "container_apps",
-          "nextflow",
-          "app_instances",
-          "registry_projects",
-          "dev_workstations",
-          "ai_agents",
-          "pipelines",
-          "dashboards",
-          "model_servings"
-        ],
-        "properties": {
-          "ai_agents": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "app_instances": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "catalogs": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "container_apps": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "dashboards": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "databases": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "dev_workstations": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "key_value_caches": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "message_queues": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "model_servings": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "nextflow": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "pipelines": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "rabbitmqs": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "registry_projects": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "sql_clusters": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
           }
         }
       },
@@ -137948,6 +139545,40 @@
           }
         }
       },
+      "ProductStyle": {
+        "type": "object",
+        "description": "Where a product stands against the catalog Style, read from its `main`.",
+        "required": [
+          "theme_modified"
+        ],
+        "properties": {
+          "applied": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The version whose `theme.css` is on `main`, byte for byte (D5).",
+            "nullable": true
+          },
+          "latest": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The newest published version.",
+            "nullable": true
+          },
+          "open_change": {
+            "$ref": "#/components/schemas/StyleApplyRef",
+            "nullable": true
+          },
+          "theme_modified": {
+            "type": "boolean",
+            "description": "`theme.css` is on `main` and is no published version (edited, or its header forged)."
+          },
+          "ui_version": {
+            "type": "string",
+            "description": "The design system of the product, as `yggdrasil.yaml` names it (`yggdrasil-ui@1.1`).",
+            "nullable": true
+          }
+        }
+      },
       "ProductSummary": {
         "type": "object",
         "required": [
@@ -138618,6 +140249,22 @@
           },
           "title": {
             "type": "string"
+          }
+        }
+      },
+      "PublishStyle": {
+        "type": "object",
+        "required": [
+          "revision"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -139418,6 +141065,39 @@
           "levels",
           "toggle"
         ]
+      },
+      "RecentItem": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InventoryKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          }
+        }
       },
       "RedTeamActivityEventResponse": {
         "type": "object",
@@ -142924,6 +144604,56 @@
           }
         }
       },
+      "ResourceItem": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "status",
+          "owner_is_me"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InventoryKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner_is_me": {
+            "type": "boolean"
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/InventoryStatus"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
       "ResourceKind": {
         "type": "string",
         "description": "Which monitoring target family a rule watches. One variant per\n`MonitoringTarget`, because that is what decides how `resource_ref` is\nresolved into a live target at evaluation time.\n\n## `resource_ref` spellings\nEvery kind but one stores a single identifier: a resource UUID, or — for\n[`ResourceKind::Model`] — the ISVC name (its namespace is derived from the\norg itself). [`ResourceKind::GithubRunnerPool`] is the exception and stores\n`\"{harbor_id}/{pool_name}\"`, because a CI Farm pool has no row and no id of\nits own: it is keyed by the harbor that owns it plus its `metadata.name`,\nand the pool name alone is not unique across an org's harbors.",
@@ -143154,33 +144884,6 @@
           }
         }
       },
-      "ResourceOverviewResponse": {
-        "type": "object",
-        "description": "One line of the org overview: the total across the organization plus the\nslugs of the harbors that hold at least one. `harbors` is empty and\n`is_org_wide` is `true` for resources that are not harbor-scoped (pipelines,\ndashboards, model servings) — their list pages are org-wide, so the home\ncard links into the currently selected harbor.",
-        "required": [
-          "count",
-          "harbors",
-          "is_org_wide"
-        ],
-        "properties": {
-          "count": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Total across the organization."
-          },
-          "harbors": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Distinct slugs of the harbors holding at least one (empty when org-wide)."
-          },
-          "is_org_wide": {
-            "type": "boolean",
-            "description": "`true` for org-wide resources with no harbor association."
-          }
-        }
-      },
       "ResourceRef": {
         "type": "object",
         "required": [
@@ -143218,6 +144921,17 @@
             "nullable": true
           }
         }
+      },
+      "ResourceSort": {
+        "type": "string",
+        "description": "The column the resource list can be ordered by. The repository maps each\nvariant to a fixed `ORDER BY` fragment, so caller input never reaches the\nSQL. No `sort` keeps the default: name, case-insensitively, then kind and id.",
+        "enum": [
+          "name",
+          "kind",
+          "status",
+          "created_at",
+          "updated_at"
+        ]
       },
       "ResourceSource": {
         "type": "string",
@@ -145834,6 +147548,23 @@
           "name": {
             "type": "string",
             "description": "What the draft is listed by: the app's name once the Builder found one, else the need as\nthe person wrote it. Empty while there is none."
+          }
+        }
+      },
+      "SaveStyleDraft": {
+        "type": "object",
+        "description": "Replaces the draft's values, as the caller saw it at `revision` (0: no row yet).",
+        "required": [
+          "revision",
+          "values"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "values": {
+            "$ref": "#/components/schemas/StyleValues"
           }
         }
       },
@@ -148496,6 +150227,43 @@
             "type": "string",
             "format": "uuid",
             "description": "`users.id` of the new sponsor."
+          }
+        }
+      },
+      "SetStyleEditors": {
+        "type": "object",
+        "required": [
+          "revision"
+        ],
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SetStyleLogo": {
+        "type": "object",
+        "required": [
+          "revision",
+          "media_type",
+          "data_base64"
+        ],
+        "properties": {
+          "data_base64": {
+            "type": "string"
+          },
+          "media_type": {
+            "$ref": "#/components/schemas/LogoMediaType"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -151210,6 +152978,362 @@
           },
           "rule": {
             "$ref": "#/components/schemas/RuleId"
+          }
+        }
+      },
+      "StyleApplied": {
+        "type": "object",
+        "description": "What `POST …/style/apply` answers: the Change that carries the Style (201), or the open one\nof the same version (200, `created: false`).",
+        "required": [
+          "change",
+          "version",
+          "ui_upgraded",
+          "created"
+        ],
+        "properties": {
+          "build_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Build queued for the Change's head; `None` for an open Change that already had one.",
+            "nullable": true
+          },
+          "change": {
+            "$ref": "#/components/schemas/ChangeRef"
+          },
+          "created": {
+            "type": "boolean"
+          },
+          "ui_upgraded": {
+            "type": "boolean",
+            "description": "The product was on Yggdrasil UI 1.0 and moves to 1.1 in the same Change."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "StyleApplyRef": {
+        "type": "object",
+        "description": "An Apply Change, by number, with the version it writes.",
+        "required": [
+          "change",
+          "version"
+        ],
+        "properties": {
+          "change": {
+            "$ref": "#/components/schemas/ChangeRef"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "StyleDefaults": {
+        "type": "object",
+        "description": "What the Yggdrasil UI ships, parsed from its `tokens.css` ([`values::StyleDefaults::shipped`]).",
+        "required": [
+          "colors",
+          "font_stack",
+          "radius_px",
+          "density_pct"
+        ],
+        "properties": {
+          "colors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "density_pct": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "font_stack": {
+            "type": "string"
+          },
+          "radius_px": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "StyleDraft": {
+        "type": "object",
+        "description": "The draft: what the editors are working on.",
+        "required": [
+          "values",
+          "revision",
+          "updated_by",
+          "updated_at"
+        ],
+        "properties": {
+          "logo": {
+            "$ref": "#/components/schemas/StyleLogoView",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_by": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "values": {
+            "$ref": "#/components/schemas/StyleValues"
+          }
+        }
+      },
+      "StyleEditors": {
+        "type": "object",
+        "description": "The team that edits the Style besides the catalog admins.",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "group_name": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "StyleFont": {
+        "type": "string",
+        "description": "A font of the allow-list (Google Fonts, sans-serif UI faces). Absent means the system stack.",
+        "enum": [
+          "Inter",
+          "Source Sans 3",
+          "Roboto",
+          "Open Sans",
+          "Lato",
+          "Noto Sans",
+          "IBM Plex Sans",
+          "Work Sans",
+          "Nunito Sans",
+          "Public Sans",
+          "Atkinson Hyperlegible",
+          "Fira Sans",
+          "Lexend",
+          "Montserrat",
+          "Poppins"
+        ]
+      },
+      "StyleHistoryEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "action",
+          "changed_at"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "after": {},
+          "before": {},
+          "change_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changed_by": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Absent for what the platform did (`editors_cleared`).",
+            "nullable": true
+          },
+          "changed_by_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      },
+      "StyleImport": {
+        "type": "object",
+        "required": [
+          "style",
+          "mapped"
+        ],
+        "properties": {
+          "mapped": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MappedToken"
+            }
+          },
+          "style": {
+            "$ref": "#/components/schemas/CatalogStyle"
+          }
+        }
+      },
+      "StyleLogoView": {
+        "type": "object",
+        "description": "A logo as the console shows it: never the raw bytes, a `data:` URL built by the server.",
+        "required": [
+          "media_type",
+          "bytes",
+          "sha256",
+          "data_url"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "data_url": {
+            "type": "string"
+          },
+          "media_type": {
+            "$ref": "#/components/schemas/LogoMediaType"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "StyleToken": {
+        "type": "string",
+        "description": "The Yggdrasil UI design tokens a catalog Style may set. Declaration order is the order of\n`tokens.css`. `--ygg-focus` and `--ygg-shadow` are not editable in S1.",
+        "enum": [
+          "surface",
+          "surface-muted",
+          "border",
+          "text",
+          "text-muted",
+          "accent",
+          "accent-strong",
+          "on-accent",
+          "success",
+          "success-surface",
+          "warning",
+          "warning-surface",
+          "danger",
+          "danger-surface",
+          "info",
+          "info-surface"
+        ]
+      },
+      "StyleValues": {
+        "type": "object",
+        "description": "What a designer sets. Every field is optional: absent means the Yggdrasil UI default.",
+        "properties": {
+          "colors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "density_pct": {
+            "type": "integer",
+            "format": "int32",
+            "description": "75 to 150, in steps of 5.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "font": {
+            "$ref": "#/components/schemas/StyleFont",
+            "nullable": true
+          },
+          "radius_px": {
+            "type": "integer",
+            "format": "int32",
+            "description": "0 to 24 px.",
+            "minimum": 0,
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StyleVersion": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StyleVersionSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "values",
+              "ui_version",
+              "contrast"
+            ],
+            "properties": {
+              "contrast": {
+                "$ref": "#/components/schemas/ContrastReport"
+              },
+              "logo": {
+                "$ref": "#/components/schemas/StyleLogoView",
+                "nullable": true
+              },
+              "ui_version": {
+                "type": "string"
+              },
+              "values": {
+                "$ref": "#/components/schemas/StyleValues"
+              }
+            }
+          }
+        ]
+      },
+      "StyleVersionSummary": {
+        "type": "object",
+        "required": [
+          "version",
+          "published_by",
+          "published_by_name",
+          "published_at",
+          "theme_sha256"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "published_by": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "published_by_name": {
+            "type": "string"
+          },
+          "theme_sha256": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -156568,7 +158692,7 @@
           },
           "not_ready_reason": {
             "type": "string",
-            "description": "The `DesktopReady` reason while it is not ready.",
+            "description": "Why not: the reason of that condition, or on Bluewarp `HostStarting`,\n`CodecLoading`, `CodecUnavailable`, `SessionStarting`, `SessionFailed`.",
             "nullable": true
           },
           "open_sessions": {
@@ -156584,7 +158708,7 @@
           },
           "ready": {
             "type": "boolean",
-            "description": "Whether a session can be opened now."
+            "description": "Whether a session can be opened now, on the transport the desktop\nruns: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host\nthat answers with its encoder and the owner's session running."
           },
           "transport": {
             "$ref": "#/components/schemas/VirtualDesktopTransportResponse"
@@ -156970,7 +159094,7 @@
           },
           "not_ready_reason": {
             "type": "string",
-            "description": "The `DesktopReady` reason while it is not `True`; absent when ready or\nwhen the operator has not reported the condition yet.",
+            "description": "That condition's reason while it is not `True`; absent when ready or\nwhen the operator has not reported the condition yet.",
             "nullable": true
           },
           "owner_is_member": {
@@ -156984,7 +159108,7 @@
           },
           "ready": {
             "type": "boolean",
-            "description": "Whether a session can be opened: the `DesktopReady` condition is `True`."
+            "description": "Whether a session can be opened: the readiness condition of the\ntransport the desktop runs on is `True` (`BluewarpReady` on a desktop\nwhose effective transport is Bluewarp, `DesktopReady` otherwise)."
           }
         }
       },
@@ -160490,6 +162614,10 @@
     {
       "name": "Audit Logs",
       "description": "Audit logs and security decision monitoring"
+    },
+    {
+      "name": "Inventory",
+      "description": "What an organization has deployed, as its caller may see it"
     },
     {
       "name": "Access requests",
