@@ -48,6 +48,9 @@ public interface IYggdrasilApi
     /// <summary>The <c>settings</c> operations.</summary>
     IYggdrasilSettingsApi Settings { get; }
 
+    /// <summary>The <c>style</c> operations.</summary>
+    IYggdrasilStyleApi Style { get; }
+
     /// <summary>
     /// One attempt to wake an app of the organization (a Preview's, or Staging's or Production's, which
     /// may run in another harbor) before it is opened: one request to the address the operator
@@ -265,6 +268,9 @@ public interface IYggdrasilApiWithRawResponse
     /// <summary>The <c>settings</c> operations, returning the status and headers of the response with its body.</summary>
     IYggdrasilSettingsApiWithRawResponse Settings { get; }
 
+    /// <summary>The <c>style</c> operations, returning the status and headers of the response with its body.</summary>
+    IYggdrasilStyleApiWithRawResponse Style { get; }
+
     /// <summary><see cref="IYggdrasilApi.WakeAppAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -410,6 +416,7 @@ public sealed partial class YggdrasilApi : IYggdrasilApi
         Releases = new(transport);
         Runs = new(transport);
         Settings = new(transport);
+        Style = new(transport);
     }
 
     /// <inheritdoc cref="IYggdrasilApi.WithRawResponse"/>
@@ -466,6 +473,11 @@ public sealed partial class YggdrasilApi : IYggdrasilApi
     public YggdrasilSettingsApi Settings { get; }
 
     IYggdrasilSettingsApi IYggdrasilApi.Settings => Settings;
+
+    /// <inheritdoc cref="IYggdrasilApi.Style"/>
+    public YggdrasilStyleApi Style { get; }
+
+    IYggdrasilStyleApi IYggdrasilApi.Style => Style;
 
     /// <inheritdoc/>
     public async Task<AppWake> WakeAppAsync(
@@ -630,6 +642,7 @@ public sealed class YggdrasilApiWithRawResponse : IYggdrasilApiWithRawResponse
         Releases = new(transport);
         Runs = new(transport);
         Settings = new(transport);
+        Style = new(transport);
     }
 
     /// <inheritdoc cref="IYggdrasilApiWithRawResponse.ApprovalRules"/>
@@ -681,6 +694,11 @@ public sealed class YggdrasilApiWithRawResponse : IYggdrasilApiWithRawResponse
     public YggdrasilSettingsApiWithRawResponse Settings { get; }
 
     IYggdrasilSettingsApiWithRawResponse IYggdrasilApiWithRawResponse.Settings => Settings;
+
+    /// <inheritdoc cref="IYggdrasilApiWithRawResponse.Style"/>
+    public YggdrasilStyleApiWithRawResponse Style { get; }
+
+    IYggdrasilStyleApiWithRawResponse IYggdrasilApiWithRawResponse.Style => Style;
 
     /// <inheritdoc/>
     public Task<ApiResponse<AppWake>> WakeAppAsync(

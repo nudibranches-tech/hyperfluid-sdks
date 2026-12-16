@@ -163,7 +163,9 @@ public final class VirtualDesktopResponse {
     }
 
     /**
-     * The <code>DesktopReady</code> reason while it is not ready.
+     * Why not: the reason of that condition, or on Bluewarp <code>HostStarting</code>, <code>
+     * CodecLoading</code>, <code>CodecUnavailable</code>, <code>SessionStarting</code>, <code>
+     * SessionFailed</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -190,7 +192,9 @@ public final class VirtualDesktopResponse {
     }
 
     /**
-     * Whether a session can be opened now.
+     * Whether a session can be opened now, on the transport the desktop runs: <code>DesktopReady
+     * </code> on RDP; on Bluewarp, <code>BluewarpReady</code> and a host that answers with its
+     * encoder and the owner's session running.
      *
      * @return the value, never null
      */
@@ -378,7 +382,9 @@ public final class VirtualDesktopResponse {
         }
 
         /**
-         * The <code>DesktopReady</code> reason while it is not ready.
+         * Why not: the reason of that condition, or on Bluewarp <code>HostStarting</code>, <code>
+         * CodecLoading</code>, <code>CodecUnavailable</code>, <code>SessionStarting</code>, <code>
+         * SessionFailed</code>.
          *
          * @param notReadyReason the value, null to send an explicit {@code null}
          * @return this builder
@@ -411,7 +417,9 @@ public final class VirtualDesktopResponse {
         }
 
         /**
-         * Whether a session can be opened now.
+         * Whether a session can be opened now, on the transport the desktop runs: <code>
+         * DesktopReady</code> on RDP; on Bluewarp, <code>BluewarpReady</code> and a host that
+         * answers with its encoder and the owner's session running.
          *
          * @param ready the value
          * @return this builder

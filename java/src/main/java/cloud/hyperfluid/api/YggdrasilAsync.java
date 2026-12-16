@@ -47,6 +47,8 @@ public final class YggdrasilAsync {
 
     private final YggdrasilSettingsAsync settings;
 
+    private final YggdrasilStyleAsync style;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -75,6 +77,8 @@ public final class YggdrasilAsync {
         this.runs = new YggdrasilRunsAsync(sync.runs());
 
         this.settings = new YggdrasilSettingsAsync(sync.settings());
+
+        this.style = new YggdrasilStyleAsync(sync.style());
     }
 
     /**
@@ -174,6 +178,15 @@ public final class YggdrasilAsync {
      */
     public YggdrasilSettingsAsync settings() {
         return settings;
+    }
+
+    /**
+     * The {@code style} operations.
+     *
+     * @return the operations
+     */
+    public YggdrasilStyleAsync style() {
+        return style;
     }
 
     /**
@@ -587,6 +600,15 @@ public final class YggdrasilAsync {
          */
         public YggdrasilSettingsAsync.WithRawResponse settings() {
             return YggdrasilAsync.this.settings.withRawResponse();
+        }
+
+        /**
+         * The {@code style} operations.
+         *
+         * @return the operations
+         */
+        public YggdrasilStyleAsync.WithRawResponse style() {
+            return YggdrasilAsync.this.style.withRawResponse();
         }
 
         /**

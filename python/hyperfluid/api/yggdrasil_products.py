@@ -78,6 +78,12 @@ from .yggdrasil_products_releases import (
     YggdrasilProductsReleases,
     YggdrasilProductsReleasesWithRawResponse,
 )
+from .yggdrasil_products_style import (
+    AsyncYggdrasilProductsStyle,
+    AsyncYggdrasilProductsStyleWithRawResponse,
+    YggdrasilProductsStyle,
+    YggdrasilProductsStyleWithRawResponse,
+)
 
 if t.TYPE_CHECKING:
     from ..models import (
@@ -112,6 +118,11 @@ class AsyncYggdrasilProducts(ApiBaseAsync):
     def releases(self) -> AsyncYggdrasilProductsReleases:
         """The releases API."""
         return AsyncYggdrasilProductsReleases(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def style(self) -> AsyncYggdrasilProductsStyle:
+        """The style API."""
+        return AsyncYggdrasilProductsStyle(self._cfg, self._httpx_client)
 
     async def retrieve(
         self,
@@ -1131,6 +1142,11 @@ class AsyncYggdrasilProductsWithRawResponse:
         """The releases API."""
         return AsyncYggdrasilProductsReleasesWithRawResponse(self._resource.releases)
 
+    @property
+    def style(self) -> AsyncYggdrasilProductsStyleWithRawResponse:
+        """The style API."""
+        return AsyncYggdrasilProductsStyleWithRawResponse(self._resource.style)
+
 
 class YggdrasilProducts(ApiBaseSync):
     """Yggdrasil products API."""
@@ -1159,6 +1175,11 @@ class YggdrasilProducts(ApiBaseSync):
     def releases(self) -> YggdrasilProductsReleases:
         """The releases API."""
         return YggdrasilProductsReleases(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def style(self) -> YggdrasilProductsStyle:
+        """The style API."""
+        return YggdrasilProductsStyle(self._cfg, self._httpx_client)
 
     def retrieve(
         self,
@@ -2171,3 +2192,8 @@ class YggdrasilProductsWithRawResponse:
     def releases(self) -> YggdrasilProductsReleasesWithRawResponse:
         """The releases API."""
         return YggdrasilProductsReleasesWithRawResponse(self._resource.releases)
+
+    @property
+    def style(self) -> YggdrasilProductsStyleWithRawResponse:
+        """The style API."""
+        return YggdrasilProductsStyleWithRawResponse(self._resource.style)

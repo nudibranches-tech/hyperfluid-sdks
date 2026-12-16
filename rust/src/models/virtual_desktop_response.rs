@@ -15,7 +15,8 @@ pub struct VirtualDesktopResponse {
 
     pub name: String,
 
-    /// The `DesktopReady` reason while it is not ready.
+    /// Why not: the reason of that condition, or on Bluewarp `HostStarting`,
+    /// `CodecLoading`, `CodecUnavailable`, `SessionStarting`, `SessionFailed`.
     pub not_ready_reason: Option<String>,
 
     /// Sessions open now.
@@ -24,7 +25,9 @@ pub struct VirtualDesktopResponse {
     /// The VM's phase, as the operator last reported it.
     pub phase: Option<String>,
 
-    /// Whether a session can be opened now.
+    /// Whether a session can be opened now, on the transport the desktop
+    /// runs: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host
+    /// that answers with its encoder and the owner's session running.
     pub ready: bool,
 
     pub transport: VirtualDesktopTransportResponse,

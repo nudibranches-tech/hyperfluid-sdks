@@ -180,6 +180,7 @@ mod iceberg_optimize;
 mod iceberg_optimize_runs;
 mod identity_providers;
 mod image_trust;
+mod inventory;
 mod kafka_services;
 mod kafka_topics;
 mod list_identity_providers;
@@ -330,9 +331,12 @@ mod yggdrasil_products_code;
 mod yggdrasil_products_design;
 mod yggdrasil_products_environments;
 mod yggdrasil_products_releases;
+mod yggdrasil_products_style;
 mod yggdrasil_releases;
 mod yggdrasil_runs;
 mod yggdrasil_settings;
+mod yggdrasil_style;
+mod yggdrasil_style_versions;
 
 pub use self::{
     accept_invitation::AcceptInvitation,
@@ -559,6 +563,10 @@ pub use self::{
     iceberg_optimize_runs::{IcebergOptimizeRuns, IcebergOptimizeRunsListLogsOptions},
     identity_providers::IdentityProviders,
     image_trust::ImageTrust,
+    inventory::{
+        Inventory, InventoryListOrganizationResourcesOptions,
+        InventoryRetrieveOrganizationOverviewOptions,
+    },
     kafka_services::{KafkaServices, KafkaServicesListOptions},
     kafka_topics::{KafkaTopics, KafkaTopicsListKafkaServiceTopicsOptions},
     list_identity_providers::ListIdentityProviders,
@@ -831,9 +839,14 @@ pub use self::{
         YggdrasilProductsEnvironments, YggdrasilProductsEnvironmentsListOptions,
     },
     yggdrasil_products_releases::YggdrasilProductsReleases,
+    yggdrasil_products_style::YggdrasilProductsStyle,
     yggdrasil_releases::YggdrasilReleases,
     yggdrasil_runs::YggdrasilRuns,
     yggdrasil_settings::YggdrasilSettings,
+    yggdrasil_style::{
+        YggdrasilStyle, YggdrasilStyleDeleteLogoOptions, YggdrasilStyleExportOptions,
+    },
+    yggdrasil_style_versions::YggdrasilStyleVersions,
 };
 
 /// Typed accessors of the paging fields of each paginated operation's response.

@@ -288,6 +288,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>image_trust</c> operations.</summary>
     IImageTrustApi ImageTrust { get; }
 
+    /// <summary>The <c>inventory</c> operations.</summary>
+    IInventoryApi Inventory { get; }
+
     /// <summary>The <c>kafka_services</c> operations.</summary>
     IKafkaServicesApi KafkaServices { get; }
 
@@ -623,6 +626,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         IcebergOptimize = new(_transport);
         IdentityProviders = new(_transport);
         ImageTrust = new(_transport);
+        Inventory = new(_transport);
         KafkaServices = new(_transport);
         KafkaTopics = new(_transport);
         ListIdentityProviders = new(_transport);
@@ -800,6 +804,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         IcebergOptimize = new(_transport);
         IdentityProviders = new(_transport);
         ImageTrust = new(_transport);
+        Inventory = new(_transport);
         KafkaServices = new(_transport);
         KafkaTopics = new(_transport);
         ListIdentityProviders = new(_transport);
@@ -1350,6 +1355,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public ImageTrustApi ImageTrust { get; }
 
     IImageTrustApi IHyperfluidClient.ImageTrust => ImageTrust;
+
+    /// <summary>The <c>inventory</c> operations.</summary>
+    public InventoryApi Inventory { get; }
+
+    IInventoryApi IHyperfluidClient.Inventory => Inventory;
 
     /// <summary>The <c>kafka_services</c> operations.</summary>
     public KafkaServicesApi KafkaServices { get; }

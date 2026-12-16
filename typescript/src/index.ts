@@ -91,6 +91,7 @@ import { IcebergHealth } from "./api/icebergHealth.js";
 import { IcebergOptimize } from "./api/icebergOptimize.js";
 import { IdentityProviders } from "./api/identityProviders.js";
 import { ImageTrust } from "./api/imageTrust.js";
+import { Inventory } from "./api/inventory.js";
 import { KafkaServices } from "./api/kafkaServices.js";
 import { KafkaTopics } from "./api/kafkaTopics.js";
 import { ListIdentityProviders } from "./api/listIdentityProviders.js";
@@ -448,6 +449,9 @@ export { IcebergOptimizeRuns } from "./api/icebergOptimizeRuns.js";
 export type { IcebergOptimizeRunsListLogsOptions } from "./api/icebergOptimizeRuns.js";
 export { IdentityProviders } from "./api/identityProviders.js";
 export { ImageTrust } from "./api/imageTrust.js";
+export { Inventory } from "./api/inventory.js";
+export type { InventoryRetrieveOrganizationOverviewOptions } from "./api/inventory.js";
+export type { InventoryListOrganizationResourcesOptions } from "./api/inventory.js";
 export { KafkaServices } from "./api/kafkaServices.js";
 export type { KafkaServicesListOptions } from "./api/kafkaServices.js";
 export { KafkaTopics } from "./api/kafkaTopics.js";
@@ -726,9 +730,14 @@ export type { YggdrasilProductsDesignRetrieveOptions } from "./api/yggdrasilProd
 export { YggdrasilProductsEnvironments } from "./api/yggdrasilProductsEnvironments.js";
 export type { YggdrasilProductsEnvironmentsListOptions } from "./api/yggdrasilProductsEnvironments.js";
 export { YggdrasilProductsReleases } from "./api/yggdrasilProductsReleases.js";
+export { YggdrasilProductsStyle } from "./api/yggdrasilProductsStyle.js";
 export { YggdrasilReleases } from "./api/yggdrasilReleases.js";
 export { YggdrasilRuns } from "./api/yggdrasilRuns.js";
 export { YggdrasilSettings } from "./api/yggdrasilSettings.js";
+export { YggdrasilStyle } from "./api/yggdrasilStyle.js";
+export type { YggdrasilStyleExportOptions } from "./api/yggdrasilStyle.js";
+export type { YggdrasilStyleDeleteLogoOptions } from "./api/yggdrasilStyle.js";
+export { YggdrasilStyleVersions } from "./api/yggdrasilStyleVersions.js";
 
 export type HyperfluidOptions = {
   /**
@@ -932,6 +941,7 @@ export class Hyperfluid {
   private _icebergOptimize?: IcebergOptimize;
   private _identityProviders?: IdentityProviders;
   private _imageTrust?: ImageTrust;
+  private _inventory?: Inventory;
   private _kafkaServices?: KafkaServices;
   private _kafkaTopics?: KafkaTopics;
   private _listIdentityProviders?: ListIdentityProviders;
@@ -1591,6 +1601,12 @@ export class Hyperfluid {
   public get imageTrust(): ImageTrust {
     this._imageTrust ??= new ImageTrust(this.requestCtx);
     return this._imageTrust;
+  }
+
+  /** The inventory API. */
+  public get inventory(): Inventory {
+    this._inventory ??= new Inventory(this.requestCtx);
+    return this._inventory;
   }
 
   /** The kafka services API. */

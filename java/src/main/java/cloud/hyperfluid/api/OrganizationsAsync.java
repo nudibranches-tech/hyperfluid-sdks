@@ -6,7 +6,6 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CheckOrganizationNameAvailabilityResponseData;
 import cloud.hyperfluid.models.CreateOrganizationRequestBody;
 import cloud.hyperfluid.models.Org;
-import cloud.hyperfluid.models.OrganizationOverviewResponse;
 import cloud.hyperfluid.models.SetOrganizationLogsRetentionRequestBody;
 
 import java.util.List;
@@ -221,29 +220,6 @@ public final class OrganizationsAsync {
                 .sendAsync();
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/overview}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<OrganizationOverviewResponse> retrieveOverview(
-            final UUID organizationId) {
-        return retrieveOverview(organizationId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/overview}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<OrganizationOverviewResponse> retrieveOverview(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveOverview(organizationId, requestOptions).sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -431,29 +407,6 @@ public final class OrganizationsAsync {
             return sync.exchangeUpdateLogsRetention(
                             organizationId, setOrganizationLogsRetentionRequestBody, requestOptions)
                     .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/overview}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<OrganizationOverviewResponse>> retrieveOverview(
-                final UUID organizationId) {
-            return retrieveOverview(organizationId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/overview}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<OrganizationOverviewResponse>> retrieveOverview(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveOverview(organizationId, requestOptions).sendRawAsync();
         }
     }
 }

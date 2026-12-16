@@ -137,18 +137,3 @@ func (a *Organizations) UpdateLogsRetention(ctx context.Context, organizationID 
 	}
 	return &out, nil
 }
-
-// RetrieveOverview sends GET /api/v1/organizations/{organization_id}/overview.
-func (a *Organizations) RetrieveOverview(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*OrganizationOverviewResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/overview", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out OrganizationOverviewResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}

@@ -30,6 +30,9 @@ public interface IYggdrasilProductsApi
     /// <summary>The <c>releases</c> operations.</summary>
     IYggdrasilProductsReleasesApi Releases { get; }
 
+    /// <summary>The <c>style</c> operations.</summary>
+    IYggdrasilProductsStyleApi Style { get; }
+
     /// <summary>
     /// A product with its owner, Changes and releases.
     /// </summary>
@@ -492,6 +495,9 @@ public interface IYggdrasilProductsApiWithRawResponse
     /// <summary>The <c>releases</c> operations, returning the status and headers of the response with its body.</summary>
     IYggdrasilProductsReleasesApiWithRawResponse Releases { get; }
 
+    /// <summary>The <c>style</c> operations, returning the status and headers of the response with its body.</summary>
+    IYggdrasilProductsStyleApiWithRawResponse Style { get; }
+
     /// <summary><see cref="IYggdrasilProductsApi.RetrieveAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -805,6 +811,7 @@ public sealed partial class YggdrasilProductsApi : IYggdrasilProductsApi
         Design = new(transport);
         Environments = new(transport);
         Releases = new(transport);
+        Style = new(transport);
     }
 
     /// <inheritdoc cref="IYggdrasilProductsApi.WithRawResponse"/>
@@ -831,6 +838,11 @@ public sealed partial class YggdrasilProductsApi : IYggdrasilProductsApi
     public YggdrasilProductsReleasesApi Releases { get; }
 
     IYggdrasilProductsReleasesApi IYggdrasilProductsApi.Releases => Releases;
+
+    /// <inheritdoc cref="IYggdrasilProductsApi.Style"/>
+    public YggdrasilProductsStyleApi Style { get; }
+
+    IYggdrasilProductsStyleApi IYggdrasilProductsApi.Style => Style;
 
     /// <inheritdoc/>
     public async Task<ProductView> RetrieveAsync(
@@ -1178,6 +1190,7 @@ public sealed class YggdrasilProductsApiWithRawResponse : IYggdrasilProductsApiW
         Design = new(transport);
         Environments = new(transport);
         Releases = new(transport);
+        Style = new(transport);
     }
 
     /// <inheritdoc cref="IYggdrasilProductsApiWithRawResponse.Code"/>
@@ -1199,6 +1212,11 @@ public sealed class YggdrasilProductsApiWithRawResponse : IYggdrasilProductsApiW
     public YggdrasilProductsReleasesApiWithRawResponse Releases { get; }
 
     IYggdrasilProductsReleasesApiWithRawResponse IYggdrasilProductsApiWithRawResponse.Releases => Releases;
+
+    /// <inheritdoc cref="IYggdrasilProductsApiWithRawResponse.Style"/>
+    public YggdrasilProductsStyleApiWithRawResponse Style { get; }
+
+    IYggdrasilProductsStyleApiWithRawResponse IYggdrasilProductsApiWithRawResponse.Style => Style;
 
     /// <inheritdoc/>
     public Task<ApiResponse<ProductView>> RetrieveAsync(

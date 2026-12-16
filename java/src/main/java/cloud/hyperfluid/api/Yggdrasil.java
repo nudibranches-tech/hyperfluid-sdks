@@ -53,6 +53,8 @@ public final class Yggdrasil {
 
     private final YggdrasilSettings settings;
 
+    private final YggdrasilStyle style;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -81,6 +83,8 @@ public final class Yggdrasil {
         this.runs = new YggdrasilRuns(client);
 
         this.settings = new YggdrasilSettings(client);
+
+        this.style = new YggdrasilStyle(client);
     }
 
     /**
@@ -180,6 +184,15 @@ public final class Yggdrasil {
      */
     public YggdrasilSettings settings() {
         return settings;
+    }
+
+    /**
+     * The {@code style} operations.
+     *
+     * @return the operations
+     */
+    public YggdrasilStyle style() {
+        return style;
     }
 
     /**
@@ -904,6 +917,15 @@ public final class Yggdrasil {
          */
         public YggdrasilSettings.WithRawResponse settings() {
             return Yggdrasil.this.settings.withRawResponse();
+        }
+
+        /**
+         * The {@code style} operations.
+         *
+         * @return the operations
+         */
+        public YggdrasilStyle.WithRawResponse style() {
+            return Yggdrasil.this.style.withRawResponse();
         }
 
         /**

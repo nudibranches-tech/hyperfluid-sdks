@@ -93,6 +93,7 @@ import cloud.hyperfluid.api.IcebergHealth;
 import cloud.hyperfluid.api.IcebergOptimize;
 import cloud.hyperfluid.api.IdentityProviders;
 import cloud.hyperfluid.api.ImageTrust;
+import cloud.hyperfluid.api.Inventory;
 import cloud.hyperfluid.api.KafkaServices;
 import cloud.hyperfluid.api.KafkaTopics;
 import cloud.hyperfluid.api.ListIdentityProviders;
@@ -291,6 +292,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final IcebergOptimize icebergOptimize;
     private final IdentityProviders identityProviders;
     private final ImageTrust imageTrust;
+    private final Inventory inventory;
     private final KafkaServices kafkaServices;
     private final KafkaTopics kafkaTopics;
     private final ListIdentityProviders listIdentityProviders;
@@ -514,6 +516,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.icebergOptimize = new IcebergOptimize(httpClient);
         this.identityProviders = new IdentityProviders(httpClient);
         this.imageTrust = new ImageTrust(httpClient);
+        this.inventory = new Inventory(httpClient);
         this.kafkaServices = new KafkaServices(httpClient);
         this.kafkaTopics = new KafkaTopics(httpClient);
         this.listIdentityProviders = new ListIdentityProviders(httpClient);
@@ -1463,6 +1466,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public ImageTrust imageTrust() {
         return imageTrust;
+    }
+
+    /**
+     * The {@code inventory} operations.
+     *
+     * @return the operations
+     */
+    public Inventory inventory() {
+        return inventory;
     }
 
     /**
@@ -2950,6 +2962,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public ImageTrust.WithRawResponse imageTrust() {
             return imageTrust.withRawResponse();
+        }
+
+        /**
+         * The {@code inventory} operations.
+         *
+         * @return the operations
+         */
+        public Inventory.WithRawResponse inventory() {
+            return inventory.withRawResponse();
         }
 
         /**

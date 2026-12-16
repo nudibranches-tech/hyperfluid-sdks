@@ -61,6 +61,11 @@ func (a *YggdrasilProducts) Releases() *YggdrasilProductsReleases {
 	return &YggdrasilProductsReleases{client: a.client}
 }
 
+// Style returns the style API.
+func (a *YggdrasilProducts) Style() *YggdrasilProductsStyle {
+	return &YggdrasilProductsStyle{client: a.client}
+}
+
 // Retrieve sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}.
 //
 // A product with its owner, Changes and releases.

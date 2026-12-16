@@ -124,8 +124,8 @@ public final class VirtualMachineDesktopResponse {
     }
 
     /**
-     * The <code>DesktopReady</code> reason while it is not <code>True</code>; absent when ready or
-     * when the operator has not reported the condition yet.
+     * That condition's reason while it is not <code>True</code>; absent when ready or when the
+     * operator has not reported the condition yet.
      *
      * @return the value, empty when unset or null
      */
@@ -153,8 +153,9 @@ public final class VirtualMachineDesktopResponse {
     }
 
     /**
-     * Whether a session can be opened: the <code>DesktopReady</code> condition is <code>True</code>
-     * .
+     * Whether a session can be opened: the readiness condition of the transport the desktop runs on
+     * is <code>True</code> (<code>BluewarpReady</code> on a desktop whose effective transport is
+     * Bluewarp, <code>DesktopReady</code> otherwise).
      *
      * @return the value, never null
      */
@@ -282,8 +283,8 @@ public final class VirtualMachineDesktopResponse {
         }
 
         /**
-         * The <code>DesktopReady</code> reason while it is not <code>True</code>; absent when ready
-         * or when the operator has not reported the condition yet.
+         * That condition's reason while it is not <code>True</code>; absent when ready or when the
+         * operator has not reported the condition yet.
          *
          * @param notReadyReason the value, null to send an explicit {@code null}
          * @return this builder
@@ -317,8 +318,9 @@ public final class VirtualMachineDesktopResponse {
         }
 
         /**
-         * Whether a session can be opened: the <code>DesktopReady</code> condition is <code>True
-         * </code>.
+         * Whether a session can be opened: the readiness condition of the transport the desktop
+         * runs on is <code>True</code> (<code>BluewarpReady</code> on a desktop whose effective
+         * transport is Bluewarp, <code>DesktopReady</code> otherwise).
          *
          * @param ready the value
          * @return this builder

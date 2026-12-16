@@ -8,7 +8,6 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CheckOrganizationNameAvailabilityResponseData;
 import cloud.hyperfluid.models.CreateOrganizationRequestBody;
 import cloud.hyperfluid.models.Org;
-import cloud.hyperfluid.models.OrganizationOverviewResponse;
 import cloud.hyperfluid.models.SetOrganizationLogsRetentionRequestBody;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -338,50 +337,6 @@ public final class Organizations {
                 .returning(Org.class);
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/overview}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
-     */
-    public OrganizationOverviewResponse retrieveOverview(final UUID organizationId) {
-        return retrieveOverview(organizationId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/overview}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public OrganizationOverviewResponse retrieveOverview(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return exchangeRetrieveOverview(organizationId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<OrganizationOverviewResponse> exchangeRetrieveOverview(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("overview")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
-                .options(requestOptions)
-                .returning(OrganizationOverviewResponse.class);
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -569,31 +524,6 @@ public final class Organizations {
             return Organizations.this
                     .exchangeUpdateLogsRetention(
                             organizationId, setOrganizationLogsRetentionRequestBody, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/overview}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<OrganizationOverviewResponse> retrieveOverview(
-                final UUID organizationId) {
-            return retrieveOverview(organizationId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/overview}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<OrganizationOverviewResponse> retrieveOverview(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return Organizations.this
-                    .exchangeRetrieveOverview(organizationId, requestOptions)
                     .sendRaw();
         }
     }

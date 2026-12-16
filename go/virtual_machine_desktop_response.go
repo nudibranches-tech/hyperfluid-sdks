@@ -19,7 +19,7 @@ type VirtualMachineDesktopResponse struct {
 	// The guest account the owner logs into.
 	GuestUsername string `json:"guest_username"`
 
-	// The `DesktopReady` reason while it is not `True`; absent when ready or
+	// That condition's reason while it is not `True`; absent when ready or
 	// when the operator has not reported the condition yet.
 	NotReadyReason *string `json:"not_ready_reason,omitempty"`
 
@@ -30,7 +30,9 @@ type VirtualMachineDesktopResponse struct {
 	// The owner's OIDC `sub`: the only identity a session can be opened for.
 	OwnerUserID uuid.UUID `json:"owner_user_id"`
 
-	// Whether a session can be opened: the `DesktopReady` condition is `True`.
+	// Whether a session can be opened: the readiness condition of the
+	// transport the desktop runs on is `True` (`BluewarpReady` on a desktop
+	// whose effective transport is Bluewarp, `DesktopReady` otherwise).
 	Ready bool `json:"ready"`
 
 	// ExtraFields holds the properties this SDK version does not know, as

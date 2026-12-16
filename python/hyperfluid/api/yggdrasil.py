@@ -94,6 +94,12 @@ from .yggdrasil_settings import (
     YggdrasilSettings,
     YggdrasilSettingsWithRawResponse,
 )
+from .yggdrasil_style import (
+    AsyncYggdrasilStyle,
+    AsyncYggdrasilStyleWithRawResponse,
+    YggdrasilStyle,
+    YggdrasilStyleWithRawResponse,
+)
 
 if t.TYPE_CHECKING:
     from ..models import (
@@ -158,6 +164,11 @@ class AsyncYggdrasil(ApiBaseAsync):
     def settings(self) -> AsyncYggdrasilSettings:
         """The settings API."""
         return AsyncYggdrasilSettings(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def style(self) -> AsyncYggdrasilStyle:
+        """The style API."""
+        return AsyncYggdrasilStyle(self._cfg, self._httpx_client)
 
     async def wake_app(
         self,
@@ -637,6 +648,11 @@ class AsyncYggdrasilWithRawResponse:
         """The settings API."""
         return AsyncYggdrasilSettingsWithRawResponse(self._resource.settings)
 
+    @property
+    def style(self) -> AsyncYggdrasilStyleWithRawResponse:
+        """The style API."""
+        return AsyncYggdrasilStyleWithRawResponse(self._resource.style)
+
 
 class Yggdrasil(ApiBaseSync):
     """Yggdrasil API."""
@@ -695,6 +711,11 @@ class Yggdrasil(ApiBaseSync):
     def settings(self) -> YggdrasilSettings:
         """The settings API."""
         return YggdrasilSettings(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def style(self) -> YggdrasilStyle:
+        """The style API."""
+        return YggdrasilStyle(self._cfg, self._httpx_client)
 
     def wake_app(
         self,
@@ -1169,3 +1190,8 @@ class YggdrasilWithRawResponse:
     def settings(self) -> YggdrasilSettingsWithRawResponse:
         """The settings API."""
         return YggdrasilSettingsWithRawResponse(self._resource.settings)
+
+    @property
+    def style(self) -> YggdrasilStyleWithRawResponse:
+        """The style API."""
+        return YggdrasilStyleWithRawResponse(self._resource.style)

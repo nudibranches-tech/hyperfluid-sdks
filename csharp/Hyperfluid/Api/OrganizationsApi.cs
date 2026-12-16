@@ -113,18 +113,6 @@ public interface IOrganizationsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/overview</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<OrganizationOverviewResponse> RetrieveOverviewAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>organizations</c> operations, returning the status and headers of the response with its body.</summary>
@@ -188,16 +176,6 @@ public interface IOrganizationsApiWithRawResponse
     Task<ApiResponse<Org>> UpdateLogsRetentionAsync(
         Guid organizationId,
         SetOrganizationLogsRetentionRequestBody setOrganizationLogsRetentionRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IOrganizationsApi.RetrieveOverviewAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<OrganizationOverviewResponse>> RetrieveOverviewAsync(
-        Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -284,19 +262,6 @@ public sealed partial class OrganizationsApi : IOrganizationsApi
                 requestOptions,
                 cancellationToken
             )
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<OrganizationOverviewResponse> RetrieveOverviewAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveOverviewAsync(organizationId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -477,37 +442,5 @@ public sealed class OrganizationsApiWithRawResponse : IOrganizationsApiWithRawRe
             HyperfluidJsonContext.Default.SetOrganizationLogsRetentionRequestBody
         );
         return _transport.SendJsonAsync(request, HyperfluidJsonContext.Default.Org, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<OrganizationOverviewResponse>> RetrieveOverviewAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/overview",
-            "organizations.retrieve_overview"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.OrganizationOverviewResponse,
-            requestOptions,
-            cancellationToken
-        );
     }
 }

@@ -12,7 +12,6 @@ from ..models import (
     CheckOrganizationNameAvailabilityResponseData,
     CreateOrganizationRequestBody,
     Org,
-    OrganizationOverviewResponse,
     SetOrganizationLogsRetentionRequestBody,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -256,38 +255,6 @@ class AsyncOrganizations(ApiBaseAsync):
         )
         return decode_response(response, Org)
 
-    async def retrieve_overview(
-        self,
-        organization_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrganizationOverviewResponse:
-        """`GET /api/v1/organizations/{organization_id}/overview`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/overview",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrganizationOverviewResponse)
-
 
 class AsyncOrganizationsWithRawResponse:
     """The methods of :class:`AsyncOrganizations`, returning an :class:`APIResponse`."""
@@ -302,9 +269,6 @@ class AsyncOrganizationsWithRawResponse:
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_logs_retention = async_to_raw_response_wrapper(
             resource.update_logs_retention
-        )
-        self.retrieve_overview = async_to_raw_response_wrapper(
-            resource.retrieve_overview
         )
 
 
@@ -533,38 +497,6 @@ class Organizations(ApiBaseSync):
         )
         return decode_response(response, Org)
 
-    def retrieve_overview(
-        self,
-        organization_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrganizationOverviewResponse:
-        """`GET /api/v1/organizations/{organization_id}/overview`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/overview",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrganizationOverviewResponse)
-
 
 class OrganizationsWithRawResponse:
     """The methods of :class:`Organizations`, returning an :class:`APIResponse`."""
@@ -580,4 +512,3 @@ class OrganizationsWithRawResponse:
         self.update_logs_retention = to_raw_response_wrapper(
             resource.update_logs_retention
         )
-        self.retrieve_overview = to_raw_response_wrapper(resource.retrieve_overview)

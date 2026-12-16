@@ -18,13 +18,20 @@ export interface VirtualDesktopResponse {
   guestUsername: string;
   harborId: string;
   name: string;
-  /** The `DesktopReady` reason while it is not ready. */
+  /**
+   * Why not: the reason of that condition, or on Bluewarp `HostStarting`,
+   * `CodecLoading`, `CodecUnavailable`, `SessionStarting`, `SessionFailed`.
+   */
   notReadyReason?: string | null | undefined;
   /** Sessions open now. */
   openSessions: number;
   /** The VM's phase, as the operator last reported it. */
   phase?: string | null | undefined;
-  /** Whether a session can be opened now. */
+  /**
+   * Whether a session can be opened now, on the transport the desktop
+   * runs: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host
+   * that answers with its encoder and the owner's session running.
+   */
   ready: boolean;
   transport: VirtualDesktopTransportResponse;
   virtualMachineId: string;

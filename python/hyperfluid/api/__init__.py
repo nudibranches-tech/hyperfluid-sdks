@@ -395,6 +395,7 @@ if _t.TYPE_CHECKING:
     from .iceberg_optimize_runs import AsyncIcebergOptimizeRuns, IcebergOptimizeRuns
     from .identity_providers import AsyncIdentityProviders, IdentityProviders
     from .image_trust import AsyncImageTrust, ImageTrust
+    from .inventory import AsyncInventory, Inventory
     from .kafka_services import AsyncKafkaServices, KafkaServices
     from .kafka_topics import AsyncKafkaTopics, KafkaTopics
     from .list_identity_providers import (
@@ -701,9 +702,18 @@ if _t.TYPE_CHECKING:
         AsyncYggdrasilProductsReleases,
         YggdrasilProductsReleases,
     )
+    from .yggdrasil_products_style import (
+        AsyncYggdrasilProductsStyle,
+        YggdrasilProductsStyle,
+    )
     from .yggdrasil_releases import AsyncYggdrasilReleases, YggdrasilReleases
     from .yggdrasil_runs import AsyncYggdrasilRuns, YggdrasilRuns
     from .yggdrasil_settings import AsyncYggdrasilSettings, YggdrasilSettings
+    from .yggdrasil_style import AsyncYggdrasilStyle, YggdrasilStyle
+    from .yggdrasil_style_versions import (
+        AsyncYggdrasilStyleVersions,
+        YggdrasilStyleVersions,
+    )
 
 # Each resource's module is imported the first time it is used.
 _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
@@ -1001,6 +1011,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "IdentityProviders": "identity_providers",
     "AsyncImageTrust": "image_trust",
     "ImageTrust": "image_trust",
+    "AsyncInventory": "inventory",
+    "Inventory": "inventory",
     "AsyncKafkaServices": "kafka_services",
     "KafkaServices": "kafka_services",
     "AsyncKafkaTopics": "kafka_topics",
@@ -1301,12 +1313,18 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "YggdrasilProductsEnvironments": "yggdrasil_products_environments",
     "AsyncYggdrasilProductsReleases": "yggdrasil_products_releases",
     "YggdrasilProductsReleases": "yggdrasil_products_releases",
+    "AsyncYggdrasilProductsStyle": "yggdrasil_products_style",
+    "YggdrasilProductsStyle": "yggdrasil_products_style",
     "AsyncYggdrasilReleases": "yggdrasil_releases",
     "YggdrasilReleases": "yggdrasil_releases",
     "AsyncYggdrasilRuns": "yggdrasil_runs",
     "YggdrasilRuns": "yggdrasil_runs",
     "AsyncYggdrasilSettings": "yggdrasil_settings",
     "YggdrasilSettings": "yggdrasil_settings",
+    "AsyncYggdrasilStyle": "yggdrasil_style",
+    "YggdrasilStyle": "yggdrasil_style",
+    "AsyncYggdrasilStyleVersions": "yggdrasil_style_versions",
+    "YggdrasilStyleVersions": "yggdrasil_style_versions",
     "AsyncAccessRequestsAccessListInventoryPage": "_pages",
     "AccessRequestsAccessListInventoryPage": "_pages",
     "AsyncAccessRequestsAccessDirectChangesListPage": "_pages",
@@ -1691,6 +1709,8 @@ __all__ = [
     "IdentityProviders",
     "AsyncImageTrust",
     "ImageTrust",
+    "AsyncInventory",
+    "Inventory",
     "AsyncKafkaServices",
     "KafkaServices",
     "AsyncKafkaTopics",
@@ -1991,12 +2011,18 @@ __all__ = [
     "YggdrasilProductsEnvironments",
     "AsyncYggdrasilProductsReleases",
     "YggdrasilProductsReleases",
+    "AsyncYggdrasilProductsStyle",
+    "YggdrasilProductsStyle",
     "AsyncYggdrasilReleases",
     "YggdrasilReleases",
     "AsyncYggdrasilRuns",
     "YggdrasilRuns",
     "AsyncYggdrasilSettings",
     "YggdrasilSettings",
+    "AsyncYggdrasilStyle",
+    "YggdrasilStyle",
+    "AsyncYggdrasilStyleVersions",
+    "YggdrasilStyleVersions",
     "AsyncAccessRequestsAccessListInventoryPage",
     "AccessRequestsAccessListInventoryPage",
     "AsyncAccessRequestsAccessDirectChangesListPage",

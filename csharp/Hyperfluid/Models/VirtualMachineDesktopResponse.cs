@@ -29,7 +29,7 @@ public sealed partial record VirtualMachineDesktopResponse
     public required string GuestUsername { get; init; }
 
     /// <summary>
-    /// The <c>DesktopReady</c> reason while it is not <c>True</c>; absent when ready or
+    /// That condition's reason while it is not <c>True</c>; absent when ready or
     /// when the operator has not reported the condition yet.
     /// </summary>
     [JsonPropertyName("not_ready_reason")]
@@ -49,7 +49,9 @@ public sealed partial record VirtualMachineDesktopResponse
     public required Guid OwnerUserId { get; init; }
 
     /// <summary>
-    /// Whether a session can be opened: the <c>DesktopReady</c> condition is <c>True</c>.
+    /// Whether a session can be opened: the readiness condition of the
+    /// transport the desktop runs on is <c>True</c> (<c>BluewarpReady</c> on a desktop
+    /// whose effective transport is Bluewarp, <c>DesktopReady</c> otherwise).
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }

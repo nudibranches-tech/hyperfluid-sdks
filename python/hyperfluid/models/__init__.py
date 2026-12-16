@@ -255,6 +255,7 @@ if _t.TYPE_CHECKING:
         ApplyOntologyProposalRequestParam,
     )
     from .apply_state import ApplyState, ApplyStateLiteral
+    from .apply_style import ApplyStyle, ApplyStyleParam
     from .apply_view import ApplyView
     from .approvable import Approvable
     from .approval_comment_view import ApprovalCommentView
@@ -432,6 +433,7 @@ if _t.TYPE_CHECKING:
         AttachVirtualMachineDiskRequestBodyParam,
     )
     from .attempt_status import AttemptStatus, AttemptStatusLiteral
+    from .attention_item import AttentionItem
     from .audit_actor import AuditActor
     from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
     from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
@@ -872,6 +874,7 @@ if _t.TYPE_CHECKING:
     from .catalog_repository_response import CatalogRepositoryResponse
     from .catalog_response import CatalogResponse
     from .catalog_settings import CatalogSettings, CatalogSettingsParam
+    from .catalog_style import CatalogStyle
     from .catalogue_mode import CatalogueMode, CatalogueModeLiteral
     from .ceph_zone_response import CephZoneResponse
     from .change import Change
@@ -1086,6 +1089,9 @@ if _t.TYPE_CHECKING:
     from .container_row import ContainerRow
     from .context_provider_response import ContextProviderResponse
     from .contextual_restriction_response import ContextualRestrictionResponse
+    from .contrast_pair import ContrastPair
+    from .contrast_report import ContrastReport
+    from .contrast_result import ContrastResult
     from .copilot_generate_request import (
         CopilotGenerateRequest,
         CopilotGenerateRequestParam,
@@ -1789,6 +1795,7 @@ if _t.TYPE_CHECKING:
     from .entity import Entity, EntityParam
     from .env_var_input import EnvVarInput, EnvVarInputParam
     from .env_var_spec_response import EnvVarSpecResponse
+    from .environment import Environment
     from .environment_classification import (
         EnvironmentClassification,
         EnvironmentClassificationLiteral,
@@ -1918,6 +1925,7 @@ if _t.TYPE_CHECKING:
         FollowUpLogInvestigationRequest,
         FollowUpLogInvestigationRequestParam,
     )
+    from .font_option import FontOption
     from .foreign_airflow_connection_response import ForeignAirflowConnectionResponse
     from .foreign_airflow_connections_response import ForeignAirflowConnectionsResponse
     from .foreign_connection_reachability import (
@@ -2139,6 +2147,7 @@ if _t.TYPE_CHECKING:
         ImportSamlMetadataRequest,
         ImportSamlMetadataRequestParam,
     )
+    from .import_style import ImportStyle, ImportStyleParam
     from .imported_column import ImportedColumn
     from .in_use_version import InUseVersion
     from .inbound_email_destination_config import (
@@ -2219,6 +2228,8 @@ if _t.TYPE_CHECKING:
     from .invariant_status import InvariantStatus, InvariantStatusLiteral
     from .inventory_counts import InventoryCounts
     from .inventory_filter import InventoryFilter, InventoryFilterLiteral
+    from .inventory_kind import InventoryKind, InventoryKindLiteral
+    from .inventory_status import InventoryStatus, InventoryStatusLiteral
     from .investigation_confidence import (
         InvestigationConfidence,
         InvestigationConfidenceLiteral,
@@ -2279,6 +2290,7 @@ if _t.TYPE_CHECKING:
     from .keep_describe_request import KeepDescribeRequest, KeepDescribeRequestParam
     from .keep_proposal_request import KeepProposalRequest, KeepProposalRequestParam
     from .kept_edit import KeptEdit, KeptEditParam
+    from .kind_count import KindCount
     from .kpi_threshold import KpiThreshold, KpiThresholdParam
     from .label import Label
     from .label_type_dynamic_variant import (
@@ -2395,6 +2407,7 @@ if _t.TYPE_CHECKING:
     from .log_source_dto import LogSourceDto
     from .log_stream import LogStream, LogStreamLiteral
     from .log_view import LogView, LogViewParam
+    from .logo_media_type import LogoMediaType, LogoMediaTypeLiteral
     from .logs_include import LogsInclude, LogsIncludeLiteral
     from .logs_parts_dto import LogsPartsDto
     from .managed_mail_config_response import ManagedMailConfigResponse
@@ -2450,6 +2463,7 @@ if _t.TYPE_CHECKING:
     from .manifest_result import ManifestResult
     from .manifests_applied_log import ManifestsAppliedLog
     from .map_badge import MapBadge
+    from .mapped_token import MappedToken
     from .masked_count import MaskedCount
     from .matched_finding import MatchedFinding
     from .matching_tag import MatchingTag
@@ -2638,9 +2652,11 @@ if _t.TYPE_CHECKING:
     from .org_feature import OrgFeature, OrgFeatureLiteral
     from .org_feature_state import OrgFeatureState
     from .org_features_response import OrgFeaturesResponse
+    from .org_home_response import OrgHomeResponse
     from .org_posture import OrgPosture
     from .org_ref import OrgRef
     from .org_rescan_request_body import OrgRescanRequestBody, OrgRescanRequestBodyParam
+    from .org_resources_response import OrgResourcesResponse
     from .org_security_policies_response import OrgSecurityPoliciesResponse
     from .org_security_policy_state import OrgSecurityPolicyState
     from .org_security_settings_response import OrgSecuritySettingsResponse
@@ -2655,7 +2671,6 @@ if _t.TYPE_CHECKING:
     from .organization_create import OrganizationCreate, OrganizationCreateParam
     from .organization_domain import OrganizationDomain
     from .organization_invitation import OrganizationInvitation
-    from .organization_overview_response import OrganizationOverviewResponse
     from .organization_policies import OrganizationPolicies, OrganizationPoliciesParam
     from .organization_policy import OrganizationPolicy
     from .organization_quota_response import OrganizationQuotaResponse
@@ -2930,6 +2945,7 @@ if _t.TYPE_CHECKING:
     from .product_person import ProductPerson
     from .product_role import ProductRole, ProductRoleLiteral
     from .product_spec import ProductSpec
+    from .product_style import ProductStyle
     from .product_summary import ProductSummary
     from .product_view import ProductView
     from .progress_event import ProgressEvent
@@ -2951,6 +2967,7 @@ if _t.TYPE_CHECKING:
     from .public_signup_page_copy import PublicSignupPageCopy
     from .public_signup_page_settings import PublicSignupPageSettings
     from .public_signup_size_option import PublicSignupSizeOption
+    from .publish_style import PublishStyle, PublishStyleParam
     from .purge_log_investigations_response import PurgeLogInvestigationsResponse
     from .purpose import Purpose
     from .put_argocd_connection_request import (
@@ -2984,6 +3001,7 @@ if _t.TYPE_CHECKING:
     from .readiness_fix import ReadinessFix, ReadinessFixLiteral
     from .readiness_item import ReadinessItem
     from .reasoning_kind import ReasoningKind, ReasoningKindLiteral
+    from .recent_item import RecentItem
     from .red_team_activity_event_response import RedTeamActivityEventResponse
     from .red_team_code_handoff_response import RedTeamCodeHandoffResponse
     from .red_team_condition import RedTeamCondition
@@ -3185,6 +3203,7 @@ if _t.TYPE_CHECKING:
     from .resource_denial_count import ResourceDenialCount
     from .resource_fact import ResourceFact
     from .resource_family import ResourceFamily
+    from .resource_item import ResourceItem
     from .resource_kind import ResourceKind, ResourceKindLiteral
     from .resource_kind_view import ResourceKindView
     from .resource_kinds_view import ResourceKindsView
@@ -3192,12 +3211,12 @@ if _t.TYPE_CHECKING:
     from .resource_metrics_response import ResourceMetricsResponse
     from .resource_mode import ResourceMode, ResourceModeLiteral
     from .resource_origin import ResourceOrigin
-    from .resource_overview_response import ResourceOverviewResponse
     from .resource_ref import ResourceRef
     from .resource_requirements_spec import (
         ResourceRequirementsSpec,
         ResourceRequirementsSpecParam,
     )
+    from .resource_sort import ResourceSort, ResourceSortLiteral
     from .resource_source import ResourceSource, ResourceSourceLiteral
     from .resource_spec import ResourceSpec, ResourceSpecParam
     from .resource_tier import ResourceTier, ResourceTierLiteral
@@ -3316,6 +3335,7 @@ if _t.TYPE_CHECKING:
         SaveProductDraftRequest,
         SaveProductDraftRequestParam,
     )
+    from .save_style_draft import SaveStyleDraft, SaveStyleDraftParam
     from .saved_product_draft import SavedProductDraft
     from .saved_queries_page import SavedQueriesPage
     from .saved_query import SavedQuery
@@ -3486,6 +3506,8 @@ if _t.TYPE_CHECKING:
         SetServiceAccountSponsorRequest,
         SetServiceAccountSponsorRequestParam,
     )
+    from .set_style_editors import SetStyleEditors, SetStyleEditorsParam
+    from .set_style_logo import SetStyleLogo, SetStyleLogoParam
     from .set_thresholds_body import SetThresholdsBody, SetThresholdsBodyParam
     from .set_user_attributes_request import (
         SetUserAttributesRequest,
@@ -3609,6 +3631,19 @@ if _t.TYPE_CHECKING:
     from .storage_limits import StorageLimits
     from .storage_zone_view import StorageZoneView
     from .stored_validation_error import StoredValidationError
+    from .style_applied import StyleApplied
+    from .style_apply_ref import StyleApplyRef
+    from .style_defaults import StyleDefaults
+    from .style_draft import StyleDraft
+    from .style_editors import StyleEditors
+    from .style_font import StyleFont, StyleFontLiteral
+    from .style_history_entry import StyleHistoryEntry
+    from .style_import import StyleImport
+    from .style_logo_view import StyleLogoView
+    from .style_token import StyleToken, StyleTokenLiteral
+    from .style_values import StyleValues, StyleValuesParam
+    from .style_version import StyleVersion
+    from .style_version_summary import StyleVersionSummary
     from .suggested_fix import SuggestedFix
     from .support_ticket_event_response import SupportTicketEventResponse
     from .support_ticket_message_response import SupportTicketMessageResponse
@@ -4425,6 +4460,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ApplyOntologyProposalRequestParam": "apply_ontology_proposal_request",
     "ApplyState": "apply_state",
     "ApplyStateLiteral": "apply_state",
+    "ApplyStyle": "apply_style",
+    "ApplyStyleParam": "apply_style",
     "ApplyView": "apply_view",
     "Approvable": "approvable",
     "ApprovalCommentView": "approval_comment_view",
@@ -4587,6 +4624,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AttachVirtualMachineDiskRequestBodyParam": "attach_virtual_machine_disk_request_body",
     "AttemptStatus": "attempt_status",
     "AttemptStatusLiteral": "attempt_status",
+    "AttentionItem": "attention_item",
     "AuditActor": "audit_actor",
     "AuditActorKind": "audit_actor_kind",
     "AuditActorKindLiteral": "audit_actor_kind",
@@ -4841,6 +4879,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CatalogResponse": "catalog_response",
     "CatalogSettings": "catalog_settings",
     "CatalogSettingsParam": "catalog_settings",
+    "CatalogStyle": "catalog_style",
     "CatalogueMode": "catalogue_mode",
     "CatalogueModeLiteral": "catalogue_mode",
     "CephZoneResponse": "ceph_zone_response",
@@ -5058,6 +5097,9 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ContainerRow": "container_row",
     "ContextProviderResponse": "context_provider_response",
     "ContextualRestrictionResponse": "contextual_restriction_response",
+    "ContrastPair": "contrast_pair",
+    "ContrastReport": "contrast_report",
+    "ContrastResult": "contrast_result",
     "CopilotGenerateRequest": "copilot_generate_request",
     "CopilotGenerateRequestParam": "copilot_generate_request",
     "CopilotGenerateResponse": "copilot_generate_response",
@@ -5618,6 +5660,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EnvVarInput": "env_var_input",
     "EnvVarInputParam": "env_var_input",
     "EnvVarSpecResponse": "env_var_spec_response",
+    "Environment": "environment",
     "EnvironmentClassification": "environment_classification",
     "EnvironmentClassificationLiteral": "environment_classification",
     "EnvironmentClassifiedLog": "environment_classified_log",
@@ -5746,6 +5789,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "FlowVerdictLiteral": "flow_verdict",
     "FollowUpLogInvestigationRequest": "follow_up_log_investigation_request",
     "FollowUpLogInvestigationRequestParam": "follow_up_log_investigation_request",
+    "FontOption": "font_option",
     "ForeignAirflowConnectionResponse": "foreign_airflow_connection_response",
     "ForeignAirflowConnectionsResponse": "foreign_airflow_connections_response",
     "ForeignConnectionReachability": "foreign_connection_reachability",
@@ -5928,6 +5972,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ImportFileFormatLiteral": "import_file_format",
     "ImportSamlMetadataRequest": "import_saml_metadata_request",
     "ImportSamlMetadataRequestParam": "import_saml_metadata_request",
+    "ImportStyle": "import_style",
+    "ImportStyleParam": "import_style",
     "ImportedColumn": "imported_column",
     "InUseVersion": "in_use_version",
     "InboundEmailDestinationConfig": "inbound_email_destination_config",
@@ -6004,6 +6050,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "InventoryCounts": "inventory_counts",
     "InventoryFilter": "inventory_filter",
     "InventoryFilterLiteral": "inventory_filter",
+    "InventoryKind": "inventory_kind",
+    "InventoryKindLiteral": "inventory_kind",
+    "InventoryStatus": "inventory_status",
+    "InventoryStatusLiteral": "inventory_status",
     "InvestigationConfidence": "investigation_confidence",
     "InvestigationConfidenceLiteral": "investigation_confidence",
     "InvestigationResourceKind": "investigation_resource_kind",
@@ -6062,6 +6112,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "KeepProposalRequestParam": "keep_proposal_request",
     "KeptEdit": "kept_edit",
     "KeptEditParam": "kept_edit",
+    "KindCount": "kind_count",
     "KpiThreshold": "kpi_threshold",
     "KpiThresholdParam": "kpi_threshold",
     "Label": "label",
@@ -6148,6 +6199,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "LogStreamLiteral": "log_stream",
     "LogView": "log_view",
     "LogViewParam": "log_view",
+    "LogoMediaType": "logo_media_type",
+    "LogoMediaTypeLiteral": "logo_media_type",
     "LogsInclude": "logs_include",
     "LogsIncludeLiteral": "logs_include",
     "LogsPartsDto": "logs_parts_dto",
@@ -6183,6 +6236,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManifestResult": "manifest_result",
     "ManifestsAppliedLog": "manifests_applied_log",
     "MapBadge": "map_badge",
+    "MappedToken": "mapped_token",
     "MaskedCount": "masked_count",
     "MatchedFinding": "matched_finding",
     "MatchingTag": "matching_tag",
@@ -6397,10 +6451,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OrgFeatureLiteral": "org_feature",
     "OrgFeatureState": "org_feature_state",
     "OrgFeaturesResponse": "org_features_response",
+    "OrgHomeResponse": "org_home_response",
     "OrgPosture": "org_posture",
     "OrgRef": "org_ref",
     "OrgRescanRequestBody": "org_rescan_request_body",
     "OrgRescanRequestBodyParam": "org_rescan_request_body",
+    "OrgResourcesResponse": "org_resources_response",
     "OrgSecurityPoliciesResponse": "org_security_policies_response",
     "OrgSecurityPolicyState": "org_security_policy_state",
     "OrgSecuritySettingsResponse": "org_security_settings_response",
@@ -6414,7 +6470,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OrganizationCreateParam": "organization_create",
     "OrganizationDomain": "organization_domain",
     "OrganizationInvitation": "organization_invitation",
-    "OrganizationOverviewResponse": "organization_overview_response",
     "OrganizationPolicies": "organization_policies",
     "OrganizationPoliciesParam": "organization_policies",
     "OrganizationPolicy": "organization_policy",
@@ -6669,6 +6724,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ProductRole": "product_role",
     "ProductRoleLiteral": "product_role",
     "ProductSpec": "product_spec",
+    "ProductStyle": "product_style",
     "ProductSummary": "product_summary",
     "ProductView": "product_view",
     "ProgressEvent": "progress_event",
@@ -6695,6 +6751,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PublicSignupPageCopy": "public_signup_page_copy",
     "PublicSignupPageSettings": "public_signup_page_settings",
     "PublicSignupSizeOption": "public_signup_size_option",
+    "PublishStyle": "publish_style",
+    "PublishStyleParam": "publish_style",
     "PurgeLogInvestigationsResponse": "purge_log_investigations_response",
     "Purpose": "purpose",
     "PutArgocdConnectionRequest": "put_argocd_connection_request",
@@ -6734,6 +6792,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ReadinessItem": "readiness_item",
     "ReasoningKind": "reasoning_kind",
     "ReasoningKindLiteral": "reasoning_kind",
+    "RecentItem": "recent_item",
     "RedTeamActivityEventResponse": "red_team_activity_event_response",
     "RedTeamCodeHandoffResponse": "red_team_code_handoff_response",
     "RedTeamCondition": "red_team_condition",
@@ -6907,6 +6966,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ResourceDenialCount": "resource_denial_count",
     "ResourceFact": "resource_fact",
     "ResourceFamily": "resource_family",
+    "ResourceItem": "resource_item",
     "ResourceKind": "resource_kind",
     "ResourceKindLiteral": "resource_kind",
     "ResourceKindView": "resource_kind_view",
@@ -6916,10 +6976,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ResourceMode": "resource_mode",
     "ResourceModeLiteral": "resource_mode",
     "ResourceOrigin": "resource_origin",
-    "ResourceOverviewResponse": "resource_overview_response",
     "ResourceRef": "resource_ref",
     "ResourceRequirementsSpec": "resource_requirements_spec",
     "ResourceRequirementsSpecParam": "resource_requirements_spec",
+    "ResourceSort": "resource_sort",
+    "ResourceSortLiteral": "resource_sort",
     "ResourceSource": "resource_source",
     "ResourceSourceLiteral": "resource_source",
     "ResourceSpec": "resource_spec",
@@ -7041,6 +7102,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SamlSettingsParam": "saml_settings",
     "SaveProductDraftRequest": "save_product_draft_request",
     "SaveProductDraftRequestParam": "save_product_draft_request",
+    "SaveStyleDraft": "save_style_draft",
+    "SaveStyleDraftParam": "save_style_draft",
     "SavedProductDraft": "saved_product_draft",
     "SavedQueriesPage": "saved_queries_page",
     "SavedQuery": "saved_query",
@@ -7206,6 +7269,10 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetServiceAccountAttributesRequestParam": "set_service_account_attributes_request",
     "SetServiceAccountSponsorRequest": "set_service_account_sponsor_request",
     "SetServiceAccountSponsorRequestParam": "set_service_account_sponsor_request",
+    "SetStyleEditors": "set_style_editors",
+    "SetStyleEditorsParam": "set_style_editors",
+    "SetStyleLogo": "set_style_logo",
+    "SetStyleLogoParam": "set_style_logo",
     "SetThresholdsBody": "set_thresholds_body",
     "SetThresholdsBodyParam": "set_thresholds_body",
     "SetUserAttributesRequest": "set_user_attributes_request",
@@ -7335,6 +7402,22 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "StorageLimits": "storage_limits",
     "StorageZoneView": "storage_zone_view",
     "StoredValidationError": "stored_validation_error",
+    "StyleApplied": "style_applied",
+    "StyleApplyRef": "style_apply_ref",
+    "StyleDefaults": "style_defaults",
+    "StyleDraft": "style_draft",
+    "StyleEditors": "style_editors",
+    "StyleFont": "style_font",
+    "StyleFontLiteral": "style_font",
+    "StyleHistoryEntry": "style_history_entry",
+    "StyleImport": "style_import",
+    "StyleLogoView": "style_logo_view",
+    "StyleToken": "style_token",
+    "StyleTokenLiteral": "style_token",
+    "StyleValues": "style_values",
+    "StyleValuesParam": "style_values",
+    "StyleVersion": "style_version",
+    "StyleVersionSummary": "style_version_summary",
     "SuggestedFix": "suggested_fix",
     "SupportTicketEventResponse": "support_ticket_event_response",
     "SupportTicketMessageResponse": "support_ticket_message_response",
@@ -8056,6 +8139,8 @@ __all__ = [
     "ApplyOntologyProposalRequestParam",
     "ApplyState",
     "ApplyStateLiteral",
+    "ApplyStyle",
+    "ApplyStyleParam",
     "ApplyView",
     "Approvable",
     "ApprovalCommentView",
@@ -8218,6 +8303,7 @@ __all__ = [
     "AttachVirtualMachineDiskRequestBodyParam",
     "AttemptStatus",
     "AttemptStatusLiteral",
+    "AttentionItem",
     "AuditActor",
     "AuditActorKind",
     "AuditActorKindLiteral",
@@ -8472,6 +8558,7 @@ __all__ = [
     "CatalogResponse",
     "CatalogSettings",
     "CatalogSettingsParam",
+    "CatalogStyle",
     "CatalogueMode",
     "CatalogueModeLiteral",
     "CephZoneResponse",
@@ -8689,6 +8776,9 @@ __all__ = [
     "ContainerRow",
     "ContextProviderResponse",
     "ContextualRestrictionResponse",
+    "ContrastPair",
+    "ContrastReport",
+    "ContrastResult",
     "CopilotGenerateRequest",
     "CopilotGenerateRequestParam",
     "CopilotGenerateResponse",
@@ -9249,6 +9339,7 @@ __all__ = [
     "EnvVarInput",
     "EnvVarInputParam",
     "EnvVarSpecResponse",
+    "Environment",
     "EnvironmentClassification",
     "EnvironmentClassificationLiteral",
     "EnvironmentClassifiedLog",
@@ -9377,6 +9468,7 @@ __all__ = [
     "FlowVerdictLiteral",
     "FollowUpLogInvestigationRequest",
     "FollowUpLogInvestigationRequestParam",
+    "FontOption",
     "ForeignAirflowConnectionResponse",
     "ForeignAirflowConnectionsResponse",
     "ForeignConnectionReachability",
@@ -9559,6 +9651,8 @@ __all__ = [
     "ImportFileFormatLiteral",
     "ImportSamlMetadataRequest",
     "ImportSamlMetadataRequestParam",
+    "ImportStyle",
+    "ImportStyleParam",
     "ImportedColumn",
     "InUseVersion",
     "InboundEmailDestinationConfig",
@@ -9635,6 +9729,10 @@ __all__ = [
     "InventoryCounts",
     "InventoryFilter",
     "InventoryFilterLiteral",
+    "InventoryKind",
+    "InventoryKindLiteral",
+    "InventoryStatus",
+    "InventoryStatusLiteral",
     "InvestigationConfidence",
     "InvestigationConfidenceLiteral",
     "InvestigationResourceKind",
@@ -9693,6 +9791,7 @@ __all__ = [
     "KeepProposalRequestParam",
     "KeptEdit",
     "KeptEditParam",
+    "KindCount",
     "KpiThreshold",
     "KpiThresholdParam",
     "Label",
@@ -9779,6 +9878,8 @@ __all__ = [
     "LogStreamLiteral",
     "LogView",
     "LogViewParam",
+    "LogoMediaType",
+    "LogoMediaTypeLiteral",
     "LogsInclude",
     "LogsIncludeLiteral",
     "LogsPartsDto",
@@ -9814,6 +9915,7 @@ __all__ = [
     "ManifestResult",
     "ManifestsAppliedLog",
     "MapBadge",
+    "MappedToken",
     "MaskedCount",
     "MatchedFinding",
     "MatchingTag",
@@ -10028,10 +10130,12 @@ __all__ = [
     "OrgFeatureLiteral",
     "OrgFeatureState",
     "OrgFeaturesResponse",
+    "OrgHomeResponse",
     "OrgPosture",
     "OrgRef",
     "OrgRescanRequestBody",
     "OrgRescanRequestBodyParam",
+    "OrgResourcesResponse",
     "OrgSecurityPoliciesResponse",
     "OrgSecurityPolicyState",
     "OrgSecuritySettingsResponse",
@@ -10045,7 +10149,6 @@ __all__ = [
     "OrganizationCreateParam",
     "OrganizationDomain",
     "OrganizationInvitation",
-    "OrganizationOverviewResponse",
     "OrganizationPolicies",
     "OrganizationPoliciesParam",
     "OrganizationPolicy",
@@ -10300,6 +10403,7 @@ __all__ = [
     "ProductRole",
     "ProductRoleLiteral",
     "ProductSpec",
+    "ProductStyle",
     "ProductSummary",
     "ProductView",
     "ProgressEvent",
@@ -10326,6 +10430,8 @@ __all__ = [
     "PublicSignupPageCopy",
     "PublicSignupPageSettings",
     "PublicSignupSizeOption",
+    "PublishStyle",
+    "PublishStyleParam",
     "PurgeLogInvestigationsResponse",
     "Purpose",
     "PutArgocdConnectionRequest",
@@ -10365,6 +10471,7 @@ __all__ = [
     "ReadinessItem",
     "ReasoningKind",
     "ReasoningKindLiteral",
+    "RecentItem",
     "RedTeamActivityEventResponse",
     "RedTeamCodeHandoffResponse",
     "RedTeamCondition",
@@ -10538,6 +10645,7 @@ __all__ = [
     "ResourceDenialCount",
     "ResourceFact",
     "ResourceFamily",
+    "ResourceItem",
     "ResourceKind",
     "ResourceKindLiteral",
     "ResourceKindView",
@@ -10547,10 +10655,11 @@ __all__ = [
     "ResourceMode",
     "ResourceModeLiteral",
     "ResourceOrigin",
-    "ResourceOverviewResponse",
     "ResourceRef",
     "ResourceRequirementsSpec",
     "ResourceRequirementsSpecParam",
+    "ResourceSort",
+    "ResourceSortLiteral",
     "ResourceSource",
     "ResourceSourceLiteral",
     "ResourceSpec",
@@ -10672,6 +10781,8 @@ __all__ = [
     "SamlSettingsParam",
     "SaveProductDraftRequest",
     "SaveProductDraftRequestParam",
+    "SaveStyleDraft",
+    "SaveStyleDraftParam",
     "SavedProductDraft",
     "SavedQueriesPage",
     "SavedQuery",
@@ -10837,6 +10948,10 @@ __all__ = [
     "SetServiceAccountAttributesRequestParam",
     "SetServiceAccountSponsorRequest",
     "SetServiceAccountSponsorRequestParam",
+    "SetStyleEditors",
+    "SetStyleEditorsParam",
+    "SetStyleLogo",
+    "SetStyleLogoParam",
     "SetThresholdsBody",
     "SetThresholdsBodyParam",
     "SetUserAttributesRequest",
@@ -10966,6 +11081,22 @@ __all__ = [
     "StorageLimits",
     "StorageZoneView",
     "StoredValidationError",
+    "StyleApplied",
+    "StyleApplyRef",
+    "StyleDefaults",
+    "StyleDraft",
+    "StyleEditors",
+    "StyleFont",
+    "StyleFontLiteral",
+    "StyleHistoryEntry",
+    "StyleImport",
+    "StyleLogoView",
+    "StyleToken",
+    "StyleTokenLiteral",
+    "StyleValues",
+    "StyleValuesParam",
+    "StyleVersion",
+    "StyleVersionSummary",
     "SuggestedFix",
     "SupportTicketEventResponse",
     "SupportTicketMessageResponse",
