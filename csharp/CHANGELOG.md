@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.21.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.20.0...csharp/v0.21.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#76](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/76))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `ai_agents` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `app_instances` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `catalogs` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `container_apps` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `dashboards` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `databases` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `dev_workstations` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `key_value_caches` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `message_queues` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `model_servings` from the response with the `200` status
+* **api:** 5 more breaking changes
+
+### Features
+
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `ai_agents` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `app_instances` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `catalogs` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `container_apps` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `dashboards` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `databases` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `dev_workstations` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `key_value_caches` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `message_queues` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** `GET /api/v1/organizations/{organization_id}/overview`: removed the required property `model_servings` from the response with the `200` status ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** 5 more breaking changes ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** add `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/logo`, `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/versions/{version}`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/products/{product_id}/style`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/yggdrasil/style/export` and 10 more ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** update `GET /api/v1/organizations/{organization_id}/overview` and 3 more ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#76](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/76)) ([ae32fdc](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/ae32fdc545c34cfb987c6a1d427220137a27bf3c))
+
 ## [0.20.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/csharp/v0.19.0...csharp/v0.20.0) (2026-12-15)
 
 
