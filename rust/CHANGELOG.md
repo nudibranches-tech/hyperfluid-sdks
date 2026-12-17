@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.18.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.17.0...rust/v0.18.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#78](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/78))
+* **api:** `GET /api/v1/audit-logs`: added `subschema #68, subschema #69` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/bluewarp_allowed` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/bluewarp_available` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/default` from the response with the `200` status
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/rdp_allowed` from the response with the `200` status
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema #68, subschema #69` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema #68, subschema #69` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions`: api path removed without deprecation
+* **api:** `PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits`: api path removed without deprecation
+* **api:** `PUT /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport`: api path removed without deprecation
+
+### Features
+
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#68](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/68), subschema [#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)` to the `data/items/event` response property `oneOf` list for the response status `200` ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/bluewarp_allowed` from the response with the `200` status ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/bluewarp_available` from the response with the `200` status ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/default` from the response with the `200` status ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`: removed the required property `items/items/transport/rdp_allowed` from the response with the `200` status ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log/live`: added `subschema [#68](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/68), subschema [#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)` to the `data/items/event` response property `oneOf` list for the response status `200` ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `GET /api/v1/orgs/{organization_id}/audit-log`: added `subschema [#68](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/68), subschema [#69](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/69)` to the `data/items/event` response property `oneOf` list for the response status `200` ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions`: api path removed without deprecation ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits`: api path removed without deprecation ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** `PUT /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport`: api path removed without deprecation ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** add `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs`, `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config`, `PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}`, `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh` ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** update `GET /api/v1/audit-logs`, `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd`, `GET /api/v1/organizations/{organization_id}/api-keys`, `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-desktops`, `GET /api/v1/organizations/{organization_id}/sapience/budgets` and 13 more ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#78](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/78)) ([05fe9ca](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/05fe9ca27805283baabcd31587b2771b13f9b245))
+
 ## [0.17.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.16.0...rust/v0.17.0) (2026-12-16)
 
 
