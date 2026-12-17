@@ -89,6 +89,23 @@ func (a *Airflows) UpdateCrd(ctx context.Context, organizationID uuid.UUID, inst
 	return a.client.execute(ctx, req, nil)
 }
 
+// RefreshDags sends POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh.
+func (a *Airflows) RefreshDags(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) (*RefreshAirflowDagsResponse, error) {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out RefreshAirflowDagsResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListLogs sends GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs and streams its events.
 func (a *Airflows) ListLogs(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, options *AirflowsListLogsOptions, opts ...RequestOption) (*EventStream, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/logs", opts)

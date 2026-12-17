@@ -38,8 +38,8 @@ func (a *VirtualDesktops) List(ctx context.Context, organizationID uuid.UUID, ha
 //
 // Opens a Bluewarp session on the caller's own desktop.
 //
-// Every check runs first, in the RDP mint's order with the transport steps
-// (build contract 1.9). The session is written and its `Authorized` audit
+// Every check runs first, in ADR-0078's order with the Bluewarp steps
+// (build contract 1.9, ADR-0097). The session is written and its `Authorized` audit
 // row acknowledged, the relay ticket registered, and only then the
 // 60-second token signed. The token is bound to the key whose thumbprint the
 // body names and is verified by the desktop's host; there is no username and
@@ -90,58 +90,4 @@ func (a *VirtualDesktops) RenewOrganizationVirtualMachineBluewarpSession(ctx con
 		return nil, err
 	}
 	return &out, nil
-}
-
-// CreateOrganizationVirtualMachineDesktopSession sends POST /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions.
-//
-// Opens a session on the caller's own desktop.
-//
-// Every check runs first (README 1.8). The session is written and its
-// `Authorized` audit row acknowledged before the 60-second token is signed;
-// the response carries the one-session guest password and is never cached.
-func (a *VirtualDesktops) CreateOrganizationVirtualMachineDesktopSession(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) (*OpenVirtualDesktopSessionResponse, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"429": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-		"503": errorSchema[APIErrorBody],
-	}
-	var out OpenVirtualDesktopSessionResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateOrganizationVirtualMachineDesktopTransport sends PUT /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport.
-//
-// Sets or removes a desktop's transport override.
-//
-// The desktop's owner, or anyone holding `virtual_machine:desktop_break_glass`
-// on it with a `reason`. The override must name a transport the rules allow;
-// `null` removes it. Audited (`virtual_desktop_transport`) before the write.
-// A running desktop is restarted by the operator to apply it: the same
-// conditional write sets a fresh `spec.restartRequest` (the caller does not
-// restart it). A stopped desktop moves at its next start; meanwhile the
-// change is reported as `pending`.
-func (a *VirtualDesktops) UpdateOrganizationVirtualMachineDesktopTransport(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, setVirtualDesktopTransportBody SetVirtualDesktopTransportBody, opts ...RequestOption) error {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"422": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-		"503": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(setVirtualDesktopTransportBody)
-	return a.client.execute(ctx, req, nil)
 }

@@ -19,6 +19,8 @@ pub struct SelfLimit {
 
     pub model: Option<String>,
 
+    pub principal_id: Option<uuid::Uuid>,
+
     pub scope: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -40,6 +42,7 @@ impl SelfLimit {
             harbor_id: None,
             limit_tokens,
             model: None,
+            principal_id: None,
             scope: scope.into(),
             extra: serde_json::Map::new(),
         }
@@ -55,7 +58,8 @@ impl crate::models::codec::Decode for SelfLimit {
         let field_3 = fields.optional("harbor_id")?;
         let field_4 = fields.required("limit_tokens")?;
         let field_5 = fields.optional("model")?;
-        let field_6 = fields.required("scope")?;
+        let field_6 = fields.optional("principal_id")?;
+        let field_7 = fields.required("scope")?;
         let rest = fields.rest()?;
         Ok(Self {
             api_key_id: field_0,
@@ -64,7 +68,8 @@ impl crate::models::codec::Decode for SelfLimit {
             harbor_id: field_3,
             limit_tokens: field_4,
             model: field_5,
-            scope: field_6,
+            principal_id: field_6,
+            scope: field_7,
             extra: rest,
         })
     }
@@ -81,6 +86,7 @@ impl crate::models::codec::Encode for SelfLimit {
         crate::models::codec::put_some(out, "harbor_id", &self.harbor_id)?;
         out.put("limit_tokens", &self.limit_tokens)?;
         crate::models::codec::put_some(out, "model", &self.model)?;
+        crate::models::codec::put_some(out, "principal_id", &self.principal_id)?;
         out.put("scope", &self.scope)?;
         crate::models::codec::flatten(out, &self.extra)
     }

@@ -17,6 +17,10 @@ import {
   PipelineDetailResponseSerializer,
 } from "../models/pipelineDetailResponse.js";
 import {
+  type PipelineEditableConfig,
+  PipelineEditableConfigSerializer,
+} from "../models/pipelineEditableConfig.js";
+import {
   type PipelineResponseData,
   PipelineResponseDataSerializer,
 } from "../models/pipelineResponseData.js";
@@ -301,10 +305,33 @@ export class Pipelines {
   }
 
   /**
-   * Update a SharePoint or GDrive connector's settings - site/library/folder,
-   * service-account/tenant credential, destination bucket/prefix, schedule -
-   * without recreating the pipeline. See `UpdatePipelineConfigRequest`'s own
-   * doc comment for what stays fixed (name, harbor, extraction) and why.
+   * The settings of a pipeline as its edit form reads them, rebuilt from its
+   * stored definition. A key stored inline is never returned: its field is
+   * listed in `literal_credentials`, and an edit leaving it blank keeps it.
+   */
+  public retrieveConfig(
+    organizationId: string,
+    pipelineId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<PipelineEditableConfig> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      PipelineEditableConfigSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * Update a pipeline's settings without recreating it: every setting it was
+   * created with, or only its schedule. See `UpdatePipelineConfigRequest`'s own
+   * doc comment for what stays fixed (name, environment, schedule kind).
    */
   public updateConfig(
     organizationId: string,

@@ -3,8 +3,8 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// How a desktop is reached. One per desktop per boot: the other stack is
-/// installed and masked, and its network path is closed (C-BW-MODE-1).
+/// How a desktop is reached, or was: a new start is always Bluewarp
+/// (ADR-0097).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum DesktopTransport {

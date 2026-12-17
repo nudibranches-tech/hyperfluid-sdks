@@ -59,7 +59,7 @@ class ApiKeysTest {
     }
 
     @Test
-    void updateRateLimits() throws Exception {
+    void update() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
                         200,
@@ -67,14 +67,15 @@ class ApiKeysTest {
                         "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"created_by\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"key_prefix\":\"sample\",\"name\":\"sample\",\"scopes\":[\"sample\"]}");
         mock.client
                 .apiKeys()
-                .updateRateLimits(
+                .update(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
-                                cloud.hyperfluid.models.SetApiKeyRateLimitsRequest.class, "{}"));
+                                cloud.hyperfluid.models.UpdateApiKeyRequest.class, "{}"));
         assertEquals(
                 List.of(
-                        "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6/rate-limits"),
+                        "PATCH"
+                            + " /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                 mock.requests);
     }
 }

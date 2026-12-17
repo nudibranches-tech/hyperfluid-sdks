@@ -28,11 +28,14 @@ pub struct ScopeBudget {
     /// What the organization set on this target, when it did.
     pub organization_limit_tokens: Option<i64>,
 
+    /// The `users.id` or `service_accounts.id` of a principal budget.
+    pub principal_id: Option<uuid::Uuid>,
+
     /// What is left of the limit, zero at the earliest. Absent without a limit.
     pub remaining_tokens: Option<i64>,
 
-    /// `api_key` | `environment_model` | `environment` | `model` |
-    /// `organization` | `contract`.
+    /// `api_key` | `user` | `service_account` | `environment_model` |
+    /// `environment` | `model` | `organization` | `contract`.
     pub scope: String,
 
     /// Tokens actually consumed in this window.
@@ -64,6 +67,7 @@ impl ScopeBudget {
             limit_tokens: None,
             model: None,
             organization_limit_tokens: None,
+            principal_id: None,
             remaining_tokens: None,
             scope: scope.into(),
             used_consumed,
@@ -84,10 +88,11 @@ impl crate::models::codec::Decode for ScopeBudget {
         let field_5 = fields.optional("limit_tokens")?;
         let field_6 = fields.optional("model")?;
         let field_7 = fields.optional("organization_limit_tokens")?;
-        let field_8 = fields.optional("remaining_tokens")?;
-        let field_9 = fields.required("scope")?;
-        let field_10 = fields.required("used_consumed")?;
-        let field_11 = fields.required("used_counted")?;
+        let field_8 = fields.optional("principal_id")?;
+        let field_9 = fields.optional("remaining_tokens")?;
+        let field_10 = fields.required("scope")?;
+        let field_11 = fields.required("used_consumed")?;
+        let field_12 = fields.required("used_counted")?;
         let rest = fields.rest()?;
         Ok(Self {
             api_key_id: field_0,
@@ -98,10 +103,11 @@ impl crate::models::codec::Decode for ScopeBudget {
             limit_tokens: field_5,
             model: field_6,
             organization_limit_tokens: field_7,
-            remaining_tokens: field_8,
-            scope: field_9,
-            used_consumed: field_10,
-            used_counted: field_11,
+            principal_id: field_8,
+            remaining_tokens: field_9,
+            scope: field_10,
+            used_consumed: field_11,
+            used_counted: field_12,
             extra: rest,
         })
     }
@@ -124,6 +130,7 @@ impl crate::models::codec::Encode for ScopeBudget {
             "organization_limit_tokens",
             &self.organization_limit_tokens,
         )?;
+        crate::models::codec::put_some(out, "principal_id", &self.principal_id)?;
         crate::models::codec::put_some(out, "remaining_tokens", &self.remaining_tokens)?;
         out.put("scope", &self.scope)?;
         out.put("used_consumed", &self.used_consumed)?;

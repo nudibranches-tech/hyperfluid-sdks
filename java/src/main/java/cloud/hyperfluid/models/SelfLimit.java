@@ -54,6 +54,10 @@ public final class SelfLimit {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> model = JsonField.missing();
 
+    @JsonProperty("principal_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> principalId = JsonField.missing();
+
     @JsonProperty("scope")
     private String scope;
 
@@ -68,6 +72,7 @@ public final class SelfLimit {
         this.harborId = builder.harborId;
         this.limitTokens = builder.limitTokens;
         this.model = builder.model;
+        this.principalId = builder.principalId;
         this.scope = builder.scope;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -94,6 +99,7 @@ public final class SelfLimit {
         builder.harborId = harborId;
         builder.limitTokens = limitTokens;
         builder.model = model;
+        builder.principalId = principalId;
         builder.scope = scope;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -155,6 +161,15 @@ public final class SelfLimit {
     }
 
     /**
+     * The {@code principal_id} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> principalId() {
+        return principalId.asOptional();
+    }
+
+    /**
      * The {@code scope} property.
      *
      * @return the value, never null
@@ -197,6 +212,7 @@ public final class SelfLimit {
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(limitTokens, that.limitTokens)
                 && Objects.equals(model, that.model)
+                && Objects.equals(principalId, that.principalId)
                 && Objects.equals(scope, that.scope)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -210,6 +226,7 @@ public final class SelfLimit {
                 harborId,
                 limitTokens,
                 model,
+                principalId,
                 scope,
                 additionalProperties);
     }
@@ -229,6 +246,8 @@ public final class SelfLimit {
                 + limitTokens
                 + ", model="
                 + model
+                + ", principalId="
+                + principalId
                 + ", scope="
                 + scope
                 + ", additionalProperties="
@@ -244,6 +263,7 @@ public final class SelfLimit {
         private JsonField<UUID> harborId = JsonField.missing();
         private Long limitTokens;
         private JsonField<String> model = JsonField.missing();
+        private JsonField<UUID> principalId = JsonField.missing();
         private String scope;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -313,6 +333,17 @@ public final class SelfLimit {
          */
         public Builder model(String model) {
             this.model = JsonField.ofNullable(model);
+            return this;
+        }
+
+        /**
+         * The {@code principal_id} property.
+         *
+         * @param principalId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder principalId(UUID principalId) {
+            this.principalId = JsonField.ofNullable(principalId);
             return this;
         }
 

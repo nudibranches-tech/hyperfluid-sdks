@@ -19,8 +19,8 @@ class ScopeBudget(BaseModel):
     budget_window: BudgetWindow
 
     scope: str
-    """`api_key` | `environment_model` | `environment` | `model` |
-    `organization` | `contract`."""
+    """`api_key` | `user` | `service_account` | `environment_model` |
+    `environment` | `model` | `organization` | `contract`."""
 
     used_consumed: int
     """Tokens actually consumed in this window."""
@@ -49,6 +49,9 @@ class ScopeBudget(BaseModel):
 
     organization_limit_tokens: int | None = None
     """What the organization set on this target, when it did."""
+
+    principal_id: UUID | None = None
+    """The `users.id` or `service_accounts.id` of a principal budget."""
 
     remaining_tokens: int | None = None
     """What is left of the limit, zero at the earliest. Absent without a limit."""

@@ -42,6 +42,10 @@ type APIKeyResponse struct {
 	// RFC 3339 timestamp.
 	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
 
+	// The platform minted this key and finds it again by its name (a
+	// workstation's, an agent's, a pipeline's...): the name cannot be changed.
+	Managed *bool `json:"managed,omitempty"`
+
 	// This organization's own ceilings for this key (ADR-0040), editable here.
 	MaxLlmRpm *int32 `json:"max_llm_rpm,omitempty"`
 
@@ -60,6 +64,10 @@ type APIKeyResponse struct {
 	// member of the organization holds that subject or has a name, and on
 	// every other response.
 	OwnerName *string `json:"owner_name,omitempty"`
+
+	// A personal key acts for its creator: its traffic also counts against
+	// their user token budget. An organization key is limited on its own.
+	Personal *bool `json:"personal,omitempty"`
 
 	// The platform admin's cap on this key. Read-only for the tenant, and
 	// shown rather than hidden: a key silently capped below what its owner
@@ -88,7 +96,7 @@ func (v *APIKeyResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "created_by", "default_lane", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "harbor_id", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "owner_name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes", "slot_tokens")
+	v.ExtraFields = extraFields(fields, "created_at", "created_by", "default_lane", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "harbor_id", "id", "key_prefix", "last_used_at", "managed", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "owner_name", "personal", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes", "slot_tokens")
 	return nil
 }
 

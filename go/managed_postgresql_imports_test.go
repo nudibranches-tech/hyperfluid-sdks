@@ -27,6 +27,12 @@ func TestManagedPostgresqlImports_DeleteCrd(t *testing.T) {
 	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresql-imports/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
 
+func TestManagedPostgresqlImports_ListLogs(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"containers":[{"container":"sample","lines":["sample"]}]}`)
+	call(t, client.ManagedPostgresqlImports().ListLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresql-imports/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs")
+}
+
 func TestManagedPostgresqlImports_ListOrganizationManagedPostgresqlImports(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"data":[{"bucket_name":"sample","compression":"gzip","created_at":"2024-03-15T10:30:45.123+02:00","db_username":"sample","file_name":"sample","format":"plain","harbor_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","managed_postgresql_id":"00000000-0000-0000-0000-000000000000","name":"sample","object_key":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","phase":"Deleting","size_bytes":-9007199254740993,"slug":"sample","updated_at":"2024-03-15T10:30:45.123+02:00"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}`)
 	call(t, client.ManagedPostgresqlImports().ListOrganizationManagedPostgresqlImports, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)

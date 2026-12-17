@@ -154,6 +154,26 @@ impl Airflows {
         .empty(&self.cfg)
     }
 
+    /// `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn refresh_dags(
+        &self,
+        organization_id: uuid::Uuid,
+        instance_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::RefreshAirflowDagsResponse> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs`, as an event stream.
     ///
     /// # Errors

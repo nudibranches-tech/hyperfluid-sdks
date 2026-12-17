@@ -4,6 +4,36 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
+/// Query and header parameters of [`ManagedPostgresqlImports::list_logs`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct ManagedPostgresqlImportsListLogsOptions {
+    /// Number of trailing lines to return per container (default 500, at most 5000).
+    pub tail_lines: Option<i64>,
+}
+
+impl ManagedPostgresqlImportsListLogsOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { tail_lines: None }
+    }
+
+    /// Sets the `tail_lines` query parameter.
+    #[must_use]
+    pub fn tail_lines(mut self, tail_lines: impl Into<i64>) -> Self {
+        self.tail_lines = Some(tail_lines.into());
+        self
+    }
+
+    /// Sets the `tail_lines` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tail_lines(mut self, tail_lines: Option<i64>) -> Self {
+        self.tail_lines = tail_lines;
+        self
+    }
+}
+
 /// Query and header parameters of [`ManagedPostgresqlImports::list_organization_managed_postgresql_imports`].
 #[derive(Clone, Debug, Default)]
 #[non_exhaustive]
@@ -209,6 +239,31 @@ impl ManagedPostgresqlImports {
         .with_styled_path_param("import_id", import_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn list_logs(
+        &self,
+        organization_id: uuid::Uuid,
+        import_id: uuid::Uuid,
+        options: impl Into<Option<ManagedPostgresqlImportsListLogsOptions>>,
+    ) -> crate::api::Call<crate::models::ManagedPostgresqlImportLogsResponse> {
+        let ManagedPostgresqlImportsListLogsOptions { tail_lines } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("import_id", import_id, "simple", false)
+        .with_optional_query_param("tail_lines", tail_lines)
+        .with_options(&self.options)
+        .json(&self.cfg)
     }
 
     fn list_organization_managed_postgresql_imports_request(

@@ -32,8 +32,6 @@ class SecurityPolicy(StrEnum):
     VIRTUAL_DESKTOPS_CLIPBOARD = "virtual_desktops_clipboard"
     VIRTUAL_DESKTOPS_FILE_TRANSFER = "virtual_desktops_file_transfer"
     VIRTUAL_DESKTOPS_RECORDING_REQUIRED = "virtual_desktops_recording_required"
-    VIRTUAL_DESKTOPS_BLUEWARP = "virtual_desktops_bluewarp"
-    VIRTUAL_DESKTOPS_RDP_FALLBACK = "virtual_desktops_rdp_fallback"
     RED_TEAM_MAX_PROFILE = "red_team_max_profile"
     RED_TEAM_BRANCH_RUNS = "red_team_branch_runs"
     RED_TEAM_SCHEDULED_RUNS = "red_team_scheduled_runs"
@@ -83,8 +81,6 @@ SecurityPolicyLiteral: t.TypeAlias = t.Literal[
     "virtual_desktops_clipboard",
     "virtual_desktops_file_transfer",
     "virtual_desktops_recording_required",
-    "virtual_desktops_bluewarp",
-    "virtual_desktops_rdp_fallback",
     "red_team_max_profile",
     "red_team_branch_runs",
     "red_team_scheduled_runs",

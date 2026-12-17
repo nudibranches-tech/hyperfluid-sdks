@@ -14,6 +14,7 @@ if t.TYPE_CHECKING:
 @dataclasses.dataclass(kw_only=True)
 class VirtualDesktopTransportLog(BaseModel):
     """Audit payload for a change of a desktop's transport override (ADR-0094).
+    Read only since ADR-0097: nothing writes it any more.
     `None` on either side is "follow the default"."""
 
     _JSON_KEYS: t.ClassVar[t.Mapping[str, str]] = {

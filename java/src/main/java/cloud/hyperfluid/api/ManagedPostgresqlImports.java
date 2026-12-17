@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.AbortManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.CompleteManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.CreateManagedPostgresqlImportCrdRequestBody;
 import cloud.hyperfluid.models.ManagedPostgresqlImportCrdResponse;
+import cloud.hyperfluid.models.ManagedPostgresqlImportLogsResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlImportResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlImportSort;
 import cloud.hyperfluid.models.ManagedPostgresqlImportsPage;
@@ -211,6 +212,111 @@ public final class ManagedPostgresqlImports {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returningNothing();
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @return the response body
+     */
+    public ManagedPostgresqlImportLogsResponse listLogs(
+            final UUID organizationId, final UUID importId) {
+        return listLogs(
+                organizationId,
+                importId,
+                ManagedPostgresqlImportsListLogsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public ManagedPostgresqlImportLogsResponse listLogs(
+            final UUID organizationId,
+            final UUID importId,
+            final ManagedPostgresqlImportsListLogsOptions options) {
+        return listLogs(organizationId, importId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ManagedPostgresqlImportLogsResponse listLogs(
+            final UUID organizationId, final UUID importId, final RequestOptions requestOptions) {
+        return listLogs(
+                organizationId,
+                importId,
+                ManagedPostgresqlImportsListLogsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ManagedPostgresqlImportLogsResponse listLogs(
+            final UUID organizationId,
+            final UUID importId,
+            final ManagedPostgresqlImportsListLogsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListLogs(organizationId, importId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ManagedPostgresqlImportLogsResponse> exchangeListLogs(
+            final UUID organizationId,
+            final UUID importId,
+            final ManagedPostgresqlImportsListLogsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(importId, "import_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("managed-postgresql-imports")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "import_id",
+                                        Utils.encodePathParam(
+                                                "import_id", importId, "simple", false)))
+                        .addPathSegments("logs");
+        Long value1 = options.tailLines().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("tail_lines", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(ManagedPostgresqlImportLogsResponse.class);
     }
 
     /**
@@ -929,6 +1035,79 @@ public final class ManagedPostgresqlImports {
                 final RequestOptions requestOptions) {
             return ManagedPostgresqlImports.this
                     .exchangeDeleteCrd(organizationId, importId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ManagedPostgresqlImportLogsResponse> listLogs(
+                final UUID organizationId, final UUID importId) {
+            return listLogs(
+                    organizationId,
+                    importId,
+                    ManagedPostgresqlImportsListLogsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<ManagedPostgresqlImportLogsResponse> listLogs(
+                final UUID organizationId,
+                final UUID importId,
+                final ManagedPostgresqlImportsListLogsOptions options) {
+            return listLogs(organizationId, importId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ManagedPostgresqlImportLogsResponse> listLogs(
+                final UUID organizationId,
+                final UUID importId,
+                final RequestOptions requestOptions) {
+            return listLogs(
+                    organizationId,
+                    importId,
+                    ManagedPostgresqlImportsListLogsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ManagedPostgresqlImportLogsResponse> listLogs(
+                final UUID organizationId,
+                final UUID importId,
+                final ManagedPostgresqlImportsListLogsOptions options,
+                final RequestOptions requestOptions) {
+            return ManagedPostgresqlImports.this
+                    .exchangeListLogs(organizationId, importId, options, requestOptions)
                     .sendRaw();
         }
 

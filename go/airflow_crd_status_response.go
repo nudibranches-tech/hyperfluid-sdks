@@ -12,6 +12,8 @@ import "encoding/json"
 type AirflowCrdStatusResponse struct {
 	DagBucket *string `json:"dag_bucket,omitempty"`
 
+	DagsRefresh *DagsRefreshResponse `json:"dags_refresh,omitempty"`
+
 	// The network paths of the environment's custom egress hosts, as the
 	// operator last rendered them (`status.externalEgress`). Empty when there
 	// is none.
@@ -81,7 +83,7 @@ func (v *AirflowCrdStatusResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "dag_bucket", "external_egress", "external_egress_current", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "unresolved_allowlists", "web_url")
+	v.ExtraFields = extraFields(fields, "dag_bucket", "dags_refresh", "external_egress", "external_egress_current", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "unresolved_allowlists", "web_url")
 	return nil
 }
 

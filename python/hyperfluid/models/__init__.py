@@ -1563,6 +1563,7 @@ if _t.TYPE_CHECKING:
     from .cve_policy_preset import CvePolicyPreset, CvePolicyPresetLiteral
     from .cve_rule import CveRule
     from .cve_rule_input import CveRuleInput, CveRuleInputParam
+    from .dags_refresh_response import DagsRefreshResponse
     from .dashboard import Dashboard
     from .dashboard_status import DashboardStatus, DashboardStatusLiteral
     from .dashboard_summary import DashboardSummary
@@ -2429,6 +2430,9 @@ if _t.TYPE_CHECKING:
         ManagedPostgresqlImportCompressionLiteral,
     )
     from .managed_postgresql_import_condition import ManagedPostgresqlImportCondition
+    from .managed_postgresql_import_container_logs import (
+        ManagedPostgresqlImportContainerLogs,
+    )
     from .managed_postgresql_import_crd_response import (
         ManagedPostgresqlImportCrdResponse,
     )
@@ -2436,6 +2440,9 @@ if _t.TYPE_CHECKING:
     from .managed_postgresql_import_format import (
         ManagedPostgresqlImportFormat,
         ManagedPostgresqlImportFormatLiteral,
+    )
+    from .managed_postgresql_import_logs_response import (
+        ManagedPostgresqlImportLogsResponse,
     )
     from .managed_postgresql_import_phase import (
         ManagedPostgresqlImportPhase,
@@ -2644,7 +2651,6 @@ if _t.TYPE_CHECKING:
     from .open_virtual_desktop_bluewarp_session_response import (
         OpenVirtualDesktopBluewarpSessionResponse,
     )
-    from .open_virtual_desktop_session_response import OpenVirtualDesktopSessionResponse
     from .option_availability import OptionAvailability
     from .org import Org
     from .org_ai_usage_group_by import OrgAiUsageGroupBy, OrgAiUsageGroupByLiteral
@@ -2810,6 +2816,9 @@ if _t.TYPE_CHECKING:
     from .pipeline_detail_field import PipelineDetailField
     from .pipeline_detail_group import PipelineDetailGroup
     from .pipeline_detail_response import PipelineDetailResponse
+    from .pipeline_edit_limit import PipelineEditLimit, PipelineEditLimitLiteral
+    from .pipeline_edit_scope import PipelineEditScope, PipelineEditScopeLiteral
+    from .pipeline_editable_config import PipelineEditableConfig
     from .pipeline_field_reference import PipelineFieldReference
     from .pipeline_field_reference_bucket_variant import (
         PipelineFieldReferenceBucketVariant,
@@ -3080,6 +3089,7 @@ if _t.TYPE_CHECKING:
     from .red_team_verdict_counts import RedTeamVerdictCounts
     from .ref import Ref
     from .ref_status import RefStatus, RefStatusLiteral
+    from .refresh_airflow_dags_response import RefreshAirflowDagsResponse
     from .refresh_credentials_summary import RefreshCredentialsSummary
     from .refresh_data_docks_response import RefreshDataDocksResponse
     from .refresh_workstation_scm_credential_request import (
@@ -3445,10 +3455,6 @@ if _t.TYPE_CHECKING:
         SessionWorkspaceRequest,
         SessionWorkspaceRequestParam,
     )
-    from .set_api_key_rate_limits_request import (
-        SetApiKeyRateLimitsRequest,
-        SetApiKeyRateLimitsRequestParam,
-    )
     from .set_bindings_body import SetBindingsBody, SetBindingsBodyParam
     from .set_bucket_lifecycle_request import (
         SetBucketLifecycleRequest,
@@ -3512,10 +3518,6 @@ if _t.TYPE_CHECKING:
     from .set_user_attributes_request import (
         SetUserAttributesRequest,
         SetUserAttributesRequestParam,
-    )
-    from .set_virtual_desktop_transport_body import (
-        SetVirtualDesktopTransportBody,
-        SetVirtualDesktopTransportBodyParam,
     )
     from .settings_change import SettingsChange
     from .settings_history_entry import SettingsHistoryEntry
@@ -3803,6 +3805,7 @@ if _t.TYPE_CHECKING:
         UpdateActionTypeRequestParam,
     )
     from .update_ai_agent_request import UpdateAiAgentRequest, UpdateAiAgentRequestParam
+    from .update_api_key_request import UpdateApiKeyRequest, UpdateApiKeyRequestParam
     from .update_catalog_exposure_request_body import (
         UpdateCatalogExposureRequestBody,
         UpdateCatalogExposureRequestBodyParam,
@@ -3810,6 +3813,10 @@ if _t.TYPE_CHECKING:
     from .update_code_session_request import (
         UpdateCodeSessionRequest,
         UpdateCodeSessionRequestParam,
+    )
+    from .update_connector_ingest_request import UpdateConnectorIngestRequest
+    from .update_context_enricher_pipeline_request import (
+        UpdateContextEnricherPipelineRequest,
     )
     from .update_context_provider_body import (
         UpdateContextProviderBody,
@@ -3847,6 +3854,7 @@ if _t.TYPE_CHECKING:
         UpdateDataDockSecuritySettingsBody,
         UpdateDataDockSecuritySettingsBodyParam,
     )
+    from .update_decision_scan_pipeline_request import UpdateDecisionScanPipelineRequest
     from .update_dev_workstation_network_request import (
         UpdateDevWorkstationNetworkRequest,
         UpdateDevWorkstationNetworkRequestParam,
@@ -3859,6 +3867,7 @@ if _t.TYPE_CHECKING:
         UpdateFakerTableRequest,
         UpdateFakerTableRequestParam,
     )
+    from .update_file_sorter_request import UpdateFileSorterRequest
     from .update_forgejo_runner_request import (
         UpdateForgejoRunnerRequest,
         UpdateForgejoRunnerRequestParam,
@@ -3888,6 +3897,16 @@ if _t.TYPE_CHECKING:
         UpdateIdentityProviderRequest,
         UpdateIdentityProviderRequestParam,
     )
+    from .update_imap_transport_config import UpdateImapTransportConfig
+    from .update_inbound_email_pipeline_request import UpdateInboundEmailPipelineRequest
+    from .update_inbound_email_source_config import (
+        UpdateInboundEmailSourceConfig,
+        UpdateInboundEmailSourceConfigParam,
+    )
+    from .update_inbound_email_source_config_imap_variant import (
+        UpdateInboundEmailSourceConfigImapVariant,
+        UpdateInboundEmailSourceConfigImapVariantParam,
+    )
     from .update_kafka_hf_service_request import (
         UpdateKafkaHfServiceRequest,
         UpdateKafkaHfServiceRequestParam,
@@ -3905,10 +3924,12 @@ if _t.TYPE_CHECKING:
         UpdateObjectTypeRequest,
         UpdateObjectTypeRequestParam,
     )
+    from .update_open_data_pipeline_request import UpdateOpenDataPipelineRequest
     from .update_org_security_settings_body import (
         UpdateOrgSecuritySettingsBody,
         UpdateOrgSecuritySettingsBodyParam,
     )
+    from .update_page_splitter_pipeline_request import UpdatePageSplitterPipelineRequest
     from .update_permission_policy_request import (
         UpdatePermissionPolicyRequest,
         UpdatePermissionPolicyRequestParam,
@@ -3917,18 +3938,59 @@ if _t.TYPE_CHECKING:
         UpdatePipelineConfigRequest,
         UpdatePipelineConfigRequestParam,
     )
+    from .update_pipeline_config_request_connector_ingest_variant import (
+        UpdatePipelineConfigRequestConnectorIngestVariant,
+        UpdatePipelineConfigRequestConnectorIngestVariantParam,
+    )
+    from .update_pipeline_config_request_context_enricher_variant import (
+        UpdatePipelineConfigRequestContextEnricherVariant,
+        UpdatePipelineConfigRequestContextEnricherVariantParam,
+    )
+    from .update_pipeline_config_request_decision_scan_variant import (
+        UpdatePipelineConfigRequestDecisionScanVariant,
+        UpdatePipelineConfigRequestDecisionScanVariantParam,
+    )
+    from .update_pipeline_config_request_file_sorter_variant import (
+        UpdatePipelineConfigRequestFileSorterVariant,
+        UpdatePipelineConfigRequestFileSorterVariantParam,
+    )
     from .update_pipeline_config_request_g_drive_variant import (
         UpdatePipelineConfigRequestGDriveVariant,
         UpdatePipelineConfigRequestGDriveVariantParam,
+    )
+    from .update_pipeline_config_request_inbound_email_variant import (
+        UpdatePipelineConfigRequestInboundEmailVariant,
+        UpdatePipelineConfigRequestInboundEmailVariantParam,
+    )
+    from .update_pipeline_config_request_open_data_variant import (
+        UpdatePipelineConfigRequestOpenDataVariant,
+        UpdatePipelineConfigRequestOpenDataVariantParam,
+    )
+    from .update_pipeline_config_request_page_splitter_variant import (
+        UpdatePipelineConfigRequestPageSplitterVariant,
+        UpdatePipelineConfigRequestPageSplitterVariantParam,
+    )
+    from .update_pipeline_config_request_s3_copy_variant import (
+        UpdatePipelineConfigRequestS3CopyVariant,
+        UpdatePipelineConfigRequestS3CopyVariantParam,
+    )
+    from .update_pipeline_config_request_schedule_variant import (
+        UpdatePipelineConfigRequestScheduleVariant,
+        UpdatePipelineConfigRequestScheduleVariantParam,
     )
     from .update_pipeline_config_request_share_point_variant import (
         UpdatePipelineConfigRequestSharePointVariant,
         UpdatePipelineConfigRequestSharePointVariantParam,
     )
+    from .update_pipeline_config_request_trino_variant import (
+        UpdatePipelineConfigRequestTrinoVariant,
+        UpdatePipelineConfigRequestTrinoVariantParam,
+    )
     from .update_pipeline_request import (
         UpdatePipelineRequest,
         UpdatePipelineRequestParam,
     )
+    from .update_pipeline_schedule_request import UpdatePipelineScheduleRequest
     from .update_product_request import UpdateProductRequest, UpdateProductRequestParam
     from .update_property_definition_request import (
         UpdatePropertyDefinitionRequest,
@@ -3948,6 +4010,7 @@ if _t.TYPE_CHECKING:
         UpdateRoleRequestBodyParam,
     )
     from .update_rule_request import UpdateRuleRequest, UpdateRuleRequestParam
+    from .update_s3_copy_pipeline_request import UpdateS3CopyPipelineRequest
     from .update_saved_query_request import (
         UpdateSavedQueryRequest,
         UpdateSavedQueryRequestParam,
@@ -3979,6 +4042,7 @@ if _t.TYPE_CHECKING:
         UpdateTicketStatusRequest,
         UpdateTicketStatusRequestParam,
     )
+    from .update_trino_pipeline_request import UpdateTrinoPipelineRequest
     from .update_user_pool_client_request import (
         UpdateUserPoolClientRequest,
         UpdateUserPoolClientRequestParam,
@@ -5401,6 +5465,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CveRule": "cve_rule",
     "CveRuleInput": "cve_rule_input",
     "CveRuleInputParam": "cve_rule_input",
+    "DagsRefreshResponse": "dags_refresh_response",
     "Dashboard": "dashboard",
     "DashboardStatus": "dashboard_status",
     "DashboardStatusLiteral": "dashboard_status",
@@ -6215,10 +6280,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ManagedPostgresqlImportCompression": "managed_postgresql_import_compression",
     "ManagedPostgresqlImportCompressionLiteral": "managed_postgresql_import_compression",
     "ManagedPostgresqlImportCondition": "managed_postgresql_import_condition",
+    "ManagedPostgresqlImportContainerLogs": "managed_postgresql_import_container_logs",
     "ManagedPostgresqlImportCrdResponse": "managed_postgresql_import_crd_response",
     "ManagedPostgresqlImportCreatedLog": "managed_postgresql_import_created_log",
     "ManagedPostgresqlImportFormat": "managed_postgresql_import_format",
     "ManagedPostgresqlImportFormatLiteral": "managed_postgresql_import_format",
+    "ManagedPostgresqlImportLogsResponse": "managed_postgresql_import_logs_response",
     "ManagedPostgresqlImportPhase": "managed_postgresql_import_phase",
     "ManagedPostgresqlImportPhaseLiteral": "managed_postgresql_import_phase",
     "ManagedPostgresqlImportResponse": "managed_postgresql_import_response",
@@ -6441,7 +6508,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "OpenVirtualDesktopBluewarpSessionBody": "open_virtual_desktop_bluewarp_session_body",
     "OpenVirtualDesktopBluewarpSessionBodyParam": "open_virtual_desktop_bluewarp_session_body",
     "OpenVirtualDesktopBluewarpSessionResponse": "open_virtual_desktop_bluewarp_session_response",
-    "OpenVirtualDesktopSessionResponse": "open_virtual_desktop_session_response",
     "OptionAvailability": "option_availability",
     "Org": "org",
     "OrgAiUsageGroupBy": "org_ai_usage_group_by",
@@ -6587,6 +6653,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "PipelineDetailField": "pipeline_detail_field",
     "PipelineDetailGroup": "pipeline_detail_group",
     "PipelineDetailResponse": "pipeline_detail_response",
+    "PipelineEditLimit": "pipeline_edit_limit",
+    "PipelineEditLimitLiteral": "pipeline_edit_limit",
+    "PipelineEditScope": "pipeline_edit_scope",
+    "PipelineEditScopeLiteral": "pipeline_edit_scope",
+    "PipelineEditableConfig": "pipeline_editable_config",
     "PipelineFieldReference": "pipeline_field_reference",
     "PipelineFieldReferenceBucketVariant": "pipeline_field_reference_bucket_variant",
     "PipelineFieldReferenceCredentialVariant": "pipeline_field_reference_credential_variant",
@@ -6868,6 +6939,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "Ref": "ref",
     "RefStatus": "ref_status",
     "RefStatusLiteral": "ref_status",
+    "RefreshAirflowDagsResponse": "refresh_airflow_dags_response",
     "RefreshCredentialsSummary": "refresh_credentials_summary",
     "RefreshDataDocksResponse": "refresh_data_docks_response",
     "RefreshWorkstationScmCredentialRequest": "refresh_workstation_scm_credential_request",
@@ -7231,8 +7303,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SessionWorkspace": "session_workspace",
     "SessionWorkspaceRequest": "session_workspace_request",
     "SessionWorkspaceRequestParam": "session_workspace_request",
-    "SetApiKeyRateLimitsRequest": "set_api_key_rate_limits_request",
-    "SetApiKeyRateLimitsRequestParam": "set_api_key_rate_limits_request",
     "SetBindingsBody": "set_bindings_body",
     "SetBindingsBodyParam": "set_bindings_body",
     "SetBucketLifecycleRequest": "set_bucket_lifecycle_request",
@@ -7277,8 +7347,6 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SetThresholdsBodyParam": "set_thresholds_body",
     "SetUserAttributesRequest": "set_user_attributes_request",
     "SetUserAttributesRequestParam": "set_user_attributes_request",
-    "SetVirtualDesktopTransportBody": "set_virtual_desktop_transport_body",
-    "SetVirtualDesktopTransportBodyParam": "set_virtual_desktop_transport_body",
     "SettingsChange": "settings_change",
     "SettingsHistoryEntry": "settings_history_entry",
     "SetupOutcome": "setup_outcome",
@@ -7576,10 +7644,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateActionTypeRequestParam": "update_action_type_request",
     "UpdateAiAgentRequest": "update_ai_agent_request",
     "UpdateAiAgentRequestParam": "update_ai_agent_request",
+    "UpdateApiKeyRequest": "update_api_key_request",
+    "UpdateApiKeyRequestParam": "update_api_key_request",
     "UpdateCatalogExposureRequestBody": "update_catalog_exposure_request_body",
     "UpdateCatalogExposureRequestBodyParam": "update_catalog_exposure_request_body",
     "UpdateCodeSessionRequest": "update_code_session_request",
     "UpdateCodeSessionRequestParam": "update_code_session_request",
+    "UpdateConnectorIngestRequest": "update_connector_ingest_request",
+    "UpdateContextEnricherPipelineRequest": "update_context_enricher_pipeline_request",
     "UpdateContextProviderBody": "update_context_provider_body",
     "UpdateContextProviderBodyParam": "update_context_provider_body",
     "UpdateContextualRestrictionBody": "update_contextual_restriction_body",
@@ -7598,12 +7670,14 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateDataDockResourceGroupsRequestBodyParam": "update_data_dock_resource_groups_request_body",
     "UpdateDataDockSecuritySettingsBody": "update_data_dock_security_settings_body",
     "UpdateDataDockSecuritySettingsBodyParam": "update_data_dock_security_settings_body",
+    "UpdateDecisionScanPipelineRequest": "update_decision_scan_pipeline_request",
     "UpdateDevWorkstationNetworkRequest": "update_dev_workstation_network_request",
     "UpdateDevWorkstationNetworkRequestParam": "update_dev_workstation_network_request",
     "UpdateDevWorkstationRequest": "update_dev_workstation_request",
     "UpdateDevWorkstationRequestParam": "update_dev_workstation_request",
     "UpdateFakerTableRequest": "update_faker_table_request",
     "UpdateFakerTableRequestParam": "update_faker_table_request",
+    "UpdateFileSorterRequest": "update_file_sorter_request",
     "UpdateForgejoRunnerRequest": "update_forgejo_runner_request",
     "UpdateForgejoRunnerRequestParam": "update_forgejo_runner_request",
     "UpdateGDrivePipelineRequest": "update_g_drive_pipeline_request",
@@ -7619,6 +7693,12 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateHelmConversionSettingsRequestParam": "update_helm_conversion_settings_request",
     "UpdateIdentityProviderRequest": "update_identity_provider_request",
     "UpdateIdentityProviderRequestParam": "update_identity_provider_request",
+    "UpdateImapTransportConfig": "update_imap_transport_config",
+    "UpdateInboundEmailPipelineRequest": "update_inbound_email_pipeline_request",
+    "UpdateInboundEmailSourceConfig": "update_inbound_email_source_config",
+    "UpdateInboundEmailSourceConfigParam": "update_inbound_email_source_config",
+    "UpdateInboundEmailSourceConfigImapVariant": "update_inbound_email_source_config_imap_variant",
+    "UpdateInboundEmailSourceConfigImapVariantParam": "update_inbound_email_source_config_imap_variant",
     "UpdateKafkaHfServiceRequest": "update_kafka_hf_service_request",
     "UpdateKafkaHfServiceRequestParam": "update_kafka_hf_service_request",
     "UpdateKafkaHfTopicRequest": "update_kafka_hf_topic_request",
@@ -7629,18 +7709,41 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateNodeRequestParam": "update_node_request",
     "UpdateObjectTypeRequest": "update_object_type_request",
     "UpdateObjectTypeRequestParam": "update_object_type_request",
+    "UpdateOpenDataPipelineRequest": "update_open_data_pipeline_request",
     "UpdateOrgSecuritySettingsBody": "update_org_security_settings_body",
     "UpdateOrgSecuritySettingsBodyParam": "update_org_security_settings_body",
+    "UpdatePageSplitterPipelineRequest": "update_page_splitter_pipeline_request",
     "UpdatePermissionPolicyRequest": "update_permission_policy_request",
     "UpdatePermissionPolicyRequestParam": "update_permission_policy_request",
     "UpdatePipelineConfigRequest": "update_pipeline_config_request",
     "UpdatePipelineConfigRequestParam": "update_pipeline_config_request",
+    "UpdatePipelineConfigRequestConnectorIngestVariant": "update_pipeline_config_request_connector_ingest_variant",
+    "UpdatePipelineConfigRequestConnectorIngestVariantParam": "update_pipeline_config_request_connector_ingest_variant",
+    "UpdatePipelineConfigRequestContextEnricherVariant": "update_pipeline_config_request_context_enricher_variant",
+    "UpdatePipelineConfigRequestContextEnricherVariantParam": "update_pipeline_config_request_context_enricher_variant",
+    "UpdatePipelineConfigRequestDecisionScanVariant": "update_pipeline_config_request_decision_scan_variant",
+    "UpdatePipelineConfigRequestDecisionScanVariantParam": "update_pipeline_config_request_decision_scan_variant",
+    "UpdatePipelineConfigRequestFileSorterVariant": "update_pipeline_config_request_file_sorter_variant",
+    "UpdatePipelineConfigRequestFileSorterVariantParam": "update_pipeline_config_request_file_sorter_variant",
     "UpdatePipelineConfigRequestGDriveVariant": "update_pipeline_config_request_g_drive_variant",
     "UpdatePipelineConfigRequestGDriveVariantParam": "update_pipeline_config_request_g_drive_variant",
+    "UpdatePipelineConfigRequestInboundEmailVariant": "update_pipeline_config_request_inbound_email_variant",
+    "UpdatePipelineConfigRequestInboundEmailVariantParam": "update_pipeline_config_request_inbound_email_variant",
+    "UpdatePipelineConfigRequestOpenDataVariant": "update_pipeline_config_request_open_data_variant",
+    "UpdatePipelineConfigRequestOpenDataVariantParam": "update_pipeline_config_request_open_data_variant",
+    "UpdatePipelineConfigRequestPageSplitterVariant": "update_pipeline_config_request_page_splitter_variant",
+    "UpdatePipelineConfigRequestPageSplitterVariantParam": "update_pipeline_config_request_page_splitter_variant",
+    "UpdatePipelineConfigRequestS3CopyVariant": "update_pipeline_config_request_s3_copy_variant",
+    "UpdatePipelineConfigRequestS3CopyVariantParam": "update_pipeline_config_request_s3_copy_variant",
+    "UpdatePipelineConfigRequestScheduleVariant": "update_pipeline_config_request_schedule_variant",
+    "UpdatePipelineConfigRequestScheduleVariantParam": "update_pipeline_config_request_schedule_variant",
     "UpdatePipelineConfigRequestSharePointVariant": "update_pipeline_config_request_share_point_variant",
     "UpdatePipelineConfigRequestSharePointVariantParam": "update_pipeline_config_request_share_point_variant",
+    "UpdatePipelineConfigRequestTrinoVariant": "update_pipeline_config_request_trino_variant",
+    "UpdatePipelineConfigRequestTrinoVariantParam": "update_pipeline_config_request_trino_variant",
     "UpdatePipelineRequest": "update_pipeline_request",
     "UpdatePipelineRequestParam": "update_pipeline_request",
+    "UpdatePipelineScheduleRequest": "update_pipeline_schedule_request",
     "UpdateProductRequest": "update_product_request",
     "UpdateProductRequestParam": "update_product_request",
     "UpdatePropertyDefinitionRequest": "update_property_definition_request",
@@ -7655,6 +7758,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateRoleRequestBodyParam": "update_role_request_body",
     "UpdateRuleRequest": "update_rule_request",
     "UpdateRuleRequestParam": "update_rule_request",
+    "UpdateS3CopyPipelineRequest": "update_s3_copy_pipeline_request",
     "UpdateSavedQueryRequest": "update_saved_query_request",
     "UpdateSavedQueryRequestParam": "update_saved_query_request",
     "UpdateSecretRequestBody": "update_secret_request_body",
@@ -7674,6 +7778,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "UpdateTaskRequestParam": "update_task_request",
     "UpdateTicketStatusRequest": "update_ticket_status_request",
     "UpdateTicketStatusRequestParam": "update_ticket_status_request",
+    "UpdateTrinoPipelineRequest": "update_trino_pipeline_request",
     "UpdateUserPoolClientRequest": "update_user_pool_client_request",
     "UpdateUserPoolClientRequestParam": "update_user_pool_client_request",
     "UpdateWorkstationSkillRegistriesRequest": "update_workstation_skill_registries_request",
@@ -9080,6 +9185,7 @@ __all__ = [
     "CveRule",
     "CveRuleInput",
     "CveRuleInputParam",
+    "DagsRefreshResponse",
     "Dashboard",
     "DashboardStatus",
     "DashboardStatusLiteral",
@@ -9894,10 +10000,12 @@ __all__ = [
     "ManagedPostgresqlImportCompression",
     "ManagedPostgresqlImportCompressionLiteral",
     "ManagedPostgresqlImportCondition",
+    "ManagedPostgresqlImportContainerLogs",
     "ManagedPostgresqlImportCrdResponse",
     "ManagedPostgresqlImportCreatedLog",
     "ManagedPostgresqlImportFormat",
     "ManagedPostgresqlImportFormatLiteral",
+    "ManagedPostgresqlImportLogsResponse",
     "ManagedPostgresqlImportPhase",
     "ManagedPostgresqlImportPhaseLiteral",
     "ManagedPostgresqlImportResponse",
@@ -10120,7 +10228,6 @@ __all__ = [
     "OpenVirtualDesktopBluewarpSessionBody",
     "OpenVirtualDesktopBluewarpSessionBodyParam",
     "OpenVirtualDesktopBluewarpSessionResponse",
-    "OpenVirtualDesktopSessionResponse",
     "OptionAvailability",
     "Org",
     "OrgAiUsageGroupBy",
@@ -10266,6 +10373,11 @@ __all__ = [
     "PipelineDetailField",
     "PipelineDetailGroup",
     "PipelineDetailResponse",
+    "PipelineEditLimit",
+    "PipelineEditLimitLiteral",
+    "PipelineEditScope",
+    "PipelineEditScopeLiteral",
+    "PipelineEditableConfig",
     "PipelineFieldReference",
     "PipelineFieldReferenceBucketVariant",
     "PipelineFieldReferenceCredentialVariant",
@@ -10547,6 +10659,7 @@ __all__ = [
     "Ref",
     "RefStatus",
     "RefStatusLiteral",
+    "RefreshAirflowDagsResponse",
     "RefreshCredentialsSummary",
     "RefreshDataDocksResponse",
     "RefreshWorkstationScmCredentialRequest",
@@ -10910,8 +11023,6 @@ __all__ = [
     "SessionWorkspace",
     "SessionWorkspaceRequest",
     "SessionWorkspaceRequestParam",
-    "SetApiKeyRateLimitsRequest",
-    "SetApiKeyRateLimitsRequestParam",
     "SetBindingsBody",
     "SetBindingsBodyParam",
     "SetBucketLifecycleRequest",
@@ -10956,8 +11067,6 @@ __all__ = [
     "SetThresholdsBodyParam",
     "SetUserAttributesRequest",
     "SetUserAttributesRequestParam",
-    "SetVirtualDesktopTransportBody",
-    "SetVirtualDesktopTransportBodyParam",
     "SettingsChange",
     "SettingsHistoryEntry",
     "SetupOutcome",
@@ -11255,10 +11364,14 @@ __all__ = [
     "UpdateActionTypeRequestParam",
     "UpdateAiAgentRequest",
     "UpdateAiAgentRequestParam",
+    "UpdateApiKeyRequest",
+    "UpdateApiKeyRequestParam",
     "UpdateCatalogExposureRequestBody",
     "UpdateCatalogExposureRequestBodyParam",
     "UpdateCodeSessionRequest",
     "UpdateCodeSessionRequestParam",
+    "UpdateConnectorIngestRequest",
+    "UpdateContextEnricherPipelineRequest",
     "UpdateContextProviderBody",
     "UpdateContextProviderBodyParam",
     "UpdateContextualRestrictionBody",
@@ -11277,12 +11390,14 @@ __all__ = [
     "UpdateDataDockResourceGroupsRequestBodyParam",
     "UpdateDataDockSecuritySettingsBody",
     "UpdateDataDockSecuritySettingsBodyParam",
+    "UpdateDecisionScanPipelineRequest",
     "UpdateDevWorkstationNetworkRequest",
     "UpdateDevWorkstationNetworkRequestParam",
     "UpdateDevWorkstationRequest",
     "UpdateDevWorkstationRequestParam",
     "UpdateFakerTableRequest",
     "UpdateFakerTableRequestParam",
+    "UpdateFileSorterRequest",
     "UpdateForgejoRunnerRequest",
     "UpdateForgejoRunnerRequestParam",
     "UpdateGDrivePipelineRequest",
@@ -11298,6 +11413,12 @@ __all__ = [
     "UpdateHelmConversionSettingsRequestParam",
     "UpdateIdentityProviderRequest",
     "UpdateIdentityProviderRequestParam",
+    "UpdateImapTransportConfig",
+    "UpdateInboundEmailPipelineRequest",
+    "UpdateInboundEmailSourceConfig",
+    "UpdateInboundEmailSourceConfigParam",
+    "UpdateInboundEmailSourceConfigImapVariant",
+    "UpdateInboundEmailSourceConfigImapVariantParam",
     "UpdateKafkaHfServiceRequest",
     "UpdateKafkaHfServiceRequestParam",
     "UpdateKafkaHfTopicRequest",
@@ -11308,18 +11429,41 @@ __all__ = [
     "UpdateNodeRequestParam",
     "UpdateObjectTypeRequest",
     "UpdateObjectTypeRequestParam",
+    "UpdateOpenDataPipelineRequest",
     "UpdateOrgSecuritySettingsBody",
     "UpdateOrgSecuritySettingsBodyParam",
+    "UpdatePageSplitterPipelineRequest",
     "UpdatePermissionPolicyRequest",
     "UpdatePermissionPolicyRequestParam",
     "UpdatePipelineConfigRequest",
     "UpdatePipelineConfigRequestParam",
+    "UpdatePipelineConfigRequestConnectorIngestVariant",
+    "UpdatePipelineConfigRequestConnectorIngestVariantParam",
+    "UpdatePipelineConfigRequestContextEnricherVariant",
+    "UpdatePipelineConfigRequestContextEnricherVariantParam",
+    "UpdatePipelineConfigRequestDecisionScanVariant",
+    "UpdatePipelineConfigRequestDecisionScanVariantParam",
+    "UpdatePipelineConfigRequestFileSorterVariant",
+    "UpdatePipelineConfigRequestFileSorterVariantParam",
     "UpdatePipelineConfigRequestGDriveVariant",
     "UpdatePipelineConfigRequestGDriveVariantParam",
+    "UpdatePipelineConfigRequestInboundEmailVariant",
+    "UpdatePipelineConfigRequestInboundEmailVariantParam",
+    "UpdatePipelineConfigRequestOpenDataVariant",
+    "UpdatePipelineConfigRequestOpenDataVariantParam",
+    "UpdatePipelineConfigRequestPageSplitterVariant",
+    "UpdatePipelineConfigRequestPageSplitterVariantParam",
+    "UpdatePipelineConfigRequestS3CopyVariant",
+    "UpdatePipelineConfigRequestS3CopyVariantParam",
+    "UpdatePipelineConfigRequestScheduleVariant",
+    "UpdatePipelineConfigRequestScheduleVariantParam",
     "UpdatePipelineConfigRequestSharePointVariant",
     "UpdatePipelineConfigRequestSharePointVariantParam",
+    "UpdatePipelineConfigRequestTrinoVariant",
+    "UpdatePipelineConfigRequestTrinoVariantParam",
     "UpdatePipelineRequest",
     "UpdatePipelineRequestParam",
+    "UpdatePipelineScheduleRequest",
     "UpdateProductRequest",
     "UpdateProductRequestParam",
     "UpdatePropertyDefinitionRequest",
@@ -11334,6 +11478,7 @@ __all__ = [
     "UpdateRoleRequestBodyParam",
     "UpdateRuleRequest",
     "UpdateRuleRequestParam",
+    "UpdateS3CopyPipelineRequest",
     "UpdateSavedQueryRequest",
     "UpdateSavedQueryRequestParam",
     "UpdateSecretRequestBody",
@@ -11353,6 +11498,7 @@ __all__ = [
     "UpdateTaskRequestParam",
     "UpdateTicketStatusRequest",
     "UpdateTicketStatusRequestParam",
+    "UpdateTrinoPipelineRequest",
     "UpdateUserPoolClientRequest",
     "UpdateUserPoolClientRequestParam",
     "UpdateWorkstationSkillRegistriesRequest",

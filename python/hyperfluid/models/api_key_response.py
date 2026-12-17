@@ -44,6 +44,10 @@ class ApiKeyResponse(BaseModel):
 
     last_used_at: datetime | None = None
 
+    managed: bool | None = None
+    """The platform minted this key and finds it again by its name (a
+    workstation's, an agent's, a pipeline's...): the name cannot be changed."""
+
     max_llm_rpm: int | None = None
     """This organization's own ceilings for this key (ADR-0040), editable here."""
 
@@ -60,6 +64,10 @@ class ApiKeyResponse(BaseModel):
     """The creator's name on the organization listing; `None` there when no
     member of the organization holds that subject or has a name, and on
     every other response."""
+
+    personal: bool | None = None
+    """A personal key acts for its creator: its traffic also counts against
+    their user token budget. An organization key is limited on its own."""
 
     platform_max_llm_rpm: int | None = None
     """The platform admin's cap on this key. Read-only for the tenant, and

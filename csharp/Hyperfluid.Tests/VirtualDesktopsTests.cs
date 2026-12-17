@@ -14,7 +14,7 @@ public class VirtualDesktopsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"items\":[{\"clipboard\":false,\"file_transfer\":false,\"guest_username\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"open_sessions\":2147483647,\"ready\":false,\"transport\":{\"bluewarp_allowed\":true,\"bluewarp_available\":true,\"bluewarp_ready\":true,\"default\":\"bluewarp\",\"rdp_allowed\":true},\"virtual_machine_id\":\"00000000-0000-0000-0000-000000000000\"}]}"
+            "{\"items\":[{\"clipboard\":false,\"file_transfer\":false,\"guest_username\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"open_sessions\":2147483647,\"ready\":false,\"transport\":{\"bluewarp_ready\":true,\"restart_required\":true},\"virtual_machine_id\":\"00000000-0000-0000-0000-000000000000\"}]}"
         );
         await mock.Client.VirtualDesktops.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -70,45 +70,6 @@ public class VirtualDesktopsTests
             new[]
             {
                 "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/bluewarp-sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6/renew",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task CreateOrganizationVirtualMachineDesktopSession()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"clipboard\":false,\"destination\":\"sample\",\"expires_at\":\"2023-12-31T23:59:59.999-05:30\",\"file_transfer\":true,\"gateway_url\":\"sample\",\"password\":\"sample\",\"session_expires_at\":\"2023-12-31T23:59:59.999-05:30\",\"session_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"token\":\"sample\",\"username\":\"sample\"}"
-        );
-        await mock.Client.VirtualDesktops.CreateOrganizationVirtualMachineDesktopSessionAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/desktop-sessions",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task UpdateOrganizationVirtualMachineDesktopTransport()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.VirtualDesktops.UpdateOrganizationVirtualMachineDesktopTransportAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.SetVirtualDesktopTransportBody>("{}")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/desktop-transport",
             },
             mock.Requests
         );

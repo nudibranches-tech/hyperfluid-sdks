@@ -7,6 +7,7 @@ import cloud.hyperfluid.models.AirflowCrdSpecResponse;
 import cloud.hyperfluid.models.AirflowResponse;
 import cloud.hyperfluid.models.CreateAirflowCrdRequestBody;
 import cloud.hyperfluid.models.PatchAirflowCrdRequestBody;
+import cloud.hyperfluid.models.RefreshAirflowDagsResponse;
 import cloud.hyperfluid.streaming.EventStream;
 import cloud.hyperfluid.streaming.SseEvent;
 
@@ -161,6 +162,31 @@ public final class AirflowsAsync {
         return sync.exchangeUpdateCrd(
                         organizationId, instanceId, patchAirflowCrdRequestBody, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<RefreshAirflowDagsResponse> refreshDags(
+            final UUID organizationId, final UUID instanceId) {
+        return refreshDags(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<RefreshAirflowDagsResponse> refreshDags(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return sync.exchangeRefreshDags(organizationId, instanceId, requestOptions).sendAsync();
     }
 
     /**
@@ -434,6 +460,34 @@ public final class AirflowsAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeUpdateCrd(
                             organizationId, instanceId, patchAirflowCrdRequestBody, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RefreshAirflowDagsResponse>> refreshDags(
+                final UUID organizationId, final UUID instanceId) {
+            return refreshDags(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<RefreshAirflowDagsResponse>> refreshDags(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRefreshDags(organizationId, instanceId, requestOptions)
                     .sendRawAsync();
         }
 

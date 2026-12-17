@@ -30,6 +30,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateApiKeyRequest {
+    @JsonProperty("default_lane")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> defaultLane = JsonField.missing();
+
     @JsonProperty("expires_in_days")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> expiresInDays = JsonField.missing();
@@ -46,23 +50,44 @@ public final class CreateApiKeyRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> maxLlmTpm = JsonField.missing();
 
+    @JsonProperty("month_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> monthTokens = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("off_peak_only")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> offPeakOnly = JsonField.missing();
+
+    @JsonProperty("personal")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> personal = JsonField.missing();
+
     @JsonProperty("scopes")
     private List<String> scopes;
+
+    @JsonProperty("slot_tokens")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> slotTokens = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateApiKeyRequest() {}
 
     private CreateApiKeyRequest(Builder builder) {
+        this.defaultLane = builder.defaultLane;
         this.expiresInDays = builder.expiresInDays;
         this.harborId = builder.harborId;
         this.maxLlmRpm = builder.maxLlmRpm;
         this.maxLlmTpm = builder.maxLlmTpm;
+        this.monthTokens = builder.monthTokens;
         this.name = builder.name;
+        this.offPeakOnly = builder.offPeakOnly;
+        this.personal = builder.personal;
         this.scopes = Utils.copyList(builder.scopes);
+        this.slotTokens = builder.slotTokens;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -82,14 +107,29 @@ public final class CreateApiKeyRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.defaultLane = defaultLane;
         builder.expiresInDays = expiresInDays;
         builder.harborId = harborId;
         builder.maxLlmRpm = maxLlmRpm;
         builder.maxLlmTpm = maxLlmTpm;
+        builder.monthTokens = monthTokens;
         builder.name = name;
+        builder.offPeakOnly = offPeakOnly;
+        builder.personal = personal;
         builder.scopes = Utils.mutableList(scopes);
+        builder.slotTokens = slotTokens;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The lane (<code>interactive</code> or <code>batch</code>) the key's calls take when the call
+     * names none.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> defaultLane() {
+        return defaultLane.asOptional();
     }
 
     /**
@@ -135,6 +175,15 @@ public final class CreateApiKeyRequest {
     }
 
     /**
+     * Tokens the key may count per calendar month. Same rules as <code>slot_tokens</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> monthTokens() {
+        return monthTokens.asOptional();
+    }
+
+    /**
      * The {@code name} property.
      *
      * @return the value, never null
@@ -144,12 +193,45 @@ public final class CreateApiKeyRequest {
     }
 
     /**
+     * Refuse the key outside the off-peak windows.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> offPeakOnly() {
+        return offPeakOnly.asOptional();
+    }
+
+    /**
+     * A personal key acts for the user creating it: its traffic also counts against their user
+     * token budget. <code>false</code>: an organization key, for an application, limited on its
+     * own, which needs <code>api_key:create_organization_key</code>. Absent: personal for a user,
+     * organization for a service account (which cannot hold a personal key).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> personal() {
+        return personal.asOptional();
+    }
+
+    /**
      * The {@code scopes} property.
      *
      * @return the value, empty when unset
      */
     public Optional<List<String>> scopes() {
         return Optional.ofNullable(scopes);
+    }
+
+    /**
+     * Tokens an organization key may count per 2h slot, stored as the organization's own <code>
+     * api_key</code> budget (ADR-0084). Positive, not above the contract, its environment's budget
+     * nor the organization budget. Refused on a personal key, which draws on its owner's user
+     * limit.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> slotTokens() {
+        return slotTokens.asOptional();
     }
 
     /**
@@ -180,25 +262,43 @@ public final class CreateApiKeyRequest {
             return false;
         }
         CreateApiKeyRequest that = (CreateApiKeyRequest) o;
-        return Objects.equals(expiresInDays, that.expiresInDays)
+        return Objects.equals(defaultLane, that.defaultLane)
+                && Objects.equals(expiresInDays, that.expiresInDays)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
                 && Objects.equals(maxLlmTpm, that.maxLlmTpm)
+                && Objects.equals(monthTokens, that.monthTokens)
                 && Objects.equals(name, that.name)
+                && Objects.equals(offPeakOnly, that.offPeakOnly)
+                && Objects.equals(personal, that.personal)
                 && Objects.equals(scopes, that.scopes)
+                && Objects.equals(slotTokens, that.slotTokens)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                expiresInDays, harborId, maxLlmRpm, maxLlmTpm, name, scopes, additionalProperties);
+                defaultLane,
+                expiresInDays,
+                harborId,
+                maxLlmRpm,
+                maxLlmTpm,
+                monthTokens,
+                name,
+                offPeakOnly,
+                personal,
+                scopes,
+                slotTokens,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateApiKeyRequest{"
-                + "expiresInDays="
+                + "defaultLane="
+                + defaultLane
+                + ", expiresInDays="
                 + expiresInDays
                 + ", harborId="
                 + harborId
@@ -206,10 +306,18 @@ public final class CreateApiKeyRequest {
                 + maxLlmRpm
                 + ", maxLlmTpm="
                 + maxLlmTpm
+                + ", monthTokens="
+                + monthTokens
                 + ", name="
                 + name
+                + ", offPeakOnly="
+                + offPeakOnly
+                + ", personal="
+                + personal
                 + ", scopes="
                 + scopes
+                + ", slotTokens="
+                + slotTokens
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -217,15 +325,32 @@ public final class CreateApiKeyRequest {
 
     /** Builds {@link CreateApiKeyRequest}. */
     public static final class Builder {
+        private JsonField<String> defaultLane = JsonField.missing();
         private JsonField<Integer> expiresInDays = JsonField.missing();
         private JsonField<UUID> harborId = JsonField.missing();
         private JsonField<Integer> maxLlmRpm = JsonField.missing();
         private JsonField<Long> maxLlmTpm = JsonField.missing();
+        private JsonField<Long> monthTokens = JsonField.missing();
         private String name;
+        private JsonField<Boolean> offPeakOnly = JsonField.missing();
+        private JsonField<Boolean> personal = JsonField.missing();
         private List<String> scopes;
+        private JsonField<Long> slotTokens = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The lane (<code>interactive</code> or <code>batch</code>) the key's calls take when the
+         * call names none.
+         *
+         * @param defaultLane the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder defaultLane(String defaultLane) {
+            this.defaultLane = JsonField.ofNullable(defaultLane);
+            return this;
+        }
 
         /**
          * The {@code expires_in_days} property.
@@ -278,6 +403,17 @@ public final class CreateApiKeyRequest {
         }
 
         /**
+         * Tokens the key may count per calendar month. Same rules as <code>slot_tokens</code>.
+         *
+         * @param monthTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder monthTokens(Long monthTokens) {
+            this.monthTokens = JsonField.ofNullable(monthTokens);
+            return this;
+        }
+
+        /**
          * The {@code name} property.
          *
          * @param name the value
@@ -285,6 +421,31 @@ public final class CreateApiKeyRequest {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * Refuse the key outside the off-peak windows.
+         *
+         * @param offPeakOnly the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder offPeakOnly(Boolean offPeakOnly) {
+            this.offPeakOnly = JsonField.ofNullable(offPeakOnly);
+            return this;
+        }
+
+        /**
+         * A personal key acts for the user creating it: its traffic also counts against their user
+         * token budget. <code>false</code>: an organization key, for an application, limited on its
+         * own, which needs <code>api_key:create_organization_key</code>. Absent: personal for a
+         * user, organization for a service account (which cannot hold a personal key).
+         *
+         * @param personal the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder personal(Boolean personal) {
+            this.personal = JsonField.ofNullable(personal);
             return this;
         }
 
@@ -310,6 +471,20 @@ public final class CreateApiKeyRequest {
                 this.scopes = new ArrayList<>();
             }
             this.scopes.add(item);
+            return this;
+        }
+
+        /**
+         * Tokens an organization key may count per 2h slot, stored as the organization's own <code>
+         * api_key</code> budget (ADR-0084). Positive, not above the contract, its environment's
+         * budget nor the organization budget. Refused on a personal key, which draws on its owner's
+         * user limit.
+         *
+         * @param slotTokens the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder slotTokens(Long slotTokens) {
+            this.slotTokens = JsonField.ofNullable(slotTokens);
             return this;
         }
 

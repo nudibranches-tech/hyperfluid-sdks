@@ -26,6 +26,8 @@ type SelfLimit struct {
 
 	Model *string `json:"model,omitempty"`
 
+	PrincipalID *uuid.UUID `json:"principal_id,omitempty"`
+
 	Scope string `json:"scope"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -43,7 +45,7 @@ func (v *SelfLimit) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "api_key_id", "budget_window", "ceiling_tokens", "harbor_id", "limit_tokens", "model", "scope")
+	v.ExtraFields = extraFields(fields, "api_key_id", "budget_window", "ceiling_tokens", "harbor_id", "limit_tokens", "model", "principal_id", "scope")
 	return nil
 }
 

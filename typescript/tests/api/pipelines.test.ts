@@ -110,6 +110,21 @@ test("pipelines.update", async () => {
   ]);
 });
 
+test("pipelines.retrieve_config", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"config":{"type":"share_point","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}},"literal_credentials":["sample"],"name":"sample","pipeline_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","pipeline_type":"HephaistosPdfeed","schedule":"sample","scope":"schedule_only"}',
+  });
+  await client.pipelines.retrieveConfig(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config",
+  ]);
+});
+
 test("pipelines.update_config", async () => {
   const { client, requests } = mock({
     status: 204,

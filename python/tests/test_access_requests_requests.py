@@ -47,7 +47,8 @@ class AccessRequestsRequestsTest(unittest.TestCase):
             client.access_requests.requests.explain,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                ExplainAccessBody, '{"checks":[{"action":"sql_engine_table:drop"}]}'
+                ExplainAccessBody,
+                '{"checks":[{"action":"domain_verification:update"}]}',
             ),
         )
         self.assertEqual(

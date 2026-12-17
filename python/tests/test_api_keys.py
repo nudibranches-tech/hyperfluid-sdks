@@ -3,7 +3,7 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import CreateApiKeyRequest, SetApiKeyRateLimitsRequest
+from hyperfluid.models import CreateApiKeyRequest, UpdateApiKeyRequest
 
 from perseid_mock import call, decode, mock
 
@@ -53,21 +53,21 @@ class ApiKeysTest(unittest.TestCase):
             ],
         )
 
-    def test_update_rate_limits(self) -> None:
+    def test_update(self) -> None:
         client, requests = mock(
             200,
             "application/json",
             '{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}',
         )
         call(
-            client.api_keys.update_rate_limits,
+            client.api_keys.update,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(SetApiKeyRateLimitsRequest, "{}"),
+            body=decode(UpdateApiKeyRequest, "{}"),
         )
         self.assertEqual(
             requests,
             [
-                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6/rate-limits"
+                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6"
             ],
         )

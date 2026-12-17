@@ -28,7 +28,8 @@ public sealed partial record SlotUsage
 
     /// <summary>
     /// <c>''</c> for the organization, the environment's id or <c>unassigned</c>, the
-    /// model, <c>&lt;environment id or unassigned&gt;/&lt;model&gt;</c>, or the key's id.
+    /// model, <c>&lt;environment id or unassigned&gt;/&lt;model&gt;</c>, the key's id, or the
+    /// principal's id.
     /// </summary>
     [JsonPropertyName("scope_key")]
     public required string ScopeKey { get; init; }

@@ -41,6 +41,10 @@ public sealed partial record SelfLimit
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
+    /// <summary>The <c>principal_id</c> property.</summary>
+    [JsonPropertyName("principal_id")]
+    public Guid? PrincipalId { get; init; }
+
     /// <summary>The <c>scope</c> property.</summary>
     [JsonPropertyName("scope")]
     public required string Scope { get; init; }
@@ -60,6 +64,7 @@ public sealed partial record SelfLimit
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(LimitTokens, other.LimitTokens)
         && global::Hyperfluid.Equality.Equal(Model, other.Model)
+        && global::Hyperfluid.Equality.Equal(PrincipalId, other.PrincipalId)
         && global::Hyperfluid.Equality.Equal(Scope, other.Scope)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -73,6 +78,7 @@ public sealed partial record SelfLimit
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(LimitTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Model));
+        hash.Add(global::Hyperfluid.Equality.Hash(PrincipalId));
         hash.Add(global::Hyperfluid.Equality.Hash(Scope));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

@@ -35,11 +35,14 @@ type ScopeBudget struct {
 	// What the organization set on this target, when it did.
 	OrganizationLimitTokens *int64 `json:"organization_limit_tokens,omitempty"`
 
+	// The `users.id` or `service_accounts.id` of a principal budget.
+	PrincipalID *uuid.UUID `json:"principal_id,omitempty"`
+
 	// What is left of the limit, zero at the earliest. Absent without a limit.
 	RemainingTokens *int64 `json:"remaining_tokens,omitempty"`
 
-	// `api_key` | `environment_model` | `environment` | `model` |
-	// `organization` | `contract`.
+	// `api_key` | `user` | `service_account` | `environment_model` |
+	// `environment` | `model` | `organization` | `contract`.
 	Scope string `json:"scope"`
 
 	// Tokens actually consumed in this window.
@@ -64,7 +67,7 @@ func (v *ScopeBudget) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "api_key_id", "budget_window", "contract_limit_tokens", "harbor_id", "limit_source", "limit_tokens", "model", "organization_limit_tokens", "remaining_tokens", "scope", "used_consumed", "used_counted")
+	v.ExtraFields = extraFields(fields, "api_key_id", "budget_window", "contract_limit_tokens", "harbor_id", "limit_source", "limit_tokens", "model", "organization_limit_tokens", "principal_id", "remaining_tokens", "scope", "used_consumed", "used_counted")
 	return nil
 }
 

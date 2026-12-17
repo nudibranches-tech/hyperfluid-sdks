@@ -4,7 +4,7 @@ import { test } from "node:test";
 import {
   parseJson,
   CreateApiKeyRequestSerializer,
-  SetApiKeyRateLimitsRequestSerializer,
+  UpdateApiKeyRequestSerializer,
 } from "../../src/index.js";
 import { mock } from "./mock.js";
 
@@ -50,18 +50,18 @@ test("api_keys.revoke", async () => {
   ]);
 });
 
-test("api_keys.update_rate_limits", async () => {
+test("api_keys.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
     body: '{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","key_prefix":"sample","name":"sample","scopes":["sample"]}',
   });
-  await client.apiKeys.updateRateLimits(
+  await client.apiKeys.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    SetApiKeyRateLimitsRequestSerializer.parse(parseJson("{}"))
+    UpdateApiKeyRequestSerializer.parse(parseJson("{}"))
   );
   assert.deepEqual(requests, [
-    "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6/rate-limits",
+    "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6",
   ]);
 });

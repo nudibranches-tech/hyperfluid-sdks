@@ -163,6 +163,8 @@ export const PermissionKey = {
   AiAgentUpdate: "ai_agent:update",
   AiAgentDelete: "ai_agent:delete",
   ApiKeyCreate: "api_key:create",
+  ApiKeyCreateOrganizationKey: "api_key:create_organization_key",
+  ApiKeyUpdateAny: "api_key:update_any",
   ApiKeyRead: "api_key:read",
   ApiKeyDelete: "api_key:delete",
   UserInvite: "user:invite",

@@ -6,16 +6,13 @@ import "encoding/json"
 
 // UpdatePipelineConfigRequest is a tagged union discriminated by the type field.
 //
-// Discriminated union for pipeline *config update* requests.
+// Discriminated union for pipeline *config update* requests: one variant per
+// pipeline shape, plus `schedule` for the edit every pipeline accepts.
 //
-// Deliberately not every [`CreatePipelineRequestV2`] variant: it only grows a
-// case once an editor for that pipeline type exists, so the exhaustive
-// `match` this type's methods use can never silently no-op a variant nobody
-// wired up yet. SharePoint and GDrive are the same pipeline shape with a
-// different source (see the doc comment on `create_sharepoint_pipeline_crd`),
-// so they arrived together; other pipeline types stay editable only through
-// [`UpdatePipelineRequest`]'s `suspend`/`max_duration_minutes` until they get
-// their own editor.
+// A body states the settings the pipeline should end up with, not a patch.
+// The exceptions are credentials (left blank, a stored one is kept) and
+// `schedule` (omitted, the current one is kept). Name and environment never
+// change, nor does the one-off/recurring kind of the schedule.
 //
 // When [UpdatePipelineConfigRequest.IsKnown] reports true, exactly one variant pointer is
 // set, matching Type. A variant added to the API after this SDK
@@ -32,6 +29,26 @@ type UpdatePipelineConfigRequest struct {
 	SharePoint *UpdatePipelineConfigRequestSharePointVariant `json:"-"`
 	// GDrive is set when Type is UpdatePipelineConfigRequestGDrive.
 	GDrive *UpdatePipelineConfigRequestGDriveVariant `json:"-"`
+	// Trino is set when Type is UpdatePipelineConfigRequestTrino.
+	Trino *UpdatePipelineConfigRequestTrinoVariant `json:"-"`
+	// FileSorter is set when Type is UpdatePipelineConfigRequestFileSorter.
+	FileSorter *UpdatePipelineConfigRequestFileSorterVariant `json:"-"`
+	// S3Copy is set when Type is UpdatePipelineConfigRequestS3Copy.
+	S3Copy *UpdatePipelineConfigRequestS3CopyVariant `json:"-"`
+	// PageSplitter is set when Type is UpdatePipelineConfigRequestPageSplitter.
+	PageSplitter *UpdatePipelineConfigRequestPageSplitterVariant `json:"-"`
+	// ContextEnricher is set when Type is UpdatePipelineConfigRequestContextEnricher.
+	ContextEnricher *UpdatePipelineConfigRequestContextEnricherVariant `json:"-"`
+	// DecisionScan is set when Type is UpdatePipelineConfigRequestDecisionScan.
+	DecisionScan *UpdatePipelineConfigRequestDecisionScanVariant `json:"-"`
+	// InboundEmail is set when Type is UpdatePipelineConfigRequestInboundEmail.
+	InboundEmail *UpdatePipelineConfigRequestInboundEmailVariant `json:"-"`
+	// OpenData is set when Type is UpdatePipelineConfigRequestOpenData.
+	OpenData *UpdatePipelineConfigRequestOpenDataVariant `json:"-"`
+	// ConnectorIngest is set when Type is UpdatePipelineConfigRequestConnectorIngest.
+	ConnectorIngest *UpdatePipelineConfigRequestConnectorIngestVariant `json:"-"`
+	// Schedule is set when Type is UpdatePipelineConfigRequestSchedule.
+	Schedule *UpdatePipelineConfigRequestScheduleVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -46,8 +63,18 @@ type UpdatePipelineConfigRequestType string
 
 // Discriminator values for UpdatePipelineConfigRequest.
 const (
-	UpdatePipelineConfigRequestSharePoint UpdatePipelineConfigRequestType = "share_point"
-	UpdatePipelineConfigRequestGDrive     UpdatePipelineConfigRequestType = "g_drive"
+	UpdatePipelineConfigRequestSharePoint      UpdatePipelineConfigRequestType = "share_point"
+	UpdatePipelineConfigRequestGDrive          UpdatePipelineConfigRequestType = "g_drive"
+	UpdatePipelineConfigRequestTrino           UpdatePipelineConfigRequestType = "trino"
+	UpdatePipelineConfigRequestFileSorter      UpdatePipelineConfigRequestType = "file_sorter"
+	UpdatePipelineConfigRequestS3Copy          UpdatePipelineConfigRequestType = "s3_copy"
+	UpdatePipelineConfigRequestPageSplitter    UpdatePipelineConfigRequestType = "page_splitter"
+	UpdatePipelineConfigRequestContextEnricher UpdatePipelineConfigRequestType = "context_enricher"
+	UpdatePipelineConfigRequestDecisionScan    UpdatePipelineConfigRequestType = "decision_scan"
+	UpdatePipelineConfigRequestInboundEmail    UpdatePipelineConfigRequestType = "inbound_email"
+	UpdatePipelineConfigRequestOpenData        UpdatePipelineConfigRequestType = "open_data"
+	UpdatePipelineConfigRequestConnectorIngest UpdatePipelineConfigRequestType = "connector_ingest"
+	UpdatePipelineConfigRequestSchedule        UpdatePipelineConfigRequestType = "schedule"
 )
 
 // NewUpdatePipelineConfigRequestSharePoint builds a UpdatePipelineConfigRequest holding the share_point variant.
@@ -60,13 +87,63 @@ func NewUpdatePipelineConfigRequestGDrive(value UpdatePipelineConfigRequestGDriv
 	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestGDrive, GDrive: &value}
 }
 
+// NewUpdatePipelineConfigRequestTrino builds a UpdatePipelineConfigRequest holding the trino variant.
+func NewUpdatePipelineConfigRequestTrino(value UpdatePipelineConfigRequestTrinoVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestTrino, Trino: &value}
+}
+
+// NewUpdatePipelineConfigRequestFileSorter builds a UpdatePipelineConfigRequest holding the file_sorter variant.
+func NewUpdatePipelineConfigRequestFileSorter(value UpdatePipelineConfigRequestFileSorterVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestFileSorter, FileSorter: &value}
+}
+
+// NewUpdatePipelineConfigRequestS3Copy builds a UpdatePipelineConfigRequest holding the s3_copy variant.
+func NewUpdatePipelineConfigRequestS3Copy(value UpdatePipelineConfigRequestS3CopyVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestS3Copy, S3Copy: &value}
+}
+
+// NewUpdatePipelineConfigRequestPageSplitter builds a UpdatePipelineConfigRequest holding the page_splitter variant.
+func NewUpdatePipelineConfigRequestPageSplitter(value UpdatePipelineConfigRequestPageSplitterVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestPageSplitter, PageSplitter: &value}
+}
+
+// NewUpdatePipelineConfigRequestContextEnricher builds a UpdatePipelineConfigRequest holding the context_enricher variant.
+func NewUpdatePipelineConfigRequestContextEnricher(value UpdatePipelineConfigRequestContextEnricherVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestContextEnricher, ContextEnricher: &value}
+}
+
+// NewUpdatePipelineConfigRequestDecisionScan builds a UpdatePipelineConfigRequest holding the decision_scan variant.
+func NewUpdatePipelineConfigRequestDecisionScan(value UpdatePipelineConfigRequestDecisionScanVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestDecisionScan, DecisionScan: &value}
+}
+
+// NewUpdatePipelineConfigRequestInboundEmail builds a UpdatePipelineConfigRequest holding the inbound_email variant.
+func NewUpdatePipelineConfigRequestInboundEmail(value UpdatePipelineConfigRequestInboundEmailVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestInboundEmail, InboundEmail: &value}
+}
+
+// NewUpdatePipelineConfigRequestOpenData builds a UpdatePipelineConfigRequest holding the open_data variant.
+func NewUpdatePipelineConfigRequestOpenData(value UpdatePipelineConfigRequestOpenDataVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestOpenData, OpenData: &value}
+}
+
+// NewUpdatePipelineConfigRequestConnectorIngest builds a UpdatePipelineConfigRequest holding the connector_ingest variant.
+func NewUpdatePipelineConfigRequestConnectorIngest(value UpdatePipelineConfigRequestConnectorIngestVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestConnectorIngest, ConnectorIngest: &value}
+}
+
+// NewUpdatePipelineConfigRequestSchedule builds a UpdatePipelineConfigRequest holding the schedule variant.
+func NewUpdatePipelineConfigRequestSchedule(value UpdatePipelineConfigRequestScheduleVariant) UpdatePipelineConfigRequest {
+	return UpdatePipelineConfigRequest{Type: UpdatePipelineConfigRequestSchedule, Schedule: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the UpdatePipelineConfigRequest* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [UpdatePipelineConfigRequest.Raw].
 func (u UpdatePipelineConfigRequest) IsKnown() bool {
 	switch u.Type {
-	case UpdatePipelineConfigRequestSharePoint, UpdatePipelineConfigRequestGDrive:
+	case UpdatePipelineConfigRequestSharePoint, UpdatePipelineConfigRequestGDrive, UpdatePipelineConfigRequestTrino, UpdatePipelineConfigRequestFileSorter, UpdatePipelineConfigRequestS3Copy, UpdatePipelineConfigRequestPageSplitter, UpdatePipelineConfigRequestContextEnricher, UpdatePipelineConfigRequestDecisionScan, UpdatePipelineConfigRequestInboundEmail, UpdatePipelineConfigRequestOpenData, UpdatePipelineConfigRequestConnectorIngest, UpdatePipelineConfigRequestSchedule:
 		return true
 	}
 	return false
@@ -95,6 +172,56 @@ func (u UpdatePipelineConfigRequest) MarshalJSON() ([]byte, error) {
 			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
 		return marshalUnionVariant("type", "g_drive", u.GDrive)
+	case UpdatePipelineConfigRequestTrino:
+		if u.Trino == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "trino", u.Trino)
+	case UpdatePipelineConfigRequestFileSorter:
+		if u.FileSorter == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "file_sorter", u.FileSorter)
+	case UpdatePipelineConfigRequestS3Copy:
+		if u.S3Copy == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "s3_copy", u.S3Copy)
+	case UpdatePipelineConfigRequestPageSplitter:
+		if u.PageSplitter == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "page_splitter", u.PageSplitter)
+	case UpdatePipelineConfigRequestContextEnricher:
+		if u.ContextEnricher == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "context_enricher", u.ContextEnricher)
+	case UpdatePipelineConfigRequestDecisionScan:
+		if u.DecisionScan == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "decision_scan", u.DecisionScan)
+	case UpdatePipelineConfigRequestInboundEmail:
+		if u.InboundEmail == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "inbound_email", u.InboundEmail)
+	case UpdatePipelineConfigRequestOpenData:
+		if u.OpenData == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "open_data", u.OpenData)
+	case UpdatePipelineConfigRequestConnectorIngest:
+		if u.ConnectorIngest == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "connector_ingest", u.ConnectorIngest)
+	case UpdatePipelineConfigRequestSchedule:
+		if u.Schedule == nil {
+			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "schedule", u.Schedule)
 	}
 
 	if len(u.raw) > 0 {
@@ -128,6 +255,36 @@ func (u *UpdatePipelineConfigRequest) UnmarshalJSON(data []byte) error {
 	case UpdatePipelineConfigRequestGDrive:
 		u.GDrive = new(UpdatePipelineConfigRequestGDriveVariant)
 		return json.Unmarshal(data, u.GDrive)
+	case UpdatePipelineConfigRequestTrino:
+		u.Trino = new(UpdatePipelineConfigRequestTrinoVariant)
+		return json.Unmarshal(data, u.Trino)
+	case UpdatePipelineConfigRequestFileSorter:
+		u.FileSorter = new(UpdatePipelineConfigRequestFileSorterVariant)
+		return json.Unmarshal(data, u.FileSorter)
+	case UpdatePipelineConfigRequestS3Copy:
+		u.S3Copy = new(UpdatePipelineConfigRequestS3CopyVariant)
+		return json.Unmarshal(data, u.S3Copy)
+	case UpdatePipelineConfigRequestPageSplitter:
+		u.PageSplitter = new(UpdatePipelineConfigRequestPageSplitterVariant)
+		return json.Unmarshal(data, u.PageSplitter)
+	case UpdatePipelineConfigRequestContextEnricher:
+		u.ContextEnricher = new(UpdatePipelineConfigRequestContextEnricherVariant)
+		return json.Unmarshal(data, u.ContextEnricher)
+	case UpdatePipelineConfigRequestDecisionScan:
+		u.DecisionScan = new(UpdatePipelineConfigRequestDecisionScanVariant)
+		return json.Unmarshal(data, u.DecisionScan)
+	case UpdatePipelineConfigRequestInboundEmail:
+		u.InboundEmail = new(UpdatePipelineConfigRequestInboundEmailVariant)
+		return json.Unmarshal(data, u.InboundEmail)
+	case UpdatePipelineConfigRequestOpenData:
+		u.OpenData = new(UpdatePipelineConfigRequestOpenDataVariant)
+		return json.Unmarshal(data, u.OpenData)
+	case UpdatePipelineConfigRequestConnectorIngest:
+		u.ConnectorIngest = new(UpdatePipelineConfigRequestConnectorIngestVariant)
+		return json.Unmarshal(data, u.ConnectorIngest)
+	case UpdatePipelineConfigRequestSchedule:
+		u.Schedule = new(UpdatePipelineConfigRequestScheduleVariant)
+		return json.Unmarshal(data, u.Schedule)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

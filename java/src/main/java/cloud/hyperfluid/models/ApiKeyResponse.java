@@ -67,6 +67,9 @@ public final class ApiKeyResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> lastUsedAt = JsonField.missing();
 
+    @JsonProperty("managed")
+    private Boolean managed;
+
     @JsonProperty("max_llm_rpm")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> maxLlmRpm = JsonField.missing();
@@ -88,6 +91,9 @@ public final class ApiKeyResponse {
     @JsonProperty("owner_name")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> ownerName = JsonField.missing();
+
+    @JsonProperty("personal")
+    private Boolean personal;
 
     @JsonProperty("platform_max_llm_rpm")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -119,12 +125,14 @@ public final class ApiKeyResponse {
         this.id = builder.id;
         this.keyPrefix = builder.keyPrefix;
         this.lastUsedAt = builder.lastUsedAt;
+        this.managed = builder.managed;
         this.maxLlmRpm = builder.maxLlmRpm;
         this.maxLlmTpm = builder.maxLlmTpm;
         this.monthTokens = builder.monthTokens;
         this.name = builder.name;
         this.offPeakOnly = builder.offPeakOnly;
         this.ownerName = builder.ownerName;
+        this.personal = builder.personal;
         this.platformMaxLlmRpm = builder.platformMaxLlmRpm;
         this.platformMaxLlmTpm = builder.platformMaxLlmTpm;
         this.scopes = Utils.copyList(builder.scopes);
@@ -158,12 +166,14 @@ public final class ApiKeyResponse {
         builder.id = id;
         builder.keyPrefix = keyPrefix;
         builder.lastUsedAt = lastUsedAt;
+        builder.managed = managed;
         builder.maxLlmRpm = maxLlmRpm;
         builder.maxLlmTpm = maxLlmTpm;
         builder.monthTokens = monthTokens;
         builder.name = name;
         builder.offPeakOnly = offPeakOnly;
         builder.ownerName = ownerName;
+        builder.personal = personal;
         builder.platformMaxLlmRpm = platformMaxLlmRpm;
         builder.platformMaxLlmTpm = platformMaxLlmTpm;
         builder.scopes = Utils.mutableList(scopes);
@@ -267,6 +277,16 @@ public final class ApiKeyResponse {
     }
 
     /**
+     * The platform minted this key and finds it again by its name (a workstation's, an agent's, a
+     * pipeline's...): the name cannot be changed.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> managed() {
+        return Optional.ofNullable(managed);
+    }
+
+    /**
      * This organization's own ceilings for this key (ADR-0040), editable here.
      *
      * @return the value, empty when unset or null
@@ -320,6 +340,16 @@ public final class ApiKeyResponse {
      */
     public Optional<String> ownerName() {
         return ownerName.asOptional();
+    }
+
+    /**
+     * A personal key acts for its creator: its traffic also counts against their user token budget.
+     * An organization key is limited on its own.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> personal() {
+        return Optional.ofNullable(personal);
     }
 
     /**
@@ -398,12 +428,14 @@ public final class ApiKeyResponse {
                 && Objects.equals(id, that.id)
                 && Objects.equals(keyPrefix, that.keyPrefix)
                 && Objects.equals(lastUsedAt, that.lastUsedAt)
+                && Objects.equals(managed, that.managed)
                 && Objects.equals(maxLlmRpm, that.maxLlmRpm)
                 && Objects.equals(maxLlmTpm, that.maxLlmTpm)
                 && Objects.equals(monthTokens, that.monthTokens)
                 && Objects.equals(name, that.name)
                 && Objects.equals(offPeakOnly, that.offPeakOnly)
                 && Objects.equals(ownerName, that.ownerName)
+                && Objects.equals(personal, that.personal)
                 && Objects.equals(platformMaxLlmRpm, that.platformMaxLlmRpm)
                 && Objects.equals(platformMaxLlmTpm, that.platformMaxLlmTpm)
                 && Objects.equals(scopes, that.scopes)
@@ -424,12 +456,14 @@ public final class ApiKeyResponse {
                 id,
                 keyPrefix,
                 lastUsedAt,
+                managed,
                 maxLlmRpm,
                 maxLlmTpm,
                 monthTokens,
                 name,
                 offPeakOnly,
                 ownerName,
+                personal,
                 platformMaxLlmRpm,
                 platformMaxLlmTpm,
                 scopes,
@@ -460,6 +494,8 @@ public final class ApiKeyResponse {
                 + keyPrefix
                 + ", lastUsedAt="
                 + lastUsedAt
+                + ", managed="
+                + managed
                 + ", maxLlmRpm="
                 + maxLlmRpm
                 + ", maxLlmTpm="
@@ -472,6 +508,8 @@ public final class ApiKeyResponse {
                 + offPeakOnly
                 + ", ownerName="
                 + ownerName
+                + ", personal="
+                + personal
                 + ", platformMaxLlmRpm="
                 + platformMaxLlmRpm
                 + ", platformMaxLlmTpm="
@@ -497,12 +535,14 @@ public final class ApiKeyResponse {
         private UUID id;
         private String keyPrefix;
         private JsonField<OffsetDateTime> lastUsedAt = JsonField.missing();
+        private Boolean managed;
         private JsonField<Integer> maxLlmRpm = JsonField.missing();
         private JsonField<Long> maxLlmTpm = JsonField.missing();
         private JsonField<Long> monthTokens = JsonField.missing();
         private String name;
         private Boolean offPeakOnly;
         private JsonField<String> ownerName = JsonField.missing();
+        private Boolean personal;
         private JsonField<Integer> platformMaxLlmRpm = JsonField.missing();
         private JsonField<Long> platformMaxLlmTpm = JsonField.missing();
         private List<String> scopes;
@@ -626,6 +666,18 @@ public final class ApiKeyResponse {
         }
 
         /**
+         * The platform minted this key and finds it again by its name (a workstation's, an agent's,
+         * a pipeline's...): the name cannot be changed.
+         *
+         * @param managed the value
+         * @return this builder
+         */
+        public Builder managed(Boolean managed) {
+            this.managed = managed;
+            return this;
+        }
+
+        /**
          * This organization's own ceilings for this key (ADR-0040), editable here.
          *
          * @param maxLlmRpm the value, null to send an explicit {@code null}
@@ -690,6 +742,18 @@ public final class ApiKeyResponse {
          */
         public Builder ownerName(String ownerName) {
             this.ownerName = JsonField.ofNullable(ownerName);
+            return this;
+        }
+
+        /**
+         * A personal key acts for its creator: its traffic also counts against their user token
+         * budget. An organization key is limited on its own.
+         *
+         * @param personal the value
+         * @return this builder
+         */
+        public Builder personal(Boolean personal) {
+            this.personal = personal;
             return this;
         }
 

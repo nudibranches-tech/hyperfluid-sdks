@@ -12,7 +12,7 @@ from ..models import (
     ApiKeyResponse,
     CreateApiKeyRequest,
     CreateApiKeyResponse,
-    SetApiKeyRateLimitsRequest,
+    UpdateApiKeyRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -74,11 +74,16 @@ class AsyncApiKeys(ApiBaseAsync):
         organization_id: UUID,
         *,
         name: str,
+        default_lane: str | None | Unset = UNSET,
         expires_in_days: int | None | Unset = UNSET,
         harbor_id: UUID | None | Unset = UNSET,
         max_llm_rpm: int | None | Unset = UNSET,
         max_llm_tpm: int | None | Unset = UNSET,
+        month_tokens: int | None | Unset = UNSET,
+        off_peak_only: bool | None | Unset = UNSET,
+        personal: bool | None | Unset = UNSET,
         scopes: builtins.list[str] | None = None,
+        slot_tokens: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -87,8 +92,13 @@ class AsyncApiKeys(ApiBaseAsync):
     ) -> CreateApiKeyResponse:
         """`POST /api/v1/organizations/{organization_id}/api-keys`.
 
+        :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none.
         :param harbor_id: The environment (harbor) the key is bound to, for the LLM token budgets (ADR-0084 D14). It must belong to the organization, is fixed at creation, and is REQUIRED once the organization has an environment-scoped token budget: an unbound key would otherwise be a way out of it. Absent on an organization with no such budget: the key counts under the `unassigned` environment.
-        :param max_llm_rpm: Optional per-key inference rate ceilings (ADR-0040) — how much of the organization's own rate this key may use. Absent = no key-level ceiling; the org's ceiling and the platform policy still apply."""
+        :param max_llm_rpm: Optional per-key inference rate ceilings (ADR-0040) — how much of the organization's own rate this key may use. Absent = no key-level ceiling; the org's ceiling and the platform policy still apply.
+        :param month_tokens: Tokens the key may count per calendar month. Same rules as `slot_tokens`.
+        :param off_peak_only: Refuse the key outside the off-peak windows.
+        :param personal: A personal key acts for the user creating it: its traffic also counts against their user token budget. `false`: an organization key, for an application, limited on its own, which needs `api_key:create_organization_key`. Absent: personal for a user, organization for a service account (which cannot hold a personal key).
+        :param slot_tokens: Tokens an organization key may count per 2h slot, stored as the organization's own `api_key` budget (ADR-0084). Positive, not above the contract, its environment's budget nor the organization budget. Refused on a personal key, which draws on its owner's user limit."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -100,12 +110,17 @@ class AsyncApiKeys(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateApiKeyRequest(
+                        default_lane=default_lane,
                         expires_in_days=expires_in_days,
                         harbor_id=harbor_id,
                         max_llm_rpm=max_llm_rpm,
                         max_llm_tpm=max_llm_tpm,
+                        month_tokens=month_tokens,
                         name=name,
+                        off_peak_only=off_peak_only,
+                        personal=personal,
                         scopes=scopes,
+                        slot_tokens=slot_tokens,
                     ),
                     CreateApiKeyRequest,
                 ),
@@ -154,7 +169,7 @@ class AsyncApiKeys(ApiBaseAsync):
             )
         )
 
-    async def update_rate_limits(
+    async def update(
         self,
         organization_id: UUID,
         key_id: UUID,
@@ -163,7 +178,9 @@ class AsyncApiKeys(ApiBaseAsync):
         max_llm_rpm: int | None | Unset = UNSET,
         max_llm_tpm: int | None | Unset = UNSET,
         month_tokens: int | None | Unset = UNSET,
+        name: str | None | Unset = UNSET,
         off_peak_only: bool | None | Unset = UNSET,
+        scopes: builtins.list[str] | None | Unset = UNSET,
         slot_tokens: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -171,16 +188,20 @@ class AsyncApiKeys(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ApiKeyResponse:
-        """`PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits`.
+        """`PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}`.
 
-        :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none. Omitted: kept; `null`: cleared.
+        :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none.
+        :param max_llm_rpm: This organization's own requests-per-minute ceiling for the key.
+        :param max_llm_tpm: This organization's own tokens-per-minute ceiling for the key.
         :param month_tokens: Tokens this key may count per calendar month. Same rules as `slot_tokens`.
-        :param off_peak_only: Refuse the key outside the off-peak windows. Omitted: kept.
-        :param slot_tokens: Tokens this key may count per 2h slot, stored as the organization's own `api_key` budget. Positive and not above the contract. Omitted: kept; `null`: removed."""
+        :param name: The new name. A key cannot lose its name: `null` is refused (400), and so is a name reserved for keys the platform manages. A key the platform manages (`managed` on the key) cannot be renamed (409).
+        :param off_peak_only: Refuse the key outside the off-peak windows. A flag has no "removed" state: `null` reads as omitted.
+        :param scopes: The models the key may call, replacing the whole list: `model:*` or `model:<name>`. A key cannot have none: `null` and an empty list are refused (400). Refused for a managed key (409), like `name`.
+        :param slot_tokens: Tokens this organization key may count per 2h slot, stored as the organization's own `api_key` budget. Same rules as on creation; `null` removes it, on a personal key too."""
         response = await self._request(
             ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits",
+                method="patch",
+                path="/api/v1/organizations/{organization_id}/api-keys/{key_id}",
                 path_params={
                     "organization_id": encode_path_param(
                         "organization_id", organization_id, "simple", False
@@ -188,15 +209,17 @@ class AsyncApiKeys(ApiBaseAsync):
                     "key_id": encode_path_param("key_id", key_id, "simple", False),
                 },
                 json_body=to_json_value(
-                    SetApiKeyRateLimitsRequest(
+                    UpdateApiKeyRequest(
                         default_lane=default_lane,
                         max_llm_rpm=max_llm_rpm,
                         max_llm_tpm=max_llm_tpm,
                         month_tokens=month_tokens,
+                        name=name,
                         off_peak_only=off_peak_only,
+                        scopes=scopes,
                         slot_tokens=slot_tokens,
                     ),
-                    SetApiKeyRateLimitsRequest,
+                    UpdateApiKeyRequest,
                 ),
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -218,9 +241,7 @@ class AsyncApiKeysWithRawResponse:
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create = async_to_raw_response_wrapper(resource.create)
         self.revoke = async_to_raw_response_wrapper(resource.revoke)
-        self.update_rate_limits = async_to_raw_response_wrapper(
-            resource.update_rate_limits
-        )
+        self.update = async_to_raw_response_wrapper(resource.update)
 
 
 class ApiKeys(ApiBaseSync):
@@ -268,11 +289,16 @@ class ApiKeys(ApiBaseSync):
         organization_id: UUID,
         *,
         name: str,
+        default_lane: str | None | Unset = UNSET,
         expires_in_days: int | None | Unset = UNSET,
         harbor_id: UUID | None | Unset = UNSET,
         max_llm_rpm: int | None | Unset = UNSET,
         max_llm_tpm: int | None | Unset = UNSET,
+        month_tokens: int | None | Unset = UNSET,
+        off_peak_only: bool | None | Unset = UNSET,
+        personal: bool | None | Unset = UNSET,
         scopes: builtins.list[str] | None = None,
+        slot_tokens: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -281,8 +307,13 @@ class ApiKeys(ApiBaseSync):
     ) -> CreateApiKeyResponse:
         """`POST /api/v1/organizations/{organization_id}/api-keys`.
 
+        :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none.
         :param harbor_id: The environment (harbor) the key is bound to, for the LLM token budgets (ADR-0084 D14). It must belong to the organization, is fixed at creation, and is REQUIRED once the organization has an environment-scoped token budget: an unbound key would otherwise be a way out of it. Absent on an organization with no such budget: the key counts under the `unassigned` environment.
-        :param max_llm_rpm: Optional per-key inference rate ceilings (ADR-0040) — how much of the organization's own rate this key may use. Absent = no key-level ceiling; the org's ceiling and the platform policy still apply."""
+        :param max_llm_rpm: Optional per-key inference rate ceilings (ADR-0040) — how much of the organization's own rate this key may use. Absent = no key-level ceiling; the org's ceiling and the platform policy still apply.
+        :param month_tokens: Tokens the key may count per calendar month. Same rules as `slot_tokens`.
+        :param off_peak_only: Refuse the key outside the off-peak windows.
+        :param personal: A personal key acts for the user creating it: its traffic also counts against their user token budget. `false`: an organization key, for an application, limited on its own, which needs `api_key:create_organization_key`. Absent: personal for a user, organization for a service account (which cannot hold a personal key).
+        :param slot_tokens: Tokens an organization key may count per 2h slot, stored as the organization's own `api_key` budget (ADR-0084). Positive, not above the contract, its environment's budget nor the organization budget. Refused on a personal key, which draws on its owner's user limit."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -294,12 +325,17 @@ class ApiKeys(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateApiKeyRequest(
+                        default_lane=default_lane,
                         expires_in_days=expires_in_days,
                         harbor_id=harbor_id,
                         max_llm_rpm=max_llm_rpm,
                         max_llm_tpm=max_llm_tpm,
+                        month_tokens=month_tokens,
                         name=name,
+                        off_peak_only=off_peak_only,
+                        personal=personal,
                         scopes=scopes,
+                        slot_tokens=slot_tokens,
                     ),
                     CreateApiKeyRequest,
                 ),
@@ -348,7 +384,7 @@ class ApiKeys(ApiBaseSync):
             )
         )
 
-    def update_rate_limits(
+    def update(
         self,
         organization_id: UUID,
         key_id: UUID,
@@ -357,7 +393,9 @@ class ApiKeys(ApiBaseSync):
         max_llm_rpm: int | None | Unset = UNSET,
         max_llm_tpm: int | None | Unset = UNSET,
         month_tokens: int | None | Unset = UNSET,
+        name: str | None | Unset = UNSET,
         off_peak_only: bool | None | Unset = UNSET,
+        scopes: builtins.list[str] | None | Unset = UNSET,
         slot_tokens: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -365,16 +403,20 @@ class ApiKeys(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> ApiKeyResponse:
-        """`PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits`.
+        """`PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}`.
 
-        :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none. Omitted: kept; `null`: cleared.
+        :param default_lane: The lane (`interactive` or `batch`) the key's calls take when the call names none.
+        :param max_llm_rpm: This organization's own requests-per-minute ceiling for the key.
+        :param max_llm_tpm: This organization's own tokens-per-minute ceiling for the key.
         :param month_tokens: Tokens this key may count per calendar month. Same rules as `slot_tokens`.
-        :param off_peak_only: Refuse the key outside the off-peak windows. Omitted: kept.
-        :param slot_tokens: Tokens this key may count per 2h slot, stored as the organization's own `api_key` budget. Positive and not above the contract. Omitted: kept; `null`: removed."""
+        :param name: The new name. A key cannot lose its name: `null` is refused (400), and so is a name reserved for keys the platform manages. A key the platform manages (`managed` on the key) cannot be renamed (409).
+        :param off_peak_only: Refuse the key outside the off-peak windows. A flag has no "removed" state: `null` reads as omitted.
+        :param scopes: The models the key may call, replacing the whole list: `model:*` or `model:<name>`. A key cannot have none: `null` and an empty list are refused (400). Refused for a managed key (409), like `name`.
+        :param slot_tokens: Tokens this organization key may count per 2h slot, stored as the organization's own `api_key` budget. Same rules as on creation; `null` removes it, on a personal key too."""
         response = self._request(
             ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits",
+                method="patch",
+                path="/api/v1/organizations/{organization_id}/api-keys/{key_id}",
                 path_params={
                     "organization_id": encode_path_param(
                         "organization_id", organization_id, "simple", False
@@ -382,15 +424,17 @@ class ApiKeys(ApiBaseSync):
                     "key_id": encode_path_param("key_id", key_id, "simple", False),
                 },
                 json_body=to_json_value(
-                    SetApiKeyRateLimitsRequest(
+                    UpdateApiKeyRequest(
                         default_lane=default_lane,
                         max_llm_rpm=max_llm_rpm,
                         max_llm_tpm=max_llm_tpm,
                         month_tokens=month_tokens,
+                        name=name,
                         off_peak_only=off_peak_only,
+                        scopes=scopes,
                         slot_tokens=slot_tokens,
                     ),
-                    SetApiKeyRateLimitsRequest,
+                    UpdateApiKeyRequest,
                 ),
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -412,4 +456,4 @@ class ApiKeysWithRawResponse:
         self.list = to_raw_response_wrapper(resource.list)
         self.create = to_raw_response_wrapper(resource.create)
         self.revoke = to_raw_response_wrapper(resource.revoke)
-        self.update_rate_limits = to_raw_response_wrapper(resource.update_rate_limits)
+        self.update = to_raw_response_wrapper(resource.update)

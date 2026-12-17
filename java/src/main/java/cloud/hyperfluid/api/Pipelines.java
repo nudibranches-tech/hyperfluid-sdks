@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.CountRefRequest;
 import cloud.hyperfluid.models.CreatePipelineRequestV2;
 import cloud.hyperfluid.models.CreateRefRequest;
 import cloud.hyperfluid.models.PipelineDetailResponse;
+import cloud.hyperfluid.models.PipelineEditableConfig;
 import cloud.hyperfluid.models.PipelineResponseData;
 import cloud.hyperfluid.models.PipelineSort;
 import cloud.hyperfluid.models.PipelineStatusFilter;
@@ -497,10 +498,66 @@ public final class Pipelines {
     }
 
     /**
-     * Update a SharePoint or GDrive connector's settings - site/library/folder,
-     * service-account/tenant credential, destination bucket/prefix, schedule - without recreating
-     * the pipeline. See <code>UpdatePipelineConfigRequest</code>'s own doc comment for what stays
-     * fixed (name, harbor, extraction) and why.
+     * The settings of a pipeline as its edit form reads them, rebuilt from its stored definition. A
+     * key stored inline is never returned: its field is listed in <code>literal_credentials</code>,
+     * and an edit leaving it blank keeps it.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @return the response body
+     */
+    public PipelineEditableConfig retrieveConfig(final UUID organizationId, final UUID pipelineId) {
+        return retrieveConfig(organizationId, pipelineId, RequestOptions.none());
+    }
+
+    /**
+     * The settings of a pipeline as its edit form reads them, rebuilt from its stored definition. A
+     * key stored inline is never returned: its field is listed in <code>literal_credentials</code>,
+     * and an edit leaving it blank keeps it.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param pipelineId the {@code pipeline_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public PipelineEditableConfig retrieveConfig(
+            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
+        return exchangeRetrieveConfig(organizationId, pipelineId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<PipelineEditableConfig> exchangeRetrieveConfig(
+            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(pipelineId, "pipeline_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("pipelines")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "pipeline_id",
+                                        Utils.encodePathParam(
+                                                "pipeline_id", pipelineId, "simple", false)))
+                        .addPathSegments("config")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(PipelineEditableConfig.class);
+    }
+
+    /**
+     * Update a pipeline's settings without recreating it: every setting it was created with, or
+     * only its schedule. See <code>UpdatePipelineConfigRequest</code>'s own doc comment for what
+     * stays fixed (name, environment, schedule kind).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -515,10 +572,9 @@ public final class Pipelines {
     }
 
     /**
-     * Update a SharePoint or GDrive connector's settings - site/library/folder,
-     * service-account/tenant credential, destination bucket/prefix, schedule - without recreating
-     * the pipeline. See <code>UpdatePipelineConfigRequest</code>'s own doc comment for what stays
-     * fixed (name, harbor, extraction) and why.
+     * Update a pipeline's settings without recreating it: every setting it was created with, or
+     * only its schedule. See <code>UpdatePipelineConfigRequest</code>'s own doc comment for what
+     * stays fixed (name, environment, schedule kind).
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -1531,10 +1587,42 @@ public final class Pipelines {
         }
 
         /**
-         * Update a SharePoint or GDrive connector's settings - site/library/folder,
-         * service-account/tenant credential, destination bucket/prefix, schedule - without
-         * recreating the pipeline. See <code>UpdatePipelineConfigRequest</code>'s own doc comment
-         * for what stays fixed (name, harbor, extraction) and why.
+         * The settings of a pipeline as its edit form reads them, rebuilt from its stored
+         * definition. A key stored inline is never returned: its field is listed in <code>
+         * literal_credentials</code>, and an edit leaving it blank keeps it.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<PipelineEditableConfig> retrieveConfig(
+                final UUID organizationId, final UUID pipelineId) {
+            return retrieveConfig(organizationId, pipelineId, RequestOptions.none());
+        }
+
+        /**
+         * The settings of a pipeline as its edit form reads them, rebuilt from its stored
+         * definition. A key stored inline is never returned: its field is listed in <code>
+         * literal_credentials</code>, and an edit leaving it blank keeps it.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param pipelineId the {@code pipeline_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<PipelineEditableConfig> retrieveConfig(
+                final UUID organizationId,
+                final UUID pipelineId,
+                final RequestOptions requestOptions) {
+            return Pipelines.this
+                    .exchangeRetrieveConfig(organizationId, pipelineId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Update a pipeline's settings without recreating it: every setting it was created with, or
+         * only its schedule. See <code>UpdatePipelineConfigRequest</code>'s own doc comment for
+         * what stays fixed (name, environment, schedule kind).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1550,10 +1638,9 @@ public final class Pipelines {
         }
 
         /**
-         * Update a SharePoint or GDrive connector's settings - site/library/folder,
-         * service-account/tenant credential, destination bucket/prefix, schedule - without
-         * recreating the pipeline. See <code>UpdatePipelineConfigRequest</code>'s own doc comment
-         * for what stays fixed (name, harbor, extraction) and why.
+         * Update a pipeline's settings without recreating it: every setting it was created with, or
+         * only its schedule. See <code>UpdatePipelineConfigRequest</code>'s own doc comment for
+         * what stays fixed (name, environment, schedule kind).
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter

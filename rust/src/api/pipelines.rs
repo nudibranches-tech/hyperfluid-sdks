@@ -694,10 +694,33 @@ impl Pipelines {
         .empty(&self.cfg)
     }
 
-    /// Update a SharePoint or GDrive connector's settings - site/library/folder,
-    /// service-account/tenant credential, destination bucket/prefix, schedule -
-    /// without recreating the pipeline. See `UpdatePipelineConfigRequest`'s own
-    /// doc comment for what stays fixed (name, harbor, extraction) and why.
+    /// The settings of a pipeline as its edit form reads them, rebuilt from its
+    /// stored definition. A key stored inline is never returned: its field is
+    /// listed in `literal_credentials`, and an edit leaving it blank keeps it.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn retrieve_config(
+        &self,
+        organization_id: uuid::Uuid,
+        pipeline_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::PipelineEditableConfig> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config",
+        )
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// Update a pipeline's settings without recreating it: every setting it was
+    /// created with, or only its schedule. See `UpdatePipelineConfigRequest`'s own
+    /// doc comment for what stays fixed (name, environment, schedule kind).
     ///
     /// `PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config`.
     ///

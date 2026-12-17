@@ -596,7 +596,7 @@ pub use self::{
         ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions,
     },
     managed_postgresql_imports::{
-        ManagedPostgresqlImports,
+        ManagedPostgresqlImports, ManagedPostgresqlImportsListLogsOptions,
         ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions,
         ManagedPostgresqlImportsUploadOptions,
     },

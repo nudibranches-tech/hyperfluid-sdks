@@ -11,6 +11,7 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Audit payload for a change of a desktop's transport override (ADR-0094).
+/// Read only since ADR-0097: nothing writes it any more.
 /// <c>None</c> on either side is "follow the default".
 /// </summary>
 public sealed partial record VirtualDesktopTransportLog

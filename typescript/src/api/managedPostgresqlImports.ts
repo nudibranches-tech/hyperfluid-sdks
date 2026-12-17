@@ -17,6 +17,10 @@ import {
   ManagedPostgresqlImportCrdResponseSerializer,
 } from "../models/managedPostgresqlImportCrdResponse.js";
 import {
+  type ManagedPostgresqlImportLogsResponse,
+  ManagedPostgresqlImportLogsResponseSerializer,
+} from "../models/managedPostgresqlImportLogsResponse.js";
+import {
   type ManagedPostgresqlImportResponse,
   ManagedPostgresqlImportResponseSerializer,
 } from "../models/managedPostgresqlImportResponse.js";
@@ -46,6 +50,12 @@ import {
   type RequestOptions,
 } from "../request.js";
 import type { UploadBody } from "../streaming.js";
+
+/** The query and header parameters of `listLogs`. */
+export interface ManagedPostgresqlImportsListLogsOptions {
+  /** Number of trailing lines to return per container (default 500, at most 5000). */
+  tailLines?: number | undefined;
+}
 
 /** The query and header parameters of `listOrganizationManagedPostgresqlImports`. */
 export interface ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions {
@@ -139,6 +149,28 @@ export class ManagedPostgresqlImports {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("import_id", importId, "simple", false);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs`. */
+  public listLogs(
+    organizationId: string,
+    importId: string,
+    options?: ManagedPostgresqlImportsListLogsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ManagedPostgresqlImportLogsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("import_id", importId, "simple", false);
+    request.setQueryParam("tail_lines", options?.tailLines);
+    return request.send(
+      this.requestCtx,
+      ManagedPostgresqlImportLogsResponseSerializer.parse,
+      requestOptions
+    );
   }
 
   /**

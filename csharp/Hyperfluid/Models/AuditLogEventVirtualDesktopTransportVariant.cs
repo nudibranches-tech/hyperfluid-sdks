@@ -10,7 +10,9 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// The per-desktop transport override changed (ADR-0094): set, changed
+/// The per-desktop transport override changed (ADR-0094). No longer
+/// written since ADR-0097 removed the override; kept so the rows written
+/// before stay readable. Set, changed
 /// or removed by the owner, or by a break-glass holder with a reason.
 /// </summary>
 public sealed partial record AuditLogEventVirtualDesktopTransportVariant

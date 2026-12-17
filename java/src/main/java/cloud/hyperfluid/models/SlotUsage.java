@@ -112,7 +112,8 @@ public final class SlotUsage {
 
     /**
      * <code>''</code> for the organization, the environment's id or <code>unassigned</code>, the
-     * model, <code>&lt;environment id or unassigned&gt;/&lt;model&gt;</code>, or the key's id.
+     * model, <code>&lt;environment id or unassigned&gt;/&lt;model&gt;</code>, the key's id, or the
+     * principal's id.
      *
      * @return the value, never null
      */
@@ -235,8 +236,8 @@ public final class SlotUsage {
 
         /**
          * <code>''</code> for the organization, the environment's id or <code>unassigned</code>,
-         * the model, <code>&lt;environment id or unassigned&gt;/&lt;model&gt;</code>, or the key's
-         * id.
+         * the model, <code>&lt;environment id or unassigned&gt;/&lt;model&gt;</code>, the key's id,
+         * or the principal's id.
          *
          * @param scopeKey the value
          * @return this builder

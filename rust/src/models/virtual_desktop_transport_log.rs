@@ -2,6 +2,7 @@
 use super::desktop_transport::DesktopTransport;
 
 /// Audit payload for a change of a desktop's transport override (ADR-0094).
+/// Read only since ADR-0097: nothing writes it any more.
 /// `None` on either side is "follow the default".
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

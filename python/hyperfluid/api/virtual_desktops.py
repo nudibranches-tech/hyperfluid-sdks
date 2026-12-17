@@ -12,14 +12,10 @@ from ..models import (
     BluewarpClientKindLiteral,
     BluewarpKeyAlgorithm,
     BluewarpKeyAlgorithmLiteral,
-    DesktopTransport,
-    DesktopTransportLiteral,
     ListMyVirtualDesktopsResponse,
     OpenVirtualDesktopBluewarpSessionBody,
     OpenVirtualDesktopBluewarpSessionResponse,
-    OpenVirtualDesktopSessionResponse,
     RenewVirtualDesktopBluewarpSessionResponse,
-    SetVirtualDesktopTransportBody,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -97,8 +93,8 @@ class AsyncVirtualDesktops(ApiBaseAsync):
     ) -> OpenVirtualDesktopBluewarpSessionResponse:
         """Opens a Bluewarp session on the caller's own desktop.
 
-        Every check runs first, in the RDP mint's order with the transport steps
-        (build contract 1.9). The session is written and its `Authorized` audit
+        Every check runs first, in ADR-0078's order with the Bluewarp steps
+        (build contract 1.9, ADR-0097). The session is written and its `Authorized` audit
         row acknowledged, the relay ticket registered, and only then the
         60-second token signed. The token is bound to the key whose thumbprint the
         body names and is verified by the desktop's host; there is no username and
@@ -183,100 +179,6 @@ class AsyncVirtualDesktops(ApiBaseAsync):
         )
         return decode_response(response, RenewVirtualDesktopBluewarpSessionResponse)
 
-    async def create_organization_virtual_machine_desktop_session(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OpenVirtualDesktopSessionResponse:
-        """Opens a session on the caller's own desktop.
-
-        Every check runs first (README 1.8). The session is written and its
-        `Authorized` audit row acknowledged before the 60-second token is signed;
-        the response carries the one-session guest password and is never cached."""
-        response = await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OpenVirtualDesktopSessionResponse)
-
-    async def update_organization_virtual_machine_desktop_transport(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        *,
-        reason: str | None | Unset = UNSET,
-        transport: DesktopTransport | DesktopTransportLiteral | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """Sets or removes a desktop's transport override.
-
-        The desktop's owner, or anyone holding `virtual_machine:desktop_break_glass`
-        on it with a `reason`. The override must name a transport the rules allow;
-        `null` removes it. Audited (`virtual_desktop_transport`) before the write.
-        A running desktop is restarted by the operator to apply it: the same
-        conditional write sets a fresh `spec.restartRequest` (the caller does not
-        restart it). A stopped desktop moves at its next start; meanwhile the
-        change is reported as `pending`.
-
-        :param reason: Required, 1 to 500 characters, when the caller is not the owner (break-glass)."""
-        await self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    SetVirtualDesktopTransportBody(
-                        reason=reason,
-                        transport=transport,
-                    ),
-                    SetVirtualDesktopTransportBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
 
 class AsyncVirtualDesktopsWithRawResponse:
     """The methods of :class:`AsyncVirtualDesktops`, returning an :class:`APIResponse`."""
@@ -291,16 +193,6 @@ class AsyncVirtualDesktopsWithRawResponse:
         self.renew_organization_virtual_machine_bluewarp_session = (
             async_to_raw_response_wrapper(
                 resource.renew_organization_virtual_machine_bluewarp_session
-            )
-        )
-        self.create_organization_virtual_machine_desktop_session = (
-            async_to_raw_response_wrapper(
-                resource.create_organization_virtual_machine_desktop_session
-            )
-        )
-        self.update_organization_virtual_machine_desktop_transport = (
-            async_to_raw_response_wrapper(
-                resource.update_organization_virtual_machine_desktop_transport
             )
         )
 
@@ -366,8 +258,8 @@ class VirtualDesktops(ApiBaseSync):
     ) -> OpenVirtualDesktopBluewarpSessionResponse:
         """Opens a Bluewarp session on the caller's own desktop.
 
-        Every check runs first, in the RDP mint's order with the transport steps
-        (build contract 1.9). The session is written and its `Authorized` audit
+        Every check runs first, in ADR-0078's order with the Bluewarp steps
+        (build contract 1.9, ADR-0097). The session is written and its `Authorized` audit
         row acknowledged, the relay ticket registered, and only then the
         60-second token signed. The token is bound to the key whose thumbprint the
         body names and is verified by the desktop's host; there is no username and
@@ -452,100 +344,6 @@ class VirtualDesktops(ApiBaseSync):
         )
         return decode_response(response, RenewVirtualDesktopBluewarpSessionResponse)
 
-    def create_organization_virtual_machine_desktop_session(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OpenVirtualDesktopSessionResponse:
-        """Opens a session on the caller's own desktop.
-
-        Every check runs first (README 1.8). The session is written and its
-        `Authorized` audit row acknowledged before the 60-second token is signed;
-        the response carries the one-session guest password and is never cached."""
-        response = self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OpenVirtualDesktopSessionResponse)
-
-    def update_organization_virtual_machine_desktop_transport(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        *,
-        reason: str | None | Unset = UNSET,
-        transport: DesktopTransport | DesktopTransportLiteral | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """Sets or removes a desktop's transport override.
-
-        The desktop's owner, or anyone holding `virtual_machine:desktop_break_glass`
-        on it with a `reason`. The override must name a transport the rules allow;
-        `null` removes it. Audited (`virtual_desktop_transport`) before the write.
-        A running desktop is restarted by the operator to apply it: the same
-        conditional write sets a fresh `spec.restartRequest` (the caller does not
-        restart it). A stopped desktop moves at its next start; meanwhile the
-        change is reported as `pending`.
-
-        :param reason: Required, 1 to 500 characters, when the caller is not the owner (break-glass)."""
-        self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    SetVirtualDesktopTransportBody(
-                        reason=reason,
-                        transport=transport,
-                    ),
-                    SetVirtualDesktopTransportBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
 
 class VirtualDesktopsWithRawResponse:
     """The methods of :class:`VirtualDesktops`, returning an :class:`APIResponse`."""
@@ -560,15 +358,5 @@ class VirtualDesktopsWithRawResponse:
         self.renew_organization_virtual_machine_bluewarp_session = (
             to_raw_response_wrapper(
                 resource.renew_organization_virtual_machine_bluewarp_session
-            )
-        )
-        self.create_organization_virtual_machine_desktop_session = (
-            to_raw_response_wrapper(
-                resource.create_organization_virtual_machine_desktop_session
-            )
-        )
-        self.update_organization_virtual_machine_desktop_transport = (
-            to_raw_response_wrapper(
-                resource.update_organization_virtual_machine_desktop_transport
             )
         )

@@ -88,15 +88,6 @@ public final class SecurityPolicy implements ToQueryParam {
                     "virtual_desktops_recording_required",
                     Value.VIRTUAL_DESKTOPS_RECORDING_REQUIRED);
 
-    /** The value {@code "virtual_desktops_bluewarp"}. */
-    public static final SecurityPolicy VIRTUAL_DESKTOPS_BLUEWARP =
-            new SecurityPolicy("virtual_desktops_bluewarp", Value.VIRTUAL_DESKTOPS_BLUEWARP);
-
-    /** The value {@code "virtual_desktops_rdp_fallback"}. */
-    public static final SecurityPolicy VIRTUAL_DESKTOPS_RDP_FALLBACK =
-            new SecurityPolicy(
-                    "virtual_desktops_rdp_fallback", Value.VIRTUAL_DESKTOPS_RDP_FALLBACK);
-
     /** The value {@code "red_team_max_profile"}. */
     public static final SecurityPolicy RED_TEAM_MAX_PROFILE =
             new SecurityPolicy("red_team_max_profile", Value.RED_TEAM_MAX_PROFILE);
@@ -259,8 +250,6 @@ public final class SecurityPolicy implements ToQueryParam {
                     Map.entry(
                             "virtual_desktops_recording_required",
                             VIRTUAL_DESKTOPS_RECORDING_REQUIRED),
-                    Map.entry("virtual_desktops_bluewarp", VIRTUAL_DESKTOPS_BLUEWARP),
-                    Map.entry("virtual_desktops_rdp_fallback", VIRTUAL_DESKTOPS_RDP_FALLBACK),
                     Map.entry("red_team_max_profile", RED_TEAM_MAX_PROFILE),
                     Map.entry("red_team_branch_runs", RED_TEAM_BRANCH_RUNS),
                     Map.entry("red_team_scheduled_runs", RED_TEAM_SCHEDULED_RUNS),
@@ -413,10 +402,6 @@ public final class SecurityPolicy implements ToQueryParam {
         VIRTUAL_DESKTOPS_FILE_TRANSFER,
         /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
         VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
-        /** The {@code VIRTUAL_DESKTOPS_BLUEWARP} constant. */
-        VIRTUAL_DESKTOPS_BLUEWARP,
-        /** The {@code VIRTUAL_DESKTOPS_RDP_FALLBACK} constant. */
-        VIRTUAL_DESKTOPS_RDP_FALLBACK,
         /** The {@code RED_TEAM_MAX_PROFILE} constant. */
         RED_TEAM_MAX_PROFILE,
         /** The {@code RED_TEAM_BRANCH_RUNS} constant. */
@@ -513,10 +498,6 @@ public final class SecurityPolicy implements ToQueryParam {
         VIRTUAL_DESKTOPS_FILE_TRANSFER,
         /** The {@code VIRTUAL_DESKTOPS_RECORDING_REQUIRED} constant. */
         VIRTUAL_DESKTOPS_RECORDING_REQUIRED,
-        /** The {@code VIRTUAL_DESKTOPS_BLUEWARP} constant. */
-        VIRTUAL_DESKTOPS_BLUEWARP,
-        /** The {@code VIRTUAL_DESKTOPS_RDP_FALLBACK} constant. */
-        VIRTUAL_DESKTOPS_RDP_FALLBACK,
         /** The {@code RED_TEAM_MAX_PROFILE} constant. */
         RED_TEAM_MAX_PROFILE,
         /** The {@code RED_TEAM_BRANCH_RUNS} constant. */

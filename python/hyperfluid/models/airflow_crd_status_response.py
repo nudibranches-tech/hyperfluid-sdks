@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .airflow_ui_permissions_response import AirflowUiPermissionsResponse
+    from .dags_refresh_response import DagsRefreshResponse
     from .external_egress_path_response import ExternalEgressPathResponse
 
 
@@ -33,6 +34,8 @@ class AirflowCrdStatusResponse(BaseModel):
     case; a name here reaches the task policy as nothing at all."""
 
     dag_bucket: str | None = None
+
+    dags_refresh: DagsRefreshResponse | None = None
 
     external_egress: list[ExternalEgressPathResponse] | None = None
     """The network paths of the environment's custom egress hosts, as the

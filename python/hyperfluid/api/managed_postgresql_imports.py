@@ -17,6 +17,7 @@ from ..models import (
     ManagedPostgresqlImportCrdResponse,
     ManagedPostgresqlImportFormat,
     ManagedPostgresqlImportFormatLiteral,
+    ManagedPostgresqlImportLogsResponse,
     ManagedPostgresqlImportResponse,
     ManagedPostgresqlImportSort,
     ManagedPostgresqlImportSortLiteral,
@@ -170,6 +171,50 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
+
+    async def list_logs(
+        self,
+        organization_id: UUID,
+        import_id: UUID,
+        *,
+        tail_lines: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ManagedPostgresqlImportLogsResponse:
+        """`GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs`.
+
+        :param tail_lines: Number of trailing lines to return per container (default 500, at most 5000)."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "import_id": encode_path_param(
+                        "import_id", import_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "tail_lines": tail_lines,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ManagedPostgresqlImportLogsResponse)
 
     def list_organization_managed_postgresql_imports(
         self,
@@ -513,6 +558,7 @@ class AsyncManagedPostgresqlImportsWithRawResponse:
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = async_to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
+        self.list_logs = async_to_raw_response_wrapper(resource.list_logs)
         self.list_organization_managed_postgresql_imports = (
             async_to_raw_response_wrapper(
                 resource.list_organization_managed_postgresql_imports
@@ -647,6 +693,50 @@ class ManagedPostgresqlImports(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
+
+    def list_logs(
+        self,
+        organization_id: UUID,
+        import_id: UUID,
+        *,
+        tail_lines: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ManagedPostgresqlImportLogsResponse:
+        """`GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs`.
+
+        :param tail_lines: Number of trailing lines to return per container (default 500, at most 5000)."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "import_id": encode_path_param(
+                        "import_id", import_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "tail_lines": tail_lines,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ManagedPostgresqlImportLogsResponse)
 
     def list_organization_managed_postgresql_imports(
         self,
@@ -987,6 +1077,7 @@ class ManagedPostgresqlImportsWithRawResponse:
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
+        self.list_logs = to_raw_response_wrapper(resource.list_logs)
         self.list_organization_managed_postgresql_imports = to_raw_response_wrapper(
             resource.list_organization_managed_postgresql_imports
         )

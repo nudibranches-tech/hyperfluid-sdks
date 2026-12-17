@@ -290,12 +290,32 @@ func (a *Pipelines) Update(ctx context.Context, organizationID uuid.UUID, pipeli
 	return a.client.execute(ctx, req, nil)
 }
 
+// RetrieveConfig sends GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config.
+//
+// The settings of a pipeline as its edit form reads them, rebuilt from its
+// stored definition. A key stored inline is never returned: its field is
+// listed in `literal_credentials`, and an edit leaving it blank keeps it.
+func (a *Pipelines) RetrieveConfig(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) (*PipelineEditableConfig, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out PipelineEditableConfig
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // UpdateConfig sends PUT /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config.
 //
-// Update a SharePoint or GDrive connector's settings - site/library/folder,
-// service-account/tenant credential, destination bucket/prefix, schedule -
-// without recreating the pipeline. See `UpdatePipelineConfigRequest`'s own
-// doc comment for what stays fixed (name, harbor, extraction) and why.
+// Update a pipeline's settings without recreating it: every setting it was
+// created with, or only its schedule. See `UpdatePipelineConfigRequest`'s own
+// doc comment for what stays fixed (name, environment, schedule kind).
 func (a *Pipelines) UpdateConfig(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, updatePipelineConfigRequest UpdatePipelineConfigRequest, opts ...RequestOption) error {
 	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

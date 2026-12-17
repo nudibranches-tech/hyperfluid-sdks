@@ -50,6 +50,10 @@ public final class SelfLimitInput {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> model = JsonField.missing();
 
+    @JsonProperty("principal_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> principalId = JsonField.missing();
+
     @JsonProperty("scope")
     private String scope;
 
@@ -63,6 +67,7 @@ public final class SelfLimitInput {
         this.harborId = builder.harborId;
         this.limitTokens = builder.limitTokens;
         this.model = builder.model;
+        this.principalId = builder.principalId;
         this.scope = builder.scope;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -88,6 +93,7 @@ public final class SelfLimitInput {
         builder.harborId = harborId;
         builder.limitTokens = limitTokens;
         builder.model = model;
+        builder.principalId = principalId;
         builder.scope = scope;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -140,8 +146,19 @@ public final class SelfLimitInput {
     }
 
     /**
+     * A <code>user</code> limit: the user's console id (<code>users.id</code>); a <code>
+     * service_account</code> limit: the account's (<code>service_accounts.id</code>).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> principalId() {
+        return principalId.asOptional();
+    }
+
+    /**
      * <code>organization</code> | <code>environment</code> | <code>environment_model</code> |
-     * <code>model</code> | <code>api_key</code>. Never <code>contract</code>.
+     * <code>model</code> | <code>user</code> | <code>service_account</code> | <code>api_key</code>.
+     * Never <code>contract</code>.
      *
      * @return the value, never null
      */
@@ -182,6 +199,7 @@ public final class SelfLimitInput {
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(limitTokens, that.limitTokens)
                 && Objects.equals(model, that.model)
+                && Objects.equals(principalId, that.principalId)
                 && Objects.equals(scope, that.scope)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -189,7 +207,14 @@ public final class SelfLimitInput {
     @Override
     public int hashCode() {
         return Objects.hash(
-                apiKeyId, budgetWindow, harborId, limitTokens, model, scope, additionalProperties);
+                apiKeyId,
+                budgetWindow,
+                harborId,
+                limitTokens,
+                model,
+                principalId,
+                scope,
+                additionalProperties);
     }
 
     @Override
@@ -205,6 +230,8 @@ public final class SelfLimitInput {
                 + limitTokens
                 + ", model="
                 + model
+                + ", principalId="
+                + principalId
                 + ", scope="
                 + scope
                 + ", additionalProperties="
@@ -219,6 +246,7 @@ public final class SelfLimitInput {
         private JsonField<UUID> harborId = JsonField.missing();
         private Long limitTokens;
         private JsonField<String> model = JsonField.missing();
+        private JsonField<UUID> principalId = JsonField.missing();
         private String scope;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -281,8 +309,21 @@ public final class SelfLimitInput {
         }
 
         /**
+         * A <code>user</code> limit: the user's console id (<code>users.id</code>); a <code>
+         * service_account</code> limit: the account's (<code>service_accounts.id</code>).
+         *
+         * @param principalId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder principalId(UUID principalId) {
+            this.principalId = JsonField.ofNullable(principalId);
+            return this;
+        }
+
+        /**
          * <code>organization</code> | <code>environment</code> | <code>environment_model</code> |
-         * <code>model</code> | <code>api_key</code>. Never <code>contract</code>.
+         * <code>model</code> | <code>user</code> | <code>service_account</code> | <code>api_key
+         * </code>. Never <code>contract</code>.
          *
          * @param scope the value
          * @return this builder

@@ -31,21 +31,8 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class VirtualDesktopTransportResponse {
-    @JsonProperty("bluewarp_allowed")
-    private Boolean bluewarpAllowed;
-
-    @JsonProperty("bluewarp_available")
-    private Boolean bluewarpAvailable;
-
     @JsonProperty("bluewarp_ready")
     private Boolean bluewarpReady;
-
-    @JsonProperty("configured")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<DesktopTransport> configured = JsonField.missing();
-
-    @JsonProperty("default")
-    private DesktopTransport default_;
 
     @JsonProperty("effective")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -59,33 +46,19 @@ public final class VirtualDesktopTransportResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> notReadyReason = JsonField.missing();
 
-    @JsonProperty("pending")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<DesktopTransport> pending = JsonField.missing();
-
-    @JsonProperty("rdp_allowed")
-    private Boolean rdpAllowed;
-
-    @JsonProperty("reason")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> reason = JsonField.missing();
+    @JsonProperty("restart_required")
+    private Boolean restartRequired;
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private VirtualDesktopTransportResponse() {}
 
     private VirtualDesktopTransportResponse(Builder builder) {
-        this.bluewarpAllowed = builder.bluewarpAllowed;
-        this.bluewarpAvailable = builder.bluewarpAvailable;
         this.bluewarpReady = builder.bluewarpReady;
-        this.configured = builder.configured;
-        this.default_ = builder.default_;
         this.effective = builder.effective;
         this.hostState = builder.hostState;
         this.notReadyReason = builder.notReadyReason;
-        this.pending = builder.pending;
-        this.rdpAllowed = builder.rdpAllowed;
-        this.reason = builder.reason;
+        this.restartRequired = builder.restartRequired;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -105,67 +78,23 @@ public final class VirtualDesktopTransportResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
-        builder.bluewarpAllowed = bluewarpAllowed;
-        builder.bluewarpAvailable = bluewarpAvailable;
         builder.bluewarpReady = bluewarpReady;
-        builder.configured = configured;
-        builder.default_ = default_;
         builder.effective = effective;
         builder.hostState = hostState;
         builder.notReadyReason = notReadyReason;
-        builder.pending = pending;
-        builder.rdpAllowed = rdpAllowed;
-        builder.reason = reason;
+        builder.restartRequired = restartRequired;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The {@code bluewarp_allowed} property.
-     *
-     * @return the value, never null
-     */
-    public Boolean bluewarpAllowed() {
-        return Utils.required(bluewarpAllowed, "bluewarp_allowed");
-    }
-
-    /**
-     * The install has a usable Bluewarp configuration (whatever the organization's rule says): the
-     * page offers the transport setting only then (on an install without Bluewarp every desktop
-     * runs RDP and the transport <code>PUT</code> answers <code>DESKTOP_BLUEWARP_UNAVAILABLE</code>
-     * ).
-     *
-     * @return the value, never null
-     */
-    public Boolean bluewarpAvailable() {
-        return Utils.required(bluewarpAvailable, "bluewarp_available");
-    }
-
-    /**
-     * The operator's <code>BluewarpReady</code> condition is <code>True</code>.
+     * The operator's <code>DesktopReady</code> is <code>True</code>: a Bluewarp session can reach
+     * the desktop.
      *
      * @return the value, never null
      */
     public Boolean bluewarpReady() {
         return Utils.required(bluewarpReady, "bluewarp_ready");
-    }
-
-    /**
-     * The {@code configured} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<DesktopTransport> configured() {
-        return configured.asOptional();
-    }
-
-    /**
-     * The {@code default} property.
-     *
-     * @return the value, never null
-     */
-    public DesktopTransport default_() {
-        return Utils.required(default_, "default");
     }
 
     /**
@@ -196,31 +125,13 @@ public final class VirtualDesktopTransportResponse {
     }
 
     /**
-     * The {@code pending} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<DesktopTransport> pending() {
-        return pending.asOptional();
-    }
-
-    /**
-     * The {@code rdp_allowed} property.
+     * The running desktop started on RDP: nothing reaches it until it is restarted, which brings it
+     * up on Bluewarp with its disk.
      *
      * @return the value, never null
      */
-    public Boolean rdpAllowed() {
-        return Utils.required(rdpAllowed, "rdp_allowed");
-    }
-
-    /**
-     * Why (<code>Override</code>, <code>Default</code>, <code>NotAllowed</code>, <code>
-     * BluewarpNotConfigured</code>).
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> reason() {
-        return reason.asOptional();
+    public Boolean restartRequired() {
+        return Utils.required(restartRequired, "restart_required");
     }
 
     /**
@@ -251,62 +162,38 @@ public final class VirtualDesktopTransportResponse {
             return false;
         }
         VirtualDesktopTransportResponse that = (VirtualDesktopTransportResponse) o;
-        return Objects.equals(bluewarpAllowed, that.bluewarpAllowed)
-                && Objects.equals(bluewarpAvailable, that.bluewarpAvailable)
-                && Objects.equals(bluewarpReady, that.bluewarpReady)
-                && Objects.equals(configured, that.configured)
-                && Objects.equals(default_, that.default_)
+        return Objects.equals(bluewarpReady, that.bluewarpReady)
                 && Objects.equals(effective, that.effective)
                 && Objects.equals(hostState, that.hostState)
                 && Objects.equals(notReadyReason, that.notReadyReason)
-                && Objects.equals(pending, that.pending)
-                && Objects.equals(rdpAllowed, that.rdpAllowed)
-                && Objects.equals(reason, that.reason)
+                && Objects.equals(restartRequired, that.restartRequired)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                bluewarpAllowed,
-                bluewarpAvailable,
                 bluewarpReady,
-                configured,
-                default_,
                 effective,
                 hostState,
                 notReadyReason,
-                pending,
-                rdpAllowed,
-                reason,
+                restartRequired,
                 additionalProperties);
     }
 
     @Override
     public String toString() {
         return "VirtualDesktopTransportResponse{"
-                + "bluewarpAllowed="
-                + bluewarpAllowed
-                + ", bluewarpAvailable="
-                + bluewarpAvailable
-                + ", bluewarpReady="
+                + "bluewarpReady="
                 + bluewarpReady
-                + ", configured="
-                + configured
-                + ", default_="
-                + default_
                 + ", effective="
                 + effective
                 + ", hostState="
                 + hostState
                 + ", notReadyReason="
                 + notReadyReason
-                + ", pending="
-                + pending
-                + ", rdpAllowed="
-                + rdpAllowed
-                + ", reason="
-                + reason
+                + ", restartRequired="
+                + restartRequired
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -314,76 +201,24 @@ public final class VirtualDesktopTransportResponse {
 
     /** Builds {@link VirtualDesktopTransportResponse}. */
     public static final class Builder {
-        private Boolean bluewarpAllowed;
-        private Boolean bluewarpAvailable;
         private Boolean bluewarpReady;
-        private JsonField<DesktopTransport> configured = JsonField.missing();
-        private DesktopTransport default_;
         private JsonField<DesktopTransport> effective = JsonField.missing();
         private JsonField<BluewarpHostState> hostState = JsonField.missing();
         private JsonField<String> notReadyReason = JsonField.missing();
-        private JsonField<DesktopTransport> pending = JsonField.missing();
-        private Boolean rdpAllowed;
-        private JsonField<String> reason = JsonField.missing();
+        private Boolean restartRequired;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The {@code bluewarp_allowed} property.
-         *
-         * @param bluewarpAllowed the value
-         * @return this builder
-         */
-        public Builder bluewarpAllowed(Boolean bluewarpAllowed) {
-            this.bluewarpAllowed = bluewarpAllowed;
-            return this;
-        }
-
-        /**
-         * The install has a usable Bluewarp configuration (whatever the organization's rule says):
-         * the page offers the transport setting only then (on an install without Bluewarp every
-         * desktop runs RDP and the transport <code>PUT</code> answers <code>
-         * DESKTOP_BLUEWARP_UNAVAILABLE</code>).
-         *
-         * @param bluewarpAvailable the value
-         * @return this builder
-         */
-        public Builder bluewarpAvailable(Boolean bluewarpAvailable) {
-            this.bluewarpAvailable = bluewarpAvailable;
-            return this;
-        }
-
-        /**
-         * The operator's <code>BluewarpReady</code> condition is <code>True</code>.
+         * The operator's <code>DesktopReady</code> is <code>True</code>: a Bluewarp session can
+         * reach the desktop.
          *
          * @param bluewarpReady the value
          * @return this builder
          */
         public Builder bluewarpReady(Boolean bluewarpReady) {
             this.bluewarpReady = bluewarpReady;
-            return this;
-        }
-
-        /**
-         * The {@code configured} property.
-         *
-         * @param configured the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder configured(DesktopTransport configured) {
-            this.configured = JsonField.ofNullable(configured);
-            return this;
-        }
-
-        /**
-         * The {@code default} property.
-         *
-         * @param default_ the value
-         * @return this builder
-         */
-        public Builder default_(DesktopTransport default_) {
-            this.default_ = default_;
             return this;
         }
 
@@ -421,36 +256,14 @@ public final class VirtualDesktopTransportResponse {
         }
 
         /**
-         * The {@code pending} property.
+         * The running desktop started on RDP: nothing reaches it until it is restarted, which
+         * brings it up on Bluewarp with its disk.
          *
-         * @param pending the value, null to send an explicit {@code null}
+         * @param restartRequired the value
          * @return this builder
          */
-        public Builder pending(DesktopTransport pending) {
-            this.pending = JsonField.ofNullable(pending);
-            return this;
-        }
-
-        /**
-         * The {@code rdp_allowed} property.
-         *
-         * @param rdpAllowed the value
-         * @return this builder
-         */
-        public Builder rdpAllowed(Boolean rdpAllowed) {
-            this.rdpAllowed = rdpAllowed;
-            return this;
-        }
-
-        /**
-         * Why (<code>Override</code>, <code>Default</code>, <code>NotAllowed</code>, <code>
-         * BluewarpNotConfigured</code>).
-         *
-         * @param reason the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder reason(String reason) {
-            this.reason = JsonField.ofNullable(reason);
+        public Builder restartRequired(Boolean restartRequired) {
+            this.restartRequired = restartRequired;
             return this;
         }
 
@@ -495,11 +308,8 @@ public final class VirtualDesktopTransportResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public VirtualDesktopTransportResponse build() {
-            Utils.checkRequired(bluewarpAllowed, "bluewarp_allowed");
-            Utils.checkRequired(bluewarpAvailable, "bluewarp_available");
             Utils.checkRequired(bluewarpReady, "bluewarp_ready");
-            Utils.checkRequired(default_, "default");
-            Utils.checkRequired(rdpAllowed, "rdp_allowed");
+            Utils.checkRequired(restartRequired, "restart_required");
             return new VirtualDesktopTransportResponse(this);
         }
     }

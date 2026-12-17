@@ -26,11 +26,13 @@ export interface ScopeBudget {
   model?: string | null | undefined;
   /** What the organization set on this target, when it did. */
   organizationLimitTokens?: number | null | undefined;
+  /** The `users.id` or `service_accounts.id` of a principal budget. */
+  principalId?: string | null | undefined;
   /** What is left of the limit, zero at the earliest. Absent without a limit. */
   remainingTokens?: number | null | undefined;
   /**
-   * `api_key` | `environment_model` | `environment` | `model` |
-   * `organization` | `contract`.
+   * `api_key` | `user` | `service_account` | `environment_model` |
+   * `environment` | `model` | `organization` | `contract`.
    */
   scope: string;
   /** Tokens actually consumed in this window. */
@@ -56,6 +58,7 @@ export const ScopeBudgetSerializer = {
         "limit_tokens",
         "model",
         "organization_limit_tokens",
+        "principal_id",
         "remaining_tokens",
         "scope",
         "used_consumed",
@@ -100,6 +103,10 @@ export const ScopeBudgetSerializer = {
               "organization_limit_tokens"
             )
           : json["organization_limit_tokens"],
+      principalId:
+        json["principal_id"] != null
+          ? decodeString(json["principal_id"], path, "principal_id")
+          : json["principal_id"],
       remainingTokens:
         json["remaining_tokens"] != null
           ? decodeInteger(json["remaining_tokens"], path, "remaining_tokens")
@@ -121,6 +128,7 @@ export const ScopeBudgetSerializer = {
         "limitTokens",
         "model",
         "organizationLimitTokens",
+        "principalId",
         "remainingTokens",
         "scope",
         "usedConsumed",
@@ -137,6 +145,7 @@ export const ScopeBudgetSerializer = {
       limit_tokens: value.limitTokens,
       model: value.model,
       organization_limit_tokens: value.organizationLimitTokens,
+      principal_id: value.principalId,
       remaining_tokens: value.remainingTokens,
       scope: value.scope,
       used_consumed: value.usedConsumed,

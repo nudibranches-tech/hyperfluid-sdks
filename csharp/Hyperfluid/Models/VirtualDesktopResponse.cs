@@ -54,9 +54,9 @@ public sealed partial record VirtualDesktopResponse
     public string? Phase { get; init; }
 
     /// <summary>
-    /// Whether a session can be opened now, on the transport the desktop
-    /// runs: <c>DesktopReady</c> on RDP; on Bluewarp, <c>BluewarpReady</c> and a host
-    /// that answers with its encoder and the owner's session running.
+    /// Whether a Bluewarp session can be opened now (ADR-0097): the
+    /// operator's readiness verdict, and a host that answers with its
+    /// encoder and the owner's session running.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }

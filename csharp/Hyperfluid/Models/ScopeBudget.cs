@@ -58,14 +58,20 @@ public sealed partial record ScopeBudget
     public long? OrganizationLimitTokens { get; init; }
 
     /// <summary>
+    /// The <c>users.id</c> or <c>service_accounts.id</c> of a principal budget.
+    /// </summary>
+    [JsonPropertyName("principal_id")]
+    public Guid? PrincipalId { get; init; }
+
+    /// <summary>
     /// What is left of the limit, zero at the earliest. Absent without a limit.
     /// </summary>
     [JsonPropertyName("remaining_tokens")]
     public long? RemainingTokens { get; init; }
 
     /// <summary>
-    /// <c>api_key</c> | <c>environment_model</c> | <c>environment</c> | <c>model</c> |
-    /// <c>organization</c> | <c>contract</c>.
+    /// <c>api_key</c> | <c>user</c> | <c>service_account</c> | <c>environment_model</c> |
+    /// <c>environment</c> | <c>model</c> | <c>organization</c> | <c>contract</c>.
     /// </summary>
     [JsonPropertyName("scope")]
     public required string Scope { get; init; }
@@ -100,6 +106,7 @@ public sealed partial record ScopeBudget
         && global::Hyperfluid.Equality.Equal(LimitTokens, other.LimitTokens)
         && global::Hyperfluid.Equality.Equal(Model, other.Model)
         && global::Hyperfluid.Equality.Equal(OrganizationLimitTokens, other.OrganizationLimitTokens)
+        && global::Hyperfluid.Equality.Equal(PrincipalId, other.PrincipalId)
         && global::Hyperfluid.Equality.Equal(RemainingTokens, other.RemainingTokens)
         && global::Hyperfluid.Equality.Equal(Scope, other.Scope)
         && global::Hyperfluid.Equality.Equal(UsedConsumed, other.UsedConsumed)
@@ -118,6 +125,7 @@ public sealed partial record ScopeBudget
         hash.Add(global::Hyperfluid.Equality.Hash(LimitTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Model));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationLimitTokens));
+        hash.Add(global::Hyperfluid.Equality.Hash(PrincipalId));
         hash.Add(global::Hyperfluid.Equality.Hash(RemainingTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Scope));
         hash.Add(global::Hyperfluid.Equality.Hash(UsedConsumed));

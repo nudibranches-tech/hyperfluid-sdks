@@ -6,7 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.ApiKeyResponse;
 import cloud.hyperfluid.models.CreateApiKeyRequest;
 import cloud.hyperfluid.models.CreateApiKeyResponse;
-import cloud.hyperfluid.models.SetApiKeyRateLimitsRequest;
+import cloud.hyperfluid.models.UpdateApiKeyRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -113,37 +113,35 @@ public final class ApiKeysAsync {
     }
 
     /**
-     * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+     * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param keyId the {@code key_id} path parameter
-     * @param setApiKeyRateLimitsRequest the request body
+     * @param updateApiKeyRequest the request body
      * @return the response body, once received
      */
-    public CompletableFuture<ApiKeyResponse> updateRateLimits(
+    public CompletableFuture<ApiKeyResponse> update(
             final UUID organizationId,
             final UUID keyId,
-            final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest) {
-        return updateRateLimits(
-                organizationId, keyId, setApiKeyRateLimitsRequest, RequestOptions.none());
+            final UpdateApiKeyRequest updateApiKeyRequest) {
+        return update(organizationId, keyId, updateApiKeyRequest, RequestOptions.none());
     }
 
     /**
-     * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+     * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param keyId the {@code key_id} path parameter
-     * @param setApiKeyRateLimitsRequest the request body
+     * @param updateApiKeyRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<ApiKeyResponse> updateRateLimits(
+    public CompletableFuture<ApiKeyResponse> update(
             final UUID organizationId,
             final UUID keyId,
-            final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+            final UpdateApiKeyRequest updateApiKeyRequest,
             final RequestOptions requestOptions) {
-        return sync.exchangeUpdateRateLimits(
-                        organizationId, keyId, setApiKeyRateLimitsRequest, requestOptions)
+        return sync.exchangeUpdate(organizationId, keyId, updateApiKeyRequest, requestOptions)
                 .sendAsync();
     }
 
@@ -228,37 +226,35 @@ public final class ApiKeysAsync {
         }
 
         /**
-         * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+         * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param keyId the {@code key_id} path parameter
-         * @param setApiKeyRateLimitsRequest the request body
+         * @param updateApiKeyRequest the request body
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<ApiKeyResponse>> updateRateLimits(
+        public CompletableFuture<ApiResponse<ApiKeyResponse>> update(
                 final UUID organizationId,
                 final UUID keyId,
-                final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest) {
-            return updateRateLimits(
-                    organizationId, keyId, setApiKeyRateLimitsRequest, RequestOptions.none());
+                final UpdateApiKeyRequest updateApiKeyRequest) {
+            return update(organizationId, keyId, updateApiKeyRequest, RequestOptions.none());
         }
 
         /**
-         * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+         * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param keyId the {@code key_id} path parameter
-         * @param setApiKeyRateLimitsRequest the request body
+         * @param updateApiKeyRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<ApiKeyResponse>> updateRateLimits(
+        public CompletableFuture<ApiResponse<ApiKeyResponse>> update(
                 final UUID organizationId,
                 final UUID keyId,
-                final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+                final UpdateApiKeyRequest updateApiKeyRequest,
                 final RequestOptions requestOptions) {
-            return sync.exchangeUpdateRateLimits(
-                            organizationId, keyId, setApiKeyRateLimitsRequest, requestOptions)
+            return sync.exchangeUpdate(organizationId, keyId, updateApiKeyRequest, requestOptions)
                     .sendRawAsync();
         }
     }
