@@ -19,6 +19,7 @@ class SlotUsage(BaseModel):
 
     scope_key: str
     """`''` for the organization, the environment's id or `unassigned`, the
-    model, `<environment id or unassigned>/<model>`, or the key's id."""
+    model, `<environment id or unassigned>/<model>`, the key's id, or the
+    principal's id."""
 
     slot_start: datetime

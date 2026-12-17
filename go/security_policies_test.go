@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestSecurityPolicies_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"policies":[{"policy":"red_team_allowed_models","value":{"type":"bool","value":true}}]}`)
+	client, requests := mock(200, "application/json", `{"policies":[{"policy":"dev_workstations_service_link_consumer","value":{"type":"bool","value":true}}]}`)
 	call(t, client.SecurityPolicies().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/security-policies")
 }

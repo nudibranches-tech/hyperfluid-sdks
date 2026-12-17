@@ -10,17 +10,17 @@ pub struct UpdatePipelineConfigRequestGDriveVariant {
     /// HFBucket CRD name (must be Ready). The destination is resolved in the
     /// harbor that owns the bucket, which may differ from the pipeline's.
     /// Exactly one of `bucket_name` and `external_destination` is required.
-    pub bucket_name: Option<Option<String>>,
+    pub bucket_name: Option<String>,
 
     /// Optional prefix path within the destination bucket
-    pub destination_prefix: Option<Option<String>>,
+    pub destination_prefix: Option<String>,
 
-    pub external_destination: Option<Option<ExternalS3Bucket>>,
+    pub external_destination: Option<ExternalS3Bucket>,
 
     /// New cron expression or `"one_off"`. Omit to leave the schedule
     /// unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
     /// one-off/recurring switch is refused.
-    pub schedule: Option<Option<String>>,
+    pub schedule: Option<String>,
 
     pub source: UpdateGDriveSourceConfig,
 
@@ -48,28 +48,14 @@ impl UpdatePipelineConfigRequestGDriveVariant {
     /// Sets `bucket_name`.
     #[must_use]
     pub fn bucket_name(mut self, bucket_name: impl Into<String>) -> Self {
-        self.bucket_name = Some(Some(bucket_name.into()));
-        self
-    }
-
-    /// Sends `bucket_name` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_bucket_name(mut self) -> Self {
-        self.bucket_name = Some(None);
+        self.bucket_name = Some(bucket_name.into());
         self
     }
 
     /// Sets `destination_prefix`.
     #[must_use]
     pub fn destination_prefix(mut self, destination_prefix: impl Into<String>) -> Self {
-        self.destination_prefix = Some(Some(destination_prefix.into()));
-        self
-    }
-
-    /// Sends `destination_prefix` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_destination_prefix(mut self) -> Self {
-        self.destination_prefix = Some(None);
+        self.destination_prefix = Some(destination_prefix.into());
         self
     }
 
@@ -79,28 +65,14 @@ impl UpdatePipelineConfigRequestGDriveVariant {
         mut self,
         external_destination: impl Into<ExternalS3Bucket>,
     ) -> Self {
-        self.external_destination = Some(Some(external_destination.into()));
-        self
-    }
-
-    /// Sends `external_destination` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_external_destination(mut self) -> Self {
-        self.external_destination = Some(None);
+        self.external_destination = Some(external_destination.into());
         self
     }
 
     /// Sets `schedule`.
     #[must_use]
     pub fn schedule(mut self, schedule: impl Into<String>) -> Self {
-        self.schedule = Some(Some(schedule.into()));
-        self
-    }
-
-    /// Sends `schedule` as `null`, clearing it.
-    #[must_use]
-    pub fn clear_schedule(mut self) -> Self {
-        self.schedule = Some(None);
+        self.schedule = Some(schedule.into());
         self
     }
 }
@@ -108,10 +80,10 @@ impl UpdatePipelineConfigRequestGDriveVariant {
 impl crate::models::codec::Decode for UpdatePipelineConfigRequestGDriveVariant {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
-        let field_0 = fields.nullable("bucket_name")?;
-        let field_1 = fields.nullable("destination_prefix")?;
-        let field_2 = fields.nullable("external_destination")?;
-        let field_3 = fields.nullable("schedule")?;
+        let field_0 = fields.optional("bucket_name")?;
+        let field_1 = fields.optional("destination_prefix")?;
+        let field_2 = fields.optional("external_destination")?;
+        let field_3 = fields.optional("schedule")?;
         let field_4 = fields.required("source")?;
         let field_5 = fields.required("type")?;
         let rest = fields.rest()?;

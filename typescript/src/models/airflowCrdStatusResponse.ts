@@ -12,6 +12,10 @@ import {
   AirflowUiPermissionsResponseSerializer,
 } from "./airflowUiPermissionsResponse.js";
 import {
+  type DagsRefreshResponse,
+  DagsRefreshResponseSerializer,
+} from "./dagsRefreshResponse.js";
+import {
   type ExternalEgressPathResponse,
   ExternalEgressPathResponseSerializer,
 } from "./externalEgressPathResponse.js";
@@ -22,6 +26,7 @@ import {
  */
 export interface AirflowCrdStatusResponse {
   dagBucket?: string | null | undefined;
+  dagsRefresh?: DagsRefreshResponse | null | undefined;
   /**
    * The network paths of the environment's custom egress hosts, as the
    * operator last rendered them (`status.externalEgress`). Empty when there
@@ -83,6 +88,7 @@ export const AirflowCrdStatusResponseSerializer = {
     return {
       ...extraProperties(json, [
         "dag_bucket",
+        "dags_refresh",
         "external_egress",
         "external_egress_current",
         "message",
@@ -100,6 +106,13 @@ export const AirflowCrdStatusResponseSerializer = {
         json["dag_bucket"] != null
           ? decodeString(json["dag_bucket"], path, "dag_bucket")
           : json["dag_bucket"],
+      dagsRefresh:
+        json["dags_refresh"] != null
+          ? DagsRefreshResponseSerializer.parse(
+              json["dags_refresh"],
+              decodePath(path, "dags_refresh")
+            )
+          : json["dags_refresh"],
       externalEgress:
         json["external_egress"] != null
           ? decodeList(
@@ -164,6 +177,7 @@ export const AirflowCrdStatusResponseSerializer = {
     return {
       ...extraProperties(value, [
         "dagBucket",
+        "dagsRefresh",
         "externalEgress",
         "externalEgressCurrent",
         "message",
@@ -178,6 +192,10 @@ export const AirflowCrdStatusResponseSerializer = {
         "webUrl",
       ]),
       dag_bucket: value.dagBucket,
+      dags_refresh:
+        value.dagsRefresh != null
+          ? DagsRefreshResponseSerializer.serialize(value.dagsRefresh)
+          : value.dagsRefresh,
       external_egress:
         value.externalEgress != null
           ? value.externalEgress.map((item: any) =>

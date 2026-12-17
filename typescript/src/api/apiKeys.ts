@@ -13,9 +13,9 @@ import {
   CreateApiKeyResponseSerializer,
 } from "../models/createApiKeyResponse.js";
 import {
-  type SetApiKeyRateLimitsRequest,
-  SetApiKeyRateLimitsRequestSerializer,
-} from "../models/setApiKeyRateLimitsRequest.js";
+  type UpdateApiKeyRequest,
+  UpdateApiKeyRequestSerializer,
+} from "../models/updateApiKeyRequest.js";
 import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
@@ -88,23 +88,21 @@ export class ApiKeys {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
-  /** `PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits`. */
-  public updateRateLimits(
+  /** `PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}`. */
+  public update(
     organizationId: string,
     keyId: string,
-    setApiKeyRateLimitsRequest: SetApiKeyRateLimitsRequest,
+    updateApiKeyRequest: UpdateApiKeyRequest,
     requestOptions?: RequestOptions
   ): APIPromise<ApiKeyResponse> {
     const request = new HyperfluidRequest(
-      "PUT",
-      "/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits"
+      "PATCH",
+      "/api/v1/organizations/{organization_id}/api-keys/{key_id}"
     );
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("key_id", keyId, "simple", false);
-    request.setBody(
-      SetApiKeyRateLimitsRequestSerializer.serialize(setApiKeyRateLimitsRequest)
-    );
+    request.setBody(UpdateApiKeyRequestSerializer.serialize(updateApiKeyRequest));
     return request.send(this.requestCtx, ApiKeyResponseSerializer.parse, requestOptions);
   }
 }

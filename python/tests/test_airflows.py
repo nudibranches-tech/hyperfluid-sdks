@@ -74,6 +74,20 @@ class AirflowsTest(unittest.TestCase):
             ],
         )
 
+    def test_refresh_dags(self) -> None:
+        client, requests = mock(200, "application/json", '{"requested_at":"sample"}')
+        call(
+            client.airflows.refresh_dags,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/dags/refresh"
+            ],
+        )
+
     def test_list_logs(self) -> None:
         client, requests = mock(200, "text/event-stream", "data: sample\n\n")
         for _ in call(

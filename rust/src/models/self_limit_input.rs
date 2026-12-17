@@ -19,8 +19,12 @@ pub struct SelfLimitInput {
     /// A `model` or `environment_model` limit: the model's name.
     pub model: Option<Option<String>>,
 
+    /// A `user` limit: the user's console id (`users.id`); a `service_account`
+    /// limit: the account's (`service_accounts.id`).
+    pub principal_id: Option<Option<uuid::Uuid>>,
+
     /// `organization` | `environment` | `environment_model` | `model` |
-    /// `api_key`. Never `contract`.
+    /// `user` | `service_account` | `api_key`. Never `contract`.
     pub scope: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
@@ -41,6 +45,7 @@ impl SelfLimitInput {
             harbor_id: None,
             limit_tokens,
             model: None,
+            principal_id: None,
             scope: scope.into(),
             extra: serde_json::Map::new(),
         }
@@ -87,6 +92,20 @@ impl SelfLimitInput {
         self.model = Some(None);
         self
     }
+
+    /// Sets `principal_id`.
+    #[must_use]
+    pub fn principal_id(mut self, principal_id: impl Into<uuid::Uuid>) -> Self {
+        self.principal_id = Some(Some(principal_id.into()));
+        self
+    }
+
+    /// Sends `principal_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_principal_id(mut self) -> Self {
+        self.principal_id = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for SelfLimitInput {
@@ -97,7 +116,8 @@ impl crate::models::codec::Decode for SelfLimitInput {
         let field_2 = fields.nullable("harbor_id")?;
         let field_3 = fields.required("limit_tokens")?;
         let field_4 = fields.nullable("model")?;
-        let field_5 = fields.required("scope")?;
+        let field_5 = fields.nullable("principal_id")?;
+        let field_6 = fields.required("scope")?;
         let rest = fields.rest()?;
         Ok(Self {
             api_key_id: field_0,
@@ -105,7 +125,8 @@ impl crate::models::codec::Decode for SelfLimitInput {
             harbor_id: field_2,
             limit_tokens: field_3,
             model: field_4,
-            scope: field_5,
+            principal_id: field_5,
+            scope: field_6,
             extra: rest,
         })
     }
@@ -121,6 +142,7 @@ impl crate::models::codec::Encode for SelfLimitInput {
         crate::models::codec::put_some(out, "harbor_id", &self.harbor_id)?;
         out.put("limit_tokens", &self.limit_tokens)?;
         crate::models::codec::put_some(out, "model", &self.model)?;
+        crate::models::codec::put_some(out, "principal_id", &self.principal_id)?;
         out.put("scope", &self.scope)?;
         crate::models::codec::flatten(out, &self.extra)
     }

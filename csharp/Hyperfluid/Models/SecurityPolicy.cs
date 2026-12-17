@@ -64,12 +64,6 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
     /// <summary><c>virtual_desktops_recording_required</c></summary>
     public static SecurityPolicy VirtualDesktopsRecordingRequired { get; } = new("virtual_desktops_recording_required");
 
-    /// <summary><c>virtual_desktops_bluewarp</c></summary>
-    public static SecurityPolicy VirtualDesktopsBluewarp { get; } = new("virtual_desktops_bluewarp");
-
-    /// <summary><c>virtual_desktops_rdp_fallback</c></summary>
-    public static SecurityPolicy VirtualDesktopsRdpFallback { get; } = new("virtual_desktops_rdp_fallback");
-
     /// <summary><c>red_team_max_profile</c></summary>
     public static SecurityPolicy RedTeamMaxProfile { get; } = new("red_team_max_profile");
 
@@ -186,8 +180,6 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
                 or "virtual_desktops_clipboard"
                 or "virtual_desktops_file_transfer"
                 or "virtual_desktops_recording_required"
-                or "virtual_desktops_bluewarp"
-                or "virtual_desktops_rdp_fallback"
                 or "red_team_max_profile"
                 or "red_team_branch_runs"
                 or "red_team_scheduled_runs"
@@ -263,12 +255,6 @@ public readonly partial record struct SecurityPolicy(string Value) : IStringEnum
 
         /// <summary><c>virtual_desktops_recording_required</c></summary>
         public const string VirtualDesktopsRecordingRequired = "virtual_desktops_recording_required";
-
-        /// <summary><c>virtual_desktops_bluewarp</c></summary>
-        public const string VirtualDesktopsBluewarp = "virtual_desktops_bluewarp";
-
-        /// <summary><c>virtual_desktops_rdp_fallback</c></summary>
-        public const string VirtualDesktopsRdpFallback = "virtual_desktops_rdp_fallback";
 
         /// <summary><c>red_team_max_profile</c></summary>
         public const string RedTeamMaxProfile = "red_team_max_profile";

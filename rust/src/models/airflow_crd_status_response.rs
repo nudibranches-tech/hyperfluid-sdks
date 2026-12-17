@@ -1,6 +1,7 @@
 // this file is @generated
 use super::{
     airflow_ui_permissions_response::AirflowUiPermissionsResponse,
+    dags_refresh_response::DagsRefreshResponse,
     external_egress_path_response::ExternalEgressPathResponse,
 };
 
@@ -11,6 +12,8 @@ use super::{
 #[non_exhaustive]
 pub struct AirflowCrdStatusResponse {
     pub dag_bucket: Option<String>,
+
+    pub dags_refresh: Option<DagsRefreshResponse>,
 
     /// The network paths of the environment's custom egress hosts, as the
     /// operator last rendered them (`status.externalEgress`). Empty when there
@@ -80,6 +83,7 @@ impl AirflowCrdStatusResponse {
     ) -> Self {
         Self {
             dag_bucket: None,
+            dags_refresh: None,
             external_egress: None,
             external_egress_current: None,
             message: None,
@@ -101,33 +105,35 @@ impl crate::models::codec::Decode for AirflowCrdStatusResponse {
     fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("dag_bucket")?;
-        let field_1 = fields.optional("external_egress")?;
-        let field_2 = fields.optional("external_egress_current")?;
-        let field_3 = fields.optional("message")?;
-        let field_4 = fields.optional("network_mode")?;
-        let field_5 = fields.required("phase")?;
-        let field_6 = fields.optional("public_host")?;
-        let field_7 = fields.optional("service_account")?;
-        let field_8 = fields.required("spec_observed")?;
-        let field_9 = fields.optional("task_namespace")?;
-        let field_10 = fields.optional("ui_permissions")?;
-        let field_11 = fields.required("unresolved_allowlists")?;
-        let field_12 = fields.optional("web_url")?;
+        let field_1 = fields.optional("dags_refresh")?;
+        let field_2 = fields.optional("external_egress")?;
+        let field_3 = fields.optional("external_egress_current")?;
+        let field_4 = fields.optional("message")?;
+        let field_5 = fields.optional("network_mode")?;
+        let field_6 = fields.required("phase")?;
+        let field_7 = fields.optional("public_host")?;
+        let field_8 = fields.optional("service_account")?;
+        let field_9 = fields.required("spec_observed")?;
+        let field_10 = fields.optional("task_namespace")?;
+        let field_11 = fields.optional("ui_permissions")?;
+        let field_12 = fields.required("unresolved_allowlists")?;
+        let field_13 = fields.optional("web_url")?;
         let rest = fields.rest()?;
         Ok(Self {
             dag_bucket: field_0,
-            external_egress: field_1,
-            external_egress_current: field_2,
-            message: field_3,
-            network_mode: field_4,
-            phase: field_5,
-            public_host: field_6,
-            service_account: field_7,
-            spec_observed: field_8,
-            task_namespace: field_9,
-            ui_permissions: field_10,
-            unresolved_allowlists: field_11,
-            web_url: field_12,
+            dags_refresh: field_1,
+            external_egress: field_2,
+            external_egress_current: field_3,
+            message: field_4,
+            network_mode: field_5,
+            phase: field_6,
+            public_host: field_7,
+            service_account: field_8,
+            spec_observed: field_9,
+            task_namespace: field_10,
+            ui_permissions: field_11,
+            unresolved_allowlists: field_12,
+            web_url: field_13,
             extra: rest,
         })
     }
@@ -139,6 +145,7 @@ impl crate::models::codec::Encode for AirflowCrdStatusResponse {
         out: &mut dyn crate::models::codec::Out,
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "dag_bucket", &self.dag_bucket)?;
+        crate::models::codec::put_some(out, "dags_refresh", &self.dags_refresh)?;
         crate::models::codec::put_some(out, "external_egress", &self.external_egress)?;
         crate::models::codec::put_some(
             out,

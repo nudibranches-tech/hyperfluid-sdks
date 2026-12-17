@@ -88,7 +88,7 @@ class AsyncLlmTokenBudgetsBudgetsLimits(ApiBaseAsync):
         refused with 422. The platform's own rows are never touched. Requires
         `organization:update`. `api_key` rows are refused with 422 and never
         deleted by this write: a key's budget is set on
-        `PUT .../api-keys/{key_id}/rate-limits`."""
+        `PATCH .../api-keys/{key_id}`."""
         response = await self._request(
             ApiRequest(
                 method="put",
@@ -184,7 +184,7 @@ class LlmTokenBudgetsBudgetsLimits(ApiBaseSync):
         refused with 422. The platform's own rows are never touched. Requires
         `organization:update`. `api_key` rows are refused with 422 and never
         deleted by this write: a key's budget is set on
-        `PUT .../api-keys/{key_id}/rate-limits`."""
+        `PATCH .../api-keys/{key_id}`."""
         response = self._request(
             ApiRequest(
                 method="put",

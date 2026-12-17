@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.AirflowCrdSpecResponse;
 import cloud.hyperfluid.models.AirflowResponse;
 import cloud.hyperfluid.models.CreateAirflowCrdRequestBody;
 import cloud.hyperfluid.models.PatchAirflowCrdRequestBody;
+import cloud.hyperfluid.models.RefreshAirflowDagsResponse;
 import cloud.hyperfluid.streaming.EventStream;
 import cloud.hyperfluid.streaming.SseEvent;
 
@@ -285,6 +286,60 @@ public final class Airflows {
                         "500")
                 .options(requestOptions)
                 .returningNothing();
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @return the response body
+     */
+    public RefreshAirflowDagsResponse refreshDags(
+            final UUID organizationId, final UUID instanceId) {
+        return refreshDags(organizationId, instanceId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param instanceId the {@code instance_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public RefreshAirflowDagsResponse refreshDags(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        return exchangeRefreshDags(organizationId, instanceId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<RefreshAirflowDagsResponse> exchangeRefreshDags(
+            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(instanceId, "instance_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("airflows")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "instance_id",
+                                        Utils.encodePathParam(
+                                                "instance_id", instanceId, "simple", false)))
+                        .addPathSegments("dags/refresh")
+                        .build();
+        return client.call("POST", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(RefreshAirflowDagsResponse.class);
     }
 
     /**
@@ -692,6 +747,35 @@ public final class Airflows {
             return Airflows.this
                     .exchangeUpdateCrd(
                             organizationId, instanceId, patchAirflowCrdRequestBody, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<RefreshAirflowDagsResponse> refreshDags(
+                final UUID organizationId, final UUID instanceId) {
+            return refreshDags(organizationId, instanceId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param instanceId the {@code instance_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<RefreshAirflowDagsResponse> refreshDags(
+                final UUID organizationId,
+                final UUID instanceId,
+                final RequestOptions requestOptions) {
+            return Airflows.this
+                    .exchangeRefreshDags(organizationId, instanceId, requestOptions)
                     .sendRaw();
         }
 

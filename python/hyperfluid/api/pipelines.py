@@ -17,6 +17,7 @@ from ..models import (
     OffPeakMode,
     OffPeakModeLiteral,
     PipelineDetailResponse,
+    PipelineEditableConfig,
     PipelineResponseData,
     PipelineSort,
     PipelineSortLiteral,
@@ -398,6 +399,44 @@ class AsyncPipelines(ApiBaseAsync):
             )
         )
 
+    async def retrieve_config(
+        self,
+        organization_id: UUID,
+        pipeline_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> PipelineEditableConfig:
+        """The settings of a pipeline as its edit form reads them, rebuilt from its
+        stored definition. A key stored inline is never returned: its field is
+        listed in `literal_credentials`, and an edit leaving it blank keeps it."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "pipeline_id": encode_path_param(
+                        "pipeline_id", pipeline_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, PipelineEditableConfig)
+
     async def update_config(
         self,
         organization_id: UUID,
@@ -410,10 +449,9 @@ class AsyncPipelines(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Update a SharePoint or GDrive connector's settings - site/library/folder,
-        service-account/tenant credential, destination bucket/prefix, schedule -
-        without recreating the pipeline. See `UpdatePipelineConfigRequest`'s own
-        doc comment for what stays fixed (name, harbor, extraction) and why."""
+        """Update a pipeline's settings without recreating it: every setting it was
+        created with, or only its schedule. See `UpdatePipelineConfigRequest`'s own
+        doc comment for what stays fixed (name, environment, schedule kind)."""
         await self._request(
             ApiRequest(
                 method="put",
@@ -905,6 +943,7 @@ class AsyncPipelinesWithRawResponse:
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.delete = async_to_raw_response_wrapper(resource.delete)
         self.update = async_to_raw_response_wrapper(resource.update)
+        self.retrieve_config = async_to_raw_response_wrapper(resource.retrieve_config)
         self.update_config = async_to_raw_response_wrapper(resource.update_config)
         self.update_off_peak = async_to_raw_response_wrapper(resource.update_off_peak)
         self.refresh_credentials = async_to_raw_response_wrapper(
@@ -1246,6 +1285,44 @@ class Pipelines(ApiBaseSync):
             )
         )
 
+    def retrieve_config(
+        self,
+        organization_id: UUID,
+        pipeline_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> PipelineEditableConfig:
+        """The settings of a pipeline as its edit form reads them, rebuilt from its
+        stored definition. A key stored inline is never returned: its field is
+        listed in `literal_credentials`, and an edit leaving it blank keeps it."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "pipeline_id": encode_path_param(
+                        "pipeline_id", pipeline_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, PipelineEditableConfig)
+
     def update_config(
         self,
         organization_id: UUID,
@@ -1258,10 +1335,9 @@ class Pipelines(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> None:
-        """Update a SharePoint or GDrive connector's settings - site/library/folder,
-        service-account/tenant credential, destination bucket/prefix, schedule -
-        without recreating the pipeline. See `UpdatePipelineConfigRequest`'s own
-        doc comment for what stays fixed (name, harbor, extraction) and why."""
+        """Update a pipeline's settings without recreating it: every setting it was
+        created with, or only its schedule. See `UpdatePipelineConfigRequest`'s own
+        doc comment for what stays fixed (name, environment, schedule kind)."""
         self._request(
             ApiRequest(
                 method="put",
@@ -1751,6 +1827,7 @@ class PipelinesWithRawResponse:
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.delete = to_raw_response_wrapper(resource.delete)
         self.update = to_raw_response_wrapper(resource.update)
+        self.retrieve_config = to_raw_response_wrapper(resource.retrieve_config)
         self.update_config = to_raw_response_wrapper(resource.update_config)
         self.update_off_peak = to_raw_response_wrapper(resource.update_off_peak)
         self.refresh_credentials = to_raw_response_wrapper(resource.refresh_credentials)

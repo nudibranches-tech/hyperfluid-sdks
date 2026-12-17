@@ -8,7 +8,7 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.ApiKeyResponse;
 import cloud.hyperfluid.models.CreateApiKeyRequest;
 import cloud.hyperfluid.models.CreateApiKeyResponse;
-import cloud.hyperfluid.models.SetApiKeyRateLimitsRequest;
+import cloud.hyperfluid.models.UpdateApiKeyRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -137,7 +137,7 @@ public final class ApiKeys {
                         .build();
         return client.call("POST", url)
                 .json(createApiKeyRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "422", "500")
                 .options(requestOptions)
                 .returning(CreateApiKeyResponse.class);
     }
@@ -192,48 +192,45 @@ public final class ApiKeys {
     }
 
     /**
-     * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+     * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param keyId the {@code key_id} path parameter
-     * @param setApiKeyRateLimitsRequest the request body
+     * @param updateApiKeyRequest the request body
      * @return the response body
      */
-    public ApiKeyResponse updateRateLimits(
+    public ApiKeyResponse update(
             final UUID organizationId,
             final UUID keyId,
-            final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest) {
-        return updateRateLimits(
-                organizationId, keyId, setApiKeyRateLimitsRequest, RequestOptions.none());
+            final UpdateApiKeyRequest updateApiKeyRequest) {
+        return update(organizationId, keyId, updateApiKeyRequest, RequestOptions.none());
     }
 
     /**
-     * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+     * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param keyId the {@code key_id} path parameter
-     * @param setApiKeyRateLimitsRequest the request body
+     * @param updateApiKeyRequest the request body
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
      */
-    public ApiKeyResponse updateRateLimits(
+    public ApiKeyResponse update(
             final UUID organizationId,
             final UUID keyId,
-            final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+            final UpdateApiKeyRequest updateApiKeyRequest,
             final RequestOptions requestOptions) {
-        return exchangeUpdateRateLimits(
-                        organizationId, keyId, setApiKeyRateLimitsRequest, requestOptions)
-                .send();
+        return exchangeUpdate(organizationId, keyId, updateApiKeyRequest, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<ApiKeyResponse> exchangeUpdateRateLimits(
+    HyperfluidHttpClient.Exchange<ApiKeyResponse> exchangeUpdate(
             final UUID organizationId,
             final UUID keyId,
-            final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+            final UpdateApiKeyRequest updateApiKeyRequest,
             final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(keyId, "key_id");
-        Objects.requireNonNull(setApiKeyRateLimitsRequest, "body");
+        Objects.requireNonNull(updateApiKeyRequest, "body");
         HttpUrl url =
                 client.newUrlBuilder()
                         .addPathSegments("api/v1/organizations")
@@ -250,15 +247,15 @@ public final class ApiKeys {
                                 Utils.encodedPathSegment(
                                         "key_id",
                                         Utils.encodePathParam("key_id", keyId, "simple", false)))
-                        .addPathSegments("rate-limits")
                         .build();
-        return client.call("PUT", url)
-                .json(setApiKeyRateLimitsRequest)
+        return client.call("PATCH", url)
+                .json(updateApiKeyRequest)
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,
                         "400",
                         "403",
                         "404",
+                        "409",
                         "422",
                         "500")
                 .options(requestOptions)
@@ -345,38 +342,36 @@ public final class ApiKeys {
         }
 
         /**
-         * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+         * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param keyId the {@code key_id} path parameter
-         * @param setApiKeyRateLimitsRequest the request body
+         * @param updateApiKeyRequest the request body
          * @return the status, headers and body
          */
-        public ApiResponse<ApiKeyResponse> updateRateLimits(
+        public ApiResponse<ApiKeyResponse> update(
                 final UUID organizationId,
                 final UUID keyId,
-                final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest) {
-            return updateRateLimits(
-                    organizationId, keyId, setApiKeyRateLimitsRequest, RequestOptions.none());
+                final UpdateApiKeyRequest updateApiKeyRequest) {
+            return update(organizationId, keyId, updateApiKeyRequest, RequestOptions.none());
         }
 
         /**
-         * {@code PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits}.
+         * {@code PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param keyId the {@code key_id} path parameter
-         * @param setApiKeyRateLimitsRequest the request body
+         * @param updateApiKeyRequest the request body
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<ApiKeyResponse> updateRateLimits(
+        public ApiResponse<ApiKeyResponse> update(
                 final UUID organizationId,
                 final UUID keyId,
-                final SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+                final UpdateApiKeyRequest updateApiKeyRequest,
                 final RequestOptions requestOptions) {
             return ApiKeys.this
-                    .exchangeUpdateRateLimits(
-                            organizationId, keyId, setApiKeyRateLimitsRequest, requestOptions)
+                    .exchangeUpdate(organizationId, keyId, updateApiKeyRequest, requestOptions)
                     .sendRaw();
         }
     }

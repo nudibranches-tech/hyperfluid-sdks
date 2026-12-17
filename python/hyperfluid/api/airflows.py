@@ -17,6 +17,7 @@ from ..models import (
     AirflowResponse,
     CreateAirflowCrdRequestBody,
     PatchAirflowCrdRequestBody,
+    RefreshAirflowDagsResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -235,6 +236,42 @@ class AsyncAirflows(ApiBaseAsync):
             )
         )
 
+    async def refresh_dags(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> RefreshAirflowDagsResponse:
+        """`POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh`."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, RefreshAirflowDagsResponse)
+
     async def list_logs(
         self,
         organization_id: UUID,
@@ -437,6 +474,7 @@ class AsyncAirflowsWithRawResponse:
         self.retrieve_crd = async_to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
+        self.refresh_dags = async_to_raw_response_wrapper(resource.refresh_dags)
         self.list_logs = async_to_raw_response_wrapper(resource.list_logs)
         self.restart = async_to_raw_response_wrapper(resource.restart)
         self.list = async_to_raw_response_wrapper(resource.list)
@@ -636,6 +674,42 @@ class Airflows(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
+
+    def refresh_dags(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> RefreshAirflowDagsResponse:
+        """`POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh`."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, RefreshAirflowDagsResponse)
 
     def list_logs(
         self,
@@ -839,6 +913,7 @@ class AirflowsWithRawResponse:
         self.retrieve_crd = to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)
+        self.refresh_dags = to_raw_response_wrapper(resource.refresh_dags)
         self.list_logs = to_raw_response_wrapper(resource.list_logs)
         self.restart = to_raw_response_wrapper(resource.restart)
         self.list = to_raw_response_wrapper(resource.list)

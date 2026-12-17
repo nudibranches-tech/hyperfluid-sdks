@@ -1,8 +1,19 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface CreateApiKeyRequest {
+  /**
+   * The lane (`interactive` or `batch`) the key's calls take when the call
+   * names none.
+   */
+  defaultLane?: string | null | undefined;
   expiresInDays?: number | null | undefined;
   /**
    * The environment (harbor) the key is bound to, for the LLM token budgets
@@ -20,8 +31,30 @@ export interface CreateApiKeyRequest {
    */
   maxLlmRpm?: number | null | undefined;
   maxLlmTpm?: number | null | undefined;
+  /**
+   * Tokens the key may count per calendar month. Same rules as
+   * `slot_tokens`.
+   */
+  monthTokens?: number | null | undefined;
   name: string;
+  /** Refuse the key outside the off-peak windows. */
+  offPeakOnly?: boolean | null | undefined;
+  /**
+   * A personal key acts for the user creating it: its traffic also counts
+   * against their user token budget. `false`: an organization key, for an
+   * application, limited on its own, which needs
+   * `api_key:create_organization_key`. Absent: personal for a user, organization
+   * for a service account (which cannot hold a personal key).
+   */
+  personal?: boolean | null | undefined;
   scopes?: string[] | undefined;
+  /**
+   * Tokens an organization key may count per 2h slot, stored as the
+   * organization's own `api_key` budget (ADR-0084). Positive, not above the
+   * contract, its environment's budget nor the organization budget. Refused
+   * on a personal key, which draws on its owner's user limit.
+   */
+  slotTokens?: number | null | undefined;
 }
 
 /** Converts `CreateApiKeyRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -30,13 +63,22 @@ export const CreateApiKeyRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "default_lane",
         "expires_in_days",
         "harbor_id",
         "max_llm_rpm",
         "max_llm_tpm",
+        "month_tokens",
         "name",
+        "off_peak_only",
+        "personal",
         "scopes",
+        "slot_tokens",
       ]),
+      defaultLane:
+        json["default_lane"] != null
+          ? decodeString(json["default_lane"], path, "default_lane")
+          : json["default_lane"],
       expiresInDays:
         json["expires_in_days"] != null
           ? decodeInteger(json["expires_in_days"], path, "expires_in_days")
@@ -53,7 +95,19 @@ export const CreateApiKeyRequestSerializer = {
         json["max_llm_tpm"] != null
           ? decodeInteger(json["max_llm_tpm"], path, "max_llm_tpm")
           : json["max_llm_tpm"],
+      monthTokens:
+        json["month_tokens"] != null
+          ? decodeInteger(json["month_tokens"], path, "month_tokens")
+          : json["month_tokens"],
       name: decodeString(json["name"], path, "name"),
+      offPeakOnly:
+        json["off_peak_only"] != null
+          ? decodeBoolean(json["off_peak_only"], path, "off_peak_only")
+          : json["off_peak_only"],
+      personal:
+        json["personal"] != null
+          ? decodeBoolean(json["personal"], path, "personal")
+          : json["personal"],
       scopes:
         json["scopes"] != null
           ? decodeList(
@@ -63,25 +117,39 @@ export const CreateApiKeyRequestSerializer = {
               (item: any, p: string, i: number) => decodeString(item, p, i)
             )
           : undefined,
+      slotTokens:
+        json["slot_tokens"] != null
+          ? decodeInteger(json["slot_tokens"], path, "slot_tokens")
+          : json["slot_tokens"],
     };
   },
 
   serialize(value: CreateApiKeyRequest): any {
     return {
       ...extraProperties(value, [
+        "defaultLane",
         "expiresInDays",
         "harborId",
         "maxLlmRpm",
         "maxLlmTpm",
+        "monthTokens",
         "name",
+        "offPeakOnly",
+        "personal",
         "scopes",
+        "slotTokens",
       ]),
+      default_lane: value.defaultLane,
       expires_in_days: value.expiresInDays,
       harbor_id: value.harborId,
       max_llm_rpm: value.maxLlmRpm,
       max_llm_tpm: value.maxLlmTpm,
+      month_tokens: value.monthTokens,
       name: value.name,
+      off_peak_only: value.offPeakOnly,
+      personal: value.personal,
       scopes: value.scopes,
+      slot_tokens: value.slotTokens,
     };
   },
 };

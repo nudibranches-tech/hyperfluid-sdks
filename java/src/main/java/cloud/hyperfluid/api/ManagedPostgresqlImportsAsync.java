@@ -7,6 +7,7 @@ import cloud.hyperfluid.models.AbortManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.CompleteManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.CreateManagedPostgresqlImportCrdRequestBody;
 import cloud.hyperfluid.models.ManagedPostgresqlImportCrdResponse;
+import cloud.hyperfluid.models.ManagedPostgresqlImportLogsResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlImportResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlImportsPage;
 import cloud.hyperfluid.models.PrepareManagedPostgresqlImportUploadRequestBody;
@@ -121,6 +122,75 @@ public final class ManagedPostgresqlImportsAsync {
     public CompletableFuture<Void> deleteCrd(
             final UUID organizationId, final UUID importId, final RequestOptions requestOptions) {
         return sync.exchangeDeleteCrd(organizationId, importId, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ManagedPostgresqlImportLogsResponse> listLogs(
+            final UUID organizationId, final UUID importId) {
+        return listLogs(
+                organizationId,
+                importId,
+                ManagedPostgresqlImportsListLogsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<ManagedPostgresqlImportLogsResponse> listLogs(
+            final UUID organizationId,
+            final UUID importId,
+            final ManagedPostgresqlImportsListLogsOptions options) {
+        return listLogs(organizationId, importId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ManagedPostgresqlImportLogsResponse> listLogs(
+            final UUID organizationId, final UUID importId, final RequestOptions requestOptions) {
+        return listLogs(
+                organizationId,
+                importId,
+                ManagedPostgresqlImportsListLogsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET
+     * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param importId the {@code import_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ManagedPostgresqlImportLogsResponse> listLogs(
+            final UUID organizationId,
+            final UUID importId,
+            final ManagedPostgresqlImportsListLogsOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListLogs(organizationId, importId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -574,6 +644,78 @@ public final class ManagedPostgresqlImportsAsync {
                 final UUID importId,
                 final RequestOptions requestOptions) {
             return sync.exchangeDeleteCrd(organizationId, importId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ManagedPostgresqlImportLogsResponse>> listLogs(
+                final UUID organizationId, final UUID importId) {
+            return listLogs(
+                    organizationId,
+                    importId,
+                    ManagedPostgresqlImportsListLogsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ManagedPostgresqlImportLogsResponse>> listLogs(
+                final UUID organizationId,
+                final UUID importId,
+                final ManagedPostgresqlImportsListLogsOptions options) {
+            return listLogs(organizationId, importId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ManagedPostgresqlImportLogsResponse>> listLogs(
+                final UUID organizationId,
+                final UUID importId,
+                final RequestOptions requestOptions) {
+            return listLogs(
+                    organizationId,
+                    importId,
+                    ManagedPostgresqlImportsListLogsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET
+         * /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param importId the {@code import_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ManagedPostgresqlImportLogsResponse>> listLogs(
+                final UUID organizationId,
+                final UUID importId,
+                final ManagedPostgresqlImportsListLogsOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListLogs(organizationId, importId, options, requestOptions)
+                    .sendRawAsync();
         }
 
         /**

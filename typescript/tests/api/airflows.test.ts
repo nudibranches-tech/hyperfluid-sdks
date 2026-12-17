@@ -69,6 +69,21 @@ test("airflows.update_crd", async () => {
   ]);
 });
 
+test("airflows.refresh_dags", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"requested_at":"sample"}',
+  });
+  await client.airflows.refreshDags(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/dags/refresh",
+  ]);
+});
+
 test("airflows.list_logs", async () => {
   const { client, requests } = mock({
     status: 200,

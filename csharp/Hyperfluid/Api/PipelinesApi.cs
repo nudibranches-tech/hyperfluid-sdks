@@ -120,10 +120,28 @@ public interface IPipelinesApi
     );
 
     /// <summary>
-    /// Update a SharePoint or GDrive connector's settings - site/library/folder,
-    /// service-account/tenant credential, destination bucket/prefix, schedule -
-    /// without recreating the pipeline. See <c>UpdatePipelineConfigRequest</c>'s own
-    /// doc comment for what stays fixed (name, harbor, extraction) and why.
+    /// The settings of a pipeline as its edit form reads them, rebuilt from its
+    /// stored definition. A key stored inline is never returned: its field is
+    /// listed in <c>literal_credentials</c>, and an edit leaving it blank keeps it.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<PipelineEditableConfig> RetrieveConfigAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Update a pipeline's settings without recreating it: every setting it was
+    /// created with, or only its schedule. See <c>UpdatePipelineConfigRequest</c>'s own
+    /// doc comment for what stays fixed (name, environment, schedule kind).
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -437,6 +455,18 @@ public interface IPipelinesApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IPipelinesApi.RetrieveConfigAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<PipelineEditableConfig>> RetrieveConfigAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IPipelinesApi.UpdateConfigAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -702,6 +732,20 @@ public sealed partial class PipelinesApi : IPipelinesApi
             requestOptions,
             cancellationToken
         );
+
+    /// <inheritdoc/>
+    public async Task<PipelineEditableConfig> RetrieveConfigAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveConfigAsync(organizationId, pipelineId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public Task UpdateConfigAsync(
@@ -1109,6 +1153,47 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         };
         request.SetJsonBody(updatePipelineRequest, HyperfluidJsonContext.Default.UpdatePipelineRequest);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<PipelineEditableConfig>> RetrieveConfigAsync(
+        Guid organizationId,
+        Guid pipelineId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var pipelineIdSegment = ApiRequest.EncodePathParam(
+            "pipeline_id",
+            pipelineId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/config",
+            "pipelines.retrieve_config"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.PipelineEditableConfig,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

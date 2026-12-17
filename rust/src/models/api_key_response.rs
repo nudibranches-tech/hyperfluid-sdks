@@ -31,6 +31,10 @@ pub struct ApiKeyResponse {
 
     pub last_used_at: Option<chrono::DateTime<chrono::Utc>>,
 
+    /// The platform minted this key and finds it again by its name (a
+    /// workstation's, an agent's, a pipeline's...): the name cannot be changed.
+    pub managed: Option<bool>,
+
     /// This organization's own ceilings for this key (ADR-0040), editable here.
     pub max_llm_rpm: Option<i32>,
 
@@ -49,6 +53,10 @@ pub struct ApiKeyResponse {
     /// member of the organization holds that subject or has a name, and on
     /// every other response.
     pub owner_name: Option<String>,
+
+    /// A personal key acts for its creator: its traffic also counts against
+    /// their user token budget. An organization key is limited on its own.
+    pub personal: Option<bool>,
 
     /// The platform admin's cap on this key. Read-only for the tenant, and
     /// shown rather than hidden: a key silently capped below what its owner
@@ -88,12 +96,14 @@ impl ApiKeyResponse {
             id,
             key_prefix: key_prefix.into(),
             last_used_at: None,
+            managed: None,
             max_llm_rpm: None,
             max_llm_tpm: None,
             month_tokens: None,
             name: name.into(),
             off_peak_only: None,
             owner_name: None,
+            personal: None,
             platform_max_llm_rpm: None,
             platform_max_llm_tpm: None,
             scopes,
@@ -116,16 +126,18 @@ impl crate::models::codec::Decode for ApiKeyResponse {
         let field_7 = fields.required("id")?;
         let field_8 = fields.required("key_prefix")?;
         let field_9 = fields.optional("last_used_at")?;
-        let field_10 = fields.optional("max_llm_rpm")?;
-        let field_11 = fields.optional("max_llm_tpm")?;
-        let field_12 = fields.optional("month_tokens")?;
-        let field_13 = fields.required("name")?;
-        let field_14 = fields.optional("off_peak_only")?;
-        let field_15 = fields.optional("owner_name")?;
-        let field_16 = fields.optional("platform_max_llm_rpm")?;
-        let field_17 = fields.optional("platform_max_llm_tpm")?;
-        let field_18 = fields.required("scopes")?;
-        let field_19 = fields.optional("slot_tokens")?;
+        let field_10 = fields.optional("managed")?;
+        let field_11 = fields.optional("max_llm_rpm")?;
+        let field_12 = fields.optional("max_llm_tpm")?;
+        let field_13 = fields.optional("month_tokens")?;
+        let field_14 = fields.required("name")?;
+        let field_15 = fields.optional("off_peak_only")?;
+        let field_16 = fields.optional("owner_name")?;
+        let field_17 = fields.optional("personal")?;
+        let field_18 = fields.optional("platform_max_llm_rpm")?;
+        let field_19 = fields.optional("platform_max_llm_tpm")?;
+        let field_20 = fields.required("scopes")?;
+        let field_21 = fields.optional("slot_tokens")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -138,16 +150,18 @@ impl crate::models::codec::Decode for ApiKeyResponse {
             id: field_7,
             key_prefix: field_8,
             last_used_at: field_9,
-            max_llm_rpm: field_10,
-            max_llm_tpm: field_11,
-            month_tokens: field_12,
-            name: field_13,
-            off_peak_only: field_14,
-            owner_name: field_15,
-            platform_max_llm_rpm: field_16,
-            platform_max_llm_tpm: field_17,
-            scopes: field_18,
-            slot_tokens: field_19,
+            managed: field_10,
+            max_llm_rpm: field_11,
+            max_llm_tpm: field_12,
+            month_tokens: field_13,
+            name: field_14,
+            off_peak_only: field_15,
+            owner_name: field_16,
+            personal: field_17,
+            platform_max_llm_rpm: field_18,
+            platform_max_llm_tpm: field_19,
+            scopes: field_20,
+            slot_tokens: field_21,
             extra: rest,
         })
     }
@@ -168,12 +182,14 @@ impl crate::models::codec::Encode for ApiKeyResponse {
         out.put("id", &self.id)?;
         out.put("key_prefix", &self.key_prefix)?;
         crate::models::codec::put_some(out, "last_used_at", &self.last_used_at)?;
+        crate::models::codec::put_some(out, "managed", &self.managed)?;
         crate::models::codec::put_some(out, "max_llm_rpm", &self.max_llm_rpm)?;
         crate::models::codec::put_some(out, "max_llm_tpm", &self.max_llm_tpm)?;
         crate::models::codec::put_some(out, "month_tokens", &self.month_tokens)?;
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "off_peak_only", &self.off_peak_only)?;
         crate::models::codec::put_some(out, "owner_name", &self.owner_name)?;
+        crate::models::codec::put_some(out, "personal", &self.personal)?;
         crate::models::codec::put_some(out, "platform_max_llm_rpm", &self.platform_max_llm_rpm)?;
         crate::models::codec::put_some(out, "platform_max_llm_tpm", &self.platform_max_llm_tpm)?;
         out.put("scopes", &self.scopes)?;

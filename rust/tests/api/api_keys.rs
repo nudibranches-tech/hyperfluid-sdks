@@ -55,7 +55,7 @@ async fn revoke() {
 }
 
 #[tokio::test]
-async fn update_rate_limits() {
+async fn update() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
@@ -63,12 +63,12 @@ async fn update_rate_limits() {
     );
     client
         .api_keys()
-        .update_rate_limits(
+        .update(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            decode::<hyperfluid::models::SetApiKeyRateLimitsRequest>(r#"{}"#),
+            decode::<hyperfluid::models::UpdateApiKeyRequest>(r#"{}"#),
         )
         .await
         .unwrap();
-    assert_eq!(*requests.lock().unwrap(), ["PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6/rate-limits"]);
+    assert_eq!(*requests.lock().unwrap(), ["PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/api-keys/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
 }

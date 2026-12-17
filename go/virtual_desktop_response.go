@@ -32,9 +32,9 @@ type VirtualDesktopResponse struct {
 	// The VM's phase, as the operator last reported it.
 	Phase *string `json:"phase,omitempty"`
 
-	// Whether a session can be opened now, on the transport the desktop
-	// runs: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host
-	// that answers with its encoder and the owner's session running.
+	// Whether a Bluewarp session can be opened now (ADR-0097): the
+	// operator's readiness verdict, and a host that answers with its
+	// encoder and the owner's session running.
 	Ready bool `json:"ready"`
 
 	Transport VirtualDesktopTransportResponse `json:"transport"`

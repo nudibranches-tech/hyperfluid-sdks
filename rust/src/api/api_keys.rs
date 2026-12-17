@@ -58,7 +58,7 @@ impl ApiKeys {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 422, 500).
     pub fn create(
         &self,
         organization_id: uuid::Uuid,
@@ -90,24 +90,24 @@ impl ApiKeys {
         .empty(&self.cfg)
     }
 
-    /// `PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits`.
+    /// `PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 422, 500).
-    pub fn update_rate_limits(
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
+    pub fn update(
         &self,
         organization_id: uuid::Uuid,
         key_id: uuid::Uuid,
-        set_api_key_rate_limits_request: crate::models::SetApiKeyRateLimitsRequest,
+        update_api_key_request: crate::models::UpdateApiKeyRequest,
     ) -> crate::api::Call<crate::models::ApiKeyResponse> {
         crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits",
+            http::Method::PATCH,
+            "/api/v1/organizations/{organization_id}/api-keys/{key_id}",
         )
         .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_styled_path_param("key_id", key_id, "simple", false)
-        .with_body_param(set_api_key_rate_limits_request)
+        .with_body_param(update_api_key_request)
         .with_options(&self.options)
         .json(&self.cfg)
     }

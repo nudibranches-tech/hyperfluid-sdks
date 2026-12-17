@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .external_s3_bucket import ExternalS3Bucket, ExternalS3BucketParam
@@ -19,23 +19,21 @@ class UpdatePipelineConfigRequestSharePointVariant(BaseModel):
     """SharePoint: update the site, library, folder, Entra ID credential or
     destination of an existing connector."""
 
-    source: UpdateSharePointSourceConfig | UpdateSharePointSourceConfigParam
+    source: UpdateSharePointSourceConfig
 
     type: t.Literal["share_point"] = "share_point"
 
-    bucket_name: str | None | Unset = UNSET
+    bucket_name: str | None = None
     """HFBucket CRD name (must be Ready). The destination is resolved in the
     harbor that owns the bucket, which may differ from the pipeline's.
     Exactly one of `bucket_name` and `external_destination` is required."""
 
-    destination_prefix: str | None | Unset = UNSET
+    destination_prefix: str | None = None
     """Optional prefix path within the destination bucket"""
 
-    external_destination: ExternalS3Bucket | ExternalS3BucketParam | None | Unset = (
-        UNSET
-    )
+    external_destination: ExternalS3Bucket | None = None
 
-    schedule: str | None | Unset = UNSET
+    schedule: str | None = None
     """New cron expression or `"one_off"`. Omit to leave the schedule
     unchanged. Must keep the pipeline's existing run cadence *kind* - a
     one-off connector cannot become recurring through this endpoint, and

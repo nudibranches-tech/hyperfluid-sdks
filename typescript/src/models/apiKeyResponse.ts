@@ -34,6 +34,11 @@ export interface ApiKeyResponse {
   id: string;
   keyPrefix: string;
   lastUsedAt?: Date | null | undefined;
+  /**
+   * The platform minted this key and finds it again by its name (a
+   * workstation's, an agent's, a pipeline's...): the name cannot be changed.
+   */
+  managed?: boolean | undefined;
   /** This organization's own ceilings for this key (ADR-0040), editable here. */
   maxLlmRpm?: number | null | undefined;
   maxLlmTpm?: number | null | undefined;
@@ -51,6 +56,11 @@ export interface ApiKeyResponse {
    * every other response.
    */
   ownerName?: string | null | undefined;
+  /**
+   * A personal key acts for its creator: its traffic also counts against
+   * their user token budget. An organization key is limited on its own.
+   */
+  personal?: boolean | undefined;
   /**
    * The platform admin's cap on this key. Read-only for the tenant, and
    * shown rather than hidden: a key silently capped below what its owner
@@ -79,12 +89,14 @@ export const ApiKeyResponseSerializer = {
         "id",
         "key_prefix",
         "last_used_at",
+        "managed",
         "max_llm_rpm",
         "max_llm_tpm",
         "month_tokens",
         "name",
         "off_peak_only",
         "owner_name",
+        "personal",
         "platform_max_llm_rpm",
         "platform_max_llm_tpm",
         "scopes",
@@ -118,6 +130,10 @@ export const ApiKeyResponseSerializer = {
         json["last_used_at"] != null
           ? decodeDateTime(json["last_used_at"], path, "last_used_at")
           : json["last_used_at"],
+      managed:
+        json["managed"] != null
+          ? decodeBoolean(json["managed"], path, "managed")
+          : undefined,
       maxLlmRpm:
         json["max_llm_rpm"] != null
           ? decodeInteger(json["max_llm_rpm"], path, "max_llm_rpm")
@@ -139,6 +155,10 @@ export const ApiKeyResponseSerializer = {
         json["owner_name"] != null
           ? decodeString(json["owner_name"], path, "owner_name")
           : json["owner_name"],
+      personal:
+        json["personal"] != null
+          ? decodeBoolean(json["personal"], path, "personal")
+          : undefined,
       platformMaxLlmRpm:
         json["platform_max_llm_rpm"] != null
           ? decodeInteger(json["platform_max_llm_rpm"], path, "platform_max_llm_rpm")
@@ -173,12 +193,14 @@ export const ApiKeyResponseSerializer = {
         "id",
         "keyPrefix",
         "lastUsedAt",
+        "managed",
         "maxLlmRpm",
         "maxLlmTpm",
         "monthTokens",
         "name",
         "offPeakOnly",
         "ownerName",
+        "personal",
         "platformMaxLlmRpm",
         "platformMaxLlmTpm",
         "scopes",
@@ -194,12 +216,14 @@ export const ApiKeyResponseSerializer = {
       id: value.id,
       key_prefix: value.keyPrefix,
       last_used_at: value.lastUsedAt,
+      managed: value.managed,
       max_llm_rpm: value.maxLlmRpm,
       max_llm_tpm: value.maxLlmTpm,
       month_tokens: value.monthTokens,
       name: value.name,
       off_peak_only: value.offPeakOnly,
       owner_name: value.ownerName,
+      personal: value.personal,
       platform_max_llm_rpm: value.platformMaxLlmRpm,
       platform_max_llm_tpm: value.platformMaxLlmTpm,
       scopes: value.scopes,

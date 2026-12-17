@@ -36,6 +36,7 @@ func (a *APIKeys) Create(ctx context.Context, organizationID uuid.UUID, createAP
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createAPIKeyRequest)
@@ -59,19 +60,20 @@ func (a *APIKeys) Revoke(ctx context.Context, organizationID uuid.UUID, keyID uu
 	return a.client.execute(ctx, req, nil)
 }
 
-// UpdateRateLimits sends PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits.
-func (a *APIKeys) UpdateRateLimits(ctx context.Context, organizationID uuid.UUID, keyID uuid.UUID, setAPIKeyRateLimitsRequest SetAPIKeyRateLimitsRequest, opts ...RequestOption) (*APIKeyResponse, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits", opts)
+// Update sends PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}.
+func (a *APIKeys) Update(ctx context.Context, organizationID uuid.UUID, keyID uuid.UUID, updateAPIKeyRequest UpdateAPIKeyRequest, opts ...RequestOption) (*APIKeyResponse, error) {
+	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/api-keys/{key_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("key_id", keyID, "simple", false)
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
-	req.SetJSONBody(setAPIKeyRateLimitsRequest)
+	req.SetJSONBody(updateAPIKeyRequest)
 	var out APIKeyResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err

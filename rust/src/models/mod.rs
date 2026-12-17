@@ -826,6 +826,7 @@ pub mod cve_platform_policy;
 pub mod cve_policy_preset;
 pub mod cve_rule;
 pub mod cve_rule_input;
+pub mod dags_refresh_response;
 pub mod dashboard;
 pub mod dashboard_status;
 pub mod dashboard_summary;
@@ -1411,9 +1412,11 @@ pub mod managed_postgresql_crd_spec_response;
 pub mod managed_postgresql_extensions_response;
 pub mod managed_postgresql_import_compression;
 pub mod managed_postgresql_import_condition;
+pub mod managed_postgresql_import_container_logs;
 pub mod managed_postgresql_import_crd_response;
 pub mod managed_postgresql_import_created_log;
 pub mod managed_postgresql_import_format;
+pub mod managed_postgresql_import_logs_response;
 pub mod managed_postgresql_import_phase;
 pub mod managed_postgresql_import_response;
 pub mod managed_postgresql_import_sort;
@@ -1568,7 +1571,6 @@ pub mod open_data_source_config;
 pub mod open_request_ref_view;
 pub mod open_virtual_desktop_bluewarp_session_body;
 pub mod open_virtual_desktop_bluewarp_session_response;
-pub mod open_virtual_desktop_session_response;
 pub mod option_availability;
 pub mod org;
 pub mod org_ai_usage_group_by;
@@ -1665,6 +1667,9 @@ pub mod pinned_release;
 pub mod pipeline_detail_field;
 pub mod pipeline_detail_group;
 pub mod pipeline_detail_response;
+pub mod pipeline_edit_limit;
+pub mod pipeline_edit_scope;
+pub mod pipeline_editable_config;
 pub mod pipeline_field_reference;
 pub mod pipeline_field_reference_bucket_variant;
 pub mod pipeline_field_reference_credential_variant;
@@ -1871,6 +1876,7 @@ pub mod red_team_validation_errors_response;
 pub mod red_team_verdict_counts;
 pub mod r#ref;
 pub mod ref_status;
+pub mod refresh_airflow_dags_response;
 pub mod refresh_credentials_summary;
 pub mod refresh_data_docks_response;
 pub mod refresh_workstation_scm_credential_request;
@@ -2121,7 +2127,6 @@ pub mod service_ref;
 pub mod session_summary;
 pub mod session_workspace;
 pub mod session_workspace_request;
-pub mod set_api_key_rate_limits_request;
 pub mod set_bindings_body;
 pub mod set_bucket_lifecycle_request;
 pub mod set_bucket_object_lock_request;
@@ -2144,7 +2149,6 @@ pub mod set_style_editors;
 pub mod set_style_logo;
 pub mod set_thresholds_body;
 pub mod set_user_attributes_request;
-pub mod set_virtual_desktop_transport_body;
 pub mod settings_change;
 pub mod settings_history_entry;
 pub mod setup_outcome;
@@ -2353,8 +2357,11 @@ pub mod unwritten_reason;
 pub mod update_account_profile;
 pub mod update_action_type_request;
 pub mod update_ai_agent_request;
+pub mod update_api_key_request;
 pub mod update_catalog_exposure_request_body;
 pub mod update_code_session_request;
+pub mod update_connector_ingest_request;
+pub mod update_context_enricher_pipeline_request;
 pub mod update_context_provider_body;
 pub mod update_contextual_restriction_body;
 pub mod update_dashboard_request;
@@ -2364,9 +2371,11 @@ pub mod update_data_dock_request_kind;
 pub mod update_data_dock_request_kind_trino_internal_variant;
 pub mod update_data_dock_resource_groups_request_body;
 pub mod update_data_dock_security_settings_body;
+pub mod update_decision_scan_pipeline_request;
 pub mod update_dev_workstation_network_request;
 pub mod update_dev_workstation_request;
 pub mod update_faker_table_request;
+pub mod update_file_sorter_request;
 pub mod update_forgejo_runner_request;
 pub mod update_g_drive_pipeline_request;
 pub mod update_g_drive_source_config;
@@ -2375,17 +2384,34 @@ pub mod update_github_runner_request;
 pub mod update_group_request_body;
 pub mod update_helm_conversion_settings_request;
 pub mod update_identity_provider_request;
+pub mod update_imap_transport_config;
+pub mod update_inbound_email_pipeline_request;
+pub mod update_inbound_email_source_config;
+pub mod update_inbound_email_source_config_imap_variant;
 pub mod update_kafka_hf_service_request;
 pub mod update_kafka_hf_topic_request;
 pub mod update_link_type_request;
 pub mod update_node_request;
 pub mod update_object_type_request;
+pub mod update_open_data_pipeline_request;
 pub mod update_org_security_settings_body;
+pub mod update_page_splitter_pipeline_request;
 pub mod update_permission_policy_request;
 pub mod update_pipeline_config_request;
+pub mod update_pipeline_config_request_connector_ingest_variant;
+pub mod update_pipeline_config_request_context_enricher_variant;
+pub mod update_pipeline_config_request_decision_scan_variant;
+pub mod update_pipeline_config_request_file_sorter_variant;
 pub mod update_pipeline_config_request_g_drive_variant;
+pub mod update_pipeline_config_request_inbound_email_variant;
+pub mod update_pipeline_config_request_open_data_variant;
+pub mod update_pipeline_config_request_page_splitter_variant;
+pub mod update_pipeline_config_request_s3_copy_variant;
+pub mod update_pipeline_config_request_schedule_variant;
 pub mod update_pipeline_config_request_share_point_variant;
+pub mod update_pipeline_config_request_trino_variant;
 pub mod update_pipeline_request;
+pub mod update_pipeline_schedule_request;
 pub mod update_product_request;
 pub mod update_property_definition_request;
 pub mod update_red_team_schedule_request;
@@ -2393,6 +2419,7 @@ pub mod update_red_team_settings_request;
 pub mod update_ref_request;
 pub mod update_role_request_body;
 pub mod update_rule_request;
+pub mod update_s3_copy_pipeline_request;
 pub mod update_saved_query_request;
 pub mod update_secret_request_body;
 pub mod update_service_account_crd_request_body;
@@ -2403,6 +2430,7 @@ pub mod update_skill_request;
 pub mod update_table_classification_body;
 pub mod update_task_request;
 pub mod update_ticket_status_request;
+pub mod update_trino_pipeline_request;
 pub mod update_user_pool_client_request;
 pub mod update_workstation_skill_registries_request;
 pub mod update_workstation_template_request;
@@ -3146,7 +3174,8 @@ pub use self::{
     customer_organization_update::CustomerOrganizationUpdate, cut_owner::CutOwner,
     cve_action::CveAction, cve_enforcement::CveEnforcement, cve_platform_policy::CvePlatformPolicy,
     cve_policy_preset::CvePolicyPreset, cve_rule::CveRule, cve_rule_input::CveRuleInput,
-    dashboard::Dashboard, dashboard_status::DashboardStatus, dashboard_summary::DashboardSummary,
+    dags_refresh_response::DagsRefreshResponse, dashboard::Dashboard,
+    dashboard_status::DashboardStatus, dashboard_summary::DashboardSummary,
     dashboard_variable::DashboardVariable, dashboard_version_summary::DashboardVersionSummary,
     dashboard_widget::DashboardWidget, data_access_baseline::DataAccessBaseline,
     data_change::DataChange, data_container_overview::DataContainerOverview,
@@ -3500,9 +3529,11 @@ pub use self::{
     managed_postgresql_extensions_response::ManagedPostgresqlExtensionsResponse,
     managed_postgresql_import_compression::ManagedPostgresqlImportCompression,
     managed_postgresql_import_condition::ManagedPostgresqlImportCondition,
+    managed_postgresql_import_container_logs::ManagedPostgresqlImportContainerLogs,
     managed_postgresql_import_crd_response::ManagedPostgresqlImportCrdResponse,
     managed_postgresql_import_created_log::ManagedPostgresqlImportCreatedLog,
     managed_postgresql_import_format::ManagedPostgresqlImportFormat,
+    managed_postgresql_import_logs_response::ManagedPostgresqlImportLogsResponse,
     managed_postgresql_import_phase::ManagedPostgresqlImportPhase,
     managed_postgresql_import_response::ManagedPostgresqlImportResponse,
     managed_postgresql_import_sort::ManagedPostgresqlImportSort,
@@ -3593,7 +3624,6 @@ pub use self::{
     open_data_source_config::OpenDataSourceConfig, open_request_ref_view::OpenRequestRefView,
     open_virtual_desktop_bluewarp_session_body::OpenVirtualDesktopBluewarpSessionBody,
     open_virtual_desktop_bluewarp_session_response::OpenVirtualDesktopBluewarpSessionResponse,
-    open_virtual_desktop_session_response::OpenVirtualDesktopSessionResponse,
     option_availability::OptionAvailability, org::Org, org_ai_usage_group_by::OrgAiUsageGroupBy,
     org_cve_policy_view::OrgCvePolicyView, org_feature::OrgFeature,
     org_feature_state::OrgFeatureState, org_features_response::OrgFeaturesResponse,
@@ -3654,6 +3684,8 @@ pub use self::{
     pin_ledger_row::PinLedgerRow, pin_plan::PinPlan, pin_request::PinRequest,
     pinned_release::PinnedRelease, pipeline_detail_field::PipelineDetailField,
     pipeline_detail_group::PipelineDetailGroup, pipeline_detail_response::PipelineDetailResponse,
+    pipeline_edit_limit::PipelineEditLimit, pipeline_edit_scope::PipelineEditScope,
+    pipeline_editable_config::PipelineEditableConfig,
     pipeline_field_reference::PipelineFieldReference,
     pipeline_field_reference_bucket_variant::PipelineFieldReferenceBucketVariant,
     pipeline_field_reference_credential_variant::PipelineFieldReferenceCredentialVariant,
@@ -3775,6 +3807,7 @@ pub use self::{
     red_team_triage_request::RedTeamTriageRequest, red_team_triage_state::RedTeamTriageState,
     red_team_validation_errors_response::RedTeamValidationErrorsResponse,
     red_team_verdict_counts::RedTeamVerdictCounts, ref_status::RefStatus,
+    refresh_airflow_dags_response::RefreshAirflowDagsResponse,
     refresh_credentials_summary::RefreshCredentialsSummary,
     refresh_data_docks_response::RefreshDataDocksResponse,
     refresh_workstation_scm_credential_request::RefreshWorkstationScmCredentialRequest,
@@ -3915,9 +3948,8 @@ pub use self::{
     service_link_audit_log::ServiceLinkAuditLog, service_link_kind::ServiceLinkKind,
     service_link_port::ServiceLinkPort, service_link_response::ServiceLinkResponse,
     service_ref::ServiceRef, session_summary::SessionSummary, session_workspace::SessionWorkspace,
-    session_workspace_request::SessionWorkspaceRequest,
-    set_api_key_rate_limits_request::SetApiKeyRateLimitsRequest,
-    set_bindings_body::SetBindingsBody, set_bucket_lifecycle_request::SetBucketLifecycleRequest,
+    session_workspace_request::SessionWorkspaceRequest, set_bindings_body::SetBindingsBody,
+    set_bucket_lifecycle_request::SetBucketLifecycleRequest,
     set_bucket_object_lock_request::SetBucketObjectLockRequest,
     set_bucket_versioning_request::SetBucketVersioningRequest,
     set_builder_egress_request::SetBuilderEgressRequest, set_draft_request::SetDraftRequest,
@@ -3934,7 +3966,6 @@ pub use self::{
     set_service_account_sponsor_request::SetServiceAccountSponsorRequest,
     set_style_editors::SetStyleEditors, set_style_logo::SetStyleLogo,
     set_thresholds_body::SetThresholdsBody, set_user_attributes_request::SetUserAttributesRequest,
-    set_virtual_desktop_transport_body::SetVirtualDesktopTransportBody,
     settings_change::SettingsChange, settings_history_entry::SettingsHistoryEntry,
     setup_outcome::SetupOutcome, setup_readiness::SetupReadiness, severity::Severity,
     severity_assessment::SeverityAssessment, sftp_access::SftpAccess,
@@ -4048,9 +4079,11 @@ pub use self::{
     unified_catalog_response::UnifiedCatalogResponse, unit::Unit, untrusted_text::UntrustedText,
     unwritten_reason::UnwrittenReason, update_account_profile::UpdateAccountProfile,
     update_action_type_request::UpdateActionTypeRequest,
-    update_ai_agent_request::UpdateAiAgentRequest,
+    update_ai_agent_request::UpdateAiAgentRequest, update_api_key_request::UpdateApiKeyRequest,
     update_catalog_exposure_request_body::UpdateCatalogExposureRequestBody,
     update_code_session_request::UpdateCodeSessionRequest,
+    update_connector_ingest_request::UpdateConnectorIngestRequest,
+    update_context_enricher_pipeline_request::UpdateContextEnricherPipelineRequest,
     update_context_provider_body::UpdateContextProviderBody,
     update_contextual_restriction_body::UpdateContextualRestrictionBody,
     update_dashboard_request::UpdateDashboardRequest,
@@ -4060,9 +4093,11 @@ pub use self::{
     update_data_dock_request_kind_trino_internal_variant::UpdateDataDockRequestKindTrinoInternalVariant,
     update_data_dock_resource_groups_request_body::UpdateDataDockResourceGroupsRequestBody,
     update_data_dock_security_settings_body::UpdateDataDockSecuritySettingsBody,
+    update_decision_scan_pipeline_request::UpdateDecisionScanPipelineRequest,
     update_dev_workstation_network_request::UpdateDevWorkstationNetworkRequest,
     update_dev_workstation_request::UpdateDevWorkstationRequest,
     update_faker_table_request::UpdateFakerTableRequest,
+    update_file_sorter_request::UpdateFileSorterRequest,
     update_forgejo_runner_request::UpdateForgejoRunnerRequest,
     update_g_drive_pipeline_request::UpdateGDrivePipelineRequest,
     update_g_drive_source_config::UpdateGDriveSourceConfig,
@@ -4071,21 +4106,41 @@ pub use self::{
     update_group_request_body::UpdateGroupRequestBody,
     update_helm_conversion_settings_request::UpdateHelmConversionSettingsRequest,
     update_identity_provider_request::UpdateIdentityProviderRequest,
+    update_imap_transport_config::UpdateImapTransportConfig,
+    update_inbound_email_pipeline_request::UpdateInboundEmailPipelineRequest,
+    update_inbound_email_source_config::UpdateInboundEmailSourceConfig,
+    update_inbound_email_source_config_imap_variant::UpdateInboundEmailSourceConfigImapVariant,
     update_kafka_hf_service_request::UpdateKafkaHfServiceRequest,
     update_kafka_hf_topic_request::UpdateKafkaHfTopicRequest,
     update_link_type_request::UpdateLinkTypeRequest, update_node_request::UpdateNodeRequest,
     update_object_type_request::UpdateObjectTypeRequest,
+    update_open_data_pipeline_request::UpdateOpenDataPipelineRequest,
     update_org_security_settings_body::UpdateOrgSecuritySettingsBody,
+    update_page_splitter_pipeline_request::UpdatePageSplitterPipelineRequest,
     update_permission_policy_request::UpdatePermissionPolicyRequest,
     update_pipeline_config_request::UpdatePipelineConfigRequest,
+    update_pipeline_config_request_connector_ingest_variant::UpdatePipelineConfigRequestConnectorIngestVariant,
+    update_pipeline_config_request_context_enricher_variant::UpdatePipelineConfigRequestContextEnricherVariant,
+    update_pipeline_config_request_decision_scan_variant::UpdatePipelineConfigRequestDecisionScanVariant,
+    update_pipeline_config_request_file_sorter_variant::UpdatePipelineConfigRequestFileSorterVariant,
     update_pipeline_config_request_g_drive_variant::UpdatePipelineConfigRequestGDriveVariant,
+    update_pipeline_config_request_inbound_email_variant::UpdatePipelineConfigRequestInboundEmailVariant,
+    update_pipeline_config_request_open_data_variant::UpdatePipelineConfigRequestOpenDataVariant,
+    update_pipeline_config_request_page_splitter_variant::UpdatePipelineConfigRequestPageSplitterVariant,
+    update_pipeline_config_request_s3_copy_variant::UpdatePipelineConfigRequestS3CopyVariant,
+    update_pipeline_config_request_schedule_variant::UpdatePipelineConfigRequestScheduleVariant,
     update_pipeline_config_request_share_point_variant::UpdatePipelineConfigRequestSharePointVariant,
-    update_pipeline_request::UpdatePipelineRequest, update_product_request::UpdateProductRequest,
+    update_pipeline_config_request_trino_variant::UpdatePipelineConfigRequestTrinoVariant,
+    update_pipeline_request::UpdatePipelineRequest,
+    update_pipeline_schedule_request::UpdatePipelineScheduleRequest,
+    update_product_request::UpdateProductRequest,
     update_property_definition_request::UpdatePropertyDefinitionRequest,
     update_red_team_schedule_request::UpdateRedTeamScheduleRequest,
     update_red_team_settings_request::UpdateRedTeamSettingsRequest,
     update_ref_request::UpdateRefRequest, update_role_request_body::UpdateRoleRequestBody,
-    update_rule_request::UpdateRuleRequest, update_saved_query_request::UpdateSavedQueryRequest,
+    update_rule_request::UpdateRuleRequest,
+    update_s3_copy_pipeline_request::UpdateS3CopyPipelineRequest,
+    update_saved_query_request::UpdateSavedQueryRequest,
     update_secret_request_body::UpdateSecretRequestBody,
     update_service_account_crd_request_body::UpdateServiceAccountCrdRequestBody,
     update_share_point_pipeline_request::UpdateSharePointPipelineRequest,
@@ -4095,6 +4150,7 @@ pub use self::{
     update_table_classification_body::UpdateTableClassificationBody,
     update_task_request::UpdateTaskRequest,
     update_ticket_status_request::UpdateTicketStatusRequest,
+    update_trino_pipeline_request::UpdateTrinoPipelineRequest,
     update_user_pool_client_request::UpdateUserPoolClientRequest,
     update_workstation_skill_registries_request::UpdateWorkstationSkillRegistriesRequest,
     update_workstation_template_request::UpdateWorkstationTemplateRequest,

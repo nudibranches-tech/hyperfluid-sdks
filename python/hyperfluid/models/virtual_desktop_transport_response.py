@@ -15,22 +15,13 @@ if t.TYPE_CHECKING:
 class VirtualDesktopTransportResponse(BaseModel):
     """The transport of a desktop."""
 
-    bluewarp_allowed: bool
-
-    bluewarp_available: bool
-    """The install has a usable Bluewarp configuration (whatever the
-    organization's rule says): the page offers the transport setting only
-    then (on an install without Bluewarp every desktop runs RDP and the
-    transport `PUT` answers `DESKTOP_BLUEWARP_UNAVAILABLE`)."""
-
     bluewarp_ready: bool
-    """The operator's `BluewarpReady` condition is `True`."""
+    """The operator's `DesktopReady` is `True`: a Bluewarp session can reach
+    the desktop."""
 
-    default: DesktopTransport
-
-    rdp_allowed: bool
-
-    configured: DesktopTransport | None = None
+    restart_required: bool
+    """The running desktop started on RDP: nothing reaches it until it is
+    restarted, which brings it up on Bluewarp with its disk."""
 
     effective: DesktopTransport | None = None
 
@@ -38,8 +29,3 @@ class VirtualDesktopTransportResponse(BaseModel):
 
     not_ready_reason: str | None = None
     """Its reason while it is not."""
-
-    pending: DesktopTransport | None = None
-
-    reason: str | None = None
-    """Why (`Override`, `Default`, `NotAllowed`, `BluewarpNotConfigured`)."""

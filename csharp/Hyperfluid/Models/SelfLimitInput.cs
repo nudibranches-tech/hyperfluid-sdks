@@ -44,8 +44,15 @@ public sealed partial record SelfLimitInput
     public string? Model { get; init; }
 
     /// <summary>
+    /// A <c>user</c> limit: the user's console id (<c>users.id</c>); a <c>service_account</c>
+    /// limit: the account's (<c>service_accounts.id</c>).
+    /// </summary>
+    [JsonPropertyName("principal_id")]
+    public Guid? PrincipalId { get; init; }
+
+    /// <summary>
     /// <c>organization</c> | <c>environment</c> | <c>environment_model</c> | <c>model</c> |
-    /// <c>api_key</c>. Never <c>contract</c>.
+    /// <c>user</c> | <c>service_account</c> | <c>api_key</c>. Never <c>contract</c>.
     /// </summary>
     [JsonPropertyName("scope")]
     public required string Scope { get; init; }
@@ -64,6 +71,7 @@ public sealed partial record SelfLimitInput
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(LimitTokens, other.LimitTokens)
         && global::Hyperfluid.Equality.Equal(Model, other.Model)
+        && global::Hyperfluid.Equality.Equal(PrincipalId, other.PrincipalId)
         && global::Hyperfluid.Equality.Equal(Scope, other.Scope)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -76,6 +84,7 @@ public sealed partial record SelfLimitInput
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(LimitTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Model));
+        hash.Add(global::Hyperfluid.Equality.Hash(PrincipalId));
         hash.Add(global::Hyperfluid.Equality.Hash(Scope));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

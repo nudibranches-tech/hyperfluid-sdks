@@ -33,6 +33,12 @@ func TestAirflows_UpdateCrd(t *testing.T) {
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
 }
 
+func TestAirflows_RefreshDags(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"requested_at":"sample"}`)
+	call(t, client.Airflows().RefreshDags, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/dags/refresh")
+}
+
 func TestAirflows_ListLogs(t *testing.T) {
 	client, requests := mock(200, "text/event-stream", "data: sample\n\n")
 	call(t, client.Airflows().ListLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)

@@ -14,6 +14,7 @@ export interface SelfLimit {
   harborId?: string | null | undefined;
   limitTokens: number;
   model?: string | null | undefined;
+  principalId?: string | null | undefined;
   scope: string;
 }
 
@@ -29,6 +30,7 @@ export const SelfLimitSerializer = {
         "harbor_id",
         "limit_tokens",
         "model",
+        "principal_id",
         "scope",
       ]),
       apiKeyId:
@@ -52,6 +54,10 @@ export const SelfLimitSerializer = {
         json["model"] != null
           ? decodeString(json["model"], path, "model")
           : json["model"],
+      principalId:
+        json["principal_id"] != null
+          ? decodeString(json["principal_id"], path, "principal_id")
+          : json["principal_id"],
       scope: decodeString(json["scope"], path, "scope"),
     };
   },
@@ -65,6 +71,7 @@ export const SelfLimitSerializer = {
         "harborId",
         "limitTokens",
         "model",
+        "principalId",
         "scope",
       ]),
       api_key_id: value.apiKeyId,
@@ -73,6 +80,7 @@ export const SelfLimitSerializer = {
       harbor_id: value.harborId,
       limit_tokens: value.limitTokens,
       model: value.model,
+      principal_id: value.principalId,
       scope: value.scope,
     };
   },

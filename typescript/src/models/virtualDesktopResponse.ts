@@ -28,9 +28,9 @@ export interface VirtualDesktopResponse {
   /** The VM's phase, as the operator last reported it. */
   phase?: string | null | undefined;
   /**
-   * Whether a session can be opened now, on the transport the desktop
-   * runs: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host
-   * that answers with its encoder and the owner's session running.
+   * Whether a Bluewarp session can be opened now (ADR-0097): the
+   * operator's readiness verdict, and a host that answers with its
+   * encoder and the owner's session running.
    */
   ready: boolean;
   transport: VirtualDesktopTransportResponse;

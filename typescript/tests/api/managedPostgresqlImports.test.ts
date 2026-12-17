@@ -55,6 +55,21 @@ test("managed_postgresql_imports.delete_crd", async () => {
   ]);
 });
 
+test("managed_postgresql_imports.list_logs", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"containers":[{"container":"sample","lines":["sample"]}]}',
+  });
+  await client.managedPostgresqlImports.listLogs(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/managed-postgresql-imports/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs",
+  ]);
+});
+
 test("managed_postgresql_imports.list_organization_managed_postgresql_imports", async () => {
   const { client, requests } = mock({
     status: 200,

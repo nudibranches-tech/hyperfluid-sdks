@@ -86,6 +86,23 @@ public class AirflowsTests
     }
 
     [Fact]
+    public async Task RefreshDags()
+    {
+        using var mock = new PerseidMock(200, "application/json", "{\"requested_at\":\"sample\"}");
+        await mock.Client.Airflows.RefreshDagsAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/dags/refresh",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task ListLogs()
     {
         using var mock = new PerseidMock(200, "text/event-stream", "data: sample\n\n");

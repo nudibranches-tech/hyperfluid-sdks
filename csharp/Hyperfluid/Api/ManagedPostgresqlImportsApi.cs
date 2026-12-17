@@ -63,6 +63,23 @@ public interface IManagedPostgresqlImportsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="importId">The <c>import_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ManagedPostgresqlImportLogsResponse> ListLogsAsync(
+        Guid organizationId,
+        Guid importId,
+        ManagedPostgresqlImportsListLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
@@ -218,6 +235,20 @@ public interface IManagedPostgresqlImportsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IManagedPostgresqlImportsApi.ListLogsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="importId">The <c>import_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ManagedPostgresqlImportLogsResponse>> ListLogsAsync(
+        Guid organizationId,
+        Guid importId,
+        ManagedPostgresqlImportsListLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>The single request of a page of <see cref="IManagedPostgresqlImportsApi.ListOrganizationManagedPostgresqlImportsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
@@ -355,6 +386,21 @@ public sealed partial class ManagedPostgresqlImportsApi : IManagedPostgresqlImpo
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     ) => WithRawResponse.DeleteCrdAsync(organizationId, importId, requestOptions, cancellationToken);
+
+    /// <inheritdoc/>
+    public async Task<ManagedPostgresqlImportLogsResponse> ListLogsAsync(
+        Guid organizationId,
+        Guid importId,
+        ManagedPostgresqlImportsListLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListLogsAsync(organizationId, importId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public AsyncPager<
@@ -612,6 +658,49 @@ public sealed class ManagedPostgresqlImportsApiWithRawResponse : IManagedPostgre
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ManagedPostgresqlImportLogsResponse>> ListLogsAsync(
+        Guid organizationId,
+        Guid importId,
+        ManagedPostgresqlImportsListLogsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var importIdSegment = ApiRequest.EncodePathParam(
+            "import_id",
+            importId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/managed-postgresql-imports/{importIdSegment}/logs",
+            "managed_postgresql_imports.list_logs"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("tail_lines", options?.TailLines);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ManagedPostgresqlImportLogsResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

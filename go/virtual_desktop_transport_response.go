@@ -8,20 +8,9 @@ import "encoding/json"
 //
 // The transport of a desktop.
 type VirtualDesktopTransportResponse struct {
-	BluewarpAllowed bool `json:"bluewarp_allowed"`
-
-	// The install has a usable Bluewarp configuration (whatever the
-	// organization's rule says): the page offers the transport setting only
-	// then (on an install without Bluewarp every desktop runs RDP and the
-	// transport `PUT` answers `DESKTOP_BLUEWARP_UNAVAILABLE`).
-	BluewarpAvailable bool `json:"bluewarp_available"`
-
-	// The operator's `BluewarpReady` condition is `True`.
+	// The operator's `DesktopReady` is `True`: a Bluewarp session can reach
+	// the desktop.
 	BluewarpReady bool `json:"bluewarp_ready"`
-
-	Configured *DesktopTransport `json:"configured,omitempty"`
-
-	Default DesktopTransport `json:"default"`
 
 	Effective *DesktopTransport `json:"effective,omitempty"`
 
@@ -30,12 +19,9 @@ type VirtualDesktopTransportResponse struct {
 	// Its reason while it is not.
 	NotReadyReason *string `json:"not_ready_reason,omitempty"`
 
-	Pending *DesktopTransport `json:"pending,omitempty"`
-
-	RdpAllowed bool `json:"rdp_allowed"`
-
-	// Why (`Override`, `Default`, `NotAllowed`, `BluewarpNotConfigured`).
-	Reason *string `json:"reason,omitempty"`
+	// The running desktop started on RDP: nothing reaches it until it is
+	// restarted, which brings it up on Bluewarp with its disk.
+	RestartRequired bool `json:"restart_required"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -48,11 +34,11 @@ func (v *VirtualDesktopTransportResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "VirtualDesktopTransportResponse", "bluewarp_allowed", "bluewarp_available", "bluewarp_ready", "default", "rdp_allowed")
+	fields, err := objectFields(data, "VirtualDesktopTransportResponse", "bluewarp_ready", "restart_required")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bluewarp_allowed", "bluewarp_available", "bluewarp_ready", "configured", "default", "effective", "host_state", "not_ready_reason", "pending", "rdp_allowed", "reason")
+	v.ExtraFields = extraFields(fields, "bluewarp_ready", "effective", "host_state", "not_ready_reason", "restart_required")
 	return nil
 }
 

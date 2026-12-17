@@ -16,6 +16,10 @@ import {
   type PatchAirflowCrdRequestBody,
   PatchAirflowCrdRequestBodySerializer,
 } from "../models/patchAirflowCrdRequestBody.js";
+import {
+  type RefreshAirflowDagsResponse,
+  RefreshAirflowDagsResponseSerializer,
+} from "../models/refreshAirflowDagsResponse.js";
 import { decodeList, decodePath } from "../decode.js";
 import { AirflowsPods } from "./airflowsPods.js";
 import type { APIPromise } from "../apiPromise.js";
@@ -116,6 +120,26 @@ export class Airflows {
       PatchAirflowCrdRequestBodySerializer.serialize(patchAirflowCrdRequestBody)
     );
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh`. */
+  public refreshDags(
+    organizationId: string,
+    instanceId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<RefreshAirflowDagsResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("instance_id", instanceId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      RefreshAirflowDagsResponseSerializer.parse,
+      requestOptions
+    );
   }
 
   /** `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs`. */

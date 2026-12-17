@@ -21,8 +21,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Audit payload for a change of a desktop's transport override (ADR-0094). <code>None</code> on
- * either side is "follow the default".
+ * Audit payload for a change of a desktop's transport override (ADR-0094). Read only since
+ * ADR-0097: nothing writes it any more. <code>None</code> on either side is "follow the default".
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */

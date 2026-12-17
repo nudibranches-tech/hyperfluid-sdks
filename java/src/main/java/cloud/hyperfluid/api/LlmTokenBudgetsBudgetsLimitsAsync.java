@@ -66,7 +66,7 @@ public final class LlmTokenBudgetsBudgetsLimitsAsync {
      * value for the same target, or zero, it is refused with 422. The platform's own rows are never
      * touched. Requires <code>organization:update</code>. <code>api_key</code> rows are refused
      * with 422 and never deleted by this write: a key's budget is set on <code>
-     * PUT .../api-keys/{key_id}/rate-limits</code>.
+     * PATCH .../api-keys/{key_id}</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param setSelfLimitsRequest the request body
@@ -85,7 +85,7 @@ public final class LlmTokenBudgetsBudgetsLimitsAsync {
      * value for the same target, or zero, it is refused with 422. The platform's own rows are never
      * touched. Requires <code>organization:update</code>. <code>api_key</code> rows are refused
      * with 422 and never deleted by this write: a key's budget is set on <code>
-     * PUT .../api-keys/{key_id}/rate-limits</code>.
+     * PATCH .../api-keys/{key_id}</code>.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param setSelfLimitsRequest the request body
@@ -134,7 +134,7 @@ public final class LlmTokenBudgetsBudgetsLimitsAsync {
          * contract's value for the same target, or zero, it is refused with 422. The platform's own
          * rows are never touched. Requires <code>organization:update</code>. <code>api_key</code>
          * rows are refused with 422 and never deleted by this write: a key's budget is set on
-         * <code>PUT .../api-keys/{key_id}/rate-limits</code>.
+         * <code>PATCH .../api-keys/{key_id}</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param setSelfLimitsRequest the request body
@@ -153,7 +153,7 @@ public final class LlmTokenBudgetsBudgetsLimitsAsync {
          * contract's value for the same target, or zero, it is refused with 422. The platform's own
          * rows are never touched. Requires <code>organization:update</code>. <code>api_key</code>
          * rows are refused with 422 and never deleted by this write: a key's budget is set on
-         * <code>PUT .../api-keys/{key_id}/rate-limits</code>.
+         * <code>PATCH .../api-keys/{key_id}</code>.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param setSelfLimitsRequest the request body

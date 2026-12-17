@@ -65,6 +65,13 @@ public sealed partial record ApiKeyResponse
     public DateTimeOffset? LastUsedAt { get; init; }
 
     /// <summary>
+    /// The platform minted this key and finds it again by its name (a
+    /// workstation's, an agent's, a pipeline's...): the name cannot be changed.
+    /// </summary>
+    [JsonPropertyName("managed")]
+    public bool? Managed { get; init; }
+
+    /// <summary>
     /// This organization's own ceilings for this key (ADR-0040), editable here.
     /// </summary>
     [JsonPropertyName("max_llm_rpm")]
@@ -98,6 +105,13 @@ public sealed partial record ApiKeyResponse
     /// </summary>
     [JsonPropertyName("owner_name")]
     public string? OwnerName { get; init; }
+
+    /// <summary>
+    /// A personal key acts for its creator: its traffic also counts against
+    /// their user token budget. An organization key is limited on its own.
+    /// </summary>
+    [JsonPropertyName("personal")]
+    public bool? Personal { get; init; }
 
     /// <summary>
     /// The platform admin's cap on this key. Read-only for the tenant, and
@@ -140,12 +154,14 @@ public sealed partial record ApiKeyResponse
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(KeyPrefix, other.KeyPrefix)
         && global::Hyperfluid.Equality.Equal(LastUsedAt, other.LastUsedAt)
+        && global::Hyperfluid.Equality.Equal(Managed, other.Managed)
         && global::Hyperfluid.Equality.Equal(MaxLlmRpm, other.MaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(MaxLlmTpm, other.MaxLlmTpm)
         && global::Hyperfluid.Equality.Equal(MonthTokens, other.MonthTokens)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OffPeakOnly, other.OffPeakOnly)
         && global::Hyperfluid.Equality.Equal(OwnerName, other.OwnerName)
+        && global::Hyperfluid.Equality.Equal(Personal, other.Personal)
         && global::Hyperfluid.Equality.Equal(PlatformMaxLlmRpm, other.PlatformMaxLlmRpm)
         && global::Hyperfluid.Equality.Equal(PlatformMaxLlmTpm, other.PlatformMaxLlmTpm)
         && global::Hyperfluid.Equality.Equal(Scopes, other.Scopes)
@@ -166,12 +182,14 @@ public sealed partial record ApiKeyResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(KeyPrefix));
         hash.Add(global::Hyperfluid.Equality.Hash(LastUsedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Managed));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTpm));
         hash.Add(global::Hyperfluid.Equality.Hash(MonthTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OffPeakOnly));
         hash.Add(global::Hyperfluid.Equality.Hash(OwnerName));
+        hash.Add(global::Hyperfluid.Equality.Hash(Personal));
         hash.Add(global::Hyperfluid.Equality.Hash(PlatformMaxLlmRpm));
         hash.Add(global::Hyperfluid.Equality.Hash(PlatformMaxLlmTpm));
         hash.Add(global::Hyperfluid.Equality.Hash(Scopes));

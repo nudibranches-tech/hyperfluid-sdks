@@ -37,6 +37,7 @@ public interface IApiKeysApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<CreateApiKeyResponse> CreateAsync(
         Guid organizationId,
@@ -60,21 +61,22 @@ public interface IApiKeysApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>PUT /api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits</c>.</summary>
+    /// <summary>Calls <c>PATCH /api/v1/organizations/{organization_id}/api-keys/{key_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="keyId">The <c>key_id</c> path parameter.</param>
-    /// <param name="setApiKeyRateLimitsRequest">The request body.</param>
+    /// <param name="updateApiKeyRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ApiKeyResponse> UpdateRateLimitsAsync(
+    Task<ApiKeyResponse> UpdateAsync(
         Guid organizationId,
         Guid keyId,
-        SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+        UpdateApiKeyRequest updateApiKeyRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -117,16 +119,16 @@ public interface IApiKeysApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IApiKeysApi.UpdateRateLimitsAsync"/>, with the status and headers of the response.</summary>
+    /// <summary><see cref="IApiKeysApi.UpdateAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="keyId">The <c>key_id</c> path parameter.</param>
-    /// <param name="setApiKeyRateLimitsRequest">The request body.</param>
+    /// <param name="updateApiKeyRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<ApiKeyResponse>> UpdateRateLimitsAsync(
+    Task<ApiResponse<ApiKeyResponse>> UpdateAsync(
         Guid organizationId,
         Guid keyId,
-        SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+        UpdateApiKeyRequest updateApiKeyRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -181,16 +183,16 @@ public sealed partial class ApiKeysApi : IApiKeysApi
     ) => WithRawResponse.RevokeAsync(organizationId, keyId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
-    public async Task<ApiKeyResponse> UpdateRateLimitsAsync(
+    public async Task<ApiKeyResponse> UpdateAsync(
         Guid organizationId,
         Guid keyId,
-        SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+        UpdateApiKeyRequest updateApiKeyRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .UpdateRateLimitsAsync(organizationId, keyId, setApiKeyRateLimitsRequest, requestOptions, cancellationToken)
+            .UpdateAsync(organizationId, keyId, updateApiKeyRequest, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -264,6 +266,7 @@ public sealed class ApiKeysApiWithRawResponse : IApiKeysApiWithRawResponse
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createApiKeyRequest, HyperfluidJsonContext.Default.CreateApiKeyRequest);
@@ -312,15 +315,15 @@ public sealed class ApiKeysApiWithRawResponse : IApiKeysApiWithRawResponse
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<ApiKeyResponse>> UpdateRateLimitsAsync(
+    public Task<ApiResponse<ApiKeyResponse>> UpdateAsync(
         Guid organizationId,
         Guid keyId,
-        SetApiKeyRateLimitsRequest setApiKeyRateLimitsRequest,
+        UpdateApiKeyRequest updateApiKeyRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        ArgumentNullException.ThrowIfNull(setApiKeyRateLimitsRequest);
+        ArgumentNullException.ThrowIfNull(updateApiKeyRequest);
 
         var organizationIdSegment = ApiRequest.EncodePathParam(
             "organization_id",
@@ -337,19 +340,20 @@ public sealed class ApiKeysApiWithRawResponse : IApiKeysApiWithRawResponse
             false
         );
         var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/v1/organizations/{organizationIdSegment}/api-keys/{keyIdSegment}/rate-limits",
-            "api_keys.update_rate_limits"
+            HttpMethod.Patch,
+            $"/api/v1/organizations/{organizationIdSegment}/api-keys/{keyIdSegment}",
+            "api_keys.update"
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        request.SetJsonBody(setApiKeyRateLimitsRequest, HyperfluidJsonContext.Default.SetApiKeyRateLimitsRequest);
+        request.SetJsonBody(updateApiKeyRequest, HyperfluidJsonContext.Default.UpdateApiKeyRequest);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ApiKeyResponse,

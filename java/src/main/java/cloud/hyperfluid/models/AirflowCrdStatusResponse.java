@@ -38,6 +38,10 @@ public final class AirflowCrdStatusResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> dagBucket = JsonField.missing();
 
+    @JsonProperty("dags_refresh")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DagsRefreshResponse> dagsRefresh = JsonField.missing();
+
     @JsonProperty("external_egress")
     private List<ExternalEgressPathResponse> externalEgress;
 
@@ -87,6 +91,7 @@ public final class AirflowCrdStatusResponse {
 
     private AirflowCrdStatusResponse(Builder builder) {
         this.dagBucket = builder.dagBucket;
+        this.dagsRefresh = builder.dagsRefresh;
         this.externalEgress = Utils.copyList(builder.externalEgress);
         this.externalEgressCurrent = builder.externalEgressCurrent;
         this.message = builder.message;
@@ -119,6 +124,7 @@ public final class AirflowCrdStatusResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.dagBucket = dagBucket;
+        builder.dagsRefresh = dagsRefresh;
         builder.externalEgress = Utils.mutableList(externalEgress);
         builder.externalEgressCurrent = externalEgressCurrent;
         builder.message = message;
@@ -142,6 +148,15 @@ public final class AirflowCrdStatusResponse {
      */
     public Optional<String> dagBucket() {
         return dagBucket.asOptional();
+    }
+
+    /**
+     * The {@code dags_refresh} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DagsRefreshResponse> dagsRefresh() {
+        return dagsRefresh.asOptional();
     }
 
     /**
@@ -301,6 +316,7 @@ public final class AirflowCrdStatusResponse {
         }
         AirflowCrdStatusResponse that = (AirflowCrdStatusResponse) o;
         return Objects.equals(dagBucket, that.dagBucket)
+                && Objects.equals(dagsRefresh, that.dagsRefresh)
                 && Objects.equals(externalEgress, that.externalEgress)
                 && Objects.equals(externalEgressCurrent, that.externalEgressCurrent)
                 && Objects.equals(message, that.message)
@@ -320,6 +336,7 @@ public final class AirflowCrdStatusResponse {
     public int hashCode() {
         return Objects.hash(
                 dagBucket,
+                dagsRefresh,
                 externalEgress,
                 externalEgressCurrent,
                 message,
@@ -340,6 +357,8 @@ public final class AirflowCrdStatusResponse {
         return "AirflowCrdStatusResponse{"
                 + "dagBucket="
                 + dagBucket
+                + ", dagsRefresh="
+                + dagsRefresh
                 + ", externalEgress="
                 + externalEgress
                 + ", externalEgressCurrent="
@@ -372,6 +391,7 @@ public final class AirflowCrdStatusResponse {
     /** Builds {@link AirflowCrdStatusResponse}. */
     public static final class Builder {
         private JsonField<String> dagBucket = JsonField.missing();
+        private JsonField<DagsRefreshResponse> dagsRefresh = JsonField.missing();
         private List<ExternalEgressPathResponse> externalEgress;
         private Boolean externalEgressCurrent;
         private JsonField<String> message = JsonField.missing();
@@ -396,6 +416,17 @@ public final class AirflowCrdStatusResponse {
          */
         public Builder dagBucket(String dagBucket) {
             this.dagBucket = JsonField.ofNullable(dagBucket);
+            return this;
+        }
+
+        /**
+         * The {@code dags_refresh} property.
+         *
+         * @param dagsRefresh the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder dagsRefresh(DagsRefreshResponse dagsRefresh) {
+            this.dagsRefresh = JsonField.ofNullable(dagsRefresh);
             return this;
         }
 

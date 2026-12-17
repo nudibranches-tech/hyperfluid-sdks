@@ -676,6 +676,15 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey API_KEY_CREATE =
             new PermissionKey("api_key:create", Value.API_KEY_CREATE);
 
+    /** The value {@code "api_key:create_organization_key"}. */
+    public static final PermissionKey API_KEY_CREATE_ORGANIZATION_KEY =
+            new PermissionKey(
+                    "api_key:create_organization_key", Value.API_KEY_CREATE_ORGANIZATION_KEY);
+
+    /** The value {@code "api_key:update_any"}. */
+    public static final PermissionKey API_KEY_UPDATE_ANY =
+            new PermissionKey("api_key:update_any", Value.API_KEY_UPDATE_ANY);
+
     /** The value {@code "api_key:read"}. */
     public static final PermissionKey API_KEY_READ =
             new PermissionKey("api_key:read", Value.API_KEY_READ);
@@ -1224,6 +1233,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("ai_agent:update", AI_AGENT_UPDATE),
                     Map.entry("ai_agent:delete", AI_AGENT_DELETE),
                     Map.entry("api_key:create", API_KEY_CREATE),
+                    Map.entry("api_key:create_organization_key", API_KEY_CREATE_ORGANIZATION_KEY),
+                    Map.entry("api_key:update_any", API_KEY_UPDATE_ANY),
                     Map.entry("api_key:read", API_KEY_READ),
                     Map.entry("api_key:delete", API_KEY_DELETE),
                     Map.entry("user:invite", USER_INVITE),
@@ -1730,6 +1741,10 @@ public final class PermissionKey implements ToQueryParam {
         AI_AGENT_DELETE,
         /** The {@code API_KEY_CREATE} constant. */
         API_KEY_CREATE,
+        /** The {@code API_KEY_CREATE_ORGANIZATION_KEY} constant. */
+        API_KEY_CREATE_ORGANIZATION_KEY,
+        /** The {@code API_KEY_UPDATE_ANY} constant. */
+        API_KEY_UPDATE_ANY,
         /** The {@code API_KEY_READ} constant. */
         API_KEY_READ,
         /** The {@code API_KEY_DELETE} constant. */
@@ -2248,6 +2263,10 @@ public final class PermissionKey implements ToQueryParam {
         AI_AGENT_DELETE,
         /** The {@code API_KEY_CREATE} constant. */
         API_KEY_CREATE,
+        /** The {@code API_KEY_CREATE_ORGANIZATION_KEY} constant. */
+        API_KEY_CREATE_ORGANIZATION_KEY,
+        /** The {@code API_KEY_UPDATE_ANY} constant. */
+        API_KEY_UPDATE_ANY,
         /** The {@code API_KEY_READ} constant. */
         API_KEY_READ,
         /** The {@code API_KEY_DELETE} constant. */

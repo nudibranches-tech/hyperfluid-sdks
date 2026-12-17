@@ -17,8 +17,13 @@ export interface SelfLimitInput {
   /** A `model` or `environment_model` limit: the model's name. */
   model?: string | null | undefined;
   /**
+   * A `user` limit: the user's console id (`users.id`); a `service_account`
+   * limit: the account's (`service_accounts.id`).
+   */
+  principalId?: string | null | undefined;
+  /**
    * `organization` | `environment` | `environment_model` | `model` |
-   * `api_key`. Never `contract`.
+   * `user` | `service_account` | `api_key`. Never `contract`.
    */
   scope: string;
 }
@@ -34,6 +39,7 @@ export const SelfLimitInputSerializer = {
         "harbor_id",
         "limit_tokens",
         "model",
+        "principal_id",
         "scope",
       ]),
       apiKeyId:
@@ -53,6 +59,10 @@ export const SelfLimitInputSerializer = {
         json["model"] != null
           ? decodeString(json["model"], path, "model")
           : json["model"],
+      principalId:
+        json["principal_id"] != null
+          ? decodeString(json["principal_id"], path, "principal_id")
+          : json["principal_id"],
       scope: decodeString(json["scope"], path, "scope"),
     };
   },
@@ -65,6 +75,7 @@ export const SelfLimitInputSerializer = {
         "harborId",
         "limitTokens",
         "model",
+        "principalId",
         "scope",
       ]),
       api_key_id: value.apiKeyId,
@@ -72,6 +83,7 @@ export const SelfLimitInputSerializer = {
       harbor_id: value.harborId,
       limit_tokens: value.limitTokens,
       model: value.model,
+      principal_id: value.principalId,
       scope: value.scope,
     };
   },

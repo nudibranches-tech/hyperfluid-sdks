@@ -8,9 +8,7 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.ListMyVirtualDesktopsResponse;
 import cloud.hyperfluid.models.OpenVirtualDesktopBluewarpSessionBody;
 import cloud.hyperfluid.models.OpenVirtualDesktopBluewarpSessionResponse;
-import cloud.hyperfluid.models.OpenVirtualDesktopSessionResponse;
 import cloud.hyperfluid.models.RenewVirtualDesktopBluewarpSessionResponse;
-import cloud.hyperfluid.models.SetVirtualDesktopTransportBody;
 
 import okhttp3.HttpUrl;
 
@@ -100,8 +98,8 @@ public final class VirtualDesktops {
     /**
      * Opens a Bluewarp session on the caller's own desktop.
      *
-     * <p>Every check runs first, in the RDP mint's order with the transport steps (build contract
-     * 1.9). The session is written and its <code>Authorized</code> audit row acknowledged, the
+     * <p>Every check runs first, in ADR-0078's order with the Bluewarp steps (build contract 1.9,
+     * ADR-0097). The session is written and its <code>Authorized</code> audit row acknowledged, the
      * relay ticket registered, and only then the 60-second token signed. The token is bound to the
      * key whose thumbprint the body names and is verified by the desktop's host; there is no
      * username and no password. Never cached.
@@ -127,8 +125,8 @@ public final class VirtualDesktops {
     /**
      * Opens a Bluewarp session on the caller's own desktop.
      *
-     * <p>Every check runs first, in the RDP mint's order with the transport steps (build contract
-     * 1.9). The session is written and its <code>Authorized</code> audit row acknowledged, the
+     * <p>Every check runs first, in ADR-0078's order with the Bluewarp steps (build contract 1.9,
+     * ADR-0097). The session is written and its <code>Authorized</code> audit row acknowledged, the
      * relay ticket registered, and only then the 60-second token signed. The token is bound to the
      * key whose thumbprint the body names and is verified by the desktop's host; there is no
      * username and no password. Never cached.
@@ -283,170 +281,6 @@ public final class VirtualDesktops {
                 .returning(RenewVirtualDesktopBluewarpSessionResponse.class);
     }
 
-    /**
-     * Opens a session on the caller's own desktop.
-     *
-     * <p>Every check runs first (README 1.8). The session is written and its <code>Authorized
-     * </code> audit row acknowledged before the 60-second token is signed; the response carries the
-     * one-session guest password and is never cached.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @return the response body
-     */
-    public OpenVirtualDesktopSessionResponse createOrganizationVirtualMachineDesktopSession(
-            final UUID organizationId, final UUID instanceId) {
-        return createOrganizationVirtualMachineDesktopSession(
-                organizationId, instanceId, RequestOptions.none());
-    }
-
-    /**
-     * Opens a session on the caller's own desktop.
-     *
-     * <p>Every check runs first (README 1.8). The session is written and its <code>Authorized
-     * </code> audit row acknowledged before the 60-second token is signed; the response carries the
-     * one-session guest password and is never cached.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public OpenVirtualDesktopSessionResponse createOrganizationVirtualMachineDesktopSession(
-            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
-        return exchangeCreateOrganizationVirtualMachineDesktopSession(
-                        organizationId, instanceId, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<OpenVirtualDesktopSessionResponse>
-            exchangeCreateOrganizationVirtualMachineDesktopSession(
-                    final UUID organizationId,
-                    final UUID instanceId,
-                    final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(instanceId, "instance_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("virtual-machines")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "instance_id",
-                                        Utils.encodePathParam(
-                                                "instance_id", instanceId, "simple", false)))
-                        .addPathSegments("desktop-sessions")
-                        .build();
-        return client.call("POST", url)
-                .errors(
-                        cloud.hyperfluid.models.ApiErrorBody.class,
-                        "403",
-                        "404",
-                        "409",
-                        "429",
-                        "500",
-                        "503")
-                .options(requestOptions)
-                .returning(OpenVirtualDesktopSessionResponse.class);
-    }
-
-    /**
-     * Sets or removes a desktop's transport override.
-     *
-     * <p>The desktop's owner, or anyone holding <code>virtual_machine:desktop_break_glass</code> on
-     * it with a <code>reason</code>. The override must name a transport the rules allow; <code>null
-     * </code> removes it. Audited (<code>virtual_desktop_transport</code>) before the write. A
-     * running desktop is restarted by the operator to apply it: the same conditional write sets a
-     * fresh <code>spec.restartRequest</code> (the caller does not restart it). A stopped desktop
-     * moves at its next start; meanwhile the change is reported as <code>pending</code>.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param setVirtualDesktopTransportBody the request body
-     */
-    public void updateOrganizationVirtualMachineDesktopTransport(
-            final UUID organizationId,
-            final UUID instanceId,
-            final SetVirtualDesktopTransportBody setVirtualDesktopTransportBody) {
-        updateOrganizationVirtualMachineDesktopTransport(
-                organizationId, instanceId, setVirtualDesktopTransportBody, RequestOptions.none());
-    }
-
-    /**
-     * Sets or removes a desktop's transport override.
-     *
-     * <p>The desktop's owner, or anyone holding <code>virtual_machine:desktop_break_glass</code> on
-     * it with a <code>reason</code>. The override must name a transport the rules allow; <code>null
-     * </code> removes it. Audited (<code>virtual_desktop_transport</code>) before the write. A
-     * running desktop is restarted by the operator to apply it: the same conditional write sets a
-     * fresh <code>spec.restartRequest</code> (the caller does not restart it). A stopped desktop
-     * moves at its next start; meanwhile the change is reported as <code>pending</code>.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param setVirtualDesktopTransportBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void updateOrganizationVirtualMachineDesktopTransport(
-            final UUID organizationId,
-            final UUID instanceId,
-            final SetVirtualDesktopTransportBody setVirtualDesktopTransportBody,
-            final RequestOptions requestOptions) {
-        exchangeUpdateOrganizationVirtualMachineDesktopTransport(
-                        organizationId, instanceId, setVirtualDesktopTransportBody, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeUpdateOrganizationVirtualMachineDesktopTransport(
-            final UUID organizationId,
-            final UUID instanceId,
-            final SetVirtualDesktopTransportBody setVirtualDesktopTransportBody,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(instanceId, "instance_id");
-        Objects.requireNonNull(setVirtualDesktopTransportBody, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("virtual-machines")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "instance_id",
-                                        Utils.encodePathParam(
-                                                "instance_id", instanceId, "simple", false)))
-                        .addPathSegments("desktop-transport")
-                        .build();
-        return client.call("PUT", url)
-                .json(setVirtualDesktopTransportBody)
-                .errors(
-                        cloud.hyperfluid.models.ApiErrorBody.class,
-                        "400",
-                        "403",
-                        "404",
-                        "409",
-                        "422",
-                        "500",
-                        "503")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -485,8 +319,8 @@ public final class VirtualDesktops {
         /**
          * Opens a Bluewarp session on the caller's own desktop.
          *
-         * <p>Every check runs first, in the RDP mint's order with the transport steps (build
-         * contract 1.9). The session is written and its <code>Authorized</code> audit row
+         * <p>Every check runs first, in ADR-0078's order with the Bluewarp steps (build contract
+         * 1.9, ADR-0097). The session is written and its <code>Authorized</code> audit row
          * acknowledged, the relay ticket registered, and only then the 60-second token signed. The
          * token is bound to the key whose thumbprint the body names and is verified by the
          * desktop's host; there is no username and no password. Never cached.
@@ -512,8 +346,8 @@ public final class VirtualDesktops {
         /**
          * Opens a Bluewarp session on the caller's own desktop.
          *
-         * <p>Every check runs first, in the RDP mint's order with the transport steps (build
-         * contract 1.9). The session is written and its <code>Authorized</code> audit row
+         * <p>Every check runs first, in ADR-0078's order with the Bluewarp steps (build contract
+         * 1.9, ADR-0097). The session is written and its <code>Authorized</code> audit row
          * acknowledged, the relay ticket registered, and only then the 60-second token signed. The
          * token is bound to the key whose thumbprint the body names and is verified by the
          * desktop's host; there is no username and no password. Never cached.
@@ -583,105 +417,6 @@ public final class VirtualDesktops {
             return VirtualDesktops.this
                     .exchangeRenewOrganizationVirtualMachineBluewarpSession(
                             organizationId, instanceId, sessionId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Opens a session on the caller's own desktop.
-         *
-         * <p>Every check runs first (README 1.8). The session is written and its <code>Authorized
-         * </code> audit row acknowledged before the 60-second token is signed; the response carries
-         * the one-session guest password and is never cached.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<OpenVirtualDesktopSessionResponse>
-                createOrganizationVirtualMachineDesktopSession(
-                        final UUID organizationId, final UUID instanceId) {
-            return createOrganizationVirtualMachineDesktopSession(
-                    organizationId, instanceId, RequestOptions.none());
-        }
-
-        /**
-         * Opens a session on the caller's own desktop.
-         *
-         * <p>Every check runs first (README 1.8). The session is written and its <code>Authorized
-         * </code> audit row acknowledged before the 60-second token is signed; the response carries
-         * the one-session guest password and is never cached.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<OpenVirtualDesktopSessionResponse>
-                createOrganizationVirtualMachineDesktopSession(
-                        final UUID organizationId,
-                        final UUID instanceId,
-                        final RequestOptions requestOptions) {
-            return VirtualDesktops.this
-                    .exchangeCreateOrganizationVirtualMachineDesktopSession(
-                            organizationId, instanceId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Sets or removes a desktop's transport override.
-         *
-         * <p>The desktop's owner, or anyone holding <code>virtual_machine:desktop_break_glass
-         * </code> on it with a <code>reason</code>. The override must name a transport the rules
-         * allow; <code>null</code> removes it. Audited (<code>virtual_desktop_transport</code>)
-         * before the write. A running desktop is restarted by the operator to apply it: the same
-         * conditional write sets a fresh <code>spec.restartRequest</code> (the caller does not
-         * restart it). A stopped desktop moves at its next start; meanwhile the change is reported
-         * as <code>pending</code>.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param setVirtualDesktopTransportBody the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> updateOrganizationVirtualMachineDesktopTransport(
-                final UUID organizationId,
-                final UUID instanceId,
-                final SetVirtualDesktopTransportBody setVirtualDesktopTransportBody) {
-            return updateOrganizationVirtualMachineDesktopTransport(
-                    organizationId,
-                    instanceId,
-                    setVirtualDesktopTransportBody,
-                    RequestOptions.none());
-        }
-
-        /**
-         * Sets or removes a desktop's transport override.
-         *
-         * <p>The desktop's owner, or anyone holding <code>virtual_machine:desktop_break_glass
-         * </code> on it with a <code>reason</code>. The override must name a transport the rules
-         * allow; <code>null</code> removes it. Audited (<code>virtual_desktop_transport</code>)
-         * before the write. A running desktop is restarted by the operator to apply it: the same
-         * conditional write sets a fresh <code>spec.restartRequest</code> (the caller does not
-         * restart it). A stopped desktop moves at its next start; meanwhile the change is reported
-         * as <code>pending</code>.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param setVirtualDesktopTransportBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> updateOrganizationVirtualMachineDesktopTransport(
-                final UUID organizationId,
-                final UUID instanceId,
-                final SetVirtualDesktopTransportBody setVirtualDesktopTransportBody,
-                final RequestOptions requestOptions) {
-            return VirtualDesktops.this
-                    .exchangeUpdateOrganizationVirtualMachineDesktopTransport(
-                            organizationId,
-                            instanceId,
-                            setVirtualDesktopTransportBody,
-                            requestOptions)
                     .sendRaw();
         }
     }

@@ -29,8 +29,6 @@ export const SecurityPolicy = {
   VirtualDesktopsClipboard: "virtual_desktops_clipboard",
   VirtualDesktopsFileTransfer: "virtual_desktops_file_transfer",
   VirtualDesktopsRecordingRequired: "virtual_desktops_recording_required",
-  VirtualDesktopsBluewarp: "virtual_desktops_bluewarp",
-  VirtualDesktopsRdpFallback: "virtual_desktops_rdp_fallback",
   RedTeamMaxProfile: "red_team_max_profile",
   RedTeamBranchRuns: "red_team_branch_runs",
   RedTeamScheduledRuns: "red_team_scheduled_runs",

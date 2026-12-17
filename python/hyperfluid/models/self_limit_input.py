@@ -22,7 +22,7 @@ class SelfLimitInput(BaseModel):
 
     scope: str
     """`organization` | `environment` | `environment_model` | `model` |
-    `api_key`. Never `contract`."""
+    `user` | `service_account` | `api_key`. Never `contract`."""
 
     api_key_id: UUID | None | Unset = UNSET
     """An `api_key` limit: the key."""
@@ -34,6 +34,10 @@ class SelfLimitInput(BaseModel):
     model: str | None | Unset = UNSET
     """A `model` or `environment_model` limit: the model's name."""
 
+    principal_id: UUID | None | Unset = UNSET
+    """A `user` limit: the user's console id (`users.id`); a `service_account`
+    limit: the account's (`service_accounts.id`)."""
+
 
 class _SelfLimitInputParamRequired(t.TypedDict):
     budget_window: BudgetWindow | BudgetWindowLiteral
@@ -43,7 +47,7 @@ class _SelfLimitInputParamRequired(t.TypedDict):
 
     scope: str
     """`organization` | `environment` | `environment_model` | `model` |
-    `api_key`. Never `contract`."""
+    `user` | `service_account` | `api_key`. Never `contract`."""
 
 
 class SelfLimitInputParam(_SelfLimitInputParamRequired, total=False):
@@ -58,3 +62,7 @@ class SelfLimitInputParam(_SelfLimitInputParamRequired, total=False):
 
     model: str | None
     """A `model` or `environment_model` limit: the model's name."""
+
+    principal_id: UUID | None
+    """A `user` limit: the user's console id (`users.id`); a `service_account`
+    limit: the account's (`service_accounts.id`)."""

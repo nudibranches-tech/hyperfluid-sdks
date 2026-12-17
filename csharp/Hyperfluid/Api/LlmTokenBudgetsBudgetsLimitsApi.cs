@@ -41,7 +41,7 @@ public interface ILlmTokenBudgetsBudgetsLimitsApi
     /// refused with 422. The platform's own rows are never touched. Requires
     /// <c>organization:update</c>. <c>api_key</c> rows are refused with 422 and never
     /// deleted by this write: a key's budget is set on
-    /// <c>PUT .../api-keys/{key_id}/rate-limits</c>.
+    /// <c>PATCH .../api-keys/{key_id}</c>.
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="setSelfLimitsRequest">The request body.</param>

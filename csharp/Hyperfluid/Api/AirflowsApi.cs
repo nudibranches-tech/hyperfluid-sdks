@@ -85,6 +85,21 @@ public interface IAirflowsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<RefreshAirflowDagsResponse> RefreshDagsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -204,6 +219,18 @@ public interface IAirflowsApiWithRawResponse
         Guid organizationId,
         Guid instanceId,
         PatchAirflowCrdRequestBody patchAirflowCrdRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAirflowsApi.RefreshDagsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<RefreshAirflowDagsResponse>> RefreshDagsAsync(
+        Guid organizationId,
+        Guid instanceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -331,6 +358,20 @@ public sealed partial class AirflowsApi : IAirflowsApi
             requestOptions,
             cancellationToken
         );
+
+    /// <inheritdoc/>
+    public async Task<RefreshAirflowDagsResponse> RefreshDagsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RefreshDagsAsync(organizationId, instanceId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
 
     /// <inheritdoc/>
     public async Task<EventStream> ListLogsAsync(
@@ -559,6 +600,47 @@ public sealed class AirflowsApiWithRawResponse : IAirflowsApiWithRawResponse
         };
         request.SetJsonBody(patchAirflowCrdRequestBody, HyperfluidJsonContext.Default.PatchAirflowCrdRequestBody);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<RefreshAirflowDagsResponse>> RefreshDagsAsync(
+        Guid organizationId,
+        Guid instanceId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var instanceIdSegment = ApiRequest.EncodePathParam(
+            "instance_id",
+            instanceId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/airflows/{instanceIdSegment}/dags/refresh",
+            "airflows.refresh_dags"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.RefreshAirflowDagsResponse,
+            requestOptions,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>

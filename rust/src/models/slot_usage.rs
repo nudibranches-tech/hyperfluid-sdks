@@ -11,7 +11,8 @@ pub struct SlotUsage {
     pub scope: String,
 
     /// `''` for the organization, the environment's id or `unassigned`, the
-    /// model, `<environment id or unassigned>/<model>`, or the key's id.
+    /// model, `<environment id or unassigned>/<model>`, the key's id, or the
+    /// principal's id.
     pub scope_key: String,
 
     pub slot_start: chrono::DateTime<chrono::Utc>,

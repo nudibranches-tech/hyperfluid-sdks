@@ -481,6 +481,7 @@ export { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 export { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
 export type { ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions } from "./api/managedPostgresqlBackups.js";
 export { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
+export type { ManagedPostgresqlImportsListLogsOptions } from "./api/managedPostgresqlImports.js";
 export type { ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions } from "./api/managedPostgresqlImports.js";
 export type { ManagedPostgresqlImportsUploadOptions } from "./api/managedPostgresqlImports.js";
 export { Manifests } from "./api/manifests.js";

@@ -78,6 +78,21 @@ class AirflowsTest {
     }
 
     @Test
+    void refreshDags() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(200, "application/json", "{\"requested_at\":\"sample\"}");
+        mock.client
+                .airflows()
+                .refreshDags(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/dags/refresh"),
+                mock.requests);
+    }
+
+    @Test
     void listLogs() throws Exception {
         PerseidMock mock = new PerseidMock(200, "text/event-stream", "data: sample\n\n");
         try (var stream =

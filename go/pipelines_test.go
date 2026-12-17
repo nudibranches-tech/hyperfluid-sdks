@@ -45,6 +45,12 @@ func TestPipelines_Update(t *testing.T) {
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 
+func TestPipelines_RetrieveConfig(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"config":{"type":"share_point","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}},"literal_credentials":["sample"],"name":"sample","pipeline_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","pipeline_type":"HephaistosPdfeed","schedule":"sample","scope":"schedule_only"}`)
+	call(t, client.Pipelines().RetrieveConfig, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/config")
+}
+
 func TestPipelines_UpdateConfig(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.Pipelines().UpdateConfig, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdatePipelineConfigRequest](t, `{"type":"share_point","source":{"client_id":"sample","site_url":"sample","tenant_id":"sample"}}`))

@@ -14,6 +14,10 @@ class CreateApiKeyRequest(BaseModel):
 
     name: str
 
+    default_lane: str | None | Unset = UNSET
+    """The lane (`interactive` or `batch`) the key's calls take when the call
+    names none."""
+
     expires_in_days: int | None | Unset = UNSET
 
     harbor_id: UUID | None | Unset = UNSET
@@ -31,7 +35,27 @@ class CreateApiKeyRequest(BaseModel):
 
     max_llm_tpm: int | None | Unset = UNSET
 
+    month_tokens: int | None | Unset = UNSET
+    """Tokens the key may count per calendar month. Same rules as
+    `slot_tokens`."""
+
+    off_peak_only: bool | None | Unset = UNSET
+    """Refuse the key outside the off-peak windows."""
+
+    personal: bool | None | Unset = UNSET
+    """A personal key acts for the user creating it: its traffic also counts
+    against their user token budget. `false`: an organization key, for an
+    application, limited on its own, which needs
+    `api_key:create_organization_key`. Absent: personal for a user, organization
+    for a service account (which cannot hold a personal key)."""
+
     scopes: list[str] | None = None
+
+    slot_tokens: int | None | Unset = UNSET
+    """Tokens an organization key may count per 2h slot, stored as the
+    organization's own `api_key` budget (ADR-0084). Positive, not above the
+    contract, its environment's budget nor the organization budget. Refused
+    on a personal key, which draws on its owner's user limit."""
 
 
 class _CreateApiKeyRequestParamRequired(t.TypedDict):
@@ -40,6 +64,10 @@ class _CreateApiKeyRequestParamRequired(t.TypedDict):
 
 class CreateApiKeyRequestParam(_CreateApiKeyRequestParamRequired, total=False):
     """The JSON of :class:`CreateApiKeyRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    default_lane: str | None
+    """The lane (`interactive` or `batch`) the key's calls take when the call
+    names none."""
 
     expires_in_days: int | None
 
@@ -58,4 +86,24 @@ class CreateApiKeyRequestParam(_CreateApiKeyRequestParamRequired, total=False):
 
     max_llm_tpm: int | None
 
+    month_tokens: int | None
+    """Tokens the key may count per calendar month. Same rules as
+    `slot_tokens`."""
+
+    off_peak_only: bool | None
+    """Refuse the key outside the off-peak windows."""
+
+    personal: bool | None
+    """A personal key acts for the user creating it: its traffic also counts
+    against their user token budget. `false`: an organization key, for an
+    application, limited on its own, which needs
+    `api_key:create_organization_key`. Absent: personal for a user, organization
+    for a service account (which cannot hold a personal key)."""
+
     scopes: list[str]
+
+    slot_tokens: int | None
+    """Tokens an organization key may count per 2h slot, stored as the
+    organization's own `api_key` budget (ADR-0084). Positive, not above the
+    contract, its environment's budget nor the organization budget. Refused
+    on a personal key, which draws on its owner's user limit."""

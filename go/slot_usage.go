@@ -18,7 +18,8 @@ type SlotUsage struct {
 	Scope string `json:"scope"`
 
 	// `”` for the organization, the environment's id or `unassigned`, the
-	// model, `<environment id or unassigned>/<model>`, or the key's id.
+	// model, `<environment id or unassigned>/<model>`, the key's id, or the
+	// principal's id.
 	ScopeKey string `json:"scope_key"`
 
 	// RFC 3339 timestamp.

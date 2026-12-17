@@ -20,6 +20,10 @@ public sealed partial record AirflowCrdStatusResponse
     [JsonPropertyName("dag_bucket")]
     public string? DagBucket { get; init; }
 
+    /// <summary>The <c>dags_refresh</c> property.</summary>
+    [JsonPropertyName("dags_refresh")]
+    public DagsRefreshResponse? DagsRefresh { get; init; }
+
     /// <summary>
     /// The network paths of the environment's custom egress hosts, as the
     /// operator last rendered them (<c>status.externalEgress</c>). Empty when there
@@ -119,6 +123,7 @@ public sealed partial record AirflowCrdStatusResponse
     public bool Equals(AirflowCrdStatusResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(DagBucket, other.DagBucket)
+        && global::Hyperfluid.Equality.Equal(DagsRefresh, other.DagsRefresh)
         && global::Hyperfluid.Equality.Equal(ExternalEgress, other.ExternalEgress)
         && global::Hyperfluid.Equality.Equal(ExternalEgressCurrent, other.ExternalEgressCurrent)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
@@ -138,6 +143,7 @@ public sealed partial record AirflowCrdStatusResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(DagBucket));
+        hash.Add(global::Hyperfluid.Equality.Hash(DagsRefresh));
         hash.Add(global::Hyperfluid.Equality.Hash(ExternalEgress));
         hash.Add(global::Hyperfluid.Equality.Hash(ExternalEgressCurrent));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));

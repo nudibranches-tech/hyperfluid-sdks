@@ -67,6 +67,24 @@ async fn update_crd() {
 }
 
 #[tokio::test]
+async fn refresh_dags() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"requested_at":"sample"}"#,
+    );
+    client
+        .airflows()
+        .refresh_dags(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/dags/refresh"]);
+}
+
+#[tokio::test]
 async fn list_logs() {
     let (client, requests) = mock(200, Some("text/event-stream"), "data: sample\n\n");
     let mut stream = client

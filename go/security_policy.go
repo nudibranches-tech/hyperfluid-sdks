@@ -43,8 +43,6 @@ const (
 	SecurityPolicyVirtualDesktopsClipboard            SecurityPolicy = "virtual_desktops_clipboard"
 	SecurityPolicyVirtualDesktopsFileTransfer         SecurityPolicy = "virtual_desktops_file_transfer"
 	SecurityPolicyVirtualDesktopsRecordingRequired    SecurityPolicy = "virtual_desktops_recording_required"
-	SecurityPolicyVirtualDesktopsBluewarp             SecurityPolicy = "virtual_desktops_bluewarp"
-	SecurityPolicyVirtualDesktopsRdpFallback          SecurityPolicy = "virtual_desktops_rdp_fallback"
 	SecurityPolicyRedTeamMaxProfile                   SecurityPolicy = "red_team_max_profile"
 	SecurityPolicyRedTeamBranchRuns                   SecurityPolicy = "red_team_branch_runs"
 	SecurityPolicyRedTeamScheduledRuns                SecurityPolicy = "red_team_scheduled_runs"
@@ -95,8 +93,6 @@ var AllSecurityPolicyValues = []SecurityPolicy{
 	SecurityPolicyVirtualDesktopsClipboard,
 	SecurityPolicyVirtualDesktopsFileTransfer,
 	SecurityPolicyVirtualDesktopsRecordingRequired,
-	SecurityPolicyVirtualDesktopsBluewarp,
-	SecurityPolicyVirtualDesktopsRdpFallback,
 	SecurityPolicyRedTeamMaxProfile,
 	SecurityPolicyRedTeamBranchRuns,
 	SecurityPolicyRedTeamScheduledRuns,

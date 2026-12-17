@@ -11,6 +11,13 @@ import (
 	"github.com/google/uuid"
 )
 
+// ManagedPostgresqlImportsListLogsOptions carries the optional query and header parameters of
+// [ManagedPostgresqlImports.ListLogs]. Leave a field nil to omit it.
+type ManagedPostgresqlImportsListLogsOptions struct {
+	// Number of trailing lines to return per container (default 500, at most 5000).
+	TailLines *int64
+}
+
 // ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions carries the optional query and header parameters of
 // [ManagedPostgresqlImports.ListOrganizationManagedPostgresqlImports]. Leave a field nil to omit it.
 type ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions struct {
@@ -78,6 +85,26 @@ func (a *ManagedPostgresqlImports) DeleteCrd(ctx context.Context, organizationID
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
+}
+
+// ListLogs sends GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs.
+func (a *ManagedPostgresqlImports) ListLogs(ctx context.Context, organizationID uuid.UUID, importID uuid.UUID, options *ManagedPostgresqlImportsListLogsOptions, opts ...RequestOption) (*ManagedPostgresqlImportLogsResponse, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs", opts)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.SetStyledPathParam("import_id", importID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.TailLines != nil {
+		req.SetQueryParam("tail_lines", formatInt(*options.TailLines))
+	}
+	var out ManagedPostgresqlImportLogsResponse
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // fetchListOrganizationManagedPostgresqlImports sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports and decodes the response, for [ManagedPostgresqlImports.ListOrganizationManagedPostgresqlImports].

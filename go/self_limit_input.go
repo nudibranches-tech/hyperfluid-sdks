@@ -27,8 +27,12 @@ type SelfLimitInput struct {
 	// A `model` or `environment_model` limit: the model's name.
 	Model *string `json:"model,omitempty"`
 
+	// A `user` limit: the user's console id (`users.id`); a `service_account`
+	// limit: the account's (`service_accounts.id`).
+	PrincipalID *uuid.UUID `json:"principal_id,omitempty"`
+
 	// `organization` | `environment` | `environment_model` | `model` |
-	// `api_key`. Never `contract`.
+	// `user` | `service_account` | `api_key`. Never `contract`.
 	Scope string `json:"scope"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -46,7 +50,7 @@ func (v *SelfLimitInput) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "api_key_id", "budget_window", "harbor_id", "limit_tokens", "model", "scope")
+	v.ExtraFields = extraFields(fields, "api_key_id", "budget_window", "harbor_id", "limit_tokens", "model", "principal_id", "scope")
 	return nil
 }
 

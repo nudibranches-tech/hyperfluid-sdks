@@ -40,7 +40,7 @@ func (a *LlmTokenBudgetsBudgetsLimits) Retrieve(ctx context.Context, organizatio
 // refused with 422. The platform's own rows are never touched. Requires
 // `organization:update`. `api_key` rows are refused with 422 and never
 // deleted by this write: a key's budget is set on
-// `PUT .../api-keys/{key_id}/rate-limits`.
+// `PATCH .../api-keys/{key_id}`.
 func (a *LlmTokenBudgetsBudgetsLimits) Update(ctx context.Context, organizationID uuid.UUID, setSelfLimitsRequest SetSelfLimitsRequest, opts ...RequestOption) (*SelfLimits, error) {
 	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/sapience/budgets/limits", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)

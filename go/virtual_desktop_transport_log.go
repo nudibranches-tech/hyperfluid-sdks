@@ -11,6 +11,7 @@ import (
 // VirtualDesktopTransportLog is the VirtualDesktopTransportLog object of the Hyperfluid API.
 //
 // Audit payload for a change of a desktop's transport override (ADR-0094).
+// Read only since ADR-0097: nothing writes it any more.
 // `None` on either side is "follow the default".
 type VirtualDesktopTransportLog struct {
 	From *DesktopTransport `json:"from,omitempty"`

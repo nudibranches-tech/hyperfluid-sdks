@@ -173,6 +173,8 @@ const (
 	PermissionKeyAiAgentUpdate                   PermissionKey = "ai_agent:update"
 	PermissionKeyAiAgentDelete                   PermissionKey = "ai_agent:delete"
 	PermissionKeyAPIKeyCreate                    PermissionKey = "api_key:create"
+	PermissionKeyAPIKeyCreateOrganizationKey     PermissionKey = "api_key:create_organization_key"
+	PermissionKeyAPIKeyUpdateAny                 PermissionKey = "api_key:update_any"
 	PermissionKeyAPIKeyRead                      PermissionKey = "api_key:read"
 	PermissionKeyAPIKeyDelete                    PermissionKey = "api_key:delete"
 	PermissionKeyUserInvite                      PermissionKey = "user:invite"
@@ -434,6 +436,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyAiAgentUpdate,
 	PermissionKeyAiAgentDelete,
 	PermissionKeyAPIKeyCreate,
+	PermissionKeyAPIKeyCreateOrganizationKey,
+	PermissionKeyAPIKeyUpdateAny,
 	PermissionKeyAPIKeyRead,
 	PermissionKeyAPIKeyDelete,
 	PermissionKeyUserInvite,

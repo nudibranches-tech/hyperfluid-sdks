@@ -168,6 +168,8 @@ class PermissionKey(StrEnum):
     AI_AGENT_UPDATE = "ai_agent:update"
     AI_AGENT_DELETE = "ai_agent:delete"
     API_KEY_CREATE = "api_key:create"
+    API_KEY_CREATE_ORGANIZATION_KEY = "api_key:create_organization_key"
+    API_KEY_UPDATE_ANY = "api_key:update_any"
     API_KEY_READ = "api_key:read"
     API_KEY_DELETE = "api_key:delete"
     USER_INVITE = "user:invite"
@@ -428,6 +430,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "ai_agent:update",
     "ai_agent:delete",
     "api_key:create",
+    "api_key:create_organization_key",
+    "api_key:update_any",
     "api_key:read",
     "api_key:delete",
     "user:invite",

@@ -10,6 +10,10 @@ import (
 
 // CreateAPIKeyRequest is the CreateApiKeyRequest object of the Hyperfluid API.
 type CreateAPIKeyRequest struct {
+	// The lane (`interactive` or `batch`) the key's calls take when the call
+	// names none.
+	DefaultLane *string `json:"default_lane,omitempty"`
+
 	ExpiresInDays *int32 `json:"expires_in_days,omitempty"`
 
 	// The environment (harbor) the key is bound to, for the LLM token budgets
@@ -27,9 +31,29 @@ type CreateAPIKeyRequest struct {
 
 	MaxLlmTpm *int64 `json:"max_llm_tpm,omitempty"`
 
+	// Tokens the key may count per calendar month. Same rules as
+	// `slot_tokens`.
+	MonthTokens *int64 `json:"month_tokens,omitempty"`
+
 	Name string `json:"name"`
 
+	// Refuse the key outside the off-peak windows.
+	OffPeakOnly *bool `json:"off_peak_only,omitempty"`
+
+	// A personal key acts for the user creating it: its traffic also counts
+	// against their user token budget. `false`: an organization key, for an
+	// application, limited on its own, which needs
+	// `api_key:create_organization_key`. Absent: personal for a user, organization
+	// for a service account (which cannot hold a personal key).
+	Personal *bool `json:"personal,omitempty"`
+
 	Scopes []string `json:"scopes,omitzero"`
+
+	// Tokens an organization key may count per 2h slot, stored as the
+	// organization's own `api_key` budget (ADR-0084). Positive, not above the
+	// contract, its environment's budget nor the organization budget. Refused
+	// on a personal key, which draws on its owner's user limit.
+	SlotTokens *int64 `json:"slot_tokens,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -46,7 +70,7 @@ func (v *CreateAPIKeyRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "expires_in_days", "harbor_id", "max_llm_rpm", "max_llm_tpm", "name", "scopes")
+	v.ExtraFields = extraFields(fields, "default_lane", "expires_in_days", "harbor_id", "max_llm_rpm", "max_llm_tpm", "month_tokens", "name", "off_peak_only", "personal", "scopes", "slot_tokens")
 	return nil
 }
 

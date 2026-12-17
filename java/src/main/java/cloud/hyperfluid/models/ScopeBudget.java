@@ -63,6 +63,10 @@ public final class ScopeBudget {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> organizationLimitTokens = JsonField.missing();
 
+    @JsonProperty("principal_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> principalId = JsonField.missing();
+
     @JsonProperty("remaining_tokens")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> remainingTokens = JsonField.missing();
@@ -89,6 +93,7 @@ public final class ScopeBudget {
         this.limitTokens = builder.limitTokens;
         this.model = builder.model;
         this.organizationLimitTokens = builder.organizationLimitTokens;
+        this.principalId = builder.principalId;
         this.remainingTokens = builder.remainingTokens;
         this.scope = builder.scope;
         this.usedConsumed = builder.usedConsumed;
@@ -120,6 +125,7 @@ public final class ScopeBudget {
         builder.limitTokens = limitTokens;
         builder.model = model;
         builder.organizationLimitTokens = organizationLimitTokens;
+        builder.principalId = principalId;
         builder.remainingTokens = remainingTokens;
         builder.scope = scope;
         builder.usedConsumed = usedConsumed;
@@ -204,6 +210,15 @@ public final class ScopeBudget {
     }
 
     /**
+     * The <code>users.id</code> or <code>service_accounts.id</code> of a principal budget.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> principalId() {
+        return principalId.asOptional();
+    }
+
+    /**
      * What is left of the limit, zero at the earliest. Absent without a limit.
      *
      * @return the value, empty when unset or null
@@ -213,8 +228,9 @@ public final class ScopeBudget {
     }
 
     /**
-     * <code>api_key</code> | <code>environment_model</code> | <code>environment</code> | <code>
-     * model</code> | <code>organization</code> | <code>contract</code>.
+     * <code>api_key</code> | <code>user</code> | <code>service_account</code> | <code>
+     * environment_model</code> | <code>environment</code> | <code>model</code> | <code>organization
+     * </code> | <code>contract</code>.
      *
      * @return the value, never null
      */
@@ -276,6 +292,7 @@ public final class ScopeBudget {
                 && Objects.equals(limitTokens, that.limitTokens)
                 && Objects.equals(model, that.model)
                 && Objects.equals(organizationLimitTokens, that.organizationLimitTokens)
+                && Objects.equals(principalId, that.principalId)
                 && Objects.equals(remainingTokens, that.remainingTokens)
                 && Objects.equals(scope, that.scope)
                 && Objects.equals(usedConsumed, that.usedConsumed)
@@ -294,6 +311,7 @@ public final class ScopeBudget {
                 limitTokens,
                 model,
                 organizationLimitTokens,
+                principalId,
                 remainingTokens,
                 scope,
                 usedConsumed,
@@ -320,6 +338,8 @@ public final class ScopeBudget {
                 + model
                 + ", organizationLimitTokens="
                 + organizationLimitTokens
+                + ", principalId="
+                + principalId
                 + ", remainingTokens="
                 + remainingTokens
                 + ", scope="
@@ -343,6 +363,7 @@ public final class ScopeBudget {
         private JsonField<Long> limitTokens = JsonField.missing();
         private JsonField<String> model = JsonField.missing();
         private JsonField<Long> organizationLimitTokens = JsonField.missing();
+        private JsonField<UUID> principalId = JsonField.missing();
         private JsonField<Long> remainingTokens = JsonField.missing();
         private String scope;
         private Long usedConsumed;
@@ -443,6 +464,17 @@ public final class ScopeBudget {
         }
 
         /**
+         * The <code>users.id</code> or <code>service_accounts.id</code> of a principal budget.
+         *
+         * @param principalId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder principalId(UUID principalId) {
+            this.principalId = JsonField.ofNullable(principalId);
+            return this;
+        }
+
+        /**
          * What is left of the limit, zero at the earliest. Absent without a limit.
          *
          * @param remainingTokens the value, null to send an explicit {@code null}
@@ -454,8 +486,9 @@ public final class ScopeBudget {
         }
 
         /**
-         * <code>api_key</code> | <code>environment_model</code> | <code>environment</code> | <code>
-         * model</code> | <code>organization</code> | <code>contract</code>.
+         * <code>api_key</code> | <code>user</code> | <code>service_account</code> | <code>
+         * environment_model</code> | <code>environment</code> | <code>model</code> | <code>
+         * organization</code> | <code>contract</code>.
          *
          * @param scope the value
          * @return this builder

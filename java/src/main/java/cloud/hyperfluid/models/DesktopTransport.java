@@ -10,8 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * How a desktop is reached. One per desktop per boot: the other stack is installed and masked, and
- * its network path is closed (C-BW-MODE-1).
+ * How a desktop is reached, or was: a new start is always Bluewarp (ADR-0097).
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on

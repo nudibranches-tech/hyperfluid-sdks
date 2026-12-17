@@ -30,3 +30,5 @@ class SelfLimit(BaseModel):
     harbor_id: UUID | None = None
 
     model: str | None = None
+
+    principal_id: UUID | None = None
