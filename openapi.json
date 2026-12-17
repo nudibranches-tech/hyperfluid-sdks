@@ -21098,6 +21098,76 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/airflows/{instance_id}/dags/refresh": {
+      "post": {
+        "tags": [
+          "Airflows"
+        ],
+        "operationId": "refresh_airflow_dags",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "DAG refresh requested: the CR is annotated with `hyperfluid.nudibranches.tech/dags-refresh-requested-at`; the operator syncs the DAG bucket into the dag-processor and reserializes, and reports on `status.dagsRefresh` of the CRD read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshAirflowDagsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Airflow environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/airflows/{instance_id}/foreign-connections": {
       "get": {
         "tags": [
@@ -22874,7 +22944,7 @@
             }
           },
           "400": {
-            "description": "A ceiling is invalid, harbor_id is not an environment of the organization the caller can read, or it is missing while the organization has environment token budgets",
+            "description": "The name is empty, too long or reserved for platform-managed keys, a scope is not `model:*` or `model:<name>`, a ceiling or the lane is invalid, harbor_id is not an environment of the organization the caller can read, or it is missing while the organization has environment token budgets",
             "content": {
               "application/json": {
                 "schema": {
@@ -22885,6 +22955,16 @@
           },
           "403": {
             "description": "Not a member, quota reached, or the organization does not have the AI Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A budget is set on a personal key, is zero, or is above the contract, the environment budget or the organization budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -22967,14 +23047,12 @@
             }
           }
         }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits": {
-      "put": {
+      },
+      "patch": {
         "tags": [
           "API Keys"
         ],
-        "operationId": "set_api_key_rate_limits",
+        "operationId": "update_api_key",
         "parameters": [
           {
             "name": "organization_id",
@@ -22999,7 +23077,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SetApiKeyRateLimitsRequest"
+                "$ref": "#/components/schemas/UpdateApiKeyRequest"
               }
             }
           },
@@ -23007,7 +23085,7 @@
         },
         "responses": {
           "200": {
-            "description": "Rate ceilings replaced, budget fields updated",
+            "description": "Key updated: every field omitted is unchanged, `null` removes, a value sets",
             "content": {
               "application/json": {
                 "schema": {
@@ -23017,7 +23095,7 @@
             }
           },
           "400": {
-            "description": "Invalid ceiling or lane",
+            "description": "The name or the scopes are null, empty or malformed, the name is reserved for platform-managed keys, a ceiling is invalid, or the lane is unknown",
             "content": {
               "application/json": {
                 "schema": {
@@ -23027,7 +23105,7 @@
             }
           },
           "403": {
-            "description": "Not a member, or the organization does not have the AI Gateway",
+            "description": "Not a member, the organization does not have the AI Gateway, or the key is not yours and you do not hold api_key:update_any",
             "content": {
               "application/json": {
                 "schema": {
@@ -23046,8 +23124,18 @@
               }
             }
           },
+          "409": {
+            "description": "The key is managed by the platform: its name and scopes cannot be changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "422": {
-            "description": "A budget is zero or above the contract",
+            "description": "A budget is set on a personal key, is zero, or is above the contract, the environment budget or the organization budget",
             "content": {
               "application/json": {
                 "schema": {
@@ -59300,6 +59388,87 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/logs": {
+      "get": {
+        "tags": [
+          "ManagedPostgresqlImports"
+        ],
+        "operationId": "get_managed_postgresql_import_logs",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tail_lines",
+            "in": "query",
+            "description": "Number of trailing lines to return per container (default 500, at most 5000).",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logs of the import pod; empty when the pod does not exist (yet, or any more)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagedPostgresqlImportLogsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Import not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users": {
       "get": {
         "tags": [
@@ -68902,11 +69071,80 @@
       }
     },
     "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config": {
+      "get": {
+        "tags": [
+          "Pipelines"
+        ],
+        "summary": "The settings of a pipeline as its edit form reads them, rebuilt from its\nstored definition. A key stored inline is never returned: its field is\nlisted in `literal_credentials`, and an edit leaving it blank keeps it.",
+        "operationId": "get_pipeline_config",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pipeline_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pipeline settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineEditableConfig"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pipeline not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Pipelines"
         ],
-        "summary": "Update a SharePoint or GDrive connector's settings - site/library/folder,\nservice-account/tenant credential, destination bucket/prefix, schedule -\nwithout recreating the pipeline. See `UpdatePipelineConfigRequest`'s own\ndoc comment for what stays fixed (name, harbor, extraction) and why.",
+        "summary": "Update a pipeline's settings without recreating it: every setting it was\ncreated with, or only its schedule. See `UpdatePipelineConfigRequest`'s own\ndoc comment for what stays fixed (name, environment, schedule kind).",
         "operationId": "update_pipeline_config",
         "parameters": [
           {
@@ -68940,7 +69178,7 @@
         },
         "responses": {
           "200": {
-            "description": "Connector settings updated"
+            "description": "Pipeline settings updated"
           },
           "400": {
             "description": "Invalid settings, schedule, or credential choice, or the destination bucket exists but is not ready yet",
@@ -68973,7 +69211,7 @@
             }
           },
           "409": {
-            "description": "A run is currently in progress, the pipeline is not this connector type, or it changed while this edit was in flight",
+            "description": "A run is currently in progress, the edit describes another kind of pipeline, or the pipeline changed while this edit was in flight",
             "content": {
               "application/json": {
                 "schema": {
@@ -72715,7 +72953,7 @@
           "LLM token budgets"
         ],
         "summary": "Replace the limits the organization set on itself.",
-        "description": "The body is the WHOLE list: a row absent from it is lifted, and sending the\nsame list twice changes nothing. A limit can only tighten what the contract\ngives: above the contract's value for the same target, or zero, it is\nrefused with 422. The platform's own rows are never touched. Requires\n`organization:update`. `api_key` rows are refused with 422 and never\ndeleted by this write: a key's budget is set on\n`PUT .../api-keys/{key_id}/rate-limits`.",
+        "description": "The body is the WHOLE list: a row absent from it is lifted, and sending the\nsame list twice changes nothing. A limit can only tighten what the contract\ngives: above the contract's value for the same target, or zero, it is\nrefused with 422. The platform's own rows are never touched. Requires\n`organization:update`. `api_key` rows are refused with 422 and never\ndeleted by this write: a key's budget is set on\n`PATCH .../api-keys/{key_id}`.",
         "operationId": "set_llm_budget_limits",
         "parameters": [
           {
@@ -78288,7 +78526,7 @@
           "VirtualDesktops"
         ],
         "summary": "Opens a Bluewarp session on the caller's own desktop.",
-        "description": "Every check runs first, in the RDP mint's order with the transport steps\n(build contract 1.9). The session is written and its `Authorized` audit\nrow acknowledged, the relay ticket registered, and only then the\n60-second token signed. The token is bound to the key whose thumbprint the\nbody names and is verified by the desktop's host; there is no username and\nno password. Never cached.",
+        "description": "Every check runs first, in ADR-0078's order with the Bluewarp steps\n(build contract 1.9, ADR-0097). The session is written and its `Authorized` audit\nrow acknowledged, the relay ticket registered, and only then the\n60-second token signed. The token is bound to the key whose thumbprint the\nbody names and is verified by the desktop's host; there is no username and\nno password. Never cached.",
         "operationId": "open_virtual_desktop_bluewarp_session",
         "parameters": [
           {
@@ -78332,7 +78570,7 @@
             }
           },
           "403": {
-            "description": "A user login from hfctl (`CLI_TOKEN_NOT_ALLOWED`), a service account (`DESKTOP_HUMAN_ONLY`), the feature is off (`FEATURE_DISABLED`), the caller does not own the desktop (`DESKTOP_NOT_OWNED`), the rules no longer allow Bluewarp (`DESKTOP_TRANSPORT_FORBIDDEN`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
+            "description": "A user login from hfctl (`CLI_TOKEN_NOT_ALLOWED`), a service account (`DESKTOP_HUMAN_ONLY`), the feature is off (`FEATURE_DISABLED`), the caller does not own the desktop (`DESKTOP_NOT_OWNED`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -78352,7 +78590,7 @@
             }
           },
           "409": {
-            "description": "Not a desktop (`NOT_A_DESKTOP`), the desktop runs on RDP (`DESKTOP_TRANSPORT_MISMATCH`), quarantined (`DESKTOP_QUARANTINED`), not ready (`DESKTOP_NOT_READY`), or its host is not ready (`DESKTOP_HOST_NOT_READY`, with `Retry-After` unless waiting cannot help)",
+            "description": "Not a desktop (`NOT_A_DESKTOP`), the desktop was started with RDP and must be restarted (`DESKTOP_RESTART_REQUIRED`), quarantined (`DESKTOP_QUARANTINED`), not ready (`DESKTOP_NOT_READY`), or its host is not ready (`DESKTOP_HOST_NOT_READY`, with `Retry-After` unless waiting cannot help)",
             "content": {
               "application/json": {
                 "schema": {
@@ -78453,7 +78691,7 @@
             }
           },
           "403": {
-            "description": "`CLI_TOKEN_NOT_ALLOWED`, `DESKTOP_HUMAN_ONLY`, `FEATURE_DISABLED`, `DESKTOP_NOT_OWNED`, `DESKTOP_TRANSPORT_FORBIDDEN` or `DESKTOP_RECORDING_REQUIRED`",
+            "description": "`CLI_TOKEN_NOT_ALLOWED`, `DESKTOP_HUMAN_ONLY`, `FEATURE_DISABLED`, `DESKTOP_NOT_OWNED` or `DESKTOP_RECORDING_REQUIRED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -78463,7 +78701,7 @@
             }
           },
           "409": {
-            "description": "The session is ended, past its hard end, not the caller's, not on this desktop, or its host restarted (`DESKTOP_SESSION_NOT_OPEN`); `NOT_A_DESKTOP`, `DESKTOP_TRANSPORT_MISMATCH`, `DESKTOP_QUARANTINED`; or the host has not answered recently (`DESKTOP_HOST_NOT_READY`, with `Retry-After`)",
+            "description": "The session is ended, past its hard end, not the caller's, not on this desktop, or its host restarted (`DESKTOP_SESSION_NOT_OPEN`); `NOT_A_DESKTOP`, `DESKTOP_RESTART_REQUIRED`, `DESKTOP_QUARANTINED`; or the host has not answered recently (`DESKTOP_HOST_NOT_READY`, with `Retry-After`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -78658,223 +78896,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-sessions": {
-      "post": {
-        "tags": [
-          "VirtualDesktops"
-        ],
-        "summary": "Opens a session on the caller's own desktop.",
-        "description": "Every check runs first (README 1.8). The session is written and its\n`Authorized` audit row acknowledged before the 60-second token is signed;\nthe response carries the one-session guest password and is never cached.",
-        "operationId": "open_virtual_desktop_session",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "instance_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "A session was opened: the token for the gateway, the guest account and its one-session password. Sent with `Cache-Control: no-store`.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OpenVirtualDesktopSessionResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "A user login from hfctl (`CLI_TOKEN_NOT_ALLOWED`), a service account (`DESKTOP_HUMAN_ONLY`), the feature is off, the caller does not own the desktop (`DESKTOP_NOT_OWNED`), or the organization requires recording (`DESKTOP_RECORDING_REQUIRED`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Virtual machine not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Not a desktop (`NOT_A_DESKTOP`), more permissive than the rules now allow (`DESKTOP_POSTURE_OUTDATED`), quarantined (`DESKTOP_QUARANTINED`), not ready (`DESKTOP_NOT_READY`), or its password is rotating (`DESKTOP_CREDENTIALS_ROTATING`, with `Retry-After`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "The organization or the user has too many open sessions (`DESKTOP_SESSION_LIMIT`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "The gateway is not available (`DESKTOP_GATEWAY_UNAVAILABLE`), or the session could not be recorded (`AUDIT_UNAVAILABLE`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/desktop-transport": {
-      "put": {
-        "tags": [
-          "VirtualDesktops"
-        ],
-        "summary": "Sets or removes a desktop's transport override.",
-        "description": "The desktop's owner, or anyone holding `virtual_machine:desktop_break_glass`\non it with a `reason`. The override must name a transport the rules allow;\n`null` removes it. Audited (`virtual_desktop_transport`) before the write.\nA running desktop is restarted by the operator to apply it: the same\nconditional write sets a fresh `spec.restartRequest` (the caller does not\nrestart it). A stopped desktop moves at its next start; meanwhile the\nchange is reported as `pending`.",
-        "operationId": "set_virtual_desktop_transport",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "instance_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetVirtualDesktopTransportBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": "The override is set (or removed, or already had that value); a running desktop restarts to apply it"
-          },
-          "400": {
-            "description": "A break-glass change without a `reason` of 1 to 500 characters",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "`CLI_TOKEN_NOT_ALLOWED`, `DESKTOP_HUMAN_ONLY`, `FEATURE_DISABLED`, or not the owner and no break-glass permission (`DESKTOP_BREAK_GLASS_REQUIRED`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Virtual machine not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Not a desktop (`NOT_A_DESKTOP`), or the desktop changed meanwhile (`CONFLICT`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "The rules do not allow that transport (`DESKTOP_TRANSPORT_FORBIDDEN`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Bluewarp is not available on this installation (`DESKTOP_BLUEWARP_UNAVAILABLE`), or the change could not be recorded (`AUDIT_UNAVAILABLE`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -91793,6 +91814,10 @@
             "type": "string",
             "nullable": true
           },
+          "dags_refresh": {
+            "$ref": "#/components/schemas/DagsRefreshResponse",
+            "nullable": true
+          },
           "external_egress": {
             "type": "array",
             "items": {
@@ -92534,6 +92559,10 @@
             "format": "date-time",
             "nullable": true
           },
+          "managed": {
+            "type": "boolean",
+            "description": "The platform minted this key and finds it again by its name (a\nworkstation's, an agent's, a pipeline's...): the name cannot be changed."
+          },
           "max_llm_rpm": {
             "type": "integer",
             "format": "int32",
@@ -92564,6 +92593,10 @@
             "type": "string",
             "description": "The creator's name on the organization listing; `None` there when no\nmember of the organization holds that subject or has a name, and on\nevery other response.",
             "nullable": true
+          },
+          "personal": {
+            "type": "boolean",
+            "description": "A personal key acts for its creator: its traffic also counts against\ntheir user token budget. An organization key is limited on its own."
           },
           "platform_max_llm_rpm": {
             "type": "integer",
@@ -97391,7 +97424,7 @@
           },
           {
             "type": "object",
-            "description": "The per-desktop transport override changed (ADR-0094): set, changed\nor removed by the owner, or by a break-glass holder with a reason.",
+            "description": "The per-desktop transport override changed (ADR-0094). No longer\nwritten since ADR-0097 removed the override; kept so the rows written\nbefore stay readable. Set, changed\nor removed by the owner, or by a break-glass holder with a reason.",
             "required": [
               "data",
               "type"
@@ -107034,6 +107067,11 @@
           "name"
         ],
         "properties": {
+          "default_lane": {
+            "type": "string",
+            "description": "The lane (`interactive` or `batch`) the key's calls take when the call\nnames none.",
+            "nullable": true
+          },
           "expires_in_days": {
             "type": "integer",
             "format": "int32",
@@ -107059,14 +107097,36 @@
             "minimum": 0,
             "nullable": true
           },
+          "month_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Tokens the key may count per calendar month. Same rules as\n`slot_tokens`.",
+            "nullable": true
+          },
           "name": {
             "type": "string"
+          },
+          "off_peak_only": {
+            "type": "boolean",
+            "description": "Refuse the key outside the off-peak windows.",
+            "nullable": true
+          },
+          "personal": {
+            "type": "boolean",
+            "description": "A personal key acts for the user creating it: its traffic also counts\nagainst their user token budget. `false`: an organization key, for an\napplication, limited on its own, which needs\n`api_key:create_organization_key`. Absent: personal for a user, organization\nfor a service account (which cannot hold a personal key).",
+            "nullable": true
           },
           "scopes": {
             "type": "array",
             "items": {
               "type": "string"
             }
+          },
+          "slot_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Tokens an organization key may count per 2h slot, stored as the\norganization's own `api_key` budget (ADR-0084). Positive, not above the\ncontract, its environment's budget nor the organization budget. Refused\non a personal key, which draws on its owner's user limit.",
+            "nullable": true
           }
         }
       },
@@ -111824,6 +111884,33 @@
           }
         }
       },
+      "DagsRefreshResponse": {
+        "type": "object",
+        "description": "One on-demand DAG refresh. `requested_at` is the stamp of the request this\nverdict answers.",
+        "required": [
+          "requested_at",
+          "phase"
+        ],
+        "properties": {
+          "completed_at": {
+            "type": "string",
+            "description": "When the run ended (RFC 3339); absent while it runs.",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "What the run did, or why it failed (a trimmed tail of the error output).",
+            "nullable": true
+          },
+          "phase": {
+            "type": "string",
+            "description": "`Running` | `Succeeded` | `Failed`."
+          },
+          "requested_at": {
+            "type": "string"
+          }
+        }
+      },
       "Dashboard": {
         "type": "object",
         "required": [
@@ -114238,7 +114325,7 @@
       },
       "DesktopTransport": {
         "type": "string",
-        "description": "How a desktop is reached. One per desktop per boot: the other stack is\ninstalled and masked, and its network path is closed (C-BW-MODE-1).",
+        "description": "How a desktop is reached, or was: a new start is always Bluewarp\n(ADR-0097).",
         "enum": [
           "bluewarp",
           "rdp"
@@ -128710,6 +128797,26 @@
           }
         }
       },
+      "ManagedPostgresqlImportContainerLogs": {
+        "type": "object",
+        "description": "The log lines of one container of the import pod.",
+        "required": [
+          "container",
+          "lines"
+        ],
+        "properties": {
+          "container": {
+            "type": "string",
+            "description": "`fetch` (download and pre-flight checks) or `restore` (psql / pg_restore)."
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "ManagedPostgresqlImportCrdResponse": {
         "type": "object",
         "required": [
@@ -128845,6 +128952,26 @@
           "custom",
           "tar"
         ]
+      },
+      "ManagedPostgresqlImportLogsResponse": {
+        "type": "object",
+        "required": [
+          "containers"
+        ],
+        "properties": {
+          "containers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManagedPostgresqlImportContainerLogs"
+            },
+            "description": "`fetch` first, then `restore`."
+          },
+          "pod_name": {
+            "type": "string",
+            "description": "The import pod, absent while the Job has no pod or once it was reaped.",
+            "nullable": true
+          }
+        }
       },
       "ManagedPostgresqlImportPhase": {
         "type": "string",
@@ -133434,63 +133561,6 @@
           }
         }
       },
-      "OpenVirtualDesktopSessionResponse": {
-        "type": "object",
-        "description": "What a browser needs to open a desktop: the one-session credential and a\n60-second token. Sent with `Cache-Control: no-store`; its `Debug` never\nprints the token or the password.",
-        "required": [
-          "session_id",
-          "gateway_url",
-          "token",
-          "destination",
-          "expires_at",
-          "session_expires_at",
-          "username",
-          "password",
-          "clipboard",
-          "file_transfer"
-        ],
-        "properties": {
-          "clipboard": {
-            "type": "boolean"
-          },
-          "destination": {
-            "type": "string",
-            "description": "`<ClusterIP>:3389`: informational, the gateway takes the destination\nfrom the token."
-          },
-          "expires_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "file_transfer": {
-            "type": "boolean"
-          },
-          "gateway_url": {
-            "type": "string",
-            "description": "`wss://<host>/jet/rdp`, where the browser connects."
-          },
-          "password": {
-            "type": "string",
-            "description": "The one-session guest password (ADR-0078 D5)."
-          },
-          "session_expires_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The latest instant the gateway keeps the session (`jet_ttl`)."
-          },
-          "session_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "token": {
-            "type": "string",
-            "description": "The association token. Valid for `token_ttl_secs` (60 s) plus the\ngateway's clock leeway."
-          },
-          "username": {
-            "type": "string",
-            "description": "The guest account to log in as."
-          }
-        }
-      },
       "OptimizeOperationResult": {
         "type": "object",
         "description": "One operation (compaction, expiry, orphan removal, analyze) on one table.",
@@ -136108,6 +136178,8 @@
           "ai_agent:update",
           "ai_agent:delete",
           "api_key:create",
+          "api_key:create_organization_key",
+          "api_key:update_any",
           "api_key:read",
           "api_key:delete",
           "user:invite",
@@ -136760,6 +136832,74 @@
           },
           "type": {
             "type": "string"
+          }
+        }
+      },
+      "PipelineEditLimit": {
+        "type": "string",
+        "description": "Why a pipeline can only be rescheduled.",
+        "enum": [
+          "file_router",
+          "import_api_copy",
+          "unrecognized_definition"
+        ]
+      },
+      "PipelineEditScope": {
+        "type": "string",
+        "description": "What an edit can change on a pipeline.",
+        "enum": [
+          "full",
+          "schedule_only"
+        ]
+      },
+      "PipelineEditableConfig": {
+        "type": "object",
+        "description": "The settings of an existing pipeline, rebuilt from its stored definition\nfor an edit form. Credentials come back as secret references only: a key\nstored inline is never returned, its field is listed in\n`literal_credentials` instead and an edit that leaves it blank keeps it.",
+        "required": [
+          "pipeline_id",
+          "name",
+          "pipeline_type",
+          "schedule",
+          "scope",
+          "literal_credentials",
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/UpdatePipelineConfigRequest"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/PipelineEditLimit",
+            "nullable": true
+          },
+          "literal_credentials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Dotted paths of the credentials stored inline, e.g.\n`classification.api_key`."
+          },
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "pipeline_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pipeline_type": {
+            "$ref": "#/components/schemas/PipelineType"
+          },
+          "schedule": {
+            "type": "string",
+            "description": "Current cron expression or `\"one_off\"`."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/PipelineEditScope"
           }
         }
       },
@@ -143000,6 +143140,18 @@
           "skipped"
         ]
       },
+      "RefreshAirflowDagsResponse": {
+        "type": "object",
+        "description": "The request the operator will answer: `status.dagsRefresh.requestedAt` of\nthe CRD read carries this same value once the run has started.",
+        "required": [
+          "requested_at"
+        ],
+        "properties": {
+          "requested_at": {
+            "type": "string"
+          }
+        }
+      },
       "RefreshCredentialsSummary": {
         "type": "object",
         "description": "Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.\nLists which backing source supplied creds for each S3 connection that was\nrewritten: always `s0`, the org's S3 gateway.",
@@ -148291,6 +148443,12 @@
             "description": "What the organization set on this target, when it did.",
             "nullable": true
           },
+          "principal_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The `users.id` or `service_accounts.id` of a principal budget.",
+            "nullable": true
+          },
           "remaining_tokens": {
             "type": "integer",
             "format": "int64",
@@ -148299,7 +148457,7 @@
           },
           "scope": {
             "type": "string",
-            "description": "`api_key` | `environment_model` | `environment` | `model` |\n`organization` | `contract`.",
+            "description": "`api_key` | `user` | `service_account` | `environment_model` |\n`environment` | `model` | `organization` | `contract`.",
             "example": "environment"
           },
           "used_consumed": {
@@ -148915,8 +149073,6 @@
           "virtual_desktops_clipboard",
           "virtual_desktops_file_transfer",
           "virtual_desktops_recording_required",
-          "virtual_desktops_bluewarp",
-          "virtual_desktops_rdp_fallback",
           "red_team_max_profile",
           "red_team_branch_runs",
           "red_team_scheduled_runs",
@@ -149152,6 +149308,11 @@
             "type": "string",
             "nullable": true
           },
+          "principal_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
           "scope": {
             "type": "string",
             "example": "model"
@@ -149192,9 +149353,15 @@
             "description": "A `model` or `environment_model` limit: the model's name.",
             "nullable": true
           },
+          "principal_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A `user` limit: the user's console id (`users.id`); a `service_account`\nlimit: the account's (`service_accounts.id`).",
+            "nullable": true
+          },
           "scope": {
             "type": "string",
-            "description": "`organization` | `environment` | `environment_model` | `model` |\n`api_key`. Never `contract`.",
+            "description": "`organization` | `environment` | `environment_model` | `model` |\n`user` | `service_account` | `api_key`. Never `contract`.",
             "example": "model"
           }
         }
@@ -149934,46 +150101,6 @@
           }
         }
       },
-      "SetApiKeyRateLimitsRequest": {
-        "type": "object",
-        "description": "Replace this key's tenant-set rate ceilings. Sent whole, never merged: an\nabsent (or null) axis CLEARS that ceiling, because clearing one is exactly\nthe operation an admin performs to loosen a limit and a merge patch would\nread it as \"leave it alone\" (the same rule ADR-0039 applies to policies).\n\nThe LLM token budget fields (ADR-0084) behave the other way round: omitted\nis KEPT, so a client that predates them cannot wipe a budget by saving a\nrate limit, and an explicit `null` clears a budget or the lane.",
-        "properties": {
-          "default_lane": {
-            "type": "string",
-            "description": "The lane (`interactive` or `batch`) the key's calls take when the call\nnames none. Omitted: kept; `null`: cleared.",
-            "nullable": true
-          },
-          "max_llm_rpm": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0,
-            "nullable": true
-          },
-          "max_llm_tpm": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0,
-            "nullable": true
-          },
-          "month_tokens": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Tokens this key may count per calendar month. Same rules as\n`slot_tokens`.",
-            "nullable": true
-          },
-          "off_peak_only": {
-            "type": "boolean",
-            "description": "Refuse the key outside the off-peak windows. Omitted: kept.",
-            "nullable": true
-          },
-          "slot_tokens": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Tokens this key may count per 2h slot, stored as the organization's own\n`api_key` budget. Positive and not above the contract. Omitted: kept;\n`null`: removed.",
-            "nullable": true
-          }
-        }
-      },
       "SetBindingsBody": {
         "type": "object",
         "required": [
@@ -150298,21 +150425,6 @@
             },
             "description": "List of attributes in `namespace::value` format.\nExample: `[\"region::occitanie\", \"department::sales\"]`\n\nRepeats are collapsed, so the limit applies to distinct attributes. The\nnamespaces `role`, `email`, `email_domain` and `client_id` are reserved —\nthe authorization bundles derive keys of those names from the principal's\nown identity and roles, so an attribute using one is refused.",
             "maxItems": 100
-          }
-        }
-      },
-      "SetVirtualDesktopTransportBody": {
-        "type": "object",
-        "description": "The body of `PUT …/virtual-machines/{instance_id}/desktop-transport`.",
-        "properties": {
-          "reason": {
-            "type": "string",
-            "description": "Required, 1 to 500 characters, when the caller is not the owner\n(break-glass).",
-            "nullable": true
-          },
-          "transport": {
-            "$ref": "#/components/schemas/DesktopTransport",
-            "nullable": true
           }
         }
       },
@@ -152035,7 +152147,7 @@
           },
           "scope_key": {
             "type": "string",
-            "description": "`''` for the organization, the environment's id or `unassigned`, the\nmodel, `<environment id or unassigned>/<model>`, or the key's id."
+            "description": "`''` for the organization, the environment's id or `unassigned`, the\nmodel, `<environment id or unassigned>/<model>`, the key's id, or the\nprincipal's id."
           },
           "slot_start": {
             "type": "string",
@@ -156181,6 +156293,61 @@
           }
         }
       },
+      "UpdateApiKeyRequest": {
+        "type": "object",
+        "description": "Change a key. Every field follows one rule: omitted = unchanged, `null` =\nremoved, a value = set. The two rate ceilings move independently: sending\none leaves the other as it is.",
+        "properties": {
+          "default_lane": {
+            "type": "string",
+            "description": "The lane (`interactive` or `batch`) the key's calls take when the call\nnames none.",
+            "nullable": true
+          },
+          "max_llm_rpm": {
+            "type": "integer",
+            "format": "int32",
+            "description": "This organization's own requests-per-minute ceiling for the key.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "max_llm_tpm": {
+            "type": "integer",
+            "format": "int64",
+            "description": "This organization's own tokens-per-minute ceiling for the key.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "month_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Tokens this key may count per calendar month. Same rules as\n`slot_tokens`.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The new name. A key cannot lose its name: `null` is refused (400), and\nso is a name reserved for keys the platform manages. A key the platform\nmanages (`managed` on the key) cannot be renamed (409).",
+            "nullable": true
+          },
+          "off_peak_only": {
+            "type": "boolean",
+            "description": "Refuse the key outside the off-peak windows. A flag has no \"removed\"\nstate: `null` reads as omitted.",
+            "nullable": true
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The models the key may call, replacing the whole list: `model:*` or\n`model:<name>`. A key cannot have none: `null` and an empty list are\nrefused (400). Refused for a managed key (409), like `name`.",
+            "nullable": true
+          },
+          "slot_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Tokens this organization key may count per 2h slot, stored as the\norganization's own `api_key` budget. Same rules as on creation; `null`\nremoves it, on a personal key too.",
+            "nullable": true
+          }
+        }
+      },
       "UpdateCatalogExposureRequestBody": {
         "type": "object",
         "required": [
@@ -156226,6 +156393,68 @@
           "visibility": {
             "$ref": "#/components/schemas/CodeVisibilityDto",
             "nullable": true
+          }
+        }
+      },
+      "UpdateConnectorIngestRequest": {
+        "type": "object",
+        "description": "Edit an open data import run by a connector.",
+        "required": [
+          "connector_slug",
+          "params",
+          "data_container_id",
+          "schema_name",
+          "table_name"
+        ],
+        "properties": {
+          "connector_slug": {
+            "type": "string"
+          },
+          "data_container_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "params": {
+            "type": "object"
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "schema_name": {
+            "type": "string"
+          },
+          "table_name": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateContextEnricherPipelineRequest": {
+        "type": "object",
+        "description": "Edit a ContextEnricher pipeline.",
+        "required": [
+          "source",
+          "destination",
+          "classification"
+        ],
+        "properties": {
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationConfig"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
           }
         }
       },
@@ -156440,6 +156669,48 @@
           }
         }
       },
+      "UpdateDecisionScanPipelineRequest": {
+        "type": "object",
+        "description": "Edit a DecisionScan pipeline.",
+        "required": [
+          "source",
+          "url",
+          "questions"
+        ],
+        "properties": {
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "questions": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SystemOneQuestion"
+            }
+          },
+          "sample_rows": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "sensitivity": {
+            "$ref": "#/components/schemas/DecideSensitivity",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
       "UpdateDevWorkstationNetworkRequest": {
         "type": "object",
         "description": "Partial update of a workstation's egress network settings. Every field is\noptional; only present fields are applied to the CR `spec.network`.",
@@ -156512,6 +156783,43 @@
             "items": {
               "$ref": "#/components/schemas/FakerTableFields"
             }
+          }
+        }
+      },
+      "UpdateFileSorterRequest": {
+        "type": "object",
+        "description": "Edit a FileSorter pipeline.",
+        "required": [
+          "source",
+          "classification",
+          "metadata_storage",
+          "destination",
+          "routing"
+        ],
+        "properties": {
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationConfig"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/FileSorterDestinationConfig"
+          },
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "metadata_storage": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "routing": {
+            "$ref": "#/components/schemas/FileSorterRoutingConfig"
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/FileSorterSourceConfig"
           }
         }
       },
@@ -156767,6 +157075,116 @@
           }
         }
       },
+      "UpdateImapTransportConfig": {
+        "type": "object",
+        "description": "[`ImapTransportConfig`] for an edit: leaving both `password` and\n`password_secret` unset keeps the mailbox password the connector has.",
+        "required": [
+          "host",
+          "port",
+          "username",
+          "folder"
+        ],
+        "properties": {
+          "ca_cert": {
+            "type": "string",
+            "nullable": true
+          },
+          "catch_all": {
+            "type": "boolean"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "description": "A new password, as a literal. Omit both password fields to keep the\ncurrent one.",
+            "nullable": true
+          },
+          "password_secret": {
+            "$ref": "#/components/schemas/SecretRef",
+            "nullable": true
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "use_tls": {
+            "type": "boolean",
+            "default": true
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateInboundEmailPipelineRequest": {
+        "type": "object",
+        "description": "Edit an inbound email connector.",
+        "required": [
+          "source",
+          "destination"
+        ],
+        "properties": {
+          "allowed_senders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SenderPattern"
+            }
+          },
+          "decision": {
+            "$ref": "#/components/schemas/DecideStepConfig",
+            "nullable": true
+          },
+          "destination": {
+            "$ref": "#/components/schemas/InboundEmailDestinationConfig"
+          },
+          "extraction": {
+            "$ref": "#/components/schemas/InboundEmailExtractionConfig",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "security": {
+            "$ref": "#/components/schemas/InboundEmailSecurityConfig"
+          },
+          "source": {
+            "$ref": "#/components/schemas/UpdateInboundEmailSourceConfig"
+          }
+        }
+      },
+      "UpdateInboundEmailSourceConfig": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateImapTransportConfig"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "transport"
+                ],
+                "properties": {
+                  "transport": {
+                    "type": "string",
+                    "enum": [
+                      "imap"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "description": "[`InboundEmailSourceConfig`] for an edit."
+      },
       "UpdateKafkaHFServiceRequest": {
         "type": "object",
         "properties": {
@@ -156946,6 +157364,26 @@
           }
         }
       },
+      "UpdateOpenDataPipelineRequest": {
+        "type": "object",
+        "description": "Edit an open data import of a catalog dataset.",
+        "required": [
+          "source",
+          "destination"
+        ],
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/OpenDataSourceConfig"
+          }
+        }
+      },
       "UpdateOrgSecuritySettingsBody": {
         "type": "object",
         "description": "Request to update organization security settings.",
@@ -156965,6 +157403,31 @@
           "zero_trust_mode": {
             "type": "boolean",
             "nullable": true
+          }
+        }
+      },
+      "UpdatePageSplitterPipelineRequest": {
+        "type": "object",
+        "description": "Edit a PageSplitter pipeline.",
+        "required": [
+          "source",
+          "destination"
+        ],
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
           }
         }
       },
@@ -157031,9 +157494,223 @@
               }
             ],
             "description": "GDrive: update the service account, shared drive, folder or\ndestination of an existing connector."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateTrinoPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "trino"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "Trino pipelines: Markitdown, HephaistosPdfeed, Labelizer, Omnifeed."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateFileSorterRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "file_sorter"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateS3CopyPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "s3_copy"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdatePageSplitterPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "page_splitter"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateContextEnricherPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "context_enricher"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateDecisionScanPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "decision_scan"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateInboundEmailPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "inbound_email"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateOpenDataPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "open_data"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "An open data import of a catalog dataset."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdateConnectorIngestRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "connector_ingest"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "An open data import run by a connector."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdatePipelineScheduleRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "schedule"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "Only the schedule, for a pipeline whose settings have no editor."
           }
         ],
-        "description": "Discriminated union for pipeline *config update* requests.\n\nDeliberately not every [`CreatePipelineRequestV2`] variant: it only grows a\ncase once an editor for that pipeline type exists, so the exhaustive\n`match` this type's methods use can never silently no-op a variant nobody\nwired up yet. SharePoint and GDrive are the same pipeline shape with a\ndifferent source (see the doc comment on `create_sharepoint_pipeline_crd`),\nso they arrived together; other pipeline types stay editable only through\n[`UpdatePipelineRequest`]'s `suspend`/`max_duration_minutes` until they get\ntheir own editor."
+        "description": "Discriminated union for pipeline *config update* requests: one variant per\npipeline shape, plus `schedule` for the edit every pipeline accepts.\n\nA body states the settings the pipeline should end up with, not a patch.\nThe exceptions are credentials (left blank, a stored one is kept) and\n`schedule` (omitted, the current one is kept). Name and environment never\nchange, nor does the one-off/recurring kind of the schedule."
       },
       "UpdatePipelineRequest": {
         "type": "object",
@@ -157051,6 +157728,19 @@
           "suspend": {
             "type": "boolean",
             "description": "When true the underlying CronJob is suspended (no new runs will be scheduled)."
+          }
+        }
+      },
+      "UpdatePipelineScheduleRequest": {
+        "type": "object",
+        "description": "Change only when a pipeline runs: the edit every pipeline accepts.",
+        "required": [
+          "schedule"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "string",
+            "description": "Cron expression or `\"one_off\"`, of the same kind as the current one."
           }
         }
       },
@@ -157265,6 +157955,31 @@
           }
         ],
         "description": "A rule's new content, with the version the editor saw: a rule saved since is a conflict."
+      },
+      "UpdateS3CopyPipelineRequest": {
+        "type": "object",
+        "description": "Edit an S3-to-S3 copy pipeline.",
+        "required": [
+          "source",
+          "destination"
+        ],
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/CopyDestinationConfig"
+          },
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/CopyS3SourceConfig"
+          }
+        }
       },
       "UpdateSavedQueryRequest": {
         "type": "object",
@@ -157539,6 +158254,52 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/TicketStatus"
+          }
+        }
+      },
+      "UpdateTrinoPipelineRequest": {
+        "type": "object",
+        "description": "Edit a Trino pipeline (Markitdown, HephaistosPdfeed, Labelizer, Omnifeed).",
+        "required": [
+          "pipeline_type",
+          "source",
+          "metadata_storage"
+        ],
+        "properties": {
+          "classification": {
+            "$ref": "#/components/schemas/ClassificationConfig",
+            "nullable": true
+          },
+          "decision": {
+            "$ref": "#/components/schemas/DecideStepConfig",
+            "nullable": true
+          },
+          "max_duration_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Run budget in minutes; absent means \"derive it from the schedule\".",
+            "nullable": true
+          },
+          "metadata_storage": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "ocr_provider": {
+            "$ref": "#/components/schemas/OcrProviderConfig",
+            "nullable": true
+          },
+          "pipeline_type": {
+            "$ref": "#/components/schemas/PipelineType"
+          },
+          "schedule": {
+            "type": "string",
+            "description": "New cron expression or `\"one_off\"`; omit to keep the schedule.",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/FileSorterSourceConfig"
+          },
+          "split_by_page": {
+            "type": "boolean"
           }
         }
       },
@@ -158708,7 +159469,7 @@
           },
           "ready": {
             "type": "boolean",
-            "description": "Whether a session can be opened now, on the transport the desktop\nruns: `DesktopReady` on RDP; on Bluewarp, `BluewarpReady` and a host\nthat answers with its encoder and the owner's session running."
+            "description": "Whether a Bluewarp session can be opened now (ADR-0097): the\noperator's readiness verdict, and a host that answers with its\nencoder and the owner's session running."
           },
           "transport": {
             "$ref": "#/components/schemas/VirtualDesktopTransportResponse"
@@ -158813,7 +159574,7 @@
       },
       "VirtualDesktopTransportLog": {
         "type": "object",
-        "description": "Audit payload for a change of a desktop's transport override (ADR-0094).\n`None` on either side is \"follow the default\".",
+        "description": "Audit payload for a change of a desktop's transport override (ADR-0094).\nRead only since ADR-0097: nothing writes it any more.\n`None` on either side is \"follow the default\".",
         "required": [
           "virtual_machine_id"
         ],
@@ -158841,30 +159602,13 @@
         "type": "object",
         "description": "The transport of a desktop.",
         "required": [
-          "default",
-          "bluewarp_allowed",
-          "bluewarp_available",
-          "rdp_allowed",
+          "restart_required",
           "bluewarp_ready"
         ],
         "properties": {
-          "bluewarp_allowed": {
-            "type": "boolean"
-          },
-          "bluewarp_available": {
-            "type": "boolean",
-            "description": "The install has a usable Bluewarp configuration (whatever the\norganization's rule says): the page offers the transport setting only\nthen (on an install without Bluewarp every desktop runs RDP and the\ntransport `PUT` answers `DESKTOP_BLUEWARP_UNAVAILABLE`)."
-          },
           "bluewarp_ready": {
             "type": "boolean",
-            "description": "The operator's `BluewarpReady` condition is `True`."
-          },
-          "configured": {
-            "$ref": "#/components/schemas/DesktopTransport",
-            "nullable": true
-          },
-          "default": {
-            "$ref": "#/components/schemas/DesktopTransport"
+            "description": "The operator's `DesktopReady` is `True`: a Bluewarp session can reach\nthe desktop."
           },
           "effective": {
             "$ref": "#/components/schemas/DesktopTransport",
@@ -158879,17 +159623,9 @@
             "description": "Its reason while it is not.",
             "nullable": true
           },
-          "pending": {
-            "$ref": "#/components/schemas/DesktopTransport",
-            "nullable": true
-          },
-          "rdp_allowed": {
-            "type": "boolean"
-          },
-          "reason": {
-            "type": "string",
-            "description": "Why (`Override`, `Default`, `NotAllowed`, `BluewarpNotConfigured`).",
-            "nullable": true
+          "restart_required": {
+            "type": "boolean",
+            "description": "The running desktop started on RDP: nothing reaches it until it is\nrestarted, which brings it up on Bluewarp with its disk."
           }
         }
       },
