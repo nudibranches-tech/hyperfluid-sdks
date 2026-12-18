@@ -505,7 +505,15 @@ public final class Converters {
                                 .field("sheet", body.sheet().orElse(null))
                                 .field("table_name", body.tableName().orElse(null))
                                 .build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "413")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "413",
+                        "503",
+                        "504")
                 .options(requestOptions)
                 .returning(FileImportResult.class);
     }

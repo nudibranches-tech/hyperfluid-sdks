@@ -100,7 +100,10 @@ func (a *Converters) FileToTable(ctx context.Context, body ConvertersFileToTable
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"413": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
+		"504": errorSchema[APIErrorBody],
 	}
 	req.SetMultipartBody([]multipartField{
 		{name: "data_container_id", value: body.DataContainerID},
