@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.1](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.23.0...go/v0.23.1) (2026-12-18)
+
+
+### Features
+
+* **api:** update `POST /api/v1/converters/file-to-table` ([94c91b3](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/94c91b31bf7ab55bc018bc19c856adb0f2152263))
+* **api:** update SDKs to Hyperfluid Console API 0.1.0 ([#80](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/80)) ([94c91b3](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/94c91b31bf7ab55bc018bc19c856adb0f2152263))
+
 ## [0.23.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/go/v0.22.0...go/v0.23.0) (2026-12-17)
 
 
