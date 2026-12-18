@@ -130,7 +130,7 @@ impl Converters {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 413).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 413, 503, 504).
     pub fn file_to_table(
         &self,
         body: ConvertersFileToTableBody,
