@@ -7315,7 +7315,7 @@
             }
           },
           "400": {
-            "description": "Unreadable file, unknown sheet, or rows that do not fit the existing table",
+            "description": "Unreadable file, unknown sheet, or rows that do not fit the existing table: the message names the columns, rows and values at fault",
             "content": {
               "application/json": {
                 "schema": {
@@ -7344,8 +7344,38 @@
               }
             }
           },
+          "409": {
+            "description": "The import kept losing the commit race to concurrent writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "413": {
             "description": "File larger than the upload limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Data Dock's SQL engine, its catalog or its storage failed: the message says which",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The Data Dock's SQL engine did not finish the import in time",
             "content": {
               "application/json": {
                 "schema": {
