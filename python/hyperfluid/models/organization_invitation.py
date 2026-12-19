@@ -9,6 +9,8 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .access_mode import AccessMode
+    from .invitation_access_summary import InvitationAccessSummary
     from .invitation_delivery import InvitationDelivery
     from .invitation_email_status import InvitationEmailStatus
     from .invitation_kind import InvitationKind
@@ -36,6 +38,10 @@ class OrganizationInvitation(BaseModel):
     organization_id: UUID
 
     status: str
+
+    access_mode: AccessMode | None = None
+
+    access_summary: InvitationAccessSummary | None = None
 
     delivery: InvitationDelivery | None = None
 

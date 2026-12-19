@@ -95,7 +95,7 @@ public final class CreateInvitationLink {
                         .addPathSegments("link")
                         .build();
         return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returning(InvitationLink.class);
     }

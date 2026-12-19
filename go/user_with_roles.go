@@ -22,7 +22,19 @@ type UserWithRoles struct {
 
 	LastName string `json:"last_name"`
 
+	// Groups of the organization the member belongs to. A member with no role, no scoped
+	// role and no group has no access.
+	GroupCount int32 `json:"group_count"`
+
+	// The names of those groups, sorted.
+	GroupNames RequiredSlice[string] `json:"group_names"`
+
+	// The member's organization-wide roles.
 	Roles RequiredSlice[Role] `json:"roles"`
+
+	// The roles the member holds on environments only: each with how many environments it
+	// applies to and the first three by name.
+	ScopedRoles RequiredSlice[ScopedRoleSummary] `json:"scoped_roles"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -35,11 +47,11 @@ func (v *UserWithRoles) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "UserWithRoles", "created_at", "email", "first_name", "id", "last_name", "roles")
+	fields, err := objectFields(data, "UserWithRoles", "created_at", "email", "first_name", "id", "last_name", "group_count", "group_names", "roles", "scoped_roles")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "email", "first_name", "id", "last_name", "roles")
+	v.ExtraFields = extraFields(fields, "created_at", "email", "first_name", "id", "last_name", "group_count", "group_names", "roles", "scoped_roles")
 	return nil
 }
 

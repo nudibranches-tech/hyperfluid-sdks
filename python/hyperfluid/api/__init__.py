@@ -185,6 +185,10 @@ if _t.TYPE_CHECKING:
     from .code import AsyncCode, Code
     from .code_profiles import AsyncCodeProfiles, CodeProfiles
     from .code_sessions import AsyncCodeSessions, CodeSessions
+    from .code_sessions_access_asks import (
+        AsyncCodeSessionsAccessAsks,
+        CodeSessionsAccessAsks,
+    )
     from .code_sessions_by_name import AsyncCodeSessionsByName, CodeSessionsByName
     from .code_sessions_files import AsyncCodeSessionsFiles, CodeSessionsFiles
     from .code_sessions_messages import AsyncCodeSessionsMessages, CodeSessionsMessages
@@ -349,6 +353,7 @@ if _t.TYPE_CHECKING:
     from .faker_update_table import AsyncFakerUpdateTable, FakerUpdateTable
     from .forgejo_runners import AsyncForgejoRunners, ForgejoRunners
     from .get_data_container import AsyncGetDataContainer, GetDataContainer
+    from .get_invitation_access import AsyncGetInvitationAccess, GetInvitationAccess
     from .get_invitation_preview import AsyncGetInvitationPreview, GetInvitationPreview
     from .get_signup_page_copy import AsyncGetSignupPageCopy, GetSignupPageCopy
     from .get_signup_page_settings import (
@@ -616,6 +621,10 @@ if _t.TYPE_CHECKING:
     from .token_usage_timeseries import AsyncTokenUsageTimeseries, TokenUsageTimeseries
     from .trino_connectors import AsyncTrinoConnectors, TrinoConnectors
     from .unified_catalog import AsyncUnifiedCatalog, UnifiedCatalog
+    from .update_invitation_access import (
+        AsyncUpdateInvitationAccess,
+        UpdateInvitationAccess,
+    )
     from .user_attributes import AsyncUserAttributes, UserAttributes
     from .user_pools import AsyncUserPools, UserPools
     from .user_pools_clients import AsyncUserPoolsClients, UserPoolsClients
@@ -819,6 +828,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CodeProfiles": "code_profiles",
     "AsyncCodeSessions": "code_sessions",
     "CodeSessions": "code_sessions",
+    "AsyncCodeSessionsAccessAsks": "code_sessions_access_asks",
+    "CodeSessionsAccessAsks": "code_sessions_access_asks",
     "AsyncCodeSessionsByName": "code_sessions_by_name",
     "CodeSessionsByName": "code_sessions_by_name",
     "AsyncCodeSessionsFiles": "code_sessions_files",
@@ -955,6 +966,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "ForgejoRunners": "forgejo_runners",
     "AsyncGetDataContainer": "get_data_container",
     "GetDataContainer": "get_data_container",
+    "AsyncGetInvitationAccess": "get_invitation_access",
+    "GetInvitationAccess": "get_invitation_access",
     "AsyncGetInvitationPreview": "get_invitation_preview",
     "GetInvitationPreview": "get_invitation_preview",
     "AsyncGetSignupPageCopy": "get_signup_page_copy",
@@ -1237,6 +1250,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "TrinoConnectors": "trino_connectors",
     "AsyncUnifiedCatalog": "unified_catalog",
     "UnifiedCatalog": "unified_catalog",
+    "AsyncUpdateInvitationAccess": "update_invitation_access",
+    "UpdateInvitationAccess": "update_invitation_access",
     "AsyncUserAttributes": "user_attributes",
     "UserAttributes": "user_attributes",
     "AsyncUserPools": "user_pools",
@@ -1517,6 +1532,8 @@ __all__ = [
     "CodeProfiles",
     "AsyncCodeSessions",
     "CodeSessions",
+    "AsyncCodeSessionsAccessAsks",
+    "CodeSessionsAccessAsks",
     "AsyncCodeSessionsByName",
     "CodeSessionsByName",
     "AsyncCodeSessionsFiles",
@@ -1653,6 +1670,8 @@ __all__ = [
     "ForgejoRunners",
     "AsyncGetDataContainer",
     "GetDataContainer",
+    "AsyncGetInvitationAccess",
+    "GetInvitationAccess",
     "AsyncGetInvitationPreview",
     "GetInvitationPreview",
     "AsyncGetSignupPageCopy",
@@ -1935,6 +1954,8 @@ __all__ = [
     "TrinoConnectors",
     "AsyncUnifiedCatalog",
     "UnifiedCatalog",
+    "AsyncUpdateInvitationAccess",
+    "UpdateInvitationAccess",
     "AsyncUserAttributes",
     "UserAttributes",
     "AsyncUserPools",

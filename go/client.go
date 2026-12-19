@@ -401,6 +401,11 @@ func (c *Client) GetDataContainer() *GetDataContainer {
 	return &GetDataContainer{client: c}
 }
 
+// GetInvitationAccess returns the get invitation access API.
+func (c *Client) GetInvitationAccess() *GetInvitationAccess {
+	return &GetInvitationAccess{client: c}
+}
+
 // GetInvitationPreview returns the get invitation preview API.
 func (c *Client) GetInvitationPreview() *GetInvitationPreview {
 	return &GetInvitationPreview{client: c}
@@ -814,6 +819,11 @@ func (c *Client) TrinoConnectors() *TrinoConnectors {
 // UnifiedCatalog returns the unified catalog API.
 func (c *Client) UnifiedCatalog() *UnifiedCatalog {
 	return &UnifiedCatalog{client: c}
+}
+
+// UpdateInvitationAccess returns the update invitation access API.
+func (c *Client) UpdateInvitationAccess() *UpdateInvitationAccess {
+	return &UpdateInvitationAccess{client: c}
 }
 
 // UserAttributes returns the user attributes API.

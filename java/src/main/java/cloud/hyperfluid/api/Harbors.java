@@ -316,13 +316,17 @@ public final class Harbors {
         if (value2 != null) {
             url.addQueryParameter("slug", value2);
         }
-        Long value3 = options.limit().orElse(null);
+        String value3 = options.q().orElse(null);
         if (value3 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value3));
+            url.addQueryParameter("q", value3);
         }
-        Long value4 = options.offset().orElse(null);
+        Long value4 = options.limit().orElse(null);
         if (value4 != null) {
-            url.addQueryParameter("offset", Utils.serializeQueryParam(value4));
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value4));
+        }
+        Long value5 = options.offset().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("offset", Utils.serializeQueryParam(value5));
         }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")

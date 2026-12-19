@@ -20,6 +20,7 @@ func (a *AcceptInvitation) AcceptInvitation(ctx context.Context, token string, a
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(acceptInvitationBody)

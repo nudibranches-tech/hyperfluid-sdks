@@ -24,6 +24,8 @@ class ApiErrorBody(BaseModel):
 
     organization_id: str | None = None
 
+    organization_wide: bool | None = None
+
     required_permission: str | None = None
 
     resource: str | None = None

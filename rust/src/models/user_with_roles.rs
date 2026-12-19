@@ -1,5 +1,5 @@
 // this file is @generated
-use super::role::Role;
+use super::{role::Role, scoped_role_summary::ScopedRoleSummary};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -14,7 +14,19 @@ pub struct UserWithRoles {
 
     pub last_name: String,
 
+    /// Groups of the organization the member belongs to. A member with no role, no scoped
+    /// role and no group has no access.
+    pub group_count: i32,
+
+    /// The names of those groups, sorted.
+    pub group_names: Vec<String>,
+
+    /// The member's organization-wide roles.
     pub roles: Vec<Role>,
+
+    /// The roles the member holds on environments only: each with how many environments it
+    /// applies to and the first three by name.
+    pub scoped_roles: Vec<ScopedRoleSummary>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -29,7 +41,10 @@ impl UserWithRoles {
         first_name: impl Into<String>,
         id: uuid::Uuid,
         last_name: impl Into<String>,
+        group_count: i32,
+        group_names: Vec<String>,
         roles: Vec<Role>,
+        scoped_roles: Vec<ScopedRoleSummary>,
     ) -> Self {
         Self {
             created_at,
@@ -37,7 +52,10 @@ impl UserWithRoles {
             first_name: first_name.into(),
             id,
             last_name: last_name.into(),
+            group_count,
+            group_names,
             roles,
+            scoped_roles,
             extra: serde_json::Map::new(),
         }
     }
@@ -51,7 +69,10 @@ impl crate::models::codec::Decode for UserWithRoles {
         let field_2 = fields.required("first_name")?;
         let field_3 = fields.required("id")?;
         let field_4 = fields.required("last_name")?;
-        let field_5 = fields.required("roles")?;
+        let field_5 = fields.required("group_count")?;
+        let field_6 = fields.required("group_names")?;
+        let field_7 = fields.required("roles")?;
+        let field_8 = fields.required("scoped_roles")?;
         let rest = fields.rest()?;
         Ok(Self {
             created_at: field_0,
@@ -59,7 +80,10 @@ impl crate::models::codec::Decode for UserWithRoles {
             first_name: field_2,
             id: field_3,
             last_name: field_4,
-            roles: field_5,
+            group_count: field_5,
+            group_names: field_6,
+            roles: field_7,
+            scoped_roles: field_8,
             extra: rest,
         })
     }
@@ -75,7 +99,10 @@ impl crate::models::codec::Encode for UserWithRoles {
         out.put("first_name", &self.first_name)?;
         out.put("id", &self.id)?;
         out.put("last_name", &self.last_name)?;
+        out.put("group_count", &self.group_count)?;
+        out.put("group_names", &self.group_names)?;
         out.put("roles", &self.roles)?;
+        out.put("scoped_roles", &self.scoped_roles)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

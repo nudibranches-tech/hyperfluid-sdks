@@ -44,6 +44,10 @@ public final class ApiErrorBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> organizationId = JsonField.missing();
 
+    @JsonProperty("organization_wide")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> organizationWide = JsonField.missing();
+
     @JsonProperty("required_permission")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> requiredPermission = JsonField.missing();
@@ -62,6 +66,7 @@ public final class ApiErrorBody {
         this.errors = builder.errors;
         this.message = builder.message;
         this.organizationId = builder.organizationId;
+        this.organizationWide = builder.organizationWide;
         this.requiredPermission = builder.requiredPermission;
         this.resource = builder.resource;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -88,6 +93,7 @@ public final class ApiErrorBody {
         builder.errors = errors;
         builder.message = message;
         builder.organizationId = organizationId;
+        builder.organizationWide = organizationWide;
         builder.requiredPermission = requiredPermission;
         builder.resource = resource;
         builder.additionalProperties.putAll(additionalProperties);
@@ -141,6 +147,15 @@ public final class ApiErrorBody {
     }
 
     /**
+     * The {@code organization_wide} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> organizationWide() {
+        return organizationWide.asOptional();
+    }
+
+    /**
      * The {@code required_permission} property.
      *
      * @return the value, empty when unset or null
@@ -191,6 +206,7 @@ public final class ApiErrorBody {
                 && Objects.equals(errors, that.errors)
                 && Objects.equals(message, that.message)
                 && Objects.equals(organizationId, that.organizationId)
+                && Objects.equals(organizationWide, that.organizationWide)
                 && Objects.equals(requiredPermission, that.requiredPermission)
                 && Objects.equals(resource, that.resource)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -204,6 +220,7 @@ public final class ApiErrorBody {
                 errors,
                 message,
                 organizationId,
+                organizationWide,
                 requiredPermission,
                 resource,
                 additionalProperties);
@@ -222,6 +239,8 @@ public final class ApiErrorBody {
                 + message
                 + ", organizationId="
                 + organizationId
+                + ", organizationWide="
+                + organizationWide
                 + ", requiredPermission="
                 + requiredPermission
                 + ", resource="
@@ -238,6 +257,7 @@ public final class ApiErrorBody {
         private Object errors;
         private JsonField<String> message = JsonField.missing();
         private JsonField<String> organizationId = JsonField.missing();
+        private JsonField<Boolean> organizationWide = JsonField.missing();
         private JsonField<String> requiredPermission = JsonField.missing();
         private JsonField<String> resource = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -297,6 +317,17 @@ public final class ApiErrorBody {
          */
         public Builder organizationId(String organizationId) {
             this.organizationId = JsonField.ofNullable(organizationId);
+            return this;
+        }
+
+        /**
+         * The {@code organization_wide} property.
+         *
+         * @param organizationWide the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder organizationWide(Boolean organizationWide) {
+            this.organizationWide = JsonField.ofNullable(organizationWide);
             return this;
         }
 

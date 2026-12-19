@@ -38,6 +38,13 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class OrganizationInvitation {
+    @JsonProperty("access_mode")
+    private AccessMode accessMode;
+
+    @JsonProperty("access_summary")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<InvitationAccessSummary> accessSummary = JsonField.missing();
+
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
@@ -98,6 +105,8 @@ public final class OrganizationInvitation {
     private OrganizationInvitation() {}
 
     private OrganizationInvitation(Builder builder) {
+        this.accessMode = builder.accessMode;
+        this.accessSummary = builder.accessSummary;
         this.createdAt = builder.createdAt;
         this.delivery = builder.delivery;
         this.email = builder.email;
@@ -133,6 +142,8 @@ public final class OrganizationInvitation {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.accessMode = accessMode;
+        builder.accessSummary = accessSummary;
         builder.createdAt = createdAt;
         builder.delivery = delivery;
         builder.email = email;
@@ -151,6 +162,24 @@ public final class OrganizationInvitation {
         builder.status = status;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code access_mode} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<AccessMode> accessMode() {
+        return Optional.ofNullable(accessMode);
+    }
+
+    /**
+     * The {@code access_summary} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<InvitationAccessSummary> accessSummary() {
+        return accessSummary.asOptional();
     }
 
     /**
@@ -328,7 +357,9 @@ public final class OrganizationInvitation {
             return false;
         }
         OrganizationInvitation that = (OrganizationInvitation) o;
-        return Objects.equals(createdAt, that.createdAt)
+        return Objects.equals(accessMode, that.accessMode)
+                && Objects.equals(accessSummary, that.accessSummary)
+                && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(delivery, that.delivery)
                 && Objects.equals(email, that.email)
                 && Objects.equals(emailError, that.emailError)
@@ -350,6 +381,8 @@ public final class OrganizationInvitation {
     @Override
     public int hashCode() {
         return Objects.hash(
+                accessMode,
+                accessSummary,
                 createdAt,
                 delivery,
                 email,
@@ -372,7 +405,11 @@ public final class OrganizationInvitation {
     @Override
     public String toString() {
         return "OrganizationInvitation{"
-                + "createdAt="
+                + "accessMode="
+                + accessMode
+                + ", accessSummary="
+                + accessSummary
+                + ", createdAt="
                 + createdAt
                 + ", delivery="
                 + delivery
@@ -411,6 +448,8 @@ public final class OrganizationInvitation {
 
     /** Builds {@link OrganizationInvitation}. */
     public static final class Builder {
+        private AccessMode accessMode;
+        private JsonField<InvitationAccessSummary> accessSummary = JsonField.missing();
         private OffsetDateTime createdAt;
         private InvitationDelivery delivery;
         private String email;
@@ -430,6 +469,28 @@ public final class OrganizationInvitation {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code access_mode} property.
+         *
+         * @param accessMode the value
+         * @return this builder
+         */
+        public Builder accessMode(AccessMode accessMode) {
+            this.accessMode = accessMode;
+            return this;
+        }
+
+        /**
+         * The {@code access_summary} property.
+         *
+         * @param accessSummary the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder accessSummary(InvitationAccessSummary accessSummary) {
+            this.accessSummary = JsonField.ofNullable(accessSummary);
+            return this;
+        }
 
         /**
          * The {@code created_at} property.

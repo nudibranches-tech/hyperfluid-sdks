@@ -15,6 +15,7 @@ import cloud.hyperfluid.models.Grant;
 import cloud.hyperfluid.models.Group;
 import cloud.hyperfluid.models.GroupMember;
 import cloud.hyperfluid.models.ListRolesResponseData;
+import cloud.hyperfluid.models.MemberRoleBinding;
 import cloud.hyperfluid.models.OrganizationPolicy;
 import cloud.hyperfluid.models.PermissionCatalogEntry;
 import cloud.hyperfluid.models.ResolvedGrant;
@@ -1151,6 +1152,32 @@ public final class AuthorizationAsync {
             final RequestOptions requestOptions) {
         return sync.exchangeCreateOrganizationUserGrant(
                         organizationId, userId, createGrantRequestBody, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<MemberRoleBinding>> listOrganizationUserRoleBindings(
+            final UUID userId, final UUID organizationId) {
+        return listOrganizationUserRoleBindings(userId, organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<MemberRoleBinding>> listOrganizationUserRoleBindings(
+            final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationUserRoleBindings(userId, organizationId, requestOptions)
                 .sendAsync();
     }
 
@@ -2753,6 +2780,36 @@ public final class AuthorizationAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeCreateOrganizationUserGrant(
                             organizationId, userId, createGrantRequestBody, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<MemberRoleBinding>>>
+                listOrganizationUserRoleBindings(final UUID userId, final UUID organizationId) {
+            return listOrganizationUserRoleBindings(userId, organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<MemberRoleBinding>>>
+                listOrganizationUserRoleBindings(
+                        final UUID userId,
+                        final UUID organizationId,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationUserRoleBindings(
+                            userId, organizationId, requestOptions)
                     .sendRawAsync();
         }
 

@@ -40,7 +40,7 @@ impl CreateInvitation {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 422, 500).
     pub fn create_organization_invitation(
         &self,
         organization_id: uuid::Uuid,

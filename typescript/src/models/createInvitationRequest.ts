@@ -2,13 +2,22 @@
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
+  type InvitationAccessRequest,
+  InvitationAccessRequestSerializer,
+} from "./invitationAccessRequest.js";
+import {
   type InvitationDelivery,
   InvitationDeliverySerializer,
 } from "./invitationDelivery.js";
 
 export interface CreateInvitationRequest {
+  access?: InvitationAccessRequest | null | undefined;
   delivery?: InvitationDelivery | undefined;
   email: string;
+  /**
+   * Deprecated, sent only when `access` is absent: the one organization-wide role of the
+   * previous format, or the default role when empty. With `access` it is a 422.
+   */
   roleId?: string | null | undefined;
 }
 
@@ -17,7 +26,14 @@ export const CreateInvitationRequestSerializer = {
   parse(json: any, path = "$"): CreateInvitationRequest {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["delivery", "email", "role_id"]),
+      ...extraProperties(json, ["access", "delivery", "email", "role_id"]),
+      access:
+        json["access"] != null
+          ? InvitationAccessRequestSerializer.parse(
+              json["access"],
+              decodePath(path, "access")
+            )
+          : json["access"],
       delivery:
         json["delivery"] != null
           ? InvitationDeliverySerializer.parse(
@@ -35,7 +51,11 @@ export const CreateInvitationRequestSerializer = {
 
   serialize(value: CreateInvitationRequest): any {
     return {
-      ...extraProperties(value, ["delivery", "email", "roleId"]),
+      ...extraProperties(value, ["access", "delivery", "email", "roleId"]),
+      access:
+        value.access != null
+          ? InvitationAccessRequestSerializer.serialize(value.access)
+          : value.access,
       delivery:
         value.delivery != null
           ? InvitationDeliverySerializer.serialize(value.delivery)

@@ -37,6 +37,10 @@ import {
   ListRolesResponseDataSerializer,
 } from "../models/listRolesResponseData.js";
 import {
+  type MemberRoleBinding,
+  MemberRoleBindingSerializer,
+} from "../models/memberRoleBinding.js";
+import {
   type OrganizationPolicy,
   OrganizationPolicySerializer,
 } from "../models/organizationPolicy.js";
@@ -737,6 +741,29 @@ export class Authorization {
     request.setStyledPathParam("user_id", userId, "simple", false);
     request.setBody(CreateGrantRequestBodySerializer.serialize(createGrantRequestBody));
     return request.send(this.requestCtx, GrantSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings`. */
+  public listOrganizationUserRoleBindings(
+    userId: string,
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<MemberRoleBinding[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/users/{user_id}/role-bindings"
+    );
+
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          MemberRoleBindingSerializer.parse(item, decodePath(p, i))
+        ),
+      requestOptions
+    );
   }
 
   /** `GET /api/v1/organizations/{organization_id}/users/{user_id}/roles`. */

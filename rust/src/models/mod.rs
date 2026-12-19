@@ -26,6 +26,7 @@ pub mod access_facts;
 pub mod access_inventory_page;
 pub mod access_inventory_sort;
 pub mod access_line;
+pub mod access_mode;
 pub mod access_origin;
 pub mod access_origin_direct_variant;
 pub mod access_origin_invitation_variant;
@@ -60,6 +61,7 @@ pub mod account_overview;
 pub mod account_password;
 pub mod account_session;
 pub mod acknowledge_changelogs_request;
+pub mod acknowledge_code_access_asks_request;
 pub mod acknowledge_direct_access_change_body;
 pub mod acknowledgement;
 pub mod action_parameter;
@@ -183,6 +185,7 @@ pub mod approval_rule_key;
 pub mod approval_rules_response;
 pub mod approval_view;
 pub mod approve_change_request;
+pub mod approve_code_access_ask_request;
 pub mod approver;
 pub mod approver_app_owner_variant;
 pub mod approver_catalog_admins_variant;
@@ -260,8 +263,11 @@ pub mod argocd_unresolved_reason;
 pub mod argocd_version_warning;
 pub mod ask_ai_agent_request;
 pub mod ask_ai_agent_response;
+pub mod asked_permission;
 pub mod assignee;
 pub mod assignee_kind;
+pub mod assignment_scope_view;
+pub mod assignment_view;
 pub mod assistant_answer;
 pub mod assistant_request;
 pub mod assistant_state;
@@ -536,6 +542,8 @@ pub mod classification_stats_response;
 pub mod cli_version_response;
 pub mod clone_iceberg_table_request_body;
 pub mod code_abort_response;
+pub mod code_access_ask;
+pub mod code_access_ask_state_dto;
 pub mod code_always_allowed_dto;
 pub mod code_blocked_destination;
 pub mod code_change;
@@ -579,6 +587,7 @@ pub mod code_session_access_dto;
 pub mod code_session_action_log;
 pub mod code_session_activity_dto;
 pub mod code_session_condition_dto;
+pub mod code_session_environment_dto;
 pub mod code_session_network;
 pub mod code_session_phase_dto;
 pub mod code_session_purpose_dto;
@@ -885,6 +894,7 @@ pub mod delete_preview_downstream;
 pub mod delete_preview_response;
 pub mod delete_warning;
 pub mod delta_op;
+pub mod deny_code_access_ask_request;
 pub mod deployment_event;
 pub mod deployment_place;
 pub mod describe_area;
@@ -1071,6 +1081,7 @@ pub mod feature_ref;
 pub mod feature_request;
 pub mod field;
 pub mod field_kind;
+pub mod file_code_access_ask_request;
 pub mod file_column;
 pub mod file_content;
 pub mod file_diff;
@@ -1157,6 +1168,7 @@ pub mod grant;
 pub mod group;
 pub mod group_member;
 pub mod group_ref;
+pub mod group_view;
 pub mod harbor;
 pub mod harbor_budget_cell;
 pub mod harbor_budget_response;
@@ -1305,13 +1317,21 @@ pub mod investigation_subject_managed_postgresql_variant;
 pub mod investigation_subject_organization_variant;
 pub mod investigation_subject_view;
 pub mod invitation;
+pub mod invitation_access_request;
+pub mod invitation_access_summary;
+pub mod invitation_access_view;
 pub mod invitation_create;
 pub mod invitation_delivery;
 pub mod invitation_email_status;
+pub mod invitation_environment_ref;
 pub mod invitation_identity_provider;
 pub mod invitation_kind;
 pub mod invitation_link;
 pub mod invitation_preview;
+pub mod invitation_role_assignment;
+pub mod invitation_scope;
+pub mod invitation_scope_environments_variant;
+pub mod invitation_scope_organization_variant;
 pub mod issue_s3_key_request;
 pub mod issue_scoped_s3_key_request;
 pub mod issued_invitation;
@@ -1452,6 +1472,12 @@ pub mod mcp_tool_call_log;
 pub mod mcp_tool_call_outcome;
 pub mod medallion_tier;
 pub mod member_add;
+pub mod member_role_binding;
+pub mod member_role_group;
+pub mod member_role_scope;
+pub mod member_role_scope_environment_variant;
+pub mod member_role_scope_organization_variant;
+pub mod member_role_scope_other_variant;
 pub mod member_roles;
 pub mod message_attachment;
 pub mod message_author_kind;
@@ -2066,7 +2092,9 @@ pub mod scm_repository_access;
 pub mod scm_secret_scope;
 pub mod scm_token_verification;
 pub mod scope_budget;
+pub mod scope_kind;
 pub mod scoped_bucket_request;
+pub mod scoped_role_summary;
 pub mod scored_reason;
 pub mod screen;
 pub mod screen_change;
@@ -2250,6 +2278,7 @@ pub mod style_values;
 pub mod style_version;
 pub mod style_version_summary;
 pub mod suggested_fix;
+pub mod summary_role;
 pub mod support_ticket_event_response;
 pub mod support_ticket_message_response;
 pub mod support_ticket_response;
@@ -2434,6 +2463,7 @@ pub mod update_trino_pipeline_request;
 pub mod update_user_pool_client_request;
 pub mod update_workstation_skill_registries_request;
 pub mod update_workstation_template_request;
+pub mod updated_invitation_access;
 pub mod upgrade_edit;
 pub mod upgrade_target;
 pub mod upload_managed_postgresql_import_response;
@@ -2600,7 +2630,7 @@ pub use self::{
     access_check_result::AccessCheckResult, access_entry::AccessEntry,
     access_explanation::AccessExplanation, access_facts::AccessFacts,
     access_inventory_page::AccessInventoryPage, access_inventory_sort::AccessInventorySort,
-    access_line::AccessLine, access_origin::AccessOrigin,
+    access_line::AccessLine, access_mode::AccessMode, access_origin::AccessOrigin,
     access_origin_direct_variant::AccessOriginDirectVariant,
     access_origin_invitation_variant::AccessOriginInvitationVariant,
     access_origin_request_variant::AccessOriginRequestVariant,
@@ -2630,6 +2660,7 @@ pub use self::{
     account_credential::AccountCredential, account_identity_provider::AccountIdentityProvider,
     account_overview::AccountOverview, account_password::AccountPassword,
     account_session::AccountSession, acknowledge_changelogs_request::AcknowledgeChangelogsRequest,
+    acknowledge_code_access_asks_request::AcknowledgeCodeAccessAsksRequest,
     acknowledge_direct_access_change_body::AcknowledgeDirectAccessChangeBody,
     acknowledgement::Acknowledgement, action_parameter::ActionParameter,
     action_result::ActionResult, action_type::ActionType, activity_change::ActivityChange,
@@ -2709,7 +2740,8 @@ pub use self::{
     approval_rule_changed_log::ApprovalRuleChangedLog,
     approval_rule_history_entry::ApprovalRuleHistoryEntry, approval_rule_key::ApprovalRuleKey,
     approval_rules_response::ApprovalRulesResponse, approval_view::ApprovalView,
-    approve_change_request::ApproveChangeRequest, approver::Approver,
+    approve_change_request::ApproveChangeRequest,
+    approve_code_access_ask_request::ApproveCodeAccessAskRequest, approver::Approver,
     approver_app_owner_variant::ApproverAppOwnerVariant,
     approver_catalog_admins_variant::ApproverCatalogAdminsVariant, approver_group::ApproverGroup,
     approver_group_variant::ApproverGroupVariant, arch_database::ArchDatabase,
@@ -2760,10 +2792,12 @@ pub use self::{
     argocd_sync_requested_log::ArgocdSyncRequestedLog, argocd_sync_status::ArgocdSyncStatus,
     argocd_unresolved_reason::ArgocdUnresolvedReason, argocd_version_warning::ArgocdVersionWarning,
     ask_ai_agent_request::AskAiAgentRequest, ask_ai_agent_response::AskAiAgentResponse,
-    assignee::Assignee, assignee_kind::AssigneeKind, assistant_answer::AssistantAnswer,
-    assistant_request::AssistantRequest, assistant_state::AssistantState,
-    assistant_state_kind::AssistantStateKind, atlas_article::AtlasArticle,
-    atlas_article_summary::AtlasArticleSummary, atlas_assistant_request::AtlasAssistantRequest,
+    asked_permission::AskedPermission, assignee::Assignee, assignee_kind::AssigneeKind,
+    assignment_scope_view::AssignmentScopeView, assignment_view::AssignmentView,
+    assistant_answer::AssistantAnswer, assistant_request::AssistantRequest,
+    assistant_state::AssistantState, assistant_state_kind::AssistantStateKind,
+    atlas_article::AtlasArticle, atlas_article_summary::AtlasArticleSummary,
+    atlas_assistant_request::AtlasAssistantRequest,
     atlas_assistant_response::AtlasAssistantResponse, atlas_assistant_source::AtlasAssistantSource,
     atlas_assistant_status::AtlasAssistantStatus, atlas_entry::AtlasEntry,
     atlas_entry_kind::AtlasEntryKind, atlas_localized_text::AtlasLocalizedText,
@@ -2957,7 +2991,9 @@ pub use self::{
     classification_stats_response::ClassificationStatsResponse,
     cli_version_response::CliVersionResponse,
     clone_iceberg_table_request_body::CloneIcebergTableRequestBody,
-    code_abort_response::CodeAbortResponse, code_always_allowed_dto::CodeAlwaysAllowedDto,
+    code_abort_response::CodeAbortResponse, code_access_ask::CodeAccessAsk,
+    code_access_ask_state_dto::CodeAccessAskStateDto,
+    code_always_allowed_dto::CodeAlwaysAllowedDto,
     code_blocked_destination::CodeBlockedDestination, code_change::CodeChange,
     code_changed_file::CodeChangedFile, code_changes::CodeChanges,
     code_command_kind::CodeCommandKind, code_commit::CodeCommit, code_compare::CodeCompare,
@@ -2981,18 +3017,19 @@ pub use self::{
     code_send_message_response::CodeSendMessageResponse,
     code_session_access_dto::CodeSessionAccessDto, code_session_action_log::CodeSessionActionLog,
     code_session_activity_dto::CodeSessionActivityDto,
-    code_session_condition_dto::CodeSessionConditionDto, code_session_network::CodeSessionNetwork,
-    code_session_phase_dto::CodeSessionPhaseDto, code_session_purpose_dto::CodeSessionPurposeDto,
-    code_session_resources::CodeSessionResources, code_session_response::CodeSessionResponse,
-    code_session_scope::CodeSessionScope, code_session_summary::CodeSessionSummary,
-    code_setup_dto::CodeSetupDto, code_setup_state_dto::CodeSetupStateDto,
-    code_slash_command::CodeSlashCommand, code_title_source_dto::CodeTitleSourceDto,
-    code_tree::CodeTree, code_tree_file::CodeTreeFile, code_unreadable::CodeUnreadable,
-    code_unregistered_dto::CodeUnregisteredDto, code_unregistered_state::CodeUnregisteredState,
-    code_variable_dto::CodeVariableDto, code_visibility_dto::CodeVisibilityDto,
-    collector_state::CollectorState, collector_status::CollectorStatus,
-    comment_request::CommentRequest, commit_range::CommitRange, commit_request::CommitRequest,
-    commit_response::CommitResponse, comparator::Comparator,
+    code_session_condition_dto::CodeSessionConditionDto,
+    code_session_environment_dto::CodeSessionEnvironmentDto,
+    code_session_network::CodeSessionNetwork, code_session_phase_dto::CodeSessionPhaseDto,
+    code_session_purpose_dto::CodeSessionPurposeDto, code_session_resources::CodeSessionResources,
+    code_session_response::CodeSessionResponse, code_session_scope::CodeSessionScope,
+    code_session_summary::CodeSessionSummary, code_setup_dto::CodeSetupDto,
+    code_setup_state_dto::CodeSetupStateDto, code_slash_command::CodeSlashCommand,
+    code_title_source_dto::CodeTitleSourceDto, code_tree::CodeTree, code_tree_file::CodeTreeFile,
+    code_unreadable::CodeUnreadable, code_unregistered_dto::CodeUnregisteredDto,
+    code_unregistered_state::CodeUnregisteredState, code_variable_dto::CodeVariableDto,
+    code_visibility_dto::CodeVisibilityDto, collector_state::CollectorState,
+    collector_status::CollectorStatus, comment_request::CommentRequest, commit_range::CommitRange,
+    commit_request::CommitRequest, commit_response::CommitResponse, comparator::Comparator,
     complete_managed_postgresql_import_upload_request_body::CompleteManagedPostgresqlImportUploadRequestBody,
     complete_multipart_upload_request::CompleteMultipartUploadRequest,
     completed_part_info::CompletedPartInfo, component_origin::ComponentOrigin,
@@ -3208,7 +3245,8 @@ pub use self::{
     delete_directory_response::DeleteDirectoryResponse, delete_prefix_result::DeletePrefixResult,
     delete_preview_downstream::DeletePreviewDownstream,
     delete_preview_response::DeletePreviewResponse, delete_warning::DeleteWarning,
-    delta_op::DeltaOp, deployment_event::DeploymentEvent, deployment_place::DeploymentPlace,
+    delta_op::DeltaOp, deny_code_access_ask_request::DenyCodeAccessAskRequest,
+    deployment_event::DeploymentEvent, deployment_place::DeploymentPlace,
     describe_area::DescribeArea, describe_counts::DescribeCounts, describe_origin::DescribeOrigin,
     describe_proposal::DescribeProposal,
     describe_proposal_interface_variant::DescribeProposalInterfaceVariant,
@@ -3311,7 +3349,8 @@ pub use self::{
     faker_schema_overview::FakerSchemaOverview, faker_table_field_options::FakerTableFieldOptions,
     faker_table_fields::FakerTableFields, faker_table_overview::FakerTableOverview,
     faker_table_template::FakerTableTemplate, feature_ref::FeatureRef,
-    feature_request::FeatureRequest, field::Field, field_kind::FieldKind, file_column::FileColumn,
+    feature_request::FeatureRequest, field::Field, field_kind::FieldKind,
+    file_code_access_ask_request::FileCodeAccessAskRequest, file_column::FileColumn,
     file_content::FileContent, file_diff::FileDiff, file_import_result::FileImportResult,
     file_mount_input::FileMountInput, file_mount_response::FileMountResponse,
     file_mount_source_input::FileMountSourceInput,
@@ -3364,7 +3403,7 @@ pub use self::{
     gpu_availability_response::GpuAvailabilityResponse, gpu_consumer_view::GpuConsumerView,
     gpu_fleet_summary::GpuFleetSummary, gpu_node_view::GpuNodeView,
     gpu_resources_response::GpuResourcesResponse, grant::Grant, group::Group,
-    group_member::GroupMember, group_ref::GroupRef, harbor::Harbor,
+    group_member::GroupMember, group_ref::GroupRef, group_view::GroupView, harbor::Harbor,
     harbor_budget_cell::HarborBudgetCell, harbor_budget_response::HarborBudgetResponse,
     harbor_budget_view::HarborBudgetView, harbor_budgets_response::HarborBudgetsResponse,
     harbor_network_isolation_response::HarborNetworkIsolationResponse,
@@ -3461,10 +3500,16 @@ pub use self::{
     investigation_subject_managed_postgresql_variant::InvestigationSubjectManagedPostgresqlVariant,
     investigation_subject_organization_variant::InvestigationSubjectOrganizationVariant,
     investigation_subject_view::InvestigationSubjectView, invitation::Invitation,
-    invitation_create::InvitationCreate, invitation_delivery::InvitationDelivery,
-    invitation_email_status::InvitationEmailStatus,
+    invitation_access_request::InvitationAccessRequest,
+    invitation_access_summary::InvitationAccessSummary,
+    invitation_access_view::InvitationAccessView, invitation_create::InvitationCreate,
+    invitation_delivery::InvitationDelivery, invitation_email_status::InvitationEmailStatus,
+    invitation_environment_ref::InvitationEnvironmentRef,
     invitation_identity_provider::InvitationIdentityProvider, invitation_kind::InvitationKind,
     invitation_link::InvitationLink, invitation_preview::InvitationPreview,
+    invitation_role_assignment::InvitationRoleAssignment, invitation_scope::InvitationScope,
+    invitation_scope_environments_variant::InvitationScopeEnvironmentsVariant,
+    invitation_scope_organization_variant::InvitationScopeOrganizationVariant,
     issue_s3_key_request::IssueS3KeyRequest, issue_scoped_s3_key_request::IssueScopedS3KeyRequest,
     issued_invitation::IssuedInvitation, issued_s3_key::IssuedS3Key,
     issued_scoped_s3_key::IssuedScopedS3Key, item_counts::ItemCounts, item_delta::ItemDelta,
@@ -3556,9 +3601,13 @@ pub use self::{
     matrix_channel_dto::MatrixChannelDto, matrix_preset_dto::MatrixPresetDto,
     matrix_unencrypted_rooms_dto::MatrixUnencryptedRoomsDto, mcp_tool_call_log::McpToolCallLog,
     mcp_tool_call_outcome::McpToolCallOutcome, medallion_tier::MedallionTier,
-    member_add::MemberAdd, member_roles::MemberRoles, message_attachment::MessageAttachment,
-    message_author_kind::MessageAuthorKind, message_part::MessagePart,
-    message_part_file_variant::MessagePartFileVariant,
+    member_add::MemberAdd, member_role_binding::MemberRoleBinding,
+    member_role_group::MemberRoleGroup, member_role_scope::MemberRoleScope,
+    member_role_scope_environment_variant::MemberRoleScopeEnvironmentVariant,
+    member_role_scope_organization_variant::MemberRoleScopeOrganizationVariant,
+    member_role_scope_other_variant::MemberRoleScopeOtherVariant, member_roles::MemberRoles,
+    message_attachment::MessageAttachment, message_author_kind::MessageAuthorKind,
+    message_part::MessagePart, message_part_file_variant::MessagePartFileVariant,
     message_part_patch_variant::MessagePartPatchVariant,
     message_part_reasoning_variant::MessagePartReasoningVariant,
     message_part_text_variant::MessagePartTextVariant,
@@ -3911,13 +3960,13 @@ pub use self::{
     scm_pod_check::ScmPodCheck, scm_pod_repo_check::ScmPodRepoCheck, scm_pod_state::ScmPodState,
     scm_repo_access::ScmRepoAccess, scm_repository::ScmRepository,
     scm_repository_access::ScmRepositoryAccess, scm_secret_scope::ScmSecretScope,
-    scm_token_verification::ScmTokenVerification, scope_budget::ScopeBudget,
-    scoped_bucket_request::ScopedBucketRequest, scored_reason::ScoredReason, screen::Screen,
-    screen_change::ScreenChange, screen_state::ScreenState, screen_test::ScreenTest,
-    search_mode::SearchMode, secret_environment::SecretEnvironment,
-    secret_manager_ref::SecretManagerRef, secret_manager_type::SecretManagerType,
-    secret_metadata_response::SecretMetadataResponse, secret_origin::SecretOrigin,
-    secret_ref::SecretRef, secret_ref_input::SecretRefInput,
+    scm_token_verification::ScmTokenVerification, scope_budget::ScopeBudget, scope_kind::ScopeKind,
+    scoped_bucket_request::ScopedBucketRequest, scoped_role_summary::ScopedRoleSummary,
+    scored_reason::ScoredReason, screen::Screen, screen_change::ScreenChange,
+    screen_state::ScreenState, screen_test::ScreenTest, search_mode::SearchMode,
+    secret_environment::SecretEnvironment, secret_manager_ref::SecretManagerRef,
+    secret_manager_type::SecretManagerType, secret_metadata_response::SecretMetadataResponse,
+    secret_origin::SecretOrigin, secret_ref::SecretRef, secret_ref_input::SecretRefInput,
     secret_ref_spec_response::SecretRefSpecResponse, secret_scope::SecretScope,
     secret_sort::SecretSort, secret_type::SecretType, secret_value::SecretValue,
     secret_value_json_variant::SecretValueJsonVariant,
@@ -4015,7 +4064,8 @@ pub use self::{
     style_history_entry::StyleHistoryEntry, style_import::StyleImport,
     style_logo_view::StyleLogoView, style_token::StyleToken, style_values::StyleValues,
     style_version::StyleVersion, style_version_summary::StyleVersionSummary,
-    suggested_fix::SuggestedFix, support_ticket_event_response::SupportTicketEventResponse,
+    suggested_fix::SuggestedFix, summary_role::SummaryRole,
+    support_ticket_event_response::SupportTicketEventResponse,
     support_ticket_message_response::SupportTicketMessageResponse,
     support_ticket_response::SupportTicketResponse,
     sync_image_source_request::SyncImageSourceRequest,
@@ -4154,7 +4204,8 @@ pub use self::{
     update_user_pool_client_request::UpdateUserPoolClientRequest,
     update_workstation_skill_registries_request::UpdateWorkstationSkillRegistriesRequest,
     update_workstation_template_request::UpdateWorkstationTemplateRequest,
-    upgrade_edit::UpgradeEdit, upgrade_target::UpgradeTarget,
+    updated_invitation_access::UpdatedInvitationAccess, upgrade_edit::UpgradeEdit,
+    upgrade_target::UpgradeTarget,
     upload_managed_postgresql_import_response::UploadManagedPostgresqlImportResponse,
     upsert_code_profile_request::UpsertCodeProfileRequest,
     upsert_optimize_config_request::UpsertOptimizeConfigRequest, usage_source::UsageSource,

@@ -19,9 +19,14 @@ type HarborsListDataDocksOptions struct {
 // HarborsListOptions carries the optional query and header parameters of
 // [Harbors.List]. Leave a field nil to omit it.
 type HarborsListOptions struct {
+	// Exact name.
 	Name *string
 
+	// Exact slug.
 	Slug *string
+
+	// A substring of the name or the slug, case-insensitive. Combines with the exact filters.
+	Q *string
 
 	Limit *int64
 
@@ -105,6 +110,9 @@ func (a *Harbors) List(ctx context.Context, organizationID uuid.UUID, options *H
 	}
 	if options != nil && options.Slug != nil {
 		req.SetQueryParam("slug", *options.Slug)
+	}
+	if options != nil && options.Q != nil {
+		req.SetQueryParam("q", *options.Q)
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))

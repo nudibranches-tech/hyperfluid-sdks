@@ -24,6 +24,10 @@ public sealed partial record CodeSessionResponse
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
 
+    /// <summary>The <c>environment</c> property.</summary>
+    [JsonPropertyName("environment")]
+    public CodeSessionEnvironmentDto? Environment { get; init; }
+
     /// <summary>
     /// When the organization's retention rule deletes the session if nothing
     /// happens in it; absent when sessions are kept.
@@ -171,6 +175,7 @@ public sealed partial record CodeSessionResponse
         && global::Hyperfluid.Equality.Equal(Access, other.Access)
         && global::Hyperfluid.Equality.Equal(Activity, other.Activity)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Environment, other.Environment)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(ForkedFrom, other.ForkedFrom)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -204,6 +209,7 @@ public sealed partial record CodeSessionResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Access));
         hash.Add(global::Hyperfluid.Equality.Hash(Activity));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Environment));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(ForkedFrom));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

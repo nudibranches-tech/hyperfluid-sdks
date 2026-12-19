@@ -1,8 +1,19 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type InvitationAccessSummary,
+  InvitationAccessSummarySerializer,
+} from "./invitationAccessSummary.js";
 
 export interface InvitationPreview {
+  accessSummary?: InvitationAccessSummary | null | undefined;
   email: string;
   expiresAt: Date;
   inviterName: string;
@@ -19,6 +30,7 @@ export const InvitationPreviewSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "access_summary",
         "email",
         "expires_at",
         "inviter_name",
@@ -28,6 +40,13 @@ export const InvitationPreviewSerializer = {
         "organization_name",
         "organization_slug",
       ]),
+      accessSummary:
+        json["access_summary"] != null
+          ? InvitationAccessSummarySerializer.parse(
+              json["access_summary"],
+              decodePath(path, "access_summary")
+            )
+          : json["access_summary"],
       email: decodeString(json["email"], path, "email"),
       expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
       inviterName: decodeString(json["inviter_name"], path, "inviter_name"),
@@ -50,6 +69,7 @@ export const InvitationPreviewSerializer = {
   serialize(value: InvitationPreview): any {
     return {
       ...extraProperties(value, [
+        "accessSummary",
         "email",
         "expiresAt",
         "inviterName",
@@ -59,6 +79,10 @@ export const InvitationPreviewSerializer = {
         "organizationName",
         "organizationSlug",
       ]),
+      access_summary:
+        value.accessSummary != null
+          ? InvitationAccessSummarySerializer.serialize(value.accessSummary)
+          : value.accessSummary,
       email: value.email,
       expires_at: value.expiresAt,
       inviter_name: value.inviterName,

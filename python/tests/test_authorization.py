@@ -476,6 +476,24 @@ class AuthorizationTest(unittest.TestCase):
             ],
         )
 
+    def test_list_organization_user_role_bindings(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '[{"role_id":"00000000-0000-0000-0000-000000000000","role_is_system":true,"role_name":"sample","scope":{"type":"organization"},"source":"sample"}]',
+        )
+        call(
+            client.authorization.list_organization_user_role_bindings,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/role-bindings"
+            ],
+        )
+
     def test_list_organization_user_roles(self) -> None:
         client, requests = mock(
             200,

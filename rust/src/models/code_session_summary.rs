@@ -2,9 +2,11 @@
 use super::{
     code_owner_dto::CodeOwnerDto, code_permission_mode_dto::CodePermissionModeDto,
     code_repository_dto::CodeRepositoryDto, code_session_access_dto::CodeSessionAccessDto,
-    code_session_activity_dto::CodeSessionActivityDto, code_session_phase_dto::CodeSessionPhaseDto,
-    code_session_purpose_dto::CodeSessionPurposeDto, code_title_source_dto::CodeTitleSourceDto,
-    code_unregistered_dto::CodeUnregisteredDto, code_visibility_dto::CodeVisibilityDto,
+    code_session_activity_dto::CodeSessionActivityDto,
+    code_session_environment_dto::CodeSessionEnvironmentDto,
+    code_session_phase_dto::CodeSessionPhaseDto, code_session_purpose_dto::CodeSessionPurposeDto,
+    code_title_source_dto::CodeTitleSourceDto, code_unregistered_dto::CodeUnregisteredDto,
+    code_visibility_dto::CodeVisibilityDto,
 };
 
 /// One row of the sessions rail.
@@ -16,6 +18,8 @@ pub struct CodeSessionSummary {
     pub activity: Option<CodeSessionActivityDto>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
+
+    pub environment: Option<CodeSessionEnvironmentDto>,
 
     /// When the organization's retention rule deletes the session if nothing
     /// happens in it; absent when sessions are kept.
@@ -97,6 +101,7 @@ impl CodeSessionSummary {
             access,
             activity: None,
             created_at,
+            environment: None,
             expires_at: None,
             forked_from: None,
             id,
@@ -126,47 +131,49 @@ impl crate::models::codec::Decode for CodeSessionSummary {
         let field_0 = fields.required("access")?;
         let field_1 = fields.optional("activity")?;
         let field_2 = fields.required("created_at")?;
-        let field_3 = fields.optional("expires_at")?;
-        let field_4 = fields.optional("forked_from")?;
-        let field_5 = fields.required("id")?;
-        let field_6 = fields.required("is_owner")?;
-        let field_7 = fields.required("last_activity_at")?;
-        let field_8 = fields.required("name")?;
-        let field_9 = fields.required("owner")?;
-        let field_10 = fields.required("permission_mode")?;
-        let field_11 = fields.required("phase")?;
-        let field_12 = fields.optional("profile")?;
-        let field_13 = fields.required("purpose")?;
-        let field_14 = fields.required("repositories")?;
-        let field_15 = fields.required("suspended")?;
-        let field_16 = fields.optional("suspended_reason")?;
-        let field_17 = fields.required("title")?;
-        let field_18 = fields.required("title_source")?;
-        let field_19 = fields.optional("unregistered")?;
-        let field_20 = fields.required("visibility")?;
+        let field_3 = fields.optional("environment")?;
+        let field_4 = fields.optional("expires_at")?;
+        let field_5 = fields.optional("forked_from")?;
+        let field_6 = fields.required("id")?;
+        let field_7 = fields.required("is_owner")?;
+        let field_8 = fields.required("last_activity_at")?;
+        let field_9 = fields.required("name")?;
+        let field_10 = fields.required("owner")?;
+        let field_11 = fields.required("permission_mode")?;
+        let field_12 = fields.required("phase")?;
+        let field_13 = fields.optional("profile")?;
+        let field_14 = fields.required("purpose")?;
+        let field_15 = fields.required("repositories")?;
+        let field_16 = fields.required("suspended")?;
+        let field_17 = fields.optional("suspended_reason")?;
+        let field_18 = fields.required("title")?;
+        let field_19 = fields.required("title_source")?;
+        let field_20 = fields.optional("unregistered")?;
+        let field_21 = fields.required("visibility")?;
         let rest = fields.rest()?;
         Ok(Self {
             access: field_0,
             activity: field_1,
             created_at: field_2,
-            expires_at: field_3,
-            forked_from: field_4,
-            id: field_5,
-            is_owner: field_6,
-            last_activity_at: field_7,
-            name: field_8,
-            owner: field_9,
-            permission_mode: field_10,
-            phase: field_11,
-            profile: field_12,
-            purpose: field_13,
-            repositories: field_14,
-            suspended: field_15,
-            suspended_reason: field_16,
-            title: field_17,
-            title_source: field_18,
-            unregistered: field_19,
-            visibility: field_20,
+            environment: field_3,
+            expires_at: field_4,
+            forked_from: field_5,
+            id: field_6,
+            is_owner: field_7,
+            last_activity_at: field_8,
+            name: field_9,
+            owner: field_10,
+            permission_mode: field_11,
+            phase: field_12,
+            profile: field_13,
+            purpose: field_14,
+            repositories: field_15,
+            suspended: field_16,
+            suspended_reason: field_17,
+            title: field_18,
+            title_source: field_19,
+            unregistered: field_20,
+            visibility: field_21,
             extra: rest,
         })
     }
@@ -180,6 +187,7 @@ impl crate::models::codec::Encode for CodeSessionSummary {
         out.put("access", &self.access)?;
         crate::models::codec::put_some(out, "activity", &self.activity)?;
         out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "environment", &self.environment)?;
         crate::models::codec::put_some(out, "expires_at", &self.expires_at)?;
         crate::models::codec::put_some(out, "forked_from", &self.forked_from)?;
         out.put("id", &self.id)?;

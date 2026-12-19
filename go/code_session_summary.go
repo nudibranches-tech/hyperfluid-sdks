@@ -20,6 +20,8 @@ type CodeSessionSummary struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
+	Environment *CodeSessionEnvironmentDto `json:"environment,omitempty"`
+
 	// When the organization's retention rule deletes the session if nothing
 	// happens in it; absent when sessions are kept.
 	// RFC 3339 timestamp.
@@ -89,7 +91,7 @@ func (v *CodeSessionSummary) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "access", "activity", "created_at", "expires_at", "forked_from", "id", "is_owner", "last_activity_at", "name", "owner", "permission_mode", "phase", "profile", "purpose", "repositories", "suspended", "suspended_reason", "title", "title_source", "unregistered", "visibility")
+	v.ExtraFields = extraFields(fields, "access", "activity", "created_at", "environment", "expires_at", "forked_from", "id", "is_owner", "last_activity_at", "name", "owner", "permission_mode", "phase", "profile", "purpose", "repositories", "suspended", "suspended_reason", "title", "title_source", "unregistered", "visibility")
 	return nil
 }
 

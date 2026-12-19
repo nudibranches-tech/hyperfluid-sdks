@@ -434,6 +434,21 @@ public interface IAuthorizationApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings</c>.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<List<MemberRoleBinding>> ListOrganizationUserRoleBindingsAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/users/{user_id}/roles</c>.</summary>
     /// <param name="userId">The <c>user_id</c> path parameter.</param>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -986,6 +1001,18 @@ public interface IAuthorizationApiWithRawResponse
         Guid organizationId,
         Guid userId,
         CreateGrantRequestBody createGrantRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.ListOrganizationUserRoleBindingsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<List<MemberRoleBinding>>> ListOrganizationUserRoleBindingsAsync(
+        Guid userId,
+        Guid organizationId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -1597,6 +1624,20 @@ public sealed partial class AuthorizationApi : IAuthorizationApi
                 requestOptions,
                 cancellationToken
             )
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<List<MemberRoleBinding>> ListOrganizationUserRoleBindingsAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationUserRoleBindingsAsync(userId, organizationId, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -2886,6 +2927,47 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.Grant,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<List<MemberRoleBinding>>> ListOrganizationUserRoleBindingsAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var userIdSegment = ApiRequest.EncodePathParam(
+            "user_id",
+            userId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/users/{userIdSegment}/role-bindings",
+            "authorization.list_organization_user_role_bindings"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.JsonListMemberRoleBinding,
             requestOptions,
             cancellationToken
         );

@@ -198,6 +198,7 @@ class AsyncHarbors(ApiBaseAsync):
         *,
         name: str | None = None,
         slug: str | None = None,
+        q: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -207,7 +208,11 @@ class AsyncHarbors(ApiBaseAsync):
         max_retries: int | None = None,
     ) -> builtins.list[Harbor]:
         """Lists the harbors the caller may read: all of them with an org-wide
-        `harbor:read`, otherwise only those a harbor-scoped grant reaches."""
+        `harbor:read`, otherwise only those a harbor-scoped grant reaches.
+
+        :param name: Exact name.
+        :param slug: Exact slug.
+        :param q: A substring of the name or the slug, case-insensitive. Combines with the exact filters."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -221,6 +226,7 @@ class AsyncHarbors(ApiBaseAsync):
                     {
                         "name": name,
                         "slug": slug,
+                        "q": q,
                         "limit": limit,
                         "offset": offset,
                     },
@@ -599,6 +605,7 @@ class Harbors(ApiBaseSync):
         *,
         name: str | None = None,
         slug: str | None = None,
+        q: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -608,7 +615,11 @@ class Harbors(ApiBaseSync):
         max_retries: int | None = None,
     ) -> builtins.list[Harbor]:
         """Lists the harbors the caller may read: all of them with an org-wide
-        `harbor:read`, otherwise only those a harbor-scoped grant reaches."""
+        `harbor:read`, otherwise only those a harbor-scoped grant reaches.
+
+        :param name: Exact name.
+        :param slug: Exact slug.
+        :param q: A substring of the name or the slug, case-insensitive. Combines with the exact filters."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -622,6 +633,7 @@ class Harbors(ApiBaseSync):
                     {
                         "name": name,
                         "slug": slug,
+                        "q": q,
                         "limit": limit,
                         "offset": offset,
                     },

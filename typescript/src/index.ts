@@ -69,6 +69,7 @@ import { FakerGetTables } from "./api/fakerGetTables.js";
 import { FakerUpdateTable } from "./api/fakerUpdateTable.js";
 import { ForgejoRunners } from "./api/forgejoRunners.js";
 import { GetDataContainer } from "./api/getDataContainer.js";
+import { GetInvitationAccess } from "./api/getInvitationAccess.js";
 import { GetInvitationPreview } from "./api/getInvitationPreview.js";
 import { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
 import { GetSignupPageSettings } from "./api/getSignupPageSettings.js";
@@ -152,6 +153,7 @@ import { TerraformRegistry } from "./api/terraformRegistry.js";
 import { TokenUsage } from "./api/tokenUsage.js";
 import { TrinoConnectors } from "./api/trinoConnectors.js";
 import { UnifiedCatalog } from "./api/unifiedCatalog.js";
+import { UpdateInvitationAccess } from "./api/updateInvitationAccess.js";
 import { UserAttributes } from "./api/userAttributes.js";
 import { UserPools } from "./api/userPools.js";
 import { VerifySignupRequest } from "./api/verifySignupRequest.js";
@@ -310,9 +312,11 @@ export { Code } from "./api/code.js";
 export { CodeProfiles } from "./api/codeProfiles.js";
 export type { CodeProfilesListOptions } from "./api/codeProfiles.js";
 export { CodeSessions } from "./api/codeSessions.js";
-export type { CodeSessionsListOptions } from "./api/codeSessions.js";
+export type { CodeSessionsCodeListOrganizationSessionsOptions } from "./api/codeSessions.js";
+export type { CodeSessionsCodeListSessionsOptions } from "./api/codeSessions.js";
 export type { CodeSessionsListChangesOptions } from "./api/codeSessions.js";
 export type { CodeSessionsRetrieveNetworkOptions } from "./api/codeSessions.js";
+export { CodeSessionsAccessAsks } from "./api/codeSessionsAccessAsks.js";
 export { CodeSessionsByName } from "./api/codeSessionsByName.js";
 export { CodeSessionsFiles } from "./api/codeSessionsFiles.js";
 export type { CodeSessionsFilesRetrieveOptions } from "./api/codeSessionsFiles.js";
@@ -416,6 +420,7 @@ export { FakerGetTables } from "./api/fakerGetTables.js";
 export { FakerUpdateTable } from "./api/fakerUpdateTable.js";
 export { ForgejoRunners } from "./api/forgejoRunners.js";
 export { GetDataContainer } from "./api/getDataContainer.js";
+export { GetInvitationAccess } from "./api/getInvitationAccess.js";
 export { GetInvitationPreview } from "./api/getInvitationPreview.js";
 export { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
 export { GetSignupPageSettings } from "./api/getSignupPageSettings.js";
@@ -665,6 +670,7 @@ export type { TokenUsageTimeseriesListByPrincipalOptions } from "./api/tokenUsag
 export { TrinoConnectors } from "./api/trinoConnectors.js";
 export { UnifiedCatalog } from "./api/unifiedCatalog.js";
 export type { UnifiedCatalogRetrieveOptions } from "./api/unifiedCatalog.js";
+export { UpdateInvitationAccess } from "./api/updateInvitationAccess.js";
 export { UserAttributes } from "./api/userAttributes.js";
 export { UserPools } from "./api/userPools.js";
 export type { UserPoolsListActivityOptions } from "./api/userPools.js";
@@ -920,6 +926,7 @@ export class Hyperfluid {
   private _fakerUpdateTable?: FakerUpdateTable;
   private _forgejoRunners?: ForgejoRunners;
   private _getDataContainer?: GetDataContainer;
+  private _getInvitationAccess?: GetInvitationAccess;
   private _getInvitationPreview?: GetInvitationPreview;
   private _getSignupPageCopy?: GetSignupPageCopy;
   private _getSignupPageSettings?: GetSignupPageSettings;
@@ -1003,6 +1010,7 @@ export class Hyperfluid {
   private _tokenUsage?: TokenUsage;
   private _trinoConnectors?: TrinoConnectors;
   private _unifiedCatalog?: UnifiedCatalog;
+  private _updateInvitationAccess?: UpdateInvitationAccess;
   private _userAttributes?: UserAttributes;
   private _userPools?: UserPools;
   private _verifySignupRequest?: VerifySignupRequest;
@@ -1466,6 +1474,12 @@ export class Hyperfluid {
   public get getDataContainer(): GetDataContainer {
     this._getDataContainer ??= new GetDataContainer(this.requestCtx);
     return this._getDataContainer;
+  }
+
+  /** The get invitation access API. */
+  public get getInvitationAccess(): GetInvitationAccess {
+    this._getInvitationAccess ??= new GetInvitationAccess(this.requestCtx);
+    return this._getInvitationAccess;
   }
 
   /** The get invitation preview API. */
@@ -1978,6 +1992,12 @@ export class Hyperfluid {
   public get unifiedCatalog(): UnifiedCatalog {
     this._unifiedCatalog ??= new UnifiedCatalog(this.requestCtx);
     return this._unifiedCatalog;
+  }
+
+  /** The update invitation access API. */
+  public get updateInvitationAccess(): UpdateInvitationAccess {
+    this._updateInvitationAccess ??= new UpdateInvitationAccess(this.requestCtx);
+    return this._updateInvitationAccess;
   }
 
   /** The user attributes API. */

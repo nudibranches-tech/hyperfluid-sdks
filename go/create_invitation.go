@@ -23,6 +23,7 @@ func (a *CreateInvitation) CreateOrganizationInvitation(ctx context.Context, org
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createInvitationRequest)

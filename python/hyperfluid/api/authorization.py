@@ -25,6 +25,7 @@ from ..models import (
     Group,
     GroupMember,
     ListRolesResponseData,
+    MemberRoleBinding,
     OrganizationPolicy,
     PermissionCatalogEntry,
     ResolvedGrant,
@@ -1207,6 +1208,40 @@ class AsyncAuthorization(ApiBaseAsync):
         )
         return decode_response(response, Grant)
 
+    async def list_organization_user_role_bindings(
+        self,
+        user_id: UUID,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[MemberRoleBinding]:
+        """`GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/role-bindings",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[MemberRoleBinding])
+
     async def list_organization_user_roles(
         self,
         user_id: UUID,
@@ -1777,6 +1812,9 @@ class AsyncAuthorizationWithRawResponse:
         )
         self.create_organization_user_grant = async_to_raw_response_wrapper(
             resource.create_organization_user_grant
+        )
+        self.list_organization_user_role_bindings = async_to_raw_response_wrapper(
+            resource.list_organization_user_role_bindings
         )
         self.list_organization_user_roles = async_to_raw_response_wrapper(
             resource.list_organization_user_roles
@@ -2963,6 +3001,40 @@ class Authorization(ApiBaseSync):
         )
         return decode_response(response, Grant)
 
+    def list_organization_user_role_bindings(
+        self,
+        user_id: UUID,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[MemberRoleBinding]:
+        """`GET /api/v1/organizations/{organization_id}/users/{user_id}/role-bindings`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/role-bindings",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[MemberRoleBinding])
+
     def list_organization_user_roles(
         self,
         user_id: UUID,
@@ -3529,6 +3601,9 @@ class AuthorizationWithRawResponse:
         )
         self.create_organization_user_grant = to_raw_response_wrapper(
             resource.create_organization_user_grant
+        )
+        self.list_organization_user_role_bindings = to_raw_response_wrapper(
+            resource.list_organization_user_role_bindings
         )
         self.list_organization_user_roles = to_raw_response_wrapper(
             resource.list_organization_user_roles

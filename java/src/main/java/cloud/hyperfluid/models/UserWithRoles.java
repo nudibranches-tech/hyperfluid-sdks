@@ -28,15 +28,27 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UserWithRoles {
+    @JsonProperty("group_count")
+    private Integer groupCount;
+
+    @JsonProperty("group_names")
+    private List<String> groupNames;
+
     @JsonProperty("roles")
     private List<Role> roles;
+
+    @JsonProperty("scoped_roles")
+    private List<ScopedRoleSummary> scopedRoles;
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UserWithRoles() {}
 
     private UserWithRoles(Builder builder) {
+        this.groupCount = builder.groupCount;
+        this.groupNames = Utils.copyList(builder.groupNames);
         this.roles = Utils.copyList(builder.roles);
+        this.scopedRoles = Utils.copyList(builder.scopedRoles);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -56,7 +68,10 @@ public final class UserWithRoles {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.groupCount = groupCount;
+        builder.groupNames = Utils.mutableList(groupNames);
         builder.roles = Utils.mutableList(roles);
+        builder.scopedRoles = Utils.mutableList(scopedRoles);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -71,12 +86,41 @@ public final class UserWithRoles {
     }
 
     /**
-     * The {@code roles} property.
+     * Groups of the organization the member belongs to. A member with no role, no scoped role and
+     * no group has no access.
+     *
+     * @return the value, never null
+     */
+    public Integer groupCount() {
+        return Utils.required(groupCount, "group_count");
+    }
+
+    /**
+     * The names of those groups, sorted.
+     *
+     * @return the value, never null
+     */
+    public List<String> groupNames() {
+        return Utils.required(groupNames, "group_names");
+    }
+
+    /**
+     * The member's organization-wide roles.
      *
      * @return the value, never null
      */
     public List<Role> roles() {
         return Utils.required(roles, "roles");
+    }
+
+    /**
+     * The roles the member holds on environments only: each with how many environments it applies
+     * to and the first three by name.
+     *
+     * @return the value, never null
+     */
+    public List<ScopedRoleSummary> scopedRoles() {
+        return Utils.required(scopedRoles, "scoped_roles");
     }
 
     /**
@@ -109,20 +153,29 @@ public final class UserWithRoles {
             return false;
         }
         UserWithRoles that = (UserWithRoles) o;
-        return Objects.equals(roles, that.roles)
+        return Objects.equals(groupCount, that.groupCount)
+                && Objects.equals(groupNames, that.groupNames)
+                && Objects.equals(roles, that.roles)
+                && Objects.equals(scopedRoles, that.scopedRoles)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(roles, additionalProperties);
+        return Objects.hash(groupCount, groupNames, roles, scopedRoles, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "UserWithRoles{"
-                + "roles="
+                + "groupCount="
+                + groupCount
+                + ", groupNames="
+                + groupNames
+                + ", roles="
                 + roles
+                + ", scopedRoles="
+                + scopedRoles
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -130,7 +183,10 @@ public final class UserWithRoles {
 
     /** Builds {@link UserWithRoles}. */
     public static final class Builder {
+        private Integer groupCount;
+        private List<String> groupNames;
         private List<Role> roles;
+        private List<ScopedRoleSummary> scopedRoles;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -147,7 +203,44 @@ public final class UserWithRoles {
         }
 
         /**
-         * The {@code roles} property.
+         * Groups of the organization the member belongs to. A member with no role, no scoped role
+         * and no group has no access.
+         *
+         * @param groupCount the value
+         * @return this builder
+         */
+        public Builder groupCount(Integer groupCount) {
+            this.groupCount = groupCount;
+            return this;
+        }
+
+        /**
+         * The names of those groups, sorted.
+         *
+         * @param groupNames the value
+         * @return this builder
+         */
+        public Builder groupNames(List<String> groupNames) {
+            this.groupNames = Utils.mutableList(groupNames);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code group_names}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addGroupNamesItem(String item) {
+            if (this.groupNames == null) {
+                this.groupNames = new ArrayList<>();
+            }
+            this.groupNames.add(item);
+            return this;
+        }
+
+        /**
+         * The member's organization-wide roles.
          *
          * @param roles the value
          * @return this builder
@@ -168,6 +261,32 @@ public final class UserWithRoles {
                 this.roles = new ArrayList<>();
             }
             this.roles.add(item);
+            return this;
+        }
+
+        /**
+         * The roles the member holds on environments only: each with how many environments it
+         * applies to and the first three by name.
+         *
+         * @param scopedRoles the value
+         * @return this builder
+         */
+        public Builder scopedRoles(List<ScopedRoleSummary> scopedRoles) {
+            this.scopedRoles = Utils.mutableList(scopedRoles);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code scoped_roles}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addScopedRolesItem(ScopedRoleSummary item) {
+            if (this.scopedRoles == null) {
+                this.scopedRoles = new ArrayList<>();
+            }
+            this.scopedRoles.add(item);
             return this;
         }
 
@@ -212,7 +331,10 @@ public final class UserWithRoles {
          * @throws IllegalStateException when a required property is not set
          */
         public UserWithRoles build() {
+            Utils.checkRequired(groupCount, "group_count");
+            Utils.checkRequired(groupNames, "group_names");
             Utils.checkRequired(roles, "roles");
+            Utils.checkRequired(scopedRoles, "scoped_roles");
             return new UserWithRoles(this);
         }
     }

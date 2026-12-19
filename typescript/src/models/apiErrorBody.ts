@@ -1,6 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodeString } from "../decode.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface ApiErrorBody {
   /** The refusal's stable code, usually a SCREAMING_SNAKE_CASE string */
@@ -11,6 +11,7 @@ export interface ApiErrorBody {
   errors?: unknown | undefined;
   message?: string | null | undefined;
   organizationId?: string | null | undefined;
+  organizationWide?: boolean | null | undefined;
   requiredPermission?: string | null | undefined;
   resource?: string | null | undefined;
 }
@@ -26,6 +27,7 @@ export const ApiErrorBodySerializer = {
         "errors",
         "message",
         "organization_id",
+        "organization_wide",
         "required_permission",
         "resource",
       ]),
@@ -40,6 +42,10 @@ export const ApiErrorBodySerializer = {
         json["organization_id"] != null
           ? decodeString(json["organization_id"], path, "organization_id")
           : json["organization_id"],
+      organizationWide:
+        json["organization_wide"] != null
+          ? decodeBoolean(json["organization_wide"], path, "organization_wide")
+          : json["organization_wide"],
       requiredPermission:
         json["required_permission"] != null
           ? decodeString(json["required_permission"], path, "required_permission")
@@ -59,6 +65,7 @@ export const ApiErrorBodySerializer = {
         "errors",
         "message",
         "organizationId",
+        "organizationWide",
         "requiredPermission",
         "resource",
       ]),
@@ -67,6 +74,7 @@ export const ApiErrorBodySerializer = {
       errors: value.errors,
       message: value.message,
       organization_id: value.organizationId,
+      organization_wide: value.organizationWide,
       required_permission: value.requiredPermission,
       resource: value.resource,
     };

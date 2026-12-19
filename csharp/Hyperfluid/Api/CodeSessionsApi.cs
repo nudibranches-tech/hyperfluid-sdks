@@ -18,6 +18,9 @@ public interface ICodeSessionsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     ICodeSessionsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>access_asks</c> operations.</summary>
+    ICodeSessionsAccessAsksApi AccessAsks { get; }
+
     /// <summary>The <c>by_name</c> operations.</summary>
     ICodeSessionsByNameApi ByName { get; }
 
@@ -36,6 +39,19 @@ public interface ICodeSessionsApi
     /// <summary>The <c>queue</c> operations.</summary>
     ICodeSessionsQueueApi Queue { get; }
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/code/sessions</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<List<CodeSessionSummary>> CodeListOrganizationSessionsAsync(
+        Guid organizationId,
+        CodeSessionsCodeListOrganizationSessionsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/code/sessions</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -43,10 +59,10 @@ public interface ICodeSessionsApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<CodeSessionSummary>> ListAsync(
+    Task<List<CodeSessionSummary>> CodeListSessionsAsync(
         Guid organizationId,
         Guid harborId,
-        CodeSessionsListOptions? options = null,
+        CodeSessionsCodeListSessionsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -355,6 +371,9 @@ public interface ICodeSessionsApi
 /// <summary>The <c>code.sessions</c> operations, returning the status and headers of the response with its body.</summary>
 public interface ICodeSessionsApiWithRawResponse
 {
+    /// <summary>The <c>access_asks</c> operations, returning the status and headers of the response with its body.</summary>
+    ICodeSessionsAccessAsksApiWithRawResponse AccessAsks { get; }
+
     /// <summary>The <c>by_name</c> operations, returning the status and headers of the response with its body.</summary>
     ICodeSessionsByNameApiWithRawResponse ByName { get; }
 
@@ -373,16 +392,28 @@ public interface ICodeSessionsApiWithRawResponse
     /// <summary>The <c>queue</c> operations, returning the status and headers of the response with its body.</summary>
     ICodeSessionsQueueApiWithRawResponse Queue { get; }
 
-    /// <summary><see cref="ICodeSessionsApi.ListAsync"/>, with the status and headers of the response.</summary>
+    /// <summary><see cref="ICodeSessionsApi.CodeListOrganizationSessionsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<List<CodeSessionSummary>>> CodeListOrganizationSessionsAsync(
+        Guid organizationId,
+        CodeSessionsCodeListOrganizationSessionsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="ICodeSessionsApi.CodeListSessionsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<CodeSessionSummary>>> ListAsync(
+    Task<ApiResponse<List<CodeSessionSummary>>> CodeListSessionsAsync(
         Guid organizationId,
         Guid harborId,
-        CodeSessionsListOptions? options = null,
+        CodeSessionsCodeListSessionsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -644,6 +675,7 @@ public sealed partial class CodeSessionsApi : ICodeSessionsApi
     internal CodeSessionsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        AccessAsks = new(transport);
         ByName = new(transport);
         Files = new(transport);
         Messages = new(transport);
@@ -656,6 +688,11 @@ public sealed partial class CodeSessionsApi : ICodeSessionsApi
     public CodeSessionsApiWithRawResponse WithRawResponse { get; }
 
     ICodeSessionsApiWithRawResponse ICodeSessionsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="ICodeSessionsApi.AccessAsks"/>
+    public CodeSessionsAccessAsksApi AccessAsks { get; }
+
+    ICodeSessionsAccessAsksApi ICodeSessionsApi.AccessAsks => AccessAsks;
 
     /// <inheritdoc cref="ICodeSessionsApi.ByName"/>
     public CodeSessionsByNameApi ByName { get; }
@@ -688,16 +725,30 @@ public sealed partial class CodeSessionsApi : ICodeSessionsApi
     ICodeSessionsQueueApi ICodeSessionsApi.Queue => Queue;
 
     /// <inheritdoc/>
-    public async Task<List<CodeSessionSummary>> ListAsync(
+    public async Task<List<CodeSessionSummary>> CodeListOrganizationSessionsAsync(
         Guid organizationId,
-        Guid harborId,
-        CodeSessionsListOptions? options = null,
+        CodeSessionsCodeListOrganizationSessionsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         var response = await WithRawResponse
-            .ListAsync(organizationId, harborId, options, requestOptions, cancellationToken)
+            .CodeListOrganizationSessionsAsync(organizationId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<List<CodeSessionSummary>> CodeListSessionsAsync(
+        Guid organizationId,
+        Guid harborId,
+        CodeSessionsCodeListSessionsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .CodeListSessionsAsync(organizationId, harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -974,6 +1025,7 @@ public sealed class CodeSessionsApiWithRawResponse : ICodeSessionsApiWithRawResp
     internal CodeSessionsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        AccessAsks = new(transport);
         ByName = new(transport);
         Files = new(transport);
         Messages = new(transport);
@@ -981,6 +1033,11 @@ public sealed class CodeSessionsApiWithRawResponse : ICodeSessionsApiWithRawResp
         Questions = new(transport);
         Queue = new(transport);
     }
+
+    /// <inheritdoc cref="ICodeSessionsApiWithRawResponse.AccessAsks"/>
+    public CodeSessionsAccessAsksApiWithRawResponse AccessAsks { get; }
+
+    ICodeSessionsAccessAsksApiWithRawResponse ICodeSessionsApiWithRawResponse.AccessAsks => AccessAsks;
 
     /// <inheritdoc cref="ICodeSessionsApiWithRawResponse.ByName"/>
     public CodeSessionsByNameApiWithRawResponse ByName { get; }
@@ -1013,10 +1070,43 @@ public sealed class CodeSessionsApiWithRawResponse : ICodeSessionsApiWithRawResp
     ICodeSessionsQueueApiWithRawResponse ICodeSessionsApiWithRawResponse.Queue => Queue;
 
     /// <inheritdoc/>
-    public Task<ApiResponse<List<CodeSessionSummary>>> ListAsync(
+    public Task<ApiResponse<List<CodeSessionSummary>>> CodeListOrganizationSessionsAsync(
+        Guid organizationId,
+        CodeSessionsCodeListOrganizationSessionsOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/code/sessions",
+            "code_sessions.code_list_organization_sessions"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("scope", options?.Scope);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.JsonListCodeSessionSummary,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<List<CodeSessionSummary>>> CodeListSessionsAsync(
         Guid organizationId,
         Guid harborId,
-        CodeSessionsListOptions? options = null,
+        CodeSessionsCodeListSessionsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
@@ -1038,7 +1128,7 @@ public sealed class CodeSessionsApiWithRawResponse : ICodeSessionsApiWithRawResp
         var request = new ApiRequest(
             HttpMethod.Get,
             $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/code/sessions",
-            "code_sessions.list"
+            "code_sessions.code_list_sessions"
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {

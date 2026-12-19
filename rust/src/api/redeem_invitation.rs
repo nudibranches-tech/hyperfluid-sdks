@@ -40,7 +40,7 @@ impl RedeemInvitation {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
     pub fn redeem_invitation(&self, token: &str) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/invitations/{token}/redeem")
             .with_path_param("token", token)

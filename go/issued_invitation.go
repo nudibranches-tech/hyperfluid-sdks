@@ -14,6 +14,10 @@ import (
 // A freshly minted invitation. `invite_url` is set only for `link` delivery:
 // it carries the raw token and is returned this once, never stored or listed.
 type IssuedInvitation struct {
+	AccessMode *AccessMode `json:"access_mode,omitempty"`
+
+	AccessSummary *InvitationAccessSummary `json:"access_summary,omitempty"`
+
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
@@ -75,7 +79,7 @@ func (v *IssuedInvitation) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "delivery", "email", "email_error", "email_last_attempt_at", "email_status", "expires_at", "id", "invited_by", "kind", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status", "invite_url")
+	v.ExtraFields = extraFields(fields, "access_mode", "access_summary", "created_at", "delivery", "email", "email_error", "email_last_attempt_at", "email_status", "expires_at", "id", "invited_by", "kind", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status", "invite_url")
 	return nil
 }
 

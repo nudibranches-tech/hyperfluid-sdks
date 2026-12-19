@@ -11,11 +11,20 @@ namespace Hyperfluid;
 /// <summary>Query and header parameters of <see cref="HarborsApi.ListAsync"/>.</summary>
 public sealed record HarborsListOptions
 {
-    /// <summary>The <c>name</c> query parameter.</summary>
+    /// <summary>
+    /// Exact name.
+    /// </summary>
     public string? Name { get; init; }
 
-    /// <summary>The <c>slug</c> query parameter.</summary>
+    /// <summary>
+    /// Exact slug.
+    /// </summary>
     public string? Slug { get; init; }
+
+    /// <summary>
+    /// A substring of the name or the slug, case-insensitive. Combines with the exact filters.
+    /// </summary>
+    public string? Q { get; init; }
 
     /// <summary>The <c>limit</c> query parameter.</summary>
     public long? Limit { get; init; }

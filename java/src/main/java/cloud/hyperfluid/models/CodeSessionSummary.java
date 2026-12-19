@@ -45,6 +45,10 @@ public final class CodeSessionSummary {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("environment")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<CodeSessionEnvironmentDto> environment = JsonField.missing();
+
     @JsonProperty("expires_at")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
@@ -112,6 +116,7 @@ public final class CodeSessionSummary {
         this.access = builder.access;
         this.activity = builder.activity;
         this.createdAt = builder.createdAt;
+        this.environment = builder.environment;
         this.expiresAt = builder.expiresAt;
         this.forkedFrom = builder.forkedFrom;
         this.id = builder.id;
@@ -152,6 +157,7 @@ public final class CodeSessionSummary {
         builder.access = access;
         builder.activity = activity;
         builder.createdAt = createdAt;
+        builder.environment = environment;
         builder.expiresAt = expiresAt;
         builder.forkedFrom = forkedFrom;
         builder.id = id;
@@ -199,6 +205,15 @@ public final class CodeSessionSummary {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code environment} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<CodeSessionEnvironmentDto> environment() {
+        return environment.asOptional();
     }
 
     /**
@@ -398,6 +413,7 @@ public final class CodeSessionSummary {
         return Objects.equals(access, that.access)
                 && Objects.equals(activity, that.activity)
                 && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(environment, that.environment)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(forkedFrom, that.forkedFrom)
                 && Objects.equals(id, that.id)
@@ -425,6 +441,7 @@ public final class CodeSessionSummary {
                 access,
                 activity,
                 createdAt,
+                environment,
                 expiresAt,
                 forkedFrom,
                 id,
@@ -455,6 +472,8 @@ public final class CodeSessionSummary {
                 + activity
                 + ", createdAt="
                 + createdAt
+                + ", environment="
+                + environment
                 + ", expiresAt="
                 + expiresAt
                 + ", forkedFrom="
@@ -501,6 +520,7 @@ public final class CodeSessionSummary {
         private CodeSessionAccessDto access;
         private JsonField<CodeSessionActivityDto> activity = JsonField.missing();
         private OffsetDateTime createdAt;
+        private JsonField<CodeSessionEnvironmentDto> environment = JsonField.missing();
         private JsonField<OffsetDateTime> expiresAt = JsonField.missing();
         private JsonField<UUID> forkedFrom = JsonField.missing();
         private UUID id;
@@ -553,6 +573,17 @@ public final class CodeSessionSummary {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code environment} property.
+         *
+         * @param environment the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder environment(CodeSessionEnvironmentDto environment) {
+            this.environment = JsonField.ofNullable(environment);
             return this;
         }
 

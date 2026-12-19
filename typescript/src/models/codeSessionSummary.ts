@@ -26,6 +26,10 @@ import {
   CodeSessionActivityDtoSerializer,
 } from "./codeSessionActivityDto.js";
 import {
+  type CodeSessionEnvironmentDto,
+  CodeSessionEnvironmentDtoSerializer,
+} from "./codeSessionEnvironmentDto.js";
+import {
   type CodeSessionPhaseDto,
   CodeSessionPhaseDtoSerializer,
 } from "./codeSessionPhaseDto.js";
@@ -50,6 +54,7 @@ export interface CodeSessionSummary {
   access: CodeSessionAccessDto;
   activity?: (CodeSessionActivityDto | (string & {})) | null | undefined;
   createdAt: Date;
+  environment?: CodeSessionEnvironmentDto | null | undefined;
   /**
    * When the organization's retention rule deletes the session if nothing
    * happens in it; absent when sessions are kept.
@@ -103,6 +108,7 @@ export const CodeSessionSummarySerializer = {
         "access",
         "activity",
         "created_at",
+        "environment",
         "expires_at",
         "forked_from",
         "id",
@@ -134,6 +140,13 @@ export const CodeSessionSummarySerializer = {
             )
           : json["activity"],
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      environment:
+        json["environment"] != null
+          ? CodeSessionEnvironmentDtoSerializer.parse(
+              json["environment"],
+              decodePath(path, "environment")
+            )
+          : json["environment"],
       expiresAt:
         json["expires_at"] != null
           ? decodeDateTime(json["expires_at"], path, "expires_at")
@@ -200,6 +213,7 @@ export const CodeSessionSummarySerializer = {
         "access",
         "activity",
         "createdAt",
+        "environment",
         "expiresAt",
         "forkedFrom",
         "id",
@@ -225,6 +239,10 @@ export const CodeSessionSummarySerializer = {
           ? CodeSessionActivityDtoSerializer.serialize(value.activity)
           : value.activity,
       created_at: value.createdAt,
+      environment:
+        value.environment != null
+          ? CodeSessionEnvironmentDtoSerializer.serialize(value.environment)
+          : value.environment,
       expires_at: value.expiresAt,
       forked_from: value.forkedFrom,
       id: value.id,

@@ -32,9 +32,31 @@ public sealed partial record UserWithRoles
     [JsonPropertyName("last_name")]
     public required string LastName { get; init; }
 
-    /// <summary>The <c>roles</c> property.</summary>
+    /// <summary>
+    /// Groups of the organization the member belongs to. A member with no role, no scoped
+    /// role and no group has no access.
+    /// </summary>
+    [JsonPropertyName("group_count")]
+    public required int GroupCount { get; init; }
+
+    /// <summary>
+    /// The names of those groups, sorted.
+    /// </summary>
+    [JsonPropertyName("group_names")]
+    public required IReadOnlyList<string> GroupNames { get; init; }
+
+    /// <summary>
+    /// The member's organization-wide roles.
+    /// </summary>
     [JsonPropertyName("roles")]
     public required IReadOnlyList<Role> Roles { get; init; }
+
+    /// <summary>
+    /// The roles the member holds on environments only: each with how many environments it
+    /// applies to and the first three by name.
+    /// </summary>
+    [JsonPropertyName("scoped_roles")]
+    public required IReadOnlyList<ScopedRoleSummary> ScopedRoles { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -50,7 +72,10 @@ public sealed partial record UserWithRoles
         && global::Hyperfluid.Equality.Equal(FirstName, other.FirstName)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(LastName, other.LastName)
+        && global::Hyperfluid.Equality.Equal(GroupCount, other.GroupCount)
+        && global::Hyperfluid.Equality.Equal(GroupNames, other.GroupNames)
         && global::Hyperfluid.Equality.Equal(Roles, other.Roles)
+        && global::Hyperfluid.Equality.Equal(ScopedRoles, other.ScopedRoles)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -62,7 +87,10 @@ public sealed partial record UserWithRoles
         hash.Add(global::Hyperfluid.Equality.Hash(FirstName));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(LastName));
+        hash.Add(global::Hyperfluid.Equality.Hash(GroupCount));
+        hash.Add(global::Hyperfluid.Equality.Hash(GroupNames));
         hash.Add(global::Hyperfluid.Equality.Hash(Roles));
+        hash.Add(global::Hyperfluid.Equality.Hash(ScopedRoles));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }
